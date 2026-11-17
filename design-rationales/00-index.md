@@ -1,0 +1,20 @@
+---
+tags: [moc, design-rationales, pps]
+aliases: [Design Rationales, Technical Decisions]
+---
+# Design Rationales — Mục lục
+
+> [!abstract] Phạm vi
+> Nơi lưu rationale cho các thay đổi/ý định kỹ thuật. Mỗi mục cần thể hiện rõ bối cảnh, lựa chọn, trade-offs và trạng thái phê duyệt.
+
+**Điều hướng:** ⬆ [[00-index|🏠 Project Index]]
+
+## 📚 Danh sách
+
+| # | Thư mục | Nội dung |
+|---|---|---|
+| 01 | [[design-rationales/frontend-design-rationales/00-index\|Frontend Design Rationales]] | Rationale về ngôn ngữ và phong cách thiết kế giao diện |
+
+## 🔗 Liên kết kiến thức
+- [[technical-documents/00-index|Technical Documents]]
+- [[sandbox/handoffs/00-index|Handoffs]]

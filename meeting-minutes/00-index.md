@@ -1,0 +1,21 @@
+---
+tags: [moc, meeting-minutes, pps]
+aliases: [Meeting Minutes]
+---
+# Meeting Minutes — Mục lục
+
+> [!abstract] Phạm vi
+> Biên bản các cuộc họp dự án, lưu dưới dạng Markdown raw và giữ nguyên nội dung ghi nhận.
+
+**Điều hướng:** ⬆ [[00-index|🏠 Project Index]]
+
+## 📚 Danh sách
+
+Chưa có biên bản họp được lưu.
+
+| # | Tài liệu | Nội dung |
+|---|---|---|
+
+## 🔗 Liên kết kiến thức
+- [[group-contract/00-index|Group Contract]]
+- [[sandbox/handoffs/00-index|Handoffs]]
