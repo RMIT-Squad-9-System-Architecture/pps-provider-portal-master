@@ -11,10 +11,11 @@ aliases: [Project Templates]
 
 ## 📚 Danh sách
 
-Chưa có template nào được tạo.
-
 | # | Template | Nội dung |
 |---|---|---|
+| 01 | [[templates/01-meeting-minutes/00-index\|Meeting Minutes]] | Mẫu biên bản họp (stand-up did/do/blocks, quyết định, action items) — bắt buộc dùng cho `meeting-minutes/` |
+| 03 | [[templates/03-team-charters/ProjectCharterTemplate.pdf\|Project Charter Template]] | Mẫu Project Charter chính thức (`.docx` + `.pdf`); khi điền, soạn bản nháp Markdown trong `group-contract/` trước rồi chuyển sang `.docx` final |
+| 04 | `04-milestone-1-contribution-forms/TeamworkContribution.xlsx` | Mẫu Contribution Declaration chính thức cho Milestone 1 |
 
 ## 🔗 Liên kết kiến thức
-- [[obsidian-skills/04-vault-conventions|Vault Conventions]]
+- [[pps-provider-portal-master/obsidian-skills/obsidian-skills/04-vault-conventions|Vault Conventions]]

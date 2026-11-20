@@ -5,7 +5,7 @@ aliases: [Meeting Minutes]
 # Meeting Minutes — Mục lục
 
 > [!abstract] Phạm vi
-> Biên bản các cuộc họp dự án, lưu dưới dạng Markdown raw và giữ nguyên nội dung ghi nhận.
+> Biên bản các cuộc họp dự án, lưu dưới dạng Markdown raw và giữ nguyên nội dung ghi nhận. Mọi biên bản mới phải tạo từ [[templates/01-meeting-minutes/01-meeting-minutes-template|Meeting Minutes Template]].
 
 **Điều hướng:** ⬆ [[00-index|🏠 Project Index]]
 
