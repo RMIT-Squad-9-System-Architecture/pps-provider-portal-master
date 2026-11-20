@@ -1,0 +1,37 @@
+---
+tags: [handoff, milestone-1, api-contract, pps]
+aliases: [Handoff API Contract PP Side]
+---
+# 🤝 Handoff — API Contract phía PP
+
+> [!abstract] Tóm tắt
+> Phần PP của API contract (v0.2.0) đã được viết trong repo contract nhưng **chưa commit**. Việc tiếp theo: mở PR, nhờ một thành viên CP review các mục R-01 đến R-12, merge trước 18:00 ngày 2026-11-20.
+
+**Điều hướng:** ⬆ [[sandbox/handoffs/handoffs-milestone-1/00-index|Milestone 1 Handoffs]] · [[design-rationales/integration-design-rationales/01-api-contract-pp-side-rationale|Rationale]]
+
+## Đã làm
+
+| File trong `8knights-squad-room-scanner-api-contract` | Nội dung |
+|---|---|
+| `pp-provided/01-search-catalogue.md` | PP-API-01 đến PP-API-05 |
+| `pp-provided/02-booking-payment.md` | PP-API-06 đến PP-API-11, vòng đời booking, redundancy, escrow |
+| `pp-provided/03-event-suggestions.md` | PP-API-12 cho cả ba level |
+| `pp-provided/04-cross-ecosystem-pms.md` | PP-API-13 (đề xuất Ultimo) |
+| `pp-expected/01` đến `03` | EXP-CP-01 đến EXP-CP-06 |
+| `03-quality-attributes.md` | 6 thuộc tính × 2 ưu điểm + 2 hạn chế, rate limit |
+| `04-pp-review-of-cp-draft.md` | Các mục review R-01 đến R-12 và checklist đạt điểm tối đa |
+| `README.md`, `01-shared-types.md`, `02-kafka-topics.md` | Bảng matching, ma trận requirement, type và topic do PP đề xuất |
+
+## Việc tiếp theo
+
+| # | Việc | Owner |
+|---|---|---|
+| 1 | Tạo branch, commit, mở PR trong repo contract | Team PP |
+| 2 | Một thành viên CP review; PP ghi lại cách xử lý từng comment (TW-M02) | CP reviewer + PP owner |
+| 3 | Tạo task "API contract" ở cột Documentation trên GitHub Project Board với assignee, deadline, estimate, DoD | Team PP |
+| 4 | Chốt danh sách city và payment gateway với CP | Cả squad |
+| 5 | Vẽ C4 container diagram khớp các kết nối/protocol/topic của contract | Team PP |
+
+## 🔗 Liên kết kiến thức
+- [[design-rationales/integration-design-rationales/01-api-contract-pp-side-rationale|API Contract PP Side Rationale]]
+- [[assignment-requirements/milestone-1/01-milestone-1-overview|Milestone 1 Overview and Rubric]]

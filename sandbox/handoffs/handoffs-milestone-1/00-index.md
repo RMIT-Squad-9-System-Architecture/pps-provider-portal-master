@@ -11,10 +11,9 @@ aliases: [Milestone 1 Handoffs]
 
 ## 📚 Danh sách
 
-Chưa có handoff nào được ghi nhận.
-
 | # | Tài liệu | Nội dung |
 |---|---|---|
+| 01 | [[sandbox/handoffs/handoffs-milestone-1/01-api-contract-pp-side-handoff\|API Contract PP Side]] | Phần PP của API contract v0.2.0, chờ PR và review của CP |
 
 ## 🔗 Liên kết kiến thức
 - [[assignment-requirements/milestone-1/00-index|Milestone 1 Requirements]]

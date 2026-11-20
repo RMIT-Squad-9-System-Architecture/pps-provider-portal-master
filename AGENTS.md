@@ -7,7 +7,7 @@ aliases: [PPS Project Rules, PPS Agent Instructions]
 > [!abstract] Phạm vi
 > Quy định cấu trúc, trạng thái dự án và cách làm việc trong repository master của PPS Provider Portal. Các quy định này áp dụng cho mọi contributor và mọi tác nhân tự động.
 
-**Điều hướng:** [[00-index|🏠 Project Index]] · [[obsidian-skills/00-index|Obsidian Skills]]
+**Điều hướng:** [[00-index|🏠 Project Index]] · [[pps-provider-portal-master/obsidian-skills/obsidian-skills/00-index|Obsidian Skills]]
 
 ## 1. Trạng thái dự án
 
@@ -25,6 +25,8 @@ Chỉ cập nhật trạng thái khi có bằng chứng trong tài liệu hoặc
 | Thư mục | Trách nhiệm |
 |---|---|
 | `assignment-requirements/` | Lưu yêu cầu assignment và nguồn chính thức. Phải tuân thủ nghiêm ngặt; ưu tiên tối đa hóa điểm theo rubric tại `milestone-1/01-milestone-1-overview.md`. Không sửa nội dung PDF nguồn. |
+| `c4-rules/` | Bộ quy tắc bắt buộc khi thiết kế, vẽ, review và giải thích sơ đồ C4 (nguồn: CTER AI Harness `domains/system-architecture.md` và `skills/c4/`, cùng quy ước riêng của dự án về Excalidraw và multi-instance). Ưu tiên cao hơn `knowledge/` và sơ đồ cũ. |
+| `communications-chanel/` | Trình bày cách nhóm/squad liên lạc (kênh, mục đích, quy ước). Dùng làm insight cho report, teamwork evidence và Project Charter; cập nhật khi nhóm đổi kênh hoặc cách phối hợp. Không lưu nội dung tin nhắn riêng tư. |
 | `codebase/` | Chứa các repository ứng dụng sẽ được clone vào sau này. Thư mục này bị ignore toàn bộ; không đưa mã ứng dụng vào repository master. |
 | `design-rationales/` | Lưu các quyết định/đề xuất thiết kế kỹ thuật. Mọi prompt thể hiện ý định thay đổi kỹ thuật phải được ghi lại tại đây; phân biệt rõ đề xuất với quyết định đã duyệt. |
 | `documents/` | Lưu tài liệu phi kỹ thuật của dự án, ví dụ branding và tài liệu stakeholder. |
@@ -36,7 +38,9 @@ Chỉ cập nhật trạng thái khi có bằng chứng trong tài liệu hoặc
 | `sandbox/` | Lưu planning theo dự án/task và handoffs. Handoff có thể ngắn gọn, nhưng phải liên kết tới tài liệu liên quan; khi tạo rationale mới, thêm liên kết tới rationale trong handoff thích hợp. |
 | `technical-documents/` | Lưu tài liệu kỹ thuật, kiến trúc, SRS/technical updates và các thay đổi kỹ thuật. Mọi thay đổi code/thiết kế kỹ thuật phải cập nhật tài liệu liên quan tại đây. |
 | `technical-documents/devops/` | Registry các biến/cấu hình kiểm soát build, environment và deploy. Với mỗi biến cần ghi tên, mục đích, môi trường/phạm vi, bắt buộc hay tùy chọn, nguồn/owner, quy tắc giá trị và có phải secret hay không. Không commit giá trị secret. |
-| `templates/` | Lưu các mẫu tài liệu dùng cho công việc dự án; bổ sung mẫu khi có nhu cầu thực tế, không tạo placeholder. |
+| `templates/` | Lưu các mẫu tài liệu dùng cho công việc dự án; bổ sung mẫu khi có nhu cầu thực tế, không tạo placeholder. Mẫu biên bản họp nằm tại `templates/01-meeting-minutes/`. |
+| `templates/03-team-charters/` | Mẫu Project Charter chính thức của khóa học (`ProjectCharterTemplate.docx` + `.pdf`). Không sửa file mẫu. Khi được yêu cầu điền: soạn bản nháp Markdown trước tại `group-contract/01-project-charter-milestone-1.md` (theo chuẩn obsidian-skills, thêm vào `group-contract/00-index.md`), sau đó người dùng tự chuyển sang file `.docx` final. Chưa điền khi người dùng chưa yêu cầu. |
+| `templates/04-milestone-1-contribution-forms/` | Mẫu Contribution Declaration chính thức (`TeamworkContribution.xlsx`: task × thành viên, Assigned Tasks / Target Date / Date Completed). Không sửa file mẫu; chỉ điền bản copy bằng dữ liệu có bằng chứng từ GitHub Project Board, biên bản họp và `group-contract/pool/`. |
 
 Mọi thư mục dùng để chứa tài liệu Markdown phải có `00-index.md` làm mục lục. Thư mục chỉ chứa code, PDF hoặc media không bắt buộc có index; các thư mục nội dung hiện chưa có tài liệu vẫn chỉ có index, không tạo placeholder.
 
@@ -49,6 +53,20 @@ Mọi thư mục dùng để chứa tài liệu Markdown phải có `00-index.md
 - Dùng wikilink đường dẫn đầy đủ theo quy ước vault; cập nhật index của thư mục và index cha khi thêm, đổi tên hoặc xóa tài liệu.
 - Mermaid phải tương thích với Obsidian và đảm bảo tương phản chữ/nền theo guidelines. Chart phải khai báo đúng cú pháp plugin; radar dùng thang 1–5 và `beginAtZero: true`.
 - Biên bản họp giữ nội dung raw; không diễn giải lại quyết định hay phát biểu. Có thể thêm frontmatter, tiêu đề, abstract và điều hướng để đáp ứng chuẩn.
+- **Biên bản họp mới bắt buộc tạo từ `templates/01-meeting-minutes/01-meeting-minutes-template.md`** — giữ đủ các mục của mẫu (stand-up phải có did/do/blocks cho từng thành viên theo TW-S04); mục nào không có nội dung thì ghi "Không", không xóa mục. Đặt tên file `NN-YYYY-MM-DD-<loai-hop>.md` và thêm vào `meeting-minutes/00-index.md`.
+- Khi viết report, Project Charter hoặc tài liệu teamwork có nhắc tới cách nhóm phối hợp, đối chiếu và trích dẫn `communications-chanel/`; nếu thực tế khác tài liệu, hỏi người dùng trước khi cập nhật.
+- **Project Charter** (M1-D02, TW-E04; thiếu bị phạt 2 điểm theo P4): giữ đúng cấu trúc `templates/03-team-charters/ProjectCharterTemplate.pdf` (General Project Information → Project Details: Vision, Success Metrics, Risks, Milestones, Team Rules → Approval Signatures). Nội dung charter viết bằng tiếng Anh để chuyển thẳng sang `.docx`; phần khung Obsidian và ghi chú viết tiếng Việt. Trường chưa có căn cứ ghi `[CẦN ĐIỀN: ...]`, không tự bịa tên thành viên, PM, lecturer hay ngày.
+- **Contribution Declaration** (TW-S09, TW-E01, P2): điền theo `templates/04-milestone-1-contribution-forms/TeamworkContribution.xlsx`; mỗi thành viên phải có deliverable/feedback cho đủ 5 nhóm việc của TW-S07 và kèm bằng chứng GitHub. Không tự ghi đóng góp khi chưa có bằng chứng/xác nhận.
+
+## 3a. Quy tắc bắt buộc khi vẽ C4
+
+**Mọi sơ đồ C4 (Context, Container, Component, Sequence, Deployment) phải vẽ bằng Excalidraw** theo hướng dẫn `obsidian-skills/05-excalidraw.md`, và strictly follow bộ quy tắc trong `c4-rules/` — không dùng Mermaid/PlantUML cho sơ đồ C4 chính thức.
+
+1. Đọc theo thứ tự trước khi vẽ: `c4-rules/01-c4-modeling-rules.md` (nguồn ưu tiên cao nhất) → `02-c4-level-rules.md` → `03-excalidraw-c4-drawing.md` → `04-c4-review-and-discussion.md`.
+2. Khi xung đột: `c4-rules/01` thắng các note còn lại; `c4-rules/` thắng `knowledge/`, tài liệu khóa học và sơ đồ cũ — ghi rõ convention đã dùng.
+3. Luôn chạy mandatory checks **L1** (đủ Controller → Service → Domain Model ← Repository → database) và **L2** (`Discovery Service` cho microservices) trước khi hoàn thành.
+4. **Container nhiều instance**: vẽ đúng N box giống nhau chồng lên nhau, lệch nhẹ (phải + xuống) để thấy là nhiều instance, box trên cùng ghi `<Name> x N`; autoscale vẽ theo số tối thiểu và ghi `Instances: min..max` (chi tiết MI-1 → MI-9 trong `c4-rules/03-excalidraw-c4-drawing.md`).
+5. Lưu file `.excalidraw.md` trong `technical-documents/c4/`, kèm note giải thích (spec, traceability, design discussion 7 mục) và cập nhật index.
 
 ## 4. Quy trình cập nhật và lưu vết
 
@@ -67,6 +85,9 @@ Mọi thư mục dùng để chứa tài liệu Markdown phải có `00-index.md
 
 ## 🔗 Liên kết kiến thức
 - [[00-index|Project Index]]
-- [[obsidian-skills/00-index|Obsidian Skills]]
+- [[pps-provider-portal-master/obsidian-skills/obsidian-skills/00-index|Obsidian Skills]]
 - [[assignment-requirements/milestone-1/01-milestone-1-overview|Milestone 1 Overview and Rubric]]
 - [[technical-documents/devops/00-index|DevOps Documentation]]
+- [[c4-rules/00-index|C4 Rules]]
+- [[communications-chanel/00-index|Communications Channel]]
+- [[templates/01-meeting-minutes/01-meeting-minutes-template|Meeting Minutes Template]]
