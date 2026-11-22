@@ -13,7 +13,8 @@ aliases: [Milestone 1 Handoffs]
 
 | # | Tài liệu | Nội dung |
 |---|---|---|
-| 01 | [[sandbox/handoffs/handoffs-milestone-1/01-api-contract-pp-side-handoff\|API Contract PP Side]] | Phần PP của API contract v0.2.0, chờ PR và review của CP |
+| 01 | [[sandbox/handoffs/handoffs-milestone-1/01-api-contract-pp-side-handoff\|API Contract PP Side]] | Phần PP của API contract v0.2.0, đã merge và nộp trước hạn; còn việc bổ sung bằng chứng review |
+| 02 | [[sandbox/handoffs/handoffs-milestone-1/02-ultimo-target-tier-handoff\|Ultimo Target Tier]] | Quyết định nhắm cấp Ultimo; việc rà lại C4, data model, API contract |
 
 ## 🔗 Liên kết kiến thức
 - [[assignment-requirements/milestone-1/00-index|Milestone 1 Requirements]]

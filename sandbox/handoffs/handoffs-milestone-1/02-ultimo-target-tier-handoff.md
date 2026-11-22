@@ -1,0 +1,30 @@
+---
+tags: [handoff, milestone-1, ultimo, architecture, pps]
+aliases: [Handoff Ultimo Target Tier]
+---
+# 🤝 Handoff — Cấp độ mục tiêu Ultimo
+
+> [!abstract] Tóm tắt
+> Từ 2026-11-21, mọi thiết kế và triển khai PP mặc định nhắm cấp Ultimo (AGENTS.md §3b). Handoff này liệt kê việc cần làm để các tài liệu và thiết kế hiện có khớp với quyết định đó.
+
+**Điều hướng:** ⬆ [[sandbox/handoffs/handoffs-milestone-1/00-index|Milestone 1 Handoffs]] · [[design-rationales/architecture-design-rationales/01-ultimo-target-tier-rationale|Rationale]]
+
+## Đã làm
+
+| Tài liệu | Thay đổi |
+|---|---|
+| [[AGENTS\|AGENTS.md]] | Thêm dòng "Cấp độ mục tiêu" ở §1 và quy tắc §3b |
+| [[design-rationales/architecture-design-rationales/01-ultimo-target-tier-rationale\|Ultimo Target Tier Rationale]] | Bối cảnh, quyết định U1–U4, lựa chọn thay thế, rủi ro |
+
+## Việc tiếp theo
+
+| # | Việc | Owner |
+|---|---|---|
+| 1 | Thông báo quyết định cho team PP (và CP nếu ảnh hưởng tích hợp) ở stand-up kế tiếp | [CẦN ĐIỀN] |
+| 2 | Rà sơ đồ C4 và data model hiện có: đủ BE-U*, FE-U*, đủ ID `PP-*-U*` và các ID cấp dưới không bị thay thế | [CẦN ĐIỀN] |
+| 3 | Đối chiếu API contract v0.2.0 với các ID Ultimo còn thiếu | [CẦN ĐIỀN] |
+| 4 | Ước lượng khối lượng M2 theo Ultimo trong `sandbox/planning/plan-milestone-1/` | [CẦN ĐIỀN] |
+
+## 🔗 Liên kết kiến thức
+- [[design-rationales/architecture-design-rationales/01-ultimo-target-tier-rationale|Ultimo Target Tier Rationale]]
+- [[sandbox/handoffs/handoffs-milestone-1/01-api-contract-pp-side-handoff|Handoff API Contract PP Side]]

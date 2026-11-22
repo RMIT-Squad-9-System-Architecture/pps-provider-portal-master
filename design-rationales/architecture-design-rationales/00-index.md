@@ -1,0 +1,20 @@
+---
+tags: [moc, design-rationales, architecture, pps]
+aliases: [Architecture Design Rationales]
+---
+# Architecture Design Rationales — Mục lục
+
+> [!abstract] Phạm vi
+> Các rationale về định hướng kiến trúc tổng thể của Provider Portal (cấp độ mục tiêu, kiểu kiến trúc backend/frontend, deployment).
+
+**Điều hướng:** ⬆ [[design-rationales/00-index|Design Rationales]]
+
+## 📚 Danh sách
+
+| # | Tài liệu | Nội dung |
+|---|---|---|
+| 01 | [[design-rationales/architecture-design-rationales/01-ultimo-target-tier-rationale\|Ultimo Target Tier Rationale]] | Quyết định luôn nhắm cấp Ultimo cho mọi mảng, kèm trade-off và rủi ro |
+
+## 🔗 Liên kết kiến thức
+- [[AGENTS|Project Rules]]
+- [[sandbox/handoffs/handoffs-milestone-1/00-index|Milestone 1 Handoffs]]

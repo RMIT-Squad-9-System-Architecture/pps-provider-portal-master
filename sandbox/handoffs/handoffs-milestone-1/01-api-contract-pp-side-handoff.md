@@ -5,7 +5,7 @@ aliases: [Handoff API Contract PP Side]
 # 🤝 Handoff — API Contract phía PP
 
 > [!abstract] Tóm tắt
-> Phần PP của API contract (v0.2.0) đã được viết trong repo contract nhưng **chưa commit**. Việc tiếp theo: mở PR, nhờ một thành viên CP review các mục R-01 đến R-12, merge trước 18:00 ngày 2026-11-20.
+> Phần PP của API contract (v0.2.0) đã **commit, merge và nộp**: PR #1 merge lúc 13:07 ngày 2026-11-20 (giờ VN), trước hạn TW-S06. Việc còn lại là bổ sung bằng chứng review (TW-M02), task trên board và các mục mở chuyển sang thiết kế C4.
 
 **Điều hướng:** ⬆ [[sandbox/handoffs/handoffs-milestone-1/00-index|Milestone 1 Handoffs]] · [[design-rationales/integration-design-rationales/01-api-contract-pp-side-rationale|Rationale]]
 
@@ -26,11 +26,12 @@ aliases: [Handoff API Contract PP Side]
 
 | # | Việc | Owner |
 |---|---|---|
-| 1 | Tạo branch, commit, mở PR trong repo contract | Team PP |
-| 2 | Một thành viên CP review; PP ghi lại cách xử lý từng comment (TW-M02) | CP reviewer + PP owner |
+| 1 | ✅ Đã xong: branch, commit, PR #1 (merge bởi `ddl0620`) và PR #2 (index) | Team PP |
+| 2 | Ghi lại review của CP và cách xử lý R-01 đến R-12 (TW-M02); hiện PR chưa có review/comment chính thức | CP reviewer + PP owner |
 | 3 | Tạo task "API contract" ở cột Documentation trên GitHub Project Board với assignee, deadline, estimate, DoD | Team PP |
 | 4 | Chốt danh sách city và payment gateway với CP | Cả squad |
 | 5 | Vẽ C4 container diagram khớp các kết nối/protocol/topic của contract | Team PP |
+| 6 | Cập nhật `README.md` của repo contract: dòng Version vẫn ghi "draft, awaiting CP review"; checklist trong `04-pp-review-of-cp-draft.md` (mục 7, 8) vẫn ghi Open | Team PP |
 
 ## 🔗 Liên kết kiến thức
 - [[design-rationales/integration-design-rationales/01-api-contract-pp-side-rationale|API Contract PP Side Rationale]]
