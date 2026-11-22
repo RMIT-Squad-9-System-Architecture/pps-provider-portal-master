@@ -1,12 +1,12 @@
 ---
 tags: [design-rationale, integration, api-contract, milestone-1, pps]
 aliases: [API Contract PP Side Rationale, PP Contract Rationale]
-status: proposed
+status: approved
 ---
 # 🔌 API Contract phía PP — Design Rationale
 
 > [!abstract] Tóm tắt
-> PP bổ sung phần của mình vào repo `8knights-squad-room-scanner-api-contract` (v0.2.0): 13 API PP cung cấp (`pp-provided/`), 6 mục PP cần từ CP (`pp-expected/`), tài liệu 6 quality attributes và bản review gửi CP. Trạng thái: **đề xuất**, chờ reviewer của CP duyệt qua pull request; chưa phải quyết định đã duyệt.
+> PP bổ sung phần của mình vào repo `8knights-squad-room-scanner-api-contract` (v0.2.0): 13 API PP cung cấp (`pp-provided/`), 6 mục PP cần từ CP (`pp-expected/`), tài liệu 6 quality attributes và bản review gửi CP. Trạng thái: **đã duyệt và nộp**. PR #1 được thành viên CP merge lúc 13:07 ngày 2026-11-20 (giờ VN), trước hạn TW-S06; người dùng xác nhận đã nộp.
 
 **Điều hướng:** [[design-rationales/00-index|Design Rationales]] · [[design-rationales/integration-design-rationales/00-index|Integration Rationale Index]] · [[assignment-requirements/milestone-1/01-milestone-1-overview|Milestone 1 Rubric]]
 
@@ -68,8 +68,9 @@ Chi tiết hai ưu điểm và hai hạn chế cho mỗi thuộc tính nằm tro
 
 | Hạng mục | Trạng thái |
 |---|---|
-| Phê duyệt | Đề xuất; chờ CP review các mục R-01 đến R-12 |
-| Commit/PR | Chưa commit; cần mở pull request trong repo contract trước 18:00 ngày 2026-11-20 |
+| Phê duyệt | Đã duyệt: thành viên CP (`ddl0620`) merge PR #1; người dùng xác nhận đã nộp (2026-11-21) |
+| Commit/PR | PR #1 `feature/bach/provide-and-expect-pps-v1` merge 2026-11-20 13:07 (VN), **trước hạn 18:00**. PR #2 `update-group-indexing` merge 2026-11-21 00:27 (VN), chỉ sửa index |
+| Lưu ý bằng chứng | Cả hai PR không có review/comment chính thức trên GitHub. TW-M02 yêu cầu ghi cách xử lý feedback, nên bổ sung trong PR hoặc task trên board |
 | Mở | Danh sách city của squad, chọn Stripe hay PayPal, contract PMS với squad đối tác |
 
 ## 🔗 Liên kết kiến thức

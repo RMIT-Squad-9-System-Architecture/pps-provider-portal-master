@@ -15,6 +15,7 @@ aliases: [Design Rationales, Technical Decisions]
 |---|---|---|
 | 01 | [[design-rationales/frontend-design-rationales/00-index\|Frontend Design Rationales]] | Rationale về ngôn ngữ và phong cách thiết kế giao diện |
 | 02 | [[design-rationales/integration-design-rationales/00-index\|Integration Design Rationales]] | Rationale về API contract và tích hợp PP–CP, PMS |
+| 03 | [[design-rationales/architecture-design-rationales/00-index\|Architecture Design Rationales]] | Rationale về định hướng kiến trúc tổng thể, gồm cấp độ mục tiêu Ultimo |
 
 ## 🔗 Liên kết kiến thức
 - [[technical-documents/00-index|Technical Documents]]
