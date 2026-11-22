@@ -1,4 +1,5 @@
 ---
+id: HO-M1-01
 tags: [handoff, milestone-1, api-contract, pps]
 aliases: [Handoff API Contract PP Side]
 ---
@@ -7,7 +8,7 @@ aliases: [Handoff API Contract PP Side]
 > [!abstract] Tóm tắt
 > Phần PP của API contract (v0.2.0) đã **commit, merge và nộp**: PR #1 merge lúc 13:07 ngày 2026-11-20 (giờ VN), trước hạn TW-S06. Việc còn lại là bổ sung bằng chứng review (TW-M02), task trên board và các mục mở chuyển sang thiết kế C4.
 
-**Điều hướng:** ⬆ [[sandbox/handoffs/handoffs-milestone-1/00-index|Milestone 1 Handoffs]] · [[design-rationales/integration-design-rationales/01-api-contract-pp-side-rationale|Rationale]]
+**Điều hướng:** ⬆ [[sandbox/handoffs/handoffs-milestone-1/ho-m1-01-api-contract-pp-side/00-index|Folder Handoff]] · [[sandbox/handoffs/handoffs-milestone-1/00-index|Milestone 1 Handoffs]] · [[sandbox/status-tracking|Status Tracking]] · [[design-rationales/integration-design-rationales/01-api-contract-pp-side-rationale|Rationale]]
 
 ## Đã làm
 

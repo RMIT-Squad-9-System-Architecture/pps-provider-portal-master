@@ -75,6 +75,6 @@ Chi tiết hai ưu điểm và hai hạn chế cho mỗi thuộc tính nằm tro
 
 ## 🔗 Liên kết kiến thức
 - [[assignment-requirements/milestone-1/01-milestone-1-overview|Milestone 1 Overview and Rubric]]
-- [[sandbox/handoffs/handoffs-milestone-1/01-api-contract-pp-side-handoff|Handoff: API Contract PP Side]]
+- [[sandbox/handoffs/handoffs-milestone-1/ho-m1-01-api-contract-pp-side/01-api-contract-pp-side-handoff|Handoff: API Contract PP Side]]
 - [[knowledge/w7/07-kafka/05-pub-sub-with-kafka|Kafka request/reply với correlation ID]]
 - [[knowledge/w8/03-saga/02-saga-concerns|Saga và idempotency]]

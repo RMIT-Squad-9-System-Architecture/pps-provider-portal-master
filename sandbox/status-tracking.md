@@ -1,0 +1,39 @@
+---
+tags: [sandbox, status-tracking, planning, handoffs, pps]
+aliases: [Status Tracking, Sandbox Status Tracking, Plan and Handoff Tracker]
+---
+# 📊 Sandbox - Status Tracking
+
+> [!abstract] Tóm tắt
+> Bảng duy nhất theo dõi trạng thái mọi plan (`PLAN-*`) và handoff (`HO-*`) trong `sandbox/`. Mỗi khi tạo, đổi trạng thái, đổi owner hoặc đóng một plan/handoff thì phải cập nhật dòng tương ứng tại đây cùng đợt (AGENTS.md §3c).
+
+**Điều hướng:** ⬆ [[sandbox/00-index|Sandbox]] · [[sandbox/planning/00-index|Planning]] · [[sandbox/handoffs/00-index|Handoffs]]
+
+## 1. Bảng trạng thái
+
+| ID | Loại | Tiêu đề | Milestone | Owner | Trạng thái | Liên kết liên quan | Cập nhật | Ghi chú |
+|---|---|---|---|---|---|---|---|---|
+| HO-M1-01 | Handoff | [[sandbox/handoffs/handoffs-milestone-1/ho-m1-01-api-contract-pp-side/00-index\|API Contract PP Side]] | M1 | [CẦN ĐIỀN] | 🟡 In Progress | [[design-rationales/integration-design-rationales/01-api-contract-pp-side-rationale\|Rationale]] | 2026-11-22 | Contract đã merge (PR #1, 2026-11-20); còn bằng chứng review TW-M02, task board, chốt city/payment gateway, C4 container |
+| HO-M1-02 | Handoff | [[sandbox/handoffs/handoffs-milestone-1/ho-m1-02-ultimo-target-tier/00-index\|Ultimo Target Tier]] | M1 | [CẦN ĐIỀN] | 🟡 In Progress | [[design-rationales/architecture-design-rationales/01-ultimo-target-tier-rationale\|Rationale]] | 2026-11-22 | Quyết định Ultimo 2026-11-21 đã ghi; còn rà C4, data model, API contract và ước lượng M2 |
+
+## 2. Quy ước
+
+| Cột | Quy tắc |
+|---|---|
+| ID | `PLAN-M<n>-<NN>` hoặc `HO-M<n>-<NN>`; `NN` tăng dần trong từng milestone, không tái sử dụng kể cả khi đã hủy |
+| Loại | `Plan` hoặc `Handoff` |
+| Tiêu đề | Wikilink tới `00-index.md` của folder plan/handoff |
+| Owner | Chỉ ghi khi có xác nhận; chưa có thì `[CẦN ĐIỀN]` |
+| Trạng thái | ⚪ Draft · 🟡 In Progress · 🔴 Blocked · 🟢 Done · ⚫ Cancelled |
+| Liên kết liên quan | Rationale, plan ↔ handoff, clarification hoặc tài liệu kỹ thuật liên quan |
+| Cập nhật | Ngày cập nhật dòng gần nhất (`YYYY-MM-DD`) |
+| Ghi chú | Việc còn lại hoặc lý do Blocked/Cancelled — ngắn gọn, có căn cứ |
+
+- Thứ tự dòng: theo milestone, rồi Plan trước Handoff, rồi theo `NN`.
+- Không xóa dòng: plan/handoff đã xong hoặc hủy thì đổi trạng thái, giữ lại để làm teamwork evidence.
+
+## 🔗 Liên kết kiến thức
+- [[AGENTS|Project Rules and State]]
+- [[sandbox/planning/00-index|Planning]]
+- [[sandbox/handoffs/00-index|Handoffs]]
+- [[design-rationales/00-index|Design Rationales]]

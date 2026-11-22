@@ -7,13 +7,13 @@ aliases: [Milestone 1 Planning]
 > [!abstract] Phạm vi
 > Kế hoạch thực hiện Milestone 1 theo yêu cầu và rubric chính thức.
 
-**Điều hướng:** ⬆ [[sandbox/planning/00-index|Planning]]
+**Điều hướng:** ⬆ [[sandbox/planning/00-index|Planning]] · [[sandbox/status-tracking|Status Tracking]]
 
 ## 📚 Danh sách
 
 Chưa có kế hoạch nào được ghi nhận.
 
-| # | Tài liệu | Nội dung |
+| ID | Folder plan | Nội dung |
 |---|---|---|
 
 ## 🔗 Liên kết kiến thức

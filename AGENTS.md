@@ -26,6 +26,7 @@ Chỉ cập nhật trạng thái khi có bằng chứng trong tài liệu hoặc
 | Thư mục                                        | Trách nhiệm                                                                                                                                                                                                                                                                                                                                                                           |
 | ---------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `assignment-requirements/`                     | Lưu yêu cầu assignment và nguồn chính thức. Phải tuân thủ nghiêm ngặt; ưu tiên tối đa hóa điểm theo rubric tại `milestone-1/01-milestone-1-overview.md`. Không sửa nội dung PDF nguồn.                                                                                                                                                                                                |
+| `assignment-requirements/clarifications/`     | Lưu từng lượt hỏi – đáp làm rõ yêu cầu với giảng viên (câu hỏi, câu trả lời nguyên văn, cách hiểu đã chốt, tác động). **Bắt buộc đọc trước mỗi phiên làm việc** — xem §3d.                                                                                                                                                                                                                  |
 | `c4-rules/`                                    | Bộ quy tắc bắt buộc khi thiết kế, vẽ, review và giải thích sơ đồ C4 (nguồn: CTER AI Harness `domains/system-architecture.md` và `skills/c4/`, cùng quy ước riêng của dự án về Excalidraw và multi-instance). Ưu tiên cao hơn `knowledge/` và sơ đồ cũ.                                                                                                                                |
 | `communications-chanel/`                       | Trình bày cách nhóm/squad liên lạc (kênh, mục đích, quy ước). Dùng làm insight cho report, teamwork evidence và Project Charter; cập nhật khi nhóm đổi kênh hoặc cách phối hợp. Không lưu nội dung tin nhắn riêng tư.                                                                                                                                                                 |
 | `codebase/`                                    | Chứa các repository ứng dụng sẽ được clone vào sau này. Thư mục này bị ignore toàn bộ; không đưa mã ứng dụng vào repository master.                                                                                                                                                                                                                                                   |
@@ -36,7 +37,7 @@ Chỉ cập nhật trạng thái khi có bằng chứng trong tài liệu hoặc
 | `knowledge/`                                   | Lưu kiến thức vận dụng cần tham khảo, đánh giá và cân nhắc trong dự án.                                                                                                                                                                                                                                                                                                               |
 | `meeting-minutes/`                             | Lưu biên bản họp dạng Markdown raw. Giữ nguyên nội dung ghi nhận; chỉ bổ sung cấu trúc metadata/điều hướng cần thiết theo Obsidian Skills.                                                                                                                                                                                                                                            |
 | `obsidian-skills/`                             | Chuẩn tài liệu bắt buộc. Mọi tài liệu viết hoặc chỉnh sửa trong dự án phải strictly follow các quy định tại đây.                                                                                                                                                                                                                                                                      |
-| `sandbox/`                                     | Lưu planning theo dự án/task và handoffs. Handoff có thể ngắn gọn, nhưng phải liên kết tới tài liệu liên quan; khi tạo rationale mới, thêm liên kết tới rationale trong handoff thích hợp.                                                                                                                                                                                            |
+| `sandbox/`                                     | Lưu planning theo dự án/task và handoffs. Mỗi plan/handoff là **một folder có mã định danh** và có dòng trong `sandbox/status-tracking.md` — xem §3c. Handoff có thể ngắn gọn, nhưng phải liên kết tới tài liệu liên quan; khi tạo rationale mới, thêm liên kết tới rationale trong handoff thích hợp.                                                                                                                                                                                            |
 | `technical-documents/`                         | Lưu tài liệu kỹ thuật, kiến trúc, SRS/technical updates và các thay đổi kỹ thuật. Mọi thay đổi code/thiết kế kỹ thuật phải cập nhật tài liệu liên quan tại đây.                                                                                                                                                                                                                       |
 | `technical-documents/devops/`                  | Registry các biến/cấu hình kiểm soát build, environment và deploy. Với mỗi biến cần ghi tên, mục đích, môi trường/phạm vi, bắt buộc hay tùy chọn, nguồn/owner, quy tắc giá trị và có phải secret hay không. Không commit giá trị secret.                                                                                                                                              |
 | `templates/`                                   | Lưu các mẫu tài liệu dùng cho công việc dự án; bổ sung mẫu khi có nhu cầu thực tế, không tạo placeholder. Mẫu biên bản họp nằm tại `templates/01-meeting-minutes/`.                                                                                                                                                                                                                   |
@@ -79,7 +80,7 @@ Mọi thư mục dùng để chứa tài liệu Markdown phải có `00-index.md
 1. **Ultimo không có nghĩa là bỏ cấp dưới.** Yêu cầu Simplex/Medium **không bị thay thế** vẫn phải đáp ứng (ví dụ email kích hoạt, validate ở cả FE và BE, archive phòng). Chỉ bỏ cách làm cũ khi bản gốc ghi rõ cấp cao **thay thế** nó (JWS → JWE, thanh toán trực tiếp → escrow, REST/Socket → Kafka, N-Tier → microservices); khi đó chỉ thiết kế và demo bản thay thế.
 2. Mỗi thành phần thiết kế phải trace được tới ID requirement; khi review, kiểm tra đủ ID Ultimo **và** các ID cấp dưới còn hiệu lực.
 3. **Không tự hạ cấp.** Muốn hạ một mảng xuống Medium/Simplex (do thời gian, nhân lực, rủi ro M2) thì phải hỏi người dùng, sau đó ghi rationale mới và cập nhật bảng trạng thái §1.
-4. Chỗ requirement mơ hồ (danh sách trong [[assignment-requirements/vi/03-provider-portal-srs-vi#Các điểm bất thường trong bản gốc|PP SRS — điểm bất thường]]) thì chọn cách hiểu đáp ứng mức Ultimo chặt hơn và ghi lại giả định.
+4. Chỗ requirement mơ hồ (danh sách trong [[assignment-requirements/vi/03-provider-portal-srs-vi#Các điểm bất thường trong bản gốc|PP SRS — điểm bất thường]]) thì trước hết tra [[assignment-requirements/clarifications/00-index|Clarifications]] (§3d); nếu chưa có câu trả lời của giảng viên mới chọn cách hiểu đáp ứng mức Ultimo chặt hơn và ghi lại giả định.
 
 ## 3a. Quy tắc bắt buộc khi vẽ C4
 
@@ -91,11 +92,38 @@ Mọi thư mục dùng để chứa tài liệu Markdown phải có `00-index.md
 4. **Container nhiều instance**: vẽ đúng N box giống nhau chồng lên nhau, lệch nhẹ (phải + xuống) để thấy là nhiều instance, box trên cùng ghi `<Name> x N`; autoscale vẽ theo số tối thiểu và ghi `Instances: min..max` (chi tiết MI-1 → MI-9 trong `c4-rules/03-excalidraw-c4-drawing.md`).
 5. Lưu file `.excalidraw.md` trong `technical-documents/c4/`, kèm note giải thích (spec, traceability, design discussion 7 mục) và cập nhật index.
 
+## 3c. Quy tắc bắt buộc cho `sandbox/`: mã định danh và status tracking
+
+**Strictly follow — không có ngoại lệ.** Mọi plan và handoff phải có mã định danh ở **tên folder** và phải được theo dõi trong [[sandbox/status-tracking|Status Tracking]].
+
+| Loại | Mã định danh | Tên folder | Vị trí |
+|---|---|---|---|
+| Plan | `PLAN-M<n>-<NN>` | `plan-m<n>-<NN>-<slug>/` | `sandbox/planning/plan-milestone-<n>/` |
+| Handoff | `HO-M<n>-<NN>` | `ho-m<n>-<NN>-<slug>/` | `sandbox/handoffs/handoffs-milestone-<n>/` |
+
+1. **Mỗi plan/handoff = một folder** mang mã định danh (ví dụ `sandbox/planning/plan-milestone-1/plan-m1-01-c4-container/`). Tên file bên trong không bắt buộc có mã, nhưng frontmatter của file chính và của `00-index.md` trong folder phải có `id: <MÃ>`. Không đặt file plan/handoff trực tiếp trong folder milestone.
+2. `NN` tăng dần trong từng milestone và loại, **không tái sử dụng** kể cả khi plan/handoff bị hủy. Trước khi cấp mã mới, đọc `sandbox/status-tracking.md` để lấy số kế tiếp.
+3. Mỗi folder có `00-index.md` (MOC) link ⬆ lên index milestone; index milestone liệt kê folder theo cột ID.
+4. **`sandbox/status-tracking.md` là một bảng duy nhất** chứa mọi plan và handoff. Bất cứ khi nào tạo plan/handoff, đổi trạng thái, đổi owner, hoàn thành hay hủy → cập nhật dòng tương ứng **cùng đợt** với thay đổi. Có plan nào thì phải có dòng ở đây; không xóa dòng cũ.
+5. Trạng thái chỉ dùng: ⚪ Draft · 🟡 In Progress · 🔴 Blocked · 🟢 Done · ⚫ Cancelled. Owner và tiến độ chỉ ghi khi có căn cứ/xác nhận (theo §1); chưa có thì `[CẦN ĐIỀN]`.
+6. Plan và handoff liên quan nhau thì liên kết chéo bằng mã (cột "Liên kết liên quan" và trong nội dung note).
+
+## 3d. Quy tắc bắt buộc: đọc và ghi `clarifications/`
+
+**Strictly follow — không có ngoại lệ.** `assignment-requirements/clarifications/` lưu các lượt hỏi – đáp làm rõ yêu cầu với giảng viên.
+
+1. **Mỗi phiên làm việc**, trước khi thiết kế, review, lập kế hoạch hay trả lời câu hỏi về yêu cầu: đọc [[assignment-requirements/clarifications/00-index|Clarifications]] và các note liên quan tới việc đang làm.
+2. **Thứ tự ưu tiên khi diễn giải yêu cầu:** câu trả lời đã có của giảng viên trong `clarifications/` > bản gốc PDF trong `assignment-requirements/` > bản dịch `vi/` > giả định của nhóm. Nếu clarification khác bản gốc, làm theo clarification và trích dẫn mã `CL-NN` trong tài liệu/rationale liên quan.
+3. Với chỗ mơ hồ (§3b.4): kiểm tra `clarifications/` trước; chỉ khi chưa có câu trả lời mới chọn cách hiểu Ultimo chặt hơn và ghi giả định — đồng thời đề xuất người dùng hỏi giảng viên.
+4. Ghi mỗi lượt làm rõ thành một note `NN-YYYY-MM-DD-<chu-de>.md` với `id: CL-NN`, theo quy ước trong index của folder: câu hỏi và câu trả lời giữ **nguyên văn**, tách riêng phần "Cách hiểu đã chốt" và "Tác động". Cập nhật bảng trong `clarifications/00-index.md`.
+5. Khi một clarification làm thay đổi cách hiểu yêu cầu: cập nhật tài liệu bị ảnh hưởng (`technical-documents/`, `design-rationales/`, plan trong `sandbox/`) cùng đợt và đổi trạng thái note sang 🔁 Đã áp dụng.
+6. Không tự ghi câu trả lời của giảng viên khi chưa có bằng chứng từ người dùng.
+
 ## 4. Quy trình cập nhật và lưu vết
 
 1. Với yêu cầu/ý định thay đổi kỹ thuật, tạo hoặc cập nhật rationale trong `design-rationales/`; ghi bối cảnh, quyết định/đề xuất, lựa chọn thay thế, trade-offs, tác động quality attributes và trạng thái phê duyệt.
 2. Cập nhật các tài liệu liên quan trong `technical-documents/` cùng đợt với thay đổi code/thiết kế. Ghi rõ nguồn yêu cầu và liên kết rationale; không khẳng định điều chưa được xác minh.
-3. Với planning hoặc giao việc, ghi kế hoạch trong `sandbox/planning/`; khi chuyển công việc/tạo rationale cần handoff trong `sandbox/handoffs/` với link tới tài liệu liên quan.
+3. Với planning hoặc giao việc, ghi kế hoạch trong `sandbox/planning/`; khi chuyển công việc/tạo rationale cần handoff trong `sandbox/handoffs/` với link tới tài liệu liên quan. Mọi plan/handoff phải có folder mang mã định danh và dòng tương ứng trong `sandbox/status-tracking.md` (§3c).
 4. Trước khi deploy, cập nhật variable registry trong `technical-documents/devops/`; không đặt secret thật trong tài liệu, source code hoặc repository.
 5. Đối chiếu mọi thiết kế/triển khai với yêu cầu chính thức và rubric; ưu tiên phương án có bằng chứng cho functional requirements, architecture requirements, trade-offs, teamwork và khả năng giải trình trong presentation.
 
@@ -113,4 +141,6 @@ Mọi thư mục dùng để chứa tài liệu Markdown phải có `00-index.md
 - [[technical-documents/devops/00-index|DevOps Documentation]]
 - [[c4-rules/00-index|C4 Rules]]
 - [[communications-chanel/00-index|Communications Channel]]
+- [[assignment-requirements/clarifications/00-index|Clarifications]]
+- [[sandbox/status-tracking|Sandbox Status Tracking]]
 - [[templates/01-meeting-minutes/01-meeting-minutes-template|Meeting Minutes Template]]

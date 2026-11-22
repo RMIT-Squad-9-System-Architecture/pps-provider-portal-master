@@ -7,13 +7,13 @@ aliases: [Milestone 2 Planning]
 > [!abstract] Phạm vi
 > Kế hoạch thực hiện Milestone 2 theo yêu cầu assessment chính thức.
 
-**Điều hướng:** ⬆ [[sandbox/planning/00-index|Planning]]
+**Điều hướng:** ⬆ [[sandbox/planning/00-index|Planning]] · [[sandbox/status-tracking|Status Tracking]]
 
 ## 📚 Danh sách
 
 Chưa có kế hoạch nào được ghi nhận.
 
-| # | Tài liệu | Nội dung |
+| ID | Folder plan | Nội dung |
 |---|---|---|
 
 ## 🔗 Liên kết kiến thức

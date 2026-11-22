@@ -74,7 +74,7 @@ status: approved
 |---|---|
 | Phê duyệt | Người dùng duyệt ngày 2026-11-21 |
 | Thông báo cho cả team PP / squad | Chưa có bằng chứng — nên đưa vào stand-up kế tiếp |
-| Kiểm tra lại thiết kế hiện có theo mức Ultimo | Chưa làm — xem [[sandbox/handoffs/handoffs-milestone-1/02-ultimo-target-tier-handoff\|handoff]] |
+| Kiểm tra lại thiết kế hiện có theo mức Ultimo | Chưa làm — xem [[sandbox/handoffs/handoffs-milestone-1/ho-m1-02-ultimo-target-tier/02-ultimo-target-tier-handoff\|handoff]] |
 
 ## 🔗 Liên kết kiến thức
 - [[AGENTS|Project Rules — §3b]]

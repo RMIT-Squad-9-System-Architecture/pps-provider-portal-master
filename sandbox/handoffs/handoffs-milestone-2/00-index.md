@@ -7,13 +7,13 @@ aliases: [Milestone 2 Handoffs]
 > [!abstract] Phạm vi
 > Bàn giao công việc Milestone 2, kèm liên kết tới planning, rationale và tài liệu kỹ thuật liên quan.
 
-**Điều hướng:** ⬆ [[sandbox/handoffs/00-index|Handoffs]]
+**Điều hướng:** ⬆ [[sandbox/handoffs/00-index|Handoffs]] · [[sandbox/status-tracking|Status Tracking]]
 
 ## 📚 Danh sách
 
 Chưa có handoff nào được ghi nhận.
 
-| # | Tài liệu | Nội dung |
+| ID | Folder handoff | Nội dung |
 |---|---|---|
 
 ## 🔗 Liên kết kiến thức

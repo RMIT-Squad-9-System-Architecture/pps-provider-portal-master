@@ -1,4 +1,5 @@
 ---
+id: HO-M1-02
 tags: [handoff, milestone-1, ultimo, architecture, pps]
 aliases: [Handoff Ultimo Target Tier]
 ---
@@ -7,7 +8,7 @@ aliases: [Handoff Ultimo Target Tier]
 > [!abstract] Tóm tắt
 > Từ 2026-11-21, mọi thiết kế và triển khai PP mặc định nhắm cấp Ultimo (AGENTS.md §3b). Handoff này liệt kê việc cần làm để các tài liệu và thiết kế hiện có khớp với quyết định đó.
 
-**Điều hướng:** ⬆ [[sandbox/handoffs/handoffs-milestone-1/00-index|Milestone 1 Handoffs]] · [[design-rationales/architecture-design-rationales/01-ultimo-target-tier-rationale|Rationale]]
+**Điều hướng:** ⬆ [[sandbox/handoffs/handoffs-milestone-1/ho-m1-02-ultimo-target-tier/00-index|Folder Handoff]] · [[sandbox/handoffs/handoffs-milestone-1/00-index|Milestone 1 Handoffs]] · [[sandbox/status-tracking|Status Tracking]] · [[design-rationales/architecture-design-rationales/01-ultimo-target-tier-rationale|Rationale]]
 
 ## Đã làm
 
@@ -27,4 +28,4 @@ aliases: [Handoff Ultimo Target Tier]
 
 ## 🔗 Liên kết kiến thức
 - [[design-rationales/architecture-design-rationales/01-ultimo-target-tier-rationale|Ultimo Target Tier Rationale]]
-- [[sandbox/handoffs/handoffs-milestone-1/01-api-contract-pp-side-handoff|Handoff API Contract PP Side]]
+- [[sandbox/handoffs/handoffs-milestone-1/ho-m1-01-api-contract-pp-side/01-api-contract-pp-side-handoff|Handoff API Contract PP Side]]
