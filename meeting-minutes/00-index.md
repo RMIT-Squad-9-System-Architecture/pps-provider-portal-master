@@ -11,10 +11,11 @@ aliases: [Meeting Minutes]
 
 ## 📚 Danh sách
 
-Chưa có biên bản họp được lưu.
+Biên bản được chia theo folder từng sprint `sprint-N-DD-MM-YYYY/` (ngày bắt đầu sprint); mỗi folder có `00-index.md` riêng.
 
-| # | Tài liệu | Nội dung |
+| # | Sprint | Nội dung |
 |---|---|---|
+| 1 | [[pps-provider-portal-master/meeting-minutes/sprint-1-22-11-2026/00-index\|Sprint 1 — 22/11/2026]] | Sprint Planning 2026-11-22: chốt lịch họp theo sprint, brief repo, ambiguity requirement, hosting/VPS, Kubernetes; 5 action item tuần tới |
 
 ## 🔗 Liên kết kiến thức
 - [[group-contract/00-index|Group Contract]]
