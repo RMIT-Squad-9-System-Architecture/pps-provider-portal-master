@@ -33,6 +33,7 @@ created: 2026-11-24
 | Requirement nguồn | [[assignment-requirements/vi/03-provider-portal-srs-vi\|PP SRS]], [[assignment-requirements/vi/01-common-requirements-vi\|Common Requirements]] §2, §5 → §7, [[assignment-requirements/milestone-1/01-milestone-1-overview\|Rubric M1]] |
 | Clarifications | Chưa có `CL-NN` ([[assignment-requirements/clarifications/00-index\|Clarifications]]) |
 | Forum đang hiệu lực | [[assignment-requirements/forum-qna/discussion-01/03-interpretation\|Forum D01]] (ERD một ký hiệu, boundary theo service, gộp CP + PP) · [[assignment-requirements/forum-qna/discussion-02/03-interpretation\|Forum D02]] (PP publish phòng lên PMS, quốc gia = nơi chỗ ở tọa lạc, Máy 4 dùng chung) |
+| Địa lý (S1-02) | Đề xuất **Đông Nam Á, Việt Nam + Thái Lan**; `cityCode` = đơn vị hành chính cấp 1; shard `vn`, `th`; Strategy `CountryAddressPolicy` theo quốc gia - [[design-rationales/geography-design-rationales/01-country-selection-rationale\|Geo Rationale G1-G8]] · [[design-rationales/geography-design-rationales/03-administrative-division-model\|Geo Model]] (chờ team + CP duyệt) |
 | Quy tắc C4 | Excalidraw theo [[c4-rules/00-index\|C4 Rules]]; chạy check L1, L2 và quy tắc multi-instance MI-1 → MI-9 (AGENTS §3a) |
 | Liên quan | [[sandbox/handoffs/handoffs-milestone-1/ho-m1-01-api-contract-pp-side/00-index\|HO-M1-01]] (API contract PP side) · [[sandbox/handoffs/handoffs-milestone-1/ho-m1-02-ultimo-target-tier/00-index\|HO-M1-02]] (Ultimo target tier) |
 

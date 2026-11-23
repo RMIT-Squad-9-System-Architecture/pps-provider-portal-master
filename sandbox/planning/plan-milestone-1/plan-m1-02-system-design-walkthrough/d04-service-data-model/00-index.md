@@ -21,6 +21,8 @@ Chưa có note walkthrough nào; thêm note khi bắt đầu walkthrough D04.
 |---|---|---|
 
 ## 🔗 Liên kết kiến thức
+- [[design-rationales/geography-design-rationales/03-administrative-division-model#2. Mô hình dữ liệu đề xuất|Geo Model §2]] - đầu vào S1-02: `Country`, `City`, `BranchAddress`, `country_shard_map` (VN + TH)
+- [[design-rationales/geography-design-rationales/01-country-selection-rationale|Country Selection Rationale]] (S1-02)
 - [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/01-overview|PLAN-M1-02 Overview]]
 - [[assignment-requirements/vi/03-provider-portal-srs-vi|PP SRS (VI)]]
 - [[assignment-requirements/forum-qna/discussion-01/03-interpretation|Forum D01 Interpretation]]

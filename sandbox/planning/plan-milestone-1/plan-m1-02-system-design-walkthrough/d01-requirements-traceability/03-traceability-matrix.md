@@ -64,7 +64,7 @@ Quy tắc cập nhật:
 |---|---|---|
 | IAM | `ProviderAccount` (email, phone, phoneCountryCode, countryOfResidence, companyName, address, passwordHash nullable, accountType LOCAL/SSO, status, shardKey) · `ActivationToken` · `SsoIdentity` (provider, subject) · `LoginAttempt` / `AccountLock` · `RefreshToken` · `AccountDirectory` (email/phone → shard, bền vững) | Redis: `revoked-jwe` (instance riêng, PP-LOGIN-M04), `email→shard` cache (PP-LOGIN-U04) |
 | PRF | `ProviderProfile` (providerType, displayName, contact, logoUrl) · `PmsSubscriptionView` (bản đọc trạng thái gói) | Có thể gộp với IAM - xem G03 |
-| CAT | `Branch` (address, cityCode, countryCode) · `RoomListing` (branchId, name, roomType, quantity, pricePerNight, capacity) · `RoomImage` · `Amenity` (enum cố định) · `RoomAmenity` · `ArchivedRoomListing` (bảng riêng) · `DiscountPackage` · `RoomDiscountPolicy` | Kho ảnh dùng chung với logo (G07) |
+| CAT | `Branch` (`BranchAddress`: countryCode, cityCode, subdivisionName, subdivisionLevel2Name, addressLine, postalCode - [[design-rationales/geography-design-rationales/03-administrative-division-model\|Geo Model]]) · `Country`, `City` (tham chiếu) · `RoomListing` (branchId, name, roomType, quantity, pricePerNight, capacity) · `RoomImage` · `Amenity` (enum cố định) · `RoomAmenity` · `ArchivedRoomListing` (bảng riêng) · `DiscountPackage` · `RoomDiscountPolicy` | Kho ảnh dùng chung với logo (G07) |
 | SRH | `ProviderSearchDocument` (FTS: tên provider, providerType, city, roomType, tiện nghi) · `RatingSummarySnapshot` | Read model nạp từ CAT qua Kafka; shard theo country (API contract D2) |
 | RES | `Reservation` (providerId, branchId, listingId, quantity, adults, children, stayDates, status, cpOrderRef, createdAt) · `ReservationGuest` / `ReservationMember` · `AppliedDiscountSnapshot` · `WorkflowArchive` (cờ/bảng cho PP-ROOM-M02) · `OutboxMessage` | Primary Resource, shard (BE-M07) |
 | PAY | `EscrowTransaction` (authorizeRef, captureRef, status HELD/RELEASED/REFUNDING/REFUNDED/FAILED) · `PaymentOperation` (loại thao tác, ref, kết quả, failureReason) · `PmsSubscriptionPayment` | Tham chiếu payment gateway sandbox |
@@ -109,7 +109,7 @@ Cột "Phủ" hiện tất cả ⚪ (mới đề xuất) vì chưa có design n�
 
 | ID | Hiệu lực | Service | Entity / kho | Kênh | Sơ đồ | Phủ |
 |---|---|---|---|---|---|---|
-| PP-ROOM-S01 | ✅ | CAT | `Branch` (cityCode, countryCode) | REST qua GW | D04, D11 | ⚪ |
+| PP-ROOM-S01 | ✅ | CAT | `Branch` (cityCode, countryCode; `CountryPolicyRegistry` từ chối nước ngoài VN/TH) | REST qua GW | D04, D11 | ⚪ |
 | PP-ROOM-S02 | ✅ | CAT | `RoomListing` | REST qua GW | D04, D11 | ⚪ |
 | PP-ROOM-S03 | ✅ | CAT | `RoomListing` | REST qua GW | D04, D11 | ⚪ |
 | PP-ROOM-S04 | ✅ | CAT | `ArchivedRoomListing` | REST + Kafka (báo SRH/PMS gỡ) | D04, D11 | ⚪ |
@@ -123,7 +123,7 @@ Cột "Phủ" hiện tất cả ⚪ (mới đề xuất) vì chưa có design n�
 | PP-SEARCH-S03 | ✅ | SRH | `RoomListing` (read model) | Kafka (CP) | D11 | ⚪ |
 | PP-SEARCH-M01 | ✅ | SRH | FTS index | Kafka (CP) | D05, D11 | ⚪ |
 | PP-SEARCH-M02 | ✅ | SRH | (keyset cursor) | Kafka (CP) | D06 | ⚪ |
-| PP-SEARCH-U01 | ✅ | SRH | shard theo country | - | D05, D14 | ⚪ |
+| PP-SEARCH-U01 | ✅ | SRH | shard theo country (`vn`, `th` - S1-02) | - | D05, D14 | ⚪ |
 | PP-SEARCH-U02 | ✅ | SRH | - | Kafka request/response + correlation | D06, D08, D11 | ⚪ |
 | PP-DISCOUNT-S01 | ✅ | CAT | `DiscountPackage`, `RoomDiscountPolicy` | REST qua GW | D04, D11 | ⚪ |
 | PP-DISCOUNT-S02 | ✅ | CAT + RES | `AppliedDiscountSnapshot` | Kafka (CP gửi membership) | D04, D10 | ⚠ G06 |

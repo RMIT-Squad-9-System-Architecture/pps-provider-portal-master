@@ -85,8 +85,8 @@ flowchart TB
 | D01 | Requirement baseline & traceability | - | - | Tự sinh A01 → A13, G01 → G10 | ⏳ Q-01 → Q-04 (email S1-01) | S1-22 | 🟡 In Progress |
 | D02 | System Context | D01 | - | ✅ A13 (một role `PROVIDER`, đóng Q5) · G02 (chốt email service, SSO provider, payment sandbox) | ⏳ Tên payment sandbox (S1-14) | S1-06 | 🟡 In Progress |
 | D03 | Service decomposition | D01, D02 | - | G03 (gộp IAM + PRF?) · G04 (EVT lấy top 2 từ SRH) · G05 (owner thanh toán gói PMS) · A11 (PP-ROOM-M02 thuộc Reservation) | - | S1-06 | 🟡 In Progress |
-| D04 | Data model per service | D03 | - | A05 (enum 7 tiện nghi) · A06 (`providerType` vs `roomType`) · A07 (`countryOfResidence`) · ✅ A13 · A11 (trạng thái archive quy trình) · G06 (snapshot giảm giá) · G08 (`AccountDirectory`) | ⏳ CP đồng ý ký hiệu ERD + enum (Forum D01, Q4) · API contract [[sandbox/handoffs/handoffs-milestone-1/ho-m1-01-api-contract-pp-side/00-index\|HO-M1-01]] | S1-17 → S1-19 | ⚪ Draft |
-| D05 | Data storage strategy | D04 | - | A10 (giữ shard + Redis, đóng Q1) · A03 (rating snapshot trong shard search) · G07 (kho ảnh) · G08, G09 (định tuyến email/phone → shard) | ⏳ Q-04 (BE-M07, BE-M08) | S1-06 | ⚪ Draft |
+| D04 | Data model per service | D03 | - | A05 (enum 7 tiện nghi) · A06 (`providerType` vs `roomType`) · A07 (`countryOfResidence`) · ✅ A13 · A11 (trạng thái archive quy trình) · G06 (snapshot giảm giá) · G08 (`AccountDirectory`) | ⏳ CP đồng ý ký hiệu ERD + enum (Forum D01, Q4) · S1-02: `Country`, `City`, `BranchAddress`, `country_shard_map` ([[design-rationales/geography-design-rationales/03-administrative-division-model\|Geo Model]] §2) · API contract [[sandbox/handoffs/handoffs-milestone-1/ho-m1-01-api-contract-pp-side/00-index\|HO-M1-01]] | S1-17 → S1-19 | ⚪ Draft |
+| D05 | Data storage strategy | D04 | - | A10 (giữ shard + Redis, đóng Q1) · A03 (rating snapshot trong shard search) · G07 (kho ảnh) · G08, G09 (định tuyến email/phone → shard) | ⏳ Q-04 (BE-M07, BE-M08) · S1-02: 2 shard `vn`, `th`; account theo `country_shard_map` ([[design-rationales/geography-design-rationales/03-administrative-division-model\|Geo Model]] §5) | S1-06 | ⚪ Draft |
 | D06 | Messaging & integration | D03 | - | A02 (gộp PP-ROOM-U02 với PP-SEARCH-U02, đóng Q2) · A04 (gói PMS) · A09 (escrow) · ✅ A12 (CP → PP booking qua Kafka) · G04 | ⏳ Q-01, Q-03 · ⏳ Q3 PMS lưu bản sao hay forward (PMS contract S1-16, S2-11) | S1-06, S1-15, S1-16, S2-11 | ⚪ Draft |
 | D07 | Edge, security & resilience | D03 | - | A08 (thu hồi mọi JWE kể cả sau SSO) · ✅ A12 (hai cơ chế failover: Gateway + consumer group) | ⏳ Q-02 | S1-20 | ⚪ Draft |
 | D08 | BE container | D05, D06, D07 | - | Kiểm tra lại ma trận ngược D01 §6 cho cột D08 | C4 rules L2, MI-1 → MI-9 | S1-20, S2-09 | ⚪ Draft |
@@ -150,6 +150,7 @@ Phát hiện khi rà soát ngày 2026-11-24. Đây là **đề xuất sửa**, c
 | G03, G04, G05 | D03 → toàn bộ phía sau | Chốt trong walkthrough D03 trước tiên | D03 |
 | PMS lưu bản sao hay forward (Q3) | D06, D11 | Chốt trong PMS contract với squad partner | S1-16, S2-11 |
 | Ký hiệu ERD + enum với CP | D04, D16 | Thống nhất với team CP | S1-14, S1-15 |
+| Danh sách city + `country_shard_map` chưa chốt với CP; sub-region squad đối tác PMS chưa biết | D04, D05, D11 | Gửi đề xuất VN + TH ([[design-rationales/geography-design-rationales/01-country-selection-rationale\|Geo Rationale G1-G8]]) cho CP và hỏi squad đối tác | S1-02, S1-14 |
 | D14 chưa có task | D14, D17 | Bổ sung task (F02) | PLAN-M1-01 |
 
 ## 🔗 Liên kết kiến thức

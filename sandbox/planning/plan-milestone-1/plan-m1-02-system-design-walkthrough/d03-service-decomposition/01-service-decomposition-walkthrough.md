@@ -100,7 +100,7 @@ Mỗi dữ liệu có **một** service sở hữu authoritative; service khác 
 | R1-A. **Một Account Service** (gộp IAM + PRF) | PP-PROFILE-U02 "di chuyển toàn bộ bản ghi tài khoản" khi đổi shard key nằm trong **một** service, một DB → migrate bằng transaction cục bộ + `AccountDirectory` cập nhật cùng lúc; login và hồ sơ cùng đọc một shard | Service lớn nhất cụm A; scale login thì scale cả hồ sơ |
 | R1-B. Hai service IAM và Provider Profile | Mỗi service nhỏ; hồ sơ lỗi không ảnh hưởng login | Đổi quốc gia cư trú phải chuyển bản ghi ở **hai** DB → saga, trong lúc chuyển login có thể tìm sai shard (vi phạm PP-LOGIN-U03) |
 
-**Đề xuất: R1-A.** Shard key đề xuất là `countryOfResidence` (trường sửa được ở PP-PROFILE-S01) để demo được việc chuyển shard; CP cũng chọn cách này cho account (CP B8). Bảng `AccountDirectory` (email, phone → shard) giải G08, G09; chi tiết ở D05.
+**Đề xuất: R1-A.** Shard key đề xuất là `countryOfResidence` (trường sửa được ở PP-PROFILE-S01) để demo được việc chuyển shard; CP cũng chọn cách này cho account (CP B8). Bảng `AccountDirectory` (email, phone → shard) giải G08, G09; chi tiết ở D05. Vì quốc gia cư trú là mọi nước (PP-REG-S04) mà chỉ có 2 shard, `countryOfResidence` đi qua bảng ánh xạ cố định `country_shard_map` (VN → `vn`, TH → `th`, nước khác → shard ghi trong bảng) theo [[design-rationales/geography-design-rationales/01-country-selection-rationale\|Geo Rationale G1-G8]] G8.
 
 ### R2 - G04: Event Notification lấy top 2 provider từ đâu
 
@@ -170,9 +170,9 @@ Booking DB shard theo country của branch, nhưng PP-API-09 (`GET /bookings/{bo
 |---|---|
 | `cityCode` (tìm phòng, sự kiện) | Đúng 1 shard: tiền tố quốc gia của `cityCode` (contract) |
 | `providerId` | Các shard trong map `provider:{providerId}:shards` (Search Cache), miss thì đọc bảng provider directory |
-| Chỉ từ khóa tên provider, không city | Shard của **mọi quốc gia mà squad phục vụ** (2 shard, truy vấn song song) |
+| Chỉ từ khóa tên provider, không city | Shard của **mọi quốc gia mà squad phục vụ** (2 shard `vn`, `th` theo đề xuất S1-02, truy vấn song song) |
 
-Dòng cuối không vi phạm PP-SEARCH-U01: yêu cầu là tránh shard **không liên quan tới tiêu chí**; khi tiêu chí không giới hạn quốc gia thì cả hai shard đều liên quan. Fan-out bị chặn ở số quốc gia của sub-region (2), không tăng theo số provider. Màn hình tìm kiếm của CP luôn gửi city cho tìm phòng, nên trường hợp fan-out chỉ xảy ra với tìm provider theo tên.
+Dòng cuối không vi phạm PP-SEARCH-U01: yêu cầu là tránh shard **không liên quan tới tiêu chí**; khi tiêu chí không giới hạn quốc gia thì cả hai shard đều liên quan. Fan-out bị chặn ở số quốc gia squad phục vụ (2), không tăng theo số provider. Màn hình tìm kiếm của CP luôn gửi city cho tìm phòng, nên trường hợp fan-out chỉ xảy ra với tìm provider theo tên.
 
 ### R12 - Redis cache cho search (BE-M08)
 
@@ -272,7 +272,7 @@ Mọi consumer `pp.*` và `rs.*` thử lại 3 lần rồi chuyển message sang
 |---|---|
 | D01 | Đổi cột Service trong ma trận: IAM + PRF → `Account`; RES → `Booking`; G03, G04, G05, A11 chuyển sang "có hướng xử lý" sau khi team duyệt |
 | D04 | ERD chia 8 boundary theo §3; bản sao đọc ở §4 vẽ nét đứt "reference by ID" (thống nhất với CP, K39) |
-| D05 | Shard key: Account theo `countryOfResidence`; Catalogue, Booking, Search theo country của branch (contract); `AccountDirectory`, `BookingDirectory` (R10); hai bucket R2 (R9); hot standby cho Booking DB hay không (R13) |
+| D05 | Shard key: Account theo `countryOfResidence` qua `country_shard_map`; Catalogue, Booking, Search theo country của branch (contract), 2 shard `vn`, `th` ([[design-rationales/geography-design-rationales/03-administrative-division-model\|Geo Model]] §5); `AccountDirectory`, `BookingDirectory` (R10); hai bucket R2 (R9); hot standby cho Booking DB hay không (R13) |
 | D06 | Chốt tên và payload `pp.*` ở §6; partition, DLQ, retry |
 | D07 | Route Gateway ở §3; R7 revocation; circuit breaker cho Account; rate limit REST theo partner key, user, IP login và quota Kafka cho principal CP (xem D02 §5.3); quyền bucket R2 theo service |
 | D08 | Dựng BE container chính thức từ hai view này thành **đúng một** sơ đồ (ARCH-D01). Cách gộp để vẫn đọc được: (1) giữ hàng service ở giữa với cùng thứ tự cột; (2) DB và cache đặt ngay trên service sở hữu như View 2; (3) Gateway ở trên cùng bên trái, các mũi tên route đi vào **cạnh trái** của từng service theo một làn ngang riêng; (4) Discovery Service đặt cuối hàng service bên phải, mũi tên đăng ký gom thành một làn ngang dưới hàng service; (5) Kafka là trục ngang dưới cùng như View 2; (6) hệ thống ngoài: Google, Email, R2 bên trái, PayPal, CP, PMS bên phải. Chấp nhận một số giao cắt giữa làn đăng ký và mũi tên Kafka (đồ thị K3,3 không vẽ phẳng được), nhưng không mũi tên nào cắt qua box. Thêm shard cylinder nếu D05 chốt vẽ mỗi shard |

@@ -134,7 +134,7 @@ Cột "Tóm tắt" là tóm tắt ngắn để tra cứu; nội dung đầy đ�
 
 | ID | Cấp | Tóm tắt | Hiệu lực | Ghi chú thiết kế |
 |---|---|---|---|---|
-| PP-ROOM-S01 | S | Nhiều branch; city + country của branch **thuộc tiểu vùng** của squad | ✅ | Danh sách city của squad chốt với CP (S1-14); ≥ 2 quốc gia (Forum D02 §1a) |
+| PP-ROOM-S01 | S | Nhiều branch; city + country của branch **thuộc tiểu vùng** của squad | ✅ | Danh sách city của squad chốt với CP (S1-14); ≥ 2 quốc gia (Forum D02 §1a). Đề xuất S1-02: **VN + TH**, city = đơn vị cấp 1 ([[design-rationales/geography-design-rationales/01-country-selection-rationale\|Geo Rationale G1-G8]]) |
 | PP-ROOM-S02 | S | Listing phòng cho một branch; mỗi listing = một loại phòng + số lượng | ✅ | |
 | PP-ROOM-S03 | S | Liệt kê, xem, sửa phòng và tình trạng trống | ✅ | |
 | PP-ROOM-S04 | S | Xóa = chuyển bản ghi sang **bảng archive riêng**; giữ ID và tham chiếu; loại khỏi truy vấn active | ✅ | Entity archive riêng là yêu cầu data model, không phải cờ `deleted` |

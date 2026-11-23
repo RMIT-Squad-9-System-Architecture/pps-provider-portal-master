@@ -45,7 +45,14 @@ flowchart LR
     style D fill:#e9f7ef,stroke:#27ae60,color:#1a1a1a
 ```
 
+## 📥 Đầu vào thiết kế từ task khác
+
+| Task | Tài liệu | Dùng cho design |
+|---|---|---|
+| S1-02 Chọn quốc gia | [[design-rationales/geography-design-rationales/00-index\|Geography Design Rationales]] (đề xuất **Đông Nam Á, VN + TH**, chờ duyệt) | D04 (`Country`, `City`, `BranchAddress`) · D05 (shard `vn`, `th`, `country_shard_map`) · D11, D12 (`CountryAddressPolicy`) · D14 (luồng branch, đổi cư trú) · D16 (danh sách `cityCode`) |
+
 ## 🔗 Liên kết kiến thức
+- [[design-rationales/geography-design-rationales/00-index|Geography Design Rationales]] - S1-02 quốc gia, city, shard
 - [[sandbox/status-tracking|Sandbox Status Tracking]]
 - [[sandbox/planning/plan-milestone-1/plan-m1-01-sprint-1-2-task-breakdown/00-index|PLAN-M1-01 - Sprint 1 & 2 Task Breakdown]]
 - [[sandbox/handoffs/handoffs-milestone-1/ho-m1-01-api-contract-pp-side/00-index|HO-M1-01 - API Contract PP Side]]
