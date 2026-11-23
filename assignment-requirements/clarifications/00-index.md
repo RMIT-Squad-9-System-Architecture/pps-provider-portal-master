@@ -30,6 +30,7 @@ Chưa có lượt làm rõ nào được ghi nhận.
 - Không lưu thông tin cá nhân hay tin nhắn riêng tư không liên quan đến yêu cầu.
 
 ## 🔗 Liên kết kiến thức
+- [[assignment-requirements/forum-qna/00-index|Forum Q&A]] — thread forum với giảng viên, cùng mức ưu tiên với Clarifications
 - [[assignment-requirements/milestone-1/01-milestone-1-overview|Milestone 1 Overview and Rubric]]
 - [[assignment-requirements/vi/03-provider-portal-srs-vi#Các điểm bất thường trong bản gốc|PP SRS — điểm bất thường]]
 - [[communications-chanel/00-index|Communications Channel]]

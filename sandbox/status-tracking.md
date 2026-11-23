@@ -13,6 +13,7 @@ aliases: [Status Tracking, Sandbox Status Tracking, Plan and Handoff Tracker]
 
 | ID | Loại | Tiêu đề | Milestone | Owner | Trạng thái | Liên kết liên quan | Cập nhật | Ghi chú |
 |---|---|---|---|---|---|---|---|---|
+| PLAN-M1-01 | Plan | [[sandbox/planning/plan-milestone-1/plan-m1-01-sprint-1-2-task-breakdown/00-index\|Sprint 1 & 2 Task Breakdown]] | M1 | [CẦN ĐIỀN] | ⚪ Draft | [[meeting-minutes/sprint-1-22-11-2026/01-2026-11-22-sprint-planning\|Sprint 1 Planning]] · HO-M1-01 · HO-M1-02 | 2026-11-23 | Phân công đề xuất cho 3 thành viên; 66 issue đã log lên GitHub Project 2026-11-23 (#5-#70; S1 → Sprint Backlog, S2 → Product Backlog); chờ team xác nhận phân công |
 | HO-M1-01 | Handoff | [[sandbox/handoffs/handoffs-milestone-1/ho-m1-01-api-contract-pp-side/00-index\|API Contract PP Side]] | M1 | [CẦN ĐIỀN] | 🟡 In Progress | [[design-rationales/integration-design-rationales/01-api-contract-pp-side-rationale\|Rationale]] | 2026-11-22 | Contract đã merge (PR #1, 2026-11-20); còn bằng chứng review TW-M02, task board, chốt city/payment gateway, C4 container |
 | HO-M1-02 | Handoff | [[sandbox/handoffs/handoffs-milestone-1/ho-m1-02-ultimo-target-tier/00-index\|Ultimo Target Tier]] | M1 | [CẦN ĐIỀN] | 🟡 In Progress | [[design-rationales/architecture-design-rationales/01-ultimo-target-tier-rationale\|Rationale]] | 2026-11-22 | Quyết định Ultimo 2026-11-21 đã ghi; còn rà C4, data model, API contract và ước lượng M2 |
 

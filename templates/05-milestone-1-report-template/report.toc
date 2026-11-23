@@ -1,0 +1,60 @@
+\contentsline {section}{Declaration of Originality and Authorship}{1}{section*.1}%
+\contentsline {section}{\numberline {1}Interpretation of the Problem}{6}{section.1}%
+\contentsline {subsection}{\numberline {1.1}Grade Target and Scope}{6}{subsection.1.1}%
+\contentsline {subsection}{\numberline {1.2}Site Selection Rationale}{6}{subsection.1.2}%
+\contentsline {subsection}{\numberline {1.3}Deviations from the Brief, and Rationale}{8}{subsection.1.3}%
+\contentsline {section}{\numberline {2}Assumptions and Justification}{8}{section.2}%
+\contentsline {section}{\numberline {3}System Overview}{9}{section.3}%
+\contentsline {subsection}{\numberline {3.1}Context Diagram}{9}{subsection.3.1}%
+\contentsline {subsection}{\numberline {3.2}Level-1 DFD}{10}{subsection.3.2}%
+\contentsline {subsection}{\numberline {3.3}Network Layout and Geometry}{11}{subsection.3.3}%
+\contentsline {subsection}{\numberline {3.4}Detailed Intersection Layout (Lights and Sensors)}{11}{subsection.3.4}%
+\contentsline {subsection}{\numberline {3.5}Data Model (Graph Abstraction)}{13}{subsection.3.5}%
+\contentsline {section}{\numberline {4}Use Cases}{14}{section.4}%
+\contentsline {section}{\numberline {5}Deployment: Node Topology}{15}{section.5}%
+\contentsline {section}{\numberline {6}Task Architecture (COMET)}{16}{section.6}%
+\contentsline {subsection}{\numberline {6.1}Task Separation}{16}{subsection.6.1}%
+\contentsline {subsection}{\numberline {6.2}Grouping and Minimisation}{16}{subsection.6.2}%
+\contentsline {subsection}{\numberline {6.3}Task Architecture Diagram}{17}{subsection.6.3}%
+\contentsline {paragraph}{Design Rationale - Fairness (N5/N6 grouping).}{17}{section*.25}%
+\contentsline {section}{\numberline {7}IPC and Message Overview}{17}{section.7}%
+\contentsline {section}{\numberline {8}State Charts}{18}{section.8}%
+\contentsline {subsection}{\numberline {8.1}Normal Intersection}{18}{subsection.8.1}%
+\contentsline {paragraph}{Generality (N2).}{19}{section*.28}%
+\contentsline {subsection}{\numberline {8.2}Railway Pre-emption}{19}{subsection.8.2}%
+\contentsline {paragraph}{Design Rationale N1.}{19}{section*.30}%
+\contentsline {subsection}{\numberline {8.3}Railway Gate State Machine}{19}{subsection.8.3}%
+\contentsline {subsection}{\numberline {8.4}Control Priority}{20}{subsection.8.4}%
+\contentsline {subsection}{\numberline {8.5}State Composition and Enum Linking}{20}{subsection.8.5}%
+\contentsline {section}{\numberline {9}Design Mathematics}{21}{section.9}%
+\contentsline {subsection}{\numberline {9.1}Pedestrian Phase Time}{21}{subsection.9.1}%
+\contentsline {subsection}{\numberline {9.2}Train Sensor Distance}{21}{subsection.9.2}%
+\contentsline {subsection}{\numberline {9.3}Drain + Hold Budget (Anti-Livelock)}{21}{subsection.9.3}%
+\contentsline {subsection}{\numberline {9.4}Anti-Livelock Bound}{21}{subsection.9.4}%
+\contentsline {subsection}{\numberline {9.5}Green-Wave Offset}{22}{subsection.9.5}%
+\contentsline {subsection}{\numberline {9.6}Phase Demand Allocation}{22}{subsection.9.6}%
+\contentsline {subsection}{\numberline {9.7}Conflict Invariant}{22}{subsection.9.7}%
+\contentsline {subsection}{\numberline {9.8}Queue Occupancy and Spillback}{22}{subsection.9.8}%
+\contentsline {subsection}{\numberline {9.9}Adaptive Gating Control Law}{23}{subsection.9.9}%
+\contentsline {subsection}{\numberline {9.10}Minimum Effective Green}{23}{subsection.9.10}%
+\contentsline {section}{\numberline {10}Fault Tolerance (FL0-FL3)}{23}{section.10}%
+\contentsline {paragraph}{Publishable scope N6.}{23}{section*.37}%
+\contentsline {paragraph}{Scope N6.}{24}{section*.39}%
+\contentsline {subsection}{\numberline {10.1}Central Down (L1$\rightarrow $L1+)}{24}{subsection.10.1}%
+\contentsline {subsection}{\numberline {10.2}Local Crash (L2)}{25}{subsection.10.2}%
+\contentsline {subsection}{\numberline {10.3}Sensor Fail (L3) \& Lamp Fail}{26}{subsection.10.3}%
+\contentsline {paragraph}{Defense in Depth N4.}{26}{section*.42}%
+\contentsline {subsection}{\numberline {10.4}Tolerance Principles}{27}{subsection.10.4}%
+\contentsline {section}{\numberline {11}Timing and Coordination}{27}{section.11}%
+\contentsline {section}{\numberline {12}Adaptive Control on Queue Spillback (Advanced)}{27}{section.12}%
+\contentsline {subsection}{\numberline {12.1}Spillback Definition (System-Specific)}{27}{subsection.12.1}%
+\contentsline {subsection}{\numberline {12.2}Detection Method}{28}{subsection.12.2}%
+\contentsline {subsection}{\numberline {12.3}Adaptive Control Law}{28}{subsection.12.3}%
+\contentsline {paragraph}{Queue-Clear Design N5.}{28}{section*.44}%
+\contentsline {subsection}{\numberline {12.4}Literature Basis and Research Gap}{29}{subsection.12.4}%
+\contentsline {section}{\numberline {13}Demo and Verification}{29}{section.13}%
+\contentsline {subsection}{\numberline {13.1}Demonstration Scenarios}{29}{subsection.13.1}%
+\contentsline {subsection}{\numberline {13.2}Deployment Setup for Demo}{30}{subsection.13.2}%
+\contentsline {subsection}{\numberline {13.3}Fault Demo - Boom Gate Fail \& Car on Track (RS)}{30}{subsection.13.3}%
+\contentsline {section}{Pre-submission Checklist}{30}{section*.49}%
+\contentsline {section}{Appendix}{31}{section*.51}%

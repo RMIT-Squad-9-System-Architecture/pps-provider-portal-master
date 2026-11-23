@@ -1,0 +1,26 @@
+\contentsline {table}{\numberline {1}{\ignorespaces Baseline vs advanced scope.}}{6}{table.caption.6}%
+\contentsline {table}{\numberline {2}{\ignorespaces Deviations with rationale.}}{8}{table.caption.8}%
+\contentsline {table}{\numberline {3}{\ignorespaces A. Timing and coordination assumptions.}}{8}{table.caption.9}%
+\contentsline {table}{\numberline {4}{\ignorespaces B. Railway and C. fault-tolerance assumptions.}}{9}{table.caption.10}%
+\contentsline {table}{\numberline {5}{\ignorespaces G. Geometry and F. turning/phase assumptions.}}{9}{table.caption.11}%
+\contentsline {table}{\numberline {6}{\ignorespaces Data-model entities $\rightarrow $ algorithms.}}{14}{table.caption.18}%
+\contentsline {table}{\numberline {7}{\ignorespaces Use-case scenarios.}}{14}{table.caption.20}%
+\contentsline {table}{\numberline {8}{\ignorespaces Node topology (hostnames per QNET).}}{15}{table.caption.21}%
+\contentsline {table}{\numberline {9}{\ignorespaces Task set per local node (N1 example; 8 tasks = 6 io\_server + 2 ctrl\_server).}}{16}{table.caption.23}%
+\contentsline {table}{\numberline {10}{\ignorespaces Message overview (8 messages + pulses).}}{18}{table.caption.26}%
+\contentsline {table}{\numberline {11}{\ignorespaces Gate vs lights vs train (N1/N4 mapping).}}{20}{table.caption.32}%
+\contentsline {table}{\numberline {12}{\ignorespaces State composition (top overrides).}}{20}{table.caption.33}%
+\contentsline {table}{\numberline {13}{\ignorespaces Enum $\rightarrow $ FSM $\rightarrow $ assumption $\rightarrow $ message.}}{21}{table.caption.34}%
+\contentsline {table}{\numberline {14}{\ignorespaces Fault levels FL0-FL3 (Table 14).}}{23}{table.caption.36}%
+\contentsline {table}{\numberline {15}{\ignorespaces Spillback literature neo (AD1-AD5).}}{29}{table.caption.45}%
+\contentsline {table}{\numberline {16}{\ignorespaces Demo scenarios D1-D6 (all testable $\le $1 cycle).}}{29}{table.caption.46}%
+\contentsline {table}{\numberline {17}{\ignorespaces Fault injection D5-D6 (P1.8/P1.9).}}{30}{table.caption.48}%
+\contentsline {table}{\numberline {18}{\ignorespaces Rubric coverage checklist.}}{31}{table.caption.50}%
+\contentsline {table}{\numberline {19}{\ignorespaces Roads and links (site).}}{32}{table.caption.56}%
+\contentsline {table}{\numberline {20}{\ignorespaces Approach legs AL1-AL10 (queue capacity).}}{32}{table.caption.57}%
+\contentsline {table}{\numberline {21}{\ignorespaces Complete movement table M1-M69 (self-contained).}}{33}{table.caption.59}%
+\contentsline {table}{\numberline {22}{\ignorespaces Pedestrian crossings (4 per I).}}{33}{table.caption.61}%
+\contentsline {table}{\numberline {23}{\ignorespaces Railway crossings and sensors.}}{34}{table.caption.63}%
+\contentsline {table}{\numberline {24}{\ignorespaces Vehicle detectors VD1-VD8 and RS.}}{34}{table.caption.65}%
+\contentsline {table}{\numberline {25}{\ignorespaces Gate decomposition (AND/OR/TRIGGER).}}{35}{table.caption.70}%
+\contentsline {table}{\numberline {26}{\ignorespaces Generators and per-VM display.}}{35}{table.caption.73}%

@@ -1,0 +1,328 @@
+% =============================================================================
+%  EEET2582/ISYS3461 — Milestone 1 Team Report (Provider Portal)
+%  Skeleton copied from report.tex (3Knights-Branch-1 format reference):
+%  same preamble, title page, declaration, abstract, TOC/LOF/LOT, booktabs
+%  tables, figure + "Explanatory note" blocks, rubric checklist, appendix,
+%  thebibliography. Replace every [TO FILL: ...] before submission.
+%  Compile: xelatex m1-report-skeleton.tex (twice)
+% =============================================================================
+\documentclass[11pt,a4paper]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{newtxtext,newtxmath}
+\usepackage[top=22mm,bottom=22mm,left=20mm,right=20mm]{geometry}
+\usepackage{graphicx}
+\usepackage{tabularx}
+\usepackage{booktabs}
+\usepackage{caption}
+\usepackage{fancyhdr}
+\usepackage{enumitem}
+\usepackage{listings}
+\usepackage[hidelinks]{hyperref}
+\usepackage[table]{xcolor}
+\usepackage{setspace}
+\usepackage{float}
+\raggedbottom
+\graphicspath{{./media/}{./figures/}}
+\captionsetup{font=small,labelfont={bf,it},textfont=it}
+\setlist{nosep}
+\setlength{\parindent}{0pt}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\lstset{basicstyle=\ttfamily\small,breaklines=true,columns=fullflexible,keepspaces=true,frame=single,xleftmargin=4pt,xrightmargin=4pt}
+
+% ---------------- Project placeholders (edit once, used everywhere) ----------
+\newcommand{\coursecode}{EEET2582/ISYS3461}
+\newcommand{\coursename}{[TO FILL: course name]}
+\newcommand{\schoolname}{[TO FILL: school name]}
+\newcommand{\assessmentname}{Group Project - Milestone 1}
+\newcommand{\teamname}{[TO FILL: team name]}
+\newcommand{\squadname}{[TO FILL: squad]}
+\newcommand{\reporttitle}{Initial Architecture Design Report}
+\newcommand{\reportsubtitle}{RoomScanner -- Provider Portal Subsystem}
+\newcommand{\campus}{[TO FILL: campus]}
+\newcommand{\tofill}[1]{\textbf{[TO FILL: #1]}}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape \coursecode\ \coursename}
+\fancyhead[R]{\small\itshape \reporttitle}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\begin{document}
+\begin{titlepage}
+\thispagestyle{empty}
+\centering
+\vspace*{10mm}
+\includegraphics[width=6.2cm]{RMIT-Logo.png}\\[6mm]
+{\Large\bfseries RMIT University}\\[2mm]
+{\large \schoolname}\\[3mm]
+{\large \coursecode\ \coursename}\\[2mm]
+{\normalsize \assessmentname}\\[2mm]
+{\normalsize\bfseries Team: \teamname\ -- Squad: \squadname}
+
+\vspace{14mm}
+\rule{0.8\textwidth}{0.8pt}\\[6mm]
+{\LARGE\bfseries \reporttitle}\\[5mm]
+{\large \reportsubtitle}\\[4mm]
+{\normalsize Campus: \campus}
+
+\vspace{6mm}
+\rule{0.8\textwidth}{0.8pt}
+
+\vspace{16mm}
+\centering
+\begin{tabular}{ll}
+\toprule
+\textbf{Name} & \textbf{Student ID} \\
+\midrule
+\tofill{member 1} & \tofill{sXXXXXXX} \\
+\tofill{member 2} & \tofill{sXXXXXXX} \\
+\tofill{member 3} & \tofill{sXXXXXXX} \\
+\tofill{member 4} & \tofill{sXXXXXXX} \\
+\bottomrule
+\end{tabular}
+\vspace*{8mm}
+\end{titlepage}
+\newpage
+\section*{Declaration of Originality and Authorship}
+\addcontentsline{toc}{section}{Declaration of Originality and Authorship}
+\begin{enumerate}
+\item \mbox{I/we} have not impersonated, or allowed myself to be impersonated by, any person for the purposes of this assessment.
+\item This assessment is \mbox{my/our} original work and no part of it has been copied from any other source except where due acknowledgement is made.
+\item No part of this assessment has been written for \mbox{me/us} by any other person except where such collaboration has been authorised by the lecturer/teacher concerned.
+\item Where this work is being submitted for individual assessment, I declare that it is my original work and that no part has been contributed by, produced by or in conjunction with another student.
+\item \mbox{I/we} give permission for \mbox{my/our} assessment response to be reproduced, communicated compared and archived for the purposes of detecting plagiarism.
+\item \mbox{I/we} give permission for a copy of \mbox{my/our} assessment to be retained by the university for review and comparison, including review by external examiners.
+\item \mbox{I/we} understand that:
+\begin{itemize}
+\item Plagiarism is the presentation of the work, idea or creation of another person as though it is your own.
+\item It is a form of cheating and is a very serious academic offence that may lead to exclusion from the University.
+\item Plagiarised material can be drawn from, and presented in, written, graphic and visual form, including electronic data and oral presentations.
+\item Plagiarism occurs when the origin of the material used is not appropriately cited.
+\item Plagiarism includes the act of assisting or allowing another person to plagiarise or to copy my work.
+\end{itemize}
+\end{enumerate}
+
+\begin{enumerate}[label=\arabic*./, leftmargin=*, itemsep=0.2em]
+\item \mbox{I/we} have read and understood the Declaration and Statement of Authorship above.
+\item If \mbox{I/we} do not agree to the Declaration and Statement of Authorship in this context and a signature is not included below, the assessment outcome is not valid for assessment purposes and will not be included in my final result for this course.
+\end{enumerate}
+
+\newpage
+\section*{Abstract}
+\noindent \tofill{One paragraph (120--180 words): subsystem scope, target tier (Ultimo for every area), architecture style (microservices + Kafka, database per service, API Gateway, Service Discovery), data model approach, PMS integration, key trade-offs. Self-contained, no citations needed.}
+\newpage
+\tableofcontents
+\listoffigures
+\listoftables
+\newpage
+% -  -  -  -  -  - --
+\section{Interpretation of the Problem}
+\label{sec:interp}
+\tofill{Restate the Provider Portal problem in the team's words, citing the official brief \cite{common,ppsrs} and lecturer clarifications \cite{forum}.}
+
+\subsection{Grade Target and Scope}
+We target the Ultimo tier in every area.
+\begin{table}[H]
+\centering
+\caption{Target tier per area.}
+\label{tab:scope}
+\small
+\begin{tabularx}{\textwidth}{@{}L{3.2cm}X L{3.0cm}@{}}
+\toprule
+\textbf{Area} & \textbf{Ultimo target} & \textbf{Requirement IDs} \\
+\midrule
+Backend & \tofill{microservices + Kafka, DB per service, gateway, discovery, rate limit, circuit breaker, PMS via Kafka} & BE-U01--BE-U09 \\
+Frontend & \tofill{headless components; UI / hook / service / state layers} & FE-U01, FE-U02 \\
+Integration & \tofill{Kafka request/response with partner, correlation, resend} & INT-U01--INT-U03 \\
+Teamwork & \tofill{checkbox DoD, board discipline, JSON contract examples} & TW-U01--TW-U06 \\
+Deployment (M2 plan) & \tofill{5-machine allocation, Docker} & DEP-U01--DEP-U06 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Deviations from the Brief, and Rationale}
+\begin{table}[H]
+\centering
+\caption{Deviations and agreed interpretations with rationale.}
+\label{tab:deviation}
+\small
+\begin{tabularx}{\textwidth}{@{}L{3.2cm}L{3.4cm}X@{}}
+\toprule
+\textbf{Decision} & \textbf{Deviation / interpretation} & \textbf{Rationale / source} \\
+\midrule
+\tofill{decision} & \tofill{what differs} & \tofill{lecturer reply / CL-NN / forum discussion} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+% -  -  -  -  -  - --
+\section{Assumptions and Justification}
+\label{sec:assump}
+\textbf{Process:} prefer lecturer clarification, else official brief, else team assumption; record and cite.
+
+\begin{table}[H]
+\centering
+\caption{Assumptions.}
+\label{tab:assump}
+\small
+\begin{tabularx}{\textwidth}{@{}L{0.9cm}X L{3.2cm}@{}}
+\toprule
+\textbf{ID} & \textbf{Assumption} & \textbf{Source} \\
+\midrule
+A1 & \tofill{assumption} & \tofill{source} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+% -  -  -  -  -  - --
+\section{System Overview}
+\label{sec:overview}
+\subsection{C4 System Context Diagram}
+\label{sec:context}
+\tofill{One sentence introducing the figure.}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{example-image}% TODO: replace with exported C4 context PNG
+\caption{C4 System Context diagram of the Provider Portal.}
+\label{fig:context}
+\end{figure}
+\noindent\textbf{Explanatory note.} \tofill{Actors, external systems (Customer Portal, PMS, partner squad, email, payment), and key relationships.}
+% -  -  -  -  -  - --
+\section{Data Model}
+\label{sec:datamodel}
+\subsection{Notation and Conventions}
+\tofill{Single ERD notation agreed with the Customer Portal team; how cross-service references are drawn (reference-by-ID vs FK) -- used consistently \cite{forum}.}
+
+\subsection{Provider Portal Data Model (per Service Boundary)}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{example-image}% TODO: replace with PP ERD grouped by microservice
+\caption{Provider Portal ERD grouped by microservice (database per service).}
+\label{fig:erd-pp}
+\end{figure}
+\noindent\textbf{Explanatory note.} \tofill{Entities, relationships, how each mandatory feature is supported (M1-D01, M1-P01).}
+
+\subsection{Squad Data Model (Merged CP + PP)}
+\tofill{Merged diagram; if too large, place the image in the submission folder and add a hyperlink here \cite{forum}.}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{example-image}% TODO: replace with merged squad ERD
+\caption{Squad data model (Customer Portal + Provider Portal).}
+\label{fig:erd-squad}
+\end{figure}
+\noindent\textbf{Explanatory note.} \tofill{Shared identifiers and ownership.}
+% -  -  -  -  -  - --
+\section{Backend Architecture}
+\label{sec:backend}
+\subsection{C4 Container Diagram}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{example-image}% TODO: replace with C4 container PNG
+\caption{C4 Container diagram of the Provider Portal.}
+\label{fig:container}
+\end{figure}
+\noindent\textbf{Explanatory note.} \tofill{Trace representative feature flows across layers, services and stores (M1-P02).}
+
+\subsection{C4 Component Diagrams}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{example-image}% TODO: one figure per service
+\caption{C4 Component diagram -- \tofill{service name}.}
+\label{fig:component-1}
+\end{figure}
+\noindent\textbf{Explanatory note.} \tofill{Controller $\rightarrow$ Service $\rightarrow$ Domain Model $\leftarrow$ Repository $\rightarrow$ database.}
+% -  -  -  -  -  - --
+\section{Frontend Architecture}
+\label{sec:frontend}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{example-image}% TODO: frontend component diagram
+\caption{Frontend component diagram (UI / hook / service / state).}
+\label{fig:frontend}
+\end{figure}
+\noindent\textbf{Explanatory note.} \tofill{Headless components and layer responsibilities.}
+% -  -  -  -  -  - --
+\section{Integration and PMS}
+\label{sec:integration}
+\tofill{Kafka topics, request/response correlation, resend; PP publishes rooms to the PMS; PMS contract agreed with the partner squad; mock partner application plan \cite{forum}.}
+
+\begin{table}[H]
+\centering
+\caption{Integration messages.}
+\label{tab:messages}
+\small
+\begin{tabularx}{\textwidth}{@{}L{3.2cm}L{3.0cm}X@{}}
+\toprule
+\textbf{Topic / endpoint} & \textbf{Producer $\rightarrow$ Consumer} & \textbf{Purpose} \\
+\midrule
+\tofill{topic} & \tofill{A $\rightarrow$ B} & \tofill{purpose} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+% -  -  -  -  -  - --
+\section{Deployment Design}
+\label{sec:deploy}
+\tofill{Planned Machine 1--5 allocation for Milestone 2 (Machine 4: Kafka + API Gateway + Service Discovery).}
+% -  -  -  -  -  - --
+\section{Quality Attributes and Trade-offs}
+\label{sec:quality}
+\begin{table}[H]
+\centering
+\caption{Quality attribute trade-offs.}
+\label{tab:quality}
+\small
+\begin{tabularx}{\textwidth}{@{}L{2.8cm}X X@{}}
+\toprule
+\textbf{Attribute} & \textbf{Design decision / advantage} & \textbf{Limitation / trade-off} \\
+\midrule
+Maintainability & \tofill{} & \tofill{} \\
+Extensibility & \tofill{} & \tofill{} \\
+Resilience & \tofill{} & \tofill{} \\
+Scalability & \tofill{} & \tofill{} \\
+Security & \tofill{} & \tofill{} \\
+Performance & \tofill{} & \tofill{} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+% -  -  -  -  -  - --
+\section{Teamwork and Process Evidence}
+\label{sec:teamwork}
+\tofill{GitHub Project board (columns incl. Documentation and Retrospective Meeting), DoD checkboxes, API contract repository, stand-up and retrospective evidence, Project Charter, Contribution Declaration.}
+% -  -  -  -  -  - --
+\section*{Pre-submission Checklist (Rubric)}
+\addcontentsline{toc}{section}{Pre-submission Checklist}
+The table below maps each rubric criterion to the sections of this report that address it, as evidence of full coverage.
+
+\begin{table}[H]
+\centering
+\caption{Rubric coverage checklist.}
+\label{tab:rubric}
+\small
+\begin{tabularx}{\textwidth}{@{}L{3.2cm}X L{1.6cm}@{}}
+\toprule
+\textbf{Criterion} & \textbf{Evidence in this report} & \textbf{Status} \\
+\midrule
+Address of Functional Requirements & \tofill{sections} & \tofill{} \\
+Architecture Design & \tofill{sections} & \tofill{} \\
+Teamwork & \tofill{sections} & \tofill{} \\
+Presentation readiness & \tofill{sections} & \tofill{} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+% -  -  -  -  -  - --
+\section*{Appendix}
+\addcontentsline{toc}{section}{Appendix}
+\label{sec:appendix}
+\subsection*{Proof of lecturer clarifications}
+\label{sec:proof-email}
+\tofill{Screenshots of forum/email replies used as requirements, with one caption each.}
+
+\subsection*{A. API Contract Summary}
+\tofill{Endpoints / topics with JSON request-response examples (TW-U04).}
+
+% -  -  -  -  -  - --
+\begin{thebibliography}{30}
+\bibitem{common} RMIT University, ``\coursecode\ -- Common Requirements v1.0,'' 2026.
+\bibitem{ppsrs} RMIT University, ``\coursecode\ -- Provider Portal SRS v1.0,'' 2026.
+\bibitem{forum} RMIT University, ``\coursecode\ -- Course forum discussions with the lecturer,'' Canvas, 2026.
+\end{thebibliography}
+\end{document}

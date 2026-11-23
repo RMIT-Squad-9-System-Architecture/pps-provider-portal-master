@@ -1,0 +1,99 @@
+% =============================================================================
+%  EEET2588 Real-Time Systems Engineering — Contribution Form
+%  Compile: xelatex contribution-form.tex (twice)
+% =============================================================================
+\documentclass[11pt,a4paper]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{newtxtext,newtxmath}
+\usepackage[top=22mm,bottom=22mm,left=20mm,right=20mm]{geometry}
+\usepackage{graphicx}
+\usepackage{tabularx}
+\usepackage{booktabs}
+\usepackage{caption}
+\usepackage{fancyhdr}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage[table]{xcolor}
+\usepackage{setspace}
+\usepackage{float}
+\raggedbottom
+\captionsetup{font=small,labelfont={bf,it},textfont=it}
+\setlist{nosep}
+\setlength{\parindent}{0pt}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape EEET2588 Real-Time Systems Engineering}
+\fancyhead[R]{\small\itshape Contribution Form}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\begin{document}
+\begin{titlepage}
+\thispagestyle{empty}
+\centering
+\vspace*{10mm}
+\includegraphics[width=6.2cm]{media/RMIT-Logo.png}\\[6mm]
+{\Large\bfseries RMIT University}\\[2mm]
+{\large School of Engineering}\\[3mm]
+{\large EEET2588 Real-Time Systems Engineering}\\[2mm]
+{\normalsize Group Project - Assessment 2}\\[2mm]
+{\normalsize\bfseries Group: 3Knights-Branch-1}
+
+\vspace{14mm}
+\rule{0.8\textwidth}{0.8pt}\\[6mm]
+{\LARGE\bfseries Contribution Form}\\[5mm]
+{\large Initial Design Report}\\[3mm]
+{\normalsize A Distributed Traffic Light Control System with Railway Pre-emption and Graceful Degradation}\\[3mm]
+{\normalsize Site: Hanoi (Kham Thien - Le Duan)}
+
+\vspace{6mm}
+\rule{0.8\textwidth}{0.8pt}
+\vspace*{8mm}
+\end{titlepage}
+
+\newpage
+\section*{Contribution and Approval Statement}
+\noindent This form records each member's individual contribution to the group assessment. All members agree that the work stated below is an accurate description of their respective contributions, and that the percentage split reflects a fair division of effort across the team.
+
+\vspace{6mm}
+\noindent\textbf{Group:} 3Knights-Branch-1 \hfill \textbf{Assessment:} Initial Design Report (EEET2588)
+
+\vspace{6mm}
+\begin{table}[H]
+\centering
+\caption{Individual contribution statement and signatures.}
+\label{tab:contribution}
+\small
+\begin{tabularx}{\textwidth}{@{}L{4.2cm}L{2.2cm}X L{2.0cm}L{2.6cm}@{}}
+\toprule
+\textbf{Name} & \textbf{Student ID} & \textbf{Contribution} & \textbf{\%} & \textbf{Signature / Date} \\
+\midrule
+Luong Chi Bach (Team Leader) & s4029308 & Workspace initialization, team planning, literature review of assumptions, site location research, design specification supervision, solution design (data modelling and measurements). & 33.3\,\% & \rule{2.1cm}{0.4pt} / \rule{1.8cm}{0.4pt} \\
+\addlinespace
+Duong Bao Ngoc & s3425449 & Solution design: context diagram, use cases, COMET task architecture, IPC message design. & 33.3\,\% & \rule{2.1cm}{0.4pt} / \rule{1.8cm}{0.4pt} \\
+\addlinespace
+Tran Nhat Minh & s3977767 & Solution design: state machines, timing mathematics, fault-adaptive control, deployment verification. & 33.3\,\% & \rule{2.1cm}{0.4pt} / \rule{1.8cm}{0.4pt} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\vspace{6mm}
+\noindent Total: \textbf{100\,\%.} Each member has reviewed and approved the statements above.
+
+\vspace{12mm}
+\noindent\textbf{Declaration of approval:} We, the undersigned, confirm that the contribution statement above is accurate and that each author agrees to the content submitted in the Initial Design Report for EEET2588.
+
+\vspace{14mm}
+\begin{flushleft}
+\begin{tabularx}{\textwidth}{@{}L{5.2cm}L{5.2cm}@{}}
+\textbf{Luong Chi Bach} & \textbf{Duong Bao Ngoc} \\
+Signature: \rule{3.5cm}{0.4pt} & Signature: \rule{3.5cm}{0.4pt} \\
+Date: \rule{3.2cm}{0.4pt} & Date: \rule{3.2cm}{0.4pt} \\
+\addlinespace
+\textbf{Tran Nhat Minh} & \textbf{Course Coordinator / Lecturer} \\
+Signature: \rule{3.5cm}{0.4pt} & Signature: \rule{3.5cm}{0.4pt} \\
+Date: \rule{3.2cm}{0.4pt} & Date: \rule{3.2cm}{0.4pt}
+\end{tabularx}
+\end{flushleft}
+
+\end{document}

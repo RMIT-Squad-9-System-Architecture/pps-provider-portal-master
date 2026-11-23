@@ -1,0 +1,21 @@
+\contentsline {figure}{\numberline {0}{\ignorespaces Real spillback at I6 (field photo, 2026-08).}}{7}{figure.caption.7}%
+\contentsline {figure}{\numberline {1}{\ignorespaces Context diagram (SA/SD Level-0).}}{10}{figure.caption.12}%
+\contentsline {figure}{\numberline {2}{\ignorespaces Level-1 DFD (SA/SD decomposition).}}{10}{figure.caption.13}%
+\contentsline {figure}{\numberline {3}{\ignorespaces Network layout: R1-R5, I1-I6, three crossings RC\_R3/R4/R5 with 300\,m near + 600\,m far + clearance per track (NB/SB), 77\,s gate. AL3 annotated; full mapping in Appendix.}}{11}{figure.caption.14}%
+\contentsline {figure}{\numberline {4a}{\ignorespaces Intersection layout Type A - I1 (R1$\times $R3), conventional, no detectors.}}{12}{figure.caption.15}%
+\contentsline {figure}{\numberline {4b}{\ignorespaces Intersection layout Type B - I2 (R2$\times $R3), spillback-prone danger leg AL6 = 12.46\,m.}}{12}{figure.caption.16}%
+\contentsline {figure}{\numberline {4c}{\ignorespaces Intersection layout Type C - I6 (R2$\times $R5) with crossing RC\_R5, one-way Le Duan.}}{13}{figure.caption.17}%
+\contentsline {figure}{\numberline {5}{\ignorespaces Use-case diagram: UC1-UC8 within system boundary; Railway safety sub-boundary (UC6-UC8, red).}}{14}{figure.caption.19}%
+\contentsline {figure}{\numberline {6}{\ignorespaces Deployment topology: 7 QNX nodes, QNET hub to N7, RC pulses to adjacent pair, PEER\_SYNC solid between I1-I2/I3-I4/I5-I6. Solid=QNET message, dashed=pulse.}}{15}{figure.caption.22}%
+\contentsline {figure}{\numberline {7}{\ignorespaces Task architecture (COMET): RC / Local (io\_server 6 + ctrl\_server 2) / Central. \texttt {<<stereotype>>}:Task, SHM D1-D4 intra-node, QNET inter-node. Solid=QNET, dashed=pulse.}}{17}{figure.caption.24}%
+\contentsline {figure}{\numberline {8}{\ignorespaces Normal intersection ring with FROZEN suspend.}}{18}{figure.caption.27}%
+\contentsline {figure}{\numberline {9}{\ignorespaces Railway pre-emption state chart (7 states).}}{19}{figure.caption.29}%
+\contentsline {figure}{\numberline {10}{\ignorespaces Gate FSM: IDLE$\rightarrow $WARNING(18\,s)$\rightarrow $BLOCKED(down 77\,s)$\rightarrow $CLEAR per NB/SB; FAULT fail-safe.}}{20}{figure.caption.31}%
+\contentsline {figure}{\numberline {11}{\ignorespaces Green-wave R1 timeline.}}{22}{figure.caption.35}%
+\contentsline {figure}{\numberline {12}{\ignorespaces Fault ladder degradation/recovery (FL0$\rightarrow $FL3, 5 diamonds, sync needed). TRAIN\_RED parallelogram.}}{24}{figure.caption.38}%
+\contentsline {figure}{\numberline {13}{\ignorespaces Sequence: central down - heartbeat timeout $\rightarrow $ L1 $\rightarrow $ PEER\_SYNC $\rightarrow $ restore + re-sync.}}{25}{figure.caption.40}%
+\contentsline {figure}{\numberline {14}{\ignorespaces Sequence: local crash - watchdog alarm $\rightarrow $ neighbour avoidance $\rightarrow $ all-red $\rightarrow $ restart.}}{26}{figure.caption.41}%
+\contentsline {figure}{\numberline {15}{\ignorespaces Adaptive flowchart: read $\delta _{l}$ $\rightarrow $ PREEMPT?$\rightarrow $ $\delta $ thresholds $\rightarrow $ $g_{p}$ via D4. X/Y avoid diamond-diamond, C$\rightarrow $A loop, exceptional end dashed.}}{28}{figure.caption.43}%
+\contentsline {figure}{\numberline {16}{\ignorespaces Sequence: railway pre-emption - FAR$\rightarrow $NEAR$\rightarrow $HOLD$\rightarrow $PASSING$\rightarrow $RELEASE$\rightarrow $RECOVERY with RS$\rightarrow $TRAIN\_RED bypass noted.}}{30}{figure.caption.47}%
+\contentsline {figure}{\numberline {17}{\ignorespaces Lecturer confirmation: the modelling deviation for Le Duan and the Hanoi site assumption is accepted.}}{31}{figure.caption.53}%
+\contentsline {figure}{\numberline {18}{\ignorespaces Lecturer confirmation: I3/I5 full-turn assumption and time-consistent train operating assumption accepted for the final design.}}{32}{figure.caption.54}%

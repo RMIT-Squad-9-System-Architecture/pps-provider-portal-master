@@ -27,6 +27,7 @@ Chỉ cập nhật trạng thái khi có bằng chứng trong tài liệu hoặc
 | ---------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `assignment-requirements/`                     | Lưu yêu cầu assignment và nguồn chính thức. Phải tuân thủ nghiêm ngặt; ưu tiên tối đa hóa điểm theo rubric tại `milestone-1/01-milestone-1-overview.md`. Không sửa nội dung PDF nguồn.                                                                                                                                                                                                |
 | `assignment-requirements/clarifications/`     | Lưu từng lượt hỏi – đáp làm rõ yêu cầu với giảng viên (câu hỏi, câu trả lời nguyên văn, cách hiểu đã chốt, tác động). **Bắt buộc đọc trước mỗi phiên làm việc** — xem §3d.                                                                                                                                                                                                                  |
+| `assignment-requirements/forum-qna/`          | Lưu các thread thảo luận trên forum khóa học giữa giảng viên và sinh viên (kể cả câu hỏi của nhóm khác). **Câu trả lời của giảng viên được tính là requirement**, cùng mức ưu tiên với `clarifications/`. **Bắt buộc đọc trước mỗi phiên làm việc** — xem §3e.                                                                                                                                  |
 | `c4-rules/`                                    | Bộ quy tắc bắt buộc khi thiết kế, vẽ, review và giải thích sơ đồ C4 (nguồn: CTER AI Harness `domains/system-architecture.md` và `skills/c4/`, cùng quy ước riêng của dự án về Excalidraw và multi-instance). Ưu tiên cao hơn `knowledge/` và sơ đồ cũ.                                                                                                                                |
 | `communications-chanel/`                       | Trình bày cách nhóm/squad liên lạc (kênh, mục đích, quy ước). Dùng làm insight cho report, teamwork evidence và Project Charter; cập nhật khi nhóm đổi kênh hoặc cách phối hợp. Không lưu nội dung tin nhắn riêng tư.                                                                                                                                                                 |
 | `codebase/`                                    | Chứa các repository ứng dụng sẽ được clone vào sau này. Thư mục này bị ignore toàn bộ; không đưa mã ứng dụng vào repository master.                                                                                                                                                                                                                                                   |
@@ -43,6 +44,7 @@ Chỉ cập nhật trạng thái khi có bằng chứng trong tài liệu hoặc
 | `templates/`                                   | Lưu các mẫu tài liệu dùng cho công việc dự án; bổ sung mẫu khi có nhu cầu thực tế, không tạo placeholder. Mẫu biên bản họp nằm tại `templates/01-meeting-minutes/`.                                                                                                                                                                                                                   |
 | `templates/03-team-charters/`                  | Mẫu Project Charter chính thức của khóa học (`ProjectCharterTemplate.docx` + `.pdf`). Không sửa file mẫu. Khi được yêu cầu điền: soạn bản nháp Markdown trước tại `group-contract/01-project-charter-milestone-1.md` (theo chuẩn obsidian-skills, thêm vào `group-contract/00-index.md`), sau đó người dùng tự chuyển sang file `.docx` final. Chưa điền khi người dùng chưa yêu cầu. |
 | `templates/04-milestone-1-contribution-forms/` | Mẫu Contribution Declaration chính thức (`TeamworkContribution.xlsx`: task × thành viên, Assigned Tasks / Target Date / Date Completed). Không sửa file mẫu; chỉ điền bản copy bằng dữ liệu có bằng chứng từ GitHub Project Board, biên bản họp và `group-contract/pool/`.                                                                                                            |
+| `templates/05-milestone-1-report-template/`    | Mẫu format **report Milestone 1** (LaTeX/XeLaTeX). Report phải theo **y hệt format** của `report.tex` tham chiếu; viết bằng cách copy `m1-report-skeleton.tex` ra vị trí soạn report. Không sửa `report.tex`, các PDF và `contribution-form.tex` (chỉ là tham chiếu). Quy tắc format chi tiết tại `templates/05-milestone-1-report-template/00-index.md`.                              |
 
 Mọi thư mục dùng để chứa tài liệu Markdown phải có `00-index.md` làm mục lục. Thư mục chỉ chứa code, PDF hoặc media không bắt buộc có index; các thư mục nội dung hiện chưa có tài liệu vẫn chỉ có index, không tạo placeholder.
 
@@ -62,6 +64,7 @@ Mọi thư mục dùng để chứa tài liệu Markdown phải có `00-index.md
   - Điều hướng của biên bản trỏ về index sprint và Meeting Minutes; tạo folder sprint mới khi có buổi Sprint Planning của sprint mới.
 - Khi viết report, Project Charter hoặc tài liệu teamwork có nhắc tới cách nhóm phối hợp, đối chiếu và trích dẫn `communications-chanel/`; nếu thực tế khác tài liệu, hỏi người dùng trước khi cập nhật.
 - **Project Charter** (M1-D02, TW-E04; thiếu bị phạt 2 điểm theo P4): giữ đúng cấu trúc `templates/03-team-charters/ProjectCharterTemplate.pdf` (General Project Information → Project Details: Vision, Success Metrics, Risks, Milestones, Team Rules → Approval Signatures). Nội dung charter viết bằng tiếng Anh để chuyển thẳng sang `.docx`; phần khung Obsidian và ghi chú viết tiếng Việt. Trường chưa có căn cứ ghi `[CẦN ĐIỀN: ...]`, không tự bịa tên thành viên, PM, lecturer hay ngày.
+- **Report Milestone 1** (M1-D01): bắt buộc theo `templates/05-milestone-1-report-template/` — copy `m1-report-skeleton.tex`, giữ nguyên preamble và thứ tự Title page → Declaration → Abstract → TOC/LOF/LOT → nội dung → Pre-submission Checklist (Rubric) → Appendix → References; mọi hình có caption + "Explanatory note", mọi bảng dùng booktabs có caption. Nội dung report viết tiếng Anh; chỗ chưa có căn cứ giữ `[TO FILL: ...]`, không tự bịa tên thành viên/ngày. Squad data model dạng gộp CP + PP (xem Forum Discussion 01).
 - **Contribution Declaration** (TW-S09, TW-E01, P2): điền theo `templates/04-milestone-1-contribution-forms/TeamworkContribution.xlsx`; mỗi thành viên phải có deliverable/feedback cho đủ 5 nhóm việc của TW-S07 và kèm bằng chứng GitHub. Không tự ghi đóng góp khi chưa có bằng chứng/xác nhận.
 
 ## 3b. Cấp độ mục tiêu: luôn thiết kế theo Ultimo
@@ -113,11 +116,25 @@ Mọi thư mục dùng để chứa tài liệu Markdown phải có `00-index.md
 **Strictly follow — không có ngoại lệ.** `assignment-requirements/clarifications/` lưu các lượt hỏi – đáp làm rõ yêu cầu với giảng viên.
 
 1. **Mỗi phiên làm việc**, trước khi thiết kế, review, lập kế hoạch hay trả lời câu hỏi về yêu cầu: đọc [[assignment-requirements/clarifications/00-index|Clarifications]] và các note liên quan tới việc đang làm.
-2. **Thứ tự ưu tiên khi diễn giải yêu cầu:** câu trả lời đã có của giảng viên trong `clarifications/` > bản gốc PDF trong `assignment-requirements/` > bản dịch `vi/` > giả định của nhóm. Nếu clarification khác bản gốc, làm theo clarification và trích dẫn mã `CL-NN` trong tài liệu/rationale liên quan.
+2. **Thứ tự ưu tiên khi diễn giải yêu cầu:** câu trả lời đã có của giảng viên trong `clarifications/` hoặc `forum-qna/` (§3e) > bản gốc PDF trong `assignment-requirements/` > bản dịch `vi/` > giả định của nhóm. Nếu clarification khác bản gốc, làm theo clarification và trích dẫn mã `CL-NN` trong tài liệu/rationale liên quan.
 3. Với chỗ mơ hồ (§3b.4): kiểm tra `clarifications/` trước; chỉ khi chưa có câu trả lời mới chọn cách hiểu Ultimo chặt hơn và ghi giả định — đồng thời đề xuất người dùng hỏi giảng viên.
 4. Ghi mỗi lượt làm rõ thành một note `NN-YYYY-MM-DD-<chu-de>.md` với `id: CL-NN`, theo quy ước trong index của folder: câu hỏi và câu trả lời giữ **nguyên văn**, tách riêng phần "Cách hiểu đã chốt" và "Tác động". Cập nhật bảng trong `clarifications/00-index.md`.
 5. Khi một clarification làm thay đổi cách hiểu yêu cầu: cập nhật tài liệu bị ảnh hưởng (`technical-documents/`, `design-rationales/`, plan trong `sandbox/`) cùng đợt và đổi trạng thái note sang 🔁 Đã áp dụng.
 6. Không tự ghi câu trả lời của giảng viên khi chưa có bằng chứng từ người dùng.
+
+## 3e. Quy tắc bắt buộc: forum Q&A cũng là requirement
+
+**Strictly follow — không có ngoại lệ.** [[assignment-requirements/forum-qna/00-index|Forum Q&A]] lưu thread forum giữa giảng viên và sinh viên. **Câu trả lời của giảng viên trên forum được tính là requirement** khi thiết kế, review, lập kế hoạch, viết report và trả lời câu hỏi về yêu cầu — kể cả khi người hỏi là nhóm/squad khác.
+
+1. **Mỗi phiên làm việc** đọc `forum-qna/00-index.md` và note `03-interpretation.md` của các thread liên quan, cùng lúc với `clarifications/` (§3d.1).
+2. Mức ưu tiên ngang `clarifications/` (§3d.2). Nếu forum và clarification mâu thuẫn, lấy câu trả lời **mới hơn**; không rõ ngày thì hỏi người dùng. Trích dẫn thread bằng tên folder (ví dụ `Forum D02 §3d`) trong tài liệu/rationale liên quan.
+3. Mỗi thread = folder `discussion-NN/` gồm `00-index.md`, câu hỏi và câu trả lời **nguyên văn** (chỉ sửa định dạng Markdown), và `03-interpretation.md` (Cách hiểu đã chốt + Tác động). Cập nhật `forum-qna/00-index.md` khi thêm thread.
+4. Khi thread mới làm thay đổi cách hiểu: cập nhật tài liệu bị ảnh hưởng (`technical-documents/`, `design-rationales/`, `sandbox/`, AGENTS.md) cùng đợt như §3d.5.
+5. Các điểm đã chốt từ forum đang có hiệu lực (chi tiết trong từng `03-interpretation.md`):
+   - **D01 — Data model:** một ký hiệu ERD thống nhất với team CP; ERD chia boundary theo microservice; tham chiếu liên service vẽ nhất quán; squad data model dạng **gộp CP + PP** (quá lớn thì ảnh + hyperlink).
+   - **D02 — PMS:** cả 4 team của 2 squad phải đóng góp và **kết nối** PMS; PP phải publish phòng lên PMS; PMS contract riêng với squad partner, mỗi bên giữ một bản trong repo; được dùng mock app cho partner nếu partner trễ.
+   - **D02 — Teamwork:** mọi task giao qua **GitHub Project** (link với issue); biên bản stand-up đặt ở cột **Documentation**, retrospective ở cột **"Retrospective Meeting"** của GitHub Project — bản Markdown trong `meeting-minutes/` chỉ là bản lưu, **không thay thế** việc đăng lên GitHub Project.
+   - **D02 — Khác:** "≥ 2 quốc gia" = nơi chỗ ở tọa lạc; Máy 4 chung Kafka + API Gateway + Service Discovery là đủ; 5 máy là điều kiện HD (giữ theo §3b); thiết kế Ultimo ở M1 không bị ảnh hưởng nếu M2 không đạt Ultimo.
 
 ## 4. Quy trình cập nhật và lưu vết
 
@@ -142,5 +159,7 @@ Mọi thư mục dùng để chứa tài liệu Markdown phải có `00-index.md
 - [[c4-rules/00-index|C4 Rules]]
 - [[communications-chanel/00-index|Communications Channel]]
 - [[assignment-requirements/clarifications/00-index|Clarifications]]
+- [[assignment-requirements/forum-qna/00-index|Forum Q&A]]
+- [[templates/05-milestone-1-report-template/00-index|Milestone 1 Report Template]]
 - [[sandbox/status-tracking|Sandbox Status Tracking]]
 - [[templates/01-meeting-minutes/01-meeting-minutes-template|Meeting Minutes Template]]

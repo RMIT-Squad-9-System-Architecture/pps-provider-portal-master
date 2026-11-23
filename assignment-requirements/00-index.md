@@ -20,6 +20,7 @@ aliases: [Assignment Requirements, Assessment Requirements]
 | 05 | [[assignment-requirements/milestone-2/00-index\|Milestone 2]] | Yêu cầu và deliverables Milestone 2 |
 | 06 | [[assignment-requirements/vi/00-index\|🇻🇳 Bản dịch tiếng Việt]] | Bản dịch tiếng Việt của 01–05 để đọc hiểu (bản gốc vẫn là nguồn chính thức) |
 | 07 | [[assignment-requirements/clarifications/00-index\|Clarifications]] | Các lượt hỏi – đáp làm rõ yêu cầu với giảng viên; bắt buộc đọc trước khi làm việc |
+| 08 | [[assignment-requirements/forum-qna/00-index\|Forum Q&A]] | Thread forum giữa giảng viên và sinh viên; câu trả lời của giảng viên được tính là requirement; bắt buộc đọc trước khi làm việc |
 
 ## 🔗 Liên kết kiến thức
 - [[AGENTS|Project Rules and State]]

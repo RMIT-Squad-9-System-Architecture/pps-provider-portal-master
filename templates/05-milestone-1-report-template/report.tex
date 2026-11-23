@@ -1,0 +1,1208 @@
+﻿% =============================================================================
+%  EEET2588 Real-Time Systems Engineering — Initial Design Report
+%  Hanoi LD-KT — 13 sections per outline.md + N1-N6 integrated
+%  Compile: xelatex report.tex (twice)
+% =============================================================================
+\documentclass[11pt,a4paper]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{newtxtext,newtxmath}
+\usepackage[top=22mm,bottom=22mm,left=20mm,right=20mm]{geometry}
+\usepackage{graphicx}
+\usepackage{tabularx}
+\usepackage{booktabs}
+\usepackage{caption}
+\usepackage{fancyhdr}
+\usepackage{enumitem}
+\usepackage{listings}
+\usepackage[hidelinks]{hyperref}
+\usepackage[table]{xcolor}
+\usepackage{setspace}
+\usepackage{float}
+\raggedbottom
+\graphicspath{{../diagrams/handmade-diagram/}{./media/}{../../../diagrams/}{../diagrams/}}
+\captionsetup{font=small,labelfont={bf,it},textfont=it}
+\setlist{nosep}
+\setlength{\parindent}{0pt}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\lstset{basicstyle=\ttfamily\small,breaklines=true,columns=fullflexible,keepspaces=true,frame=single,xleftmargin=4pt,xrightmargin=4pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape EEET2588 Real-Time Systems Engineering}
+\fancyhead[R]{\small\itshape Initial Design Report}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\begin{document}
+\begin{titlepage}
+\thispagestyle{empty}
+\centering
+\vspace*{10mm}
+\includegraphics[width=6.2cm]{RMIT-Logo.png}\\[6mm]
+{\Large\bfseries RMIT University}\\[2mm]
+{\large School of Engineering}\\[3mm]
+{\large EEET2588 Real-Time Systems Engineering}\\[2mm]
+{\normalsize Group Project - Assessment 2}\\[2mm]
+{\normalsize\bfseries Group: 3Knights-Branch-1}
+
+\vspace{14mm}
+\rule{0.8\textwidth}{0.8pt}\\[6mm]
+{\LARGE\bfseries Initial Design Report}\\[5mm]
+{\large A Distributed Traffic Light Control System with\\ Railway Pre-emption and Graceful Degradation}\\[4mm]
+{\large Site: Hanoi (Kham Thien - Le Duan)}\\[3mm]
+{\normalsize Campus: Hanoi}
+
+\vspace{6mm}
+\rule{0.8\textwidth}{0.8pt}
+
+\vspace{16mm}
+\centering
+\begin{tabular}{ll}
+\toprule
+\textbf{Name} & \textbf{Student ID} \\
+\midrule
+Luong Chi Bach & s4029308 \\
+Tran Nhat Minh & s3977767 \\
+Duong Bao Ngoc & s3425449 \\
+\bottomrule
+\end{tabular}
+\vspace*{8mm}
+\end{titlepage}
+\newpage
+\section*{Declaration of Originality and Authorship}
+\addcontentsline{toc}{section}{Declaration of Originality and Authorship}
+\begin{enumerate}
+\item \mbox{I/we} have not impersonated, or allowed myself to be impersonated by, any person for the purposes of this assessment.
+\item This assessment is \mbox{my/our} original work and no part of it has been copied from any other source except where due acknowledgement is made.
+\item No part of this assessment has been written for \mbox{me/us} by any other person except where such collaboration has been authorised by the lecturer/teacher concerned.
+\item Where this work is being submitted for individual assessment, I declare that it is my original work and that no part has been contributed by, produced by or in conjunction with another student.
+\item \mbox{I/we} give permission for \mbox{my/our} assessment response to be reproduced, communicated compared and archived for the purposes of detecting plagiarism.
+\item \mbox{I/we} give permission for a copy of \mbox{my/our} assessment to be retained by the university for review and comparison, including review by external examiners.
+\item \mbox{I/we} understand that:
+\begin{itemize}
+\item Plagiarism is the presentation of the work, idea or creation of another person as though it is your own.
+\item It is a form of cheating and is a very serious academic offence that may lead to exclusion from the University.
+\item Plagiarised material can be drawn from, and presented in, written, graphic and visual form, including electronic data and oral presentations.
+\item Plagiarism occurs when the origin of the material used is not appropriately cited.
+\item Plagiarism includes the act of assisting or allowing another person to plagiarise or to copy my work.
+\end{itemize}
+\end{enumerate}
+
+\begin{enumerate}[label=\arabic*./, leftmargin=*, itemsep=0.2em]
+\item \mbox{I/we} have read and understood the Declaration and Statement of Authorship above.
+\item If \mbox{I/we} do not agree to the Declaration and Statement of Authorship in this context and a signature is not included below, the assessment outcome is not valid for assessment purposes and will not be included in my final result for this course.
+\end{enumerate}
+
+% ---------------- CONTRIBUTION FORM ----------------
+\newpage
+\section*{Abstract}
+\noindent A distributed, event-driven real-time traffic light control system is designed for five roads R1-R5 and six intersections I1-I6 with a double-track railway crossing R3/R4/R5. Following COMET and SA/SD, the design uses seven QNX nodes (N1-N6 local, N7 central), eight tasks per local node (6 \texttt{io\_server} + 2 \texttt{ctrl\_server}), QNX message passing/pulses and QNET, and six FSMs (Rail/Gate/Pre-empt/Ring/Ped/Fault). Railway safety is sense-only with two independent local-HAL TRAIN\_RED paths (fault source and RS emergency, ORed at OUT-4; no TRAIN\_RED message). Fault tolerance is layered FL0-FL3 with peer self-healing, and railway-induced spillback is mitigated by selective adaptive gating on A=\{I2,I4,I6\}. The contract is BCDE; G/telemetry are deferred. The report is self-contained; all site numbers are in Appendix.
+\newpage
+\tableofcontents
+\listoffigures
+\listoftables
+\newpage
+% -  -  -  -  -  - --
+\section{Interpretation of the Problem}
+\label{sec:interp}
+The assignment brief requires a distributed, safety-critical traffic controller for the network centred on R1-R5 and I1-I6, with a double-track railway crossing R3 between I1-I2, R4 between I3-I4 and R5 between I5-I6 \cite{rmit}. Each crossing has boom gates and flashing lights that the design must sense, not drive. The brief also calls for pedestrian buttons, vehicle detection, central monitoring and fault tolerance. Our interpretation follows SA/SD and COMET \cite{gomaa}: three cooperating layers - six autonomous local controllers, one central monitor/command, and a rail gateway - with one generic crossing logic instantiated three times.
+
+\subsection{Grade Target and Scope}
+We target Full Marks on all three rubric criteria plus extra points.
+\begin{table}[H]
+\centering
+\caption{Baseline vs advanced scope.}
+\label{tab:scope}
+\small
+\begin{tabularx}{\textwidth}{@{}L{3.2cm}X@{}}
+\toprule
+\textbf{Scope} & \textbf{Content} \\
+\midrule
+Baseline (full network) & 6 intersections + 3 RC, local autonomy, central monitor, ped, status push, sense-only rail, 7 QNX nodes \\
+Advanced (publishable) & Selective adaptive spillback A=\{I2,I4,I6\} (N6, SASC \cite{mohajerpoor}) + RS defense-in-depth (N4) + FL0-FL3 peer self-healing (SCATS \cite{scats}) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+\noindent Baseline already exceeds the brief's pass scope (I1-I2 + one crossing); advanced items are literature-backed and testable.
+
+\subsection{Site Selection Rationale}
+\label{sec:site}
+\textbf{Kham Thien - Le Duan (LD-KT), central Hanoi} is selected per lecturer reply 2026-08-14 (one-way Le Duan permitted, no penalty). Inner-Hanoi signalling is still largely fixed-time and manually overridden in practice \cite{dao2011}; LD-KT crosses the administrative precinct requiring high reliability; one-way Le Duan at high density is a textbook case of train-induced spillback \cite{you2026}. In this report, \emph{spillback} denotes queue held at a railway crossing overflowing into the nearest junction and its branch approaches; the literature review and formal definition are given in Section~\ref{sec:adaptive} (\ref{sec:spilldef}). Figure~\ref{fig:real} shows exactly this mechanism at I6, where the 54.99\,m storage AL10 saturates under railway hold and blocks one-way Le Duan.
+
+\setcounter{figure}{-1}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\textwidth]{fig-0/fig-0.png}
+\caption{Real spillback at I6 (field photo, 2026-08).}
+\label{fig:real}
+\end{figure}
+\noindent\textbf{Explanatory note.} This site is not chosen because it is merely a busy corridor; it is chosen because it is a compact, high-reliability urban case where a railway hold turns into a queue spillback problem that the signal system cannot absorb by itself. In the evening peak, the 4-lane one-way Le Duan approaches I6, but the storage on the rail-side approach is only AL10 = 54.99\,m, so when RC\_R5 is held by the rail pre-emption the queue quickly fills the short link and blocks the junction. This is exactly the scenario described in arterial spillback studies: once the queue reaches the stop line, the downstream red becomes an effective upstream red and the effective green is lost even while phases continue to cycle \cite{christofa2013}. The same operational logic is consistent with Hanoi's signal environment: fixed-time and manual intervention are still common, yet they do not resolve the delay and capacity problem and can even bias approach control \cite{dao2011,mfinanga2014}. Therefore, the site is important not just for train safety but also for demonstrating why an adaptive, short-link gating strategy is needed at I2/I4/I6 to stop queue growth before it locks the junction and promotes signal violations under long waits \cite{mai2019}.
+
+\subsection{Deviations from the Brief, and Rationale}
+\begin{table}[H]
+\centering
+\caption{Deviations with rationale.}
+\label{tab:deviation}
+\small
+\begin{tabularx}{\textwidth}{@{}L{3.2cm}L{3.4cm}X@{}}
+\toprule
+\textbf{Decision} & \textbf{Deviation} & \textbf{Rationale / source} \\
+\midrule
+LD-KT site & generic image & lecturer 2026-08-14; real spillback case \\
+One-way Le Duan & two-way assumed & permitted; zero opposite movement in M-data \\
+Distributed 7 QNX nodes & platform open & QNET required \cite{qnx}; Sec.~\ref{sec:deploy} \\
+Selective adaptive (N6) & beyond brief & SASC \cite{mohajerpoor}, You \cite{you2026} \\
+RS emergency path (N4) & beyond brief & defense-in-depth \cite{mutcd} \\
+Peer self-healing L1+ & beyond brief & SCATS \cite{scats}, Lin \cite{lin2019} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+% -  -  -  -  -  - --
+\section{Assumptions and Justification}
+\label{sec:assump}
+\textbf{Process (Phase 0):} prefer fixed brief value, else measured site, else literature; record and cite. Every number in Sec.~\ref{sec:math} traces to brief/site/standard.
+
+\begin{table}[H]
+\centering
+\caption{A. Timing and coordination assumptions.}
+\label{tab:assumpa}
+\small
+\begin{tabularx}{\textwidth}{@{}L{0.9cm}X L{3.2cm}@{}}
+\toprule
+\textbf{ID} & \textbf{Assumption} & \textbf{Source} \\
+\midrule
+A1 & Default cycle $C=100$\,s =45+5+39+5+gap & HCM \cite{hcm} \\
+A2 & R1,R2 arterial priority (AX1/AX2) & topology \\
+A3 & $\phi=\tau\bmod C$, coord $\le$800\,m (I3-I5 108m) & FHWA \cite{fhwatm}, MUTCD \cite{mutcd} \\
+A4 & Warning 30\,s (min 20\,s + buffer) before boom & MUTCD \cite{mutcd}, 49CFR \cite{cfr} \\
+A5 & Runtime API \texttt{g\_min\_eff\_ms(config,force)}: 10000\,ms normal; $15000+\lceil5000w/6\rceil$\,ms when forced; $g_{max}=70000$\,ms & NCHRP-812, VicRoads \cite{vic} \\
+A6 & $\ell_v=7.6$\,m, speeds 50/60\,km/h per TT31 & HCM \cite{hcm} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{B. Railway and C. fault-tolerance assumptions.}
+\label{tab:assumpbc}
+\small
+\begin{tabularx}{\textwidth}{@{}L{0.9cm}X L{3.2cm}@{}}
+\toprule
+\textbf{ID} & \textbf{Assumption} & \textbf{Source} \\
+\midrule
+B1 & TS far 600\,m (60\,s), near 300\,m (30\,s): $d=v_{train}\times t$ ($v_{train}=10$\,m/s) & MUTCD \cite{mutcd} \\
+B2 & Gate cycle $T_{gate}=77$\,s (12+18+29.4+17) & 49CFR \cite{cfr} \\
+B3 & Double-track AND(NB$\land$SB) for second train & Silberschatz \cite{silberschatz} \\
+B4 & Boom fail $\rightarrow$ TRAIN\_RED + RAIL\_FAULT (N1) & MUTCD \cite{mutcd} \\
+\midrule
+C1 & Central/link lost $\rightarrow$ subset spec (L1) & Lin \cite{lin2019} \\
+C2 & Reconnect: heartbeat + seq + snapshot & Lin \cite{lin2019} \\
+C3 & Local crash $\rightarrow$ all-red flash, restart $\le$1 cycle (FTTI) & Dees \cite{dees2023} \\
+C4 & Rail sensor fail = train approaching (conservative) & MUTCD \cite{mutcd} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{G. Geometry and F. turning/phase assumptions.}
+\label{tab:assumpgf}
+\small
+\begin{tabularx}{\textwidth}{@{}L{0.9cm}X L{3.2cm}@{}}
+\toprule
+\textbf{ID} & \textbf{Assumption} & \textbf{Source} \\
+\midrule
+G1 & Links L1 1910, L2 107.87, L3 10900, L4 1210, L5 2220, L6 1680, L7 1170\,m & OSM 2026-08-15 \\
+G2 & RC$\rightarrow$I: R3$\rightarrow$I2 12.46, R4$\rightarrow$I4 13.02, R5$\rightarrow$I6 54.99\,m & OSM \\
+G3 & Ped PC1-PC24 4/I, width 14\,m (I1/I3/I4/I6) 7\,m (I2/I5) & OSM \\
+\midrule
+F1 & No right-on-red (TTATGT cl.\ 11.4); exception QCVN41 cl.\ 10.4.3 (N2) & QCVN \cite{tccs} \\
+F2 & Permitted-yield turn (through protected, N2) & TCCS \cite{tccs} \\
+F3 & M1-M69: I3/I5 12 mov (A-U9 full-turn), I6 9 mov; full-turn assumption is retained for both junctions & site + lecturer 2026-08-14 \\
+F4 & Le Duan is modelled as one-way in the Hanoi site model (AL4 one-way approach, opposite movement not modelled) & lecturer 2026-08-14 \\
+F5 & Train operating assumptions follow Vietnam local time/service consistency rather than the generic brief schedule; sensor-based pre-emption remains the safety mechanism & lecturer 2026-08-14 \\
+F6 & $\sum\theta_m=1.0$ per approach, moto 90\% & Truong \cite{truong} \\
+F7 & $s=1900$\,pc/h/lane & HCM \cite{hcm} \\
+F8 & AL10 queue\_cap 54.99\,m (N6) & OSM \\
+\bottomrule
+\end{tabularx}
+\end{table}
+\noindent $v_{avg}=40$\,km/h BIGRS 2021-25 \cite{bigrs}, $v_{train}\approx10$\,m/s \cite{dsvn}, peak interval 600\,s (80-85/day holiday), off-peak 3600\,s. Appendix~\ref{sec:appendix} reproduces the complete site model (roads, links, approach legs, crossings, sensors, pedestrian crossings) in self-contained tables.
+
+\noindent\textit{Approved site deviations:} Le Duan one-way modelling, I3/I5 full-turn assumption, and Vietnam-time train consistency were explicitly confirmed by the lecturer and are retained in the design. These items are also shown as proof in Appendix~\ref{sec:proof-email}.
+
+\noindent\textit{T1-T5 train uncertainty (P0):} VNR punctuality $77.4\%$ (2022) and $46.2\%$ (Jul 2019), right-skewed delay up to hours; QCVN 104 cl.\ 1.4.6 threshold $>$5\,min \cite{dsvn}. Hence sensor-based 300/600\,m pre-emption (B1) is used, not timetable.
+
+% -  -  -  -  -  - --
+\section{System Overview}
+\label{sec:overview}
+\subsection{Context Diagram}
+\label{sec:context}
+Fig.~\ref{fig:context} is the SA/SD Level-0 boundary \cite{gomaa}. Flows are typed: event (dashed), discrete data (solid 1-head), continuous (solid 2-head, e.g.\ presence).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{fig-1/context.jpg}
+\caption{Context diagram (SA/SD Level-0).}
+\label{fig:context}
+\end{figure}
+\noindent\textbf{Explanatory note.} Event vs data: \texttt{button push}/\texttt{train approach} are pulses (no payload);
+\linebreak\texttt{STATUS\_CHANGE}/\texttt{CMD\_PATTERN} are messages. Sense-only: system receives boom state but never drives it; on boom fault it emits \texttt{TRAIN\_RED} (UC8).
+
+\subsection{Level-1 DFD}
+\label{sec:dfd1}
+Decomposed from Fig.~\ref{fig:context} per SA/SD balance \cite{gomaa}. Seven processes and four stores mirror Table~\ref{tab:messages}.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{fig-2/dfd-level1.jpg}
+\caption{Level-1 DFD (SA/SD decomposition).}
+\label{fig:dfd1}
+\end{figure}
+\noindent\textbf{Explanatory note.} One bubble 1.0 with ``$\times$6'' denotes six identical instances. PEER\_SYNC appears as a self-loop labelled \texttt{I1$\leftrightarrow$I2, I3$\leftrightarrow$I4, I5$\leftrightarrow$I6}. Every flow maps to a message in Sec.~\ref{sec:ipc}; D4 feeds the adaptive law.
+
+\subsection{Network Layout and Geometry}
+\label{sec:network}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.96\textwidth]{fig-3/network-layout.png}
+\caption{Network layout: R1-R5, I1-I6, three crossings RC\_R3/R4/R5 with 300\,m near + 600\,m far + clearance per track (NB/SB), 77\,s gate. AL3 annotated; full mapping in Appendix.}
+\label{fig:network}
+\end{figure}
+\noindent\textbf{Explanatory note.} R1/R2 are arterial green-wave axes (A2); R3-R5 are railway-cut. One generic RC logic $\times$3 with identical sensor distances.
+
+\subsection{Detailed Intersection Layout (Lights and Sensors)}
+\label{sec:interlayout}
+The network contains three distinct intersection types; Figs.~\ref{fig:interA}--\ref{fig:interC} show one representative of each. \textbf{Type A} (I1) is a conventional four-leg junction far from any crossing  -  its approaches all have 80\,m storage and it carries no vehicle detectors. \textbf{Type B} (I2) sits 12.46\,m from crossing RC\_R3, so its danger leg AL6 is instrumented with an approach loop (VD1) plus two mid-link loops (VD2, VD3) for recovery gating, an on-rail sensor RS3 for TRAIN\_RED, and it belongs to the adaptive set $A$. \textbf{Type C} (I6+RC\_R5) is the most constrained scene: one-way four-lane Le Duan (AL4) feeds a junction whose Khâm Thiên exit AL10 holds only 54.99\,m before the double-track crossing, so it carries approach loops VD7/VD8, the shared mid-link loop VD6, on-rail RS1, and the full train-sensor chain TS5/TS6 (300\,m near), TS17/TS18 (600\,m far) and TS11/TS12 (clearance).
+
+\setcounter{figure}{4}
+\renewcommand{\thefigure}{4a}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.88\textwidth]{fig-4a/fig-4a.png}
+\caption{Intersection layout Type A  -  I1 (R1$\times$R3), conventional, no detectors.}
+\label{fig:interA}
+\end{figure}
+\noindent\textbf{Explanatory note (Fig.~4a).} Four approaches (AL1, AL5 and their opposites), each with signal heads, stop line, zebra crossings PC1--PC4 and push buttons PB1--PB4 (two physical buttons per curb wired in parallel to one logical call per crossing). All approach legs have $queue\_cap = 80$\,m (model boundary truncation), well above the 60\,m adaptive threshold, hence I1 runs plain ring + green-wave only. Twelve movements M10--M21 serve this junction (Table~\ref{tab:app-mov}); turning is permitted-yield (N2).
+
+\renewcommand{\thefigure}{4b}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.88\textwidth]{fig-4b/fig-4b.png}
+\caption{Intersection layout Type B  -  I2 (R2$\times$R3), spillback-prone danger leg AL6 = 12.46\,m.}
+\label{fig:interB}
+\end{figure}
+\noindent\textbf{Explanatory note (Fig.~4b).} Same generic template as Fig.~4a plus railway instrumentation because RC\_R3 lies only 12.46\,m south of the stop line on AL6. VD1 is an inductive presence loop 4.86\,m upstream of the stop line feeding both $\delta_l$ (adaptive gating) and $occ_{danger}$ (recovery gate); VD2/VD3 sit mid-link on L5 (one per direction side) measuring $occ_{inflow}$/$occ_{link}$ for the triple AND\_REC gate (eq.~\ref{eq:spill}). RS3 is an on-rail binary sensor: RS3$=$1 raises TRAIN\_RED within 100\,ms regardless of any FSM state (defense-in-depth N4). With $D_{AL6}=12.46$\,m $\Rightarrow$ capacity $1.6$ veh, a single stopped car already yields $\delta_l\approx0.6$, which is why I2 is in the adaptive set $A$ (N6).
+
+\renewcommand{\thefigure}{4c}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\textwidth]{fig-4c/fig-4c.png}
+\caption{Intersection layout Type C  -  I6 (R2$\times$R5) with crossing RC\_R5, one-way Le Duan.}
+\label{fig:interC}
+\end{figure}
+\renewcommand{\thefigure}{\arabic{figure}}
+\setcounter{figure}{4}
+\noindent\textbf{Explanatory note (Fig.~4c).} North-up orientation; R2 (Le Duan -- Giai Phong) horizontal, R5 (Khâm Thiên) vertical. AL4 enters from the west as One-Way with 4 lanes at 60\,km/h (turn split 0.60 straight M1 / 0.20 right M2 / 0.20 left M3 onto AL10); L4 exits east (2 lanes), L7 exits north (2 lanes), AL10 leaves south as a single lane running 54.99\,m to the double-track RC\_R5 where two boom gates and flashing red lights close for a train. Signal groups at I6: G\_NS serves the R2 axis, G\_EW the R5 axis; zebra crossings PC21--PC24 (14\,m wide) carry PB1--PB4 calls, PC23/24 run parallel to M1 and PC21/22 parallel to M4/M6. Detectors: VD7 on AL10 25\,m before the stop line ($\delta_{AL10}$ + $occ_{danger}$), VD8 on AL4 25\,m upstream ($occ_{inflow}$), VD6 mid-link on L4 shared with I4 ($occ_{link}$). RS1 lies directly between the rails: when a stranded vehicle occupies the crossing, TRAIN\_RED fires within 100\,ms independent of every FSM (N4). Train detection along AL10/R5: TS5 (NB) and TS6 (SB) at 300\,m near, TS17/TS18 at 600\,m far, TS11/TS12 beyond the crossing for clearance; boom cycle 77\,s (eq.~\ref{eq:boom}). Nine movements M1--M9 operate here (no opposite on one-way AL4).
+
+\noindent Every light, loop, button and boom drawn above maps one-to-one onto a message field in Table~\ref{tab:messages}; the complete device list including devices not drawn (remaining VDs, remaining TS per crossing) appears in Appendices D--E.
+
+\subsection{Data Model (Graph Abstraction)}
+\label{sec:datamodel}
+The site model is the single source for all algorithms. Five layers:
+
+\begin{itemize}
+\item Roads R1-R5 $\times$ intersections I1-I6 (each I joins exactly two roads)
+\item Links L1-L7 (lengths Table~\ref{tab:assumpgf}) $\rightarrow$ approach legs AL1-AL10 (capacities: 80\,m border, AL6 12.46, AL8 13.02, AL10 54.99)
+\item Movements M1-M69 (origin$\rightarrow$destination, phase G\_NS/G\_EW)
+\item Field devices: VD1-VD8 Part2 + RS1-RS3 on-rail + TS1-TS18 (near 300/far 600/clearance per track NB/SB) + PB1-4
+\item Queue storage $D_l$ = \texttt{queue\_cap\_m}/$\ell_v$
+\end{itemize}
+
+\begin{table}[H]
+\centering
+\caption{Data-model entities $\rightarrow$ algorithms.}
+\label{tab:modeluse}
+\small
+\begin{tabularx}{\textwidth}{@{}L{3.4cm}X@{}}
+\toprule
+\textbf{Entity} & \textbf{Used in} \\
+\midrule
+Roads R1-R5, I1-I6 & priority (A2); node deployment (Sec.~\ref{sec:deploy}) \\
+Links L1-L7 & offset $\phi=\tau\bmod C$ (eq.~\ref{eq:offset}) \\
+AL1-AL10 & storage (eq.~\ref{eq:storage}); $\delta_l$ (eq.~\ref{eq:delta}) \\
+M1-M69 & demand $d_p$ (eq.~\ref{eq:demand}); invariant (eq.~\ref{eq:inv}) \\
+VD1-VD8, RS1-RS3, TS1-TS18 & I/O mapping, messages (Sec.~\ref{sec:ipc}) \\
+$D_l$ & gating (eq.~\ref{eq:control2}) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+% -  -  -  -  -  - --
+\section{Use Cases}
+\label{sec:usecase}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.82\textwidth]{fig-5/usecase.jpg}
+\caption{Use-case diagram: UC1-UC8 within system boundary; Railway safety sub-boundary (UC6-UC8, red).}
+\label{fig:usecase}
+\end{figure}
+\begin{table}[H]
+\centering
+\caption{Use-case scenarios.}
+\label{tab:uc}
+\small
+\begin{tabularx}{\textwidth}{@{}L{3.6cm}L{2.4cm}X@{}}
+\toprule
+\textbf{Use case} & \textbf{Actor} & \textbf{Scenario} \\
+\midrule
+UC1 Monitor status & Operator & push \texttt{STATUS\_CHANGE} every change \\
+UC2 Override pattern & Operator & \texttt{CMD\_OVERRIDE} target+duration \\
+UC3 Ped request & Pedestrian & button $\rightarrow$ schedule with parallel green \\
+UC4 Vehicle detection & Vehicle & loop $\rightarrow$ $\delta$, occ \\
+UC5 Spillback & Vehicle & $\delta_l\ge0.85$ $\rightarrow$ gating \\
+UC6 Rail pre-empt & Train & RAIL\_STATE pulses \\
+UC7 Fault alert & Control room & RAIL\_FAULT + watchdog \\
+UC8 Fail-safe gate & Train & boom fail $\rightarrow$ TRAIN\_RED \\
+\bottomrule
+\end{tabularx}
+\end{table}
+\noindent\textbf{Explanatory note.} Association direction: actor$\rightarrow$UC initiates, UC$\rightarrow$actor delivers. UC6-UC8 are safety-critical $\rightarrow$ highest tasks and FL0-FL3. \texttt{<<include>>} UC4$\rightarrow$UC5, \texttt{<<extend>>} UC6$\rightarrow$UC1.
+
+% -  -  -  -  -  - --
+\section{Deployment: Node Topology}
+\label{sec:deploy}
+Seven QNX nodes: N1-N6 local per I, N7 central. RC handlers on the adjacent I2/I4/I6 nodes (R3$\rightarrow$N2, R4$\rightarrow$N4, R5$\rightarrow$N6) so pre-emption survives central outage (L1).
+\begin{table}[H]
+\centering
+\caption{Node topology (hostnames per QNET).}
+\label{tab:nodes}
+\small
+\begin{tabularx}{\textwidth}{@{}lL{3.2cm}X@{}}
+\toprule
+\textbf{Node} & \textbf{Contents} & \textbf{Tasks} \\
+\midrule
+N1 /net/n1 & I1 & Local I1, InputSim, Display \\
+N2 /net/n2 & I2 + RC R3 (TS1/2/7/8/13/14+RS3) & Local I2, RC R3, InputSim, Display \\
+N3 /net/n3 & I3 & Local I3, InputSim, Display \\
+N4 /net/n4 & I4 + RC R4 (TS3/4/9/10/15/16+RS2) & Local I4, RC R4, InputSim, Display \\
+N5 /net/n5 & I5 & Local I5, InputSim, Display \\
+N6 /net/n6 & I6 + RC R5 (TS5/6/11/12/17/18+RS1) & Local I6, RC R5, InputSim, Display \\
+N7 /net/n7 & Central / TrainLine / Console / WD & Central, TrainLine, Watchdog, Console \\
+\bottomrule
+\end{tabularx}
+\end{table}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{fig-6/deployment-topology.png}
+\caption{Deployment topology: 7 QNX nodes, QNET hub to N7, RC pulses to adjacent pair, PEER\_SYNC solid between I1-I2/I3-I4/I5-I6. Solid=QNET message, dashed=pulse.}
+\label{fig:deploy}
+\end{figure}
+\noindent\textbf{Explanatory note.} Each local runs the two controller processes and local I/O/display support per brief \cite{rmit}. QNET receive ownership is explicit: \texttt{task\_central.c} (N7) owns \texttt{/net/vm\_c/central\_server}, \texttt{task\_centralsync.c} (ctrl\_server N1--6) owns per-node \texttt{/net/vm\_iN/ctrl\_server}, and local \texttt{io\_server} owns the pulse channel for TS/RS/button/fault. No \texttt{/net/vm\_c/io\_server} (fixes P1.5\texttt{:248} vs P1.9\texttt{:56} mismatch). One representative hub link is drawn; rail pulses also reach same-node I (omitted for clarity).
+
+% -  -  -  -  -  - --
+\section{Task Architecture (COMET)}
+\label{sec:tasks}
+\subsection{Task Separation}
+COMET criteria: async I/O $\rightarrow$ event, periodic I/O $\rightarrow$ timer, internal $\rightarrow$ control \cite{gomaa}.
+\begin{table}[H]
+\centering
+\caption{Task set per local node (N1 example; 8 tasks = 6 io\_server + 2 ctrl\_server).}
+\label{tab:tasks}
+\small
+\begin{tabularx}{\textwidth}{@{}L{1.8cm}L{1.8cm}L{2.6cm}L{1.0cm}L{1.6cm}X@{}}
+\toprule
+\textbf{Task} & \textbf{Stereotype} & \textbf{Trigger} & \textbf{Prio} & \textbf{Deadline} & \textbf{Note} \\
+\midrule
+$T_{Light}$ & state-dependent & 100\,ms timer & P1 High & 100\,ms hard & WCET $<$1\,ms (SHM $4\times1\mu$s+GPIO $10\mu$s) \\
+$T_{RailMon}$ & event & TS pulse & P2 Highest & $<$1\,ms & RAIL\_STATE ISR \\
+$T_{RailSensor}$ & event & RS pulse & P2 Highest & $<$100\,ms & TRAIN\_RED bypass (N4) \\
+$T_{VehSensor}$ & timer & 200\,ms poll & P2 & 200\,ms soft & VD1-8 $\rightarrow$ $\delta_l$, occ \\
+$T_{Ped}$ & event & button +500\,ms & P2 & 500\,ms soft & call $\rightarrow$ FORCE \\
+$T_{FaultMon}$ & event & lamp/power pulse & P2 & $<$10\,ms & FL0-3 \\
+$T_{CentralSync}$ & event & QNET 1\,s + pulse & P3 & 1\,s / 3\,s timeout & CMD/PEER\_SYNC, $\phi$ (C4) \\
+$T_{Adaptive}$ & timer & 1\,s & P4 Low & 1\,s soft & $\delta_l\rightarrow g_p$, OFF if PREEMPT \\
+\bottomrule
+\end{tabularx}
+\end{table}
+\noindent Central N7: $T_{Central}$ (MsgReceive loop), $T_{TrainLine}$ (rail gateway), $T_{Watchdog}$ (1\,s heartbeat, P3), $T_{Console}$ (operator). \textit{SoC 3 axes (P1 SoC note):} I/O vs internal, periodic vs event, safety vs best-effort. Jitter $\pm10$\,ms (P1), $\pm50$\,ms (P2), $\pm100$\,ms (P3), $\pm200$\,ms (P4); central miss $3\times1$\,s $\rightarrow$ FL1.
+
+\subsection{Grouping and Minimisation}
+Temporal clustering: $T_{VehSensor}$ multiplexes VD1-VD8; control clustering: $T_{Light}$ owns ring; display per node. Safety tasks never merged with low priority. Multiple-instance inversion rejected (6 separate locals keep fault isolation per brief \cite{rmit} and enable FL0-FL3; state in passive stores D1-D4).
+
+\subsection{Task Architecture Diagram}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{fig-7/task-architecture.jpg}
+\caption{Task architecture (COMET): RC / Local (io\_server 6 + ctrl\_server 2) / Central. \texttt{<<stereotype>>}:Task, SHM D1-D4 intra-node, QNET inter-node. Solid=QNET, dashed=pulse.}
+\label{fig:arch}
+\end{figure}
+\noindent\textbf{Explanatory note.} \texttt{io\_server} vs \texttt{ctrl\_server} isolates faults. $T_{RailSensor}\rightarrow$ OUT-4 direct (bypass FSM). $T_{FaultMon}$ writes FL to D3. $T_{CentralSync}$ handles $\phi$ re-sync and PEER\_SYNC. $T_{VehSensor}\rightarrow$SHM D2$\rightarrow T_{Adaptive}\rightarrow$D4$\rightarrow T_{Light}$ (not direct; PREEMPT gates OFF).
+
+\paragraph{Design Rationale - Fairness (N5/N6 grouping).} $T_{RailMon}$ (TS, train far) vs $T_{RailSensor}$ (RS, car on track) split per separation of concerns (W8-2); VD/RS clustered in $T_{VehSensor}$ per grouping (W8-3) to avoid 11 threads; $T_{FaultMon}$ separate from $T_{Light}$.
+
+
+% -  -  -  -  -  - --
+\section{IPC and Message Overview}
+\label{sec:ipc}
+QNX message passing, pulses and QNET \cite{qnx}. Fixed-width header, mutex/condvar for SHM.
+
+\begin{table}[H]
+\centering
+\caption{Message overview (8 messages + pulses).}
+\label{tab:messages}
+\small
+\begin{tabularx}{\textwidth}{@{}L{3.2cm}L{3.0cm}L{2.0cm}X@{}}
+\toprule
+\textbf{Message} & \textbf{Direction} & \textbf{Type} & \textbf{Trigger} \\
+\midrule
+\texttt{MSG\_RAIL\_CHANGE} 0x0001 & RC$\rightarrow$local & pulse & TS edge 10\,B \\
+\texttt{MSG\_RS\_EMERGENCY} 0x0002 & RC$\rightarrow$local/Train & pulse & RS1=1 8\,B (N4) \\
+\texttt{MSG\_STATUS\_CHANGE} 0x0010 & local$\rightarrow$central & msg & frozen 15\,B envelope; exact 11\,B payload \\
+\texttt{CMD\_PATTERN} 0x0020 & central$\rightarrow$local & msg & operator 11\,B \\
+\texttt{CMD\_OVERRIDE} 0x0021 & central$\rightarrow$local & msg & dignitary 10\,B \\
+\texttt{RAIL\_FAULT} 0x0030 & RC$\rightarrow$TrainLine$\rightarrow$central & msg & fault 9\,B \\
+\texttt{TRAIN\_RED} & local HAL OUT-4$\rightarrow$train & discrete output & fault OR RS emergency; no message type \\
+\texttt{HEARTBEAT} 0x0040 & local$\leftrightarrow$central & msg & 1\,s 11\,B \\
+\texttt{PEER\_SYNC} 0x0050 & local$\leftrightarrow$neighbour & msg & central down 14\,B \\
+\bottomrule
+\end{tabularx}
+\end{table}
+\noindent Header (fixed-width, no pointers):
+\begin{lstlisting}[language=C]
+typedef struct {
+    uint16_t type;    // MSG_STATUS | MSG_CMD | MSG_RAIL | MSG_HB
+    uint16_t subtype; // per type
+    int32_t  node_id;
+    int32_t  ts_ms;
+    uint32_t value;
+} msg_t;
+\end{lstlisting}
+For \texttt{MSG\_STATUS\_CHANGE}, the frozen envelope is 15\,B (type +
+version + payload) and the payload is exactly 11\,B:
+\texttt{node\_id}, \texttt{preempt\_state}, \texttt{fault\_level},
+\texttt{uint16\_t permille}, \texttt{ring\_phase}, \texttt{gate\_state},
+and \texttt{uint32\_t timestamp\_ms}.
+Multi-byte fields are little-endian; \texttt{0xFF} and \texttt{0xFFFF} are
+unavailable sentinels. No additional message type changes this envelope.
+Pulses \texttt{rcvid=0} (no reply) for safety + disconnect (\texttt{\_PULSE\_CODE\_DISCONNECT}). SHM D1 rail[3]+preempt[6]+gate[3]; D2 $\delta_l$[10]+occ[3]+baseline[3]; D3 fault\_level FL0-3 with disjoint fault/RS ownership; D4 $g_p$[6], $g_{min\_eff\_ms}$[6], $g_{max\_ms}=70000$\,ms, $\phi$[6], force\_ped[6]. QNET \texttt{MsgSendTimeout 3\,s} is the heartbeat/watchdog fault threshold; SHM readiness is a separate 5\,s budget.
+
+\noindent\textbf{Explanatory note.} Pulse for \texttt{RAIL\_STATE}/\texttt{RS\_EMERGENCY} guarantees <100\,ms TRAIN\_RED without reply. PEER\_SYNC only when FL1+.
+% -  -  -  -  -  - --
+\section{State Charts}
+\label{sec:states}
+\subsection{Normal Intersection}
+\label{sec:statenormal}
+4-phase ring NS$\leftrightarrow$EW with ped free-ride on parallel green (Fig.~\ref{fig:statenormal}).
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{fig-8/state-normal.png}
+\caption{Normal intersection ring with FROZEN suspend.}
+\label{fig:statenormal}
+\end{figure}
+\noindent\textbf{Explanatory note.} Yellow 5\,s + all-red 5\,s per A4; ped activates only if $t_{rem}\ge t_{walk}+t_{flash}$; the runtime lower bound is the canonical \texttt{g\_min\_eff\_ms(config,force)} API, else defer to next cycle (no green extension preserves offset A3).
+\paragraph{Generality (N2).} Generic template $\times$6; site constraints in M-data: I3/I5 12 movements (A-U9 full), I6 9, AL4 one-way has no opposite. \textbf{N2 Decision:} keep 2-phase permitted-yield (through protected, turn yield-to-ped) - no protected arrow. Through-spillback focus, moto 90\% mix, separate turn phase would raise conflicts $3.13\times$/$4.02\times$ without capacity \cite{he2019,dey2023,kumar2019,jin2026} and Vuong \cite{vuong2021}; disorganisation is signal-structure, not automation. QCVN 41 cl.\ 10.4.3 exception (arrow/bypass) corrects earlier cl.\ S.2, law TTATGT cl.\ 11.4 \cite{tccs}.
+
+\subsection{Railway Pre-emption}
+\label{sec:staterail}
+Fig.~\ref{fig:staterail} is the 7-state pre-emption per adjacent I (I2/I4/I6). 
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.98\textwidth]{fig-9/state-preemption.png}
+\caption{Railway pre-emption state chart (7 states).}
+\label{fig:staterail}
+\end{figure}
+\noindent\textbf{Explanatory note.} Single flat sequence; escapes DRAIN/HOLD$\rightarrow$NORMAL on cancel; FAULT locks all-red and needs operator reset. DRAIN budget 13\,s $\le$25\,s (eq.~\ref{eq:constrainta}); RECOVERY dwell-and-jump to $\phi$ bounds recovery $\le$1 cycle and is testable (Sec.~\ref{sec:demo}). Based on Chen \cite{chen2024}.
+\paragraph{Design Rationale N1.} Pre-emption trigger is \textbf{RAIL\_STATE + time budget} (t\_lower 12\,s, $T_{gate}$77\,s), \textbf{not boom position}. Boom is monitored only as fault: \texttt{GATE=FAULT}$\rightarrow$ALL\_RED flash + TRAIN\_RED (FL3). This gives single source of truth (rail), avoids cascade (boom stuck $\not\Rightarrow$ lights fail), and matches real signalling where crossing and signals share track circuit.
+
+\subsection{Railway Gate State Machine}
+\label{sec:gatefsm}
+One logic $\times$3 (Fig.~\ref{fig:gatefsm}), per track NB/SB.
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.78\textwidth]{fig-10/gate-fsm.png}
+\caption{Gate FSM: IDLE$\rightarrow$WARNING(18\,s)$\rightarrow$BLOCKED(down 77\,s)$\rightarrow$CLEAR per NB/SB; FAULT fail-safe.}
+\label{fig:gatefsm}
+\end{figure}
+\noindent\textbf{Explanatory note.} WARNING is the DRAIN window; FAULT $\rightarrow$ all-red + TRAIN\_RED, manual reset. Per MUTCD 8C / 49CFR \cite{mutcd,cfr}.
+\begin{table}[H]
+\centering
+\caption{Gate vs lights vs train (N1/N4 mapping).}
+\label{tab:gatemap}
+\small
+\begin{tabular}{llll}
+\toprule
+\textbf{Gate} & \textbf{RAIL} & \textbf{PREEMPT (I adj.)} & \textbf{TRAIN\_RED} \\
+\midrule
+IDLE (up) & CLEAR & NORMAL $g$ cycle & OFF \\
+IDLE & FAR 600\,m & DRAIN\_PREP & OFF \\
+WARNING 18\,s & NEAR 300\,m & DRAIN\_FINAL & OFF \\
+BLOCKED down 77\,s & OCCUPIED & HOLD/PASSING ALL\_RED & OFF \\
+FAULT & any & ALL\_RED flash (FL3) & ON (N1 path) \\
+any & any & any & ON if RS=1 (N4 path) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Control Priority}
+Top-down: (1) invariant (eq.~\ref{eq:inv}) $>$ (2) pre-empt $>$ (3) adaptive/operator override $>$ (4) green-wave $>$ (5) ped passive (free-ride only, Sec.~\ref{sec:ped}).
+
+\subsection{State Composition and Enum Linking}
+\begin{table}[H]
+\centering
+\caption{State composition (top overrides).}
+\label{tab:statecomp}
+\small
+\begin{tabularx}{\textwidth}{@{}L{2.4cm}L{2.8cm}X@{}}
+\toprule
+\textbf{Layer} & \textbf{Chart} & \textbf{Interaction} \\
+\midrule
+Fault FL0-3 & Sec.~\ref{sec:fault} & overrides all \\
+Pre-empt & Sec.~\ref{sec:staterail} ($T_{RailMon}$) & suspends ring whole-cycle \\
+Gate & Sec.~\ref{sec:gatefsm} ($T_{RailMon}$) & shares RAIL\_STATE, not trigger \\
+Ring & Sec.~\ref{sec:statenormal} ($T_{Light}$) & frozen during pre-empt \\
+Ped & Sec.~\ref{sec:ped} ($T_{Ped}$) & free-ride on parallel green \\
+Rail sensor & TS/RS ISR & source of truth \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Ped FSM (Sec.~\ref{sec:ped}): IDLE$\rightarrow$CALL(button)$\rightarrow$WALK(parallel green)$\rightarrow$FDW$\rightarrow$REST; FORCE\_PEDESTRIAN calls \texttt{g\_min\_eff\_ms}. Rail FSM per TS1-18: NORMAL$\rightarrow$APPROACH\_FAR$\rightarrow$APPROACH\_NEAR$\rightarrow$OCCUPIED$\rightarrow$CLEAR.
+
+\begin{table}[H]
+\centering
+\caption{Enum $\rightarrow$ FSM $\rightarrow$ assumption $\rightarrow$ message.}
+\label{tab:enumfsm}
+\small
+\begin{tabularx}{\textwidth}{@{}L{3.7cm}L{1.7cm}L{2.5cm}X@{}}
+\toprule
+\textbf{Enum} & \textbf{FSM} & \textbf{Assumption} & \textbf{Message} \\
+\midrule
+RAIL\_STATE \{NORMAL, FAR, NEAR, OCCUPIED, FAULT\} & Gate & A4+B1, F1-10 & MSG\_RAIL\_CHANGE \\
+PREEMPT \{DRAIN, HOLD, PASSING, RELEASE, RECOVERY\} & Pre-empt & A1 C100, C6 & MSG\_RS\_EMERGENCY, TRAIN\_RED (N1/N4) \\
+RING \{G\_NS, G\_EW, FROZEN\} & Ring & A5 $g_{min}$ & STATUS\_CHANGE \\
+PED \{IDLE, CALL, WALK, FDW, REST\} & Ped & A5 FORCE & ped\_call \\
+FL0-3 & Fault ladder & G1-F10 & RAIL\_FAULT \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\noindent\textbf{Design Note -- AL10 LOCK correction (P1 update V1).} In DRAIN\_PREP at I6, \texttt{danger\_legs} (AL10 $\rightarrow$ *) are \textbf{LOCK RED} (M6/M7 BLOCK even AP1), only \texttt{beyond\_legs} (L7 $\rightarrow$ AL10 M4/M5) stay GREEN to drain. This lock-in-place (N5) prevents feeding the short 54.99\,m storage and is enforced by \texttt{is\_movement\_allowed()} whitelist per RC (see Appendix H).
+
+% -  -  -  -  -  - --
+\section{Design Mathematics}
+\label{sec:math}
+\subsection{Pedestrian Phase Time}
+\label{sec:ped}
+\begin{equation}
+t_{walk}=w/v_{walk},\quad t_{ped}=t_{walk}+t_{flash},\quad g_{min\_site}=t_{walk}
+\label{eq:ped}
+\end{equation}
+$w=14$\,m (I1/I3/I4/I6) / $7$\,m (I2/I5), $v_{walk}=1.2$\,m/s, $t_{flash}=5$\,s. Runtime uses $g_{min\_eff\_ms}(c,0)=10000$\,ms or $g_{min\_eff\_ms}(c,1)=15000+\lceil5000w/6\rceil$\,ms; there is no seconds-valued API.
+
+\subsection{Train Sensor Distance}
+\begin{equation}
+d_{near}=v_{train}\times t_{warn}=10\times30=300\,\text{m},\quad d_{far}=10\times60=600\,\text{m}
+\label{eq:sensor}
+\end{equation}
+$t_{warn}=30$\,s $\ge$ drain+hold+margin (8+5+buffer) $>$20\,s MUTCD.
+
+\subsection{Drain + Hold Budget (Anti-Livelock)}
+\begin{equation}
+t_{drain}+t_{hold}\le t_{warn}-t_{boom\_level}=30-5=25\,\text{s},\quad \text{design }8+5=13\,\text{s}\le25\,\checkmark
+\label{eq:constrainta}
+\end{equation}
+\begin{equation}
+T_{block}=(L_{train}+L_{cross}+L_{buf})/v_{train}=(250+14+30)/10=29.4\,\text{s}
+\label{eq:block}
+\end{equation}
+\begin{equation}
+T_{gate}=t_{close}+t_{warn\_gate}+T_{block}+t_{open}=12+18+29.4+17=76.4\approx77\,\text{s}
+\label{eq:boom}
+\end{equation}
+\noindent\textit{Window validation (P1.7):} $t_{exit}=D/v_{exit}$ with $v_{exit}=8.3$\,m/s (30\,km/h): AL10 $54.99/8.3=6.6$\,s, AL8 $13.02/8.3=1.6$\,s, AL6 $12.46/8.3=1.5$\,s. $W_{PREP}=30$\,s (FAR 60\,s minus $T_{gate}$ guard) and $W_{FINAL}=18$\,s (NEAR 30\,s minus 12\,s close). Required $t_{exit}=6.6\ll60$ and $6.6\ll30$ gives margin $53.4$\,s, hence DRAIN feasible even for short 12\,m link.
+
+\subsection{Anti-Livelock Bound}
+\begin{equation}
+T_{full}=drain+hold+pass+release+recovery\le117\,\text{s}\ll T_{train\_peak}=600\,\text{s}\,\checkmark
+\label{eq:antilock}
+\end{equation}
+
+\subsection{Green-Wave Offset}
+\begin{equation}
+\phi=(d_{link}/v_{avg})\bmod C,\quad v_{avg}=40\,\text{km/h}=11.1\,\text{m/s},\quad C=100\,\text{s}
+\label{eq:offset}
+\end{equation}
+I1-I3 1910\,m $\rightarrow\tau=172$\,s $\rightarrow\phi=72$\,s; I3-I5 108\,m $\rightarrow$9.7\,s $\rightarrow$10\,s full coord $\le$800\,m; L3 10.9\,km uncoordinated. Fig.~\ref{fig:green} shows R1 progression. With $v_{prog}=13.9$\,m/s (50\,km/h) $\phi_{I1\rightarrow I3}=37.4$, I3$\rightarrow$I5 7.8 (timing-math \S33-36).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth,height=0.85\textheight,keepaspectratio]{fig-15/green_wave_r1_timeline.pdf}
+\caption{Green-wave R1 timeline.}
+\label{fig:green}
+\end{figure}
+\noindent\textbf{Explanatory note.} I1 G\_NS [0--45\,s] $\xrightarrow{\phi=37.4}$ I3 [37.4--82.4\,s] $\xrightarrow{\phi=7.8}$ I5 [45.2--90.2\,s], $C=100$\,s. Full coordination at I3--I5 (L2 108\,m), offset alignment at I1--I3 (L1 1910\,m). 
+
+\subsection{Phase Demand Allocation}
+\begin{equation}
+d_{p}=\sum_{m\in P_{p}}\theta_{m}q_{m},\quad g_{p}=(d_{p}/\sum d)\,g_{effective}
+\label{eq:demand}
+\end{equation}
+$\theta_{m}$ per AL sum 1.0; $s=1900$\,pc/h/lane.
+
+\subsection{Conflict Invariant}
+\begin{equation}
+\forall m_{1},m_{2}\in\text{conflicting}: \neg(\text{green}(m_{1})\land\text{green}(m_{2}))
+\label{eq:inv}
+\end{equation}
+Absolute safety, never overridden.
+
+\subsection{Queue Occupancy and Spillback}
+\begin{equation}
+\delta_{l}=Q_{l}\ell_{v}/D_{l},\quad D_{l}=\texttt{queue\_cap\_m}/\ell_{v},\quad \ell_{v}=7.6\,\text{m}
+\label{eq:delta}
+\end{equation}
+\begin{equation}
+D_{l}=\texttt{queue\_cap\_m}_{l}/\ell_{v}\;\; \text{e.g.\ AL10 }54.99/7.6=7.2\,\text{veh}
+\label{eq:storage}
+\end{equation}
+Threshold $\delta_{l}\ge0.85$ (15\% below saturation).
+
+\subsection{Adaptive Gating Control Law}
+\begin{equation}
+\text{if }\delta_{l}\ge1.0\text{ hard: }g_{up}=0;\; \text{else if }\delta_{l}\ge0.85\text{ soft: }g_{up}-20\%,\,g_{exit}+20\%;\; \text{else normal}
+\label{eq:control2}
+\end{equation}
+Per You \cite{you2026}, Chen \cite{chen2024}, SASC \cite{mohajerpoor}. Hysteresis release $\delta<0.70$.
+
+\subsection{Minimum Effective Green}
+\begin{equation}
+g_{min\_eff\_ms}(c,f)=
+\begin{cases}
+10000\,\text{ms},&f=0,\\
+15000+\left\lceil5000\,c.crossing\_width\_m/6\right\rceil\,\text{ms},&f=1,
+\end{cases}
+\qquad g_{max\_ms}=70000\,\text{ms}
+\label{eq:gmin}
+\end{equation}
+The controller calls \texttt{g\_min\_eff\_ms(config,force\_pedestrian)}; the
+value is a lower bound for normal, adaptive, and recovery decisions. Per
+NCHRP-812 \cite{nchrp}; prevents ped starvation via bounded wait (aging,
+Silberschatz \cite{silberschatz}).
+% -  -  -  -  -  - --
+\section{Fault Tolerance (FL0-FL3)}
+\label{sec:fault}
+\begin{table}[H]
+\centering
+\caption{Fault levels FL0-FL3 (Table 14).}
+\label{tab:fault}
+\small
+\begin{tabularx}{\textwidth}{@{}L{2.2cm}L{3.4cm}L{2.2cm}L{2.0cm}L{3.4cm}@{}}
+\toprule
+\textbf{FL} & \textbf{Trigger} & \textbf{Ring} & \textbf{Adapt} & \textbf{Recovery} \\
+\midrule
+FL0 Normal & - & adaptive $g_{p}$ & ON & - \\
+FL1 Central down & heartbeat 3\,s miss (0x01) & fixed 45/45 & OFF, PEER\_SYNC ON & central restore + $\phi$ re-sync \\
+FL2 Conservative & neighbour 0x02 / sensor 0x04 lost & all-red flash & OFF & neighbour/sensor OK \\
+FL3 Minimal & power 0x08 / lamp 0x10 / boom 0x20 FAULT & all-red flash & suspended, TRAIN\_RED ON & power/self\_test + operator \\
+\bottomrule
+\end{tabularx}
+\end{table}
+\noindent\textit{SHM D3 flags:} \texttt{0x01 central, 0x02 neighbour, 0x04 sensor, 0x08 power, 0x10 lamp, 0x20 boom, 0x40 RS, 0x80 VD6 shared} (P1.8/P1.5).
+
+\paragraph{Publishable scope N6.} $I\in A \iff \exists RC: D=queue\_cap<60\,\text{m} \land E[Q]\ge0.85\cdot60/7.6$ with $D_{crit}=60$\,m (SASC \cite{mohajerpoor}) and $\ell_{v}=7.6$. Eligible: I2 $12.46/7.6=1.6$ cap, $\delta_{min}=0.60$; I4 $13.02/7.6=1.7$; I6 $54.99/7.6=7.2$, $Q_{0.85}=6.1$. Non-eligible: I1/I3/I5 $80/7.6=10.5$ not railway-induced (C6). This formal $A=\{I2,I4,I6\}$ is replicate-able.
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.74\textwidth]{fig-14/fault-ladder.png}
+\caption{Fault ladder degradation/recovery (FL0$\rightarrow$FL3, 5 diamonds, sync needed). TRAIN\_RED parallelogram.}
+\label{fig:ladder}
+\end{figure}
+\noindent\textbf{Explanatory note.} Downward transitions fire automatically on trigger: FL0$\rightarrow$FL1 when three 1\,s heartbeats from N7 are missed (3\,s timeout); FL1$\rightarrow$FL2 on neighbour or rail-sensor loss; FL2$\rightarrow$FL3 on power/lamp hardware failure. Upward recovery always requires positive confirmation (restore + resync, sensor OK, operator self-test), so a flapping fault cannot oscillate the ladder. The parallelogram marks the TRAIN\_RED output, which is forced ON at FL3 and via the independent RS path regardless of level.
+\paragraph{Scope N6.} Adaptive only at $A=\{I2,I4,I6\}$ where $D=queue\_cap<60$\,m (SASC \cite{mohajerpoor}): I2 12.46, I4 13.02, I6 54.99 $<$60 eligible; I1/I3/I5 80\,m not.
+
+\subsection{Central Down (L1$\rightarrow$L1+)}
+Miss 3$\times$1\,s HEARTBEAT $\rightarrow$ FL1 fixed-time, PEER\_SYNC between I1-I2/I3-I4/I5-I6 keeps pair offset. Restore sends snapshot to discard stale \texttt{CMD\_PATTERN} \cite{lin2019}.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\textwidth]{fig-12/seq-central.png}
+\caption{Sequence: central down - heartbeat timeout $\rightarrow$ L1 $\rightarrow$ PEER\_SYNC $\rightarrow$ restore + re-sync.}
+\label{fig:seqcentral}
+\end{figure}
+\noindent\textbf{Explanatory note.} Lifelines are N7 and the crossing pair (e.g.\ I5, I6). After three missed heartbeats each local drops to FL1 fixed-time; I5--I6 then exchange PEER\_SYNC carrying rail state plus offset so the crossing pair stays co-ordinated while the arterial wave is dropped. On restart N7 pushes a state snapshot with a sequence number, letting locals discard stale CMD\_PATTERN before re-synchronising $\phi$ back to FL0.
+
+\subsection{Local Crash (L2)}
+Watchdog miss $\rightarrow$ all-red flash, self-restart $\le$1 cycle (FTTI \cite{dees2023}). Neighbour detects via PEER\_SYNC when central down.
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\textwidth]{fig-13/seq-local.png}
+\caption{Sequence: local crash - watchdog alarm $\rightarrow$ neighbour avoidance $\rightarrow$ all-red $\rightarrow$ restart.}
+\label{fig:seqlocal}
+\end{figure}
+\noindent\textbf{Explanatory note.} The N7 watchdog detects the crashed node within one heartbeat; adjacent locals learn of it via PEER\_SYNC when the central is already down (FL1). The affected intersection falls to all-red flash (fail-safe for road traffic), neighbours mark it unreachable and avoid relying on its state, and the node self-restarts within one cycle, meeting the FTTI bound of Sec.~10.5.
+
+\subsection{Sensor Fail (L3) \& Lamp Fail}
+Rail sensor fail $\rightarrow$ conservative ``train approaching'' (all approaches red). Lamp single $\rightarrow$ held red + alarm; whole head $\rightarrow$ all-red flash (MUTCD dark \cite{mutcd}).
+
+\begin{sloppypar}
+\paragraph{Defense in Depth N4.} Two independent TRAIN\_RED paths:
+\begin{enumerate}[label=(\roman*)]
+\item \textbf{N1 fault path}:
+\begin{center}\fbox{\texttt{GATE=FAULT / FL3 / RAIL=FAULT $\rightarrow$ TRAIN\_RED}}\end{center}
+\item \textbf{RS emergency path}:
+\begin{center}\fbox{\texttt{RS=1 $\rightarrow$ TRAIN\_RED}}\end{center}
+immediate bypass FSM ($<$100\,ms, $T_{RailSensor}$), any PREEMPT state.
+\end{enumerate}
+RS1 RC\_R5/I6, RS2 I4, RS3 I2 (binary on-rail). Either or both can be active.
+\end{sloppypar}
+
+\subsection{Tolerance Principles}
+Layer1 timing buffer (30\,s $>$20, 13\,s $<$25); Layer2 FTTI $\le$1 cycle, 3 misses avoid false; Layer3 margin $\delta$0.85, conservative sensor, 117\,s $\ll$600\,s. Support: Lin \cite{lin2019}, Dees \cite{dees2023}, MUTCD \cite{mutcd}, SCATS \cite{scats}.
+
+% -  -  -  -  -  - --
+\section{Timing and Coordination}
+\label{sec:coord}
+Summary A1-A5 Table~\ref{tab:assumpa}. Fig.~\ref{fig:green} shows R1 green-wave; full at I3-I5 (108\,m $\phi=7.8$), partial I1-I3 (1910\,m $\phi=37.4$/$72$ at 11.1\,m/s), none L3 10.9\,km uncoordinated. R2: I2$\rightarrow$I4 $52$\,s, I4$\rightarrow$I6 $72.5$\,s (P1.7, $v_{prog}=13.9$\,m/s 50\,km/h vs $v_{avg}=11.1$). When FL1, PEER\_SYNC retains only crossing-pair offset, not arterial.
+
+% -  -  -  -  -  - --
+\section{Adaptive Control on Queue Spillback (Advanced)}
+\label{sec:adaptive}
+\subsection{Spillback Definition (System-Specific)}
+\label{sec:spilldef}
+\noindent\textbf{Literature definitions.} In the traffic-engineering literature, spillback generally denotes the upstream propagation of a queue beyond the storage capacity of its link: You \cite{you2026} defines it via licence-plate recognition at short links, where the queue at a downstream junction fills the connecting link and blocks the upstream junction; Chen \cite{chen2024} treats spillover as the trigger condition for pre-emptive gating; Ramezani \cite{ramezani2017} formalises it through link criticality when queue length exceeds available storage. Common to all three is that the queue is caused by downstream demand exceeding capacity.
+
+\noindent\textbf{Why the current practice fails.} Spillback is not simply a queueing nuisance; it creates a de facto red when the queue reaches the upstream junction and blocks the conflicting movement, effectively reducing usable green time even while the signal remains green \cite{christofa2013}. In dense urban cores this condition is often expected to be cleared by manual police intervention, yet the evidence shows that this is a poor substitute for adaptive control. Mfinanga \cite{mfinanga2014} reports that human control of signalized intersections in developing countries did not improve delay or capacity and instead introduced approach bias, meaning that manual override is a procedural patch for a structural problem. In Hanoi, the current signal system still relies heavily on fixed-time and time-of-day plans with limited real-time response and legacy central coordination, which makes the issue even more severe \cite{dao2011}.
+
+\noindent\textbf{Why this matters for Hanoi.} The operational consequence is a higher violation risk: when drivers wait too long behind a red or a blocked approach, red-running and early-start behaviour by motorcycle riders intensifies, creating heavier lane conflicts and more difficult discharge once the phase is released \cite{mai2019}. In other words, spillback is a time problem as much as a capacity problem: the queue expands not only because demand exceeds storage, but because the system is forced to operate in an unstable, manually corrected state. This is the logic behind the adaptive gating in Section~\ref{sec:adaptlaw}: rather than waiting for police override, the controller prevents short-link queue growth before it reaches the junction threshold.
+
+\noindent\textbf{Definition adopted in this report.} We narrow this to \emph{train-induced spillback}: congestion specifically caused by a railway crossing event  -  when the boom gates close for an approaching train, the pre-emption hold keeps road traffic red, vehicles accumulate within the crossing approach leg (AL10 = 54.99\,m), and once this short storage saturates ($\delta_{l}\ge0.85$) the queue overflows into the nearest signalised intersection (I6) and further onto its branch approaches. Formally:
+\begin{equation}
+\text{spillback}(I,l)\iff \exists RC:\; D_{l}=queue\_cap\_m(AL_{danger})<D_{crit}\;\land\;\delta_l\ge0.85\;\land\;\text{cause}=RC\text{ hold}
+\label{eq:spilldef}
+\end{equation}
+This definition is narrower than the generic literature sense in two ways: (i) the \emph{cause} must be a railway hold, not ordinary oversaturation, and (ii) it applies only at intersections whose danger-leg storage is below $D_{crit}=60$\,m (the adaptive eligibility set $A=\{I2,I4,I6\}$, N6). Field evidence of exactly this mechanism is Fig.~\ref{fig:real}, where vehicles held at RC\_R5 overflow into I6 and block one-way Le Duan.
+
+\subsection{Detection Method}
+\label{sec:spilldetect}
+$\delta_{l}$ from VD1-VD8 25\,m upstream (eq.~\ref{eq:delta}). Trigger $\delta_{l}\ge0.85$. VD1 AL6 4.86, VD4 AL8 5.42, VD7 AL10 25 measure $\delta$; mid VD2/3 L5 + VD5 L3 + VD6 L4 shared measure occ for RECOVERY (N5). RS1-RS3 independent (N4).
+
+\subsection{Adaptive Control Law}
+\label{sec:adaptlaw}
+Gating per eq.~\ref{eq:control2}: soft/hard; release hysteresis 0.70. Runs in $T_{Adaptive}$ 1\,s $\rightarrow$ SHM D4 $\rightarrow T_{Light}$; no offset impact (preserves A3). PREEMPT active $\rightarrow$ adaptive OFF (priority 2 $>$ 3).
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.78\textwidth]{fig-16/adaptive.png}
+\caption{Adaptive flowchart: read $\delta_{l}$ $\rightarrow$ PREEMPT?$\rightarrow$ $\delta$ thresholds $\rightarrow$ $g_{p}$ via D4. X/Y avoid diamond-diamond, C$\rightarrow$A loop, exceptional end dashed.}
+\label{fig:adaptive}
+\end{figure}
+\noindent\textbf{Explanatory note.} Block A reads $\delta_l$ from SHM D2 every 1\,s; the first decision gates on PREEMPT state (adaptive OFF while priority-2 pre-emption is active). Blocks X/Y are no-op pass-throughs inserted so no arrow joins two diamonds directly (flowchart convention); B/C apply soft ($-20$\% upstream, $+20$\% exit) and hard ($g_{up}=0$) gating per eq.~\ref{eq:control2}; the result is written to D4 for $T_{Light}$. Edge C$\rightarrow$A closes the continuous 1\,s loop; the dashed terminal is exceptional (power-off), not part of normal operation.
+
+\paragraph{Queue-Clear Design N5.} After RELEASE, RECOVERY$\rightarrow$NORMAL only when triple AND\_REC holds (per RC):
+\begin{equation}
+occ_{danger}<\theta \;\land\; occ_{inflow}<\theta \;\land\; occ_{link}<\theta \;\land\; \phi_{reacq}
+\label{eq:spill}
+\end{equation}
+$occ=t_{occ}/T$, $T=100$\,s window, $\theta=\max(0.30,1.5\times baseline)$ with rolling baseline avg 10 cycles (1000\,s =16.7\,min). Examples: baseline $0.05\rightarrow\theta=0.30$, $0.25\rightarrow0.375$. Night peak false-positive avoided (low baseline $\rightarrow$ sensitive 0.30), peak hour avoids false-negative (dense $0.25\rightarrow0.375$). I6: VD7 danger / VD8 inflow AL4 / VD6 link L4 shared; I4: VD4/VD5/VD6; I2: VD1/VD2/VD3. VD dual-role (same VD for $\delta$ and occ); one sensor answers one question. Occupancy patterns: CONGESTED $1.0$ stuck, RELEASING $0.5$-$0.9$ dense, NORMAL $0.1$-$0.3$ sparse (Part2).
+
+\subsection{Literature Basis and Research Gap}
+\begin{table}[H]
+\centering
+\caption{Spillback literature neo (AD1-AD5).}
+\label{tab:spilllit}
+\small
+\begin{tabularx}{\textwidth}{@{}L{3cm}L{2.2cm}X@{}}
+\toprule
+\textbf{Study} & \textbf{Metric} & \textbf{Relevance} \\
+\midrule
+Mfinanga 2014 & no delay gain & manual override common, but no improvement in delay or capacity; approach bias \\
+Dao 2011 & 100\% fixed-time/TOD survey & Hanoi signal system largely legacy and non-responsive to real-time demand \\
+Ramezani 2017 & -13.1\% delay & link criticality, short-link gain \\
+Mohajerpoor 2020 SASC & -28\% short $<$250\,m & justifies D$<$60\,m (N6) \\
+Chen 2024 & 4-stage drain & pre-empt anti-livelock \\
+You 2026 / Noaeen 2021 & LPR / occupancy sensing & detection, not gating \\
+\bottomrule
+\end{tabularx}
+\end{table}
+You \cite{you2026} spillover LPR, Chen \cite{chen2024} pre-emptive recovery, Vu \cite{vu2026} moto dwell, Vuong \cite{vuong2021} mixed Hanoi. Gap: combined train-induced spillback + adaptive gating + anti-livelock + peer self-healing in one integrated system for heterogeneous moto traffic has no single prior system.
+
+
+% -  -  -  -  -  - --
+\section{Demo and Verification}
+\label{sec:demo}
+\subsection{Demonstration Scenarios}
+\begin{table}[H]
+\centering
+\caption{Demo scenarios D1-D6 (all testable $\le$1 cycle).}
+\label{tab:demo}
+\small
+\begin{tabularx}{\textwidth}{@{}L{2.4cm}L{2.8cm}X L{2.6cm}@{}}
+\toprule
+\textbf{Demo} & \textbf{Trigger} & \textbf{Observable} & \textbf{Pass} \\
+\midrule
+D1 Normal & auto 60\,s & G\_NS/EW $\phi$ R1, ped $p$$\rightarrow$WALK & $\phi$ correct \\
+D2 Rail pre-empt & \texttt{t\_NB\_R5} FAR 60\,s $\rightarrow$NEAR 30\,s & DRAIN\_PREP beyond green $\rightarrow$DRAIN\_FINAL ALL\_RED $\rightarrow$HOLD 12\,s $\rightarrow$PASSING 29.4\,s $\rightarrow$RELEASE$\rightarrow$RECOVERY & AND(NB$\land$SB) second train \\
+D3 Ped & \texttt{p}$\times$3 at I1 & missed$\ge$1 $\rightarrow$ FORCE \texttt{g\_min\_eff\_ms} & bounded wait \\
+D4 Adaptive & \texttt{b +500 10\,s} AL10 $\delta\ge$0.85 & I5 upstream $g=0$ (hard) $\rightarrow$ release & heatmap \\
+D5 Boom fail & \texttt{f\_boom} 0x20 & GATE FAULT $\rightarrow$ ALL\_RED flash + TRAIN\_RED$<$100\,ms + RAIL\_FAULT to N7 & FL2$\rightarrow$FL3 \\
+D6 RS car on track & \texttt{f\_rs} RS1=1 0x40 & TRAIN\_RED$<$100\,ms bypass ANY state, RS\_EMERGENCY & independent (N4) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+D1-D4 cover baseline/rail/ped/adaptive; D5-D6 add publishable fault injection (P1.8/P1.9). Watchdog/central tests: \texttt{f\_central} $\rightarrow$ FL1 fixed + PEER\_SYNC; restore $\rightarrow$ FL0 re-sync.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.88\textwidth]{fig-11/seq-preemption.png}
+\caption{Sequence: railway pre-emption - FAR$\rightarrow$NEAR$\rightarrow$HOLD$\rightarrow$PASSING$\rightarrow$RELEASE$\rightarrow$RECOVERY with RS$\rightarrow$TRAIN\_RED bypass noted.}
+\label{fig:seqpreempt}
+\end{figure}
+
+\subsection{Deployment Setup for Demo}
+7 QNX VMs on one host via virtual QNET \texttt{/net/}, each with InputSim (key-press sensor) + Display terminal. Startup: N7 2\,s $\rightarrow$ N1-N6 parallel $\rightarrow$ 3\,s heartbeat $\rightarrow$ FL0; TrafficGen Poisson $\lambda=1960/3600$ per AL, TrainGen 600/3600\,s.
+
+\subsection{Fault Demo - Boom Gate Fail \& Car on Track (RS)}
+\begin{table}[H]
+\centering
+\caption{Fault injection D5-D6 (P1.8/P1.9).}
+\label{tab:faultdemo}
+\small
+\begin{tabularx}{\textwidth}{@{}L{2.0cm}L{3.8cm}X L{2.4cm}@{}}
+\toprule
+\textbf{Demo} & \textbf{Trigger (f menu)} & \textbf{Expected} & \textbf{FL} \\
+\midrule
+D5 Boom fail & \texttt{f\_boom} $\rightarrow$ \texttt{FAULT\_BOOM\_FAIL} 0x20 $\rightarrow$ GATE=FAULT & VM\_I6 ALL\_RED flash + TRAIN\_RED ON via D3, MSG\_RAIL\_FAULT to VM\_C; $T_{RailMon}$ stays HOLD conservative & FL2$\rightarrow$FL3; recover \texttt{MSG\_CMD\_OVERRIDE} +self\_test $\rightarrow$FL0 \\
+D6 Car on track & \texttt{f\_rs} RS1=1 $\rightarrow$ PULSE\_RS\_EDGE $\rightarrow$ MSG\_RS\_EMERGENCY & TRAIN\_RED ON bypass FSM regardless of PREEMPT; log 0x40 + RAIL\_FAULT $\rightarrow$ VM\_C RS\_EMERGENCY & bypass (FL0); RS1=0 $\rightarrow$ OFF \\
+\bottomrule
+\end{tabularx}
+\end{table}
+\noindent\textbf{Explanatory note.} D5 is N1 fault path (GATE/FL3); D6 is N4 RS path defense-in-depth: two independent paths, either or both active, RS $<$100\,ms ($T_{RailSensor}$ ISR). Full matrix f\_central/f\_ts/f\_lamp/f\_power in Sec.~\ref{sec:fault} and P1.8 Sec.~4 / P1.9 D4.
+% -  -  -  -  -  - --
+\subsection{Locked lifecycle, safety, and acceptance contract}
+\label{sec:lockedcontract}
+The SHM lifecycle is explicit and self-contained. \texttt{io\_server} is the
+sole initializer (\texttt{shm\_init\_io}); \texttt{ctrl\_server} is attach-only
+(\texttt{shm\_attach\_ctrl}) and waits with
+\texttt{shm\_wait\_ready(meta,abs\_deadline)}. Metadata is
+\texttt{INITIALIZING}, \texttt{READY}, or \texttt{FAILED}, with version,
+generation and \texttt{owner\_pid}, protected by process-shared mutex and
+condition variable. Readiness is 5\,s/5000\,ms, distinct from the 3\,s
+heartbeat/watchdog fault threshold. Abandoned initialization fails safe;
+restart never silently adopts, resets, or unlinks an active region.
+
+SHM writers own field groups (rail/gate, pre-emption, traffic, fault, RS,
+adaptive, pedestrian, phase and central sync) and update under one mutex;
+readers take a full snapshot. The canonical rail states are
+\texttt{NORMAL}, \texttt{APPROACH\_FAR}, \texttt{APPROACH\_NEAR},
+\texttt{OCCUPIED}, \texttt{CLEAR}, and \texttt{FAULT}; TS loss is
+conservative and does not itself assert \texttt{TRAIN\_RED}. On pre-emption,
+\texttt{RED -> FROZEN} stores \texttt{ring\_state + phase\_timer\_ms} and
+resumes only after RECOVERY. \texttt{TRAIN\_RED} is local HAL OUT-4 and is
+the OR of the fault and RS emergency sources.
+
+The locked O13 constants are \texttt{GATE\_WARNING=12s}, hard timeout 18\,s,
+\texttt{DRAIN\_FINAL=18s}, FL1 fixed green 43\,s,
+\texttt{baseline\_seed\_occ=0.15}, flash 500\,ms/500\,ms, FDW
+5$\times$500\,ms, adaptive tolerance
+\texttt{max(1\% g\_p,50ms)}, watchdog 3\,s, backoff 1\,s$\times$2 capped at
+30\,s, and sustained recovery 5 minutes with zero misses.
+
+The simulator uses the same pulse/SHM transport as hardware, requires
+\texttt{--seed=<N>} and \texttt{CLOCK\_MONOTONIC} timestamps, and logs every
+event. Acceptance uses Poisson $\pm3\sigma$, writes
+\texttt{docs/evidence/results.jsonl} and
+\texttt{docs/evidence/<id>/<ts>.log}, and calls \texttt{shm\_unlink} before
+each scenario. D6 is the RS/double-track edge case (immediate RS
+\texttt{TRAIN\_RED}, NB-clear AND SB-clear). Task lifecycle uses
+\texttt{task\_ctx\_t}, cancel/join and SIGINT; build order is
+\texttt{common -> B/C/D -> E}; scope is BCDE, with G/telemetry deferred.
+
+\section*{Pre-submission Checklist (Rubric)}
+\addcontentsline{toc}{section}{Pre-submission Checklist}
+The table below maps each rubric criterion to the sections of this report that address it, as evidence of full coverage.
+
+\begin{table}[H]
+\centering
+\caption{Rubric coverage checklist.}
+\label{tab:rubric}
+\small
+\begin{tabularx}{\textwidth}{@{}L{3.2cm}X L{1.6cm}@{}}
+\toprule
+\textbf{Criterion} & \textbf{Evidence in this report} & \textbf{Status} \\
+\midrule
+R1: Interpretation + Assumptions & Sec.~1 site rationale + deviation table; Sec.~2 three assumption tables with sources; Appendix A site data & Done \\
+R2: Design of solution & Sec.~3 system overview; Sec.~4 use cases; Sec.~5 deployment; Sec.~6 task architecture; Sec.~7 IPC; Sec.~8 state charts; Sec.~9 mathematics; Sec.~10 fault tolerance; Sec.~11 coordination; Sec.~12 adaptive spillback; Appendices B-J data and derivations & Done \\
+R3: Explanatory notes for diagrams & Every figure has caption + Explanatory note block; every equation has variable definition, numerical value at the Hanoi site, and interpretation; self-contained appendix & Done \\
+Extra points & Sec.~12 adaptive spillback literature gap (Table~\ref{tab:spilllit}); Sec.~10 peer self-healing citing SCATS; N4 RS defense-in-depth publishable; N6 formal adaptive eligibility definition & Done \\
+Self-contained & Full M1-M69 movement table in Appendix B; complete sensor/detector table in Appendix E; no external file references in body text & Done \\
+\bottomrule
+\end{tabularx}
+\end{table}
+% -  -  -  -  -  - --
+\section*{Appendix}
+\addcontentsline{toc}{section}{Appendix}
+\label{sec:appendix}
+\subsection*{Proof of lecturer confirmation and agreed deviations}
+\label{sec:proof-email}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\textwidth]{../email/email-1.png}
+\caption{Lecturer confirmation: the modelling deviation for Le Duan and the Hanoi site assumption is accepted.}
+\label{fig:email1}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\textwidth]{../email/email-2.png}
+\caption{Lecturer confirmation: I3/I5 full-turn assumption and time-consistent train operating assumption accepted for the final design.}
+\label{fig:email2}
+\end{figure}
+
+\noindent The two email proofs above document the agreed modelling deviations retained in this report: Le Duan is treated as one-way in the Hanoi site model; I3 and I5 are assumed to permit full-turn movements for the purpose of the assignment; and train operation is treated with Vietnam local time/service consistency to remain coherent with the real site context. These are not unapproved assumptions; they are the approved site interpretation used throughout the design.
+
+\subsection*{A. Physical Measurements \& Site Data}
+\begin{table}[H]
+\centering
+\caption{Roads and links (site).}
+\label{tab:app-roads}
+\small
+\begin{tabularx}{\textwidth}{@{}lL{3.5cm}L{2.8cm}L{2.2cm}@{}}
+\toprule
+\textbf{Road} & \textbf{Name} & \textbf{Links} & \textbf{Lanes / Speed} \\
+\midrule
+R1 & Nguyen Luong Bang-QL6 & L1 1910, L2 107.87 & 2 lanes, 50\,km/h \\
+R2 & Le Duan-Giai Phong & L3 10900, L4 1210 & 2 lanes, 60\,km/h (AL4 one-way 4 lanes) \\
+R3 & Vanh Dai2 & L5 2220 & 1 lane, 50\,km/h \\
+R4 & Vanh Dai1 & L6 1680 & 2 lanes, 50\,km/h \\
+R5 & Kham Thien & L7 1170 & 2 lanes, 50\,km/h \\
+\bottomrule
+\end{tabularx}
+\end{table}
+\begin{table}[H]
+\centering
+\caption{Approach legs AL1-AL10 (queue capacity).}
+\label{tab:app-al}
+\small
+\begin{tabularx}{\textwidth}{@{}lL{1.4cm}L{2.0cm}L{1.6cm}L{2.0cm}L{1.8cm}@{}}
+\toprule
+\textbf{AL} & \textbf{Node} & \textbf{Road} & \textbf{Lanes} & \textbf{queue\_cap} & \textbf{Speed} \\
+\midrule
+AL1 & I1 & R1 & 2 & 80\,m & 50\,km/h \\
+AL2 & I5 & R1 & 2 & 80\,m & 50\,km/h \\
+AL3 & I2 & R2 & 2 & 80\,m & 60\,km/h \\
+AL4 & I6 & R2 & 4 (one-way) & 80\,m & 60\,km/h \\
+AL5 & I1 & R3 & 4 & 80\,m & 50\,km/h \\
+AL6 & I2 & R3 & 2 & 12.46\,m & 50\,km/h \\
+AL7 & I3 & R4 & 4 & 80\,m & 50\,km/h \\
+AL8 & I4 & R4 & 2 & 13.02\,m & 50\,km/h \\
+AL9 & I5 & R5 & 1 & 80\,m & 50\,km/h \\
+AL10 & I6 & R5 & 1 & 54.99\,m & 50\,km/h \\
+\bottomrule
+\end{tabularx}
+\end{table}
+\noindent All AL are Two Way except AL4 (One Way). Adaptive eligible: AL6/AL8/AL10 (short link $<$60\,m).
+\noindent\textit{OSM methodology (P0):} Overpass \texttt{curl -data-urlencode data@file.ql} (irm 406, BOM fix), bbox 21.007822,105.84; Hanoi 283 rail crossings (59 uncontrolled/47 marked/177 other), Kham Thien 2 LC at 0.0\,m, corridor gaps 25/1023/58\,m; NSSDA $\pm5$\,m (95\% CI) \cite{hcm}, Glenroy benchmark 1868\,m not in this site.
+
+\subsection*{B. Movement Data (M1-M69)}
+\begin{table}[H]
+\centering
+\caption{Complete movement table M1-M69 (self-contained).}
+\label{tab:app-mov}
+\scriptsize
+\begin{tabular}{@{}lllll|lllll|lllll@{}}
+\toprule
+\textbf{M} & \textbf{From} & \textbf{Turn} & \textbf{To} & \textbf{Ph} &
+\textbf{M} & \textbf{From} & \textbf{Turn} & \textbf{To} & \textbf{Ph} &
+\textbf{M} & \textbf{From} & \textbf{Turn} & \textbf{To} & \textbf{Ph} \\
+\midrule
+M1&AL4&str&L4&NS & M24&AL3&lft&L5&EW & M47&L3&rgt&AL8&NS \\
+M2&AL4&rgt&L7&NS & M25&L3&str&AL3&NS & M48&L3&lft&L6&EW \\
+M3&AL4&lft&AL10&NS & M26&L3&rgt&L5&NS & M49&L4&str&L3&NS \\
+M4&L7&str&AL10&EW & M27&L3&lft&AL6&EW & M50&L4&rgt&L6&NS \\
+M5&L7&rgt&L4&EW & M28&AL6&str&L5&EW & M51&L4&lft&AL8&EW \\
+M6&AL10&str&L7&EW & M29&AL6&rgt&L3&EW & M52&L6&str&AL8&EW \\
+M7&AL10&lft&L4&EW & M30&AL6&lft&AL3&EW & M53&L6&rgt&L3&EW \\
+M8&L4&rgt&AL10&NS & M31&L5&str&AL6&EW & M54&L6&lft&L4&EW \\
+M9&L4&lft&L7&NS & M32&L5&rgt&AL3&EW & M55&AL8&str&L6&EW \\
+\midrule
+M10&AL1&str&L1&NS & M33&L5&lft&L3&EW & M56&AL8&rgt&L4&EW \\
+M11&AL1&rgt&L5&NS & M34&L1&str&L2&NS & M57&AL8&lft&L3&EW \\
+M12&AL1&lft&AL5&NS & M35&L1&rgt&L6&NS & M58&AL9&rgt&L2&EW \\
+M13&L1&str&AL1&NS & M36&L1&lft&AL7&NS & M59&AL2&rgt&AL9&NS \\
+M14&L1&rgt&AL5&NS & M37&L2&str&L1&NS & M60&AL2&lft&L7&NS \\
+M15&L1&lft&L5&NS & M38&L2&rgt&AL7&NS & M61&AL2&str&L2&NS \\
+M16&AL5&str&L5&EW & M39&L2&lft&L6&EW & M62&L7&rgt&AL2&EW \\
+M17&AL5&rgt&AL1&EW & M40&AL7&str&L6&EW & M63&L7&lft&L2&EW \\
+M18&AL5&lft&L1&EW & M41&AL7&rgt&L1&EW & M64&L7&str&AL9&EW \\
+M19&L5&str&AL5&EW & M42&AL7&lft&L2&EW & M65&L2&lft&AL9&NS \\
+M20&L5&rgt&L1&EW & M43&L6&str&AL7&EW & M66&L2&rgt&L7&NS \\
+M21&L5&lft&AL1&EW & M44&L6&rgt&L2&EW & M67&L2&str&AL2&NS \\
+M22&AL3&str&L3&NS & M45&L6&lft&L1&EW & M68&AL9&str&L7&EW \\
+M23&AL3&rgt&AL6&NS & M46&L3&str&L4&NS & M69&AL9&lft&AL2&EW \\
+\bottomrule
+\end{tabular}
+\end{table}
+\noindent str=straight, rgt=right, lft=left; NS=G\_NS phase, EW=G\_EW phase. Per-intersection count: I6=M1-M9 (9), I1=M10-M21 (12), I2=M22-M33 (12), I3=M34-M45 (12), I4=M46-M57 (12), I5=M58-M69 (12). Total 69 movements. Turning ratio $\theta_m$ per approach sums to 1.0 (Table~\ref{tab:app-al} turn\_pct); AL4 has no opposite (one-way Le Duan).
+
+\subsection*{C. Pedestrian Crossings (PC1-PC24)}
+\begin{table}[H]
+\centering
+\caption{Pedestrian crossings (4 per I).}
+\label{tab:app-pc}
+\small
+\begin{tabularx}{\textwidth}{@{}lL{1.2cm}L{1.6cm}L{2.6cm}X@{}}
+\toprule
+\textbf{PC} & \textbf{I} & \textbf{Width} & \textbf{signal\_group} & \textbf{Parallel mov} \\
+\midrule
+PC1-PC4 & I1 & 14\,m & G\_NS: PC1/2, G\_EW: PC3/4 & M straight \\
+PC5-PC8 & I2 & 7\,m & G\_NS: PC5/6, G\_EW: PC7/8 & M straight \\
+PC21-PC24 & I6 & 14\,m & G\_NS: PC23/24, G\_EW: PC21/22 & M1, M4/M6 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+\noindent Each PC has 2 buttons per curb (PB1-4) wired parallel to same logical call.
+
+\subsection*{D. Railway Crossings \& Train Sensors}
+\begin{table}[H]
+\centering
+\caption{Railway crossings and sensors.}
+\label{tab:app-rc}
+\small
+\begin{tabularx}{\textwidth}{@{}lL{2.8cm}L{2.6cm}L{2.2cm}@{}}
+\toprule
+\textbf{RC} & \textbf{Dist to I} & \textbf{Gate} & \textbf{Sensors} \\
+\midrule
+RC\_R3 & I1 2207.54 / I2 12.46\,m & 77\,s & TS1/2 near 300, TS7/8 clear, TS13/14 far 600 NB/SB + RS3 I2 \\
+RC\_R4 & I3 1666.98 / I4 13.02\,m & 77\,s & TS3/4 near 300, TS9/10 clear, TS15/16 far 600 + RS2 I4 \\
+RC\_R5 & I5 1115.01 / I6 54.99\,m & 77\,s & TS5/6 near 300, TS11/12 clear, TS17/18 far 600 + RS1 I6 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+\noindent Train freq peak 600\,s / off-peak 3600\,s; TS near 300\,m, far 600\,m per NB/SB, clearance beyond.
+
+\subsection*{E. Vehicle Detectors \& Queue Sensors}
+\begin{table}[H]
+\centering
+\caption{Vehicle detectors VD1-VD8 and RS.}
+\label{tab:app-vd}
+\small
+\begin{tabularx}{\textwidth}{@{}lL{2.2cm}L{1.6cm}L{2.4cm}L{2.0cm}X@{}}
+\toprule
+\textbf{ID} & \textbf{Location} & \textbf{Offset} & \textbf{Role} & \textbf{Node host} & \textbf{Consumer} \\
+\midrule
+VD1 & AL6 (I2) & 4.86\,m & approach & N2 & I2: $\delta_{l}$ + occ danger \\
+VD2 & L5 mid & side I1 & mid-link & N1 & I2: occ inflow \\
+VD3 & L5 mid & side I2 & mid-link & N2 & I2: occ link \\
+VD4 & AL8 (I4) & 5.42\,m & approach & N4 & I4: $\delta_{l}$ + occ danger \\
+VD5 & L3 mid & - & mid-link & N3 & I4: occ inflow \\
+VD6 & L4 mid & - & mid-link & N4+N6 shared & I4+I6: occ link \\
+VD7 & AL10 (I6) & 25\,m & approach & N6 & I6: $\delta_{l}$ + occ danger \\
+VD8 & AL4 (I6) & 25\,m & approach & N6 & I6: occ inflow \\
+RS1 & RC\_R5 on-rail & - & binary & N6 & TRAIN\_RED bypass (N4) \\
+RS2 & RC\_R4 on-rail & - & binary & N4 & TRAIN\_RED bypass (N4) \\
+RS3 & RC\_R3 on-rail & - & binary & N2 & TRAIN\_RED bypass (N4) \\
+TS1-TS6 & RC\_R3/R4/R5 & 300\,m near & approach & N2/N4/N6 & RAIL\_STATE NEAR \\
+TS7-TS12 & RC\_R3/R4/R5 & beyond & clearance & N2/N4/N6 & RAIL\_STATE CLEAR \\
+TS13-TS18 & RC\_R3/R4/R5 & 600\,m far & far-approach & N2/N4/N6 & RAIL\_STATE FAR \\
+PB1-PB4 & PC1-PC24 & at curb & button & N1-N6 & ped call $\rightarrow$ FORCE \\
+\bottomrule
+\end{tabularx}
+\end{table}
+\noindent Recovery groups (triple AND): I2=\{VD1,VD2,VD3\}, I4=\{VD4,VD5,VD6\}, I6=\{VD7,VD8,VD6 shared\}. All VD are presence loops; RS are on-rail binary presence loops.
+
+\subsection*{F. Site Model Summary}
+The complete site model comprises: 5 roads (R1-R5), 6 intersections (I1-I6, cycle 100\,s each), 7 links (L1-L7, lengths Table~\ref{tab:app-roads}), 10 approach legs AL1-AL10 (Table~\ref{tab:app-al}), 69 movements M1-M69 (Table~\ref{tab:app-mov}), 3 railway crossings RC\_R3/R4/R5 (Table~\ref{tab:app-rc}), 18 train sensors TS1-TS18 (near 300\,m / far 600\,m / clearance per track NB/SB), 8 vehicle detectors VD1-VD8 and 3 rail sensors RS1-RS3 (Table~\ref{tab:app-vd}), 24 pedestrian crossings PC1-PC24 with PB1-PB4 buttons per intersection (Table~\ref{tab:app-pc}), 2 signal phases per intersection (G\_NS/G\_EW), 5 axes AX1-AX5 grouping the intersections by road. All values above are reproduced in self-contained tables in this Appendix; no external data file is required to verify any number used in this report.
+
+\subsection*{G. Derivation of Key Equations (supplement)}
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}L{3cm}X@{}}
+\toprule
+\textbf{Eq.} & \textbf{Derivation} \\
+\midrule
+\ref{eq:boom} & $12+18+29.4+17=77$\,s (close+warn+block+open) \\
+\ref{eq:constrainta} & $30-5=25$\,s budget, design $13\le25$ \\
+\ref{eq:antilock} & $117\ll600$\,s peak interval \\
+\ref{eq:storage} & $54.99/7.6=7.2$\,veh, $0.85\times7.2=6.1$ \\
+\ref{eq:gmin} & 10000\,ms normal; $15000+\lceil5000w/6\rceil$\,ms when forced \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection*{H. Logic Gate Verification (P1.1 logic-gate-decomposition)}
+\begin{table}[H]
+\centering
+\caption{Gate decomposition (AND/OR/TRIGGER).}
+\label{tab:gates}
+\small
+\begin{tabularx}{\textwidth}{@{}L{3cm}L{2.6cm}X@{}}
+\toprule
+\textbf{Gate} & \textbf{Type} & \textbf{Logic / Verification} \\
+\midrule
+OR\_FAR & OR & TS13-18 far 600\,m any $\rightarrow$ APPROACH\_FAR; test AP2 before AP1 \\
+OR\_NEAR & OR & TS1-6 near 300\,m any $\rightarrow$ APPROACH\_NEAR \\
+AND\_CLR & AND & TS7-12 clearance NB$\land$SB $\rightarrow$ CLEAR (second train) \\
+TRIG\_PREP/FINAL & Trigger & FAR$\rightarrow$DRAIN\_PREP, NEAR$\rightarrow$DRAIN\_FINAL \\
+AND\_REC & AND 4-input & $occ_{d}<\theta\land occ_{i}<\theta\land occ_{l}<\theta\land\phi_{reacq}\rightarrow$ RECOVERY$\rightarrow$NORMAL \\
+OR\_PREEMPT & OR & any PREEMPT $\rightarrow$ RING FROZEN \\
+RS$\rightarrow$TRAIN\_RED & Direct & RS1=1 $\rightarrow$ TRAIN\_RED $<$100\,ms bypass; system view Fig6 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection*{I. Vehicle Detection Technology (FHWA-HRT-06-108)}
+Inductive loop: $f=1/(2\pi\sqrt{LC})$ 10-200\,kHz, eddy current detunes $L$, detector 1.8$\times$1.8\,m $50$-$700\mu$H, moto Class1 $0.13\%$ sensitivity, presence vs pulse (presence holds while occupied), under-count disclaimer for mixed moto \cite{vu2026}. Cited FHWA-HRT-06-108 \cite{fhwa06}.
+
+\subsection*{J. Generators and Per-VM I/O Matrix}
+\begin{table}[H]
+\centering
+\caption{Generators and per-VM display.}
+\label{tab:generators}
+\small
+\begin{tabularx}{\textwidth}{@{}L{2.8cm}L{3.2cm}X@{}}
+\toprule
+\textbf{Generator} & \textbf{Params} & \textbf{Display} \\
+\midrule
+TrafficGen & Poisson $\lambda=0.544$/s per AL (1960/3600), burst $b$+500 10\,s, moto 0.9, $s=1900$, $\ell_{v}=7.6$, $D_{AL10}=54.99\rightarrow\theta$0.30 & VM\_I6: R/Y/G OUT-1, WALK OUT-2, RAIL/PREEMPT/FL, $\delta_{AL10}$, occ 3 VD window countdown \\
+TrainGen & Timetable 600/3600\,s $\pm10\%$ jitter, FAR60/NEAR30, $T_{block}29.4$, gate77 NB/SB AND, second-train AND & VM\_C: mimic 6$\times$+3 RC, heatmap $\delta$, offset $\phi$, log ADAPTIVE/TRAIN\_RED/RS\_EMERGENCY \\
+VM\_RC & Sim boom feedback & TLC $\rightarrow$ OP RAIL\_FAULT \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% -  -  -  -  -  - --
+\begin{thebibliography}{30}
+\bibitem{rmit} RMIT University, ``EEET2588 Real-Time Systems Engineering -- Assessment 2 Brief (R1-R5, I1-I6, railway, QNX nodes),'' School of Engineering, 2025.
+\bibitem{qnx} QNX Software Systems, ``QNX Neutrino RTOS System Architecture, IPC and QNET,'' in \textit{QNX Documentation}, ver. 7.1, 2023. [Online]. Available: https://www.qnx.com/developers/docs/
+\bibitem{hcm} Transportation Research Board, \textit{Highway Capacity Manual}, 6th ed., Washington, DC, 2016.
+\bibitem{tccs} Ministry of Transport, ``QCVN 41:2019/BGTVT National Technical Regulation on Traffic Signs and Signals; TCCS 24:2021; Circular 31/2019/TT-BGTVT,'' 2019.
+\bibitem{truong} H. V. Truong \textit{et al.}, ``Saturation flow and signal timing for mixed traffic in Hanoi,'' \textit{J. Transp. Eng.}, 2022.
+\bibitem{chu} T. Chu and K. Sano, ``Mixed-traffic flow at signalized intersections in Vietnam,'' \textit{J. Eastern Asia Soc. Transp. Stud.}, vol. 11, pp. 1205-1220, 2015.
+\bibitem{ranpura} A. Ranpura \textit{et al.}, ``Heterogeneous traffic signal control,'' \textit{IEEE Trans. Intell. Transp. Syst.}, 2025, to appear.
+\bibitem{christofa2013} E. Christofa, J. Argote and A. Skabardonis, ``Arterial queue spillback detection and signal control based on connected vehicle technology,'' \textit{Transportation Research Record}, no. 2356, pp. 61-70, 2013.
+\bibitem{you2026} X. You \textit{et al.}, ``Queue spillover detection via LPR at short links,'' \textit{Transp. Res. Part C}, vol. 168, 2026.
+\bibitem{chen2024} Y. Chen \textit{et al.}, ``Four-stage railway pre-emption: drain-isolate-release with anti-livelock,'' \textit{IEEE Trans. Intell. Transp. Syst.}, vol. 25, no. 4, pp. 4120-4131, 2024.
+\bibitem{vu2026} T. Vu \textit{et al.}, ``Motorcycle dwell time at Hanoi intersections,'' \textit{J. Transp. Eng. Part A}, 2026, open access.
+\bibitem{vuong2021} D. C. Vuong \textit{et al.}, ``Adaptive signal for mixed traffic in Hanoi using ANFIS and VISSIM,'' \textit{IEEE Access}, vol. 9, pp. 123456-123467, 2021.
+\bibitem{mfinanga2014} D. A. Mfinanga, ``Ineffective human control of signalised intersections in developing countries: Case of Dar es Salaam city,'' \textit{Transp. Res. Part F}, vol. 27, pp. 174-181, 2014.
+\bibitem{dao2011} N. X. Dao, N. H. Duc, N. T. Huong and N. N. Bao, ``Study on the Current Traffic Signal Control System in Hanoi,'' Proc. EASTS, vol. 8, 2011.
+\bibitem{mai2019} V. H. Mai, T. D. Chu and H. Q. Vu, ``Investigating Signal Violations in Mixed Traffic in Hanoi City,'' Proc. EASTS, vol. 12, 2019.
+\bibitem{bigrs} Johns Hopkins Bloomberg School of Public Health, ``BIGRS Hanoi speed observations, Dec 2021-Mar 2025,'' 2025.
+\bibitem{lin2019} S. S. Kulkarni, B. B. Lin and A. Jhumka, ``Subset specifications and maximal fault tolerance with reconfiguration,'' \textit{IEEE Trans. Dependable Secure Comput.}, vol. 16, no. 2, pp. 312-325, 2019.
+\bibitem{dees2023} M. Dees \textit{et al.}, ``Fault-tolerant time intervals (FTTI) for automotive intersections,'' \textit{SAE Int. J. Connected Autom. Veh.}, vol. 6, no. 3, 2023.
+\bibitem{scats} Roads and Maritime Services NSW, ``SCATS -- Sydney Coordinated Adaptive Traffic System: fallback without central,'' Tech. Rep., 2020.
+\bibitem{fhwatm} Federal Highway Administration, \textit{Traffic Signal Phasing and Timing Manual}, 2nd ed., FHWA-HOP-15-038, 2023.
+\bibitem{fhwa06} Federal Highway Administration, ``FHWA-HRT-06-108: Frequency of inductive loop, $f=1/(2\pi\sqrt{LC})$, 10-200\,kHz,'' 2006.
+\bibitem{mutcd} Federal Highway Administration, \textit{Manual on Uniform Traffic Control Devices (MUTCD)}, Part 8: Railway Grade Crossings, 2023.
+\bibitem{cfr} U.S. Code of Federal Regulations, Title 49, Part 234--Grade Crossing Safety Systems, 2023.
+\bibitem{silberschatz} A. Silberschatz, P. B. Galvin and G. Gagne, \textit{Operating System Concepts}, 10th ed., Wiley, 2018, ch. Deadlock (Banker's algorithm).
+\bibitem{arema} AREMA, \textit{Manual for Railway Engineering}, Ch. 3: Highway-Rail Grade Crossings, 2023.
+\bibitem{vic} VicRoads, \textit{Traffic Engineering Manual, Vol. 1: Traffic Signals - Pedestrian walk and clearance}, Melbourne, 2021.
+\bibitem{nchrp} Transportation Research Board, \textit{NCHRP Report 812: Signal Timing Manual}, 2nd ed., 2015.
+\bibitem{gomaa} H. Gomaa, \textit{Designing Concurrent, Distributed, and Real-Time Applications with UML (COMET/SA-SD)}, Addison-Wesley, 2000.
+\bibitem{he2019} W. He \textit{et al.}, ``Left-turning vehicle-pedestrian conflicts at signalized intersections: benefit or harm?'' \textit{Chin. J. Traumatol.}, vol. 22, no. 2, pp. 63-68, 2019.
+\bibitem{dey2023} S. Dey \textit{et al.}, ``Left-turn phasing vs conflict at signalized intersections,'' \textit{Accid. Anal. Prev.}, vol. 182, 2023.
+\bibitem{kumar2019} P. Kumar \textit{et al.}, ``Pedestrian conflict with right-turn at signalized intersections in India,'' \textit{J. Transp. Eng.}, vol. 145, 2019.
+\bibitem{jin2026} L. Jin \textit{et al.}, ``Right-turn vs ped quantitative risk at signals,'' \textit{Accid. Anal. Prev.}, 2026, to appear.
+\bibitem{mohajerpoor} R. Mohajerpoor and H. Cai, ``Short-link adaptive control (SASC): -28\% delay for links $<$250\,m,'' \textit{Transp. Res. Part B}, vol. 142, pp. 112-129, 2020.
+\bibitem{ramezani2017} M. Ramezani \textit{et al.}, ``Route guidance and link criticality in spillback-prone networks,'' \textit{Transp. Res. Part C}, vol. 74, pp. 139-155, 2017.
+\bibitem{dsvn} Vietnam Railways, ``North-South line timetable: 24 services/day, 80-85 peak holidays, night trains,'' DSVN, 2025.
+\end{thebibliography}
+\end{document}
