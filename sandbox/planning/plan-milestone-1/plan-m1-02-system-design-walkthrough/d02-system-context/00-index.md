@@ -15,13 +15,14 @@ aliases: [PLAN-M1-02 D02, System Context (C4 L1)]
 
 ## 📚 Danh sách
 
-Chưa có note walkthrough nào; thêm note khi bắt đầu walkthrough D02.
-
 | # | Note | Nội dung |
 |---|---|---|
+| 01 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d02-system-context/01-system-context-walkthrough\|System Context Walkthrough]] | Đầu vào, 9 quyết định đề xuất C1 → C9, đối chiếu CP + API contract, việc tiếp theo |
+| 🔗 | [[technical-documents/c4/01-context-provider-portal\|C4 L1 - System Context]] | Bản chính thức: sơ đồ Excalidraw + note giải thích (nằm ở `technical-documents/c4/`) |
 
 ## 🔗 Liên kết kiến thức
 - [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/01-overview|PLAN-M1-02 Overview]]
 - [[assignment-requirements/vi/03-provider-portal-srs-vi|PP SRS (VI)]]
 - [[assignment-requirements/forum-qna/discussion-02/03-interpretation|Forum D02 Interpretation]]
 - [[c4-rules/00-index|C4 Rules]]
+- [[design-rationales/architecture-design-rationales/02-system-context-and-service-decomposition-rationale|System Context and Service Decomposition Rationale]]

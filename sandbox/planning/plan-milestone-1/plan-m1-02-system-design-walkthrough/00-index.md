@@ -15,6 +15,7 @@ aliases: [PLAN-M1-02, System Design Walkthrough Index]
 | # | Note / Folder | Nội dung |
 |---|---|---|
 | 01 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/01-overview\|Overview]] | Mục tiêu, thứ tự walkthrough, bảng 17 design, độ phủ deliverable, quy trình, câu hỏi mở |
+| 02 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/02-dependency-matrix\|Dependency Matrix]] | Mỗi design phụ thuộc gì (design trước, A/G từ D01, câu hỏi chờ, team ngoài), đổi thì xem lại gì, 9 chỗ cần sửa F01 → F09 |
 | D01 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d01-requirements-traceability/00-index\|Requirement Baseline & Traceability]] | ID `PP-*` cần đáp ứng và ma trận trace |
 | D02 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d02-system-context/00-index\|System Context]] | Actor, ranh giới PP ↔ CP ↔ PMS ↔ hệ thống ngoài |
 | D03 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d03-service-decomposition/00-index\|Service Decomposition]] | Bounded context, danh sách microservice, ownership dữ liệu |
