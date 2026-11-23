@@ -112,6 +112,7 @@ Mọi mục của [[meeting-minutes/sprint-1-22-11-2026/01-2026-11-22-sprint-pla
 | S1-23a | Wireframe v1 - đăng ký, đăng nhập, hồ sơ provider (2.1-2.3) | Luong Chi Bach | Tran Dinh Hai | 28/11 22:00 | 2 h | TW-S07 (3), FE-M01 |
 | S1-23b | Wireframe v1 - gói PMS, thông báo sự kiện (2.9, 2.10) | Tran Nhat Minh | Luong Chi Bach | 28/11 22:00 | 2 h | TW-S07 (3), FE-M01 |
 | S1-23c | Wireframe v1 - quản lý phòng, duyệt booking, giảm giá (2.4, 2.6, 2.8) | Tran Dinh Hai | Tran Nhat Minh | 28/11 22:00 | 3 h | TW-S07 (3), FE-M01 |
+| S1-24 | Gửi tin nhắn hỏi giảng viên về điểm bất thường PP SRS (A04, A09; thêm 2026-11-24 từ walkthrough D01) | Luong Chi Bach | Tran Dinh Hai | 26/11 22:00 | 1 h | AGENTS §3d, §3e |
 
 > Tiền tố ID theo [[assignment-requirements/vi/03-provider-portal-srs-vi|PP SRS]]: `PP-REG`, `PP-LOGIN`, `PP-PROFILE`, `PP-ROOM`, `PP-SEARCH`, `PP-BOOK`, `PP-MONEY`, `PP-RATING`, `PP-DISCOUNT`, `PP-PMS`, `PP-EVENT`. Khi tạo issue, liệt kê ID cụ thể (ví dụ `PP-LOGIN-U04`).
 
@@ -126,6 +127,8 @@ flowchart LR
     S06 --> S20["S1-20 BE container v1"] & S21["S1-21 FE container v1"]
     S17 & S18 & S19 --> S22["S1-22 Traceability"]
     S20 & S21 & S22 --> S12["S1-12 Retro + Planning S2"]
+    S22 -. "điểm bất thường D01" .-> S24["S1-24 Tin nhắn hỏi thầy"]
+    S24 -. "câu trả lời" .-> S22
     S07["S1-07 Setup board"] --> S09["S1-09 Stand-up 1"]
     S04["S1-04 Mock K8s"] --> S05["S1-05 Tìm hiểu K8s"]
     style S06 fill:#922B21,stroke:#641E16,color:#ffffff
@@ -236,6 +239,13 @@ Mỗi task tick **DoD chung D1-D5** ([[sandbox/planning/plan-milestone-1/plan-m1
 - [ ] Đánh dấu phần tử dùng headless component
 - [ ] Lưu ảnh/link Figma trong `technical-documents/` và link trong issue
 
+
+### S1-24 - Tin nhắn hỏi giảng viên
+- [ ] Chốt danh sách câu hỏi (A08, A10 thêm hoặc bỏ); reviewer duyệt trước khi gửi
+- [ ] Đã gửi; ghi kênh và ngày gửi trong issue
+- [ ] Nhận phản hồi của giảng viên; ghi nguyên văn vào `assignment-requirements/forum-qna/discussion-NN/` + cập nhật index (AGENTS §3e.3)
+- [ ] Cập nhật note D01 và S1-22 theo câu trả lời
+
 ## 6. Issue trên GitHub Project
 
 Đã log lên [Provider-Portal-Board](https://github.com/orgs/8Knights-Squad-System-Architecture/projects/1) ngày 2026-11-23: issue trong repo `pps-provider-portal-master`, milestone "Milestone 1", Status **Sprint Backlog**, field Sprint / Deadline / Effort (h) / Task Reviewer đã điền. Tiêu đề và nội dung issue viết tiếng Anh; DoD chung D1-D5 + DoD riêng nằm trong body.
@@ -267,6 +277,7 @@ Mỗi task tick **DoD chung D1-D5** ([[sandbox/planning/plan-milestone-1/plan-m1
 | S1-23a | [#27](https://github.com/8Knights-Squad-System-Architecture/pps-provider-portal-master/issues/27) | Wireframes v1 - registration, login, provider profile (SRS 2.1-2.3) |
 | S1-23b | [#28](https://github.com/8Knights-Squad-System-Architecture/pps-provider-portal-master/issues/28) | Wireframes v1 - PMS package, event announcements (SRS 2.9, 2.10) |
 | S1-23c | [#29](https://github.com/8Knights-Squad-System-Architecture/pps-provider-portal-master/issues/29) | Wireframes v1 - room management, booking approval, discounts (SRS 2.4, 2.6, 2.8) |
+| S1-24 | [#71](https://github.com/8Knights-Squad-System-Architecture/pps-provider-portal-master/issues/71) | Send SRS clarification message to the lecturer (PMS subscription, escrow) |
 
 ## 🔗 Liên kết kiến thức
 - [[sandbox/planning/plan-milestone-1/plan-m1-01-sprint-1-2-task-breakdown/01-overview|PLAN-M1-01 Overview]]

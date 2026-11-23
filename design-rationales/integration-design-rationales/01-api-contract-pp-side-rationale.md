@@ -71,6 +71,7 @@ Chi tiết hai ưu điểm và hai hạn chế cho mỗi thuộc tính nằm tro
 | Phê duyệt | Đã duyệt: thành viên CP (`ddl0620`) merge PR #1; người dùng xác nhận đã nộp (2026-11-21) |
 | Commit/PR | PR #1 `feature/bach/provide-and-expect-pps-v1` merge 2026-11-20 13:07 (VN), **trước hạn 18:00**. PR #2 `update-group-indexing` merge 2026-11-21 00:27 (VN), chỉ sửa index |
 | Lưu ý bằng chứng | Cả hai PR không có review/comment chính thức trên GitHub. TW-M02 yêu cầu ghi cách xử lý feedback, nên bổ sung trong PR hoặc task trên board |
+| Xác nhận lại D8 (2026-11-24) | Người dùng chốt trong walkthrough D01 (A12): CP gửi booking qua **Kafka** (failover bằng consumer group), PP frontend qua **API Gateway** (failover bằng discovery); không hỏi giảng viên. Chi tiết: [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d01-requirements-traceability/02-srs-anomalies-handling#A12 - Kênh tạo booking từ CP\|D01 - A12]] |
 | Mở | Danh sách city của squad, chọn Stripe hay PayPal, contract PMS với squad đối tác |
 
 ## 🔗 Liên kết kiến thức

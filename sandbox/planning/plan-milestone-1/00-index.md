@@ -14,6 +14,7 @@ aliases: [Milestone 1 Planning]
 | ID | Folder plan | Nội dung |
 |---|---|---|
 | PLAN-M1-01 | [[sandbox/planning/plan-milestone-1/plan-m1-01-sprint-1-2-task-breakdown/00-index\|Sprint 1 & 2 Task Breakdown]] | Breakdown task Sprint 1 (22/11-28/11) và Sprint 2 (29/11-05/12): assignee, reviewer, deadline, effort, DoD, cân bằng TW-S07 |
+| PLAN-M1-02 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/00-index\|System Design Walkthrough]] | Lộ trình walkthrough 17 hạng mục thiết kế Provider Portal (D01 → D17) cấp Ultimo, mỗi hạng mục một folder con |
 
 ## 🔗 Liên kết kiến thức
 - [[assignment-requirements/milestone-1/01-milestone-1-overview|Milestone 1 Overview and Rubric]]

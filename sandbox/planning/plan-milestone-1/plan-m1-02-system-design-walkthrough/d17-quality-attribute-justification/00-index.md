@@ -1,0 +1,25 @@
+---
+id: PLAN-M1-02
+design: D17
+tags: [moc, planning, milestone-1, design-walkthrough, quality-attributes, pps]
+aliases: [PLAN-M1-02 D17, Quality Attribute Justification]
+---
+# D17 - Quality Attribute Justification - Mục lục
+
+> [!abstract] Phạm vi
+> Hai ưu điểm và hai hạn chế cho mỗi thuộc tính maintainability, extensibility, resilience, scalability, security, performance, dẫn chứng từ D03 → D16.
+>
+> **Requirement:** M1-P03, rubric Functional Requirements · **Đầu ra cuối:** Report M1, `design-rationales/`
+
+**Điều hướng:** ⬆ [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/00-index|PLAN-M1-02]] · [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/01-overview#3. Danh sách design|Danh sách design]]
+
+## 📚 Danh sách
+
+Chưa có note walkthrough nào; thêm note khi bắt đầu walkthrough D17.
+
+| # | Note | Nội dung |
+|---|---|---|
+
+## 🔗 Liên kết kiến thức
+- [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/01-overview|PLAN-M1-02 Overview]]
+- [[assignment-requirements/vi/01-common-requirements-vi|Common Requirements (VI)]]
