@@ -24,19 +24,19 @@ aliases: [PLAN-M1-01 Workload, Workload and Coverage]
 
 | Thành viên | Sprint 1 | Sprint 2 | Tổng | Số task owner (S1 + S2) |
 |---|---|---|---|---|
-| Luong Chi Bach | 29 h | 40.5 h | 69.5 h | 6 + 16 |
+| Luong Chi Bach | 30 h | 40.5 h | 70.5 h | 7 + 16 |
 | Tran Nhat Minh | 29 h | 39.5 h | 68.5 h | 10 + 15 |
 | Tran Dinh Hai | 29 h | 39.5 h | 68.5 h | 9 + 16 |
-| **Tổng** | **87 h** | **119.5 h** | **206.5 h** | |
+| **Tổng** | **88 h** | **119.5 h** | **207.5 h** | |
 
-Task chung cả team (S2-27, S2-30, S2-31) tính 1 task cho mỗi người.
+Task chung cả team (S2-27, S2-30, S2-31) tính 1 task cho mỗi người. `S1-24` (1 h) thêm ngày 2026-11-24 từ walkthrough D01 của PLAN-M1-02.
 
 ```chart
 type: bar
 labels: [Luong Chi Bach, Tran Nhat Minh, Tran Dinh Hai]
 series:
   - title: Sprint 1 (h)
-    data: [29, 29, 29]
+    data: [30, 29, 29]
   - title: Sprint 2 (h)
     data: [40.5, 39.5, 39.5]
 width: 70%
@@ -49,7 +49,7 @@ Số task của Bach ở Sprint 1 ít hơn vì gồm hai task lớn trên đư�
 
 | Thành viên | Sprint 1 | Sprint 2 |
 |---|---|---|
-| Luong Chi Bach | S1-05 K8s findings · S1-06 Design draft · S1-12 Chủ trì retro · S1-17 DM cụm A · S1-20 BE container v1 · S1-23a Wireframe 2.1-2.3 | S2-01 DM v2 A · S2-04 Squad DM · S2-06 BE component #2 · S2-09 BE container v2 · S2-12a Trace · S2-13a Quality · S2-15 Setup report · S2-16 Chương Intro/BE · S2-20a Review · S2-23 Stand-up 3 · S2-25 Bộ trình bày · S2-26a Q&A · S2-27 · S2-30 · S2-31 · S2-32 Ước lượng M2 |
+| Luong Chi Bach | S1-05 K8s findings · S1-06 Design draft · S1-12 Chủ trì retro · S1-17 DM cụm A · S1-20 BE container v1 · S1-23a Wireframe 2.1-2.3 · S1-24 Tin nhắn hỏi thầy | S2-01 DM v2 A · S2-04 Squad DM · S2-06 BE component #2 · S2-09 BE container v2 · S2-12a Trace · S2-13a Quality · S2-15 Setup report · S2-16 Chương Intro/BE · S2-20a Review · S2-23 Stand-up 3 · S2-25 Bộ trình bày · S2-26a Q&A · S2-27 · S2-30 · S2-31 · S2-32 Ước lượng M2 |
 | Tran Nhat Minh | S1-02 Quốc gia · S1-03 Hosting · S1-04 Mock K8s · S1-09 Stand-up 1 · S1-13 Biên bản retro · S1-14 Chốt với CP · S1-16 PMS contract draft · S1-18 DM cụm B · S1-22 Traceability · S1-23b Wireframe 2.9-2.10 | S2-02 DM v2 B · S2-05 BE component #1 · S2-08 FE headless · S2-11 PMS contract · S2-12b Trace · S2-13b Quality · S2-14 Traceability cuối · S2-17 Chương Data model · S2-20b Review · S2-24 Stand-up 4 · S2-26b Q&A · S2-27 · S2-28 Nộp bài · S2-30 · S2-31 |
 | Tran Dinh Hai | S1-01 Mail thầy · S1-07 Setup board · S1-08 Project Charter · S1-10 Stand-up 2 · S1-11 Clarifications · S1-15 API contract follow-up · S1-19 DM cụm C · S1-21 FE container v1 · S1-23c Wireframe 2.4/2.6/2.8 | S2-03 DM v2 C · S2-07 FE component #1 · S2-10 FE container v2 · S2-33 Wireframe v2 · S2-12c Trace · S2-13c Quality · S2-18 Chương FE/UX/Teamwork · S2-19 Checklist · S2-20c Review · S2-21 Contribution · S2-22 Evidence + audit · S2-26c Q&A · S2-27 · S2-29 Retro S2 · S2-30 · S2-31 |
 
@@ -81,7 +81,7 @@ Reviewer luôn khác owner (TW-M02). Xoay vòng để mỗi người review cả
 
 | Owner \ Reviewer | Luong Chi Bach | Tran Nhat Minh | Tran Dinh Hai |
 |---|---|---|---|
-| Luong Chi Bach | - | S1-05, S1-06, S1-12, S1-20, S2-04, S2-09, S2-13a, S2-16, S2-26a, S2-32 | S1-06, S1-17, S1-23a, S2-01, S2-06, S2-12a, S2-15, S2-23, S2-25 |
+| Luong Chi Bach | - | S1-05, S1-06, S1-12, S1-20, S2-04, S2-09, S2-13a, S2-16, S2-26a, S2-32 | S1-06, S1-17, S1-23a, S1-24, S2-01, S2-06, S2-12a, S2-15, S2-23, S2-25 |
 | Tran Nhat Minh | S1-03, S1-04, S1-14, S1-16, S1-18, S1-23b, S2-02, S2-05, S2-11, S2-12b, S2-14, S2-24, S2-28 | - | S1-02, S1-09, S1-13, S1-22, S2-08, S2-13b, S2-17, S2-26b |
 | Tran Dinh Hai | S1-01, S1-07, S1-10, S1-11, S1-21, S2-10, S2-13c, S2-18, S2-21, S2-26c, S2-29, S2-33 | S1-08, S1-15, S1-19, S1-23c, S2-03, S2-07, S2-12c, S2-19, S2-21, S2-22 | - |
 
