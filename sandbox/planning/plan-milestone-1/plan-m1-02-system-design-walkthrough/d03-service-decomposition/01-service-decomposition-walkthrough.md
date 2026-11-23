@@ -9,7 +9,7 @@ created: 2026-11-24
 # 🧩 D03 - Walkthrough Service Decomposition
 
 > [!abstract] Tóm tắt
-> Đề xuất chia backend Provider Portal thành **7 microservice nghiệp vụ** (Account, Catalogue, Search, Booking, Rating, Event Notification, PMS Integration) cộng hạ tầng API Gateway, Discovery Service, Kafka và 2 Redis. Mỗi service sở hữu database riêng (BE-U03), giao tiếp với nhau chỉ qua Kafka (BE-U02), frontend và 2 API REST của CP đi qua Gateway. Note này chốt hướng xử lý G03 (gộp IAM + Profile), G04 (Event hỏi Search), G05 + ARCH-D02 (escrow nằm trong Booking, phí gói PMS nằm trong PMS Integration), A11 (PP-ROOM-M02 thuộc Booking) và đưa ra outline topic nội bộ `pp.*` cho D06. Trạng thái: **đề xuất, chờ team review** (S1-06, issue #10). Sơ đồ: [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d03-service-decomposition/02-service-decomposition-sync-view.excalidraw|Sync View]] và [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d03-service-decomposition/03-service-decomposition-async-data-view.excalidraw|Async + Data View]].
+> Đề xuất chia backend Provider Portal thành **7 microservice nghiệp vụ** (Account, Catalogue, Search, Booking, Rating, Event Notification, PMS Integration) cộng hạ tầng API Gateway, Discovery Service x 2, 1 Kafka broker dùng chung CP, 4 Redis (revocation, routing tài khoản, search cache, routing booking) và kho ảnh Cloudflare R2 (external). Mỗi service sở hữu database riêng (BE-U03), giao tiếp với nhau chỉ qua Kafka (BE-U02), frontend và 2 API REST của CP đi qua Gateway. Note này chốt hướng xử lý G03 (gộp IAM + Profile), G04 (Event hỏi Search), G05 + ARCH-D02 (escrow nằm trong Booking, phí gói PMS nằm trong PMS Integration), A11 (PP-ROOM-M02 thuộc Booking) và đưa ra outline topic nội bộ `pp.*` cho D06. Trạng thái: **đề xuất v0.4, chờ team review** (S1-06, issue #10). v0.4 (2026-11-24) sửa theo lượt rà requirement: thêm R2 cho ảnh (R9), định tuyến `bookingId` → shard và search không có city (R10, R11), Redis cache cho search (R12), xử lý điểm lỗi đơn ở hạ tầng (R13: Discovery 2 peer; Kafka giữ 1 broker có trade-off), idempotency cho PayPal (R14), dữ liệu đối tác qua PMS (R15), cách gộp hai view vào D08 (§9). Sơ đồ: [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d03-service-decomposition/02-service-decomposition-sync-view.excalidraw|Sync View]] và [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d03-service-decomposition/03-service-decomposition-async-data-view.excalidraw|Async + Data View]].
 
 **Điều hướng:** ⬆ [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d03-service-decomposition/00-index|D03 Index]] · ← Prev [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d02-system-context/01-system-context-walkthrough|D02 System Context]] · [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/00-index|PLAN-M1-02]]
 
@@ -23,7 +23,7 @@ created: 2026-11-24
 | 4 | [[#4. Quyền sở hữu dữ liệu]] |
 | 5 | [[#5. Các đường ranh đã cân nhắc]] |
 | 6 | [[#6. Giao tiếp sync và async]] |
-| 7 | [[#7. Bốn luồng chính qua các service]] |
+| 7 | [[#7. Năm luồng chính qua các service]] |
 | 8 | [[#8. Sơ đồ Service Decomposition View]] |
 | 9 | [[#9. Tác động tới các design sau]] |
 | 10 | [[#10. Câu hỏi mở]] |
@@ -54,10 +54,10 @@ created: 2026-11-24
 
 | id | Service | Bounded context | Trách nhiệm | ID `PP-*` chính | REST qua Gateway | Instance | Database |
 |---|---|---|---|---|---|---|---|
-| `account_service` | Account Service | Provider Identity & Profile | Đăng ký, kích hoạt, login email/phone, khóa tài khoản, SSO Google, JWE access + refresh, thu hồi token, hồ sơ công khai, logo, `payee` PayPal của provider, chuyển shard khi đổi quốc gia cư trú | PP-REG-*, PP-LOGIN-*, PP-PROFILE-* | ✅ `/auth`, `/providers` | **2** (PP-LOGIN-U06 cần đích khỏe để chuyển sang) | Account DB (PostgreSQL, shard theo `countryOfResidence`) + Routing Cache (Redis) + Token Revocation Store (Redis riêng) |
-| `catalogue_service` | Catalogue Service | Room Catalogue | Branch (city/country trong sub-region), listing phòng + số lượng, ảnh, tiện nghi (enum 7 giá trị), archive phòng sang bảng riêng, gói giảm giá + chính sách cho từng phòng, danh sách city (PP-API-01) | PP-ROOM-S01 → S06, PP-ROOM-M01, PP-DISCOUNT-S01 | ✅ `/branches`, `/rooms`, `/discounts`, `/locations` | 1 | Catalogue DB (PostgreSQL, shard theo country của branch) |
-| `search_service` | Search Service | Search (read model) | Read model FTS của provider/phòng cho CP; lọc city, `providerType`, tiện nghi; keyset pagination; rating snapshot; trả top 2 provider theo city cho Event | PP-SEARCH-*, PP-ROOM-U02, PP-SEARCH-U01 | ❌ (chỉ Kafka) | **2** (contract §8.4: request topic có ≥ 2 instance phản hồi) | Search DB (PostgreSQL FTS, shard theo country) |
-| `booking_service` | Booking Service (Reservation - D01 `RES` + escrow của `PAY`) | Reservation & Escrow (Primary Resource) | Quote (giá + giảm giá + `payee`), tạo booking, giữ phòng không tự hết hạn, duyệt (chỉ provider sở hữu), hủy, danh sách quy trình + archive quy trình, review eligibility, outcome qua outbox, nhận booking PMS chuyển về; escrow với PayPal: release (payout tới `payee`), payout sandbox, refund khoản đang giữ | PP-BOOK-*, PP-MONEY-S01, M03, U01, PP-ROOM-M02, PP-DISCOUNT-S02 | ✅ `/bookings` (PP FE + PP-API-09 của CP) | **2** (PP-BOOK-U01, contract "Redundancy of the booking service") | Booking DB (PostgreSQL, shard theo country của branch) |
+| `account_service` | Account Service | Provider Identity & Profile | Đăng ký, kích hoạt, login email/phone, khóa tài khoản, SSO Google, JWE access + refresh, thu hồi token, hồ sơ công khai, logo (resize 256 x 256 + nén WebP trong service rồi upload R2 - PP-PROFILE-M01), `payee` PayPal của provider, chuyển shard khi đổi quốc gia cư trú | PP-REG-*, PP-LOGIN-*, PP-PROFILE-* | ✅ `/auth`, `/providers` | **2** (PP-LOGIN-U06 cần đích khỏe để chuyển sang) | Account DB (PostgreSQL, shard theo `countryOfResidence`) + Routing Cache (Redis) + Token Revocation Store (Redis riêng) + bucket R2 `pp-provider-logos` |
+| `catalogue_service` | Catalogue Service | Room Catalogue | Branch (city/country trong sub-region), listing phòng + số lượng, ảnh (resize 1600 px + thumbnail 400 px, nén WebP, upload R2), tiện nghi (enum 7 giá trị), archive phòng sang bảng riêng, gói giảm giá + chính sách cho từng phòng, danh sách city (PP-API-01, cache trong bộ nhớ 24 h) | PP-ROOM-S01 → S06, PP-ROOM-M01, PP-DISCOUNT-S01 | ✅ `/branches`, `/rooms`, `/discounts`, `/locations` | 1 | Catalogue DB (PostgreSQL, shard theo country của branch) + bucket R2 `pp-room-images` |
+| `search_service` | Search Service | Search (read model) | Read model FTS của provider/phòng cho CP; lọc city, `providerType`, tiện nghi; keyset pagination; rating snapshot; trả top 2 provider theo city cho Event | PP-SEARCH-*, PP-ROOM-U02, PP-SEARCH-U01 | ❌ (chỉ Kafka) | **2** (contract §8.4: request topic có ≥ 2 instance phản hồi) | Search DB (PostgreSQL FTS, shard theo country) + Search Cache (Redis: trang kết quả TTL 60 s, map `provider:{providerId}:shards` - BE-M08, contract) |
+| `booking_service` | Booking Service (Reservation - D01 `RES` + escrow của `PAY`) | Reservation & Escrow (Primary Resource) | Quote (giá + giảm giá + `payee`), tạo booking, giữ phòng không tự hết hạn, duyệt (chỉ provider sở hữu), hủy, danh sách quy trình + archive quy trình, review eligibility, outcome qua outbox, nhận booking PMS chuyển về; escrow với PayPal: release (payout tới `payee`), payout sandbox, refund khoản đang giữ | PP-BOOK-*, PP-MONEY-S01, M03, U01, PP-ROOM-M02, PP-DISCOUNT-S02 | ✅ `/bookings` (PP FE + PP-API-09 của CP) | **2** (PP-BOOK-U01, contract "Redundancy of the booking service") | Booking DB (PostgreSQL, shard theo country của branch, kèm bảng directory không shard `bookingId → shard`) + Booking Routing Cache (Redis `booking:{bookingId}:shard`) |
 | `rating_service` | Rating Service | Rating Statistics (dữ liệu của CP) | Gửi `rs.rating.statistics/summaries/reviews.request`, ghép response theo `correlationId`, resend 10 s + 2/4/8 s, cache kết quả, đẩy rating summary mỗi 10 phút cho Search | PP-RATING-*, (snapshot cho PP-SEARCH-S02) | ✅ `/ratings` | 1 | Rating DB (PostgreSQL) |
 | `event_notification_service` | Event Notification Service | Regional Event Notification | Consume `rs.event.favorite`, lưu lịch (ngay / mốc 60 ngày), hỏi Search top 2 provider, publish `rs.event.notification` đúng một lần mỗi `favoriteId`, DLT `rs.event.favorite.dlt` | PP-EVENT-* | ❌ (chỉ Kafka) | 1 | Event DB (PostgreSQL) |
 | `pms_integration_service` | PMS Integration Service | Cross-ecosystem PMS | Gói PMS (thu phí 200 USD qua PayPal, trạng thái, thời hạn, quyền lợi), publish/gỡ phòng chia sẻ khi gói còn/hết hạn, chặn thao tác liên nền tảng khi hết gói, nhận booking PMS chuyển về và đưa sang Booking | PP-PMS-S01, PP-PMS-S02, BE-U09 | ✅ `/pms` | 1 | PMS Integration DB (PostgreSQL) |
@@ -66,9 +66,10 @@ Hạ tầng (không phải service nghiệp vụ):
 
 | id | Thành phần | Vai trò | Requirement | Instance |
 |---|---|---|---|---|
-| `api_gateway` | API Gateway (Spring Cloud Gateway) | Định tuyến REST theo Discovery, kiểm JWE + revocation, rate limit theo user và partner key, circuit breaker cho đích login, trả `503` có kiểm soát khi hết instance | BE-U04, BE-U05, BE-U07, BE-U08, PP-LOGIN-U06 | 1 (Máy 4) |
-| `discovery_service` | Discovery Service (Eureka, bắt buộc credential) | Mọi service đăng ký + heartbeat; Gateway resolve instance | BE-U06, check L2 | 1 (Máy 4) |
-| `kafka_broker` | Kafka Broker | Topic `rs.*` với CP, topic PMS, topic nội bộ `pp.*` | BE-U02, BE-U09, INT-U01 → U03 | 1 (Máy 4, dùng chung CP) |
+| `api_gateway` | API Gateway (Spring Cloud Gateway) | Định tuyến REST theo Discovery, kiểm JWE + revocation, rate limit REST theo user, IP login và partner key, circuit breaker cho đích login, trả `503` có kiểm soát khi hết instance | BE-U04, BE-U05, BE-U07, BE-U08, PP-LOGIN-U06 | 1 (Máy 4) - stateless, Docker tự khởi động lại; trade-off ở R13 |
+| `discovery_service` | Discovery Service (Eureka, bắt buộc credential) | Mọi service đăng ký + heartbeat; Gateway resolve instance; 2 peer sao chép registry cho nhau | BE-U06, check L2 | **2** (Máy 4) |
+| `kafka_broker` | Kafka Broker (KRaft) | Topic `rs.*` với CP, topic PMS, topic nội bộ `pp.*`; dữ liệu topic trên Docker volume; quota cho principal SASL của CP | BE-U02, BE-U04, BE-U09, INT-U01 → U03 | 1 (Máy 4, dùng chung CP) - trade-off ở R13 |
+| `object_storage` | Cloudflare R2 (External System, S3 API) | Hai bucket riêng: `pp-room-images` (Catalogue), `pp-provider-logos` (Account); mỗi service một access key chỉ có quyền trên bucket của mình; trình duyệt tải ảnh bằng URL có chữ ký (hết hạn 1 h) | PP-ROOM-S05, PP-PROFILE-M01, G07 | Managed (không tính instance) |
 | `provider_web_app` | Provider Web App (React SPA) | Màn hình provider/lễ tân; chỉ gọi Gateway | FE-L01 → L05, FE-U01 | 1 (Máy 3) - chi tiết ở D09 |
 
 ## 4. Quyền sở hữu dữ liệu
@@ -83,6 +84,9 @@ Mỗi dữ liệu có **một** service sở hữu authoritative; service khác 
 | `Reservation`, `ReservationGuest`, `AppliedDiscountSnapshot`, `WorkflowArchive`, `OutboxMessage` | Booking | - | - |
 | `EscrowTransaction`, `PaymentOperation` | Booking | - (trạng thái tiền đi kèm `rs.booking.outcome`) | - |
 | `PmsSubscriptionPayment` | PMS Integration | - | - |
+| File ảnh phòng (object trong bucket `pp-room-images`); `RoomImage` giữ object key, kích thước, thứ tự | Catalogue | Search (URL thumbnail trong document) | `pp.catalogue.listing-changed` |
+| File logo (bucket `pp-provider-logos`); `ProviderProfile.logoKey` | Account | Search, Event Notification (URL logo cho PP-EVENT-U01) | `pp.account.provider-changed` |
+| `BookingDirectory` (`bookingId` → shard, không shard) | Booking | Booking Routing Cache (Redis) | Ghi cùng transaction tạo booking |
 | `RatingStatsRequest`, `RatingStatsResult`, rating summary | Rating (bản sao của CP - CP là authoritative) | Search (`RatingSummarySnapshot`) | `pp.rating.summary-updated` |
 | `EventNotificationSchedule` | Event Notification | - | - |
 | `PmsSubscription`, `SharedRoomPublication` | PMS Integration | - (FE đọc trạng thái gói trực tiếp từ PMS Integration để hiện trên trang hồ sơ) | - |
@@ -130,6 +134,8 @@ Mỗi dữ liệu có **một** service sở hữu authoritative; service khác 
 
 **Đề xuất: R5-A.** Rủi ro độ trễ được chặn bằng cách Booking từ chối giữ phòng của listing đã nhận `listing-changed` trạng thái archived, và Catalogue chỉ archive khi bản sao `activeBookings = 0`.
 
+**Giải trình eventual consistency (chuẩn bị phỏng vấn).** Số phòng trống mà Search trả cho CP được ghép từ hai event: tổng số lượng (Catalogue, `listing-changed`) trừ số đang giữ và đã xác nhận (Booking, `inventory-changed`), nên có thể lệch trong vài giây, cộng tối đa 60 s của Search Cache (contract §Limitation 1). Điều này chấp nhận được vì Search chỉ là read model để hiển thị: **nguồn chặn overbooking duy nhất là Booking**, nơi việc giữ phòng kiểm tra `quantity - held - confirmed >= requested` trong một transaction cục bộ trên Booking DB (khóa hàng theo `roomId` và đêm ở). Nếu khách thấy phòng "còn" mà thực tế đã hết, request quote hoặc create bị từ chối với lỗi rõ ràng, không có booking sai nào được tạo. Đây là đánh đổi chuẩn của CQRS: đọc nhanh, chịu lệch ngắn; ghi luôn đúng.
+
 ### R6 - Rating snapshot cho search
 
 **Đề xuất:** Rating Service gọi `rs.rating.summaries.request` mỗi 10 phút (contract D3 của rationale API contract) và publish `pp.rating.summary-updated`; Search lưu snapshot cạnh provider trong cùng shard. Một service duy nhất nói chuyện với CP về rating (T4), Search không phải gọi CP khi trả kết quả (A03, PP-SEARCH-U01).
@@ -138,9 +144,56 @@ Mỗi dữ liệu có **một** service sở hữu authoritative; service khác 
 
 Token Revocation Store (Redis riêng, PP-LOGIN-M04) do Account sở hữu và ghi; Gateway **chỉ đọc** để từ chối token đã thu hồi trước khi định tuyến (PP-LOGIN-M03). Đây là ngoại lệ có chủ đích của "không dùng chung kho" vì Gateway là hạ tầng, không phải microservice; từng service vẫn tự giải mã JWE và kiểm claim (giống CP K32). Phương án thay thế (Gateway gọi Account mỗi request) làm Account thành điểm nghẽn. **Chốt cuối ở D07.**
 
+Câu trả lời chuẩn bị sẵn khi bị hỏi "vì sao Gateway dùng chung Redis với Account, có vi phạm BE-U03 không": *"BE-U03 is about microservices owning their databases. The API Gateway is infrastructure, not a business microservice, and it never writes: Account Service is the only writer and owns the schema. The gateway gets a read-only Redis user limited to the `revoked:*` keys. The alternative, calling Account Service on every request, would put the identity service on the hot path of every API call and turn it into a bottleneck and a single point of failure for the whole portal."*
+
 ### R8 - PMS Integration là adapter riêng
 
 **Đề xuất:** một service riêng nói chuyện với PMS (T4), kiểm quyền lợi gói trước mọi thao tác liên nền tảng (PP-PMS-S02), consume `listing-changed` để publish/gỡ phòng, và chuyển booking PMS gửi về sang Booking qua `pp.pms.booking-forwarded`. Topic PMS chưa đặt tên (chờ PMS contract hai squad).
+
+### R9 - G07: kho ảnh phòng và logo
+
+| Phương án | Ưu | Nhược |
+|---|---|---|
+| R9-A. File trên đĩa máy BE | Không phụ thuộc bên ngoài | Hai instance Account không thấy file của nhau; ảnh đi qua ngrok làm chậm trang; mất khi đổi máy |
+| R9-B. MongoDB GridFS | Nằm trong danh sách database của Common | Thêm một loại database chỉ để chứa ảnh; vẫn phải tự phục vụ ảnh qua service |
+| R9-C. **Cloudflare R2** | API chuẩn S3, không phí egress, gói miễn phí 10 GB, trình duyệt tải thẳng từ R2 bằng URL có chữ ký nên ảnh không đi qua máy của team | Phụ thuộc dịch vụ Internet khi demo; thêm một bộ credential |
+
+**Đề xuất: R9-C** (người dùng chọn 2026-11-24). R2 là dịch vụ managed nên vẽ là **External System** ngoài boundary, nối với service sở hữu (c4-rules/01 "Database boundary"); R2 là object storage chứ không phải database, nên không vi phạm giới hạn MySQL/MongoDB/PostgreSQL của Common. Để giữ tinh thần BE-U03, mỗi service có **bucket và access key riêng**: Catalogue chỉ ghi `pp-room-images`, Account chỉ ghi `pp-provider-logos`. Luồng upload: FE gửi file qua Gateway → service kiểm định dạng và kích thước (tối đa 5 MB, JPEG/PNG/WebP) → resize và nén (PP-PROFILE-M01) → `PutObject` lên R2 → lưu object key trong DB → trả URL có chữ ký. Khi archive phòng, file ảnh được giữ lại cùng bản ghi archive (PP-ROOM-S04). Biến cấu hình ghi ở [[technical-documents/devops/00-index|DevOps registry]].
+
+### R10 - Định tuyến `bookingId` tới đúng shard (BE-M07)
+
+Booking DB shard theo country của branch, nhưng PP-API-09 (`GET /bookings/{bookingId}`), cancel và outcome chỉ mang `bookingId` (UUID theo contract). **Đề xuất theo đúng contract** (`pp-provided/01-search-catalogue.md`, mục "Shard routing at Ultimo"): Booking Routing Cache (Redis) giữ `booking:{bookingId}:shard`; khi cache miss, Booking đọc bảng `BookingDirectory` không shard (một hàng nhỏ cho mỗi booking, ghi cùng transaction tạo booking). Không bao giờ quét mọi shard. Phương án nhét mã quốc gia vào `bookingId` bị loại vì contract đã chốt `bookingId` là UUID và CP đang dùng định dạng đó.
+
+### R11 - Search không có city thì truy vấn shard nào (PP-SEARCH-U01)
+
+| Request mang | Shard được truy vấn |
+|---|---|
+| `cityCode` (tìm phòng, sự kiện) | Đúng 1 shard: tiền tố quốc gia của `cityCode` (contract) |
+| `providerId` | Các shard trong map `provider:{providerId}:shards` (Search Cache), miss thì đọc bảng provider directory |
+| Chỉ từ khóa tên provider, không city | Shard của **mọi quốc gia mà squad phục vụ** (2 shard, truy vấn song song) |
+
+Dòng cuối không vi phạm PP-SEARCH-U01: yêu cầu là tránh shard **không liên quan tới tiêu chí**; khi tiêu chí không giới hạn quốc gia thì cả hai shard đều liên quan. Fan-out bị chặn ở số quốc gia của sub-region (2), không tăng theo số provider. Màn hình tìm kiếm của CP luôn gửi city cho tìm phòng, nên trường hợp fan-out chỉ xảy ra với tìm provider theo tên.
+
+### R12 - Redis cache cho search (BE-M08)
+
+Search Cache (Redis, chỉ Search Service dùng) giữ trang kết quả theo khóa băm của tiêu chí, TTL 60 s, và map `provider:{providerId}:shards` - đúng con số contract đã công bố. Khi nhận `listing-changed`, `inventory-changed` hoặc `rating.summary-updated`, Search xóa các trang của city bị ảnh hưởng (contract: "evicts the cached pages of its city"). Danh sách city (PP-API-01) là dữ liệu tham chiếu gần như không đổi nên Catalogue giữ trong bộ nhớ 24 h thay vì thêm một Redis nữa: hai instance có thể lệch nhau tối đa 24 h, nhưng danh sách chỉ đổi khi squad đổi quốc gia. Câu tương ứng trong contract đã sửa ở draft 0.2.1 (Q-D03-6).
+
+### R13 - Điểm lỗi đơn ở hạ tầng (resilience)
+
+| Thành phần | Trước v0.4 | Đề xuất | Lý do |
+|---|---|---|---|
+| Kafka | 1 broker | **Giữ 1 broker** dùng chung CP (người dùng chốt 2026-11-24) | Máy 4 dùng chung với CP; 3 broker tốn gấp ba RAM và đĩa trên máy đó mà vẫn chết cùng Máy 4. Giảm thiệt hại thay vì ngăn lỗi: dữ liệu topic trên Docker volume, broker tự khởi động lại; mọi message quan trọng (`rs.booking.outcome`, `pp.*`) ghi vào outbox trong DB của service trước rồi mới publish, publish lại tới khi broker sống lại; consumer đọc tiếp từ offset đã commit. Khi broker sập: luồng async dừng tạm, **không mất outcome**; luồng REST qua Gateway vẫn chạy |
+| Discovery Service | 1 | **2 peer** | Rẻ (Eureka tự sao chép registry); Gateway vẫn resolve khi một peer chết |
+| API Gateway | 1 | **Giữ 1**, stateless, Docker `restart: always` | Thêm gateway thứ 2 trên cùng Máy 4 cần thêm load balancer phía trước (lại là điểm lỗi đơn) và không giải quyết việc cả Máy 4 chết, vốn do DEP-U04 bắt đặt chung một máy. Ghi rõ là trade-off chấp nhận; Kubernetes (DEP-U06) có liveness probe |
+| Máy 4 | - | Ghi nhận là điểm lỗi đơn cấp máy | Do phân bổ máy của đề bài (DEP-U04), giảm thiểu bằng Docker volume cho dữ liệu Kafka và khởi động lại nhanh |
+
+### R14 - Gọi PayPal và đổi trạng thái booking cho nhất quán
+
+Lời gọi release hoặc refund tới PayPal và việc đổi trạng thái booking không nằm trong cùng một transaction. **Đề xuất:** mỗi thao tác tiền là một hàng `PaymentOperation` với state machine `REQUESTED → SUCCEEDED | FAILED | UNKNOWN`. (1) Ghi `REQUESTED` kèm khóa idempotency `{bookingId}-{operation}` trong transaction của quyết định lễ tân. (2) Gọi PayPal với header `PayPal-Request-Id` bằng khóa đó, nên gọi lại bao nhiêu lần PayPal cũng chỉ thực hiện một lần. (3) Thành công thì ghi `SUCCEEDED` cùng outbox `rs.booking.outcome` trong một transaction. (4) Timeout thì ghi `UNKNOWN`; job đối soát mỗi phút gọi lại với cùng khóa hoặc tra trạng thái trên PayPal. Kết quả: PayPal thành công nhưng DB lỗi không bao giờ dẫn tới chuyển tiền hai lần, và CP luôn nhận outcome thật (PP-MONEY-U01, PP-MONEY-M03).
+
+### R15 - Dữ liệu từ nền tảng đối tác (PP-PMS-S02, PP SRS §1)
+
+Gói PMS cho provider quyền "truy cập dữ liệu khách và phòng từ nền tảng đối tác". **Đề xuất:** PMS Integration nhận từ PMS (a) booking của khách squad đối tác cho phòng PP, kèm các trường khách đã thống nhất, chuyển sang Booking; (b) rating summary và review mà khách squad đối tác viết cho phòng PP đã chia sẻ, lưu bản sao `PartnerRatingSnapshot` và cho FE xem qua `/pms/partner-ratings` (trang hồ sơ, chỉ khi gói còn hạn). Mọi thao tác liên nền tảng kiểm gói còn hạn trước (PP-PMS-S02). Trường dữ liệu cụ thể chờ PMS contract hai squad (Q3).
 
 ## 6. Giao tiếp sync và async
 
@@ -151,6 +204,7 @@ Token Revocation Store (Redis riêng, PP-LOGIN-M04) do Account sở hữu và gh
 | Kafka `pp.*` (nội bộ, **đề xuất** cho D06) | Service ↔ service | BE-U02 |
 | Kafka topic PMS (chưa đặt tên) | PMS Integration ↔ Shared PMS | BE-U09 |
 | HTTPS / SMTP | Account → Google, Email; Booking → PayPal (escrow); PMS Integration → PayPal (phí gói) | PP-REG-U01, PP-REG-S03, PP-MONEY-U01, PP-PMS-S01 |
+| S3 API / HTTPS | Account → R2 (logo), Catalogue → R2 (ảnh phòng); trình duyệt tải ảnh bằng URL có chữ ký | PP-ROOM-S05, PP-PROFILE-M01 |
 | JDBC / Redis | Mỗi service → database của chính nó | BE-U03 |
 
 Topic `rs.*` theo service PP sở hữu (từ `02-kafka-topics.md`):
@@ -175,7 +229,9 @@ Outline topic nội bộ (tên theo event, CP K32 dùng cùng quy ước; key gi
 | `pp.search.top-providers.request` / `.response` | Event Notification ↔ Search | `cityCode` | Top 2 provider của city sự kiện |
 | `pp.pms.booking-forwarded` | PMS Integration | Booking | `pmsBookingId` | Booking của squad đối tác cho phòng của PP |
 
-## 7. Bốn luồng chính qua các service
+Mọi consumer `pp.*` và `rs.*` thử lại 3 lần rồi chuyển message sang `<topic>.dlt` (theo mẫu `rs.event.favorite.dlt` của contract) và bắn cảnh báo; consumer lưu ID đã xử lý để idempotent.
+
+## 7. Năm luồng chính qua các service
 
 | Luồng | Các bước (rút gọn) | ID |
 |---|---|---|
@@ -183,6 +239,7 @@ Outline topic nội bộ (tên theo event, CP K32 dùng cùng quy ước; key gi
 | Tạo phòng → search + PMS | Provider tạo phòng qua Gateway → Catalogue → `pp.catalogue.listing-changed` → Search cập nhật document FTS; PMS Integration kiểm gói còn hạn rồi publish phòng chia sẻ lên PMS | PP-ROOM-S02, PP-SEARCH-S01, PP-PMS-S02, BE-U09 |
 | Thống kê rating | Provider mở trang rating → Gateway → Rating gửi `rs.rating.statistics.request` (giữ `correlationId`) → CP trả trên `.response` → Rating ghép và trả; timeout thì resend | PP-RATING-S01, M01, U01, U02 |
 | Thông báo sự kiện | CP publish `rs.event.favorite` → Event lưu lịch (ngay hoặc mốc 60 ngày) → đến hạn hỏi Search top 2 → publish `rs.event.notification` đúng một lần | PP-EVENT-S01, S02, U01, U02 |
+| Upload ảnh phòng | Provider chọn ảnh → Gateway → Catalogue kiểm định dạng, resize + nén → `PutObject` lên R2 → lưu `RoomImage` (object key) → `listing-changed` → Search cập nhật URL thumbnail; CP và FE hiển thị ảnh bằng URL có chữ ký tải thẳng từ R2 | PP-ROOM-S05, PP-PROFILE-M01 (cùng luồng cho logo qua Account) |
 
 ## 8. Sơ đồ Service Decomposition View
 
@@ -201,8 +258,10 @@ Outline topic nội bộ (tên theo event, CP K32 dùng cùng quy ước; key gi
 | Bố cục (v0.3, 2026-11-24) | Tách **2 view** theo hub. Mỗi service nối tới 3 hub (Gateway, Discovery, Kafka) nên một sơ đồ chung chắc chắn có đường cắt nhau (đồ thị dạng K3,3 không vẽ phẳng được). View 1: API Gateway ở giữa phía trên, Discovery Service ở giữa phía dưới, hàng 7 service ở giữa có khe để Gateway → Discovery đi thẳng; định tuyến tỏa từ trên, đăng ký tỏa từ dưới nên không cắt nhau. View 2: Kafka là trục ngang ở giữa, DB nằm ngay trên service sở hữu, CP và Shared PMS cắm vào Kafka từ dưới. Vị trí cột service giống nhau ở cả hai view. Kiểm tra: 0 mũi tên cắt box, 0 nhãn chồng nhau; còn 1 giao cắt có chủ đích ở View 1 (PMS Integration → PayPal cắt Gateway → Booking) |
 | L1 (4 layer) | Không áp dụng (không có component diagram) |
 | L2 (Discovery) | ✅ View 1 có `Discovery Service`; 7 service đều "Registers / sends heartbeat"; Gateway "Resolves service instances". View 2 không vẽ lại Discovery (cùng một design, chỉ khác góc nhìn) |
-| Multi-instance | ✅ Account, Booking, Search vẽ 2 box chồng lệch phải + xuống, nhãn `x 2` (MI-1 → MI-3); còn lại 1 box (MI-5) |
-| Database | ✅ Mỗi service một cylinder, chỉ nối với service sở hữu; shard ghi trong mô tả, số shard và vị trí vẽ ở D05/D08 |
+| Multi-instance | ✅ Account, Booking, Search, Discovery vẽ 2 box chồng lệch phải + xuống, nhãn `x 2` (MI-1 → MI-3); Kafka 1 ống; còn lại 1 box (MI-5) |
+| Database | ✅ Mỗi service một cylinder, chỉ nối với service sở hữu; v0.4 thêm Search Cache và Booking Routing Cache (Redis); shard ghi trong mô tả, số shard và vị trí vẽ ở D05/D08 |
+| Object storage | ✅ View 1: Cloudflare R2* là External System ngoài boundary, nối từ Account (logo) và Catalogue (ảnh phòng) |
+| v0.4 | Sửa trực tiếp trên bố cục người dùng đã kéo lại trong Obsidian (không tạo lại từ script); chạy lại kiểm tra va chạm (0 lỗi) và parse `^id` 8 ký tự (0 lỗi) |
 | Connectivity | ✅ Đã chạy script kiểm tra: mọi element có quan hệ, mũi tên không cắt qua box không liên quan |
 | Kafka | View 2: một broker dạng ống làm trục giữa; mỗi service nối broker; CP và Shared PMS nối broker |
 | Không emoji | ✅ Đã rà toàn bộ `text` |
@@ -213,10 +272,10 @@ Outline topic nội bộ (tên theo event, CP K32 dùng cùng quy ước; key gi
 |---|---|
 | D01 | Đổi cột Service trong ma trận: IAM + PRF → `Account`; RES → `Booking`; G03, G04, G05, A11 chuyển sang "có hướng xử lý" sau khi team duyệt |
 | D04 | ERD chia 8 boundary theo §3; bản sao đọc ở §4 vẽ nét đứt "reference by ID" (thống nhất với CP, K39) |
-| D05 | Shard key: Account theo `countryOfResidence`; Catalogue, Booking, Search theo country của branch (contract); kho ảnh G07; `AccountDirectory` |
+| D05 | Shard key: Account theo `countryOfResidence`; Catalogue, Booking, Search theo country của branch (contract); `AccountDirectory`, `BookingDirectory` (R10); hai bucket R2 (R9); hot standby cho Booking DB hay không (R13) |
 | D06 | Chốt tên và payload `pp.*` ở §6; partition, DLQ, retry |
-| D07 | Route Gateway ở §3; R7 revocation; circuit breaker cho Account; rate limit theo partner key |
-| D08 | Dựng BE container chính thức từ view này (thêm shard cylinder nếu D05 chốt vẽ mỗi shard) |
+| D07 | Route Gateway ở §3; R7 revocation; circuit breaker cho Account; rate limit REST theo partner key, user, IP login và quota Kafka cho principal CP (xem D02 §5.3); quyền bucket R2 theo service |
+| D08 | Dựng BE container chính thức từ hai view này thành **đúng một** sơ đồ (ARCH-D01). Cách gộp để vẫn đọc được: (1) giữ hàng service ở giữa với cùng thứ tự cột; (2) DB và cache đặt ngay trên service sở hữu như View 2; (3) Gateway ở trên cùng bên trái, các mũi tên route đi vào **cạnh trái** của từng service theo một làn ngang riêng; (4) Discovery Service đặt cuối hàng service bên phải, mũi tên đăng ký gom thành một làn ngang dưới hàng service; (5) Kafka là trục ngang dưới cùng như View 2; (6) hệ thống ngoài: Google, Email, R2 bên trái, PayPal, CP, PMS bên phải. Chấp nhận một số giao cắt giữa làn đăng ký và mũi tên Kafka (đồ thị K3,3 không vẽ phẳng được), nhưng không mũi tên nào cắt qua box. Thêm shard cylinder nếu D05 chốt vẽ mỗi shard |
 | D10, D11 | D10 = Booking (nội bộ: Catalogue, PMS Integration; partner: CP; ngoài: PayPal). D11 theo plan là Catalogue + PMS, nhưng Catalogue không gọi hệ thống ngoài → đề xuất D11 tập trung vào **PMS Integration** (nội bộ: Catalogue, Booking; hệ sinh thái đối tác: Shared PMS; ngoài: PayPal) - chốt ở D08 |
 
 ## 10. Câu hỏi mở
@@ -226,7 +285,9 @@ Outline topic nội bộ (tên theo event, CP K32 dùng cùng quy ước; key gi
 | Q-D03-1 | Team đồng ý 7 service hay muốn gộp Event vào Search, Rating vào Search để giảm khối lượng M2? | Giữ 7 ở thiết kế M1 (Ultimo, AGENTS §3b); nếu M2 quá tải thì hạ cấp phải hỏi người dùng (§3b.3) |
 | Q-D03-2 | D11 cần một service "vừa nội bộ, vừa partner, vừa hệ thống ngoài" (ARCH-D02): Catalogue không gọi hệ thống ngoài | Đổi trọng tâm D11 sang PMS Integration (xem §9); cập nhật tên D11 trong Overview nếu team đồng ý |
 | Q-D03-3 | Chia owner service cho 3 người | Gợi ý theo cụm data model của PLAN-M1-01 (S1-17 → S1-19): cụm A - Account; cụm B - Catalogue, Search, PMS Integration; cụm C - Booking, Rating, Event Notification (cần team xác nhận) |
-| Q-D03-4 | Contract PMS của PP còn ghi "CP never connects to the PMS" | Sửa theo Forum D02 (xem D02 N3) |
+| Q-D03-4 | ~~Contract PMS của PP còn ghi "CP never connects to the PMS"~~ | Đã sửa thành draft 0.2.1 ngày 2026-11-24 (xem D02 N3); còn mở PR và nhờ CP duyệt |
+| Q-D03-5 | ~~Kafka 3 broker trên Máy 4 dùng chung với CP~~ | **Đã chốt 2026-11-24: giữ 1 broker** (người dùng quyết định); trade-off ghi ở R13 |
+| Q-D03-6 | ~~Contract ghi "PP caches city lists ... in Redis"~~ | **Đã chốt 2026-11-24:** giữ cache trong bộ nhớ của Catalogue; đã sửa câu trong `pp-provided/01-search-catalogue.md` (draft 0.2.1, chưa commit) |
 
 ## 🔗 Liên kết kiến thức
 - [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d03-service-decomposition/02-service-decomposition-sync-view.excalidraw|D03 Sync View]]

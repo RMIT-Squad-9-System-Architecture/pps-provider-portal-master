@@ -83,8 +83,8 @@ flowchart TB
 | ID | Design | Phụ thuộc gốc | Phụ thuộc bổ sung | Đầu vào từ D01 phải xử lý | Đầu vào ngoài / câu hỏi chờ | Task | Trạng thái |
 |---|---|---|---|---|---|---|---|
 | D01 | Requirement baseline & traceability | - | - | Tự sinh A01 → A13, G01 → G10 | ⏳ Q-01 → Q-04 (email S1-01) | S1-22 | 🟡 In Progress |
-| D02 | System Context | D01 | - | ✅ A13 (một role `PROVIDER`, đóng Q5) · G02 (chốt email service, SSO provider, payment sandbox) | ⏳ Tên payment sandbox (S1-14) | S1-06 | ⚪ Draft |
-| D03 | Service decomposition | D01, D02 | - | G03 (gộp IAM + PRF?) · G04 (EVT lấy top 2 từ SRH) · G05 (owner thanh toán gói PMS) · A11 (PP-ROOM-M02 thuộc Reservation) | - | S1-06 | ⚪ Draft |
+| D02 | System Context | D01 | - | ✅ A13 (một role `PROVIDER`, đóng Q5) · G02 (chốt email service, SSO provider, payment sandbox) | ⏳ Tên payment sandbox (S1-14) | S1-06 | 🟡 In Progress |
+| D03 | Service decomposition | D01, D02 | - | G03 (gộp IAM + PRF?) · G04 (EVT lấy top 2 từ SRH) · G05 (owner thanh toán gói PMS) · A11 (PP-ROOM-M02 thuộc Reservation) | - | S1-06 | 🟡 In Progress |
 | D04 | Data model per service | D03 | - | A05 (enum 7 tiện nghi) · A06 (`providerType` vs `roomType`) · A07 (`countryOfResidence`) · ✅ A13 · A11 (trạng thái archive quy trình) · G06 (snapshot giảm giá) · G08 (`AccountDirectory`) | ⏳ CP đồng ý ký hiệu ERD + enum (Forum D01, Q4) · API contract [[sandbox/handoffs/handoffs-milestone-1/ho-m1-01-api-contract-pp-side/00-index\|HO-M1-01]] | S1-17 → S1-19 | ⚪ Draft |
 | D05 | Data storage strategy | D04 | - | A10 (giữ shard + Redis, đóng Q1) · A03 (rating snapshot trong shard search) · G07 (kho ảnh) · G08, G09 (định tuyến email/phone → shard) | ⏳ Q-04 (BE-M07, BE-M08) | S1-06 | ⚪ Draft |
 | D06 | Messaging & integration | D03 | - | A02 (gộp PP-ROOM-U02 với PP-SEARCH-U02, đóng Q2) · A04 (gói PMS) · A09 (escrow) · ✅ A12 (CP → PP booking qua Kafka) · G04 | ⏳ Q-01, Q-03 · ⏳ Q3 PMS lưu bản sao hay forward (PMS contract S1-16, S2-11) | S1-06, S1-15, S1-16, S2-11 | ⚪ Draft |

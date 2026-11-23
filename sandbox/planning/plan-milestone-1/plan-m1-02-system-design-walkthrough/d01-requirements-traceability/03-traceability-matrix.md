@@ -101,7 +101,7 @@ Cột "Phủ" hiện tất cả ⚪ (mới đề xuất) vì chưa có design n�
 | PP-LOGIN-U04 | ✅ | IAM | Redis `email→shard` | Redis | D05, D08 | ⚪ |
 | PP-LOGIN-U06 | ✅ | GW (+ DSC) | - | REST | D07, D08, D14 | ⚪ |
 | PP-PROFILE-S01 | ✅ | PRF (hoặc IAM) | `ProviderProfile`, `ProviderAccount` | REST qua GW | D04, D09 | ⚠ G03 |
-| PP-PROFILE-M01 | ✅ | PRF | `ProviderProfile.logoUrl` + kho ảnh | REST | D05, D08 | ⚠ G07 |
+| PP-PROFILE-M01 | ✅ | PRF | `ProviderProfile.logoKey` + bucket R2 `pp-provider-logos` | REST | D05, D08 | G07 có hướng xử lý: Cloudflare R2 (D03 R9, SD11) |
 | PP-PROFILE-U01 | ✅ | PRF (hoặc IAM) | shard tài khoản | - | D05 | ⚠ G03 |
 | PP-PROFILE-U02 | ✅ | PRF + IAM | shard tài khoản, `AccountDirectory` | Kafka nội bộ nếu tách service | D05, D14 | ⚠ G03 |
 
@@ -113,7 +113,7 @@ Cột "Phủ" hiện tất cả ⚪ (mới đề xuất) vì chưa có design n�
 | PP-ROOM-S02 | ✅ | CAT | `RoomListing` | REST qua GW | D04, D11 | ⚪ |
 | PP-ROOM-S03 | ✅ | CAT | `RoomListing` | REST qua GW | D04, D11 | ⚪ |
 | PP-ROOM-S04 | ✅ | CAT | `ArchivedRoomListing` | REST + Kafka (báo SRH/PMS gỡ) | D04, D11 | ⚪ |
-| PP-ROOM-S05 | ✅ | CAT | `RoomImage` + kho ảnh | REST | D04, D05, D11 | ⚠ G07 |
+| PP-ROOM-S05 | ✅ | CAT | `RoomImage` (object key) + bucket R2 `pp-room-images` | REST | D04, D05, D11 | G07 có hướng xử lý: Cloudflare R2 (D03 R9, SD11) |
 | PP-ROOM-S06 | ✅ | CAT | `Amenity`, `ProviderProfile.providerType` | REST | D04 | ⚪ |
 | PP-ROOM-M01 | ✅ | CAT | `RoomAmenity` | REST | D04, D11 | ⚪ |
 | PP-ROOM-M02 | ✅ | RES + FE | `Reservation`, `WorkflowArchive` | REST qua GW | D04, D10, D12 | ⚪ |
@@ -176,7 +176,7 @@ AGENTS §3b.2 yêu cầu mỗi thành phần trace được tới ID; bảng nà
 | BE-U08 | Circuit breaker login | ✅ | D07 | Cùng PP-LOGIN-U06 |
 | BE-U09 | Giao tiếp PMS qua Kafka | ✅ | D06, D11 | Forum D02 §1b |
 | BE-M01 → M06 | Bên trong service theo module/tầng, DTO | ✅ | D10, D11 | Qua BE-U01 |
-| BE-M07, BE-M08 | Shard Primary Resource, Redis cache | ✅ (giả định A10) | D05 | Chờ Q-04 |
+| BE-M07, BE-M08 | Shard Primary Resource, Redis cache | ✅ (giả định A10) | D05 | Chờ Q-04; hướng xử lý ở D03 R10 - R12 (BookingDirectory + routing cache, search fan-out 2 shard, Search Cache) |
 | BE-S01 → S04 | N-Tier, REST | 🔁 trừ phần tách tầng + repository (check L1) | D10, D11 | Microservices thay N-Tier (Common §5) |
 | INT-U01 → U03 | Kafka với partner thật, correlation, resend | ✅ | D06 | Thay REST của INT-M01 → M03 cho cùng tương tác |
 | INT-M03 | Xác thực partner | ✅ | D06, D07 | Ở Kafka: ACL/credential theo API contract |
@@ -196,7 +196,7 @@ Theo DoD của S1-22: *"Đánh dấu ID chưa được service/entity/sơ đồ 
 | G04 | PP-EVENT-S02 ◐, PP-EVENT-U01 | Top 2 provider cần rating (snapshot ở SRH) + giá/đêm (CAT) → EVT phải lấy dữ liệu từ service khác | EVT hỏi SRH qua Kafka hoặc SRH cung cấp read model "top-rated by city" | D03, D06 | Không |
 | G05 | PP-PMS-S01 | Thanh toán gói PMS do PAY hay PMS sở hữu; trang hồ sơ (PRF) hiển thị trạng thái | Chốt owner thanh toán; PRF đọc trạng thái qua event | D03 | Không |
 | G06 | PP-DISCOUNT-S02 | SRS bắt **ghi lại** cách tính, thời điểm xét điều kiện, ảnh hưởng khi đổi/hủy chính sách - chưa có tài liệu nào | Viết quy tắc trong API contract + snapshot chính sách trong `Reservation` | D04, API contract | **Có** - task nhỏ gắn S1-15 hoặc S2 |
-| G07 | PP-PROFILE-M01, PP-ROOM-S05 | Kho lưu ảnh chưa xác định; Common chỉ cho MySQL/MongoDB/PostgreSQL làm database | Chọn cách lưu ảnh (file storage trên máy BE, hoặc GridFS của MongoDB) và chỗ resize/nén | D05 | Không |
+| G07 | PP-PROFILE-M01, PP-ROOM-S05 | Kho lưu ảnh chưa xác định; Common chỉ cho MySQL/MongoDB/PostgreSQL làm database | Đề xuất 2026-11-24: **Cloudflare R2**, 2 bucket riêng cho Catalogue và Account; resize/nén trong service sở hữu trước khi upload (D03 R9, SD11). Chờ team duyệt | D05 | Không |
 | G08 | PP-REG-S02 | Email phải duy nhất **toàn subsystem** dù tài khoản nằm ở nhiều shard | `AccountDirectory` (bảng tra bền vững, unique email/phone) | D04, D05 | Không |
 | G09 | PP-REG-U03, PP-LOGIN-U03 | Login bằng **phone** phải tới đúng shard kể cả khi cache miss; Redis chỉ có email → shard (U04) | `AccountDirectory` lưu cả email và phone → shard; Redis là cache của nó | D05 | Không |
 | G10 | Toàn bộ ma trận | Ma trận phải được cập nhật sau mỗi design; S2-14 là bản cuối | Gắn bước "cập nhật D01" vào DoD của mỗi task design | PLAN-M1-01 | Không - sửa DoD |

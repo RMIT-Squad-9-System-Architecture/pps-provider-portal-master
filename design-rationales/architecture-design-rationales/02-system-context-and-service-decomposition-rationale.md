@@ -7,7 +7,7 @@ created: 2026-11-24
 # 🧱 System Context và Service Decomposition - Design Rationale
 
 > [!abstract] Tóm tắt
-> Ghi lại các quyết định **đề xuất** của walkthrough D02 (System Context) và D03 (Service Decomposition) ngày 2026-11-24: ranh giới hệ thống và 6 hệ thống ngoài/đối tác; backend gồm 7 microservice nghiệp vụ + API Gateway, Discovery Service, Kafka, 2 Redis; escrow nằm trong Booking Service để đáp ứng ARCH-D02. Trạng thái: **đề xuất - chưa được team PP duyệt**; ba điểm phụ thuộc CP hoặc squad đối tác.
+> Ghi lại các quyết định **đề xuất** của walkthrough D02 (System Context) và D03 (Service Decomposition) ngày 2026-11-24: ranh giới hệ thống và 7 hệ thống ngoài/đối tác; backend gồm 7 microservice nghiệp vụ + API Gateway, Discovery Service x 2, 1 Kafka broker dùng chung CP, 4 Redis; escrow nằm trong Booking Service để đáp ứng ARCH-D02; ảnh lưu ở Cloudflare R2. Bản cập nhật cùng ngày (SD11 → SD16) xử lý các điểm yếu tìm thấy khi rà requirement. Trạng thái: **đề xuất - chưa được team PP duyệt**; ba điểm phụ thuộc CP hoặc squad đối tác.
 
 **Điều hướng:** [[design-rationales/00-index|Design Rationales]] · [[design-rationales/architecture-design-rationales/00-index|Architecture Rationale Index]] · [[technical-documents/c4/01-context-provider-portal|C4 L1 Context]] · [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d03-service-decomposition/01-service-decomposition-walkthrough|D03 Walkthrough]]
 
@@ -43,7 +43,13 @@ created: 2026-11-24
 | SD7 | Booking giữ tồn kho đang giữ/đã xác nhận; Catalogue giữ tổng số lượng | Giữ phòng không cần saga | PP-BOOK-S02, PP-ROOM-S04 |
 | SD8 | Event Notification hỏi Search top 2 qua Kafka nội bộ | Search đã có rating snapshot và giá trong cùng shard (đóng G04) | PP-EVENT-S02, U01 |
 | SD9 | Instance tối thiểu: Account x 2, Booking x 2, Search x 2, còn lại x 1 | PP-LOGIN-U06 cần đích khỏe; PP-BOOK-U01; contract §8.4 (≥ 2 instance cho bên phản hồi request topic) | PP-BOOK-U01, BE-U08 |
-| SD10 | Giao tiếp: REST qua Gateway (FE, PP-API-01, PP-API-09); Kafka `rs.*` với CP; Kafka `pp.*` giữa service (tên theo event) | Đúng contract và BE-U02 | BE-U02, BE-U05, INT-U01 |
+| SD10 | Giao tiếp: REST qua Gateway (FE, PP-API-01, PP-API-09); Kafka `rs.*` với CP; Kafka `pp.*` giữa service (tên theo event) | Đúng contract và BE-U02. PP-API-01 là dữ liệu tham chiếu, PP-API-09 là đường sửa lỗi khi CP lỡ mất outcome nên phải chạy được cả khi Kafka hỏng; không phải bản REST trùng một tương tác Kafka | BE-U02, BE-U05, INT-U01 |
+| SD11 | Ảnh phòng và logo lưu ở **Cloudflare R2** (External System, S3 API); hai bucket, hai access key riêng cho Catalogue và Account; trình duyệt tải ảnh bằng URL có chữ ký | Người dùng chọn 2026-11-24. Không phí egress, đổi nhà cung cấp chỉ đổi biến, ảnh không đi qua ngrok; đóng G07 | PP-ROOM-S05, PP-PROFILE-M01 |
+| SD12 | Định tuyến `bookingId` → shard bằng Booking Routing Cache (Redis) + bảng `BookingDirectory`; search không có city truy vấn song song shard của 2 quốc gia | Theo đúng contract mục "Shard routing at Ultimo"; không bao giờ quét shard ngoài tiêu chí | BE-M07, PP-SEARCH-U01 |
+| SD13 | Search Cache (Redis) cho trang kết quả TTL 60 s và map provider → shard, xóa theo city khi có event thay đổi | Bằng chứng BE-M08 rõ ràng, khớp con số contract | BE-M08 |
+| SD14 | Discovery 2 peer; **Kafka giữ 1 broker** dùng chung CP (người dùng chốt 2026-11-24); Gateway giữ 1 instance stateless | Máy 4 dùng chung CP nên 3 broker tốn gấp ba tài nguyên mà vẫn chết cùng máy; giảm thiệt hại bằng outbox + Docker volume + offset đã commit nên broker sập chỉ làm chậm luồng async, không mất outcome. Gateway thứ 2 cần thêm load balancer mà không chống được lỗi cấp máy (DEP-U04) | PP-BOOK-U01, rubric "resistant to failure" |
+| SD15 | Rate limit ở hai cửa: REST tại Gateway (partner key theo contract, user, IP login); Kafka bằng quota cho principal SASL của CP + consumer có giới hạn; DLT `<topic>.dlt` cho mọi consumer | Request của CP qua Kafka không đi qua Gateway, nên rate limit chỉ ở Gateway là không đủ | BE-U04, INT-U03 |
+| SD16 | Thao tác tiền với PayPal theo state machine `PaymentOperation` + khóa idempotency (`PayPal-Request-Id`) + job đối soát | Gọi PayPal và đổi trạng thái không cùng transaction; tránh chuyển tiền hai lần | PP-MONEY-U01, PP-MONEY-M03 |
 
 ## 3. Lựa chọn thay thế đã cân nhắc
 
@@ -55,6 +61,10 @@ created: 2026-11-24
 | Gộp Event, Rating vào Search | Trộn lịch hẹn giờ và request/response với CP vào read model; Search khó scale riêng |
 | Stripe test mode | Cần Stripe Connect cho từng provider và từng khách nhận tiền; CP đã chọn PayPal |
 | Vẽ Kafka/Gateway ở Context | Sai level C4 (Context không có container) |
+| Lưu ảnh trên đĩa máy BE hoặc MongoDB GridFS | Hai instance không thấy file của nhau; ảnh đi qua ngrok; GridFS thêm một loại database chỉ để chứa ảnh |
+| Nhét mã quốc gia vào `bookingId` | Contract đã chốt `bookingId` là UUID và CP đang dùng |
+| Kafka 3 broker (replication factor 3) | Máy 4 dùng chung CP; tốn gấp ba RAM và đĩa mà không chống được lỗi cả máy; người dùng chốt giữ 1 broker |
+| Gateway x 2 sau một load balancer | Load balancer lại là điểm lỗi đơn; cả hai vẫn nằm trên Máy 4 |
 
 ## 4. Tác động tới quality attributes
 
@@ -62,10 +72,10 @@ created: 2026-11-24
 |---|---|---|
 | Maintainability | Mỗi bounded context một service, một owner; topic `rs.*` có một service sở hữu | 7 service + hạ tầng: nhiều repo/pipeline cho 3 người |
 | Extensibility | Thêm consumer cho event `pp.*` không sửa producer | Đổi payload event phải deploy nhiều service |
-| Resilience | Booking và Search 2 instance cùng consumer group; Account 2 instance cho circuit breaker; outbox cho outcome | Bản sao đọc nhất quán sau một khoảng trễ (eventual consistency) |
+| Resilience | Booking và Search 2 instance cùng consumer group; Account 2 instance cho circuit breaker; outbox cho outcome; Discovery 2 peer; PayPal idempotent | Bản sao đọc nhất quán sau một khoảng trễ (eventual consistency); Kafka broker, Gateway và Máy 4 là điểm lỗi đơn (chấp nhận, có giảm thiểu) |
 | Scalability | Search scale độc lập với Booking; shard theo country | Hot shard nếu một nước chiếm đa số |
 | Security | Credential PayPal chỉ ở 2 service; Gateway kiểm JWE + revocation | Gateway đọc Redis của Account (ngoại lệ có chủ đích, chốt ở D07) |
-| Performance | Search không gọi CP khi trả kết quả (rating snapshot) | Quote/booking qua Kafka chậm hơn REST |
+| Performance | Search không gọi CP khi trả kết quả (rating snapshot); Search Cache 60 s; ảnh tải thẳng từ R2 | Quote/booking qua Kafka chậm hơn REST; ảnh phụ thuộc mạng Internet tới R2 |
 
 ## 5. Trạng thái và việc còn mở
 
@@ -74,7 +84,9 @@ created: 2026-11-24
 | Phê duyệt | **Chưa duyệt**: chờ team PP review (S1-06, issue #10); người dùng chưa xác nhận |
 | Phụ thuộc CP | PayPal + tài khoản platform dùng chung (S1-14) |
 | Phụ thuộc squad đối tác | PMS lưu bản sao + chuyển booking (Q3, PMS contract S1-16, S2-11) |
-| Contract cần sửa | `pp-provided/04-cross-ecosystem-pms.md` ghi "CP never connects to the PMS" - lệch Forum D02 |
+| Contract cần sửa | `pp-provided/04-cross-ecosystem-pms.md` đã sửa thành draft 0.2.1 ngày 2026-11-24 (CP nối PMS trực tiếp), kèm `README.md` và `01-shared-types.md`; **chưa commit**, cần PR và CP duyệt |
+| Kafka | Đã chốt giữ 1 broker dùng chung CP (SD14), không cần CP đồng ý thêm |
+| Tài khoản bên ngoài | Tài khoản Cloudflare R2 cho M2; biến khai báo ở [[technical-documents/devops/00-index\|DevOps registry]] |
 | Design bị ảnh hưởng | D01 (cột service), D04 → D08, D10, D11 (đổi trọng tâm D11 sang PMS Integration nếu team đồng ý) |
 
 ## 🔗 Liên kết kiến thức

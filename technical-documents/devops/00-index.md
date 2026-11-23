@@ -11,7 +11,7 @@ aliases: [DevOps and Deployment Configuration]
 
 ## 📚 Danh sách
 
-Chưa có quy trình hoặc deploy variables nào được xác nhận.
+Chưa có quy trình deploy nào được xác nhận. Registry bên dưới mới có biến của kho ảnh Cloudflare R2 (đề xuất).
 
 | # | Tài liệu | Nội dung |
 |---|---|---|
@@ -22,8 +22,14 @@ Trước lần deploy đầu tiên, khai báo từng biến bằng các trườn
 
 | Variable | Purpose | Environment/scope | Required | Source/owner | Value constraints/default | Secret? | Change impact |
 |---|---|---|---|---|---|---|---|
+| `R2_ENDPOINT` | Endpoint S3 API của Cloudflare R2 | Catalogue Service, Account Service; mọi môi trường | Bắt buộc | Tài khoản Cloudflare của team | `https://<account-id>.r2.cloudflarestorage.com`; đổi sang S3/MinIO chỉ cần đổi biến này | Không | Đổi nhà cung cấp kho ảnh |
+| `R2_ROOM_IMAGES_BUCKET` | Bucket ảnh phòng, chỉ Catalogue ghi | Catalogue Service | Bắt buộc | Catalogue owner | Mặc định `pp-room-images`; dev dùng `pp-room-images-dev` | Không | Mất liên kết ảnh cũ nếu đổi mà không chép object |
+| `R2_PROVIDER_LOGOS_BUCKET` | Bucket logo provider, chỉ Account ghi | Account Service | Bắt buộc | Account owner | Mặc định `pp-provider-logos`; dev dùng `pp-provider-logos-dev` | Không | Như trên |
+| `R2_CATALOGUE_ACCESS_KEY_ID` / `R2_CATALOGUE_SECRET_ACCESS_KEY` | Credential R2 của Catalogue, chỉ có quyền trên bucket ảnh phòng | Catalogue Service | Bắt buộc | Cloudflare dashboard (API token theo bucket) | Không dùng chung với service khác (BE-U03) | **Có** | Xoay khóa cần redeploy Catalogue |
+| `R2_ACCOUNT_ACCESS_KEY_ID` / `R2_ACCOUNT_SECRET_ACCESS_KEY` | Credential R2 của Account, chỉ có quyền trên bucket logo | Account Service | Bắt buộc | Cloudflare dashboard (API token theo bucket) | Không dùng chung với service khác | **Có** | Xoay khóa cần redeploy Account |
+| `R2_SIGNED_URL_TTL` | Thời hạn URL có chữ ký trả cho trình duyệt | Catalogue, Account | Tùy chọn | Thiết kế D03 R9 | Mặc định `3600` giây; tối đa 604800 | Không | Ngắn quá thì ảnh trong trang đã mở bị lỗi; dài quá thì link lộ dùng được lâu |
 
-Không thêm dòng nếu biến chưa được xác nhận từ thiết kế hoặc cấu hình thực tế.
+Các dòng trên đến từ thiết kế **đề xuất** [[design-rationales/architecture-design-rationales/02-system-context-and-service-decomposition-rationale|SD11]] (2026-11-24), chưa có cấu hình thực tế; chốt lại khi team duyệt D03 và tạo tài khoản R2 ở M2. Không thêm dòng nếu biến chưa được xác nhận từ thiết kế hoặc cấu hình thực tế.
 
 ## 🔐 Quy tắc secrets
 
@@ -34,3 +40,4 @@ Không thêm dòng nếu biến chưa được xác nhận từ thiết kế ho�
 ## 🔗 Liên kết kiến thức
 - [[technical-documents/00-index|Technical Documents]]
 - [[design-rationales/00-index|Design Rationales]]
+- [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d03-service-decomposition/01-service-decomposition-walkthrough|D03 Service Decomposition]]
