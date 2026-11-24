@@ -97,7 +97,7 @@ Quy tắc nhất quán: mỗi cột `RF` có **đúng một** nét đứt; mỗi
 |---|---|---|---|
 | **Soft delete** | `deleted_at TIMESTAMPTZ NULL`; truy vấn active lọc `deleted_at IS NULL`; unique index có điều kiện `WHERE deleted_at IS NULL` | Xóa nhưng phải giữ tham chiếu và lịch sử | `branch`, `room_image`, `provider_account` |
 | **Archive table** | Bảng `archived_<tên>` giữ nguyên PK, chuyển dòng trong một transaction | Requirement bắt "chuyển sang bảng riêng" | `archived_room_listing` (PP-ROOM-S04) |
-| **Object key, không lưu file/URL** | `*_object_key VARCHAR(255)` (`RF`, nét đứt tới bucket); URL có chữ ký sinh khi đọc | Ảnh, logo | `room_image.object_key` → R2 `pp-room-images` |
+| **Object key, không lưu file/URL** | `*_object_key VARCHAR(255)` (`RF`, nét đứt tới bucket); URL công khai ghép khi đọc (base URL + key, không hết hạn - CP P1) | Ảnh, logo | `room_image.object_key` → R2 `pp-room-images` |
 | **Optimistic lock** | `version INT`, tăng mỗi lần update | Bảng nhiều instance cùng sửa | `reservation`, `room_listing` |
 | **Audit** | `created_at`, `updated_at` | Aggregate root | |
 | **Transactional outbox** | `outbox_message` | Mọi service publish Kafka | Vẽ một lần trong panel Common tables |
@@ -120,6 +120,7 @@ Quy tắc nhất quán: mỗi cột `RF` có **đúng một** nét đứt; mỗi
 | B7 | Màu đề xuất: Account `#1F618D`, Catalogue `#1E8449`, Search `#AF601A`, Booking `#6C3483`, Rating `#117A65`, Event `#922B21`, PMS `#2E4053`, stub `#D5D8DC`. CP chọn bảng màu riêng nhưng giữ stub xám để bản gộp đọc được |
 | B8 | **Mỗi service một file ERD**, có legend ở trên cùng; thêm một file legend + Common tables. Bản tổng (nếu có) chỉ đặt các service cạnh nhau, không vẽ thêm gì |
 | B9 | Stub đặt **ngoài** boundary; mỗi service được tham chiếu có **đúng một** khung viền đứt mang tên service đó, gom mọi stub của nó (ví dụ Booking: `order` và `customer` chung khung Customer Portal) (màu service đó, hệ thống ngoài màu xám `#5D6D7E`); khung cách boundary đủ rộng, không chạm nhau; dòng khóa stub thẳng hàng với cột `RF` |
+| B10 | **Cả squad vẽ ERD bằng Excalidraw** theo đúng quy ước này (CP C3 / K46, 2026-11-24, [[design-rationales/architecture-design-rationales/03-data-model-per-service-rationale#2b. R12 - R14: quyết định chốt từ D04 Pending Decisions\|Rationale R14]]); Mermaid chỉ dùng để nháp. Bản gộp squad: CP (Dat, T05) chép các file ERD của PP rồi thay stub bằng bảng thật; PP (Bach) review trên PR; task S2-04 của PP gắn vào cùng PR. Bản cũ (khác công cụ, cùng ký hiệu) không còn dùng |
 
 ## 8. Checklist trước khi nộp ERD
 

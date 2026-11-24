@@ -191,7 +191,7 @@ flowchart LR
 
 Vì sao CP phải **capture trước** khi lễ tân duyệt mà không chỉ authorize? Khoản authorize trên thẻ thường **tự hết hạn sau vài ngày** (tùy cổng thanh toán), trong khi đề bài nói booking chờ duyệt **không tự hết hạn** (PP-BOOK-S02). Capture xong thì tiền nằm an toàn ở bên trung gian bao lâu cũng được.
 
-### 4.2. Luồng thành công: đặt → duyệt → release
+### 4.2. Luồng thành công: đặt → duyệt → release vào ngày check-in
 
 ```mermaid
 sequenceDiagram
@@ -209,11 +209,14 @@ sequenceDiagram
     CP->>PP: Booking + captureRef (captured-and-held)
     PP-->>CP: Đã nhận, chờ duyệt
     LT->>PP: Duyệt booking
+    Note over PG: Tiền VẪN GIỮ tới ngày check-in
+    PP-->>CP: Booking CONFIRMED
+    CP-->>K: Email xác nhận
+    Note over PP: Đầu ngày check-in (giờ branch), job release chạy
     PP->>PG: Release/Transfer cho provider
     PG-->>PP: transferRef
     Note over PP: Không thu tiền khách lần hai
-    PP-->>CP: Booking CONFIRMED
-    CP-->>K: Email xác nhận
+    PP-->>CP: FUNDS_UPDATED (ESCROW_RELEASE)
 ```
 
 ![[Pasted image 20261124005810.png]]
@@ -244,8 +247,8 @@ sequenceDiagram
 stateDiagram-v2
     [*] --> AUTHORIZED: CP authorize
     AUTHORIZED --> CAPTURED_HELD: CP capture
-    CAPTURED_HELD --> RELEASED: Lễ tân duyệt, PP release
-    CAPTURED_HELD --> REFUND_PENDING: Hủy, PP khởi tạo refund
+    CAPTURED_HELD --> RELEASED: Đã duyệt và tới ngày check-in, PP release
+    CAPTURED_HELD --> REFUND_PENDING: Hủy trước check-in, PP khởi tạo refund
     REFUND_PENDING --> REFUNDED
     REFUND_PENDING --> REFUND_FAILED
     REFUND_FAILED --> REFUND_PENDING: Gửi lại
@@ -255,6 +258,8 @@ stateDiagram-v2
 ```
 ![[Pasted image 20261124005858.png|547]]
 
+**Luật hủy của PP (chốt 2026-11-24, phương án A theo CP C4, [[design-rationales/architecture-design-rationales/03-data-model-per-service-rationale#R13 - Luật hủy booking dùng escrow|Rationale R13]]):** lễ tân duyệt thì tiền **vẫn giữ**; PP release vào đầu ngày check-in (giờ branch), hoặc ngay khi duyệt vào/sau ngày đó. Vì vậy khách hủy trước check-in luôn đi luồng 4.3 (tiền còn `CAPTURED_HELD`); từ ngày check-in khách không hủy được (`CHECK_IN_REACHED`, đã có trong contract). Không có cạnh `RELEASED → REFUND_PENDING`; lễ tân hủy sau khi tiền đã release xử lý theo PQ-37. Ảnh chụp sơ đồ (Pasted image) ở mục 4 là bản cũ trước 2026-11-24 - xem mermaid. Lời gọi PayPal đi qua circuit breaker; PayPal chết thì booking vẫn đổi trạng thái, tiền báo `PENDING` và job gửi lại sau ([[design-rationales/architecture-design-rationales/03-data-model-per-service-rationale#R13a - Circuit breaker cho lời gọi PayPal (release / refund)|R13a]]).
+
 Trạng thái `REFUND_PENDING / REFUNDED / REFUND_FAILED` chính là phần PP-MONEY-M03 còn giữ ở Ultimo: vẫn phải báo CP kết quả thực, phân biệt booking đã hủy với tiền đã về hay chưa (xem [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d01-requirements-traceability/01-requirement-baseline#4. Giải thích các ID không còn hiệu lực đầy đủ|D01 baseline §4]]).
 
 ## 5. So sánh trực tiếp
@@ -263,7 +268,7 @@ Trạng thái `REFUND_PENDING / REFUNDED / REFUND_FAILED` chính là phần PP-M
 |---|---|---|
 | Khách trả lúc nào | Trước khi CP gửi booking | Trước khi lễ tân review (authorize + capture) |
 | Tiền nằm ở đâu khi chờ duyệt | Tài khoản provider | **Bên trung gian** |
-| Lễ tân duyệt thì | Chỉ xác nhận | Xác nhận **và** PP release tiền cho provider |
+| Lễ tân duyệt thì | Chỉ xác nhận | Xác nhận; tiền vẫn giữ, PP release cho provider vào **ngày check-in** |
 | Khách hủy thì | Provider tạo **payout mới** | PP **refund** khoản đang giữ |
 | Hoàn tiền có thể thất bại vì provider? | Có (provider hết tiền, lỗi tài khoản) | Hầu như không - tiền chưa tới provider |
 | Số thao tác với cổng thanh toán | 2 (pay, payout) | 5 (authorize, capture, release, payout, refund) |
@@ -303,7 +308,7 @@ Khách đặt 2 đêm × 50 USD = **100 USD** ở một homestay tại Đà Nẵ
 | Khách hủy | Provider phải tạo payout 100 sang khách. Nếu tài khoản provider chỉ còn 30 → **payout FAILED**, khách chưa nhận lại tiền | PP gọi refund 100 → bên trung gian trả lại khách |
 | Kết quả | Booking CANCELLED, payout có thể PENDING/FAILED một thời gian | Booking CANCELLED, refund thường SUCCEEDED |
 
-Nếu lễ tân **duyệt** thay vì hủy: Direct Payment không có gì xảy ra thêm với tiền; Escrow thì PP release 100 cho provider, sau đó provider có thể payout 100 về ngân hàng.
+Nếu lễ tân **duyệt** thay vì hủy: Direct Payment không có gì xảy ra thêm với tiền; Escrow thì tiền vẫn ở bên trung gian tới ngày check-in, khi đó PP release 100 cho provider, sau đó provider có thể payout 100 về ngân hàng.
 
 ## 7. Ánh xạ vào PP SRS và ai làm gì
 

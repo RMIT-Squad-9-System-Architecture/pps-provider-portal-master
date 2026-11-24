@@ -18,9 +18,11 @@ aliases: [PLAN-M1-02 D04, Data Model per Service]
 | # | Note | Nội dung |
 |---|---|---|
 | 01 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d04-service-data-model/01-provider-portal-erd-all-services-v02.excalidraw\|Provider Portal ERD all services]] | Bản tổng: 7 service đặt cạnh nhau + legend + bảng chung; draft v0.1, chờ team review và CP đồng ý ký hiệu |
-| 02 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d04-service-data-model/02-data-model-walkthrough\|D04 Walkthrough]] | Danh mục bảng, tham chiếu liên service, mẫu thiết kế, độ phủ requirement, câu hỏi mở |
-| 03 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d04-service-data-model/03-pending-decisions\|D04 Pending Decisions]] | 4 quyết định agent tự chọn, chờ team PP / CP chốt: khóa 15 phút, hủy sau release escrow, thanh toán PMS, công cụ vẽ |
+| 02 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d04-service-data-model/02-data-model-walkthrough\|D04 Walkthrough]] | Danh mục bảng, tham chiếu liên service, mẫu thiết kế, độ phủ requirement |
+| ↗ | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/05-d04-decision-analysis\|Phân tích quyết định D04]] | Đã chuyển sang sổ câu hỏi PLAN-M1-02 (2026-11-24): 4 quyết định khóa 15 phút, hủy sau release escrow, thanh toán PMS, công cụ vẽ - đều đã chốt |
+| 04 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d04-service-data-model/04-sharding-strategy-explained\|Sharding Strategy Explained]] | Giải thích nguyên lý sharding, bản đồ shard 4 service, hai loại shard key, flow đăng ký / login / chuyển shard / search / booking, trade-off |
 | 📁 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d04-service-data-model/erd-per-service/00-index\|ERD per Service]] | **Mỗi service một file** Excalidraw + file legend/bảng chung; stub của service khác nằm ngoài boundary |
+| 📖 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d04-service-data-model/erd-per-service/00-index#📖 Field guide theo view\|Field guide theo view]] | Mỗi view ERD một note giải thích mục đích từng trường, quan hệ, stub, store (01 → 08) |
 | 🤝 | [[sandbox/handoffs/handoffs-milestone-1/ho-m1-03-d04-data-model-erd-conventions/00-index\|HO-M1-03]] | ERD conventions cho CP + state machines SM-01 → SM-18 |
 
 ## 🔗 Liên kết kiến thức

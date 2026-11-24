@@ -1,0 +1,67 @@
+---
+id: PLAN-M1-02
+tags: [planning, milestone-1, design-walkthrough, pending-questions, decision-log, pps]
+aliases: [Pending Questions - Closed, Câu hỏi đã đóng, Đã chốt]
+status: Active
+created: 2026-11-24
+---
+# 🗃️ Đã chốt - lịch sử
+
+> [!abstract] Tóm tắt
+> Mọi câu hỏi và quyết định đã chốt (43 mục tính đến 2026-11-24), kèm nguồn chốt. Ngày 2026-11-24 người dùng yêu cầu **chốt mọi mục đã có giả định / đề xuất**, nên các mục PQ-14 → PQ-26 (trừ PQ-16, PQ-22), PQ-37 và giả định của 4 câu hỏi thầy chuyển sang đây. Cột "Mã gốc" giữ mã cũ (Q-NN, Dn, On, Gnn, Cn, Pn) để tra từ tài liệu cũ.
+
+**Điều hướng:** ⬆ [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/00-index|Pending Questions]] · ← Prev [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/03-cp-team|Team CP]] · Next → [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/05-d04-decision-analysis|Phân tích D04]]
+
+## 1. Danh sách
+
+| Mã gốc | Nội dung | Kết quả | Nguồn chốt |
+|---|---|---|---|
+| Q-05 · A12 | CP → PP booking qua Kafka hay Gateway | Kafka request/response, failover qua consumer group; FE qua Gateway. **Bỏ câu hỏi giảng viên** | Người dùng 2026-11-24 |
+| Q-06 · A13 · Overview Q5 · D02 C1 | Actor PP, quyền duyệt booking | Một tài khoản `PROVIDER`, lễ tân dùng chung; một person trên L1. **Bỏ câu hỏi giảng viên** | Người dùng 2026-11-24 |
+| D02 C2 · N1 | Vẽ Guest nối CP | Có | Người dùng 2026-11-24 (N1) |
+| D02 C3 · G02 | SSO provider | Google | Người dùng 2026-11-24 (N1) |
+| D02 C4 · N2 · G02 | Payment gateway | PayPal sandbox, tài khoản platform dùng chung với CP | PP xác nhận 2026-11-24 (N2) |
+| D02 C5 · G02 | Email | "Email Service [SMTP]", sản phẩm chốt ở devops registry | Người dùng 2026-11-24 (N1) |
+| D02 C6 | Kênh CP → PP | Kafka + REST (PP-API-01, PP-API-09) | Theo contract (CP K17) |
+| D02 C7 (hướng) | PMS ↔ PP | (b) publish + PMS chuyển booking về PP; chi tiết ở PQ-12 | Người dùng 2026-11-24 (N1) |
+| D02 C8 | CP nối PMS | Có | Forum D02 |
+| D02 C9 | Kafka / Gateway ở L1 | Không vẽ | c4-rules |
+| D02 C10 | Boundary ở L1 | 3 enterprise boundary | Người dùng yêu cầu 2026-11-24 |
+| D02 N5 | Cập nhật cột "Phủ" D01 §6 dòng D02 | Đã cập nhật | 2026-11-24 |
+| D02 N6 · Q-D03-7 · G11 | CP có làm 3 bonus CL-01 | Làm hết (CP-MONEY-U04, CP-EVENT-U03, CP-SEARCH-M01); mock CP chỉ dự phòng | Người dùng 2026-11-24 |
+| Q-D03-4 (phần sửa file) | Contract PMS ghi "CP never connects to the PMS" | Đã sửa thành draft 0.2.1; phần PR còn ở PQ-09 | 2026-11-24 |
+| Q-D03-5 | Kafka 3 broker hay 1 | Giữ 1 broker dùng chung CP (trade-off R13) | Người dùng 2026-11-24 |
+| Q-D03-6 (phần quyết định) | City cache ở Redis hay bộ nhớ | Bộ nhớ của Catalogue; phần commit còn ở PQ-09 | Người dùng 2026-11-24 |
+| Q-D04-2 · D1 | Thời gian khóa tài khoản | 15 phút tự mở + mở khi reset mật khẩu (R12) | Người dùng 2026-11-24 |
+| Q-D04-3 · D2 | Hủy sau khi escrow release | ~~Phương án B: cấm hủy khi đã / đang release~~ → **đổi sang phương án A**: escrow giữ tới ngày check-in, job release đầu ngày check-in (giờ branch) hoặc ngay khi duyệt vào/sau ngày đó; khách hủy trước check-in luôn refund, từ check-in dùng `CHECK_IN_REACHED` đã có. PayPal qua circuit breaker (R13, R13a). Luật lễ tân hủy sau release ở PQ-37 | B: người dùng ủy quyền 2026-11-24 · A: CP C4, người dùng chốt theo CP 2026-11-24 |
+| Q-D04-1 (phần công cụ) · D4 | Công cụ vẽ ERD | ~~Khác công cụ, cùng ký hiệu~~ → **cả squad dùng Excalidraw** (R14 đã sửa) | Người dùng 2026-11-24; CP C3 / K46 |
+| A09 (phần "optional") | Escrow có bắt buộc không | Là bonus | [[assignment-requirements/clarifications/01-2026-11-24-bonus-feature-announcement\|CL-01]] |
+| Q-D04-3 cạnh `RELEASE_PENDING → REFUND_PENDING` | Đang release có hủy được không | Bỏ cạnh (vẫn đúng với phương án A: release chỉ chạy từ ngày check-in, khi khách đã không hủy được) | Theo phương án B, giữ ở A |
+| PQ-12 · Overview Q3 · D02 N4 · D18 P1 | PMS lưu bản sao hay forward | **Phòng: PMS lưu bản sao** (CP của squad đối tác đọc được phòng mà không phụ thuộc PP đang chạy). **Booking: PMS chỉ forward** về PP, PP vẫn là nơi quyết định booking (C7). Khớp CP K37 | Người dùng 2026-11-24 (PP + CP tự chốt, không chờ squad đối tác) |
+| PQ-13 · Q-D04-4 · D3 · D18 P3 | `payment_mode` của booking `source = PMS_PARTNER` | Thêm giá trị **`PARTNER_COLLECTED`**: squad đối tác tự thu tiền, PP chỉ ghi nhận booking, không escrow (escrow chỉ chạy với tài khoản PayPal platform của squad mình). Luật hủy theo bên đã thu tiền | Người dùng 2026-11-24 (PP + CP tự chốt) |
+| PQ-06 · Overview Q4 · A05 · A06 | Danh mục phân loại và tiện nghi chung với CP | 7 `Amenity`, `ProviderCategory` (4 giá trị), `RoomType` theo contract 0.2.0; tên trong tài liệu PP thống nhất `providerCategory` / `provider_category` | CP 2026-11-24 (CP A10, CP Alignment §2) |
+| PQ-07 · Q-D04-1 · D4 · S1-14 | CP đồng ý bộ ký hiệu ERD | CP nhận toàn bộ HO-M1-03 (K45); cả squad dùng Excalidraw (K46); bản gộp: Dat (CP T05) ghép, Bach review, S2-04 cùng PR | CP C1, C3 (2026-11-24) |
+| PQ-08 · Q-D04-3 (việc kèm) | Báo CP thêm lỗi `409 CANCELLATION_NOT_ALLOWED` | ⚫ Bỏ - D2 đổi sang phương án A nên không cần lỗi mới | CP C4 + người dùng 2026-11-24 |
+| PQ-10 · O2 · CP B8 | Dùng chung `country_shard_map` với CP | Không cần dùng chung; mỗi portal shard tài khoản của mình, CP có thể dùng lại bảng của PP | CP C8 (2026-11-24) |
+| CP P1 · R5 · D03 R9 | URL ảnh phòng / logo | URL **công khai, không hết hạn** (base URL bucket + key), bỏ URL có chữ ký 1 h; vẫn chỉ lưu object key; ghi chú trên ERD sinh lại ở PQ-38 | Người dùng nhận đề nghị CP 2026-11-24 |
+| CP C5 · Geo Model §3 | Danh sách `cityCode` của squad | 12 mã: `VN-HAN`, `VN-SGN`, `VN-DAD`, `VN-HUI`, `VN-DLI`, `VN-PTO`, `TH-BKK`, `TH-CNX`, `TH-HKT`, `TH-KBV`, `TH-URT`, `TH-CBI` | CP duyệt 2026-11-24 |
+| PQ-01 → PQ-04 · Q-01 → Q-04 · A04, A08, A09, A10 | Bốn câu hỏi thầy | Design chốt theo giả định (xem [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/01-lecturer-questions\|Hỏi thầy]]); câu hỏi vẫn gửi để xác nhận | Người dùng 2026-11-24 ("cái gì assume rồi thì tích xanh") |
+| PQ-14 · Q-D03-1 | Giữ 7 service hay gộp Event / Rating vào Search | Giữ **7 service** (Ultimo; hạ cấp phải hỏi người dùng - AGENTS §3b.3) | Người dùng 2026-11-24 ("cái gì assume rồi thì tích xanh") |
+| PQ-15 · Q-D03-2 | Trọng tâm D11 | D11 = BE component **PMS Integration** (Catalogue không gọi hệ thống ngoài, ARCH-D02); đã đổi tên ở Overview, PLAN index, D11 index | Người dùng 2026-11-24 ("cái gì assume rồi thì tích xanh") |
+| PQ-17 · D03 R1 → R16 · G03, G04, G05, A11 | Đề xuất decomposition v0.4 | Chốt toàn bộ: R1-A gộp Account, R2-A Event hỏi Search, R3-B escrow trong Booking, R4 PP-ROOM-M02 thuộc Booking, R5-A tồn kho, R6 → R16 như note D03 | Người dùng 2026-11-24 ("cái gì assume rồi thì tích xanh") |
+| PQ-18 · D02 C11, C13, C14, C15 | Quan hệ L1 mới | Bỏ CP → PayPal; thêm Provider → PayPal; PMS ↔ đối tác hai chiều; nhãn Kafka đủ request / response / event (đã vẽ ở C4 L1) | Người dùng 2026-11-24 ("cái gì assume rồi thì tích xanh") |
+| PQ-19 · G07 · D02 C12 · D03 R9 · SD11 | Kho ảnh | Cloudflare R2, 2 bucket, resize trong service sở hữu, URL công khai (CP P1) | Người dùng chọn R2 + nhận P1, 2026-11-24 |
+| PQ-20 · Overview Q2 · A02 | PP-ROOM-U02 | Gộp với PP-SEARCH-U02 (D01 A02 phương án a) | Người dùng 2026-11-24 ("cái gì assume rồi thì tích xanh") |
+| PQ-21 · Q-D04-5 | `country_of_residence` tham chiếu `country_shard_map` | Map **global**, nhỏ, đọc qua cache; không copy vào shard | Người dùng 2026-11-24 ("cái gì assume rồi thì tích xanh") |
+| PQ-23 · O3 (sharding) | `rs.booking.create.request` chỉ có `roomId`, Booking biết shard bằng gì | Tra **room directory** global + Redis cache (D04 R7 đã có directory cho room); không đổi contract | Người dùng 2026-11-24 ("cái gì assume rồi thì tích xanh") (đề xuất "routing `room_id → shard`") |
+| PQ-24 · O4 | Danh sách booking của lễ tân theo `providerId` | Truy vấn song song cả 2 shard `vn`, `th` (fan-out chặn ở số nước, giống D03 R11) | Người dùng 2026-11-24 ("cái gì assume rồi thì tích xanh") |
+| PQ-25 · O5 | Search field guide §3.4 lệch D03 R11 | Đã sửa field guide theo R11: tìm chỉ theo tên → cả 2 shard; `provider_shard_directory` dùng khi có `providerId` | Người dùng 2026-11-24 ("cái gì assume rồi thì tích xanh") |
+| PQ-26 · O6 | Cache routing trỏ sai shard ngay sau migration | Shard trả "không có dòng" thì đọc lại directory một lần rồi mới báo lỗi; ghi vào D05 khi viết | Người dùng 2026-11-24 ("cái gì assume rồi thì tích xanh") |
+| PQ-37 · CP P3, O4 | Lễ tân hủy booking escrow từ ngày check-in | Escrow còn `HELD` / `FAILED` → hủy + refund; `RELEASE_PENDING` / `RELEASED` → PP FE khóa nút hủy, BE trả lỗi nội bộ `FUNDS_RELEASED`; overbooking sau release xử lý ngoài hệ thống (R13, SM-08 T7, SM-09 T8) | Người dùng 2026-11-24 ("cái gì assume rồi thì tích xanh") |
+| PQ-11 (phía PP) · D02 C3 | SSO của PP | Google; CP tự chọn của mình (PQ-11 còn ở Team CP) | Người dùng 2026-11-24 (N1) |
+
+## 🔗 Liên kết kiến thức
+- [[design-rationales/architecture-design-rationales/02-system-context-and-service-decomposition-rationale|System Context and Service Decomposition Rationale]]
+- [[design-rationales/architecture-design-rationales/03-data-model-per-service-rationale|Data Model per Service Rationale]]
+- [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/06-cp-alignment-2026-11-24|CP Alignment 2026-11-24]]
+- [[assignment-requirements/clarifications/00-index|Clarifications]]

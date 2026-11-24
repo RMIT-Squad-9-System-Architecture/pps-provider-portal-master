@@ -84,6 +84,7 @@ Mọi thư mục dùng để chứa tài liệu Markdown phải có `00-index.md
 2. Mỗi thành phần thiết kế phải trace được tới ID requirement; khi review, kiểm tra đủ ID Ultimo **và** các ID cấp dưới còn hiệu lực.
 3. **Không tự hạ cấp.** Muốn hạ một mảng xuống Medium/Simplex (do thời gian, nhân lực, rủi ro M2) thì phải hỏi người dùng, sau đó ghi rationale mới và cập nhật bảng trạng thái §1.
 4. Chỗ requirement mơ hồ (danh sách trong [[assignment-requirements/vi/03-provider-portal-srs-vi#Các điểm bất thường trong bản gốc|PP SRS — điểm bất thường]]) thì trước hết tra [[assignment-requirements/clarifications/00-index|Clarifications]] (§3d); nếu chưa có câu trả lời của giảng viên mới chọn cách hiểu đáp ứng mức Ultimo chặt hơn và ghi lại giả định.
+5. **Bonus feature ([[assignment-requirements/clarifications/01-2026-11-24-bonus-feature-announcement|CL-01]])**: PP-MONEY-U01 (escrow), PP-EVENT-U01, PP-EVENT-U02 (thông báo sự kiện favorite) và PP-SEARCH-M01 (FTS) là bonus - làm được cộng, không làm không trừ. **Vẫn thiết kế và làm cả 4** theo Ultimo; ghi nhãn 🎁 trong tài liệu và report. Bỏ một bonus = hạ cấp → theo mục 3. Phần bonus của CP (CP-MONEY-U04, CP-EVENT-U03, CP-SEARCH-M01) cũng tùy chọn → **đã chốt 2026-11-24: CP làm cả 3** (D02 N6, HO-M1-04); mock chỉ dùng nếu CP trễ.
 
 ## 3a. Quy tắc bắt buộc khi vẽ C4
 
@@ -110,6 +111,8 @@ Mọi thư mục dùng để chứa tài liệu Markdown phải có `00-index.md
 4. **`sandbox/status-tracking.md` là một bảng duy nhất** chứa mọi plan và handoff. Bất cứ khi nào tạo plan/handoff, đổi trạng thái, đổi owner, hoàn thành hay hủy → cập nhật dòng tương ứng **cùng đợt** với thay đổi. Có plan nào thì phải có dòng ở đây; không xóa dòng cũ.
 5. Trạng thái chỉ dùng: ⚪ Draft · 🟡 In Progress · 🔴 Blocked · 🟢 Done · ⚫ Cancelled. Owner và tiến độ chỉ ghi khi có căn cứ/xác nhận (theo §1); chưa có thì `[CẦN ĐIỀN]`.
 6. Plan và handoff liên quan nhau thì liên kết chéo bằng mã (cột "Liên kết liên quan" và trong nội dung note).
+7. **Pending questions tập trung một chỗ.** Mỗi plan có câu hỏi mở / quyết định chờ duyệt thì gom vào **một folder** `NN-pending-questions/` trong folder plan (ví dụ [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/00-index|PLAN-M1-02 Pending Questions]]), chia note theo nhóm người chốt, mã `PQ-NN`. Note design / walkthrough **không** giữ bảng câu hỏi riêng, chỉ để một dòng trỏ về folder này.
+8. **Sau mỗi giai đoạn trong plan hoàn thành** (ví dụ xong walkthrough một design D-NN, xong một sprint, hay nhận trả lời giảng viên / CP): rà và **cập nhật toàn bộ pending questions** cùng đợt - thêm câu hỏi mới phát sinh, đổi trạng thái, chuyển mục đã chốt sang lịch sử kèm nguồn chốt, cập nhật dashboard (số mục mở, design bị chặn) và bảng tra mã gốc. Chưa cập nhật pending questions thì giai đoạn chưa được coi là xong.
 
 ## 3d. Quy tắc bắt buộc: đọc và ghi `clarifications/`
 

@@ -1,0 +1,33 @@
+---
+id: PLAN-M1-02
+design: D18
+tags: [moc, planning, milestone-1, design-walkthrough, pms, integration, pps]
+aliases: [PLAN-M1-02 D18, PMS Shared Design]
+---
+# D18 - PMS Shared Design - Mục lục
+
+> [!abstract] Phạm vi
+> **Placeholder - chưa bắt đầu design.** Chuẩn bị thiết kế PMS (Property Management System dùng chung giữa hai squad) và phía PP kết nối vào PMS: PMS lưu bản sao hay chỉ forward (Q3), luồng publish phòng, luồng booking từ squad đối tác, thanh toán booking qua PMS (D04 Pending D3), và bên trong PMS Integration Service. D18 **không** phải BE component diagram thứ ba (ARCH-D02 chỉ cho đúng 2: D10, D11); kết quả của D18 là đầu vào cho D06, D11, D14, D16 và PMS contract.
+>
+> **Requirement:** BE-U09, PP-PMS-S01, PP-PMS-S02, INT-U01 → INT-U03, TW-S06, Forum D02 §1b · **Đầu ra cuối:** PMS contract (repo, mỗi squad một bản), `technical-documents/external-systems/`, rationale trong `design-rationales/integration-design-rationales/`
+
+**Điều hướng:** ⬆ [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/00-index|PLAN-M1-02]] · [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/01-overview#3. Danh sách design|Danh sách design]]
+
+## 📚 Danh sách
+
+Chưa có note walkthrough nào; thêm note khi bắt đầu walkthrough D18 (sau khi có bản nháp PMS contract S1-16).
+
+| # | Note | Nội dung |
+|---|---|---|
+
+## ❓ Câu hỏi cần chốt khi bắt đầu
+
+Đã chuyển P1 → P8 sang [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/02-pp-team|Pending Questions - PMS]]: P1, P3 đã chốt (PQ-12, PQ-13); P2, P4 → P8 là PQ-31 → PQ-36.
+
+## 🔗 Liên kết kiến thức
+- [[assignment-requirements/forum-qna/discussion-02/03-interpretation|Forum D02 Interpretation]] - PMS: cả 4 team đóng góp, PP publish phòng, contract riêng
+- [[sandbox/planning/plan-milestone-1/plan-m1-01-sprint-1-2-task-breakdown/02-sprint-1-backlog#S1-16 - Draft PMS contract|S1-16 Draft PMS contract]]
+- [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d03-service-decomposition/01-service-decomposition-walkthrough#R8 - PMS Integration là adapter riêng|D03 R8 - PMS Integration]]
+- [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d04-service-data-model/erd-per-service/05-pms-integration-service-field-guide|PMS Integration Service Field Guide]]
+- [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/05-d04-decision-analysis|Phân tích quyết định D04]]
+- [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/02-dependency-matrix|Dependency Matrix]]

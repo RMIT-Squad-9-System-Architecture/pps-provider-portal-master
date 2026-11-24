@@ -7,7 +7,7 @@ created: 2026-11-24
 # 🧱 System Context và Service Decomposition - Design Rationale
 
 > [!abstract] Tóm tắt
-> Ghi lại các quyết định **đề xuất** của walkthrough D02 (System Context) và D03 (Service Decomposition) ngày 2026-11-24: ranh giới hệ thống và 7 hệ thống ngoài/đối tác; backend gồm 7 microservice nghiệp vụ + API Gateway, Discovery Service x 2, 1 Kafka broker dùng chung CP, 4 Redis; escrow nằm trong Booking Service để đáp ứng ARCH-D02; ảnh lưu ở Cloudflare R2. Bản cập nhật cùng ngày (SD11 → SD16) xử lý các điểm yếu tìm thấy khi rà requirement. Trạng thái: **đề xuất - chưa được team PP duyệt**; ba điểm phụ thuộc CP hoặc squad đối tác.
+> Ghi lại các quyết định **đề xuất** của walkthrough D02 (System Context) và D03 (Service Decomposition) ngày 2026-11-24: ranh giới hệ thống và 7 hệ thống ngoài/đối tác; backend gồm 7 microservice nghiệp vụ + API Gateway, Discovery Service x 2, 1 Kafka broker dùng chung CP, 4 Redis; escrow nằm trong Booking Service để đáp ứng ARCH-D02; ảnh lưu ở Cloudflare R2. Bản cập nhật cùng ngày (SD11 → SD16) xử lý các điểm yếu tìm thấy khi rà requirement. Trạng thái: **phần D02 (SD2) đã duyệt 2026-11-24** (người dùng chốt, [[sandbox/handoffs/handoffs-milestone-1/ho-m1-04-d02-system-context-decisions/00-index|HO-M1-04]]); phần D03 vẫn là đề xuất, chưa được team PP duyệt; còn phụ thuộc squad đối tác (Q3).
 
 **Điều hướng:** [[design-rationales/00-index|Design Rationales]] · [[design-rationales/architecture-design-rationales/00-index|Architecture Rationale Index]] · [[technical-documents/c4/01-context-provider-portal|C4 L1 Context]] · [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d03-service-decomposition/01-service-decomposition-walkthrough|D03 Walkthrough]]
 
@@ -44,7 +44,7 @@ created: 2026-11-24
 | SD8 | Event Notification hỏi Search top 2 qua Kafka nội bộ | Search đã có rating snapshot và giá trong cùng shard (đóng G04) | PP-EVENT-S02, U01 |
 | SD9 | Instance tối thiểu: Account x 2, Booking x 2, Search x 2, còn lại x 1 | PP-LOGIN-U06 cần đích khỏe; PP-BOOK-U01; contract §8.4 (≥ 2 instance cho bên phản hồi request topic) | PP-BOOK-U01, BE-U08 |
 | SD10 | Giao tiếp: REST qua Gateway (FE, PP-API-01, PP-API-09); Kafka `rs.*` với CP; Kafka `pp.*` giữa service (tên theo event) | Đúng contract và BE-U02. PP-API-01 là dữ liệu tham chiếu, PP-API-09 là đường sửa lỗi khi CP lỡ mất outcome nên phải chạy được cả khi Kafka hỏng; không phải bản REST trùng một tương tác Kafka | BE-U02, BE-U05, INT-U01 |
-| SD11 | Ảnh phòng và logo lưu ở **Cloudflare R2** (External System, S3 API); hai bucket, hai access key riêng cho Catalogue và Account; trình duyệt tải ảnh bằng URL có chữ ký | Người dùng chọn 2026-11-24. Không phí egress, đổi nhà cung cấp chỉ đổi biến, ảnh không đi qua ngrok; đóng G07 | PP-ROOM-S05, PP-PROFILE-M01 |
+| SD11 | Ảnh phòng và logo lưu ở **Cloudflare R2** (External System, S3 API); hai bucket, hai access key riêng cho Catalogue và Account; trình duyệt và CP tải ảnh bằng URL công khai không hết hạn (domain public của bucket, CP P1 2026-11-24); chỉ ghi cần access key | Người dùng chọn 2026-11-24. Không phí egress, đổi nhà cung cấp chỉ đổi biến, ảnh không đi qua ngrok; đóng G07 | PP-ROOM-S05, PP-PROFILE-M01 |
 | SD12 | Định tuyến `bookingId` → shard bằng Booking Routing Cache (Redis) + bảng `BookingDirectory`; search không có city truy vấn song song shard của 2 quốc gia | Theo đúng contract mục "Shard routing at Ultimo"; không bao giờ quét shard ngoài tiêu chí | BE-M07, PP-SEARCH-U01 |
 | SD13 | Search Cache (Redis) cho trang kết quả TTL 60 s và map provider → shard, xóa theo city khi có event thay đổi | Bằng chứng BE-M08 rõ ràng, khớp con số contract | BE-M08 |
 | SD14 | Discovery 2 peer; **Kafka giữ 1 broker** dùng chung CP (người dùng chốt 2026-11-24); Gateway giữ 1 instance stateless | Máy 4 dùng chung CP nên 3 broker tốn gấp ba tài nguyên mà vẫn chết cùng máy; giảm thiệt hại bằng outbox + Docker volume + offset đã commit nên broker sập chỉ làm chậm luồng async, không mất outcome. Gateway thứ 2 cần thêm load balancer mà không chống được lỗi cấp máy (DEP-U04) | PP-BOOK-U01, rubric "resistant to failure" |
@@ -81,8 +81,8 @@ created: 2026-11-24
 
 | Hạng mục | Trạng thái |
 |---|---|
-| Phê duyệt | **Chưa duyệt**: chờ team PP review (S1-06, issue #10); người dùng chưa xác nhận |
-| Phụ thuộc CP | PayPal + tài khoản platform dùng chung (S1-14) |
+| Phê duyệt | **D02 / SD2 đã duyệt 2026-11-24** (người dùng chốt N1, N2 - [[sandbox/handoffs/handoffs-milestone-1/ho-m1-04-d02-system-context-decisions/00-index\|HO-M1-04]]). **D03 (SD1, SD3 → SD16) chưa duyệt**: chờ team PP review (S1-06, issue #10) |
+| Phụ thuộc CP | ✅ PayPal + tài khoản platform dùng chung: PP xác nhận 2026-11-24 (còn ghi vào contract S1-14) · ✅ CP làm cả 3 bonus CL-01 (chốt 2026-11-24) |
 | Phụ thuộc squad đối tác | PMS lưu bản sao + chuyển booking (Q3, PMS contract S1-16, S2-11) |
 | Contract cần sửa | `pp-provided/04-cross-ecosystem-pms.md` đã sửa thành draft 0.2.1 ngày 2026-11-24 (CP nối PMS trực tiếp), kèm `README.md` và `01-shared-types.md`; **chưa commit**, cần PR và CP duyệt |
 | Kafka | Đã chốt giữ 1 broker dùng chung CP (SD14), không cần CP đồng ý thêm |

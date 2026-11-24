@@ -7,7 +7,7 @@ aliases: [D01 Lecturer Messages, Tin nhắn hỏi giảng viên D01]
 # D01 - Tin nhắn hỏi giảng viên - Mục lục
 
 > [!abstract] Phạm vi
-> Bản nháp các tin nhắn hỏi giảng viên về điểm bất thường của PP SRS (Q-01 → Q-06 trong [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d01-requirements-traceability/02-srs-anomalies-handling#3. Câu hỏi đề xuất gửi giảng viên|note 02 §3]]). Mỗi tin nhắn một note, viết tiếng Anh để gửi thẳng. Đây **chỉ là bản nháp**: sau khi gửi và có trả lời, ghi nguyên văn vào `assignment-requirements/clarifications/` (`CL-NN`) hoặc `forum-qna/` (AGENTS §3d.4, §3e.3) rồi cập nhật note này.
+> Bản nháp các tin nhắn hỏi giảng viên về điểm bất thường của PP SRS (Q-01 → Q-06 trong [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/01-lecturer-questions|Pending Questions - Hỏi giảng viên]]). Mỗi tin nhắn một note, viết tiếng Anh để gửi thẳng. Đây **chỉ là bản nháp**: sau khi gửi và có trả lời, ghi nguyên văn vào `assignment-requirements/clarifications/` (`CL-NN`) hoặc `forum-qna/` (AGENTS §3d.4, §3e.3) rồi cập nhật note này.
 
 **Điều hướng:** ⬆ [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d01-requirements-traceability/00-index|D01 Index]]
 

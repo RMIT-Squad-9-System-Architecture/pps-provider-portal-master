@@ -63,9 +63,9 @@ Quy tắc cập nhật:
 | Service | Entity / kho ứng viên | Ghi chú |
 |---|---|---|
 | IAM | `ProviderAccount` (email, phone, phoneCountryCode, countryOfResidence, companyName, address, passwordHash nullable, accountType LOCAL/SSO, status, shardKey) · `ActivationToken` · `SsoIdentity` (provider, subject) · `LoginAttempt` / `AccountLock` · `RefreshToken` · `AccountDirectory` (email/phone → shard, bền vững) | Redis: `revoked-jwe` (instance riêng, PP-LOGIN-M04), `email→shard` cache (PP-LOGIN-U04) |
-| PRF | `ProviderProfile` (providerType, displayName, contact, logoUrl) · `PmsSubscriptionView` (bản đọc trạng thái gói) | Có thể gộp với IAM - xem G03 |
+| PRF | `ProviderProfile` (providerCategory, displayName, contact, logoUrl) · `PmsSubscriptionView` (bản đọc trạng thái gói) | Có thể gộp với IAM - xem G03 |
 | CAT | `Branch` (`BranchAddress`: countryCode, cityCode, subdivisionName, subdivisionLevel2Name, addressLine, postalCode - [[design-rationales/geography-design-rationales/03-administrative-division-model\|Geo Model]]) · `Country`, `City` (tham chiếu) · `RoomListing` (branchId, name, roomType, quantity, pricePerNight, capacity) · `RoomImage` · `Amenity` (enum cố định) · `RoomAmenity` · `ArchivedRoomListing` (bảng riêng) · `DiscountPackage` · `RoomDiscountPolicy` | Kho ảnh dùng chung với logo (G07) |
-| SRH | `ProviderSearchDocument` (FTS: tên provider, providerType, city, roomType, tiện nghi) · `RatingSummarySnapshot` | Read model nạp từ CAT qua Kafka; shard theo country (API contract D2) |
+| SRH | `ProviderSearchDocument` (FTS: tên provider, providerCategory, city, roomType, tiện nghi) · `RatingSummarySnapshot` | Read model nạp từ CAT qua Kafka; shard theo country (API contract D2) |
 | RES | `Reservation` (providerId, branchId, listingId, quantity, adults, children, stayDates, status, cpOrderRef, createdAt) · `ReservationGuest` / `ReservationMember` · `AppliedDiscountSnapshot` · `WorkflowArchive` (cờ/bảng cho PP-ROOM-M02) · `OutboxMessage` | Primary Resource, shard (BE-M07) |
 | PAY | `EscrowTransaction` (authorizeRef, captureRef, status HELD/RELEASED/REFUNDING/REFUNDED/FAILED) · `PaymentOperation` (loại thao tác, ref, kết quả, failureReason) · `PmsSubscriptionPayment` | Tham chiếu payment gateway sandbox |
 | RAT | `RatingStatsRequest` (correlationId, providerId, status, retryCount) · `RatingStatsResult` | |
@@ -82,12 +82,12 @@ Cột "Phủ" hiện tất cả ⚪ (mới đề xuất) vì chưa có design n�
 |---|---|---|---|---|---|---|
 | PP-REG-S01 | ✅ | IAM | `ProviderAccount` | REST qua GW | D04, D08, D09 | ⚪ |
 | PP-REG-S02 | ✅ | IAM | `AccountDirectory` (unique email) | REST qua GW | D04, D05 | ⚠ G08 |
-| PP-REG-S03 | ✅ | IAM | `ActivationToken`, `ProviderAccount.status` | REST + Email service ngoài | D02, D04, D08 | ⚠ G02 |
+| PP-REG-S03 | ✅ | IAM | `ActivationToken`, `ProviderAccount.status` | REST + Email service ngoài | D02, D04, D08 | 🟡 (G02 đóng 2026-11-24) |
 | PP-REG-S04 | ✅ | IAM | `ProviderAccount.countryOfResidence` | REST qua GW | D04, D09 | ⚪ |
 | PP-REG-M01 | ✅ | IAM + FE | (quy tắc validate) | REST | D09, D12 | ⚪ |
 | PP-REG-M02 | ✅ | IAM + FE | (quy tắc validate) | REST | D09, D12 | ⚪ |
 | PP-REG-M03 | ✅ | IAM + FE | `ProviderAccount.phoneCountryCode` | REST | D04, D09 | ⚪ |
-| PP-REG-U01 | ✅ | IAM | `SsoIdentity` | REST + SSO provider ngoài | D02, D04, D08 | ⚠ G02 |
+| PP-REG-U01 | ✅ | IAM | `SsoIdentity` | REST + SSO provider ngoài | D02, D04, D08 | 🟡 (G02 đóng: Google) |
 | PP-REG-U02 | ✅ | IAM | `ProviderAccount.accountType`, `passwordHash` null | REST | D04, D14 | ⚪ |
 | PP-REG-U03 | ✅ | IAM | `ProviderAccount.shardKey`, shard tài khoản | - | D04, D05, D08 | ⚠ G09 |
 | PP-LOGIN-S01 | ✅ | IAM | `ProviderAccount`, `AccountDirectory` | REST qua GW | D08, D14 | ⚪ |
@@ -95,7 +95,7 @@ Cột "Phủ" hiện tất cả ⚪ (mới đề xuất) vì chưa có design n�
 | PP-LOGIN-M02 | ✅ | IAM | `LoginAttempt`, `AccountLock` | REST | D04, D07 | ⚪ |
 | PP-LOGIN-M03 | ✅ | IAM + GW | Redis `revoked-jwe` | REST | D07, D08 | ⚪ |
 | PP-LOGIN-M04 | ✅ | IAM + GW | Redis instance riêng | Redis | D05, D08 | ⚪ |
-| PP-LOGIN-U01 | ✅ | IAM | `SsoIdentity` | REST + SSO ngoài | D02, D08, D14 | ⚠ G02 |
+| PP-LOGIN-U01 | ✅ | IAM | `SsoIdentity` | REST + SSO ngoài | D02, D08, D14 | 🟡 (G02 đóng: Google) |
 | PP-LOGIN-U02 | ✅ | IAM | `RefreshToken` | REST | D04, D07 | ⚪ |
 | PP-LOGIN-U03 | ✅ | IAM | `AccountDirectory`, shard tài khoản | - | D05, D14 | ⚠ G09 |
 | PP-LOGIN-U04 | ✅ | IAM | Redis `email→shard` | Redis | D05, D08 | ⚪ |
@@ -114,21 +114,21 @@ Cột "Phủ" hiện tất cả ⚪ (mới đề xuất) vì chưa có design n�
 | PP-ROOM-S03 | ✅ | CAT | `RoomListing` | REST qua GW | D04, D11 | ⚪ |
 | PP-ROOM-S04 | ✅ | CAT | `ArchivedRoomListing` | REST + Kafka (báo SRH/PMS gỡ) | D04, D11 | ⚪ |
 | PP-ROOM-S05 | ✅ | CAT | `RoomImage` (object key) + bucket R2 `pp-room-images` | REST | D04, D05, D11 | G07 có hướng xử lý: Cloudflare R2 (D03 R9, SD11) |
-| PP-ROOM-S06 | ✅ | CAT | `Amenity`, `ProviderProfile.providerType` | REST | D04 | ⚪ |
+| PP-ROOM-S06 | ✅ | CAT | `Amenity`, `ProviderProfile.providerCategory` | REST | D04 | ⚪ |
 | PP-ROOM-M01 | ✅ | CAT | `RoomAmenity` | REST | D04, D11 | ⚪ |
 | PP-ROOM-M02 | ✅ | RES + FE | `Reservation`, `WorkflowArchive` | REST qua GW | D04, D10, D12 | ⚪ |
 | PP-ROOM-U02 | 🔀 | SRH | như PP-SEARCH-U02 | Kafka | D06, D11 | ⚪ |
 | PP-SEARCH-S01 | ✅ | SRH | `ProviderSearchDocument` | Kafka (CP) | D05, D06, D11 | ⚪ |
 | PP-SEARCH-S02 | ✅ | SRH | `ProviderSearchDocument`, `RatingSummarySnapshot` | Kafka (CP) | D04, D11 | ⚪ |
 | PP-SEARCH-S03 | ✅ | SRH | `RoomListing` (read model) | Kafka (CP) | D11 | ⚪ |
-| PP-SEARCH-M01 | ✅ | SRH | FTS index | Kafka (CP) | D05, D11 | ⚪ |
+| PP-SEARCH-M01 | ✅ 🎁 | SRH | FTS index (`search_vector TSVECTOR`) | Kafka (CP) | D05, D11 | ⚪ bonus CL-01 · G11 |
 | PP-SEARCH-M02 | ✅ | SRH | (keyset cursor) | Kafka (CP) | D06 | ⚪ |
 | PP-SEARCH-U01 | ✅ | SRH | shard theo country (`vn`, `th` - S1-02) | - | D05, D14 | ⚪ |
 | PP-SEARCH-U02 | ✅ | SRH | - | Kafka request/response + correlation | D06, D08, D11 | ⚪ |
 | PP-DISCOUNT-S01 | ✅ | CAT | `DiscountPackage`, `RoomDiscountPolicy` | REST qua GW | D04, D11 | ⚪ |
 | PP-DISCOUNT-S02 | ✅ | CAT + RES | `AppliedDiscountSnapshot` | Kafka (CP gửi membership) | D04, D10 | ⚠ G06 |
 | PP-PMS-S01 | ✅ | PMS + PAY + PRF | `PmsSubscription`, `PmsSubscriptionPayment` | REST + Payment sandbox ngoài | D02, D04, D11 | ⚠ G05 |
-| PP-PMS-S02 | ✅ | PMS | `SharedRoomPublication`, `PmsSubscription` | Kafka tới PMS | D02, D06, D11 | ⚪ |
+| PP-PMS-S02 | ✅ | PMS | `SharedRoomPublication`, `PmsSubscription` | Kafka tới PMS | D02, D06, D11 | 🟡 |
 
 ### 3.3. Booking, tiền, rating, sự kiện (cụm C - S1-19)
 
@@ -139,15 +139,15 @@ Cột "Phủ" hiện tất cả ⚪ (mới đề xuất) vì chưa có design n�
 | PP-BOOK-U01 | ✅ | RES × ≥ 2 | - | Kafka consumer group (CP) + GW/DSC (FE) | D07, D08, D10, D14 | ⚪ |
 | PP-MONEY-S01 | ◐ | RES + FE | `Reservation.status`, `OutboxMessage` | Kafka (CP) | D10, D12 | ⚪ |
 | PP-MONEY-M03 | ◐ | RES + PAY | `PaymentOperation` (failureReason, refs) | Kafka (CP) | D04, D10 | ⚪ |
-| PP-MONEY-U01 | ✅ | PAY + RES | `EscrowTransaction`, `PaymentOperation` | Kafka (CP) + Payment sandbox ngoài | D02, D04, D10, D14 | ⚠ G02 |
+| PP-MONEY-U01 | ✅ 🎁 | PAY + RES | `EscrowTransaction`, `PaymentOperation` | Kafka (CP) + Payment sandbox ngoài | D02, D04, D10, D14 | 🟡 (G02 đóng: PayPal · G11 đóng: CP làm bonus) |
 | PP-RATING-S01 | ✅ | RAT + FE | `RatingStatsResult` | Kafka (PP → CP) | D06, D09 | ⚪ |
 | PP-RATING-M01 | ✅ | RAT + FE | `RatingStatsResult` | Kafka (PP → CP) | D04, D09 | ⚪ |
 | PP-RATING-U01 | ✅ | RAT | `RatingStatsRequest` | Kafka request/response | D06, D08 | ⚪ |
 | PP-RATING-U02 | ✅ | RAT | `RatingStatsRequest.retryCount` | Kafka resend | D06 | ⚪ |
-| PP-EVENT-S01 | ✅ | EVT | - (CP sở hữu sự kiện) | Kafka | D02, D06 | ⚪ |
+| PP-EVENT-S01 | ✅ | EVT | - (CP sở hữu sự kiện) | Kafka | D02, D06 | 🟡 |
 | PP-EVENT-S02 | ◐ | EVT + SRH | payload message | Kafka | D06 | ⚠ G04 |
-| PP-EVENT-U01 | ✅ | EVT | - | Kafka publish lên topic của CP | D06, D08 | ⚪ |
-| PP-EVENT-U02 | ✅ | EVT | `EventNotificationSchedule` | Kafka | D04, D14 | ⚠ G01 |
+| PP-EVENT-U01 | ✅ 🎁 | EVT | `event_suggestion`, `suggested_provider` | Kafka publish lên topic của CP | D06, D08 | ⚪ bonus CL-01 · G11 |
+| PP-EVENT-U02 | ✅ 🎁 | EVT | `EventNotificationSchedule` | Kafka | D04, D14 | ⚠ G01 · G11 (bonus CL-01) |
 
 ### 3.4. ID bị thay thế (không vẽ, chỉ giải trình)
 
@@ -186,20 +186,21 @@ AGENTS §3b.2 yêu cầu mỗi thành phần trace được tới ID; bảng nà
 
 ## 5. Lỗ hổng độ phủ và việc đề xuất
 
-Theo DoD của S1-22: *"Đánh dấu ID chưa được service/entity/sơ đồ nào bao phủ → tạo task bổ sung cho Sprint 2"*. Không có ID nào **hoàn toàn** không có chỗ trong thiết kế; các lỗ hổng dưới đây là chỗ thiếu quyết định hoặc thiếu nơi thể hiện.
+Bằng chứng độ phủ S1-22 (chuyển lại về đây 2026-11-24 khi gọn sổ câu hỏi). Việc còn mở theo dõi ở [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/02-pp-team|Việc của team PP]].
 
-| Mã | ID bị ảnh hưởng | Lỗ hổng | Đề xuất xử lý | Ở đâu | Cần task mới? |
-|---|---|---|---|---|---|
-| G01 | PP-EVENT-U02, PP-BOOK-U01, PP-LOGIN-U03/U06, PP-PROFILE-U02 | Hành vi theo thời gian/failover chỉ thể hiện được bằng **luồng**, nhưng D14 chưa có task | Thêm task "Feature flow traces (sequence)" cho Sprint 2 | D14 | **Có** (Overview đã ghi "đề xuất bổ sung") |
-| G02 | PP-REG-S03, PP-REG-U01, PP-LOGIN-U01, PP-MONEY-U01, PP-PMS-S01 | Chưa chốt hệ thống ngoài: email service, **SSO provider nào**, payment sandbox (Stripe hay PayPal) | Chốt danh sách hệ thống ngoài và tên sản phẩm | D02 (+ S1-14 cho payment) | Không - thêm vào DoD D02/S1-06 |
-| G03 | PP-PROFILE-S01, U01, U02 | PP-PROFILE-U02 đòi "di chuyển **toàn bộ bản ghi tài khoản**" khi shard key đổi → nếu IAM và PRF là hai service với hai DB thì migration thành giao dịch phân tán | Cân nhắc gộp IAM + PRF thành một "Provider Account Service" hoặc chọn shard key không nằm trong trường hồ sơ sửa được | D03 | Không - câu hỏi chính của D03 |
-| G04 | PP-EVENT-S02 ◐, PP-EVENT-U01 | Top 2 provider cần rating (snapshot ở SRH) + giá/đêm (CAT) → EVT phải lấy dữ liệu từ service khác | EVT hỏi SRH qua Kafka hoặc SRH cung cấp read model "top-rated by city" | D03, D06 | Không |
-| G05 | PP-PMS-S01 | Thanh toán gói PMS do PAY hay PMS sở hữu; trang hồ sơ (PRF) hiển thị trạng thái | Chốt owner thanh toán; PRF đọc trạng thái qua event | D03 | Không |
-| G06 | PP-DISCOUNT-S02 | SRS bắt **ghi lại** cách tính, thời điểm xét điều kiện, ảnh hưởng khi đổi/hủy chính sách - chưa có tài liệu nào | Viết quy tắc trong API contract + snapshot chính sách trong `Reservation` | D04, API contract | **Có** - task nhỏ gắn S1-15 hoặc S2 |
-| G07 | PP-PROFILE-M01, PP-ROOM-S05 | Kho lưu ảnh chưa xác định; Common chỉ cho MySQL/MongoDB/PostgreSQL làm database | Đề xuất 2026-11-24: **Cloudflare R2**, 2 bucket riêng cho Catalogue và Account; resize/nén trong service sở hữu trước khi upload (D03 R9, SD11). Chờ team duyệt | D05 | Không |
-| G08 | PP-REG-S02 | Email phải duy nhất **toàn subsystem** dù tài khoản nằm ở nhiều shard | `AccountDirectory` (bảng tra bền vững, unique email/phone) | D04, D05 | Không |
-| G09 | PP-REG-U03, PP-LOGIN-U03 | Login bằng **phone** phải tới đúng shard kể cả khi cache miss; Redis chỉ có email → shard (U04) | `AccountDirectory` lưu cả email và phone → shard; Redis là cache của nó | D05 | Không |
-| G10 | Toàn bộ ma trận | Ma trận phải được cập nhật sau mỗi design; S2-14 là bản cuối | Gắn bước "cập nhật D01" vào DoD của mỗi task design | PLAN-M1-01 | Không - sửa DoD |
+| Mã | ID bị ảnh hưởng | Lỗ hổng | Đề xuất xử lý | Ở đâu | Cần task mới? | PQ / trạng thái |
+|---|---|---|---|---|---|---|
+| G01 | PP-EVENT-U02, PP-BOOK-U01, PP-LOGIN-U03/U06, PP-PROFILE-U02 | Hành vi theo thời gian/failover chỉ thể hiện được bằng **luồng**, nhưng D14 chưa có task | Thêm task "Feature flow traces (sequence)" cho Sprint 2 | D14 | **Có** (Overview đã ghi "đề xuất bổ sung") | PQ-28 - việc PP |
+| G02 | PP-REG-S03, PP-REG-U01, PP-LOGIN-U01, PP-MONEY-U01, PP-PMS-S01 | Chưa chốt hệ thống ngoài: email service, **SSO provider nào**, payment sandbox (Stripe hay PayPal) | ✅ **Đóng 2026-11-24** (D02 C3 → C5, N1, N2): Google SSO, Email Service [SMTP], PayPal sandbox tài khoản platform dùng chung | D02 (+ S1-14 cho payment) | Không | Đã đóng |
+| G03 | PP-PROFILE-S01, U01, U02 | PP-PROFILE-U02 đòi "di chuyển **toàn bộ bản ghi tài khoản**" khi shard key đổi → nếu IAM và PRF là hai service với hai DB thì migration thành giao dịch phân tán | Cân nhắc gộp IAM + PRF thành một "Provider Account Service" hoặc chọn shard key không nằm trong trường hồ sơ sửa được | D03 | Không - câu hỏi chính của D03 | ✅ PQ-17 (gộp Account) |
+| G04 | PP-EVENT-S02 ◐, PP-EVENT-U01 | Top 2 provider cần rating (snapshot ở SRH) + giá/đêm (CAT) → EVT phải lấy dữ liệu từ service khác | EVT hỏi SRH qua Kafka hoặc SRH cung cấp read model "top-rated by city" | D03, D06 | Không | ✅ PQ-17 (EVT hỏi SRH) |
+| G05 | PP-PMS-S01 | Thanh toán gói PMS do PAY hay PMS sở hữu; trang hồ sơ (PRF) hiển thị trạng thái | Chốt owner thanh toán; PRF đọc trạng thái qua event | D03 | Không | ✅ PQ-17 (PMS Integration sở hữu) |
+| G06 | PP-DISCOUNT-S02 | SRS bắt **ghi lại** cách tính, thời điểm xét điều kiện, ảnh hưởng khi đổi/hủy chính sách - chưa có tài liệu nào | Viết quy tắc trong API contract + snapshot chính sách trong `Reservation` | D04, API contract | **Có** - task nhỏ gắn S1-15 hoặc S2 | PQ-29 - việc PP |
+| G07 | PP-PROFILE-M01, PP-ROOM-S05 | Kho lưu ảnh chưa xác định; Common chỉ cho MySQL/MongoDB/PostgreSQL làm database | Đề xuất 2026-11-24: **Cloudflare R2**, 2 bucket riêng cho Catalogue và Account; resize/nén trong service sở hữu trước khi upload (D03 R9, SD11). ✅ Chốt 2026-11-24 (URL công khai theo CP P1) | D05 | Không | ✅ PQ-19 |
+| G08 | PP-REG-S02 | Email phải duy nhất **toàn subsystem** dù tài khoản nằm ở nhiều shard | `AccountDirectory` (bảng tra bền vững, unique email/phone) | D04, D05 | Không | ✅ đã vẽ `account_directory` (D04); vật lý ở PQ-22 |
+| G09 | PP-REG-U03, PP-LOGIN-U03 | Login bằng **phone** phải tới đúng shard kể cả khi cache miss; Redis chỉ có email → shard (U04) | `AccountDirectory` lưu cả email và phone → shard; Redis là cache của nó | D05 | Không | ✅ đã vẽ `account_directory` (D04); vật lý ở PQ-22 |
+| G10 | Toàn bộ ma trận | Ma trận phải được cập nhật sau mỗi design; S2-14 là bản cuối | Gắn bước "cập nhật D01" vào DoD của mỗi task design | PLAN-M1-01 | Không - sửa DoD | PQ-30 - việc PP |
+| G11 | PP-MONEY-U01, PP-EVENT-U01, PP-EVENT-U02, PP-SEARCH-M01 (🎁 [[assignment-requirements/clarifications/01-2026-11-24-bonus-feature-announcement\|CL-01]]) | Phần bonus của CP (CP-MONEY-U04, CP-EVENT-U03, CP-SEARCH-M01) cũng thành tùy chọn → CP có thể không làm, khi đó luồng escrow và thông báo sự kiện của PP không có đối tác để demo | ✅ **Đóng 2026-11-24** (D02 N6): CP làm cả 3 bonus; ghi vào API contract; mock CP (Forum D02) chỉ dự phòng nếu CP trễ | S1-14, S1-15, D10, D14 | Không - thêm vào DoD S1-15 | Đã đóng |
 
 ```mermaid
 flowchart LR

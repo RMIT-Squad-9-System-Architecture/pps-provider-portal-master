@@ -9,7 +9,7 @@ created: 2026-11-24
 # 📋 D01 - Requirement Baseline: đủ 62 ID `PP-*` và hiệu lực ở cấp Ultimo
 
 > [!abstract] Tóm tắt
-> Danh sách **đủ 62 ID `PP-*`** trong `ProviderPortalSRS_v1.0.pdf` (đã đối chiếu với PDF gốc, không chỉ bản dịch), kèm trạng thái hiệu lực khi team nhắm **Ultimo** (AGENTS §3b): **54 ID còn hiệu lực đầy đủ**, **3 ID hiệu lực một phần**, **4 ID bị thay thế** bởi cấp cao hơn, **1 ID gộp** với ID trùng nội dung. Đây là **đề xuất** để team review trong walkthrough D01, chưa phải quyết định đã duyệt. Chưa có `CL-NN` nào; forum D01, D02 không làm đổi hiệu lực của ID nào trong danh sách này.
+> Danh sách **đủ 62 ID `PP-*`** trong `ProviderPortalSRS_v1.0.pdf` (đã đối chiếu với PDF gốc, không chỉ bản dịch), kèm trạng thái hiệu lực khi team nhắm **Ultimo** (AGENTS §3b): **54 ID còn hiệu lực đầy đủ**, **3 ID hiệu lực một phần**, **4 ID bị thay thế** bởi cấp cao hơn, **1 ID gộp** với ID trùng nội dung. Đây là **đề xuất** để team review trong walkthrough D01, chưa phải quyết định đã duyệt. **CL-01** chuyển 4 ID thành **bonus** 🎁 (PP-MONEY-U01, PP-EVENT-U01, PP-EVENT-U02, PP-SEARCH-M01): team vẫn làm cả 4 nên hiệu lực của 62 ID không đổi, chỉ gắn nhãn và thêm §5 (hệ quả nếu bỏ bonus); forum D01, D02 không làm đổi hiệu lực của ID nào.
 
 **Điều hướng:** ⬆ [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d01-requirements-traceability/00-index|D01 Index]] · Next → [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d01-requirements-traceability/02-srs-anomalies-handling|Xử lý điểm bất thường SRS]]
 
@@ -21,7 +21,8 @@ created: 2026-11-24
 | 2 | [[#2. Tổng hợp theo nhóm tính năng]] |
 | 3 | [[#3. Baseline chi tiết 62 ID]] |
 | 4 | [[#4. Giải thích các ID không còn hiệu lực đầy đủ]] |
-| 5 | [[#5. Việc cần team chốt]] |
+| 5 | [[#5. Bonus feature theo CL-01]] |
+| 6 | [[#6. Việc cần team chốt]] |
 
 ## 1. Căn cứ và cách xác định hiệu lực
 
@@ -31,7 +32,7 @@ Theo AGENTS §3d.2 và §3e.2: câu trả lời giảng viên (`clarifications/`
 
 | Nguồn | Trạng thái tại 2026-11-24 | Ảnh hưởng tới baseline |
 |---|---|---|
-| [[assignment-requirements/clarifications/00-index\|Clarifications]] | Chưa có `CL-NN` | Không có |
+| [[assignment-requirements/clarifications/01-2026-11-24-bonus-feature-announcement\|CL-01 Bonus Feature]] | Đang hiệu lực | 4 ID thành bonus 🎁: không làm không bị trừ. Team vẫn làm (AGENTS §3b) → hiệu lực giữ nguyên; xem §5 |
 | [[assignment-requirements/forum-qna/discussion-01/03-interpretation\|Forum D01]] | Đang hiệu lực | Không đổi ID nào; ảnh hưởng cách vẽ ERD (D04, D16) |
 | [[assignment-requirements/forum-qna/discussion-02/03-interpretation\|Forum D02]] | Đang hiệu lực | Không đổi ID nào; làm rõ PP-PMS-S01/S02 (PP **phải publish phòng lên PMS**), quốc gia = nơi chỗ ở tọa lạc (PP-ROOM-S01) |
 | `ProviderPortalSRS_v1.0.pdf` | Nguồn chính thức | Danh sách ID trích trực tiếp từ PDF bằng `pdftotext`, khớp 62/62 với [[assignment-requirements/vi/03-provider-portal-srs-vi\|PP SRS (VI)]] |
@@ -46,6 +47,7 @@ Common Requirements §1 nói rõ: *"Preserve applicable behavior when refining a
 | ◐ | Hiệu lực một phần | Một phần của ID bị cấp cao thay thế (thường là **kênh truyền** hoặc **cơ chế thanh toán**), phần còn lại vẫn phải đáp ứng | Có, phần còn hiệu lực; ghi rõ phần bị thay |
 | 🔁 | Bị thay thế | Bản gốc ghi rõ cấp cao thay thế cách làm này | Không vẽ/demo; chỉ nêu trong justification là "đã thay bằng ..." |
 | 🔀 | Gộp | ID trùng nội dung với ID khác | Trace chung với ID được gộp vào |
+| 🎁 | Bonus (nhãn phụ, CL-01) | ID làm thì được cộng điểm, không làm không bị trừ; ghi kèm một trong 4 trạng thái trên | Có - team đã chọn làm; ghi rõ "bonus" trong report |
 
 ### 1.3. Quy tắc "kênh truyền" khi nhắm Ultimo tích hợp
 
@@ -68,13 +70,13 @@ Nghĩa là các ID Simplex/Medium ở cột thứ hai **vẫn hiệu lực về 
 | 2.2 Đăng nhập | 11 | 10 | - | 1 | - | Ultimo | JWS bị JWE thay; không có PP-LOGIN-U05 |
 | 2.3 Hồ sơ | 4 | 4 | - | - | - | Ultimo | |
 | 2.4 Phòng | 9 | 8 | - | - | 1 | Medium | Không có Ultimo; PP-ROOM-U02 nằm ở bảng 2.6 |
-| 2.5 Tìm kiếm | 7 | 7 | - | - | - | Ultimo | Nội dung S/M giữ, kênh Kafka |
+| 2.5 Tìm kiếm | 7 | 7 | - | - | - | Ultimo | Nội dung S/M giữ, kênh Kafka; PP-SEARCH-M01 🎁 |
 | 2.6 Booking | 3 | 3 | - | - | - | Ultimo | PP-BOOK-U01 dự phòng là **bắt buộc** |
-| 2.6 Tiền | 5 | 1 | 2 | 2 | - | Ultimo | Escrow thay thanh toán trực tiếp + payout |
+| 2.6 Tiền | 5 | 1 | 2 | 2 | - | Ultimo | Escrow thay thanh toán trực tiếp + payout; PP-MONEY-U01 🎁 |
 | 2.7 Rating | 4 | 4 | - | - | - | Ultimo | |
 | 2.8 Giảm giá | 2 | 2 | - | - | - | Simplex | Không có Medium/Ultimo |
 | 2.9 PMS | 2 | 2 | - | - | - | Ultimo | PP-PMS-S02 mang hậu tố S nhưng nằm ở mục Ultimo |
-| 2.10 Sự kiện | 5 | 3 | 1 | 1 | - | Ultimo | REST → Socket → Kafka |
+| 2.10 Sự kiện | 5 | 3 | 1 | 1 | - | Ultimo | REST → Socket → Kafka; PP-EVENT-U01, U02 🎁 |
 | **Tổng** | **62** | **54** | **3** | **4** | **1** | | |
 
 ```mermaid
@@ -151,7 +153,7 @@ Cột "Tóm tắt" là tóm tắt ngắn để tra cứu; nội dung đầy đ�
 | PP-SEARCH-S01 | S | Provider có tên chứa từ khóa (không phân biệt hoa thường) + phòng theo city và loại provider; lọc dịch vụ ≥ 4 giá trị | ✅ | PP là bên search **authoritative** |
 | PP-SEARCH-S02 | S | Trả tóm tắt + chi tiết provider (số lượng, icon, dịch vụ, rating, bình luận, loại phòng); không lộ dữ liệu riêng tư | ✅ | Rating lấy từ CP (snapshot, API contract D3) |
 | PP-SEARCH-S03 | S | Listing phòng trống của một provider: tên, số lượng trống, giá/đêm, ảnh | ✅ | |
-| PP-SEARCH-M01 | M | **FTS đa trường** + bộ lọc theo ngữ nghĩa **OR** | ✅ | Ví dụ "Single Bed Free WiFi Homestay" |
+| PP-SEARCH-M01 | M | **FTS đa trường** + bộ lọc theo ngữ nghĩa **OR** | ✅ 🎁 | Ví dụ "Single Bed Free WiFi Homestay"; **bonus** (CL-01) |
 | PP-SEARCH-M02 | M | Lazy load provider phù hợp | ✅ | Phân trang keyset (API contract) |
 | PP-SEARCH-U01 | U | Chỉ truy vấn shard liên quan tới tiêu chí tìm kiếm | ✅ | "rating information" trong bản gốc (bất thường A03) |
 | PP-SEARCH-U02 | U | CP gửi Kafka request → PP trả trên **kênh response khác**, có correlation | ✅ | Hỗ trợ CP là monolith hay microservices |
@@ -167,7 +169,7 @@ Cột "Tóm tắt" là tóm tắt ngắn để tra cứu; nội dung đầy đ�
 | PP-MONEY-M01 | M | Thanh toán **trực tiếp** khách → provider qua sandbox; CP gửi order sau khi trả tiền | 🔁 | Bị PP-MONEY-U01 thay (§4) |
 | PP-MONEY-M02 | M | Hủy booking đã trả → provider phát **payout riêng** cho khách, không dùng refund API | 🔁 | Bị PP-MONEY-U01 thay (§4) |
 | PP-MONEY-M03 | M | Báo kết quả xác nhận/hủy và trạng thái hoàn tiền (pending/failed/succeeded), lý do lỗi, giữ tham chiếu | ◐ | Giữ cách báo kết quả, áp cho **refund của escrow** (§4) |
-| PP-MONEY-U01 | U | **Escrow** 5 thao tác: Authorize, Capture, Release/Transfer, Payout, Refund; giữ tiền tới khi lễ tân duyệt; PP khởi tạo trả lại khi hủy | ✅ | Bản gốc gọi là "optional flow"; team chọn escrow theo AGENTS §3b.1 (bất thường A09) |
+| PP-MONEY-U01 | U | **Escrow** 5 thao tác: Authorize, Capture, Release/Transfer, Payout, Refund; giữ tiền tới khi lễ tân duyệt; PP khởi tạo trả lại khi hủy | ✅ 🎁 | **Bonus** (CL-01, làm rõ A09); team chọn làm theo AGENTS §3b.1; cần CP làm CP-MONEY-U04 (cũng là bonus) |
 
 ### 3.7. Rating (2.7)
 
@@ -199,8 +201,8 @@ Cột "Tóm tắt" là tóm tắt ngắn để tra cứu; nội dung đầy đ�
 | PP-EVENT-S01 | S | Dùng thông tin sự kiện/city đã thống nhất; PP **không** quản trị sự kiện hay favorite | ✅ | Ranh giới ownership với CP |
 | PP-EVENT-S02 | S | Trả CP qua **REST** top 2 provider của city; mỗi provider có giá/đêm, URL logo, loại, tên, rating overall, tên provider | ◐ | Kênh REST bị thay; **bộ trường payload giữ** cho message Kafka (§4) |
 | PP-EVENT-M01 | M | Trả top 2 qua **socket** thời gian thực | 🔁 | Bị PP-EVENT-U01 thay (§4) |
-| PP-EVENT-U01 | U | **Publish** lên Kafka topic do CP tạo: thông tin sự kiện, địa điểm, top 2 provider | ✅ | PP là producer, CP sở hữu topic |
-| PP-EVENT-U02 | U | Thông báo ngay khi sự kiện đang diễn ra hoặc favorite trong 2 tháng trước; favorite sớm hơn thì báo ở mốc 2 tháng | ✅ | Cần scheduler lưu due time (API contract D9) |
+| PP-EVENT-U01 | U | **Publish** lên Kafka topic do CP tạo: thông tin sự kiện, địa điểm, top 2 provider | ✅ 🎁 | PP là producer, CP sở hữu topic; **bonus** (CL-01) |
+| PP-EVENT-U02 | U | Thông báo ngay khi sự kiện đang diễn ra hoặc favorite trong 2 tháng trước; favorite sớm hơn thì báo ở mốc 2 tháng | ✅ 🎁 | Cần scheduler lưu due time (API contract D9); **bonus** (CL-01), cần CP làm CP-EVENT-U03 |
 
 ## 4. Giải thích các ID không còn hiệu lực đầy đủ
 
@@ -215,12 +217,24 @@ Cột "Tóm tắt" là tóm tắt ngắn để tra cứu; nội dung đầy đ�
 | PP-EVENT-M01 | 🔁 | PP-EVENT-U01 | Như trên | Không còn | Kafka thay socket |
 | PP-ROOM-U02 | 🔀 | Gộp với PP-SEARCH-U02 | Nội dung gần như trùng từng chữ | Trace chung với PP-SEARCH-U02 | "PP-ROOM-U02 và PP-SEARCH-U02 dùng chung kênh Kafka search request/response" |
 
-## 5. Việc cần team chốt
+## 5. Bonus feature theo CL-01
+
+Theo [[assignment-requirements/clarifications/01-2026-11-24-bonus-feature-announcement|CL-01]], 4 ID dưới đây là bonus. Team **làm cả 4** (AGENTS §3b) nên bảng §3 giữ nguyên hiệu lực. Bảng này ghi **hệ quả nếu sau này bỏ** một bonus - bỏ là hạ cấp, phải hỏi người dùng và ghi rationale (AGENTS §3b.3).
+
+| ID bonus | Phụ thuộc CP | Nếu bỏ: ID quay lại ✅ đầy đủ | Nếu bỏ: thiết kế phải thêm | Nếu CP không làm phần bonus của CP |
+|---|---|---|---|---|
+| PP-MONEY-U01 | CP-MONEY-U04 (CP authorize + capture) | PP-MONEY-M01, M02, M03 (M01 khi đó thay phần order mô phỏng của S01) | Thanh toán trực tiếp khách → provider, payout riêng khi hủy (`payment_mode = DIRECT`, `operation_type` thêm payout) | Mock CP gửi `payment.status = CAPTURED_HELD` để demo escrow, hoặc người dùng quyết định bỏ bonus |
+| PP-EVENT-U01 | CP-EVENT-U03 (CP tạo topic) | PP-EVENT-M01 (socket), PP-EVENT-S02 đầy đủ | Kênh socket thời gian thực trả top 2 provider | Mock consumer của CP đọc `rs.event.notification` (Forum D02: được dùng mock khi partner trễ) |
+| PP-EVENT-U02 | CP-EVENT-U03 (CP gửi favorite) | - (không có ID cấp dưới tương ứng) | Bỏ scheduler `event_favorite_schedule` | Mock producer `rs.event.favorite` |
+| PP-SEARCH-M01 | CP-SEARCH-M01 (CP dùng FTS của PP) | PP-SEARCH-S01 vẫn bắt buộc (tên chứa từ khóa, không phân biệt hoa thường) | Bỏ `search_vector`; dùng `ILIKE` / trigram | PP vẫn trả kết quả FTS qua cùng kênh Kafka; CP chỉ cần gửi từ khóa |
+
+## 6. Việc cần team chốt
 
 | # | Việc | Hướng đề xuất | Chốt ở |
 |---|---|---|---|
 | 1 | Duyệt 4 trạng thái hiệu lực ở §3, đặc biệt ◐ của PP-MONEY-S01, M03 và PP-EVENT-S02 | Giữ như đề xuất (cách hiểu chặt hơn) | Walkthrough D01 |
-| 2 | Xác nhận chọn escrow dù bản gốc gọi là "optional" | Chọn escrow; nếu không làm escrow thì PP-MONEY-M01 → M03 quay lại ✅ đầy đủ | Walkthrough D01; ghi vào HO-M1-02 |
+| 2 | Xác nhận chọn escrow dù bản gốc gọi là "optional" (CL-01: escrow là bonus) | Chọn escrow; nếu không làm escrow thì PP-MONEY-M01 → M03 quay lại ✅ đầy đủ (§5) | Walkthrough D01; ghi vào HO-M1-02 |
+| 5 | Hỏi CP có làm CP-MONEY-U04, CP-EVENT-U03, CP-SEARCH-M01 (bonus) không | Ghi vào API contract; chưa có cam kết thì chuẩn bị mock (§5) | S1-14, S1-15 |
 | 3 | API contract v0.2.0 còn trường của luồng Medium (`payment.payoutReceiver`) | Giữ như field tùy chọn hoặc ghi chú "không dùng khi escrow" - đối chiếu với CP | S1-15 / HO-M1-01 |
 | 4 | Đưa các điểm bất thường vào email hỏi giảng viên | Xem [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d01-requirements-traceability/02-srs-anomalies-handling\|note 02 §3]] | S1-01, S1-11 |
 
@@ -228,6 +242,7 @@ Cột "Tóm tắt" là tóm tắt ngắn để tra cứu; nội dung đầy đ�
 - [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d01-requirements-traceability/00-index|D01 Index]]
 - [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d01-requirements-traceability/02-srs-anomalies-handling|D01 - Xử lý điểm bất thường SRS]]
 - [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d01-requirements-traceability/03-traceability-matrix|D01 - Traceability Matrix]]
+- [[assignment-requirements/clarifications/01-2026-11-24-bonus-feature-announcement|CL-01 Bonus Feature Announcement]]
 - [[assignment-requirements/vi/03-provider-portal-srs-vi|PP SRS (VI)]]
 - [[assignment-requirements/vi/01-common-requirements-vi|Common Requirements (VI)]]
 - [[design-rationales/architecture-design-rationales/01-ultimo-target-tier-rationale|Ultimo Target Tier Rationale]]

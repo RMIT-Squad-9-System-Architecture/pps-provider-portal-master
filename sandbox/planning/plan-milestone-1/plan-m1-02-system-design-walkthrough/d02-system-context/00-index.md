@@ -17,7 +17,8 @@ aliases: [PLAN-M1-02 D02, System Context (C4 L1)]
 
 | # | Note | Nội dung |
 |---|---|---|
-| 01 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d02-system-context/01-system-context-walkthrough\|System Context Walkthrough]] | Đầu vào, 9 quyết định đề xuất C1 → C9, đối chiếu CP + API contract, việc tiếp theo |
+| 01 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d02-system-context/01-system-context-walkthrough\|System Context Walkthrough]] | Đầu vào, quyết định C1 → C15 (v0.3 đã duyệt 2026-11-24), đối chiếu CP + API contract, việc tiếp theo |
+| 🤝 | [[sandbox/handoffs/handoffs-milestone-1/ho-m1-04-d02-system-context-decisions/00-index\|HO-M1-04]] | Handoff quyết định D02 chốt 2026-11-24 và việc còn mở |
 | 🔗 | [[technical-documents/c4/01-context-provider-portal\|C4 L1 - System Context]] | Bản chính thức: sơ đồ Excalidraw + note giải thích (nằm ở `technical-documents/c4/`) |
 
 ## 🔗 Liên kết kiến thức

@@ -21,6 +21,7 @@ Chưa có note walkthrough nào; thêm note khi bắt đầu walkthrough D05.
 |---|---|---|
 
 ## 🔗 Liên kết kiến thức
+- [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d04-service-data-model/04-sharding-strategy-explained|Sharding Strategy Explained]] - giải thích sharding hiện tại + điểm mở O1 → O6 cần chốt ở D05
 - [[design-rationales/geography-design-rationales/03-administrative-division-model#5. Quy tắc chọn shard|Geo Model §5]] - đầu vào S1-02: 2 shard `vn`, `th`; account shard qua `country_shard_map`
 - [[design-rationales/geography-design-rationales/01-country-selection-rationale|Country Selection Rationale]] (S1-02)
 - [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/01-overview|PLAN-M1-02 Overview]]

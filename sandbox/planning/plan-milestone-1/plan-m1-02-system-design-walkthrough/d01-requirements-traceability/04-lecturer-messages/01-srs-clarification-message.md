@@ -24,10 +24,13 @@ created: 2026-11-24
 
 ## 2. Các câu hỏi đã đưa vào tin nhắn
 
+> [!info] Trạng thái theo dõi tập trung
+> Trạng thái chính thức của các mục ở đây nằm ở [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/01-lecturer-questions|Pending Questions - Hỏi giảng viên]] (Q-01 → PQ-01, Q-02 → PQ-02, Q-03 → PQ-03, Q-04 → PQ-04, người gửi / ngày → PQ-05); note này giữ phân tích chi tiết. Khi chốt, cập nhật file tổng trước.
+
 | Câu | Điểm bất thường | Requirement | Đã người dùng duyệt? | Ảnh hưởng nếu trả lời khác giả định |
 |---|---|---|---|---|
 | Q-01 | A04 | PP-PMS-S01, PP-PMS-S02 | ✅ (2026-11-24) | D04, D06, D11, PMS contract với squad partner (S1-16) |
-| Q-03 | A09 | PP-MONEY-M01, M02, M03, U01 | ✅ (2026-11-24) - rủi ro thấp, hỏi để chắc chắn | D04, D10, API contract (`payoutReceiver`); khối lượng code M2 |
+| Q-03 | A09 | PP-MONEY-M01, M02, M03, U01 | ✅ (2026-11-24) - rủi ro thấp, hỏi để chắc chắn. **[[assignment-requirements/clarifications/01-2026-11-24-bonus-feature-announcement\|CL-01]] đã trả lời phần "optional"** (escrow là bonus); đoạn 2 của câu 2 đã sửa theo CL-01 - **cần người dùng đọc lại** | D04, D10, API contract (`payoutReceiver`); khối lượng code M2 |
 
 Chờ người dùng đọc: Q-02 (A08), Q-04 (A10). Đã bỏ: Q-05 (A12), Q-06 (A13) - nhóm tự chốt ngày 2026-11-24. Số thứ tự trong tin nhắn (1, 2, ...) theo thứ tự thêm vào, không theo mã Q-NN.
 
@@ -50,7 +53,7 @@ Our current understanding: cross-platform operations on a provider's rooms (for 
 
 2. PP-MONEY-U01 - does escrow fully replace the Medium direct payment?
 
-Section 2.6.3 says: "Ultimo requires booking-service redundancy and Escrow payment." PP-MONEY-U01 also says escrow "replaces Medium direct payments and separate return payouts for bookings using escrow". However, the same requirement calls escrow an "optional flow", and the required evidence says "If escrow is implemented...".
+Section 2.6.3 says: "Ultimo requires booking-service redundancy and Escrow payment." PP-MONEY-U01 also says escrow "replaces Medium direct payments and separate return payouts for bookings using escrow". Your recent announcement also converted escrow payment (PP-MONEY-U01) into a bonus feature, and we plan to implement it.
 
 We plan to implement the escrow flow (authorize, capture, release/transfer, payout, refund) for all bookings. In this case, do we only need to design and demonstrate the escrow flow, without also implementing the Medium direct payment and separate provider payout (PP-MONEY-M01, PP-MONEY-M02)? Our understanding is yes, based on the Common Requirements rule: "Where a higher tier replaces an implementation, demonstrate the replacement rather than both versions."
 

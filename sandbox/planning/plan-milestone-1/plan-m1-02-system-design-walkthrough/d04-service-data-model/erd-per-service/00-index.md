@@ -24,6 +24,21 @@ aliases: [D04 ERD per Service, ERD per Service]
 | 07 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d04-service-data-model/erd-per-service/07-rating-service-erd-v02.excalidraw\|Rating Service]] | Yêu cầu rating và bản sao thống kê do CP tính (tổng, theo tiêu chí, lựa chọn có sẵn, review) | Cụm C - S1-19 (#23) |
 | 08 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d04-service-data-model/erd-per-service/08-event-notification-service-erd-v02.excalidraw\|Event Notification Service]] | Lịch gửi thông báo theo favorite, gợi ý event và provider được gợi ý | Cụm C - S1-19 (#23) |
 
+## 📖 Field guide theo view
+
+Mỗi view có một note giải thích **mục đích từng trường** (khóa, kiểu, mục đích, requirement), từng quan hệ (bản số, nét, cột nối) và stub/store. Khóa và kiểu sinh từ cùng nguồn với file Excalidraw nên khớp từng cột. 🎁 = phục vụ bonus feature ([[assignment-requirements/clarifications/01-2026-11-24-bonus-feature-announcement|CL-01]]).
+
+| # | Field guide | Nội dung |
+|---|---|---|
+| 01 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d04-service-data-model/erd-per-service/01-legend-and-common-tables-field-guide\|Legend + Common tables fields]] | Cách đọc ký hiệu, cột khóa, kiểu, tag vị trí, mẫu thiết kế; từng trường của `outbox_message`, `processed_message` |
+| 02 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d04-service-data-model/erd-per-service/02-account-service-field-guide\|Account Service fields]] | 10 bảng: tài khoản, hồ sơ, SSO, token, login sai/khóa, directory, chuyển shard + 3 store |
+| 03 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d04-service-data-model/erd-per-service/03-catalogue-service-field-guide\|Catalogue Service fields]] | 9 bảng: gói giảm giá, country/city, branch, phòng, archive, ảnh, tiện nghi, room directory |
+| 04 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d04-service-data-model/erd-per-service/04-search-service-field-guide\|Search Service fields]] | 6 bảng read model: document FTS 🎁, rating snapshot, tồn kho theo đêm, provider shard directory |
+| 05 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d04-service-data-model/erd-per-service/05-pms-integration-service-field-guide\|PMS Integration Service fields]] | 5 bảng: gói PMS, thanh toán gói, publication, booking từ PMS, rating đối tác |
+| 06 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d04-service-data-model/erd-per-service/06-booking-service-field-guide\|Booking Service fields]] | 10 bảng: replica, tồn kho, quote, reservation, khách, archive quy trình, escrow 🎁, payment operation 🎁 |
+| 07 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d04-service-data-model/erd-per-service/07-rating-service-field-guide\|Rating Service fields]] | 6 bảng: request, rating tổng, kết quả thống kê, review, hạng mục con, lựa chọn soạn sẵn |
+| 08 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d04-service-data-model/erd-per-service/08-event-notification-service-field-guide\|Event Notification Service fields]] | 3 bảng 🎁: lịch theo favorite, thông báo, provider được gợi ý |
+
 ## 🧭 Thứ tự đọc
 
 ```mermaid
@@ -93,6 +108,7 @@ Mỗi dòng dưới đây là **một** khung trong view; bảng xám liệt kê
 
 ## 🔗 Liên kết kiến thức
 - [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d04-service-data-model/01-provider-portal-erd-all-services-v02.excalidraw|ERD all services]]
-- [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d04-service-data-model/03-pending-decisions|D04 Pending Decisions]]
+- [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/05-d04-decision-analysis|D04 Pending Decisions]]
 - [[sandbox/handoffs/handoffs-milestone-1/ho-m1-03-d04-data-model-erd-conventions/02-erd-design-conventions|ERD Design Conventions]]
 - [[obsidian-skills/05-excalidraw|Excalidraw rules]]
+- [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d04-service-data-model/erd-per-service/01-legend-and-common-tables-field-guide|Field guide - Legend + Common tables]]

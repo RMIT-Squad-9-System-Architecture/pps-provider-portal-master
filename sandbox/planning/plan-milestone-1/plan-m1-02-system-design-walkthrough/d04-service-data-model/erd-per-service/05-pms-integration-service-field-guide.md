@@ -1,0 +1,226 @@
+---
+id: PLAN-M1-02
+design: D04
+tags: [planning, milestone-1, design-walkthrough, data-model, erd, field-guide, pps]
+aliases: [D04 Field Guide PMS Integration Service, Giải thích trường PMS Integration Service]
+status: Draft
+created: 2026-11-24
+---
+# 📖 D04 - Field Guide 05 - PMS Integration Service
+
+> [!abstract] Tóm tắt
+> Giải thích **mục đích từng trường** của view [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d04-service-data-model/erd-per-service/05-pms-integration-service-erd-v02.excalidraw|PMS Integration Service ERD]]. PMS Integration Service lo **gói PMS 200 USD/năm**, **publish phòng** của PP lên PMS dùng chung giữa hai squad, nhận booking do squad đối tác chuyển tới và rating của khách đối tác. Một database, không shard. Khóa và kiểu dữ liệu sinh từ cùng nguồn với file Excalidraw (draft v0.2) nên khớp từng cột; phần "Mục đích" và "Requirement / ghi chú" là diễn giải của nhóm, **đề xuất, chờ team review**.
+
+**Điều hướng:** ⬆ [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d04-service-data-model/erd-per-service/00-index|ERD per Service]] · View: [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d04-service-data-model/erd-per-service/05-pms-integration-service-erd-v02.excalidraw|PMS Integration Service ERD]] · ← Prev [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d04-service-data-model/erd-per-service/04-search-service-field-guide|Search Service fields]] · Next → [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d04-service-data-model/erd-per-service/06-booking-service-field-guide|Booking Service fields]]
+
+## 📑 Mục lục
+
+| # | Mục |
+|---|---|
+| 1 | [[#1. Tổng quan bảng trong view]] |
+| 2 | [[#2. Sơ đồ]] |
+| 3 | [[#3. Giải thích từng bảng]] |
+| 4 | [[#4. Quan hệ]] |
+| 5 | [[#5. Stub và store ngoài database]] |
+
+## 1. Tổng quan bảng trong view
+
+PMS Integration DB: PostgreSQL (not sharded). 200 USD yearly PMS plan, rooms shared to the PMS, bookings forwarded by the PMS.
+
+| # | Bảng | Vị trí | Vai trò | Requirement chính | State machine |
+|---|---|---|---|---|---|
+| 3.1 | [[#3.1. pms_subscription\|`pms_subscription`]] | single database | Gói PMS **200 USD/năm** của provider. | PP-PMS-S01, PP-PMS-S02, A04 | [[sandbox/handoffs/handoffs-milestone-1/ho-m1-03-d04-data-model-erd-conventions/04-state-machines#SM-14 PMS subscription\|SM-14]] |
+| 3.2 | [[#3.2. pms_subscription_payment\|`pms_subscription_payment`]] | single database | Giao dịch PayPal Orders để trả phí gói PMS (tạo order, provider duyệt, capture). | PP-PMS-S01 | [[sandbox/handoffs/handoffs-milestone-1/ho-m1-03-d04-data-model-erd-conventions/04-state-machines#SM-15 PMS subscription payment\|SM-15]] |
+| 3.3 | [[#3.3. shared_room_publication\|`shared_room_publication`]] | single database | Trạng thái **publish phòng của PP lên PMS** (Forum D02: PP phải publish phòng). | PP-PMS-S02, BE-U09, Forum D02 §1b | [[sandbox/handoffs/handoffs-milestone-1/ho-m1-03-d04-data-model-erd-conventions/04-state-machines#SM-16 Shared room publication\|SM-16]] |
+| 3.4 | [[#3.4. pms_forwarded_booking\|`pms_forwarded_booking`]] | single database | Booking của khách **squad đối tác** cho phòng PP đã publish, do PMS chuyển tới. | PP-PMS-S02, BE-U09 | [[sandbox/handoffs/handoffs-milestone-1/ho-m1-03-d04-data-model-erd-conventions/04-state-machines#SM-17 PMS forwarded booking\|SM-17]] |
+| 3.5 | [[#3.5. partner_rating_snapshot\|`partner_rating_snapshot`]] | single database | Bản sao rating mà khách squad đối tác viết cho phòng PP đã chia sẻ; lễ tân xem trên trang hồ sơ khi gói còn hạn. | PP-PMS-S02, D03 R15 | - |
+
+Cột **Khóa**: `PK` khóa chính · `FK` khóa ngoại cùng database (nét liền) · `UK` unique · `SK` shard key · `RF` tham chiếu theo ID sang nơi khác (nét đứt, không có ràng buộc DB). Kiểu có `NULL` là cột cho phép rỗng; mọi cột khác `NOT NULL`. Chi tiết: [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d04-service-data-model/erd-per-service/01-legend-and-common-tables-field-guide|Legend field guide]].
+
+## 2. Sơ đồ
+
+Sơ đồ chính thức (Excalidraw):
+
+![[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d04-service-data-model/erd-per-service/05-pms-integration-service-erd-v02.excalidraw]]
+
+Bản đồ rút gọn để đọc nhanh quan hệ (nhãn cạnh = bản số phía cha : phía con; nét đứt = `RF`, không có ràng buộc DB):
+
+```mermaid
+flowchart TB
+    subgraph OWN["PMS Integration Service"]
+        n_sub["pms_subscription"]
+        n_pay["pms_subscription_payment"]
+        n_pub["shared_room_publication"]
+        n_fwd["pms_forwarded_booking"]
+        n_prs["partner_rating_snapshot"]
+    end
+    subgraph EXT0["Account Service - ref only"]
+        n_stub_pa["provider_account"]
+    end
+    subgraph EXT1["Catalogue Service - ref only"]
+        n_stub_rm["room_listing"]
+    end
+    subgraph EXT2["Booking Service - ref only"]
+        n_stub_rs["reservation"]
+    end
+    n_stub_pa -.->|"1 : 0..N"| n_sub
+    n_sub -->|"1 : 0..N"| n_pay
+    n_sub -->|"1 : 0..N"| n_pub
+    n_stub_rm -.->|"1 : 0..1"| n_pub
+    n_pub -->|"1 : 0..N"| n_fwd
+    n_stub_rs -.->|"1 : 0..1"| n_fwd
+    n_pub -->|"1 : 0..N"| n_prs
+    classDef tbl fill:#d6eaf8,stroke:#1F618D,color:#1a1a1a
+    classDef stub fill:#eaecee,stroke:#5D6D7E,color:#1a1a1a,stroke-dasharray: 5 5
+    classDef store fill:#fef9e7,stroke:#9A7D0A,color:#1a1a1a
+    class n_sub,n_pay,n_pub,n_fwd,n_prs tbl
+    class n_stub_pa,n_stub_rm,n_stub_rs stub
+    style OWN fill:#ffffff,stroke:#1F618D,color:#1a1a1a
+    style EXT0 fill:#f8f9f9,stroke:#5D6D7E,color:#1a1a1a
+    style EXT1 fill:#f8f9f9,stroke:#5D6D7E,color:#1a1a1a
+    style EXT2 fill:#f8f9f9,stroke:#5D6D7E,color:#1a1a1a
+```
+
+## 3. Giải thích từng bảng
+
+### 3.1. pms_subscription
+
+| Hạng mục | Nội dung |
+|---|---|
+| Vị trí | single database |
+| Mục đích | Gói PMS **200 USD/năm** của provider. Còn hạn mới được thao tác liên nền tảng (publish phòng, nhận booking squad đối tác). Khác Premium của khách. |
+| Requirement | PP-PMS-S01, PP-PMS-S02, A04 |
+| State machine | [[sandbox/handoffs/handoffs-milestone-1/ho-m1-03-d04-data-model-erd-conventions/04-state-machines#SM-14 PMS subscription\|SM-14]] |
+
+| Khóa | Cột | Kiểu | Mục đích | Requirement / ghi chú |
+|---|---|---|---|---|
+| PK | `subscription_id` | `UUID` | Khóa chính | - |
+| RF | `provider_id` | `UUID` | Provider mua gói | `RF` tới Account |
+| - | `status` | `ENUM(PENDING_PAYMENT, ACTIVE, EXPIRED, CANCELLED)` | Chờ thanh toán, còn hạn, hết hạn, đã hủy | SM-14 |
+| - | `annual_fee` | `NUMERIC(10,2)` | Phí năm (200.00) | PP-PMS-S01 |
+| - | `currency` | `CHAR(3)` | `USD` | PP-PMS-S01 |
+| - | `valid_from` | `DATE NULL` | Ngày bắt đầu hiệu lực | PP-PMS-S01 (hiển thị thời hạn) |
+| - | `valid_to` | `DATE NULL` | Ngày hết hạn | PP-PMS-S01 |
+| - | `created_at` | `TIMESTAMPTZ` | Thời điểm tạo | - |
+| - | `updated_at` | `TIMESTAMPTZ` | Thời điểm sửa | - |
+| - | `version` | `INT` | Optimistic lock | - |
+
+### 3.2. pms_subscription_payment
+
+| Hạng mục | Nội dung |
+|---|---|
+| Vị trí | single database |
+| Mục đích | Giao dịch PayPal Orders để trả phí gói PMS (tạo order, provider duyệt, capture). |
+| Requirement | PP-PMS-S01 |
+| State machine | [[sandbox/handoffs/handoffs-milestone-1/ho-m1-03-d04-data-model-erd-conventions/04-state-machines#SM-15 PMS subscription payment\|SM-15]] |
+
+| Khóa | Cột | Kiểu | Mục đích | Requirement / ghi chú |
+|---|---|---|---|---|
+| PK | `payment_id` | `UUID` | Khóa chính | - |
+| FK | `subscription_id` | `UUID` | Gói được thanh toán | FK |
+| UK | `paypal_order_id` | `VARCHAR(64)` | ID order PayPal | `UK` |
+| - | `capture_id` | `VARCHAR(64) NULL` | ID capture sau khi thu tiền | - |
+| UK | `idempotency_key` | `VARCHAR(80)` | Khóa chống gọi PayPal hai lần | `UK` |
+| - | `amount` | `NUMERIC(10,2)` | Số tiền | - |
+| - | `currency` | `CHAR(3)` | Tiền tệ | - |
+| - | `status` | `ENUM(CREATED, APPROVED, CAPTURED, FAILED, CANCELLED)` | Trạng thái order PayPal | SM-15 |
+| - | `failure_reason` | `VARCHAR(255) NULL` | Lý do lỗi | - |
+| - | `created_at` | `TIMESTAMPTZ` | Thời điểm tạo | - |
+| - | `captured_at` | `TIMESTAMPTZ NULL` | Thời điểm thu tiền | - |
+
+### 3.3. shared_room_publication
+
+| Hạng mục | Nội dung |
+|---|---|
+| Vị trí | single database |
+| Mục đích | Trạng thái **publish phòng của PP lên PMS** (Forum D02: PP phải publish phòng). Mỗi phòng chia sẻ một dòng; giữ snapshot và version đã gửi để chỉ gửi bản mới hơn. |
+| Requirement | PP-PMS-S02, BE-U09, Forum D02 §1b |
+| State machine | [[sandbox/handoffs/handoffs-milestone-1/ho-m1-03-d04-data-model-erd-conventions/04-state-machines#SM-16 Shared room publication\|SM-16]] |
+
+| Khóa | Cột | Kiểu | Mục đích | Requirement / ghi chú |
+|---|---|---|---|---|
+| PK | `publication_id` | `UUID` | Khóa chính | - |
+| RF,UK | `room_id` | `UUID` | Phòng được chia sẻ; `UK` → một phòng một publication | `RF` tới Catalogue |
+| FK | `subscription_id` | `UUID` | Gói cho phép publish | FK, PP-PMS-S02 |
+| UK | `pms_listing_id` | `VARCHAR(64) NULL` | ID PMS cấp cho phòng sau khi publish | `UK` |
+| - | `status` | `ENUM(PENDING_PUBLISH, PUBLISHED, PENDING_WITHDRAW, WITHDRAWN, FAILED)` | Chờ publish, đã publish, chờ gỡ, đã gỡ, lỗi | SM-16 |
+| - | `listing_snapshot` | `JSONB` | Dữ liệu phòng đã gửi PMS (kèm rating summary) | - |
+| - | `listing_version` | `BIGINT` | Version listing đã gửi; event có version cũ hơn bị bỏ | SM-16 T3 |
+| - | `published_at` | `TIMESTAMPTZ NULL` | Thời điểm PMS xác nhận publish | - |
+| - | `withdrawn_at` | `TIMESTAMPTZ NULL` | Thời điểm PMS xác nhận gỡ | - |
+
+### 3.4. pms_forwarded_booking
+
+| Hạng mục | Nội dung |
+|---|---|
+| Vị trí | single database |
+| Mục đích | Booking của khách **squad đối tác** cho phòng PP đã publish, do PMS chuyển tới. PMS Integration kiểm gói còn hạn rồi chuyển sang Booking và báo lại PMS khi lễ tân quyết định. |
+| Requirement | PP-PMS-S02, BE-U09 |
+| State machine | [[sandbox/handoffs/handoffs-milestone-1/ho-m1-03-d04-data-model-erd-conventions/04-state-machines#SM-17 PMS forwarded booking\|SM-17]] |
+
+| Khóa | Cột | Kiểu | Mục đích | Requirement / ghi chú |
+|---|---|---|---|---|
+| PK | `pms_booking_id` | `VARCHAR(64)` | ID booking do PMS cấp; khóa chính nên nhận trùng không tạo hai lần | - |
+| FK | `publication_id` | `UUID` | Phòng đã publish được đặt | FK |
+| RF,UK | `booking_id` | `UUID NULL` | Reservation tạo ở Booking; `NULL` trước khi chuyển | `RF` tới Booking |
+| - | `partner_squad_code` | `VARCHAR(20)` | Squad đối tác gửi booking | - |
+| - | `guest_snapshot` | `JSONB` | Thông tin khách theo trường hai squad đã thống nhất | PMS contract (S1-16) |
+| - | `check_in` | `DATE` | Ngày nhận phòng | - |
+| - | `check_out` | `DATE` | Ngày trả phòng | - |
+| - | `quantity` | `SMALLINT` | Số phòng | - |
+| - | `adults` | `SMALLINT` | Số người lớn | - |
+| - | `children` | `SMALLINT` | Số trẻ em | - |
+| - | `status` | `ENUM(RECEIVED, FORWARDED, CONFIRMED, CANCELLED, REJECTED)` | Đã nhận, đã chuyển, đã xác nhận, đã hủy, bị từ chối | SM-17 |
+| - | `received_at` | `TIMESTAMPTZ` | Thời điểm nhận | - |
+| - | `decided_at` | `TIMESTAMPTZ NULL` | Thời điểm lễ tân quyết định | - |
+
+### 3.5. partner_rating_snapshot
+
+| Hạng mục | Nội dung |
+|---|---|
+| Vị trí | single database |
+| Mục đích | Bản sao rating mà khách squad đối tác viết cho phòng PP đã chia sẻ; lễ tân xem trên trang hồ sơ khi gói còn hạn. |
+| Requirement | PP-PMS-S02, D03 R15 |
+| State machine | - |
+
+| Khóa | Cột | Kiểu | Mục đích | Requirement / ghi chú |
+|---|---|---|---|---|
+| PK | `snapshot_id` | `UUID` | Khóa chính | - |
+| FK | `publication_id` | `UUID` | Phòng đã chia sẻ | FK |
+| - | `partner_squad_code` | `VARCHAR(20)` | Squad đối tác | - |
+| - | `overall_average` | `NUMERIC(2,1) NULL` | Overall trung bình bên đối tác | - |
+| - | `review_count` | `INT` | Số review | - |
+| - | `as_of` | `TIMESTAMPTZ` | Thời điểm đối tác tính | - |
+| - | `received_at` | `TIMESTAMPTZ` | Thời điểm PP nhận | - |
+
+## 4. Quan hệ
+
+| # | Cha | Con | Bản số (cha : con) | Nét | Cột nối | Ý nghĩa |
+|---|---|---|---|---|---|---|
+| m1 | `provider_account` (stub) | `pms_subscription` | 1 : 0..N | Nét đứt (`RF`) | `provider_id` | Provider có nhiều gói theo thời gian (gia hạn = gói mới) |
+| m2 | `pms_subscription` | `pms_subscription_payment` | 1 : 0..N | Nét liền (FK) | `subscription_id` | Mỗi gói có các lần thanh toán |
+| m3 | `pms_subscription` | `shared_room_publication` | 1 : 0..N | Nét liền (FK) | `subscription_id` | Gói cho phép publish nhiều phòng |
+| m4 | `room_listing` (stub) | `shared_room_publication` | 1 : 0..1 | Nét đứt (`RF`) | `room_id` | Mỗi phòng tối đa một publication |
+| m5 | `shared_room_publication` | `pms_forwarded_booking` | 1 : 0..N | Nét liền (FK) | `publication_id` | Phòng đã publish nhận nhiều booking từ PMS |
+| m6 | `reservation` (stub) | `pms_forwarded_booking` | 1 : 0..1 | Nét đứt (`RF`) | `booking_id` | Mỗi reservation ứng tối đa một booking PMS |
+| m7 | `shared_room_publication` | `partner_rating_snapshot` | 1 : 0..N | Nét liền (FK) | `publication_id` | Phòng đã publish có nhiều bản sao rating đối tác |
+
+## 5. Stub và store ngoài database
+
+Stub là bảng xám "ref only": chỉ một dòng khóa của bảng thuộc service khác, nằm **ngoài** boundary. Service này không đọc/ghi bảng đó, chỉ giữ ID (cột `RF`).
+
+| Stub | Service sở hữu | Khóa | Cột `RF` trỏ tới |
+|---|---|---|---|
+| `provider_account` | Account Service | `provider_id` | `provider_id` ở `pms_subscription` |
+| `room_listing` | Catalogue Service | `room_id` | `room_id` ở `shared_room_publication` |
+| `reservation` | Booking Service | `booking_id` | `booking_id` ở `pms_forwarded_booking` |
+
+Không có store ngoài database.
+
+## 🔗 Liên kết kiến thức
+- [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d04-service-data-model/erd-per-service/05-pms-integration-service-erd-v02.excalidraw|PMS Integration Service ERD (Excalidraw)]]
+- [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d04-service-data-model/erd-per-service/00-index|ERD per Service]]
+- [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d04-service-data-model/02-data-model-walkthrough|D04 Walkthrough]]
+- [[sandbox/handoffs/handoffs-milestone-1/ho-m1-03-d04-data-model-erd-conventions/04-state-machines|State machines SM-01 → SM-18]]
+- [[sandbox/handoffs/handoffs-milestone-1/ho-m1-03-d04-data-model-erd-conventions/02-erd-design-conventions|ERD Design Conventions]]
+- [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d01-requirements-traceability/01-requirement-baseline|D01 Requirement Baseline]]

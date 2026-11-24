@@ -11,7 +11,7 @@ created: 2026-11-24
 > [!abstract] Tóm tắt
 > Data model Provider Portal **v0.1** theo database-per-service (BE-U03) cho 7 service của [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d03-service-decomposition/01-service-decomposition-walkthrough|D03]], vẽ bằng crow's foot trên Excalidraw: [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d04-service-data-model/01-provider-portal-erd-all-services-v02.excalidraw|Provider Portal ERD per Service]]. Mọi kiểu enum ghi `ENUM(...)` đủ giá trị và khớp API contract. Áp dụng các mẫu nâng cao: soft delete, archive table, chỉ lưu object key (URL lấy từ R2 khi đọc), outbox/inbox, directory cho shard, bảng tham chiếu nhân bản, local replica (CQRS), JSONB snapshot, optimistic lock. Quy ước và state machine ở [[sandbox/handoffs/handoffs-milestone-1/ho-m1-03-d04-data-model-erd-conventions/00-index|HO-M1-03]]. Trạng thái: **đề xuất, chờ team review và CP đồng ý ký hiệu**.
 
-**Điều hướng:** ⬆ [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d04-service-data-model/00-index|D04 Index]] · ← Prev [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d03-service-decomposition/01-service-decomposition-walkthrough|D03 Service Decomposition]] · [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/00-index|PLAN-M1-02]] · Next → [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d04-service-data-model/03-pending-decisions|D04 Pending Decisions]]
+**Điều hướng:** ⬆ [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d04-service-data-model/00-index|D04 Index]] · ← Prev [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d03-service-decomposition/01-service-decomposition-walkthrough|D03 Service Decomposition]] · [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/00-index|PLAN-M1-02]] · Next → [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d04-service-data-model/04-sharding-strategy-explained|Sharding Strategy Explained]]
 
 ## 📑 Mục lục
 
@@ -93,7 +93,7 @@ Mọi tham chiếu sang service khác là cột `RF` + nét đứt tới **stub*
 |---|---|---|---|
 | Soft delete (`deleted_at`) | `branch`, `room_image`, `provider_account` | Xóa mà vẫn giữ tham chiếu và lịch sử; khôi phục được | Mọi truy vấn phải lọc `deleted_at IS NULL`; unique index cần điều kiện |
 | Archive table | `archived_room_listing` | PP-ROOM-S04 bắt chuyển sang bảng riêng; truy vấn active không bao giờ đọc archive | Hai bảng cùng schema; chuyển phải trong một transaction |
-| Chỉ lưu object key | `logo_object_key`, `room_image.object_key`, `logo_object_key` ở Search/Event | DB nhỏ, ảnh tải thẳng từ R2 bằng URL có chữ ký 1 h; đổi CDN/bucket không phải sửa dữ liệu | URL phải sinh khi đọc; phụ thuộc R2 khi demo |
+| Chỉ lưu object key | `logo_object_key`, `room_image.object_key`, `logo_object_key` ở Search/Event | DB nhỏ, ảnh tải thẳng từ R2 bằng URL công khai không hết hạn (CP P1, 2026-11-24) nên CP cache được; đổi CDN/bucket không phải sửa dữ liệu | URL ghép khi đọc (base URL + key); phụ thuộc R2 khi demo |
 | Transactional outbox + idempotent consumer | Mọi service | Không mất event khi Kafka sập (D03 R13); xử lý message trùng đúng một lần | Thêm relay và bảng dọn dẹp |
 | Directory cho shard + Redis cache | `account_directory`, `booking_directory`, `room_directory`, `provider_shard_directory` | Route đúng shard khi chỉ có ID, không quét shard (PP-LOGIN-U03, PP-SEARCH-U01, BE-M07); email duy nhất toàn subsystem (G08) | Một bảng global nhỏ là điểm phụ thuộc chung |
 | Bảng tham chiếu nhân bản | `country`, `city` | FK nét liền trong từng shard | Đổi danh sách city phải ghi mọi shard |
@@ -108,15 +108,17 @@ Mọi tham chiếu sang service khác là cột `RF` + nét đứt tới **stub*
 | Nhóm | ID | Bảng / cột chính |
 |---|---|---|
 | Đăng ký | PP-REG-S01 → S04, M03, U01 → U03 | `provider_account` (đủ 7 trường form), `account_directory` (UK email/phone), `activation_token`, `sso_identity`, `password_hash NULL`, `shard_id` |
-| Đăng nhập | PP-LOGIN-S01, M01 → M04, U01 → U04 | `login_attempt` (một bộ đếm cho email + phone), `account_lock`, `refresh_token`, Redis revocation, Redis routing |
+| Đăng nhập | PP-LOGIN-S01, M01 → M04, U01 → U04 | Redis `login:fail:{providerId}` (một bộ đếm cho email + phone, cửa sổ trượt 60 s, Rationale R11), `login_attempt` (audit + dự phòng), `account_lock`, `refresh_token`, Redis revocation, Redis routing |
 | Hồ sơ | PP-PROFILE-S01, M01, U01, U02 | `provider_profile`, `logo_object_key`, `shard_migration` |
 | Phòng | PP-ROOM-S01 → S06, M01, M02 | `branch` + `city`, `room_listing`, `room_image`, `room_amenity` (`ENUM` 7 giá trị), `archived_room_listing`, `workflow_archive` |
-| Tìm kiếm | PP-SEARCH-S01 → S03, M01, M02, U01 | `*_search_doc` + `TSVECTOR`, `room_night_availability`, `rating_summary_snapshot`, `provider_shard_directory` |
-| Booking, tiền | PP-BOOK-S01, S02, U01, PP-MONEY-S01, M03, U01 | `reservation`, `reservation_guest`, `room_night_inventory`, `booking_quote`, `escrow_transaction`, `payment_operation`, `booking_directory` |
+| Tìm kiếm | PP-SEARCH-S01 → S03, M01 🎁, M02, U01 | `*_search_doc` + `TSVECTOR` (🎁 FTS), `room_night_availability`, `rating_summary_snapshot`, `provider_shard_directory` |
+| Booking, tiền | PP-BOOK-S01, S02, U01, PP-MONEY-S01, M03, U01 🎁 | `reservation`, `reservation_guest`, `room_night_inventory`, `booking_quote`, `escrow_transaction` 🎁, `payment_operation` 🎁, `booking_directory` |
 | Rating | PP-RATING-S01, M01, U01, U02 | `rating_request` (`correlation_id`, `retry_count`), `rating_stats_result`, `rating_subcategory_stat`, `predefined_option_stat`, `review_snapshot` |
 | Giảm giá | PP-DISCOUNT-S01, S02 | `discount_package`, `room_listing.discount_package_id`, `booking_quote.applied_discount` |
 | PMS | PP-PMS-S01, S02, BE-U09 | `pms_subscription`, `pms_subscription_payment`, `shared_room_publication`, `pms_forwarded_booking`, `partner_rating_snapshot` |
-| Sự kiện | PP-EVENT-S01, S02, U01, U02 | `event_favorite_schedule` (`due_at`, `notify_rule`), `event_suggestion` (UK `favorite_id`), `suggested_provider` |
+| Sự kiện | PP-EVENT-S01, S02, U01 🎁, U02 🎁 | `event_favorite_schedule` 🎁 (`due_at`, `notify_rule`), `event_suggestion` 🎁 (UK `favorite_id`), `suggested_provider` |
+
+🎁 = bonus theo [[assignment-requirements/clarifications/01-2026-11-24-bonus-feature-announcement|CL-01]]: team vẫn làm (AGENTS §3b). Giải thích từng trường của mọi bảng: [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d04-service-data-model/erd-per-service/00-index#📖 Field guide theo view|Field guide theo view]].
 
 Ghi chú cấp độ (AGENTS §3b.1): `payment_operation.operation_type` chỉ có `ESCROW_RELEASE`, `ESCROW_REFUND` vì escrow Ultimo **thay thế** payout hoàn trả của Medium; `reservation.payment_mode` vẫn giữ enum đủ 3 giá trị của contract để tương thích CP.
 
@@ -135,15 +137,7 @@ Ghi chú cấp độ (AGENTS §3b.1): `payment_operation.operation_type` chỉ c
 
 ## 8. Câu hỏi mở
 
-Chi tiết phương án, ưu nhược và chỗ bị ảnh hưởng của Q-D04-1 đến Q-D04-4: [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d04-service-data-model/03-pending-decisions|D04 Pending Decisions]].
-
-| # | Câu hỏi | Đề xuất |
-|---|---|---|
-| Q-D04-1 | CP có đồng ý stub + cột `RF` + `ENUM(...)` không (S1-14) | Gửi [[sandbox/handoffs/handoffs-milestone-1/ho-m1-03-d04-data-model-erd-conventions/02-erd-design-conventions\|ERD Conventions]] |
-| Q-D04-2 | Thời gian khóa tài khoản và chính sách khôi phục (PP-LOGIN-M02 bắt ghi lại) | Đề xuất 15 phút tự mở + reset mật khẩu |
-| Q-D04-3 | Khách hủy booking đã `CONFIRMED` sau khi escrow đã release | Đề xuất: release khi tới `check_in` thay vì ngay lúc duyệt, hoặc cấm hủy sau release - cần chốt với CP trong contract |
-| Q-D04-4 | Booking từ squad đối tác qua PMS thanh toán ở đâu (`payment_mode`) | Chờ PMS contract hai squad (S1-16) |
-| Q-D04-5 | `country_of_residence` dùng `RF` tới `country_shard_map` (global) - hay copy map vào mỗi shard | Giữ global, map rất nhỏ và đọc qua cache |
+Không ghi câu hỏi ở note này. Q-D04-1 → Q-D04-5: xem [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/04-closed-history|bảng tra mã gốc → PQ]]; phân tích D1 → D4: [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/05-d04-decision-analysis|Phân tích quyết định D04]].
 
 ## 🔗 Liên kết kiến thức
 - [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d04-service-data-model/01-provider-portal-erd-all-services-v02.excalidraw|Provider Portal ERD per Service]]

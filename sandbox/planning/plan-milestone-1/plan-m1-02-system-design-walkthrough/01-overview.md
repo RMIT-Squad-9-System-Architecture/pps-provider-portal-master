@@ -8,7 +8,7 @@ created: 2026-11-24
 # 🧭 PLAN-M1-02 - Lộ trình walkthrough thiết kế Provider Portal
 
 > [!abstract] Tóm tắt
-> Danh sách **17 hạng mục thiết kế** (D01 → D17) của Provider Portal ở cấp **Ultimo** (AGENTS §3b), xếp theo thứ tự phụ thuộc để team walkthrough lần lượt từng design. Mỗi hạng mục có một folder con riêng trong plan này để ghi thảo luận và quyết định; sản phẩm cuối chuyển sang `technical-documents/` và `design-rationales/`. Plan này là lớp **thiết kế** của các task đã có trong [[sandbox/planning/plan-milestone-1/plan-m1-01-sprint-1-2-task-breakdown/00-index|PLAN-M1-01]], không thay thế phân công ở đó.
+> Danh sách **18 hạng mục thiết kế** (D01 → D18; D18 PMS bổ sung 2026-11-24, placeholder) của Provider Portal ở cấp **Ultimo** (AGENTS §3b), xếp theo thứ tự phụ thuộc để team walkthrough lần lượt từng design. Mỗi hạng mục có một folder con riêng trong plan này để ghi thảo luận và quyết định; sản phẩm cuối chuyển sang `technical-documents/` và `design-rationales/`. Plan này là lớp **thiết kế** của các task đã có trong [[sandbox/planning/plan-milestone-1/plan-m1-01-sprint-1-2-task-breakdown/00-index|PLAN-M1-01]], không thay thế phân công ở đó.
 
 **Điều hướng:** [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/00-index|🏠 PLAN-M1-02]] · [[sandbox/status-tracking|Status Tracking]]
 
@@ -52,13 +52,17 @@ flowchart TB
     D05 & D06 & D07 --> D08["D08 BE container"]
     D07 --> D09["D09 FE architecture + container"]
     D08 --> D10["D10 BE comp. Reservation & Payment"]
-    D08 --> D11["D11 BE comp. Room Catalogue + PMS"]
+    D08 --> D11["D11 BE comp. PMS Integration"]
     D09 --> D12["D12 FE comp. business"]
     D12 --> D13["D13 FE comp. headless"]
     D10 & D11 --> D14["D14 Feature flow traces"]
     D08 & D09 --> D15["D15 Deployment view (M2)"]
     D04 & D08 --> D16["D16 Squad design + data model"]
     D14 & D16 --> D17["D17 Quality attribute justification"]
+    D04 & D06 --> D18["D18 PMS shared design"]
+    D18 --> D11
+    D18 --> D14
+    style D18 fill:#fdebd0,stroke:#e67e22,color:#1a1a1a
     style D01 fill:#1F618D,stroke:#154360,color:#ffffff
     style D03 fill:#1F618D,stroke:#154360,color:#ffffff
     style D08 fill:#7D3C98,stroke:#4A235A,color:#ffffff
@@ -83,13 +87,14 @@ Trạng thái dùng chung với [[sandbox/status-tracking|Status Tracking]]: ⚪
 | D08 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d08-backend-container/00-index\|Backend container diagram]] | Gộp D03 → D07 thành đúng 1 BE container; multi-instance; trace được luồng tính năng | ARCH-D01, ARCH-D05, ARCH-D06, M1-P02, BE-U01 → BE-U09 | D05, D06, D07 | S1-20, S2-09 | `technical-documents/c4/` | ⚪ Draft |
 | D09 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d09-frontend-container/00-index\|Frontend architecture & container diagram]] | Headless component; tầng UI / hook / service / state; FE chỉ gọi qua gateway; đúng 1 FE container | ARCH-D01, FE-U01, FE-U02, FE-L01 → FE-L05 | D07 | S1-21, S2-10 | `technical-documents/c4/`, `design-rationales/frontend-design-rationales/` | ⚪ Draft |
 | D10 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d10-be-component-reservation-payment/00-index\|BE component #1 - Reservation & Payment/Escrow]] | Component bên trong service; đường đi tới CP (partner) và payment gateway (hệ thống ngoài); check L1 | ARCH-D02, ARCH-D04, ARCH-D05, PP-BOOK-*, PP-MONEY-* | D08 | S2-05 | `technical-documents/c4/` | ⚪ Draft |
-| D11 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d11-be-component-room-catalogue-pms/00-index\|BE component #2 - Room Catalogue + PMS publish]] | Component quản lý phòng/ảnh/phân loại; publish phòng lên PMS qua Kafka; phục vụ search cho CP | ARCH-D02, ARCH-D04, ARCH-D05, PP-ROOM-*, PP-SEARCH-*, PP-PMS-*, BE-U09 | D08 | S2-06 | `technical-documents/c4/` | ⚪ Draft |
+| D11 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d11-be-component-room-catalogue-pms/00-index\|BE component #2 - PMS Integration]] | Component bên trong PMS Integration Service (chốt 2026-11-24, PQ-15: Catalogue không gọi hệ thống ngoài nên không đạt ARCH-D02): publish phòng lên PMS qua Kafka, nhận booking PMS chuyển về, gói PMS 200 USD/năm | ARCH-D02, ARCH-D04, ARCH-D05, PP-ROOM-*, PP-SEARCH-*, PP-PMS-*, BE-U09 | D08 | S2-06 | `technical-documents/c4/` | ⚪ Draft |
 | D12 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d12-fe-component-business/00-index\|FE component #1 - business component]] | Chọn component nghiệp vụ (đề xuất: duyệt booking); UI / hook / service / state bên trong | ARCH-D03, FE-U01, FE-L01 → FE-L05 | D09 | S2-07 | `technical-documents/c4/` | ⚪ Draft |
 | D13 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d13-fe-component-headless/00-index\|FE component #2 - headless component]] | Headless component của D12; tách behavior khỏi render; ≥ 2 phần tử UI chung + 2 component nghiệp vụ dùng headless | ARCH-D03, FE-U01, FE-U02 | D12 | S2-08 | `technical-documents/c4/` | ⚪ Draft |
 | D14 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d14-feature-flow-traces/00-index\|Feature flow traces]] | Chọn luồng tiêu biểu (đăng ký + kích hoạt, đăng nhập, tạo phòng → PMS, booking → duyệt → escrow, thống kê rating, thông báo sự kiện) và trace qua sơ đồ | M1-P02, rubric Presentation | D10, D11 | Chưa có task (đề xuất bổ sung) | `technical-documents/c4/` (sequence) | ⚪ Draft |
 | D15 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d15-deployment-view/00-index\|Deployment view (chuẩn bị M2)]] | Map container lên Máy 1 → 5; Docker; Kubernetes (điểm cộng) | DEP-U01 → DEP-U06, Forum D02 §4 | D08, D09 | S1-03 → S1-05 | `technical-documents/c4/`, `technical-documents/devops/` | ⚪ Draft |
 | D16 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d16-squad-design-data-model/00-index\|Squad system design + data model (CP + PP)]] | Gộp ERD và system design với team CP; một ký hiệu; ảnh lớn thì hyperlink | M1-D01, Forum D01 Q4 | D04, D08 | S1-14, S2-04 | `technical-documents/sdd/`, report | ⚪ Draft |
 | D17 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d17-quality-attribute-justification/00-index\|Quality attribute justification]] | 2 ưu điểm + 2 hạn chế cho mỗi: maintainability, extensibility, resilience, scalability, security, performance - ví dụ cụ thể từ D03 → D16 | M1-P03, rubric Functional Requirements (3) | D14, D16 | S2-12 → S2-18 | Report M1, `design-rationales/` | ⚪ Draft |
+| D18 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d18-pms-shared-design/00-index\|PMS shared design]] (bổ sung 2026-11-24, **placeholder**) | PMS lưu bản sao hay forward (Q3); ai host, mỗi team đóng góp gì; topic PP ↔ PMS ↔ squad đối tác; thanh toán booking từ squad đối tác (D04 Pending D3); bên trong PMS Integration Service thể hiện ở D11 hay D14. **Không** phải BE component thứ ba (ARCH-D02) | BE-U09, PP-PMS-S01, S02, INT-U01 → INT-U03, TW-S06, Forum D02 §1b | D04, D06 · PMS contract S1-16 | S1-16, S2-11 | PMS contract, `technical-documents/external-systems/`, rationale | ⚪ Draft |
 
 ## 4. Độ phủ deliverable Milestone 1
 
@@ -129,13 +134,7 @@ flowchart LR
 
 ## 6. Câu hỏi mở cần chốt trong walkthrough
 
-| # | Câu hỏi | Design | Hướng xử lý |
-|---|---|---|---|
-| Q1 | BE-M07 (shard Primary Resource) và BE-M08 (Redis cache) có còn hiệu lực khi đã chọn microservices? BE-U01 chỉ dẫn chiếu BE-M01 → BE-M06 | D05 | Theo AGENTS §3b.1 coi là **không bị thay thế** → vẫn thiết kế; PP SRS §3 nhắc "FTS trên shard liên quan". Đề xuất hỏi giảng viên |
-| Q2 | PP-ROOM-U02 nằm ở bảng Ultimo của booking, gần trùng PP-SEARCH-U02 | D01, D06 | Xử lý cùng PP-SEARCH-U02 (Kafka request/response cho search) theo ghi chú SRS |
-| Q3 | PMS lưu bản sao dữ liệu hay chỉ forward? (giảng viên không trả lời, Forum D02 §1b) | D06, D11 | Chốt trong PMS contract với squad partner (S1-16, S2-11) |
-| Q4 | Phân loại phòng: loại provider (Resort, Hotel...) vs loại phòng (Bunk, Single-Twin, Double); danh mục tiện nghi khác nhau giữa search và PP-ROOM-S06 | D04 | Thống nhất một danh mục chung với CP trong data model + API contract |
-| Q5 | Actor của Provider Portal: chỉ provider, hay tách provider owner / lễ tân theo branch? | D02, D04 | Đối chiếu PP SRS 2.1, 2.6 trong D01 |
+Không ghi câu hỏi ở note này. Mọi câu hỏi mở của PLAN-M1-02 nằm ở [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/00-index|📋 Pending Questions]] (Q1 → Q5 cũ: [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/04-closed-history|bảng tra mã gốc]]).
 
 ## 🔗 Liên kết kiến thức
 - [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/00-index|PLAN-M1-02 Index]]

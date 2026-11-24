@@ -60,7 +60,7 @@ Quy tắc chung cho mọi máy:
 flowchart LR
     SM17["SM-17 PMS forwarded booking"] -- "T2 tạo booking" --> SM08["SM-08 Reservation"]
     SM08 -- "giữ / xác nhận / nhả phòng" --> SM07["SM-07 Room night inventory"]
-    SM08 -- "duyệt / hủy" --> SM09["SM-09 Escrow"]
+    SM08 -- "hủy / ngày check-in" --> SM09["SM-09 Escrow"]
     SM09 -- "mỗi lần chuyển tiền" --> SM10["SM-10 Payment operation"]
     SM10 -- "kết quả" --> SM09
     SM10 -- "map" --> SM11["SM-11 Funds status gửi CP"]
@@ -90,7 +90,7 @@ flowchart LR
 | T2 | `[*]` | Đăng ký SSO Google xong form bổ sung | Subject chưa liên kết | `ACTIVE` | `password_hash = NULL`, `account_type = SSO`, tạo `sso_identity`; không gửi email (PP-REG-U02) | - |
 | T3 | `PENDING_ACTIVATION` | Bấm link kích hoạt | Token hash khớp, `used_at IS NULL`, chưa hết hạn | `ACTIVE` | `activation_token.used_at = now`, `activated_at = now` | - |
 | T4 | `PENDING_ACTIVATION` | Xin gửi lại link | Token cũ hết hạn | `PENDING_ACTIVATION` | Tạo token mới; token cũ giữ để audit | - |
-| T5 | `ACTIVE` | Lần login sai thứ 5 trong 60 s | Đếm `login_attempt` email + phone chung một bộ đếm | `LOCKED` | Tạo `account_lock` | [[#SM-02 Account lock\|SM-02]] T1 |
+| T5 | `ACTIVE` | Lần login sai thứ 5 trong 60 s | Bộ đếm Redis `login:fail:{providerId}` (cửa sổ trượt 60 s, email + phone chung) `>= 5`; Redis lỗi thì đếm `login_attempt` | `LOCKED` | Tạo `account_lock` | [[#SM-02 Account lock\|SM-02]] T1 |
 | T6 | `LOCKED` | Hết `locked_until` hoặc reset mật khẩu | - | `ACTIVE` | Đóng `account_lock` | [[#SM-02 Account lock\|SM-02]] T2/T3 |
 | T7 | `ACTIVE` | Provider đóng tài khoản (đề xuất, ngoài SRS) | Không còn booking `PENDING_APPROVAL`/`CONFIRMED` tương lai | `DEACTIVATED` | Soft delete `deleted_at = now`; thu hồi mọi `refresh_token` | [[#SM-03 Refresh token\|SM-03]] T3 |
 
@@ -102,9 +102,11 @@ Bản ghi `account_lock`: đang khóa khi `released_at IS NULL`. `release_type` 
 
 | # | Từ | Sự kiện | Guard | Đến | Hành động | Kích hoạt |
 |---|---|---|---|---|---|---|
-| T1 | `[*]` | Lần sai thứ 5 trong 60 s | `COUNT(login_attempt WHERE NOT succeeded AND attempted_at > now - 60 s) >= 5` | Đang khóa | `locked_until = now + 15 phút` (chính sách khôi phục đề xuất, cần team chốt) | [[#SM-01 Provider account status\|SM-01]] T5 |
+| T1 | `[*]` | Lần sai thứ 5 trong 60 s | `ZCARD login:fail:{providerId} >= 5` sau Lua script atomic (dự phòng khi Redis lỗi: `COUNT(login_attempt WHERE NOT succeeded AND attempted_at > now - 60 s) >= 5`) | Đang khóa | `locked_until = now + 15 phút` (chính sách khôi phục **đã chốt 2026-11-24**, [[design-rationales/architecture-design-rationales/03-data-model-per-service-rationale#2b. R12 - R14: quyết định chốt từ D04 Pending Decisions\|Rationale R12]]); sau commit `DEL login:fail:{providerId}` | [[#SM-01 Provider account status\|SM-01]] T5 |
 | T2 | Đang khóa | Login sau `locked_until` | `now >= locked_until` | Đã mở | `released_at = now`, `release_type = AUTO_EXPIRY` | [[#SM-01 Provider account status\|SM-01]] T6 |
 | T3 | Đang khóa | Reset mật khẩu qua email | Token reset hợp lệ | Đã mở | `release_type = PASSWORD_RESET` | [[#SM-01 Provider account status\|SM-01]] T6 |
+
+Bộ đếm (chốt 2026-11-24, [[design-rationales/architecture-design-rationales/03-data-model-per-service-rationale#2a. R11 - Bộ đếm login sai bằng Redis|D04 Rationale R11]]): mỗi lần sai chạy một Lua script trên Token Revocation Store (`ZREMRANGEBYSCORE` bỏ mốc cũ hơn 60 s → `ZADD` → `ZCARD` → `PEXPIRE 60 s`); login đúng thì `DEL` key. Hai request sai song song cùng thấy `>= 5` thì chỉ một request chuyển được `ACTIVE` → `LOCKED` (Q1), nên chỉ có một `account_lock`. Mọi lần thử vẫn ghi `login_attempt` để audit.
 
 Trong lúc khóa, login trả lỗi "account locked" khác với "sai thông tin" và khác "service không khả dụng" (PP-LOGIN-U06).
 
@@ -172,9 +174,11 @@ Không có cột `status`; "trạng thái" là cặp bộ đếm của từng (`
 | # | Từ | Sự kiện | Guard | Đến | Hành động | Kích hoạt |
 |---|---|---|---|---|---|---|
 | T1 | `[*]` | `rs.booking.create.request` (CP) hoặc `pp.pms.booking-forwarded` | Idempotent theo `order_id` / `pms_booking_id` (UK); quote còn hạn hoặc `captured_at <= expires_at`; `quantity <= adults + children`; còn phòng | `PENDING_APPROVAL` | Ghi `reservation`, `reservation_guest`, `booking_directory`; Redis `booking:{id}:shard`; phòng giữ **không hết hạn** | [[#SM-07 Room night inventory\|SM-07]] T1 · [[#SM-09 Escrow transaction\|SM-09]] T1 (nếu `ESCROW`) |
-| T2 | `PENDING_APPROVAL` | Lễ tân duyệt (PP FE qua Gateway) | Token của provider sở hữu `provider_id` (A13: lễ tân dùng tài khoản provider) | `CONFIRMED` | `decided_at = now`; outbox `rs.booking.outcome` `BOOKING_CONFIRMED`; nguồn PMS thì outbox `pp.booking.status-changed` | [[#SM-07 Room night inventory\|SM-07]] T2 · [[#SM-09 Escrow transaction\|SM-09]] T2 · [[#SM-17 PMS forwarded booking\|SM-17]] T3 |
+| T2 | `PENDING_APPROVAL` | Lễ tân duyệt (PP FE qua Gateway) | Token của provider sở hữu `provider_id` (A13: lễ tân dùng tài khoản provider) | `CONFIRMED` | `decided_at = now`; outbox `rs.booking.outcome` `BOOKING_CONFIRMED` (funds `NONE`, escrow **vẫn `HELD`** - [[design-rationales/architecture-design-rationales/03-data-model-per-service-rationale#R13 - Luật hủy booking dùng escrow\|R13]] phương án A); nguồn PMS thì outbox `pp.booking.status-changed` | [[#SM-07 Room night inventory\|SM-07]] T2 · [[#SM-17 PMS forwarded booking\|SM-17]] T3. Nếu `ESCROW` và hôm nay ≥ `check_in` (giờ branch): cùng transaction kích hoạt [[#SM-09 Escrow transaction\|SM-09]] T2 |
 | T3 | `PENDING_APPROVAL` | Lễ tân hủy hoặc `rs.booking.cancel.request` của khách | Khách: `order_id` + `customer_id` khớp, hôm nay < `check_in` | `CANCELLED` | `cancelled_by`, `cancellation_reason`; outbox `BOOKING_CANCELLED` | [[#SM-07 Room night inventory\|SM-07]] T3 · [[#SM-09 Escrow transaction\|SM-09]] T4 · [[#SM-17 PMS forwarded booking\|SM-17]] T4 |
-| T4 | `CONFIRMED` | Lễ tân hủy hoặc khách hủy trước `check_in` | như T3 | `CANCELLED` | như T3 | [[#SM-07 Room night inventory\|SM-07]] T4 · [[#SM-09 Escrow transaction\|SM-09]] T4 · [[#SM-17 PMS forwarded booking\|SM-17]] T4 |
+| T4 | `CONFIRMED` | Khách hủy trước `check_in`, hoặc lễ tân hủy | Khách: như T3 (hôm nay < `check_in`, escrow luôn còn `HELD` vì chưa tới ngày release). Lễ tân từ ngày `check_in` với `ESCROW`: escrow còn `HELD` / `FAILED` (PQ-37) - [[design-rationales/architecture-design-rationales/03-data-model-per-service-rationale#R13 - Luật hủy booking dùng escrow\|R13]] | `CANCELLED` | như T3 | [[#SM-07 Room night inventory\|SM-07]] T4 · [[#SM-09 Escrow transaction\|SM-09]] T4 · [[#SM-17 PMS forwarded booking\|SM-17]] T4 |
+| T6 | `CONFIRMED` | Khách hủy | Hôm nay ≥ `check_in` | `CONFIRMED` (không đổi) | Từ chối `422 CHECK_IN_REACHED` (lỗi đã có của PP-API-08); không nhả phòng | - |
+| T7 | `CONFIRMED` | Lễ tân hủy (PP FE) | PQ-37: `ESCROW` và escrow `RELEASE_PENDING` / `RELEASED` (đã tới ngày check-in) | `CONFIRMED` (không đổi) | PP FE khóa nút "Hủy"; BE trả lỗi nội bộ `FUNDS_RELEASED`; không nhả phòng, không tạo `payment_operation` | [[#SM-09 Escrow transaction\|SM-09]] T8 |
 | T5 | `CANCELLED` | Khách gửi lại yêu cầu hủy | Cùng khách | `CANCELLED` | Trả `Booking` đã lưu (idempotent, contract PP-API-08) | - |
 
 **Archive quy trình (PP-ROOM-M02)** là trục độc lập với `status`: thêm dòng `workflow_archive` = ẩn khỏi danh sách quy trình active; xóa dòng = khôi phục. Đề xuất chỉ cho archive khi `status` là `CONFIRMED` hoặc `CANCELLED` để booking chờ duyệt không bị ẩn. Archive **không** đổi `status`, không nhả phòng, khác hủy booking và khác archive phòng ([[#SM-05 Branch room image lifecycle|SM-05]] T2).
@@ -186,14 +190,30 @@ Không có cột `status`; "trạng thái" là cặp bộ đếm của từng (`
 | # | Từ | Sự kiện | Guard | Đến | Hành động | Kích hoạt |
 |---|---|---|---|---|---|---|
 | T1 | `[*]` | [[#SM-08 Reservation status\|SM-08]] T1 | `payment_status = CAPTURED_HELD`, số tiền = quote `total` | `HELD` | Lưu `capture_reference` | - |
-| T2 | `HELD` | [[#SM-08 Reservation status\|SM-08]] T2 | - | `RELEASE_PENDING` | Tạo `payment_operation` `ESCROW_RELEASE` | [[#SM-10 Payment operation\|SM-10]] T1 |
+| T2 | `HELD` | Job release chạy đầu ngày `check_in` theo giờ branch (shard `vn` / `th`, đều UTC+7), hoặc [[#SM-08 Reservation status\|SM-08]] T2 khi lễ tân duyệt vào/sau ngày đó | Booking `CONFIRMED`; hôm nay ≥ `check_in` | `RELEASE_PENDING` | Tạo `payment_operation` `ESCROW_RELEASE` (khóa idempotent nên job chạy lại không release hai lần) | [[#SM-10 Payment operation\|SM-10]] T1 |
 | T3 | `RELEASE_PENDING` | [[#SM-10 Payment operation\|SM-10]] `SUCCEEDED` | - | `RELEASED` | `settled_at = now` | [[#SM-11 Funds status gửi CP\|SM-11]] |
-| T4 | `HELD` hoặc `RELEASE_PENDING` (đã release thì không) | [[#SM-08 Reservation status\|SM-08]] T3/T4 | Chưa `RELEASED` | `REFUND_PENDING` | Tạo `payment_operation` `ESCROW_REFUND` | [[#SM-10 Payment operation\|SM-10]] T1 |
+| T4 | `HELD` (SM-08 T3/T4) hoặc `FAILED` sau lần release lỗi (lễ tân hủy từ ngày check-in, PQ-37) | [[#SM-08 Reservation status\|SM-08]] T3/T4 | Tiền còn đang giữ: chưa `RELEASED`, không có release đang chạy | `REFUND_PENDING` | Tạo `payment_operation` `ESCROW_REFUND` | [[#SM-10 Payment operation\|SM-10]] T1 |
 | T5 | `REFUND_PENDING` | [[#SM-10 Payment operation\|SM-10]] `SUCCEEDED` | - | `REFUNDED` | `settled_at = now` | [[#SM-11 Funds status gửi CP\|SM-11]] |
 | T6 | `*_PENDING` | [[#SM-10 Payment operation\|SM-10]] `FAILED` | - | `FAILED` | Booking vẫn giữ `status` của nó; lễ tân thấy nút "Thử lại" | [[#SM-11 Funds status gửi CP\|SM-11]] |
 | T7 | `FAILED` | Lễ tân thử lại | - | `RELEASE_PENDING` / `REFUND_PENDING` | Tạo `payment_operation` **mới** (Q4) | [[#SM-10 Payment operation\|SM-10]] T1 |
+| T8 | `RELEASED` hoặc `RELEASE_PENDING` | [[#SM-08 Reservation status\|SM-08]] T7 (lễ tân hủy bị từ chối, PQ-37) | - | Không đổi | Không gọi PayPal; trả lỗi cho PP FE | - |
 
-Trường hợp đã `RELEASED` rồi khách hủy: tiền đã sang provider; đề xuất chặn khách hủy sau khi được duyệt nếu đã release, hoặc ghi rõ trong contract (câu hỏi mở cho CP, xem [[sandbox/handoffs/handoffs-milestone-1/ho-m1-03-d04-data-model-erd-conventions/01-d04-data-model-handoff#Việc tiếp theo|Handoff - việc tiếp theo]]).
+**Đã chốt 2026-11-24 ([[design-rationales/architecture-design-rationales/03-data-model-per-service-rationale#R13 - Luật hủy booking dùng escrow|Rationale R13]], phương án A theo CP C4, thay phương án B):** lễ tân duyệt thì tiền **vẫn giữ**; job release vào đầu ngày `check_in` (giờ branch), hoặc release ngay khi duyệt vào/sau ngày đó. Khách hủy trước check-in luôn được refund; từ check-in khách nhận `CHECK_IN_REACHED` như contract hiện có, nên **không thêm lỗi mới** cho CP. `RELEASED` là trạng thái cuối. Luật lễ tân hủy từ ngày check-in: chốt ở PQ-37 (CP P3) - tiền còn giữ thì refund, đã release thì PP FE khóa nút hủy.
+
+```mermaid
+stateDiagram-v2
+    [*] --> HELD: CP capture, booking PENDING_APPROVAL
+    HELD --> RELEASE_PENDING: Đầu ngày check-in, booking CONFIRMED
+    RELEASE_PENDING --> RELEASED: PayPal thành công
+    RELEASE_PENDING --> FAILED: PayPal lỗi
+    FAILED --> RELEASE_PENDING: Lễ tân thử lại
+    HELD --> REFUND_PENDING: Hủy trước ngày check-in
+    FAILED --> REFUND_PENDING: Lễ tân hủy khi release lỗi (PQ-37)
+    REFUND_PENDING --> REFUNDED
+    REFUND_PENDING --> FAILED: Refund lỗi
+    RELEASED --> [*]: Tiền đã về provider
+    REFUNDED --> [*]
+```
 
 ## SM-10 Payment operation
 
@@ -201,11 +221,14 @@ Trường hợp đã `RELEASED` rồi khách hủy: tiền đã sang provider; �
 
 | # | Từ | Sự kiện | Guard | Đến | Hành động | Kích hoạt |
 |---|---|---|---|---|---|---|
-| T1 | `[*]` | [[#SM-09 Escrow transaction\|SM-09]] T2/T4/T7 | - | `REQUESTED` | `idempotency_key = {bookingId}-{type}-{attempt}` (UK); ghi cùng transaction quyết định của lễ tân | Sau commit: gọi PayPal với header `PayPal-Request-Id` |
+| T1 | `[*]` | [[#SM-09 Escrow transaction\|SM-09]] T2/T4/T7 | - | `REQUESTED` | `idempotency_key = {bookingId}-{type}-{attempt}` (UK); ghi cùng transaction với quyết định của lễ tân hoặc của job release ngày check-in | Sau commit: gọi PayPal với header `PayPal-Request-Id` |
 | T2 | `REQUESTED` | PayPal trả thành công | - | `SUCCEEDED` | `gateway_reference`, `completed_at`; outbox `FUNDS_UPDATED` | [[#SM-09 Escrow transaction\|SM-09]] T3/T5 |
 | T3 | `REQUESTED` | PayPal trả lỗi nghiệp vụ | - | `FAILED` | `failure_reason` (PP-MONEY-M03) | [[#SM-09 Escrow transaction\|SM-09]] T6 |
 | T4 | `REQUESTED` | Timeout / mất kết nối | - | `UNKNOWN` | `attempt_count += 1` | Job đối soát mỗi phút |
 | T5 | `UNKNOWN` | Job gọi lại cùng khóa hoặc tra PayPal | - | `SUCCEEDED` / `FAILED` | như T2/T3 | như T2/T3 |
+| T6 | `REQUESTED` | Circuit breaker `paypal` đang `OPEN` (fail fast) | - | `REQUESTED` (chưa gửi) | Không gọi PayPal; booking và escrow giữ trạng thái `*_PENDING` | Job đối soát gửi lại cùng `idempotency_key` khi breaker `HALF_OPEN` / `CLOSED` ([[design-rationales/architecture-design-rationales/03-data-model-per-service-rationale#R13a - Circuit breaker cho lời gọi PayPal (release / refund)\|R13a]]) |
+
+Lỗi nghiệp vụ `4xx` của PayPal đi T3 và **không** tính vào breaker; timeout / IO / `5xx` / `429` mới tính (tránh ngắt mạch oan - [[knowledge/w8/04-circuit-breaker/03-pros-and-cons|W8 Circuit Breaker Pros & Cons]]).
 
 ## SM-11 Funds status gửi CP
 
@@ -214,8 +237,8 @@ Không lưu thành cột riêng; Booking tính khi tạo `BookingOutcome` (`Fund
 | Trạng thái nội bộ | `funds.movement` | `funds.status` |
 |---|---|---|
 | Không có `escrow_transaction` (mode `SIMULATED`) | `NONE` | `NOT_APPLICABLE` |
-| `HELD` (chưa quyết định) | `NONE` | `NOT_APPLICABLE` |
-| Operation `REQUESTED` hoặc `UNKNOWN` | `ESCROW_RELEASE` / `ESCROW_REFUND` | `PENDING` |
+| `HELD` (chờ duyệt, hoặc đã duyệt nhưng chưa tới ngày check-in) | `NONE` | `NOT_APPLICABLE` |
+| Operation `REQUESTED` hoặc `UNKNOWN` | `ESCROW_RELEASE` (gửi bằng outcome `FUNDS_UPDATED` vào ngày check-in) / `ESCROW_REFUND` (theo outcome hủy) | `PENDING` |
 | Operation `SUCCEEDED` | như trên | `SUCCEEDED` |
 | Operation `FAILED` | như trên | `FAILED` + `failureReason` |
 

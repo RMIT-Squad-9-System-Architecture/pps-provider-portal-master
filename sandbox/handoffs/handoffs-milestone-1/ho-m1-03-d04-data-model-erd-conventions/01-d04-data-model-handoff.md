@@ -32,20 +32,23 @@ created: 2026-11-24
 
 ## Gửi team CP
 
-| # | Nội dung cần CP xác nhận | Vì sao |
-|---|---|---|
-| 1 | Ký hiệu crow's foot + nét đứt cho reference by ID + **stub** cho bảng của service khác | Forum D01 Q1, Q3; CP K39 đã chọn crow's foot + nét đứt, stub là phần PP thêm: đặt ngoài boundary, trong khung mang tên service sở hữu |
-| 2 | Cột khóa `PK FK UK SK RF` và cách ghi kiểu `ENUM(...)` đủ giá trị | Hai team cùng một data model (Forum D01 Q1) |
-| 3 | Tên enum giữ đúng `01-shared-types.md` | Tránh lệch giữa ERD và contract |
-| 4 | CP vẽ bằng draw.io (K39) còn PP vẽ Excalidraw: chấp nhận khác công cụ nhưng **giống ký hiệu**, hoặc thống nhất một công cụ cho bản gộp D16 | Bản gộp phải đọc như một sơ đồ |
+**CP đã trả lời 2026-11-24** (note `06-pp-design-alignment` của CP vault, ghi lại ở [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/06-cp-alignment-2026-11-24\|CP Alignment]]): CP nhận toàn bộ mục 1 → 3 (K45), cả squad dùng Excalidraw (K46), luật hủy escrow theo phương án A (C4) thay cho mục 5 cũ.
+
+| # | Nội dung cần CP xác nhận | Vì sao | CP trả lời |
+|---|---|---|---|
+| 1 | Ký hiệu crow's foot + nét đứt cho reference by ID + **stub** cho bảng của service khác | Forum D01 Q1, Q3; CP K39 đã chọn crow's foot + nét đứt, stub là phần PP thêm: đặt ngoài boundary, trong khung mang tên service sở hữu | ✅ C1 (K45); stub dùng tên bảng thật của team sở hữu (C2) |
+| 2 | Cột khóa `PK FK UK SK RF` và cách ghi kiểu `ENUM(...)` đủ giá trị | Hai team cùng một data model (Forum D01 Q1) | ✅ C1 |
+| 3 | Tên enum giữ đúng `01-shared-types.md` | Tránh lệch giữa ERD và contract | ✅ C1 |
+| 4 | Công cụ vẽ (CP draw.io, PP Excalidraw) | Bản gộp phải đọc như một sơ đồ | ✅ C3 (K46): **cả squad dùng Excalidraw**; Dat (CP T05) ghép bản gộp, Bach review, S2-04 gắn cùng PR (Rationale R14 đã sửa) |
+| 5 | ~~Luật hủy escrow phương án B, lỗi `409 CANCELLATION_NOT_ALLOWED`~~ | CP gửi `rs.booking.cancel.request` | ✅ C4: **phương án A** - escrow release vào ngày check-in; không cần lỗi mới (khách hủy từ check-in đã có `CHECK_IN_REACHED`). PP đổi R13 và SM-08/09/11 cùng ngày; luật lễ tân hủy sau release là việc của PP (P3 → PQ-37) |
 
 ## Việc tiếp theo
 
 | # | Việc | Owner |
 |---|---|---|
 | 1 | Team PP review ERD theo cụm: A (Account) - S1-17, B (Catalogue, Search, PMS Integration) - S1-18, C (Booking, Rating, Event) - S1-19 | Theo phân công PLAN-M1-01 (#21, #22, #23) |
-| 2 | Gửi [[sandbox/handoffs/handoffs-milestone-1/ho-m1-03-d04-data-model-erd-conventions/02-erd-design-conventions\|ERD Conventions]] cho CP, ghi bằng chứng đồng ý (biên bản / issue) | S1-14 (#18) |
-| 3 | Chốt các câu hỏi mở trong [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d04-service-data-model/02-data-model-walkthrough#8. Câu hỏi mở\|D04 §8]] (khóa 15 phút, khách hủy sau khi đã release escrow, PMS payment...); chi tiết tại [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d04-service-data-model/03-pending-decisions\|D04 Pending Decisions]] | Team PP + CP |
+| 2 | ✅ CP đã đồng ý [[sandbox/handoffs/handoffs-milestone-1/ho-m1-03-d04-data-model-erd-conventions/02-erd-design-conventions\|ERD Conventions]] (CP K45, PR #79 của CP vault). Còn: dán link bằng chứng vào issue S1-14 rồi đóng | S1-14 (#18) |
+| 3 | Câu hỏi mở trong [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d04-service-data-model/02-data-model-walkthrough#8. Câu hỏi mở\|D04 §8]]: ✅ khóa 15 phút, ✅ hủy sau release escrow (phương án A theo CP C4 - release ngày check-in, thay phương án B; circuit breaker PayPal giữ nguyên), ✅ công cụ vẽ - chốt 2026-11-24; ✅ thanh toán booking PMS (D3 → `PARTNER_COLLECTED`, PQ-13). Chi tiết: [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/05-d04-decision-analysis\|D04 Pending Decisions]] | Người dùng; CP cho mục 5 ở trên |
 | 4 | D05: số shard, engine, index, TTL Redis dựa trên ERD này | S1-06 |
 | 5 | Cập nhật cột Entity trong [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d01-requirements-traceability/03-traceability-matrix\|D01 Traceability]] theo tên bảng mới | S1-22 |
 | 6 | Sau khi duyệt: chuyển ERD sang `technical-documents/sdd/`, xuất ảnh cho report (S2-17) và gộp với CP (D16, S2-04) | Team PP |
