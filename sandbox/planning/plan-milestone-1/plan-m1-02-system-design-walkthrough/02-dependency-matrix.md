@@ -142,7 +142,7 @@ Phát hiện khi rà soát ngày 2026-11-24. Đây là **đề xuất sửa**; c
 | F05 | Overview §3 dòng D04, D16 | Không thể hiện phụ thuộc vào team CP (ký hiệu ERD, enum tiện nghi, data model CP) | Ghi "team CP" vào cột Phụ thuộc hoặc Câu hỏi chính của D04, D16 | Trung bình | ⏳ Chưa áp dụng |
 | F06 | Overview §3 dòng D02 | G02 yêu cầu chốt tên hệ thống ngoài nhưng câu hỏi chính của D02 chưa nêu rõ | Thêm "chốt tên email service, SSO provider, payment sandbox (G02)" | Trung bình | ⏳ Chưa áp dụng ở Overview; nội dung G02 đã có đề xuất trong D02 (C3 → C5) |
 | F07 | Overview §3 dòng D03 | Câu hỏi chính chưa nhắc G03, G04, G05 dù đây là câu hỏi lõi của D03 | Thêm G03, G04, G05 vào cột Câu hỏi chính | Trung bình | ⏳ Chưa áp dụng ở Overview; D03 R1 → R4 đã xử lý |
-| F08 | DoD các task design trong PLAN-M1-01 | G10: chưa có bước "cập nhật ma trận D01" | Thêm checkbox "Đã cập nhật D01 traceability matrix" vào DoD mỗi task S1-06 → S2-18 liên quan | Trung bình | 🟡 PQ-30 phương án E: backlog đã thêm, issue #75 → #80 chưa; chờ Bách xác nhận |
+| F08 | DoD các task design trong PLAN-M1-01 | G10: chưa có bước "cập nhật ma trận D01" | Thêm checkbox "Đã cập nhật D01 traceability matrix" vào DoD mỗi task S1-06 → S2-18 liên quan | Trung bình | 🟡 PQ-30 (một người tổng hợp ma trận D01): backlog đã thêm, issue #75 → #80 chưa; chờ Bách xác nhận |
 | F09 | Folder D02 → D17 | Mọi folder chỉ có `00-index.md` rỗng; chưa có note đầu vào (bước 1 quy trình Overview §5) | Khi bắt đầu mỗi design, tạo note đầu vào liệt kê đúng các mục ở cột "Đầu vào từ D01" và "Đầu vào ngoài" của bảng §3 | Thấp | 🟡 Một phần: D02, D03, D04 đã có note walkthrough; D05 → D17 vẫn rỗng |
 
 ## 6. Đường găng và việc đang chặn
@@ -157,7 +157,7 @@ Phát hiện khi rà soát ngày 2026-11-24. Đây là **đề xuất sửa**; c
 | Ký hiệu ERD + enum với CP | D04, D16 | ✅ CP nhận toàn bộ ký hiệu HO-M1-03 (K45) và cả squad dùng Excalidraw (K46), 2026-11-24 | S1-14, S1-15 |
 | Danh sách city, sub-region squad đối tác | D04, D05, D11 | ✅ CP duyệt 12 `cityCode` (K50); `country_shard_map` không cần dùng chung (PQ-10); Squad 10 ở Hàn Quốc, Nhật Bản (K44, PQ-36) | S1-02, S1-14 |
 | CP + Squad 10 chưa xác nhận đề xuất PMS | D18, D06, D11 | Gửi CP (PQ-42); design đi tiếp theo đề xuất, dùng mock nếu trễ | [[design-rationales/integration-design-rationales/02-pms-shared-design-rationale\|PMS Shared Design Rationale]] |
-| Schema chưa theo kịp PQ-13, PQ-23 | D04, D05, D10 | PQ-43 | S1-19, PQ-38 |
+| Schema theo PQ-13, PQ-23 | D04, D05, D10 | ✅ Chốt ở PQ-43 (R15); tài liệu chữ đã sửa, hình ERD sửa ở PQ-38 | S1-19, PQ-38 |
 
 ## 🔗 Liên kết kiến thức
 - [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/00-index|PLAN-M1-02 Index]]

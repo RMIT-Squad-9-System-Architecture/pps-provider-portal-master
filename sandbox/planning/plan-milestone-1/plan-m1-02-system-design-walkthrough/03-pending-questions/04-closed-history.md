@@ -8,7 +8,7 @@ created: 2026-11-24
 # 🗃️ Đã chốt - lịch sử
 
 > [!abstract] Tóm tắt
-> Mọi câu hỏi và quyết định đã chốt (56 mục tính đến 2026-11-25), kèm nguồn chốt. Ngày 2026-11-24 người dùng yêu cầu **chốt mọi mục đã có giả định / đề xuất**, nên các mục PQ-14 → PQ-26 (trừ PQ-16, PQ-22), PQ-37 và giả định của 4 câu hỏi thầy chuyển sang đây. Cột "Mã gốc" giữ mã cũ (Q-NN, Dn, On, Gnn, Cn, Pn) để tra từ tài liệu cũ.
+> Mọi câu hỏi và quyết định đã chốt (58 mục tính đến 2026-11-25), kèm nguồn chốt. Ngày 2026-11-24 người dùng yêu cầu **chốt mọi mục đã có giả định / đề xuất**, nên các mục PQ-14 → PQ-26 (trừ PQ-16, PQ-22), PQ-37 và giả định của 4 câu hỏi thầy chuyển sang đây. Cột "Mã gốc" giữ mã cũ (Q-NN, Dn, On, Gnn, Cn, Pn) để tra từ tài liệu cũ.
 
 **Điều hướng:** ⬆ [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/00-index|Pending Questions]] · ← Prev [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/03-cp-team|Team CP]] · Next → [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/05-d04-decision-analysis|Phân tích D04]]
 
@@ -72,6 +72,8 @@ created: 2026-11-24
 | PQ-35 · D18 P7 | PMS Integration ở D11 hay D14 | D11 (theo PQ-15); D14 chỉ vẽ luồng chạy | Tran Dinh Hai 2026-11-25 (Stand-up 24/11 #5) |
 | PQ-36 · D18 P8 | Squad 10 ở nước nào, `cityCode` | Hàn Quốc, Nhật Bản (CP K44). `cityCode` `^[A-Z]{2}-[A-Z]{3}$`, luôn kèm `name`, `countryCode`, `timeZone` ([[design-rationales/integration-design-rationales/02-pms-shared-design-rationale\|Rationale PM12]]) | Tran Dinh Hai 2026-11-25 (Stand-up 24/11 #5); **PP chốt đề xuất, chờ CP + Squad 10** (PQ-42) |
 | PQ-39 · CP O3, P3 | Báo CP kết quả PQ-13, PQ-37 | CP đã ghi cả hai trên `main` (note `06-pp-design-alignment` §4, §7; K48). Phần đưa `PARTNER_COLLECTED` vào PMS contract thuộc S1-16, D18 | Tran Dinh Hai 2026-11-25 (Stand-up 24/11 #5) |
+| PQ-43 · PQ-13, PQ-23 | Schema theo kịp `PARTNER_COLLECTED` và room directory | (a) `payment_gateway = NONE`, `payment_reference` và `payment_status` `NULL` khi `PARTNER_COLLECTED`, có CHECK; `pms_forwarded_booking` thêm `total_amount`, `currency`. (b) Booking global thêm `room_directory_replica` nạp từ `pp.catalogue.listing-changed` ([[design-rationales/architecture-design-rationales/03-data-model-per-service-rationale#2b. R12 - R14: quyết định chốt từ D04 Pending Decisions\|Rationale R15]]). Hình ERD sửa ở PQ-38, Bách review | Tran Dinh Hai 2026-11-25 (ủy quyền chọn phương án tối ưu) |
+| PQ-11 (phía CP) · CP C10 | CP chọn SSO provider nào | Đóng phía PP: hai portal dùng OAuth client riêng nên CP chọn gì cũng không đổi PP (PP giữ Google). CP nghiêng về Google, chốt ở kickoff 25/11 | Tran Dinh Hai 2026-11-25 (ủy quyền chọn phương án tối ưu) |
 
 ## 🔗 Liên kết kiến thức
 - [[design-rationales/architecture-design-rationales/02-system-context-and-service-decomposition-rationale|System Context and Service Decomposition Rationale]]

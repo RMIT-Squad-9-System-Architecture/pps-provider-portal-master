@@ -5,21 +5,61 @@ aliases: [Pending Questions - CP Team, Việc của team CP, Chốt cùng team C
 status: Active
 created: 2026-11-24
 ---
-# 🟩 Team CP (việc PP đang chờ CP làm)
+# 🟩 Team CP (không còn câu hỏi, 3 việc chờ làm)
 
 > [!abstract] Tóm tắt
-> Những gì CP phải làm hoặc tự chốt mà PP cần kết quả. Không chặn design của PP: PP đã có giả định cho từng mục. Phản hồi đầy đủ của CP ngày 2026-11-24 ở [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/06-cp-alignment-2026-11-24|CP Alignment]].
+> **PP không còn câu hỏi nào phải quyết ở nhóm này** (Tran Dinh Hai chốt 2026-11-25). Ba mục dưới đây chỉ còn **việc chờ CP làm**; PP đã quyết cách xử lý nên không chặn design. Giữ ở đây tới khi CP làm xong để không quên. Phản hồi đầy đủ của CP ngày 2026-11-24 ở [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/06-cp-alignment-2026-11-24|CP Alignment]].
 
 **Điều hướng:** ⬆ [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/00-index|Pending Questions]] · ← Prev [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/02-pp-team|Team PP]] · Next → [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/04-closed-history|Đã chốt]]
 
-## 1. Danh sách
+## 1. Tóm tắt
 
-| PQ    | Mã gốc                | CP cần làm                                                                                                                                               | Giả định PP đang dùng                                                                                                                                                                                                                               | Ảnh hưởng PP                      |
-| ----- | --------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------- |
-| PQ-09 | CP P4 · X1 → X11 · N3 | Khi thiết kế hai bên ổn định, đưa draft 0.2.1 của PP + X1 → X11 vào **PR #3** (`feature/contract-1.0.0`); nhận bỏ kiểu `Origin` khỏi contract squad (X9). **Cập nhật 2026-11-25: CP ghi X1 → X11 đã vào nhánh PR #3, chưa thấy merge vào `main`**; từ nay mọi thay đổi contract đi qua PR #3 (đề nghị của CP) | PP **không commit** 0.2.1 riêng; nội dung đã khớp X1 → X11 ([[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/06-cp-alignment-2026-11-24#4. Bản nháp sửa contract của CP (X1 → X11)\|CP Alignment §4]]) | S1-15, S1-16, D06, D11            |
-| PQ-40 | CP C2                 | Gửi tên bảng thật của CP để PP đổi stub `customer`, `order`, `review`, `event_favorite`                                                                  | `review` đã khớp; các stub khác giữ tên hiện tại                                                                                                                                                                                                    | ERD D04, bản gộp D16 (S2-04)      |
-| PQ-41 | CP O3 (chiều ngược)   | Chốt khách của CP đặt phòng Squad 10 qua PMS thì thanh toán ở đâu                                                                                        | Đối xứng PQ-13: squad sở hữu phòng không thu tiền, bên bán (CP) tự thu                                                                                                                                                                              | PMS contract (S1-16)              |
-| PQ-11 | D02 §4 · CP C10       | Chọn SSO provider ở kickoff identity-service                                                                                                             | PP dùng Google (✅ đã chốt phía PP); CP không bắt buộc giống                                                                                                                                                                                         | D07 nếu dùng chung client library |
+| PQ | Câu hỏi | PP đã quyết | Còn chờ | Trạng thái |
+|---|---|---|---|---|
+| PQ-09 | Xử lý PR #3 của API contract thế nào? | **Yêu cầu CP sửa 3 chỗ rồi mới merge**; câu về rating hỏi riêng, không chặn merge | Hải đăng comment (26/11) → CP sửa và merge | ✅ PP chốt · ⏳ chờ CP |
+| PQ-40 | Tên bảng thật của CP để thay bảng stub trong ERD của PP? | **Giữ tên stub hiện tại, đổi một lần** khi ghép data model cả squad | CP gửi tên bảng (T02, T09, T15, hạn 28/11) | ✅ PP chốt · ⏳ chờ CP |
+| PQ-41 | Khách của CP đặt phòng Squad 10 qua PMS thì ai thu tiền? | **Đề xuất CP thu và hoàn tiền** | CP chốt trong kế hoạch PMS (T64, 26/11) | ✅ PP đề xuất · ⏳ chờ CP |
+
+PQ-11 (CP chọn SSO provider nào) đã đóng: hai portal dùng OAuth client riêng nên CP chọn gì cũng không ảnh hưởng PP ([[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/04-closed-history|Đã chốt]]).
+
+## 2. Chi tiết từng mục
+
+### PQ-09 - PR #3 của API contract
+
+| Hạng mục | Nội dung |
+|---|---|
+| Bối cảnh | Mọi thay đổi contract đi qua PR #3 (`feature/contract-1.0.0`). X1 → X11 là 11 điểm sửa hai team thống nhất tối 24/11 ([[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/06-cp-alignment-2026-11-24#4. Bản nháp sửa contract của CP (X1 → X11)\|CP Alignment §4]]) |
+| Đã kiểm tra | Hải đọc nhánh ở commit `45e4faf` ngày 2026-11-25: **X1 → X11 có đủ**. PR chưa merge |
+| 3 chỗ yêu cầu sửa | (1) `README.md`: dòng Version còn ghi 0.2.0, chưa có dòng changelog 1.0.0. (2) `04-cross-ecosystem-pms.md`: còn ghi chưa chốt PMS lưu bản sao hay chuyển tiếp, dù hai team cùng hướng (PQ-12, CP K37). (3) Cùng file: ghi lập trường của PP về ai thu tiền booking đối tác (PQ-13, PQ-41) |
+| Hỏi riêng | Dòng "CP calculates, PP relays": PP muốn CP trả lời PMS về rating trực tiếp (PQ-33). CP không đồng ý thì giữ như cũ |
+
+| Cách xử lý đã cân nhắc | Ưu điểm | Nhược điểm | Kết quả |
+|---|---|---|---|
+| **Yêu cầu sửa 3 chỗ, hỏi riêng câu rating** | Bản merge sạch; có bằng chứng review (TW-M02); PMS chưa xong cũng không chặn | Chờ CP sửa một vòng | ✅ Chọn |
+| Approve ngay, sửa sau | Contract vào `main` sớm | Bản chính thức còn chỗ cũ, phải mở PR nữa | Loại |
+| Chờ chốt PMS với Squad 10 rồi mới merge | Một lần là xong | Bị Squad 10 chặn, dễ trễ S1-15 | Loại |
+| PP tự sửa trên nhánh của CP | Nhanh nhất | Sửa nhánh người khác, trái đề nghị của CP | Loại |
+
+Comment soạn sẵn: [[sandbox/handoffs/handoffs-milestone-1/ho-m1-01-api-contract-pp-side/02-outgoing-messages-2026-11-25|Outgoing Messages §2]] (chưa gửi). Ảnh hưởng: S1-15, S1-16, D06, D11.
+
+### PQ-40 - Tên bảng thật của CP
+
+| Hạng mục | Nội dung |
+|---|---|
+| Bối cảnh | ERD của PP vẽ bảng của CP thành **stub** (bảng xám chỉ có khóa): `customer`, `order`, `review`, `event_favorite`. Hai team thống nhất stub phải mang tên bảng thật; mới có `review` đã khớp |
+| Quyết định | Giữ tên hiện tại trong ERD v03 (PQ-38); đổi **một lần** ở D16 / S2-04 khi ghép data model cả squad |
+| Vì sao | CP chỉ có tên bảng sau 28/11. Chờ thì trễ ERD v03; đổi nhiều lần thì phải sinh lại hình nhiều lần |
+| Lưu ý gửi CP | Tránh đặt tên bảng là `order` vì trùng từ khóa SQL |
+
+### PQ-41 - Khách CP đặt phòng Squad 10
+
+| Hạng mục | Nội dung |
+|---|---|
+| Bối cảnh | Chiều kia đã chốt ở PQ-13: khách Squad 10 đặt phòng của PP thì **Squad 10 tự thu tiền**, PP chỉ ghi nhận booking (`PARTNER_COLLECTED`). PQ-41 là chiều ngược lại |
+| Đề xuất của PP | Áp cùng luật: **CP thu tiền và hoàn tiền** cho khách của mình, phía Squad 10 không giữ escrow ([[design-rationales/integration-design-rationales/02-pms-shared-design-rationale\|Rationale PM13]]) |
+| Vì sao | Một luật cho cả hai chiều; khách trả qua cổng quen thuộc; ít tích hợp nhất |
+| Đã loại | Squad 10 thu tiền (khách phải trả qua cổng của squad khác); chia đôi (phải đối soát giữa hai squad) |
+| Ai chốt | CP, trong T64. Tin soạn sẵn: [[sandbox/handoffs/handoffs-milestone-1/ho-m1-01-api-contract-pp-side/02-outgoing-messages-2026-11-25\|Outgoing Messages §3]] (chưa gửi). Ảnh hưởng: PMS contract (S1-16) |
 
 ## 🔗 Liên kết kiến thức
 - [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/06-cp-alignment-2026-11-24|CP Alignment 2026-11-24]]

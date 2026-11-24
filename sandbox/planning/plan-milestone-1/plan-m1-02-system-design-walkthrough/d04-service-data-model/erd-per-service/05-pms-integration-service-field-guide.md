@@ -170,6 +170,8 @@ flowchart TB
 | - | `quantity` | `SMALLINT` | Số phòng | - |
 | - | `adults` | `SMALLINT` | Số người lớn | - |
 | - | `children` | `SMALLINT` | Số trẻ em | - |
+| - | `total_amount` | `NUMERIC(10,2)` | Tổng tiền theo báo giá PP trả qua PMS; squad đối tác tự thu | PQ-43; hình ERD thêm ở v03 |
+| - | `currency` | `CHAR(3)` | Tiền tệ (`USD`) | PQ-43 |
 | - | `status` | `ENUM(RECEIVED, FORWARDED, CONFIRMED, CANCELLED, REJECTED)` | Đã nhận, đã chuyển, đã xác nhận, đã hủy, bị từ chối | SM-17 |
 | - | `received_at` | `TIMESTAMPTZ` | Thời điểm nhận | - |
 | - | `decided_at` | `TIMESTAMPTZ NULL` | Thời điểm lễ tân quyết định | - |

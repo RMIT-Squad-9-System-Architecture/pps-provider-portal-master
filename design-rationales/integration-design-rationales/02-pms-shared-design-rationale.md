@@ -47,6 +47,7 @@ created: 2026-11-25
 | PM10 | Hết hạn: kiểm `valid_to` ở **mọi** thao tác liên nền tảng + job **mỗi phút** gỡ phòng | PQ-34 |
 | PM11 | Gói hết hạn: chặn booking **mới**; booking đang chờ và đã duyệt xử lý tiếp tới khi xong. Quyền lợi xét lúc tạo booking | PQ-34 |
 | PM12 | `cityCode` theo `^[A-Z]{2}-[A-Z]{3}$` cho cả hai squad (ví dụ `KR-SEL`, `JP-TYO`), luôn gửi cả `name`, `countryCode`, `timeZone` | PQ-36 |
+| PM13 | Chiều ngược: khách CP đặt phòng Squad 10 thì **CP thu và hoàn tiền**, không escrow phía Squad 10 (đối xứng PQ-13). CP chốt ở T64 | PQ-41 |
 
 ```mermaid
 flowchart LR
@@ -91,6 +92,7 @@ flowchart LR
 | Dữ liệu khách | Chỉ tên + mã · thêm passport, ngày sinh | Lễ tân không liên lạc được · trái contract 0.2.1 |
 | Rating | PP gửi kèm (contract 0.2.1) · trộn hai nguồn | PP chuyển dữ liệu không thuộc mình, không có review · hai nguồn dễ lệch |
 | Booking khi hết hạn | Hủy hết · hủy booking đang chờ | Khách mất phòng dù không có lỗi |
+| Thanh toán chiều CP → Squad 10 | Squad 10 thu · chia đôi | Khách phải trả qua cổng của squad khác · phải đối soát liên squad |
 | `cityCode` | Chuỗi tự do · ISO 3166-2 | PMS không kiểm tra được · phải đổi 12 mã đã chốt (CP K50) |
 
 ## 4. Topic đề xuất
@@ -123,7 +125,7 @@ Dòng của CP chỉ là gợi ý; CP viết ở T65, T66. Idempotency: `correla
 
 | Hạng mục | Trạng thái |
 |---|---|
-| PM1 → PM12 | 🟡 PP chốt đề xuất 2026-11-25; chờ CP và Squad 10 (PQ-42) |
+| PM1 → PM13 | 🟡 PP chốt đề xuất 2026-11-25; chờ CP và Squad 10 (PQ-42); tin soạn sẵn ở [[sandbox/handoffs/handoffs-milestone-1/ho-m1-01-api-contract-pp-side/02-outgoing-messages-2026-11-25\|Outgoing Messages]] |
 | SM-17 chưa có luồng báo giá và hủy từ PMS | D18 bổ sung |
 | Rating tính theo provider nhưng `partner_rating_snapshot` gắn theo phòng (`publication_id`) | D18 quyết định |
 | Contract 0.2.1 dòng "CP calculates, PP relays" | Sửa qua PR #3 của contract nếu CP đồng ý PM8 |

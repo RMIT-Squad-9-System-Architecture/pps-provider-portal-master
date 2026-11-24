@@ -17,17 +17,17 @@ aliases: [PLAN-M1-02 Pending Questions, Câu hỏi chờ chốt PLAN-M1-02, Pend
 | #   | Note                                                                                                                                               | Ai làm        | Nội dung                                                                                                                                                           | Còn mở                   |
 | --- | -------------------------------------------------------------------------------------------------------------------------------------------------- | ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------ |
 | 01  | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/01-lecturer-questions\|Hỏi thầy]]                    | Thầy (PP gửi) | PQ-02, PQ-04: giả định đã ✅, đã đăng ở [[assignment-requirements/forum-qna/discussion-04/00-index\|Forum D04]], chờ thầy xác nhận. PQ-01, PQ-03 đã đóng 2026-11-25 | 2 câu, không chặn design |
-| 02  | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/02-pp-team\|Team PP]]                                | Team PP       | 4 việc chờ xác nhận / gửi đi (PQ-16, 30, 38, 42) + 1 câu mở (PQ-43); rà từng câu 2026-11-25                                                             | 5                        |
-| 03  | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/03-cp-team\|Team CP]]                                | Team CP       | PR #3 contract, tên bảng stub, thanh toán chiều CP → Squad 10, SSO của CP                                                                                          | 4                        |
-| 04  | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/04-closed-history\|Đã chốt]]                         | -             | 56 mục đã chốt, kèm nguồn và mã gốc                                                                                                                                | -                        |
+| 02  | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/02-pp-team\|Team PP]]                                | Team PP       | 4 việc chờ xác nhận / gửi đi (PQ-16, 30, 38, 42); không còn câu mở (2026-11-25)                                                             | 0 câu, 4 việc chờ                        |
+| 03  | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/03-cp-team\|Team CP]]                                | Team CP       | Không còn câu hỏi: PP đã quyết cả ba; chờ CP làm PQ-09 (PR #3), PQ-40 (tên bảng), PQ-41 (thu tiền chiều CP → Squad 10)                                                                                          | 0 câu, 3 việc chờ                        |
+| 04  | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/04-closed-history\|Đã chốt]]                         | -             | 58 mục đã chốt, kèm nguồn và mã gốc                                                                                                                                | -                        |
 | 05  | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/05-d04-decision-analysis\|Phân tích D04 D1 → D4]]    | -             | Phương án, ưu nhược của 4 quyết định D04 (tham khảo)                                                                                                               | -                        |
 | 06  | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/06-cp-alignment-2026-11-24\|Phản hồi CP 2026-11-24]] | -             | CP trả lời C1 → C10, P1 → P4, X1 → X11, O1 → O4 và PP xử lý từng điểm (tham khảo)                                                                                  | -                        |
 
 ```mermaid
 flowchart LR
-    L["Hỏi thầy<br/>2 câu, design đã chốt"] --> H["Đã chốt<br/>56 mục"]
-    PP["Team PP<br/>4 việc + 1 câu"] --> H
-    CP["Team CP<br/>4 việc"] --> H
+    L["Hỏi thầy<br/>2 câu, design đã chốt"] --> H["Đã chốt<br/>58 mục"]
+    PP["Team PP<br/>4 việc chờ xác nhận"] --> H
+    CP["Team CP<br/>3 việc chờ làm"] --> H
     style L fill:#fdebd0,stroke:#e67e22,color:#1a1a1a
     style PP fill:#1F618D,stroke:#154360,color:#ffffff
     style CP fill:#e9f7ef,stroke:#27ae60,color:#1a1a1a

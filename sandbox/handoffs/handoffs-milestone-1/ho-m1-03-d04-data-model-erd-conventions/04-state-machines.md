@@ -181,6 +181,8 @@ Không có cột `status`; "trạng thái" là cặp bộ đếm của từng (`
 | T7 | `CONFIRMED` | Lễ tân hủy (PP FE) | PQ-37: `ESCROW` và escrow `RELEASE_PENDING` / `RELEASED` (đã tới ngày check-in) | `CONFIRMED` (không đổi) | PP FE khóa nút "Hủy"; BE trả lỗi nội bộ `FUNDS_RELEASED`; không nhả phòng, không tạo `payment_operation` | [[#SM-09 Escrow transaction\|SM-09]] T8 |
 | T5 | `CANCELLED` | Khách gửi lại yêu cầu hủy | Cùng khách | `CANCELLED` | Trả `Booking` đã lưu (idempotent, contract PP-API-08) | - |
 
+**Booking từ PMS (`PARTNER_COLLECTED`, PQ-13, PQ-43):** T1 không có quote CP và không kiểm `captured_at`; không tạo escrow. T2 → T4 không gọi PayPal và không gửi `rs.booking.outcome`, chỉ outbox `pp.booking.status-changed`; hoàn tiền do squad đã thu thực hiện. T7 không áp dụng. Luồng khách đối tác hủy qua `pms.reservation.cancel` do D18 bổ sung.
+
 **Archive quy trình (PP-ROOM-M02)** là trục độc lập với `status`: thêm dòng `workflow_archive` = ẩn khỏi danh sách quy trình active; xóa dòng = khôi phục. Đề xuất chỉ cho archive khi `status` là `CONFIRMED` hoặc `CANCELLED` để booking chờ duyệt không bị ẩn. Archive **không** đổi `status`, không nhả phòng, khác hủy booking và khác archive phòng ([[#SM-05 Branch room image lifecycle|SM-05]] T2).
 
 ## SM-09 Escrow transaction

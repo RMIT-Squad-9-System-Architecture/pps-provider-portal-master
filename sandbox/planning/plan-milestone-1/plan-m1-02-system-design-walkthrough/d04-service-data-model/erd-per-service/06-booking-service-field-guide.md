@@ -25,7 +25,7 @@ created: 2026-11-24
 
 ## 1. Tổng quan bảng trong view
 
-Booking DB: PostgreSQL. Shards vn, th by country of the branch + global booking_directory. Reservations, rooms held, escrow with PayPal.
+Booking DB: PostgreSQL. Shards vn, th by country of the branch + global booking_directory, room_directory_replica. Reservations, rooms held, escrow with PayPal.
 
 | #    | Bảng                                                   | Vị trí                                  | Vai trò                                                                                                                                                                                                       | Requirement chính                                                     | State machine                                                                                                                                                                                                                                                             |
 | ---- | ------------------------------------------------------ | --------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -39,6 +39,7 @@ Booking DB: PostgreSQL. Shards vn, th by country of the branch + global booking_
 | 3.8  | [[#3.8. workflow_archive\|`workflow_archive`]]         | shard: vn \| th (PP-ROOM-M02)           | Archive **quy trình** của booking (ẩn khỏi danh sách đang xử lý).                                                                                                                                             | PP-ROOM-M02, A11                                                      | [[sandbox/handoffs/handoffs-milestone-1/ho-m1-03-d04-data-model-erd-conventions/04-state-machines#SM-08 Reservation status\|SM-08]] (trục độc lập)                                                                                                                        |
 | 3.9  | [[#3.9. escrow_transaction\|`escrow_transaction`]]     | shard: vn \| th                         | Khoản tiền **đang được giữ** cho một booking theo mô hình escrow: CP authorize + capture vào tài khoản platform; PP giữ tới khi lễ tân duyệt **và** tới ngày check-in, rồi **release** cho provider (job đầu ngày `check_in`, giờ branch); khách hủy trước check-in thì **refund** (Rationale R13 phương án A, theo CP C4). | PP-MONEY-U01 🎁, PP-MONEY-M03                                         | [[sandbox/handoffs/handoffs-milestone-1/ho-m1-03-d04-data-model-erd-conventions/04-state-machines#SM-09 Escrow transaction\|SM-09]], [[sandbox/handoffs/handoffs-milestone-1/ho-m1-03-d04-data-model-erd-conventions/04-state-machines#SM-11 Funds status gửi CP\|SM-11]] |
 | 3.10 | [[#3.10. payment_operation\|`payment_operation`]]      | shard: vn \| th                         | Mỗi lần gọi PayPal để release hay refund là một dòng.                                                                                                                                                         | PP-MONEY-U01 🎁, PP-MONEY-M03, D03 R14                                | [[sandbox/handoffs/handoffs-milestone-1/ho-m1-03-d04-data-model-erd-conventions/04-state-machines#SM-10 Payment operation\|SM-10]]                                                                                                                                        |
+| 3.11 | [[#3.11. room_directory_replica\|`room_directory_replica`]] | global (not sharded) | Bản sao `room_id` → shard để báo giá và giữ phòng chỉ từ `roomId` (PQ-43; hình ERD thêm ở v03). | BE-M07, BE-U03 | - |
 
 Cột **Khóa**: `PK` khóa chính · `FK` khóa ngoại cùng database (nét liền) · `UK` unique · `SK` shard key · `RF` tham chiếu theo ID sang nơi khác (nét đứt, không có ràng buộc DB). Kiểu có `NULL` là cột cho phép rỗng; mọi cột khác `NOT NULL`. Chi tiết: [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d04-service-data-model/erd-per-service/01-legend-and-common-tables-field-guide|Legend field guide]].
 
@@ -222,9 +223,9 @@ flowchart TB
 | - | `total_amount` | `NUMERIC(10,2)` | Tổng tiền booking | - |
 | - | `currency` | `CHAR(3)` | Tiền tệ | - |
 | - | `payment_mode` | `ENUM(SIMULATED, DIRECT, ESCROW, PARTNER_COLLECTED)` | Cách thanh toán; giữ đủ 3 giá trị của contract để tương thích CP, team dùng `ESCROW`; `PARTNER_COLLECTED` cho booking `source = PMS_PARTNER` (PQ-13; hình ERD v02 chưa có, sửa ở PQ-38) | PP-MONEY-U01 🎁; nếu bỏ bonus thì dùng `DIRECT` |
-| - | `payment_gateway` | `ENUM(NONE, STRIPE, PAYPAL)` | Cổng thanh toán (PayPal sandbox) | G02 |
-| - | `payment_reference` | `VARCHAR(64)` | Tham chiếu thanh toán gốc do CP gửi; giữ để báo kết quả và đối soát | PP-MONEY-M03 (giữ tham chiếu) |
-| - | `payment_status` | `ENUM(SIMULATED_ISSUED, CAPTURED, CAPTURED_HELD)` | Trạng thái tiền lúc CP gửi booking; với escrow là `CAPTURED_HELD` (đã thu, đang giữ) | PP-MONEY-U01 🎁 |
+| - | `payment_gateway` | `ENUM(NONE, STRIPE, PAYPAL)` | Cổng thanh toán (PayPal sandbox); `NONE` khi `PARTNER_COLLECTED` | G02 |
+| - | `payment_reference` | `VARCHAR(64) NULL` | Tham chiếu thanh toán gốc do CP gửi; giữ để báo kết quả và đối soát; `NULL` chỉ khi `PARTNER_COLLECTED` (PQ-43) | PP-MONEY-M03 (giữ tham chiếu) |
+| - | `payment_status` | `ENUM(SIMULATED_ISSUED, CAPTURED, CAPTURED_HELD) NULL` | Trạng thái tiền lúc CP gửi booking; với escrow là `CAPTURED_HELD` (đã thu, đang giữ); `NULL` chỉ khi `PARTNER_COLLECTED` (PQ-43) | PP-MONEY-U01 🎁 |
 | - | `captured_at` | `TIMESTAMPTZ NULL` | Thời điểm CP capture tiền | SM-08 T1 guard |
 | - | `decided_at` | `TIMESTAMPTZ NULL` | Thời điểm lễ tân duyệt/hủy | - |
 | - | `created_at` | `TIMESTAMPTZ` | Thời điểm tạo | - |
@@ -325,6 +326,24 @@ flowchart TB
 | - | `requested_at` | `TIMESTAMPTZ` | Thời điểm tạo yêu cầu | - |
 | - | `completed_at` | `TIMESTAMPTZ NULL` | Thời điểm có kết quả cuối | - |
 
+### 3.11. room_directory_replica
+
+| Hạng mục | Nội dung |
+|---|---|
+| Vị trí | global (not sharded) |
+| Mục đích | Bản sao `room_directory` của Catalogue: `rs.booking.quote.request`, `rs.booking.create.request` chỉ có `roomId` nên Booking cần bảng này để chọn shard mà **không** đọc DB của Catalogue (BE-U03) và không dò mọi shard (BE-M07). Nạp từ `pp.catalogue.listing-changed`; Redis `room:{roomId}:shard` đứng trước. |
+| Requirement | BE-M07, BE-U03 (PQ-23, PQ-43) |
+| State machine | - |
+
+| Khóa | Cột | Kiểu | Mục đích | Requirement / ghi chú |
+|---|---|---|---|---|
+| PK,RF | `room_id` | `UUID` | Phòng | `RF` tới Catalogue |
+| - | `shard_id` | `VARCHAR(8)` | Shard chứa `room_replica` và booking của phòng | Suy từ `countryCode` của branch trong event |
+| - | `source_version` | `BIGINT` | Version event nguồn; bỏ event cũ | - |
+| - | `updated_at` | `TIMESTAMPTZ` | Thời điểm cập nhật | - |
+
+Phòng vừa tạo mà event chưa tới thì trả lỗi thử lại được; không tự dò shard.
+
 ## 4. Quan hệ
 
 | # | Cha | Con | Bản số (cha : con) | Nét | Cột nối | Ý nghĩa |
@@ -345,6 +364,7 @@ flowchart TB
 | b14 | `reservation` | `escrow_transaction` | 1 : 0..1 | Nét liền (FK) | `booking_id` | Booking escrow có một khoản giữ tiền |
 | b15 | `escrow_transaction` | `payment_operation` | 1 : 0..N | Nét liền (FK) | `escrow_id` | Mỗi escrow có các lần gọi release/refund |
 | b16 | `customer` (stub) | `reservation_guest` | 1 : 0..N | Nét đứt (`RF`) | `customer_id` | Một khách CP có nhiều booking |
+| b17 | `room_listing` (stub) | `room_directory_replica` | 1 : 0..1 | Nét đứt (`RF`) | `room_id` | Mỗi phòng tối đa một dòng tra shard (PQ-43, v03) |
 
 ## 5. Stub và store ngoài database
 
@@ -352,7 +372,7 @@ Stub là bảng xám "ref only": chỉ một dòng khóa của bảng thuộc se
 
 | Stub | Service sở hữu | Khóa | Cột `RF` trỏ tới |
 |---|---|---|---|
-| `room_listing` | Catalogue Service | `room_id` | `room_id` ở `room_replica` |
+| `room_listing` | Catalogue Service | `room_id` | `room_id` ở `room_replica`, `room_directory_replica` |
 | `provider_account` | Account Service | `provider_id` | `provider_id` ở `provider_replica` |
 | `order` | Customer Portal | `order_id` | `order_id` ở `reservation` |
 | `pms_forwarded_booking` | PMS Integration Service | `pms_booking_id` | `pms_booking_id` ở `reservation` |
@@ -360,7 +380,7 @@ Stub là bảng xám "ref only": chỉ một dòng khóa của bảng thuộc se
 
 | Store | Nội dung | Requirement |
 |---|---|---|
-| Redis: Booking Routing Cache | Redis cache của `booking_directory`: `booking:{bookingId}:shard` | BE-M07 |
+| Redis: Booking Routing Cache | Redis cache của `booking_directory`: `booking:{bookingId}:shard`, và của `room_directory_replica`: `room:{roomId}:shard` (PQ-43) | BE-M07 |
 
 ## 🔗 Liên kết kiến thức
 - [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d04-service-data-model/erd-per-service/06-booking-service-erd-v02.excalidraw|Booking Service ERD (Excalidraw)]]

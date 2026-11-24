@@ -148,7 +148,7 @@ flowchart TB
     subgraph BOK["Booking DB (shard theo nước của branch)"]
         B_VN["shard vn<br/>reservation, room_night_inventory,<br/>escrow_transaction..."]
         B_TH["shard th"]
-        B_G["global<br/>booking_directory"]
+        B_G["global<br/>booking_directory,<br/>room_directory_replica"]
     end
     R1["Redis Login Routing Cache<br/>route:email / route:phone"] -.-> A_G
     R2["Redis Search Cache<br/>provider:{id}:shards"] -.-> S_G
@@ -172,7 +172,7 @@ flowchart TB
 | Account | `country_of_residence` → `country_shard_map` → `shard_id` | `provider_account`, `provider_profile`, `sso_identity`, `activation_token`, `login_attempt`, `account_lock`, `refresh_token` | `account_directory`, `country_shard_map`, `shard_migration` | email/phone → shard; chặn email/phone trùng toàn hệ thống | Login Routing Cache, TTL 24 h |
 | Catalogue | `branch.country_code` | `branch`, `room_listing`, `room_image`, `room_amenity`, `archived_room_listing` + copy `country`, `city` | `room_directory`, `discount_package` | `room_id` → shard (kể cả phòng đã archive) | - |
 | Search | `country_code` của branch | `provider_search_doc`, `branch_search_doc`, `room_search_doc`, `room_night_availability`, `rating_summary_snapshot` | `provider_shard_directory` | `provider_id` → tập shard có branch của provider | Search Cache: trang kết quả + `provider:{id}:shards` |
-| Booking | `country_code` của branch | `reservation`, `reservation_guest`, `room_night_inventory`, `booking_quote`, `escrow_transaction`, `payment_operation`, `room_replica`, `provider_replica`, `workflow_archive` | `booking_directory` | `booking_id` → shard | Booking Routing Cache |
+| Booking | `country_code` của branch | `reservation`, `reservation_guest`, `room_night_inventory`, `booking_quote`, `escrow_transaction`, `payment_operation`, `room_replica`, `provider_replica`, `workflow_archive` | `booking_directory`, `room_directory_replica` (PQ-43) | `booking_id` → shard; `room_id` → shard | Booking Routing Cache |
 | Rating, Event, PMS | **Không shard** | - | - | - | - |
 
 Vì sao một số bảng ở global, không ở shard:
