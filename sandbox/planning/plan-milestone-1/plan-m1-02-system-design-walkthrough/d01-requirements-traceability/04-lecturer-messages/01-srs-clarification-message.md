@@ -3,13 +3,13 @@ id: PLAN-M1-02
 design: D01
 tags: [planning, milestone-1, lecturer-questions, pps]
 aliases: [D01 SRS Clarification Message, Tin nhắn hỏi giảng viên về PP SRS]
-status: Draft
+status: Sent
 created: 2026-11-24
 ---
 # ✉️ Tin nhắn hỏi giảng viên về các điểm bất thường của PP SRS
 
 > [!abstract] Tóm tắt
-> **Một** tin nhắn duy nhất (tiếng Anh) gộp các câu hỏi về điểm bất thường của PP SRS. Câu hỏi được thêm **từng câu một** sau khi người dùng đọc và đồng ý với phân tích tương ứng trong [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d01-requirements-traceability/02-srs-anomalies-handling|note 02]]. Hiện có: **Q-01** (A04 - điều kiện của PP-PMS-S02), **Q-03** (A09 - escrow có thay hẳn direct payment không). Chưa gửi.
+> **Một** tin nhắn duy nhất (tiếng Anh) gộp các câu hỏi về điểm bất thường của PP SRS. Câu hỏi được thêm **từng câu một** sau khi người dùng đọc và đồng ý với phân tích tương ứng trong [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d01-requirements-traceability/02-srs-anomalies-handling|note 02]]. Hiện có: **Q-01** (A04 - điều kiện của PP-PMS-S02), **Q-03** (A09 - escrow có thay hẳn direct payment không). 📤 Đã đăng Canvas 2026-11-24; **bản đã đăng là [[assignment-requirements/forum-qna/discussion-03/01-questions|Forum D03 Questions]]**, khác §3 ở đoạn escrow (bản đăng không nhắc CL-01). Q-02, Q-04 đăng riêng ở [[assignment-requirements/forum-qna/discussion-04/01-questions|Forum D04]].
 
 **Điều hướng:** ⬆ [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d01-requirements-traceability/04-lecturer-messages/00-index|Lecturer Messages]] · [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d01-requirements-traceability/02-srs-anomalies-handling|Xử lý điểm bất thường SRS]]
 
@@ -19,8 +19,8 @@ created: 2026-11-24
 |---|---|
 | Kênh đề xuất | Reply vào thread forum **Discussion 02** (giảng viên mời: *"feel free to reply to this conversation, but ideally not close to the deadline"*); hoặc email nếu team chọn |
 | Task trên board | S1-24 [#71](https://github.com/8Knights-Squad-System-Architecture/pps-provider-portal-master/issues/71) - owner Luong Chi Bach, reviewer Tran Dinh Hai, hạn 26/11 |
-| Người gửi | [CẦN ĐIỀN] |
-| Ngày gửi | [CẦN ĐIỀN] - nên gửi sớm, hạn M1 là 04/12/2026 |
+| Người gửi | Luong Chi Bach |
+| Ngày gửi | 2026-11-24 01:13 (theo ghi nhận của CP, thread 5 Project Discussion) |
 
 ## 2. Các câu hỏi đã đưa vào tin nhắn
 
@@ -32,9 +32,9 @@ created: 2026-11-24
 | Q-01 | A04 | PP-PMS-S01, PP-PMS-S02 | ✅ (2026-11-24) | D04, D06, D11, PMS contract với squad partner (S1-16) |
 | Q-03 | A09 | PP-MONEY-M01, M02, M03, U01 | ✅ (2026-11-24) - rủi ro thấp, hỏi để chắc chắn. **[[assignment-requirements/clarifications/01-2026-11-24-bonus-feature-announcement\|CL-01]] đã trả lời phần "optional"** (escrow là bonus); đoạn 2 của câu 2 đã sửa theo CL-01 - **cần người dùng đọc lại** | D04, D10, API contract (`payoutReceiver`); khối lượng code M2 |
 
-Chờ người dùng đọc: Q-02 (A08), Q-04 (A10). Đã bỏ: Q-05 (A12), Q-06 (A13) - nhóm tự chốt ngày 2026-11-24. Số thứ tự trong tin nhắn (1, 2, ...) theo thứ tự thêm vào, không theo mã Q-NN.
+Q-02 (A08), Q-04 (A10) đã tách sang [[assignment-requirements/forum-qna/discussion-04/00-index|Forum D04]] (đã đăng 2026-11-25). Đã bỏ: Q-05 (A12), Q-06 (A13) - nhóm tự chốt ngày 2026-11-24. Số thứ tự trong tin nhắn (1, 2, ...) theo thứ tự thêm vào, không theo mã Q-NN.
 
-## 3. Nội dung tin nhắn (gửi nguyên văn)
+## 3. Nội dung tin nhắn (bản nháp trước khi đăng)
 
 ```text
 Dear Dr. Tri Huynh,

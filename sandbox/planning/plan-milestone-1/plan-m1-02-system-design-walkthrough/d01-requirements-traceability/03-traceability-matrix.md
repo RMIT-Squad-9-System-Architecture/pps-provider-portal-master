@@ -176,7 +176,7 @@ AGENTS §3b.2 yêu cầu mỗi thành phần trace được tới ID; bảng nà
 | BE-U08 | Circuit breaker login | ✅ | D07 | Cùng PP-LOGIN-U06 |
 | BE-U09 | Giao tiếp PMS qua Kafka | ✅ | D06, D11 | Forum D02 §1b |
 | BE-M01 → M06 | Bên trong service theo module/tầng, DTO | ✅ | D10, D11 | Qua BE-U01 |
-| BE-M07, BE-M08 | Shard Primary Resource, Redis cache | ✅ (giả định A10) | D05 | Chờ Q-04; hướng xử lý ở D03 R10 - R12 (BookingDirectory + routing cache, search fan-out 2 shard, Search Cache) |
+| BE-M07, BE-M08 | Shard Primary Resource, Redis cache | ✅ (giả định A10) | D05 | Chờ Q-04 (Forum D04); hướng xử lý ở D03 R10 - R12 (BookingDirectory + routing cache, search fan-out 2 shard, Search Cache) |
 | BE-S01 → S04 | N-Tier, REST | 🔁 trừ phần tách tầng + repository (check L1) | D10, D11 | Microservices thay N-Tier (Common §5) |
 | INT-U01 → U03 | Kafka với partner thật, correlation, resend | ✅ | D06 | Thay REST của INT-M01 → M03 cho cùng tương tác |
 | INT-M03 | Xác thực partner | ✅ | D06, D07 | Ở Kafka: ACL/credential theo API contract |

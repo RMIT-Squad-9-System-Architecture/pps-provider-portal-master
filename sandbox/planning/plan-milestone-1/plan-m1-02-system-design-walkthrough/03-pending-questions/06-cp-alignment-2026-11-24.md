@@ -45,7 +45,7 @@ created: 2026-11-24
 | C6 | Payment gateway | PayPal sandbox | Đã đóng từ trước (D02 C4) | - |
 | C7 | Một Kafka broker dùng chung | Đồng ý một broker trên Máy 4; CP cũng ghi outbox trước khi publish | Đã đóng (Q-D03-5). Topic nội bộ của PP đã có tiền tố `pp.` khớp X11 | - |
 | C8 | Bảng gom nước vào shard | Hai portal **không cần dùng chung**, mỗi bên shard tài khoản của mình; owner identity-service của CP có thể dùng lại bảng của PP | ✅ Đóng PQ-10 (phần CP). Quy tắc chọn shard của PP giữ ở Geo Model §5, chi tiết vật lý vẫn ở PQ-21, PQ-22 | PQ-10 |
-| C9 | Chỉ escrow, bỏ return payout | CP cũng chỉ dùng escrow ở Ultimo cho tới khi thầy trả lời thread 5; nếu thầy bắt có luồng Medium thì hai team cùng thêm lại | Khớp giả định PQ-03. Đợi thầy | PQ-03 |
+| C9 | Chỉ escrow, bỏ return payout | CP cũng chỉ dùng escrow ở Ultimo cho tới khi thầy trả lời thread 5; nếu thầy bắt có luồng Medium thì hai team cùng thêm lại | Khớp giả định PQ-03. ✅ Đóng 2026-11-25; thầy trả lời khác thì mở lại | PQ-03 |
 | C10 | SSO provider | Owner identity-service của CP chọn ở kickoff, nghiêng về Google | Giữ PQ-11 mở, ưu tiên thấp | PQ-11 |
 
 ## 3. CP đề nghị PP sửa (P1 → P4)
@@ -76,8 +76,8 @@ CP chưa sửa file nào. Cột "Đối chiếu" so với working tree 0.2.1 c�
 
 | # | Điểm | Ở PP | Ghi chú |
 |---|---|---|---|
-| O1 | Escrow có thay hẳn luồng Medium không | PQ-03 | CP ghi PP đã hỏi ở **thread 5 của Project Discussion** lúc 01:13 ngày 24/11, chưa có thầy trả lời. Cần người dùng xác nhận và lưu thread vào `forum-qna/` |
-| O2 | "premium membership" của PP-PMS-S02 | PQ-01 | Cùng thread 5. Nếu là Premium của khách thì luồng PMS cần dữ liệu membership từ CP |
+| O1 | Escrow có thay hẳn luồng Medium không | PQ-03 | CP ghi PP đã hỏi ở **thread 5 của Project Discussion** lúc 01:13 ngày 24/11, chưa có thầy trả lời. ✅ 2026-11-25: người dùng xác nhận, thread đã lưu ở [[assignment-requirements/forum-qna/discussion-03/00-index\|Forum D03]], PQ-03 đóng |
+| O2 | "premium membership" của PP-PMS-S02 | PQ-01 | Cùng thread 5. Nếu là Premium của khách thì luồng PMS cần dữ liệu membership từ CP. ✅ 2026-11-25: PQ-01 đóng theo cách hiểu gói của provider |
 | O3 | Booking qua PMS thanh toán ở đâu | PQ-13 (đã chốt phía PP: `PARTNER_COLLECTED`) | PP gửi kết quả cho CP (PQ-39); chiều CP → Squad 10 do CP chốt (PQ-41) |
 | O4 | Lễ tân huỷ sau khi tiền đã release | PQ-37 | = P3 |
 

@@ -359,7 +359,7 @@ flowchart TB
 | Chi phí code M2                                  | Một luồng                   | Gần gấp đôi phần thanh toán; CP cũng phải hỗ trợ hai luồng             |
 | Lý do nghiệp vụ                                  | Đơn giản, an toàn cho khách | Provider uy tín nhận tiền nhanh (direct), provider mới bắt buộc escrow |
 
-Trạng thái: **chưa chốt**. Đề xuất hiện tại là thiết kế M1 hỗ trợ cả hai (escrow là luồng chính), code M2 làm escrow trước; câu hỏi tương ứng chờ đưa vào [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d01-requirements-traceability/04-lecturer-messages/01-srs-clarification-message|tin nhắn hỏi giảng viên]].
+Trạng thái: ✅ **chốt chỉ làm escrow** (người dùng 2026-11-25, theo CP K47; PQ-03). Contract vẫn giữ `DIRECT`, `RETURN_PAYOUT` cho Medium nhưng squad không dùng. Đã hỏi ở [[assignment-requirements/forum-qna/discussion-03/00-index|Forum D03]], thầy chưa trả lời; nếu thầy yêu cầu cả luồng Medium thì mở lại. Phân tích ở trên giữ để tham khảo.
 
 ## 9. Bảng thuật ngữ nhanh
 

@@ -22,7 +22,7 @@ Bản nháp walkthrough D01 tạo ngày 2026-11-24 - **đề xuất, chờ team 
 | 01 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d01-requirements-traceability/01-requirement-baseline\|Requirement Baseline]] | Đủ 62 ID `PP-*` (đối chiếu PDF); hiệu lực ở Ultimo: 54 ✅, 3 ◐, 4 🔁, 1 🔀 |
 | 02 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d01-requirements-traceability/02-srs-anomalies-handling\|Xử lý điểm bất thường SRS]] | 13 điểm bất thường A01 → A13, cách hiểu đề xuất (câu hỏi giảng viên đã chuyển sang [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/01-lecturer-questions\|Pending Questions]]) |
 | 03 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d01-requirements-traceability/03-traceability-matrix\|Traceability Matrix]] | ID → service → entity → kênh → sơ đồ cho 58 ID cần thể hiện + ID kiến trúc; ma trận ngược sơ đồ → ID (lỗ hổng G01 → G11 đã chuyển sang [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/02-pp-team\|Pending Questions]]) |
-| 04 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d01-requirements-traceability/04-lecturer-messages/00-index\|📁 Lecturer Messages]] | Bản nháp tin nhắn hỏi giảng viên, mỗi câu Q-NN một note (đã có Q-01) |
+| 04 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d01-requirements-traceability/04-lecturer-messages/00-index\|📁 Lecturer Messages]] | Tin nhắn hỏi giảng viên: Q-01, Q-03 đã đăng (Forum D03); Q-02, Q-04 đã đăng (Forum D04) |
 
 ```mermaid
 flowchart LR

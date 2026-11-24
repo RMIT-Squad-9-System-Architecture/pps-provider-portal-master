@@ -11,10 +11,12 @@ aliases: [Forum Q&A, Forum Discussions, Thảo luận forum với giảng viên]
 
 ## 📚 Danh sách
 
-| # | Thread | Chủ đề | Requirement liên quan |
-|---|---|---|---|
-| 01 | [[assignment-requirements/forum-qna/discussion-01/00-index\|Discussion 01 — Data Model notation]] | Ký hiệu ERD, ranh giới database-per-service, tham chiếu liên service, data model của squad | M1-D01, M1-P01, BE-U03 |
-| 02 | [[assignment-requirements/forum-qna/discussion-02/00-index\|Discussion 02 — Requirements, PMS, Teamwork, Deployment]] | Quốc gia/sub-region, PMS, nơi lưu biên bản họp, mix cấp độ, bằng chứng teamwork, hạ tầng deploy | BE-U09, PP-PMS-S01/S02, INT-U01…03, TW-S01, TW-S04, TW-S05, TW-U03, DEP-U01, DEP-U04 |
+| # | Thread | Chủ đề | Requirement liên quan | Trạng thái |
+|---|---|---|---|---|
+| 01 | [[assignment-requirements/forum-qna/discussion-01/00-index\|Discussion 01 — Data Model notation]] | Ký hiệu ERD, ranh giới database-per-service, tham chiếu liên service, data model của squad | M1-D01, M1-P01, BE-U03 | ✅ Đã trả lời |
+| 02 | [[assignment-requirements/forum-qna/discussion-02/00-index\|Discussion 02 — Requirements, PMS, Teamwork, Deployment]] | Quốc gia/sub-region, PMS, nơi lưu biên bản họp, mix cấp độ, bằng chứng teamwork, hạ tầng deploy | BE-U09, PP-PMS-S01/S02, INT-U01…03, TW-S01, TW-S04, TW-S05, TW-U03, DEP-U01, DEP-U04 | ✅ Đã trả lời |
+| 03 | [[assignment-requirements/forum-qna/discussion-03/00-index\|Discussion 03 — PMS subscription & Escrow]] | "premium membership" trong PP-PMS-S02 là gói nào; escrow có thay hẳn luồng Medium không | PP-PMS-S01/S02, PP-MONEY-M01/M02/U01 | ⏳ Chờ giảng viên; nhóm đã chốt theo CP 2026-11-25 |
+| 04 | [[assignment-requirements/forum-qna/discussion-04/00-index\|Discussion 04 — JWE revocation & BE-M07/BE-M08]] | Thu hồi JWE sau SSO qua Redis; BE-M07, BE-M08 ở microservices | PP-LOGIN-M03/M04/U01, BE-M07, BE-M08, BE-U01 | ⏳ Chờ giảng viên (đã đăng 2026-11-25) |
 
 ```mermaid
 flowchart LR
@@ -36,6 +38,7 @@ flowchart LR
 | `02-answer(s).md` | Câu trả lời **nguyên văn** của giảng viên (chỉ sửa định dạng Markdown, không sửa chữ) |
 | `03-interpretation.md` | Cách hiểu đã chốt + tác động lên tài liệu/thiết kế — đây mới là phần diễn giải của nhóm |
 | Ngày | Không rõ ngày thì ghi `[CẦN ĐIỀN]`, không tự suy đoán |
+| Trạng thái | ⚪ Nháp, chưa đăng · ⏳ Chờ giảng viên · ✅ Đã trả lời. **Chỉ thread ✅ được tính là requirement**; chưa có trả lời thì không tạo `02-answer.md` |
 
 ## 🔗 Liên kết kiến thức
 - [[assignment-requirements/clarifications/00-index|Clarifications]]

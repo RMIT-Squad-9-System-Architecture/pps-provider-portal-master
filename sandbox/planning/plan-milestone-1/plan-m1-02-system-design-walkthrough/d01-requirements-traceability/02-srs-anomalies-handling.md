@@ -29,13 +29,13 @@ created: 2026-11-24
 | A01 | PP-LOGIN                   | Không có PP-LOGIN-U05                                                                                                                             | Giữ nguyên ID, không tự đánh số lại                                         | Không           | D01                 |
 | A02 | PP-ROOM-U02                | ID của nhóm Phòng nằm ở bảng Ultimo của Booking; trùng PP-SEARCH-U02                                                                              | Gộp với PP-SEARCH-U02                                                       | Không           | D06, D11            |
 | A03 | PP-SEARCH-U01              | Nói "rating information" trong mục Search                                                                                                         | Hiểu là dữ liệu tìm kiếm (gồm rating snapshot)                              | Không           | D05                 |
-| A04 | PP-PMS-S02                 | Hậu tố S ở mục Ultimo; ghi "premium membership"                                                                                                   | Yêu cầu Ultimo; điều kiện là **gói PMS** của provider                       | Có (Q-01)       | D06, D11            |
+| A04 | PP-PMS-S02                 | Hậu tố S ở mục Ultimo; ghi "premium membership"                                                                                                   | Yêu cầu Ultimo; điều kiện là **gói PMS** của provider                       | Đã hỏi (Q-01, Forum D03); ✅ đóng 2026-11-25       | D06, D11            |
 | A05 | Tiện nghi                  | Search lọc Free WiFi, Private Bathroom, Air-conditioning, Disabled Facilities; PP-ROOM-S06 dùng Free Wifi, Kitchen, Washing Machine, Pets Allowed | Một danh mục cố định gồm **hợp của 7 giá trị**                              | Không           | D04, API contract   |
 | A06 | Phân loại                  | "room category" trong PP-SEARCH-S01 thực chất là loại provider; CP SRS có loại phòng Bunk/Single-Twin/Double                                      | Hai trục riêng: `providerType` (4 giá trị) và `roomType`                    | Không           | D04, API contract   |
 | A07 | 2.1 vs PP-REG-S04          | Form ghi "country", S04 ghi "country of residence"                                                                                                | Là quốc gia cư trú, danh sách chọn, tách khỏi country của branch            | Không           | D04                 |
-| A08 | PP-LOGIN-M04 vs mở đầu 2.2 | M04 chỉ nói JWE **non-SSO**; mở đầu 2.2 nói thu hồi Redis áp cho **cả** cục bộ và SSO                                                             | Thu hồi **mọi JWE do ứng dụng phát hành**, kể cả sau SSO                    | Có (Q-02)       | D07                 |
-| A09 | PP-MONEY-U01               | Ultimo "requires ... Escrow" nhưng U01 gọi là "optional flow", bằng chứng ghi "If escrow is implemented"                                          | **Đã rõ một phần ([[assignment-requirements/clarifications/01-2026-11-24-bonus-feature-announcement\|CL-01]]):** escrow là **bonus**. Vẫn chọn escrow; Medium thanh toán trực tiếp bị thay | Có (Q-03)       | D06, D10            |
-| A10 | BE-M07, BE-M08             | BE-U01 chỉ dẫn chiếu BE-M01 → M06; không rõ shard + Redis cache còn bắt buộc ở microservices                                                      | Coi là **không bị thay thế** → vẫn thiết kế                                 | Có (Q-04)       | D05                 |
+| A08 | PP-LOGIN-M04 vs mở đầu 2.2 | M04 chỉ nói JWE **non-SSO**; mở đầu 2.2 nói thu hồi Redis áp cho **cả** cục bộ và SSO                                                             | Thu hồi **mọi JWE do ứng dụng phát hành**, kể cả sau SSO                    | Đã hỏi (Q-02, Forum D04), chờ thầy       | D07                 |
+| A09 | PP-MONEY-U01               | Ultimo "requires ... Escrow" nhưng U01 gọi là "optional flow", bằng chứng ghi "If escrow is implemented"                                          | **Đã rõ một phần ([[assignment-requirements/clarifications/01-2026-11-24-bonus-feature-announcement\|CL-01]]):** escrow là **bonus**. Vẫn chọn escrow; Medium thanh toán trực tiếp bị thay | Đã hỏi (Q-03, Forum D03); ✅ đóng 2026-11-25       | D06, D10            |
+| A10 | BE-M07, BE-M08             | BE-U01 chỉ dẫn chiếu BE-M01 → M06; không rõ shard + Redis cache còn bắt buộc ở microservices                                                      | Coi là **không bị thay thế** → vẫn thiết kế                                 | Đã hỏi (Q-04, Forum D04), chờ thầy       | D05                 |
 | A11 | PP-ROOM-M02                | Nằm ở mục Phòng nhưng nội dung là danh sách **booking**                                                                                           | Dữ liệu thuộc Reservation; màn hình thuộc PP FE                             | Không           | D03, D04            |
 | A12 | PP-BOOK-S01 + Common §7    | S01 nói "service/API"; PP-BOOK-U01 nói "normal entry points" của CP; INT-U01 bắt Kafka                                                            | **Đã chốt:** CP → PP booking qua **Kafka request/response**; failover qua consumer group | Không - đã chốt 2026-11-24 (bỏ Q-05) | D06, D07, D10       |
 | A13 | 2.1, 2.6                   | "Chỉ lễ tân được duyệt" nhưng lễ tân dùng chính tài khoản provider                                                                                | **Đã chốt:** một role duy nhất cho tài khoản provider; không có tài khoản lễ tân riêng | Không - đã chốt 2026-11-24 (bỏ Q-06) | D02, D04            |
@@ -70,6 +70,7 @@ created: 2026-11-24
 
 | Hạng mục | Nội dung |
 |---|---|
+| Trạng thái | ✅ **Đóng** 2026-11-25 theo CP: gói PMS của provider. Đã hỏi ở [[assignment-requirements/forum-qna/discussion-03/00-index\|Forum D03]], thầy chưa trả lời; trả lời khác mới mở lại (PQ-01) |
 | Bằng chứng | ID mang hậu tố S nhưng đặt dưới heading Ultimo của 2.9; câu chữ "premium membership is active" trong khi mục 2.9 nói rõ gói PMS **khác** Premium của khách |
 | Đề xuất | Coi là yêu cầu Ultimo; điều kiện là **gói PMS 200 USD/năm của provider** còn hiệu lực. Hiểu theo nghĩa Premium của khách là vô lý: provider không có Premium |
 | Liên quan Forum D02 | PP phải publish phòng lên PMS; cả 4 team kết nối PMS |
@@ -108,10 +109,11 @@ created: 2026-11-24
 
 | Hạng mục | Nội dung |
 |---|---|
+| Trạng thái | ✅ **Đóng** 2026-11-25 theo CP (K47): chỉ làm escrow. Đã hỏi ở [[assignment-requirements/forum-qna/discussion-03/00-index\|Forum D03]], thầy chưa trả lời; trả lời khác mới mở lại (PQ-03) |
 | Bằng chứng | Mở đầu 2.6.3: *"Ultimo requires booking-service redundancy and Escrow payment"*; PP-MONEY-U01: *"This optional flow replaces..."*; bằng chứng: *"If escrow is implemented..."*, *"Booking-service redundancy is required at Ultimo"* |
 | Đề xuất | Chọn escrow (AGENTS §3b, rationale Ultimo U1). Hệ quả: PP-MONEY-M01, M02 🔁; demo chỉ luồng escrow |
 | Rủi ro | Escrow phụ thuộc CP làm Authorize + Capture; nếu CP không làm thì luồng hỏng → theo dõi qua stand-up blocks |
-| Cập nhật [[assignment-requirements/clarifications/01-2026-11-24-bonus-feature-announcement\|CL-01]] | Giảng viên chuyển PP-MONEY-U01 + CP-MONEY-U04 thành **bonus**: làm được cộng, không làm không trừ. Câu "bắt buộc hay tùy chọn" **đã rõ** (tùy chọn). Còn mở: khi làm escrow thì có cần demo thêm thanh toán trực tiếp không → giữ Q-03 dạng rút gọn. Rủi ro CP tăng vì CP-MONEY-U04 cũng tùy chọn → chốt với CP, chuẩn bị mock (D01 Baseline §5) |
+| Cập nhật [[assignment-requirements/clarifications/01-2026-11-24-bonus-feature-announcement\|CL-01]] | Giảng viên chuyển PP-MONEY-U01 + CP-MONEY-U04 thành **bonus**: làm được cộng, không làm không trừ. Câu "bắt buộc hay tùy chọn" **đã rõ** (tùy chọn). Phần "khi làm escrow có cần demo thêm thanh toán trực tiếp không": đã chốt **không** (2026-11-25, PQ-03). Rủi ro CP tăng vì CP-MONEY-U04 cũng tùy chọn → chốt với CP, chuẩn bị mock (D01 Baseline §5) |
 
 ### A10 - BE-M07 (shard) và BE-M08 (Redis cache) ở microservices
 
@@ -158,7 +160,7 @@ Bằng chứng M2 cho PP-BOOK-U01 phải demo **cả hai** cơ chế khi tắt i
 
 ## 3. Câu hỏi đề xuất gửi giảng viên
 
-Đã chuyển nguyên văn Q-01 → Q-06 (EN) và trạng thái sang [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/01-lecturer-questions|Pending Questions - Hỏi giảng viên]]. Tin nhắn gửi thật: [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d01-requirements-traceability/04-lecturer-messages/01-srs-clarification-message|SRS Clarification Message]].
+Q-01, Q-03 đã đăng ([[assignment-requirements/forum-qna/discussion-03/01-questions|Forum D03]]); Q-02, Q-04 đã đăng, chờ thầy ([[assignment-requirements/forum-qna/discussion-04/01-questions|Forum D04]]); Q-05, Q-06 đã bỏ. Trạng thái: [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/01-lecturer-questions|Pending Questions - Hỏi giảng viên]]. Bản nháp trước khi đăng: [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d01-requirements-traceability/04-lecturer-messages/01-srs-clarification-message|SRS Clarification Message]].
 
 ## 4. Trả lời câu hỏi mở của PLAN-M1-02
 

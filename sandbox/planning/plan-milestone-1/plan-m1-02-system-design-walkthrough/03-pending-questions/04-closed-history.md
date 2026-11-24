@@ -8,7 +8,7 @@ created: 2026-11-24
 # 🗃️ Đã chốt - lịch sử
 
 > [!abstract] Tóm tắt
-> Mọi câu hỏi và quyết định đã chốt (43 mục tính đến 2026-11-24), kèm nguồn chốt. Ngày 2026-11-24 người dùng yêu cầu **chốt mọi mục đã có giả định / đề xuất**, nên các mục PQ-14 → PQ-26 (trừ PQ-16, PQ-22), PQ-37 và giả định của 4 câu hỏi thầy chuyển sang đây. Cột "Mã gốc" giữ mã cũ (Q-NN, Dn, On, Gnn, Cn, Pn) để tra từ tài liệu cũ.
+> Mọi câu hỏi và quyết định đã chốt (45 mục tính đến 2026-11-25), kèm nguồn chốt. Ngày 2026-11-24 người dùng yêu cầu **chốt mọi mục đã có giả định / đề xuất**, nên các mục PQ-14 → PQ-26 (trừ PQ-16, PQ-22), PQ-37 và giả định của 4 câu hỏi thầy chuyển sang đây. Cột "Mã gốc" giữ mã cũ (Q-NN, Dn, On, Gnn, Cn, Pn) để tra từ tài liệu cũ.
 
 **Điều hướng:** ⬆ [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/00-index|Pending Questions]] · ← Prev [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/03-cp-team|Team CP]] · Next → [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/05-d04-decision-analysis|Phân tích D04]]
 
@@ -59,6 +59,8 @@ created: 2026-11-24
 | PQ-26 · O6 | Cache routing trỏ sai shard ngay sau migration | Shard trả "không có dòng" thì đọc lại directory một lần rồi mới báo lỗi; ghi vào D05 khi viết | Người dùng 2026-11-24 ("cái gì assume rồi thì tích xanh") |
 | PQ-37 · CP P3, O4 | Lễ tân hủy booking escrow từ ngày check-in | Escrow còn `HELD` / `FAILED` → hủy + refund; `RELEASE_PENDING` / `RELEASED` → PP FE khóa nút hủy, BE trả lỗi nội bộ `FUNDS_RELEASED`; overbooking sau release xử lý ngoài hệ thống (R13, SM-08 T7, SM-09 T8) | Người dùng 2026-11-24 ("cái gì assume rồi thì tích xanh") |
 | PQ-11 (phía PP) · D02 C3 | SSO của PP | Google; CP tự chọn của mình (PQ-11 còn ở Team CP) | Người dùng 2026-11-24 (N1) |
+| PQ-01, PQ-03 · Q-01, Q-03 · A04, A09 · CP O2, O1, C9 | "premium membership" của PP-PMS-S02; escrow có thay hẳn luồng Medium | ✅ **Đóng.** PQ-01: gói PMS 200 USD/năm của provider, không phụ thuộc Premium của khách. PQ-03: chỉ làm escrow, không làm thêm direct payment + payout riêng. Câu hỏi đã đăng ở [[assignment-requirements/forum-qna/discussion-03/00-index\|Forum D03]], thầy chưa trả lời; trả lời khác thì mở lại | Người dùng 2026-11-25 (chốt theo CP: K47, C9; CP cũng hiểu PP-PMS-S02 là gói của provider) |
+| PQ-05 | Gửi thầy các câu hỏi còn lại (S1-24) | ✅ Q-01, Q-03 ở [[assignment-requirements/forum-qna/discussion-03/00-index\|Forum D03]] (24/11); Q-02, Q-04 ở [[assignment-requirements/forum-qna/discussion-04/00-index\|Forum D04]] (25/11). Thầy chưa trả lời cả hai thread | Người dùng 2026-11-25 (xác nhận đã đăng Canvas) |
 
 ## 🔗 Liên kết kiến thức
 - [[design-rationales/architecture-design-rationales/02-system-context-and-service-decomposition-rationale|System Context and Service Decomposition Rationale]]
