@@ -24,17 +24,17 @@ created: 2026-11-24
 
 ## 2. Chưa có giả định - chốt khi làm design
 
-| PQ | Mã gốc | Câu hỏi | Chốt ở |
-|---|---|---|---|
-| PQ-16 | Q-D03-3 | Chia owner 7 service cho 3 người (cụm A Account · B Catalogue, Search, PMS Integration · C Booking, Rating, Event) - cần team xác nhận người | Họp team PP |
-| PQ-22 | O1 | Shard vật lý: 2 schema trong 1 PostgreSQL hay 2 instance | D05 + D15 (phân bổ máy) |
-| PQ-27 | D03 R13 | Có hot standby cho Booking DB không | D05 |
-| PQ-31 | D18 P2 | Ai host PMS, PMS gồm service nào, mỗi team trong 4 team góp phần nào (Forum D02: cả 4 team phải góp và kết nối) | D18, làm cùng CP |
-| PQ-32 | D18 P4 | Topic Kafka, cặp request/response, correlation, resend PP ↔ PMS ↔ squad đối tác | D18 |
-| PQ-33 | D18 P5 | PP được chia sẻ dữ liệu gì lên PMS; rating của đối tác lấy thế nào | D18 |
-| PQ-34 | D18 P6 | Gói PMS 200 USD/năm: ai thu tiền, hết hạn thì gỡ phòng khỏi PMS ra sao | D18 |
-| PQ-35 | D18 P7 | Bên trong PMS Integration thể hiện ở D11 hay chỉ ở D14 | D18 / D11 |
-| PQ-36 | D18 P8 | Squad 10 (đối tác) phục vụ nước nào, `cityCode` có cùng định dạng không | D18 |
+| PQ    | Mã gốc  | Câu hỏi                                                                                                                                      | Chốt ở                  |
+| ----- | ------- | -------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------- |
+| PQ-16 | Q-D03-3 | Chia owner 7 service cho 3 người (cụm A Account · B Catalogue, Search, PMS Integration · C Booking, Rating, Event) - cần team xác nhận người | Họp team PP             |
+| PQ-22 | O1      | Shard vật lý: 2 schema trong 1 PostgreSQL hay 2 instance                                                                                     | D05 + D15 (phân bổ máy) |
+| PQ-27 | D03 R13 | Có hot standby cho Booking DB không                                                                                                          | D05                     |
+| PQ-31 | D18 P2  | Ai host PMS, PMS gồm service nào, mỗi team trong 4 team góp phần nào (Forum D02: cả 4 team phải góp và kết nối)                              | D18, làm cùng CP        |
+| PQ-32 | D18 P4  | Topic Kafka, cặp request/response, correlation, resend PP ↔ PMS ↔ squad đối tác                                                              | D18                     |
+| PQ-33 | D18 P5  | PP được chia sẻ dữ liệu gì lên PMS; rating của đối tác lấy thế nào                                                                           | D18                     |
+| PQ-34 | D18 P6  | Gói PMS 200 USD/năm: ai thu tiền, hết hạn thì gỡ phòng khỏi PMS ra sao                                                                       | D18                     |
+| PQ-35 | D18 P7  | Bên trong PMS Integration thể hiện ở D11 hay chỉ ở D14                                                                                       | D18 / D11               |
+| PQ-36 | D18 P8  | Squad 10 (đối tác) phục vụ nước nào, `cityCode` có cùng định dạng không                                                                      | D18                     |
 
 Nguyên tắc PMS (2026-11-24): PP + CP tự chốt, không chờ squad đối tác; đối tác trễ thì dùng mock (Forum D02).
 

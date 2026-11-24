@@ -17,6 +17,7 @@ milestone: Milestone-1
 | # | Tài liệu | Nội dung |
 |---|---|---|
 | 1 | [[pps-provider-portal-master/meeting-minutes/sprint-1-22-11-2026/01-2026-11-22-sprint-planning\|Sprint Planning — 2026-11-22]] | Chốt lịch họp theo sprint, brief repo, ambiguity requirement, hosting/VPS, Kubernetes; 5 action item tuần tới |
+| 2 | [[pps-provider-portal-master/meeting-minutes/sprint-1-22-11-2026/02-2026-11-24-daily-stand-up\|Daily Stand-up — 2026-11-24]] | Deploy strategy M2 (GCP), làm việc với branch master, PP tự design PMS; chia design D05 → D18 thành 3 batch cho Minh, Hải; Hải clear pending questions 01 → 04 |
 
 ## 🔗 Liên kết kiến thức
 - [[pps-provider-portal-master/meeting-minutes/00-index|Meeting Minutes]]

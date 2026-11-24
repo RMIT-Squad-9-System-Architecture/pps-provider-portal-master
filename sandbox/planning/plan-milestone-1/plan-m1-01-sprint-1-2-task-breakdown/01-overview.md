@@ -45,7 +45,7 @@ created: 2026-11-23
 ```mermaid
 flowchart TB
     subgraph SP1["Sprint 1 - 22/11 → 28/11"]
-        A1["22/11 Sprint Planning"] --> A2["25/11 Design draft + Stand-up 1"]
+        A1["22/11 Sprint Planning"] --> A0["24/11 Stand-up 1: chia design batch"] --> A2["25/11 Design batch 1 (21:00)"]
         A2 --> A3["27/11 Data model v1 + Charter duyệt + Stand-up 2"]
         A3 --> A4["28/11 Container v1 + Wireframe + Traceability"]
     end
@@ -67,8 +67,10 @@ flowchart TB
 | Ngày       | Mốc                                                                                                                 | Requirement            | Task                        |
 | ---------- | ------------------------------------------------------------------------------------------------------------------- | ---------------------- | --------------------------- |
 | 22/11 (CN) | Sprint 1 Planning                                                                                                   | TW-S05                 | Đã họp                      |
-| 25/11 (T4) | Draft design + service decomposition; Stand-up 1                                                                    | TW-S04                 | S1-06, S1-09                |
-| 27/11 (T6) | Data model v1 cả 3 cụm; Project Charter đã duyệt; Stand-up 2                                                        | M1-D01, M1-D02, TW-E04 | S1-08, S1-10, S1-17 → S1-19 |
+| 24/11 (T3) | Stand-up 1 (họp sớm hơn dự kiến 25/11): chia design D05 → D18 thành 3 batch cho Minh, Hải | TW-S04 | S1-09, S1-26 → S1-32 |
+| 25/11 (T4) | 09:00 clear pending questions 01 → 04; 21:00 design batch 1 (D05, D06, D07, D09, D12, D13) | - | S1-26, S1-29, S1-32 |
+| 26/11 (T5) | Design batch 2 (D08, D10, D11, D14 - 22:00; D15 - 21:00) | - | S1-27, S1-30 |
+| 27/11 (T6) | Data model v1 cả 3 cụm; Project Charter đã duyệt; Stand-up 2; design batch 3 (D17 - 22:00, D18 - 21:00)               | M1-D01, M1-D02, TW-E04 | S1-08, S1-10, S1-17 → S1-19, S1-28, S1-31 |
 | 28/11 (T7) | Container diagram v1, wireframe v1, traceability matrix                                                             | ARCH-D01, TW-S07       | S1-20 → S1-23               |
 | 28-29/11   | Sprint 1 Review & Retrospective + Sprint 2 Planning (giờ hẹn cụ thể gần cuối tuần, theo quyết định #1 của biên bản) | TW-S05                 | S1-12, S1-13                |
 | 01/12 (T3) | **Freeze sơ đồ**: 2 container + 4 component + squad data model; Stand-up 3                                          | ARCH-D01…D06           | S2-04 → S2-11, S2-23        |
