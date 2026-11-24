@@ -15,7 +15,7 @@ Biên bản được chia theo folder từng sprint `sprint-N-DD-MM-YYYY/` (ngà
 
 | # | Sprint | Nội dung |
 |---|---|---|
-| 1 | [[pps-provider-portal-master/meeting-minutes/sprint-1-22-11-2026/00-index\|Sprint 1 — 22/11/2026]] | Sprint Planning 2026-11-22: chốt lịch họp theo sprint, brief repo, ambiguity requirement, hosting/VPS, Kubernetes; 5 action item tuần tới |
+| 1 | [[pps-provider-portal-master/meeting-minutes/sprint-1-22-11-2026/00-index\|Sprint 1 — 22/11/2026]] | Sprint Planning 2026-11-22 (lịch họp, brief repo, ambiguity, hosting/VPS, Kubernetes); Daily Stand-up 2026-11-24 (deploy strategy M2, PP tự design PMS, chia design D05 → D18) |
 
 ## 🔗 Liên kết kiến thức
 - [[group-contract/00-index|Group Contract]]

@@ -24,19 +24,19 @@ aliases: [PLAN-M1-01 Workload, Workload and Coverage]
 
 | Thành viên | Sprint 1 | Sprint 2 | Tổng | Số task owner (S1 + S2) |
 |---|---|---|---|---|
-| Luong Chi Bach | 30 h | 40.5 h | 70.5 h | 7 + 16 |
-| Tran Nhat Minh | 29 h | 39.5 h | 68.5 h | 10 + 15 |
-| Tran Dinh Hai | 29 h | 39.5 h | 68.5 h | 9 + 16 |
-| **Tổng** | **88 h** | **119.5 h** | **207.5 h** | |
+| Luong Chi Bach | 31 h | 40.5 h | 71.5 h | 8 + 16 |
+| Tran Nhat Minh | 28 h + S1-26 → S1-28 | 39.5 h | 67.5 h + [CẦN ĐIỀN] | 12 + 15 |
+| Tran Dinh Hai | 29 h + S1-29 → S1-32 | 39.5 h | 68.5 h + [CẦN ĐIỀN] | 13 + 16 |
+| **Tổng** | **88 h + design batch** | **119.5 h** | **207.5 h + design batch** | |
 
-Task chung cả team (S2-27, S2-30, S2-31) tính 1 task cho mỗi người. `S1-24` (1 h) thêm ngày 2026-11-24 từ walkthrough D01 của PLAN-M1-02.
+Task chung cả team (S2-27, S2-30, S2-31) tính 1 task cho mỗi người. `S1-24` (1 h) thêm ngày 2026-11-24 từ walkthrough D01 của PLAN-M1-02. Theo [[meeting-minutes/sprint-1-22-11-2026/02-2026-11-24-daily-stand-up|Stand-up 24/11]]: `S1-09` (1 h) chuyển từ Minh sang Bach; thêm design batch `S1-26` → `S1-31` và `S1-32` cho Minh, Hai - effort chưa ước lượng (`[CẦN ĐIỀN]`), biểu đồ dưới chỉ tính phần đã có số giờ.
 
 ```chart
 type: bar
 labels: [Luong Chi Bach, Tran Nhat Minh, Tran Dinh Hai]
 series:
   - title: Sprint 1 (h)
-    data: [30, 29, 29]
+    data: [31, 28, 29]
   - title: Sprint 2 (h)
     data: [40.5, 39.5, 39.5]
 width: 70%
@@ -49,9 +49,9 @@ Số task của Bach ở Sprint 1 ít hơn vì gồm hai task lớn trên đư�
 
 | Thành viên | Sprint 1 | Sprint 2 |
 |---|---|---|
-| Luong Chi Bach | S1-05 K8s findings · S1-06 Design draft · S1-12 Chủ trì retro · S1-17 DM cụm A · S1-20 BE container v1 · S1-23a Wireframe 2.1-2.3 · S1-24 Tin nhắn hỏi thầy | S2-01 DM v2 A · S2-04 Squad DM · S2-06 BE component #2 · S2-09 BE container v2 · S2-12a Trace · S2-13a Quality · S2-15 Setup report · S2-16 Chương Intro/BE · S2-20a Review · S2-23 Stand-up 3 · S2-25 Bộ trình bày · S2-26a Q&A · S2-27 · S2-30 · S2-31 · S2-32 Ước lượng M2 |
-| Tran Nhat Minh | S1-02 Quốc gia · S1-03 Hosting · S1-04 Mock K8s · S1-09 Stand-up 1 · S1-13 Biên bản retro · S1-14 Chốt với CP · S1-16 PMS contract draft · S1-18 DM cụm B · S1-22 Traceability · S1-23b Wireframe 2.9-2.10 | S2-02 DM v2 B · S2-05 BE component #1 · S2-08 FE headless · S2-11 PMS contract · S2-12b Trace · S2-13b Quality · S2-14 Traceability cuối · S2-17 Chương Data model · S2-20b Review · S2-24 Stand-up 4 · S2-26b Q&A · S2-27 · S2-28 Nộp bài · S2-30 · S2-31 |
-| Tran Dinh Hai | S1-01 Mail thầy · S1-07 Setup board · S1-08 Project Charter · S1-10 Stand-up 2 · S1-11 Clarifications · S1-15 API contract follow-up · S1-19 DM cụm C · S1-21 FE container v1 · S1-23c Wireframe 2.4/2.6/2.8 | S2-03 DM v2 C · S2-07 FE component #1 · S2-10 FE container v2 · S2-33 Wireframe v2 · S2-12c Trace · S2-13c Quality · S2-18 Chương FE/UX/Teamwork · S2-19 Checklist · S2-20c Review · S2-21 Contribution · S2-22 Evidence + audit · S2-26c Q&A · S2-27 · S2-29 Retro S2 · S2-30 · S2-31 |
+| Luong Chi Bach | S1-05 K8s findings · S1-06 Design draft · S1-09 Stand-up 1 (24/11) · review S1-26 → S1-32 · S1-12 Chủ trì retro · S1-17 DM cụm A · S1-20 BE container v1 · S1-23a Wireframe 2.1-2.3 · S1-24 Tin nhắn hỏi thầy | S2-01 DM v2 A · S2-04 Squad DM · S2-06 BE component #2 · S2-09 BE container v2 · S2-12a Trace · S2-13a Quality · S2-15 Setup report · S2-16 Chương Intro/BE · S2-20a Review · S2-23 Stand-up 3 · S2-25 Bộ trình bày · S2-26a Q&A · S2-27 · S2-30 · S2-31 · S2-32 Ước lượng M2 |
+| Tran Nhat Minh | S1-02 Quốc gia · S1-03 Hosting · S1-04 Mock K8s · S1-13 Biên bản retro · S1-14 Chốt với CP · S1-16 PMS contract draft · S1-18 DM cụm B · S1-22 Traceability · S1-23b Wireframe 2.9-2.10 · S1-26 Design D05, D06 · S1-27 Design D08, D10, D11, D14 · S1-28 Design D17 | S2-02 DM v2 B · S2-05 BE component #1 · S2-08 FE headless · S2-11 PMS contract · S2-12b Trace · S2-13b Quality · S2-14 Traceability cuối · S2-17 Chương Data model · S2-20b Review · S2-24 Stand-up 4 · S2-26b Q&A · S2-27 · S2-28 Nộp bài · S2-30 · S2-31 |
+| Tran Dinh Hai | S1-01 Mail thầy · S1-07 Setup board · S1-08 Project Charter · S1-10 Stand-up 2 · S1-11 Clarifications · S1-15 API contract follow-up · S1-19 DM cụm C · S1-21 FE container v1 · S1-23c Wireframe 2.4/2.6/2.8 · S1-29 Design D07, D09, D12, D13 · S1-30 Design D15 · S1-31 Design D18 · S1-32 Clear pending questions | S2-03 DM v2 C · S2-07 FE component #1 · S2-10 FE container v2 · S2-33 Wireframe v2 · S2-12c Trace · S2-13c Quality · S2-18 Chương FE/UX/Teamwork · S2-19 Checklist · S2-20c Review · S2-21 Contribution · S2-22 Evidence + audit · S2-26c Q&A · S2-27 · S2-29 Retro S2 · S2-30 · S2-31 |
 
 ## 3. Ma trận TW-S07
 

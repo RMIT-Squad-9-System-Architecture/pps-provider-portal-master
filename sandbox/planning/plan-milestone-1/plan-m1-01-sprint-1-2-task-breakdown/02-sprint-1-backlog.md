@@ -9,7 +9,7 @@ sprint-end: 2026-11-28
 # 🏃 Sprint 1 Backlog - 22/11 → 28/11/2026
 
 > [!abstract] Tóm tắt
-> Sprint 1 gồm 25 task (22 mã task + 3 task con wireframe; 87 h, mỗi người 29 h): triển khai **toàn bộ** biên bản Sprint Planning 22/11 (6 action item giữ nguyên owner/deadline, 5 quyết định, 2 mục hậu kiểm, 2 blocker - đối chiếu ở §3), thêm việc quy trình (GitHub Project, Project Charter, stand-up, retro), tích hợp squad (notation ERD, API/PMS contract) và thiết kế v1 (data model 3 cụm, 2 container diagram, wireframe, traceability matrix). Sprint goal: **có bản thiết kế v1 đầy đủ để Sprint 2 chỉ còn chi tiết hóa và viết report**.
+> Sprint 1 gồm 34 task (22 mã task + 3 task con wireframe ban đầu; thêm S1-24, S1-25 ngày 24/11 và S1-26 → S1-32 theo [[meeting-minutes/sprint-1-22-11-2026/02-2026-11-24-daily-stand-up|Daily Stand-up 24/11]]: chia design D05 → D18 thành 3 batch cho Minh, Hải + clear pending questions): triển khai **toàn bộ** biên bản Sprint Planning 22/11 (6 action item giữ nguyên owner/deadline, 5 quyết định, 2 mục hậu kiểm, 2 blocker - đối chiếu ở §3), thêm việc quy trình (GitHub Project, Project Charter, stand-up, retro), tích hợp squad (notation ERD, API/PMS contract) và thiết kế v1 (data model 3 cụm, 2 container diagram, wireframe, traceability matrix). Sprint goal: **có bản thiết kế v1 đầy đủ để Sprint 2 chỉ còn chi tiết hóa và viết report**.
 
 **Điều hướng:** [[sandbox/planning/plan-milestone-1/plan-m1-01-sprint-1-2-task-breakdown/00-index|🏠 PLAN-M1-01]] · ← Prev [[sandbox/planning/plan-milestone-1/plan-m1-01-sprint-1-2-task-breakdown/01-overview|Overview]] · Next → [[sandbox/planning/plan-milestone-1/plan-m1-01-sprint-1-2-task-breakdown/03-sprint-2-backlog|Sprint 2 Backlog]]
 
@@ -19,7 +19,7 @@ sprint-end: 2026-11-28
 |---|---|
 | 1 | [[#1. Sprint goal]] |
 | 2 | [[#2. Cụm data model và service đề xuất]] |
-| 3 | [[#3. Backlog]] (§3.0 đối chiếu biên bản Sprint Planning) |
+| 3 | [[#3. Backlog]] (§3.0 đối chiếu biên bản Sprint Planning; §3.5 design task từ Stand-up 24/11) |
 | 4 | [[#4. Phụ thuộc giữa các task]] |
 | 5 | [[#5. DoD riêng từng task]] |
 | 6 | [[#6. Issue trên GitHub Project]] |
@@ -63,6 +63,7 @@ Mọi mục của [[meeting-minutes/sprint-1-22-11-2026/01-2026-11-22-sprint-pla
 | Quyết định #3 | Các điểm ambiguity (PMS, level Ultimo, …) còn cần chốt - đang ở task Microsoft Teams | S1-01, S1-11, S1-16 | Level Ultimo đã chốt (AGENTS §3b); PMS đã có Forum D02 §1b, phần còn mở chốt trong PMS contract S1-16 |
 | Quyết định #4 | Mail thầy hỏi tài trợ VPS; song song tìm dịch vụ VPS | S1-01, S1-03 | Như Action #2, #5 |
 | Quyết định #5 | A Minh code 2 mock codebase để Bách luyện Kubernetes | S1-04, S1-05 | Như Action #3a, #3b |
+| Stand-up 24/11 | Chia design D05 → D18 (trừ D16) thành 3 batch; Hải clear pending questions 01 → 04; Bách đẩy biên bản + record, check prompt design | S1-26 → S1-32, S1-09 | Xem §3.5 và [[meeting-minutes/sprint-1-22-11-2026/02-2026-11-24-daily-stand-up\|biên bản Stand-up 24/11]]; D09 → Hải (người dùng xác nhận) |
 | Hậu kiểm 1 | Upload tasks lên Microsoft Teams (assignee, deadline, effort) | S1-07 | Forum D02 §3c bắt buộc giao task qua **GitHub Project** → upload lên GitHub Project (có thể giữ bản thông báo trên Teams) |
 | Hậu kiểm 2 | Ghi rationale khi chốt quyết định kỹ thuật (hosting/VPS, Kubernetes, quốc gia) | S1-02, S1-03, S1-05 | Mục rationale nằm trong DoD riêng của từng task |
 | Blocker 1 | Ambiguity requirement cần hỏi Lecturer qua mail | S1-01 → S1-11 | - |
@@ -85,7 +86,7 @@ Mọi mục của [[meeting-minutes/sprint-1-22-11-2026/01-2026-11-22-sprint-pla
 |---|---|---|---|---|---|---|
 | S1-07 | Setup GitHub Project: tạo cột "Retrospective Meeting", field Reviewer/Deadline/Effort, issue template DoD, chuyển mọi task từ Microsoft Teams sang issue | Tran Dinh Hai | Luong Chi Bach | 24/11 22:00 | 3 h | TW-S01, TW-S03, TW-U01, TW-U03, Forum D02 §3c |
 | S1-08 | Project Charter: draft Markdown → duyệt → chuyển `.docx` | Tran Dinh Hai | Tran Nhat Minh | Draft 26/11 · duyệt 27/11 | 5 h | M1-D02, TW-E04, P4 |
-| S1-09 | Biên bản Stand-up 1 (25/11), đăng cột Documentation trong 24 h | Tran Nhat Minh | Tran Dinh Hai | 26/11 22:00 | 1 h | TW-S04 |
+| S1-09 | Biên bản Stand-up 1 (họp sớm 24/11 thay vì 25/11), đăng cột Documentation trong 24 h; đẩy biên bản + record cho Hải, Minh | Luong Chi Bach (đổi từ Tran Nhat Minh theo Stand-up 24/11) | Tran Dinh Hai | 25/11 22:00 | 1 h | TW-S04 |
 | S1-10 | Biên bản Stand-up 2 (27/11), đăng cột Documentation trong 24 h | Tran Dinh Hai | Luong Chi Bach | 28/11 22:00 | 1 h | TW-S04 |
 | S1-11 | Ghi clarification `CL-NN` khi thầy trả lời mail + cập nhật tài liệu bị ảnh hưởng | Tran Dinh Hai | Luong Chi Bach | 24 h sau khi có reply | 2 h | AGENTS §3d.4-5 |
 | S1-12 | Chủ trì Sprint 1 Review & Retrospective + Sprint 2 Planning (demo thiết kế v1) | Luong Chi Bach | Tran Nhat Minh | 28-29/11 | 2 h | TW-S05 |
@@ -115,6 +116,22 @@ Mọi mục của [[meeting-minutes/sprint-1-22-11-2026/01-2026-11-22-sprint-pla
 | S1-24 | Gửi tin nhắn hỏi giảng viên về điểm bất thường PP SRS (A04, A09; thêm 2026-11-24 từ walkthrough D01) | Luong Chi Bach | Tran Dinh Hai | 26/11 22:00 | 1 h | AGENTS §3d, §3e |
 | S1-25 | Thiết kế branding kit chung cho cả squad RoomScanner (CP + PP): logo, bảng màu, font hỗ trợ tiếng Việt + tiếng Thái, design token, hướng dẫn dùng (thêm 2026-11-24 theo yêu cầu người dùng) | [CẦN ĐIỀN] | [CẦN ĐIỀN] (1 PP + 1 CP) | [CẦN ĐIỀN] (nên trước S1-23a/b/c) | [CẦN ĐIỀN] | FE-M01, TW-S07 (3) |
 
+### 3.5. Design task từ Stand-up 24/11
+
+Theo [[meeting-minutes/sprint-1-22-11-2026/02-2026-11-24-daily-stand-up|Daily Stand-up 24/11]]: Bách đã design xong D01 → D04; các design còn lại của [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/00-index|PLAN-M1-02]] chia 3 batch. Reviewer mọi batch là Bách (check prompt trước khi implement). Design task là issue **mới**; issue vẽ sơ đồ chính thức liên quan (cột cuối) giữ nguyên owner/hạn (người dùng xác nhận 2026-11-24). D16 (squad design CP + PP) chưa giao trong buổi họp → giữ S2-04.
+
+| ID | Task | Assignee | Reviewer | Deadline | Effort | Requirement | Issue sơ đồ liên quan |
+|---|---|---|---|---|---|---|---|
+| S1-26 | Design Batch 1: D05 Data storage strategy, D06 Messaging & integration (Kafka) | Tran Nhat Minh | Luong Chi Bach | 25/11 21:00 | [CẦN ĐIỀN] | BE-U02, BE-U03, BE-U09, BE-M07, BE-M08, INT-U01 → INT-U03 | S1-15, S1-16 |
+| S1-27 | Design Batch 2: D08 BE container, D10 BE component Reservation & Payment, D11 BE component PMS Integration, D14 Feature flow traces | Tran Nhat Minh | Luong Chi Bach | 26/11 22:00 | [CẦN ĐIỀN] | ARCH-D01, ARCH-D02, ARCH-D04 → D06, BE-U01 → BE-U09, M1-P02 | S1-20, S2-05, S2-06, S2-09, S2-12a/b/c |
+| S1-28 | Design Batch 3: D17 Quality attribute justification | Tran Nhat Minh | Luong Chi Bach | 27/11 22:00 | [CẦN ĐIỀN] | M1-P03 | S2-13a/b/c |
+| S1-29 | Design Batch 1: D07 Edge, security & resilience, D09 FE architecture & container, D12 FE component nghiệp vụ, D13 FE component headless | Tran Dinh Hai | Luong Chi Bach | 25/11 21:00 | [CẦN ĐIỀN] | BE-U04 → BE-U08, ARCH-D01, ARCH-D03, FE-U01, FE-U02, FE-L01 → FE-L05 | S1-21, S2-07, S2-08, S2-10 |
+| S1-30 | Design Batch 2: D15 Deployment view (chuẩn bị M2) | Tran Dinh Hai | Luong Chi Bach | 26/11 21:00 | [CẦN ĐIỀN] | DEP-U01 → DEP-U06 | S1-03, S1-05 |
+| S1-31 | Design Batch 3: D18 PMS shared design (PP tự design PMS rồi handoff cho team khác - quyết định #1 Stand-up 24/11) | Tran Dinh Hai | Luong Chi Bach | 27/11 21:00 | [CẦN ĐIỀN] | BE-U09, PP-PMS-S01, PP-PMS-S02, INT-U01 → INT-U03, TW-S06 | S1-16, S2-11 |
+| S1-32 | Clear pending questions tồn đọng của PLAN-M1-02 (chỉ note 01 → 04), PP team tự quyết, push `main`; ping thầy qua Teams về discussion đang chờ | Tran Dinh Hai | Luong Chi Bach | 25/11 09:00 | [CẦN ĐIỀN] | AGENTS §3c.7-8, §3d, §3e | - |
+
+Quy ước làm design task (Stand-up 24/11): branch `feature/<tên>/d01-d02 <mã-task-design>`; discussion/requirement mới push `main` rồi rebase branch đang làm; câu hỏi cần thầy log ngay cho Bách (urgent thì ping thầy qua Teams); câu hỏi mới trong `03-pending-questions/` người làm tự clear và update.
+
 > Tiền tố ID theo [[assignment-requirements/vi/03-provider-portal-srs-vi|PP SRS]]: `PP-REG`, `PP-LOGIN`, `PP-PROFILE`, `PP-ROOM`, `PP-SEARCH`, `PP-BOOK`, `PP-MONEY`, `PP-RATING`, `PP-DISCOUNT`, `PP-PMS`, `PP-EVENT`. Khi tạo issue, liệt kê ID cụ thể (ví dụ `PP-LOGIN-U04`).
 
 ## 4. Phụ thuộc giữa các task
@@ -131,6 +148,11 @@ flowchart LR
     S22 -. "điểm bất thường D01" .-> S24["S1-24 Tin nhắn hỏi thầy"]
     S24 -. "câu trả lời" .-> S22
     S07["S1-07 Setup board"] --> S09["S1-09 Stand-up 1"]
+    S32["S1-32 Clear pending questions"] --> S26["S1-26 Design B1 Minh"] & S29["S1-29 Design B1 Hai"]
+    S26 --> S27["S1-27 Design B2 Minh"] --> S28["S1-28 Design B3 Minh"]
+    S29 --> S27
+    S29 --> S30["S1-30 Design B2 Hai"] --> S31["S1-31 Design B3 Hai"]
+    S26 --> S31
     S04["S1-04 Mock K8s"] --> S05["S1-05 Tìm hiểu K8s"]
     style S06 fill:#922B21,stroke:#641E16,color:#ffffff
     style S12 fill:#1E8449,stroke:#145A32,color:#ffffff
@@ -186,9 +208,10 @@ Mỗi task tick **DoD chung D1-D5** ([[sandbox/planning/plan-milestone-1/plan-m1
 - [ ] File `.docx` final sẵn sàng nộp trước M1
 
 ### S1-09, S1-10 - Biên bản stand-up
-- [ ] Tạo từ template; có did/do/blocks cho **từng** thành viên
-- [ ] Đăng lên cột Documentation trong 24 h; `github-board-uploaded: true`
+- [ ] Tạo từ template; có did/do/blocks cho **từng** thành viên (S1-09: đã tạo, còn `[CẦN ĐIỀN]` giờ họp, chủ trì, Did của Hải)
+- [ ] Đăng lên cột Documentation trong 24 h; `github-board-uploaded: true` (S1-09: [#82](https://github.com/8Knights-Squad-System-Architecture/pps-provider-portal-master/issues/82))
 - [ ] Đã thêm vào index sprint
+- [ ] S1-09: đẩy biên bản + record cho Hải, Minh
 
 ### S1-11 - Ghi clarification
 - [ ] Note `NN-YYYY-MM-DD-<chu-de>.md`, `id: CL-NN`, câu hỏi/đáp nguyên văn
@@ -254,9 +277,22 @@ Mỗi task tick **DoD chung D1-D5** ([[sandbox/planning/plan-milestone-1/plan-m1
 - [ ] File design token chia sẻ với team CP; CP đồng ý (có bằng chứng)
 - [ ] Hướng dẫn dùng trong `documents/system-branding/`, cập nhật `00-index.md`; báo các task wireframe S1-23a/b/c
 
+### S1-26 → S1-31 - Design batch
+- [ ] Mỗi design D-NN của batch có note walkthrough trong folder tương ứng của [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/00-index|PLAN-M1-02]], trace được ID requirement (Ultimo + cấp dưới còn hiệu lực)
+- [ ] Prompt implement đã được Bách check trước khi chạy
+- [ ] Câu hỏi mở đưa vào `03-pending-questions/` (PQ-NN) và tự clear/update; câu hỏi cần thầy đã log cho Bách
+- [ ] Cập nhật trạng thái design trong `02-dependency-matrix.md` và [[sandbox/status-tracking|Status Tracking]]
+- [ ] Làm trên branch `feature/<tên>/...`, rebase theo `main` mới nhất, PR link vào issue
+
+### S1-32 - Clear pending questions
+- [ ] Rà mọi mục mở trong note 01 (thầy), 02 (team PP), 03 (team CP); mục của team PP do Hải chốt kèm lý do ngắn
+- [ ] Mục đã chốt chuyển sang 04 (lịch sử) kèm nguồn chốt; dashboard `03-pending-questions/00-index.md` cập nhật
+- [ ] Push `main` trước 09:00 25/11, báo team rebase branch design
+- [ ] Đã ping thầy qua Teams về discussion đang chờ; ghi ngày vào issue
+
 ## 6. Issue trên GitHub Project
 
-Đã log lên [Provider-Portal-Board](https://github.com/orgs/8Knights-Squad-System-Architecture/projects/1) ngày 2026-11-23: issue trong repo `pps-provider-portal-master`, milestone "Milestone 1", Status **Sprint Backlog**, field Sprint / Deadline / Effort (h) / Task Reviewer đã điền. Tiêu đề và nội dung issue viết tiếng Anh; DoD chung D1-D5 + DoD riêng nằm trong body.
+Đã log lên [Provider-Portal-Board](https://github.com/orgs/8Knights-Squad-System-Architecture/projects/1) ngày 2026-11-23: issue trong repo `pps-provider-portal-master`, milestone "Milestone 1", Status **Sprint Backlog**, field Sprint / Deadline / Effort (h) / Task Reviewer đã điền. Tiêu đề và nội dung issue viết tiếng Anh; DoD chung D1-D5 + DoD riêng nằm trong body. S1-26 → S1-32 log ngày 2026-11-24 (issue #75 → #81, Sprint Backlog, reviewer Luong Chi Bach), Effort (h) để trống chờ owner ước lượng.
 
 | ID | Issue | Tiêu đề trên board |
 |---|---|---|
@@ -268,7 +304,7 @@ Mỗi task tick **DoD chung D1-D5** ([[sandbox/planning/plan-milestone-1/plan-m1
 | S1-06 | [#10](https://github.com/8Knights-Squad-System-Architecture/pps-provider-portal-master/issues/10) | Draft first design: service decomposition, DB per service, Kafka topic outline |
 | S1-07 | [#11](https://github.com/8Knights-Squad-System-Architecture/pps-provider-portal-master/issues/11) | Set up GitHub Project: Retrospective Meeting column, DoD issue template, move all tasks from Teams |
 | S1-08 | [#12](https://github.com/8Knights-Squad-System-Architecture/pps-provider-portal-master/issues/12) | Project Charter: Markdown draft → approval → .docx |
-| S1-09 | [#13](https://github.com/8Knights-Squad-System-Architecture/pps-provider-portal-master/issues/13) | Stand-up 1 minutes (25/11) |
+| S1-09 | [#13](https://github.com/8Knights-Squad-System-Architecture/pps-provider-portal-master/issues/13) | Stand-up 1 minutes (24/11) - đổi owner sang Bach, hạn 25/11, In-Progress (2026-11-24); biên bản đăng tại [#82](https://github.com/8Knights-Squad-System-Architecture/pps-provider-portal-master/issues/82) |
 | S1-10 | [#14](https://github.com/8Knights-Squad-System-Architecture/pps-provider-portal-master/issues/14) | Stand-up 2 minutes (27/11) |
 | S1-11 | [#15](https://github.com/8Knights-Squad-System-Architecture/pps-provider-portal-master/issues/15) | Record lecturer clarifications (CL-NN) and update affected docs |
 | S1-12 | [#16](https://github.com/8Knights-Squad-System-Architecture/pps-provider-portal-master/issues/16) | Facilitate Sprint 1 Review & Retrospective + Sprint 2 Planning |
@@ -287,6 +323,13 @@ Mỗi task tick **DoD chung D1-D5** ([[sandbox/planning/plan-milestone-1/plan-m1
 | S1-23c | [#29](https://github.com/8Knights-Squad-System-Architecture/pps-provider-portal-master/issues/29) | Wireframes v1 - room management, booking approval, discounts (SRS 2.4, 2.6, 2.8) |
 | S1-24 | [#71](https://github.com/8Knights-Squad-System-Architecture/pps-provider-portal-master/issues/71) | Send SRS clarification message to the lecturer (PMS subscription, escrow) |
 | S1-25 | [#72](https://github.com/8Knights-Squad-System-Architecture/pps-provider-portal-master/issues/72) | Design squad-wide branding kit for RoomScanner (CP + PP) |
+| S1-26 | [#75](https://github.com/8Knights-Squad-System-Architecture/pps-provider-portal-master/issues/75) | Design Batch 1 - D05, D06 (Data storage strategy; Messaging & integration (Kafka)) |
+| S1-27 | [#76](https://github.com/8Knights-Squad-System-Architecture/pps-provider-portal-master/issues/76) | Design Batch 2 - D08, D10, D11, D14 |
+| S1-28 | [#77](https://github.com/8Knights-Squad-System-Architecture/pps-provider-portal-master/issues/77) | Design Batch 3 - D17 (Quality attribute justification) |
+| S1-29 | [#78](https://github.com/8Knights-Squad-System-Architecture/pps-provider-portal-master/issues/78) | Design Batch 1 - D07, D09, D12, D13 |
+| S1-30 | [#79](https://github.com/8Knights-Squad-System-Architecture/pps-provider-portal-master/issues/79) | Design Batch 2 - D15 (Deployment view (M2 preparation)) |
+| S1-31 | [#80](https://github.com/8Knights-Squad-System-Architecture/pps-provider-portal-master/issues/80) | Design Batch 3 - D18 (PMS shared design) |
+| S1-32 | [#81](https://github.com/8Knights-Squad-System-Architecture/pps-provider-portal-master/issues/81) | Clear pending questions 01-04 of PLAN-M1-02 and push to main |
 
 ## 🔗 Liên kết kiến thức
 - [[sandbox/planning/plan-milestone-1/plan-m1-01-sprint-1-2-task-breakdown/01-overview|PLAN-M1-01 Overview]]
@@ -296,3 +339,4 @@ Mỗi task tick **DoD chung D1-D5** ([[sandbox/planning/plan-milestone-1/plan-m1
 - [[assignment-requirements/forum-qna/discussion-02/03-interpretation|Forum D02 - Interpretation]]
 - [[c4-rules/03-excalidraw-c4-drawing|Excalidraw C4 Drawing]]
 - [[templates/01-meeting-minutes/01-meeting-minutes-template|Meeting Minutes Template]]
+- [[meeting-minutes/sprint-1-22-11-2026/02-2026-11-24-daily-stand-up|Daily Stand-up - 2026-11-24]]
