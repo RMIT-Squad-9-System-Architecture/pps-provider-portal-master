@@ -1,0 +1,336 @@
+---
+id: HO-M1-03
+tags: [handoff, milestone-1, state-machine, data-model, pps]
+aliases: [D04 State Machines, State machines Provider Portal]
+status: Draft
+created: 2026-11-24
+---
+# 🔄 State machines của data model Provider Portal
+
+> [!abstract] Tóm tắt
+> 18 state machine (SM-01 → SM-18) cho mọi cột `status` / vòng đời trong [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d04-service-data-model/01-provider-portal-erd-all-services-v02.excalidraw|ERD D04]]. Mỗi máy là **một bảng chuyển trạng thái**: từ trạng thái nào, sự kiện gì, điều kiện chặn (guard), sang trạng thái nào, hành động đi kèm trong cùng transaction, và **liên kết sang máy khác** mà bước đó kích hoạt (ví dụ duyệt booking → [[#SM-09 Escrow transaction|SM-09]] T2 → [[#SM-10 Payment operation|SM-10]] T1). Giá trị enum khớp đúng kiểu `ENUM(...)` trong ERD và `01-shared-types.md` của API contract. Trạng thái: **đề xuất, chờ team review**.
+
+**Điều hướng:** ⬆ [[sandbox/handoffs/handoffs-milestone-1/ho-m1-03-d04-data-model-erd-conventions/00-index|HO-M1-03]] · ← Prev [[sandbox/handoffs/handoffs-milestone-1/ho-m1-03-d04-data-model-erd-conventions/02-erd-design-conventions|ERD Conventions]] · [[sandbox/handoffs/handoffs-milestone-1/ho-m1-03-d04-data-model-erd-conventions/01-d04-data-model-handoff|Handoff]]
+
+## 📑 Mục lục
+
+| # | State machine | Service | Bảng.cột |
+|---|---|---|---|
+| 0 | [[#0. Cách đọc và bản đồ liên kết]] | - | - |
+| SM-01 | [[#SM-01 Provider account status]] | Account | `provider_account.status` |
+| SM-02 | [[#SM-02 Account lock]] | Account | `account_lock` |
+| SM-03 | [[#SM-03 Refresh token]] | Account | `refresh_token` (suy ra từ `revoked_at`, `replaced_by_id`, `expires_at`) |
+| SM-04 | [[#SM-04 Shard migration]] | Account | `shard_migration.status` + `account_directory.status` |
+| SM-05 | [[#SM-05 Branch room image lifecycle]] | Catalogue | `deleted_at`, bảng `archived_room_listing`, `room_directory.state` |
+| SM-06 | [[#SM-06 Discount package]] | Catalogue | `discount_package.status` |
+| SM-07 | [[#SM-07 Room night inventory]] | Booking | `room_night_inventory.held_quantity`, `confirmed_quantity` |
+| SM-08 | [[#SM-08 Reservation status]] | Booking | `reservation.status` + `workflow_archive` |
+| SM-09 | [[#SM-09 Escrow transaction]] | Booking | `escrow_transaction.status` |
+| SM-10 | [[#SM-10 Payment operation]] | Booking | `payment_operation.status` |
+| SM-11 | [[#SM-11 Funds status gửi CP]] | Booking | suy ra, gửi trong `rs.booking.outcome` |
+| SM-12 | [[#SM-12 Rating request]] | Rating | `rating_request.status` |
+| SM-13 | [[#SM-13 Event favorite schedule]] | Event Notification | `event_favorite_schedule.status` |
+| SM-14 | [[#SM-14 PMS subscription]] | PMS Integration | `pms_subscription.status` |
+| SM-15 | [[#SM-15 PMS subscription payment]] | PMS Integration | `pms_subscription_payment.status` |
+| SM-16 | [[#SM-16 Shared room publication]] | PMS Integration | `shared_room_publication.status` |
+| SM-17 | [[#SM-17 PMS forwarded booking]] | PMS Integration | `pms_forwarded_booking.status` |
+| SM-18 | [[#SM-18 Outbox message]] | Mọi service | `outbox_message.status` |
+
+## 0. Cách đọc và bản đồ liên kết
+
+| Cột | Ý nghĩa |
+|---|---|
+| `#` | Mã bước, dùng khi tham chiếu chéo: `SM-08 T2` = bước T2 của máy SM-08 |
+| Từ → Đến | Giá trị enum đúng như ERD; `[*]` = bản ghi chưa tồn tại / đã xóa |
+| Sự kiện | Ai/cái gì gây ra: request REST qua Gateway, message Kafka, job định kỳ |
+| Guard | Điều kiện phải đúng, sai thì từ chối và **không** đổi trạng thái |
+| Hành động | Việc làm **trong cùng transaction** DB của service (kể cả ghi `outbox_message`) |
+| Kích hoạt | Máy khác đổi trạng thái do bước này (link tới bảng đích) |
+
+Quy tắc chung cho mọi máy:
+
+| # | Quy tắc | Lý do |
+|---|---|---|
+| Q1 | Mọi chuyển trạng thái dùng optimistic lock: `UPDATE ... SET status = :to, version = version + 1 WHERE id = :id AND status = :from AND version = :v`; 0 dòng bị sửa = có người đã đổi trước → trả `409` | Hai instance Booking (PP-BOOK-U01) xử lý cùng booking không ghi đè nhau |
+| Q2 | Chuyển trạng thái cần báo service khác thì ghi `outbox_message` **cùng transaction** ([[#SM-18 Outbox message|SM-18]]); không publish Kafka trực tiếp | Không mất event khi Kafka sập (D03 R13) |
+| Q3 | Consumer ghi `processed_message` cùng transaction với thay đổi; message trùng thì bỏ qua | Kafka giao "at least once"; resend 2/4/8 s của contract |
+| Q4 | Trạng thái kết thúc (terminal) không bao giờ quay lại; muốn làm lại thì tạo **bản ghi mới** (ví dụ gói PMS mới, payment operation mới) | Giữ lịch sử và tham chiếu (PP-MONEY-M03) |
+
+```mermaid
+flowchart LR
+    SM17["SM-17 PMS forwarded booking"] -- "T2 tạo booking" --> SM08["SM-08 Reservation"]
+    SM08 -- "giữ / xác nhận / nhả phòng" --> SM07["SM-07 Room night inventory"]
+    SM08 -- "hủy / ngày check-in" --> SM09["SM-09 Escrow"]
+    SM09 -- "mỗi lần chuyển tiền" --> SM10["SM-10 Payment operation"]
+    SM10 -- "kết quả" --> SM09
+    SM10 -- "map" --> SM11["SM-11 Funds status gửi CP"]
+    SM08 -- "outcome" --> SM18["SM-18 Outbox"]
+    SM08 -- "quyết định lễ tân" --> SM17
+    SM15["SM-15 PMS payment"] -- "CAPTURED" --> SM14["SM-14 PMS subscription"]
+    SM14 -- "ACTIVE / EXPIRED" --> SM16["SM-16 Shared room publication"]
+    SM05["SM-05 Room lifecycle"] -- "archive" --> SM16
+    SM07 -- "active_booking_count" --> SM05
+    SM02["SM-02 Account lock"] --> SM01["SM-01 Provider account"]
+    SM04["SM-04 Shard migration"] -.-> SM01
+    SM13["SM-13 Event schedule"] --> SM18
+    style SM08 fill:#6C3483,stroke:#4A235A,color:#ffffff
+    style SM09 fill:#6C3483,stroke:#4A235A,color:#ffffff
+    style SM10 fill:#6C3483,stroke:#4A235A,color:#ffffff
+    style SM14 fill:#2E4053,stroke:#1B2631,color:#ffffff
+    style SM18 fill:#fdebd0,stroke:#e67e22,color:#1a1a1a
+```
+
+## SM-01 Provider account status
+
+`provider_account.status` - `ENUM(PENDING_ACTIVATION, ACTIVE, LOCKED, DEACTIVATED)`. Requirement: PP-REG-S03, PP-REG-U02, PP-LOGIN-M02.
+
+| # | Từ | Sự kiện | Guard | Đến | Hành động | Kích hoạt |
+|---|---|---|---|---|---|---|
+| T1 | `[*]` | Đăng ký local (`POST /auth/register`) | Email/phone chưa có trong `account_directory` (PP-REG-S02); validate M01-M03 | `PENDING_ACTIVATION` | Ghi `provider_account` vào shard theo `country_shard_map`; ghi `account_directory`; tạo `activation_token`; gửi email | - |
+| T2 | `[*]` | Đăng ký SSO Google xong form bổ sung | Subject chưa liên kết | `ACTIVE` | `password_hash = NULL`, `account_type = SSO`, tạo `sso_identity`; không gửi email (PP-REG-U02) | - |
+| T3 | `PENDING_ACTIVATION` | Bấm link kích hoạt | Token hash khớp, `used_at IS NULL`, chưa hết hạn | `ACTIVE` | `activation_token.used_at = now`, `activated_at = now` | - |
+| T4 | `PENDING_ACTIVATION` | Xin gửi lại link | Token cũ hết hạn | `PENDING_ACTIVATION` | Tạo token mới; token cũ giữ để audit | - |
+| T5 | `ACTIVE` | Lần login sai thứ 5 trong 60 s | Bộ đếm Redis `login:fail:{providerId}` (cửa sổ trượt 60 s, email + phone chung) `>= 5`; Redis lỗi thì đếm `login_attempt` | `LOCKED` | Tạo `account_lock` | [[#SM-02 Account lock\|SM-02]] T1 |
+| T6 | `LOCKED` | Hết `locked_until` hoặc reset mật khẩu | - | `ACTIVE` | Đóng `account_lock` | [[#SM-02 Account lock\|SM-02]] T2/T3 |
+| T7 | `ACTIVE` | Provider đóng tài khoản (đề xuất, ngoài SRS) | Không còn booking `PENDING_APPROVAL`/`CONFIRMED` tương lai | `DEACTIVATED` | Soft delete `deleted_at = now`; thu hồi mọi `refresh_token` | [[#SM-03 Refresh token\|SM-03]] T3 |
+
+Login bằng mật khẩu chỉ cho phép khi `status = ACTIVE` và `account_type = LOCAL` (PP-REG-S03, PP-REG-U02).
+
+## SM-02 Account lock
+
+Bản ghi `account_lock`: đang khóa khi `released_at IS NULL`. `release_type` - `ENUM(AUTO_EXPIRY, PASSWORD_RESET)`.
+
+| # | Từ | Sự kiện | Guard | Đến | Hành động | Kích hoạt |
+|---|---|---|---|---|---|---|
+| T1 | `[*]` | Lần sai thứ 5 trong 60 s | `ZCARD login:fail:{providerId} >= 5` sau Lua script atomic (dự phòng khi Redis lỗi: `COUNT(login_attempt WHERE NOT succeeded AND attempted_at > now - 60 s) >= 5`) | Đang khóa | `locked_until = now + 15 phút` (chính sách khôi phục **đã chốt 2026-11-24**, [[design-rationales/architecture-design-rationales/03-data-model-per-service-rationale#2b. R12 - R14: quyết định chốt từ D04 Pending Decisions\|Rationale R12]]); sau commit `DEL login:fail:{providerId}` | [[#SM-01 Provider account status\|SM-01]] T5 |
+| T2 | Đang khóa | Login sau `locked_until` | `now >= locked_until` | Đã mở | `released_at = now`, `release_type = AUTO_EXPIRY` | [[#SM-01 Provider account status\|SM-01]] T6 |
+| T3 | Đang khóa | Reset mật khẩu qua email | Token reset hợp lệ | Đã mở | `release_type = PASSWORD_RESET` | [[#SM-01 Provider account status\|SM-01]] T6 |
+
+Bộ đếm (chốt 2026-11-24, [[design-rationales/architecture-design-rationales/03-data-model-per-service-rationale#2a. R11 - Bộ đếm login sai bằng Redis|D04 Rationale R11]]): mỗi lần sai chạy một Lua script trên Token Revocation Store (`ZREMRANGEBYSCORE` bỏ mốc cũ hơn 60 s → `ZADD` → `ZCARD` → `PEXPIRE 60 s`); login đúng thì `DEL` key. Hai request sai song song cùng thấy `>= 5` thì chỉ một request chuyển được `ACTIVE` → `LOCKED` (Q1), nên chỉ có một `account_lock`. Mọi lần thử vẫn ghi `login_attempt` để audit.
+
+Trong lúc khóa, login trả lỗi "account locked" khác với "sai thông tin" và khác "service không khả dụng" (PP-LOGIN-U06).
+
+## SM-03 Refresh token
+
+Trạng thái suy ra từ cột: `ACTIVE` (chưa thu hồi, chưa hết hạn, chưa thay), `ROTATED` (`replaced_by_id` có giá trị), `REVOKED` (`revoked_at` có giá trị), `EXPIRED` (`expires_at < now`). Requirement: PP-LOGIN-M03, PP-LOGIN-U02.
+
+| # | Từ | Sự kiện | Guard | Đến | Hành động | Kích hoạt |
+|---|---|---|---|---|---|---|
+| T1 | `[*]` | Login local/SSO thành công | - | `ACTIVE` | Tạo token, `family_id` mới; phát JWE access ngắn hạn | - |
+| T2 | `ACTIVE` | `POST /auth/refresh` | Hash khớp, chưa hết hạn | `ROTATED` | Tạo token mới cùng `family_id`; `replaced_by_id` trỏ token mới (quan hệ tự tham chiếu trên ERD) | - |
+| T3 | `ACTIVE` | Logout / đóng tài khoản | - | `REVOKED` | `revoked_at = now`; ghi `revoked:{jti}` của access token vào Token Revocation Store (Redis riêng, PP-LOGIN-M04) | - |
+| T4 | `ROTATED` | Có người dùng lại token đã thay | - | `REVOKED` (cả family) | Thu hồi mọi token cùng `family_id` (phát hiện token bị đánh cắp) | - |
+| T5 | `ACTIVE` | Quá `expires_at` | - | `EXPIRED` | Không cần ghi; job dọn dẹp xóa sau 30 ngày | - |
+
+## SM-04 Shard migration
+
+`shard_migration.status` - `ENUM(STARTED, COPIED, DIRECTORY_SWITCHED, SOURCE_PURGED, COMPLETED, FAILED, ROLLED_BACK)`; kèm `account_directory.status` - `ENUM(ACTIVE, MIGRATING)`. Requirement: PP-PROFILE-U01, PP-PROFILE-U02, PP-LOGIN-U03.
+
+| # | Từ | Sự kiện | Guard | Đến | Hành động | Kích hoạt |
+|---|---|---|---|---|---|---|
+| T1 | `[*]` | Lưu hồ sơ đổi `country_of_residence` | Shard đích theo `country_shard_map` **khác** shard hiện tại (cùng shard thì chỉ update tại chỗ) | `STARTED` | `account_directory.status = MIGRATING`; chặn sửa hồ sơ khác trong lúc chuyển | - |
+| T2 | `STARTED` | Copy xong | Copy **mọi** bảng shard của tài khoản (`provider_account`, `provider_profile`, `sso_identity`, `activation_token`, `refresh_token`, `account_lock`, `login_attempt`) trong một transaction ở shard đích | `COPIED` | Login vẫn đọc shard nguồn | - |
+| T3 | `COPIED` | Chuyển directory | - | `DIRECTORY_SWITCHED` | `account_directory.shard_id = đích`, `status = ACTIVE`; xóa `route:email:*`, `route:phone:*` trong Redis | Login từ giờ tới shard đích |
+| T4 | `DIRECTORY_SWITCHED` | Xóa ở nguồn | - | `SOURCE_PURGED` → `COMPLETED` | Xóa bản ghi ở shard nguồn; outbox `pp.account.provider-changed` | [[#SM-18 Outbox message\|SM-18]] T1 |
+| T5 | `STARTED`, `COPIED` | Lỗi | - | `ROLLED_BACK` | Xóa bản sao dở dang ở đích; directory về `ACTIVE` với shard cũ | - |
+| T6 | `DIRECTORY_SWITCHED` | Lỗi khi xóa nguồn | - | `FAILED` | Job thử lại xóa nguồn; dữ liệu đúng nằm ở đích nên login không ảnh hưởng | - |
+
+## SM-05 Branch room image lifecycle
+
+Hai mẫu xóa khác nhau, đúng theo requirement: **soft delete** (`deleted_at`) cho `branch`, `room_image`, `provider_account`; **archive table** cho `room_listing` (PP-ROOM-S04 bắt chuyển sang bảng riêng).
+
+| # | Bảng | Từ | Sự kiện | Guard | Đến | Hành động | Kích hoạt |
+|---|---|---|---|---|---|---|---|
+| T1 | `room_listing` | `[*]` | Tạo phòng | Branch thuộc provider, chưa xóa | Active | Ghi `room_directory` (`ACTIVE`); outbox `pp.catalogue.listing-changed` | Search, Booking (`room_replica`), PMS |
+| T2 | `room_listing` | Active | Archive | `active_booking_count = 0` (bản sao từ [[#SM-07 Room night inventory\|SM-07]]); chỉ provider sở hữu | Archived | Một transaction: `INSERT archived_room_listing` (giữ `room_id`, `listing_snapshot` gồm ảnh, tiện nghi) + `DELETE room_listing`; `room_directory.state = ARCHIVED`; outbox listing-changed `ARCHIVED` | [[#SM-16 Shared room publication\|SM-16]] T4; Booking từ chối quote mới |
+| T3 | `branch` | Active | Xóa branch | Không còn `room_listing` active | Deleted | `deleted_at = now`; unique index chỉ trên dòng `deleted_at IS NULL` | Search xóa document |
+| T4 | `room_image` | Active | Xóa ảnh | Còn ≥ 1 ảnh khác | Deleted | `deleted_at = now`; object R2 giữ lại để `listing_snapshot` của archive vẫn tham chiếu được | - |
+
+## SM-06 Discount package
+
+`discount_package.status` - `ENUM(ACTIVE, CANCELLED)`. Requirement: PP-DISCOUNT-S01, S02 (G06).
+
+| # | Từ | Sự kiện | Guard | Đến | Hành động | Kích hoạt |
+|---|---|---|---|---|---|---|
+| T1 | `[*]` | Lễ tân tạo gói | `0 < percent_off <= 100` | `ACTIVE` | - | - |
+| T2 | `ACTIVE` | Gán gói cho phòng | Phòng cùng provider | `ACTIVE` | `room_listing.discount_package_id = package_id`; outbox listing-changed | Booking cập nhật `room_replica.discount_policy` |
+| T3 | `ACTIVE` | Hủy chương trình | - | `CANCELLED` | `cancelled_at = now`; mọi phòng đang gán → `discount_package_id = NULL`; outbox listing-changed cho từng phòng | Quote mới không giảm giá; quote/booking cũ giữ giá trong `booking_quote.applied_discount` (snapshot) |
+
+## SM-07 Room night inventory
+
+Không có cột `status`; "trạng thái" là cặp bộ đếm của từng (`room_id`, `stay_date`). Guard chung: khóa hàng (`SELECT ... FOR UPDATE`) theo phòng và từng đêm, rồi kiểm `room_replica.quantity - held - confirmed >= quantity` (PP-BOOK-S02, contract availability rule).
+
+| # | Sự kiện | Thay đổi mỗi đêm của kỳ ở | Gây bởi | Kích hoạt |
+|---|---|---|---|---|
+| T1 | Tạo booking | `held += quantity` | [[#SM-08 Reservation status\|SM-08]] T1 | Outbox `pp.booking.inventory-changed` → Search (`room_night_availability`), Catalogue (`active_booking_count`) |
+| T2 | Duyệt | `held -= q`, `confirmed += q` | [[#SM-08 Reservation status\|SM-08]] T2 | như T1 |
+| T3 | Hủy khi đang chờ | `held -= q` | [[#SM-08 Reservation status\|SM-08]] T3 | như T1 |
+| T4 | Hủy khi đã xác nhận | `confirmed -= q` | [[#SM-08 Reservation status\|SM-08]] T4 | như T1 |
+
+## SM-08 Reservation status
+
+`reservation.status` - `ENUM(PENDING_APPROVAL, CONFIRMED, CANCELLED)` (`BookingStatus` của contract). `cancelled_by` - `ENUM(CUSTOMER, RECEPTIONIST)`. Requirement: PP-BOOK-S01, S02, PP-MONEY-S01, U01, PP-ROOM-M02.
+
+| # | Từ | Sự kiện | Guard | Đến | Hành động | Kích hoạt |
+|---|---|---|---|---|---|---|
+| T1 | `[*]` | `rs.booking.create.request` (CP) hoặc `pp.pms.booking-forwarded` | Idempotent theo `order_id` / `pms_booking_id` (UK); quote còn hạn hoặc `captured_at <= expires_at`; `quantity <= adults + children`; còn phòng | `PENDING_APPROVAL` | Ghi `reservation`, `reservation_guest`, `booking_directory`; Redis `booking:{id}:shard`; phòng giữ **không hết hạn** | [[#SM-07 Room night inventory\|SM-07]] T1 · [[#SM-09 Escrow transaction\|SM-09]] T1 (nếu `ESCROW`) |
+| T2 | `PENDING_APPROVAL` | Lễ tân duyệt (PP FE qua Gateway) | Token của provider sở hữu `provider_id` (A13: lễ tân dùng tài khoản provider) | `CONFIRMED` | `decided_at = now`; outbox `rs.booking.outcome` `BOOKING_CONFIRMED` (funds `NONE`, escrow **vẫn `HELD`** - [[design-rationales/architecture-design-rationales/03-data-model-per-service-rationale#R13 - Luật hủy booking dùng escrow\|R13]] phương án A); nguồn PMS thì outbox `pp.booking.status-changed` | [[#SM-07 Room night inventory\|SM-07]] T2 · [[#SM-17 PMS forwarded booking\|SM-17]] T3. Nếu `ESCROW` và hôm nay ≥ `check_in` (giờ branch): cùng transaction kích hoạt [[#SM-09 Escrow transaction\|SM-09]] T2 |
+| T3 | `PENDING_APPROVAL` | Lễ tân hủy hoặc `rs.booking.cancel.request` của khách | Khách: `order_id` + `customer_id` khớp, hôm nay < `check_in` | `CANCELLED` | `cancelled_by`, `cancellation_reason`; outbox `BOOKING_CANCELLED` | [[#SM-07 Room night inventory\|SM-07]] T3 · [[#SM-09 Escrow transaction\|SM-09]] T4 · [[#SM-17 PMS forwarded booking\|SM-17]] T4 |
+| T4 | `CONFIRMED` | Khách hủy trước `check_in`, hoặc lễ tân hủy | Khách: như T3 (hôm nay < `check_in`, escrow luôn còn `HELD` vì chưa tới ngày release). Lễ tân từ ngày `check_in` với `ESCROW`: escrow còn `HELD` / `FAILED` (PQ-37) - [[design-rationales/architecture-design-rationales/03-data-model-per-service-rationale#R13 - Luật hủy booking dùng escrow\|R13]] | `CANCELLED` | như T3 | [[#SM-07 Room night inventory\|SM-07]] T4 · [[#SM-09 Escrow transaction\|SM-09]] T4 · [[#SM-17 PMS forwarded booking\|SM-17]] T4 |
+| T6 | `CONFIRMED` | Khách hủy | Hôm nay ≥ `check_in` | `CONFIRMED` (không đổi) | Từ chối `422 CHECK_IN_REACHED` (lỗi đã có của PP-API-08); không nhả phòng | - |
+| T7 | `CONFIRMED` | Lễ tân hủy (PP FE) | PQ-37: `ESCROW` và escrow `RELEASE_PENDING` / `RELEASED` (đã tới ngày check-in) | `CONFIRMED` (không đổi) | PP FE khóa nút "Hủy"; BE trả lỗi nội bộ `FUNDS_RELEASED`; không nhả phòng, không tạo `payment_operation` | [[#SM-09 Escrow transaction\|SM-09]] T8 |
+| T5 | `CANCELLED` | Khách gửi lại yêu cầu hủy | Cùng khách | `CANCELLED` | Trả `Booking` đã lưu (idempotent, contract PP-API-08) | - |
+
+**Archive quy trình (PP-ROOM-M02)** là trục độc lập với `status`: thêm dòng `workflow_archive` = ẩn khỏi danh sách quy trình active; xóa dòng = khôi phục. Đề xuất chỉ cho archive khi `status` là `CONFIRMED` hoặc `CANCELLED` để booking chờ duyệt không bị ẩn. Archive **không** đổi `status`, không nhả phòng, khác hủy booking và khác archive phòng ([[#SM-05 Branch room image lifecycle|SM-05]] T2).
+
+## SM-09 Escrow transaction
+
+`escrow_transaction.status` - `ENUM(HELD, RELEASE_PENDING, RELEASED, REFUND_PENDING, REFUNDED, FAILED)`. Chỉ có khi `reservation.payment_mode = ESCROW` (Ultimo, PP-MONEY-U01 thay thế luồng Medium).
+
+| # | Từ | Sự kiện | Guard | Đến | Hành động | Kích hoạt |
+|---|---|---|---|---|---|---|
+| T1 | `[*]` | [[#SM-08 Reservation status\|SM-08]] T1 | `payment_status = CAPTURED_HELD`, số tiền = quote `total` | `HELD` | Lưu `capture_reference` | - |
+| T2 | `HELD` | Job release chạy đầu ngày `check_in` theo giờ branch (shard `vn` / `th`, đều UTC+7), hoặc [[#SM-08 Reservation status\|SM-08]] T2 khi lễ tân duyệt vào/sau ngày đó | Booking `CONFIRMED`; hôm nay ≥ `check_in` | `RELEASE_PENDING` | Tạo `payment_operation` `ESCROW_RELEASE` (khóa idempotent nên job chạy lại không release hai lần) | [[#SM-10 Payment operation\|SM-10]] T1 |
+| T3 | `RELEASE_PENDING` | [[#SM-10 Payment operation\|SM-10]] `SUCCEEDED` | - | `RELEASED` | `settled_at = now` | [[#SM-11 Funds status gửi CP\|SM-11]] |
+| T4 | `HELD` (SM-08 T3/T4) hoặc `FAILED` sau lần release lỗi (lễ tân hủy từ ngày check-in, PQ-37) | [[#SM-08 Reservation status\|SM-08]] T3/T4 | Tiền còn đang giữ: chưa `RELEASED`, không có release đang chạy | `REFUND_PENDING` | Tạo `payment_operation` `ESCROW_REFUND` | [[#SM-10 Payment operation\|SM-10]] T1 |
+| T5 | `REFUND_PENDING` | [[#SM-10 Payment operation\|SM-10]] `SUCCEEDED` | - | `REFUNDED` | `settled_at = now` | [[#SM-11 Funds status gửi CP\|SM-11]] |
+| T6 | `*_PENDING` | [[#SM-10 Payment operation\|SM-10]] `FAILED` | - | `FAILED` | Booking vẫn giữ `status` của nó; lễ tân thấy nút "Thử lại" | [[#SM-11 Funds status gửi CP\|SM-11]] |
+| T7 | `FAILED` | Lễ tân thử lại | - | `RELEASE_PENDING` / `REFUND_PENDING` | Tạo `payment_operation` **mới** (Q4) | [[#SM-10 Payment operation\|SM-10]] T1 |
+| T8 | `RELEASED` hoặc `RELEASE_PENDING` | [[#SM-08 Reservation status\|SM-08]] T7 (lễ tân hủy bị từ chối, PQ-37) | - | Không đổi | Không gọi PayPal; trả lỗi cho PP FE | - |
+
+**Đã chốt 2026-11-24 ([[design-rationales/architecture-design-rationales/03-data-model-per-service-rationale#R13 - Luật hủy booking dùng escrow|Rationale R13]], phương án A theo CP C4, thay phương án B):** lễ tân duyệt thì tiền **vẫn giữ**; job release vào đầu ngày `check_in` (giờ branch), hoặc release ngay khi duyệt vào/sau ngày đó. Khách hủy trước check-in luôn được refund; từ check-in khách nhận `CHECK_IN_REACHED` như contract hiện có, nên **không thêm lỗi mới** cho CP. `RELEASED` là trạng thái cuối. Luật lễ tân hủy từ ngày check-in: chốt ở PQ-37 (CP P3) - tiền còn giữ thì refund, đã release thì PP FE khóa nút hủy.
+
+```mermaid
+stateDiagram-v2
+    [*] --> HELD: CP capture, booking PENDING_APPROVAL
+    HELD --> RELEASE_PENDING: Đầu ngày check-in, booking CONFIRMED
+    RELEASE_PENDING --> RELEASED: PayPal thành công
+    RELEASE_PENDING --> FAILED: PayPal lỗi
+    FAILED --> RELEASE_PENDING: Lễ tân thử lại
+    HELD --> REFUND_PENDING: Hủy trước ngày check-in
+    FAILED --> REFUND_PENDING: Lễ tân hủy khi release lỗi (PQ-37)
+    REFUND_PENDING --> REFUNDED
+    REFUND_PENDING --> FAILED: Refund lỗi
+    RELEASED --> [*]: Tiền đã về provider
+    REFUNDED --> [*]
+```
+
+## SM-10 Payment operation
+
+`payment_operation.status` - `ENUM(REQUESTED, SUCCEEDED, FAILED, UNKNOWN)`; `operation_type` - `ENUM(ESCROW_RELEASE, ESCROW_REFUND)`. Mẫu idempotency (D03 R14).
+
+| # | Từ | Sự kiện | Guard | Đến | Hành động | Kích hoạt |
+|---|---|---|---|---|---|---|
+| T1 | `[*]` | [[#SM-09 Escrow transaction\|SM-09]] T2/T4/T7 | - | `REQUESTED` | `idempotency_key = {bookingId}-{type}-{attempt}` (UK); ghi cùng transaction với quyết định của lễ tân hoặc của job release ngày check-in | Sau commit: gọi PayPal với header `PayPal-Request-Id` |
+| T2 | `REQUESTED` | PayPal trả thành công | - | `SUCCEEDED` | `gateway_reference`, `completed_at`; outbox `FUNDS_UPDATED` | [[#SM-09 Escrow transaction\|SM-09]] T3/T5 |
+| T3 | `REQUESTED` | PayPal trả lỗi nghiệp vụ | - | `FAILED` | `failure_reason` (PP-MONEY-M03) | [[#SM-09 Escrow transaction\|SM-09]] T6 |
+| T4 | `REQUESTED` | Timeout / mất kết nối | - | `UNKNOWN` | `attempt_count += 1` | Job đối soát mỗi phút |
+| T5 | `UNKNOWN` | Job gọi lại cùng khóa hoặc tra PayPal | - | `SUCCEEDED` / `FAILED` | như T2/T3 | như T2/T3 |
+| T6 | `REQUESTED` | Circuit breaker `paypal` đang `OPEN` (fail fast) | - | `REQUESTED` (chưa gửi) | Không gọi PayPal; booking và escrow giữ trạng thái `*_PENDING` | Job đối soát gửi lại cùng `idempotency_key` khi breaker `HALF_OPEN` / `CLOSED` ([[design-rationales/architecture-design-rationales/03-data-model-per-service-rationale#R13a - Circuit breaker cho lời gọi PayPal (release / refund)\|R13a]]) |
+
+Lỗi nghiệp vụ `4xx` của PayPal đi T3 và **không** tính vào breaker; timeout / IO / `5xx` / `429` mới tính (tránh ngắt mạch oan - [[knowledge/w8/04-circuit-breaker/03-pros-and-cons|W8 Circuit Breaker Pros & Cons]]).
+
+## SM-11 Funds status gửi CP
+
+Không lưu thành cột riêng; Booking tính khi tạo `BookingOutcome` (`FundsMovement`, `FundsStatus` của contract).
+
+| Trạng thái nội bộ | `funds.movement` | `funds.status` |
+|---|---|---|
+| Không có `escrow_transaction` (mode `SIMULATED`) | `NONE` | `NOT_APPLICABLE` |
+| `HELD` (chờ duyệt, hoặc đã duyệt nhưng chưa tới ngày check-in) | `NONE` | `NOT_APPLICABLE` |
+| Operation `REQUESTED` hoặc `UNKNOWN` | `ESCROW_RELEASE` (gửi bằng outcome `FUNDS_UPDATED` vào ngày check-in) / `ESCROW_REFUND` (theo outcome hủy) | `PENDING` |
+| Operation `SUCCEEDED` | như trên | `SUCCEEDED` |
+| Operation `FAILED` | như trên | `FAILED` + `failureReason` |
+
+## SM-12 Rating request
+
+`rating_request.status` - `ENUM(PENDING, RETRYING, ANSWERED, FAILED)`. Requirement: PP-RATING-U01, U02.
+
+| # | Từ | Sự kiện | Guard | Đến | Hành động | Kích hoạt |
+|---|---|---|---|---|---|---|
+| T1 | `[*]` | Lễ tân mở trang rating | - | `PENDING` | `correlation_id` mới; outbox `rs.rating.*.request` | [[#SM-18 Outbox message\|SM-18]] T1 |
+| T2 | `PENDING` / `RETRYING` | Response cùng `correlation_id` | Chưa xử lý (UK) | `ANSWERED` | Ghi `rating_stats_result` + bảng con / `review_snapshot` | - |
+| T3 | `PENDING` | 10 s không có response | - | `RETRYING` | Gửi lại sau 2, 4, 8 s, `retry_count += 1` | - |
+| T4 | `RETRYING` | Hết 3 lần gửi lại | - | `FAILED` | FE hiện lỗi và nút yêu cầu lại (tạo request mới) | - |
+
+## SM-13 Event favorite schedule
+
+`event_favorite_schedule.status` - `ENUM(SCHEDULED, AWAITING_TOP_PROVIDERS, PUBLISHED, SKIPPED_EVENT_ENDED, DEAD_LETTERED)`; `notify_rule` - `ENUM(IMMEDIATE, TWO_MONTHS_BEFORE)`. Requirement: PP-EVENT-U01, U02.
+
+| # | Từ | Sự kiện | Guard | Đến | Hành động | Kích hoạt |
+|---|---|---|---|---|---|---|
+| T1 | `[*]` | `rs.event.favorite` | `favorite_id` chưa có (PK) | `SCHEDULED` | Sự kiện đang diễn ra hoặc bắt đầu trong ≤ 60 ngày → `IMMEDIATE`, `due_at = now`; còn lại → `TWO_MONTHS_BEFORE`, `due_at = start_date - 60 ngày` | - |
+| T2 | `SCHEDULED` | Job tới `due_at` | `end_date >= hôm nay` | `AWAITING_TOP_PROVIDERS` | `correlation_id` mới; outbox `pp.search.top-providers.request` | Search trả top 2 |
+| T3 | `SCHEDULED` | Job tới `due_at` | `end_date < hôm nay` | `SKIPPED_EVENT_ENDED` | - | - |
+| T4 | `AWAITING_TOP_PROVIDERS` | Response từ Search | `correlation_id` khớp | `PUBLISHED` | Một transaction: `event_suggestion` (UK `favorite_id` → đúng một lần) + `suggested_provider` + outbox `rs.event.notification` | [[#SM-18 Outbox message\|SM-18]] T1 |
+| T5 | `AWAITING_TOP_PROVIDERS` | Timeout | `attempt_count < 3` | `SCHEDULED` | `due_at = now + 1 phút` | - |
+| T6 | `AWAITING_TOP_PROVIDERS` | Timeout lần 3 | - | `DEAD_LETTERED` | Đẩy message gốc sang `rs.event.favorite.dlt` + cảnh báo | - |
+
+## SM-14 PMS subscription
+
+`pms_subscription.status` - `ENUM(PENDING_PAYMENT, ACTIVE, EXPIRED, CANCELLED)`. Requirement: PP-PMS-S01, S02.
+
+| # | Từ | Sự kiện | Guard | Đến | Hành động | Kích hoạt |
+|---|---|---|---|---|---|---|
+| T1 | `[*]` | Provider bấm mua gói | Không có gói `ACTIVE` khác | `PENDING_PAYMENT` | `annual_fee = 200.00 USD` | [[#SM-15 PMS subscription payment\|SM-15]] T1 |
+| T2 | `PENDING_PAYMENT` | [[#SM-15 PMS subscription payment\|SM-15]] `CAPTURED` | - | `ACTIVE` | `valid_from = hôm nay`, `valid_to = +1 năm` | [[#SM-16 Shared room publication\|SM-16]] T1 cho phòng `shared_to_pms` |
+| T3 | `PENDING_PAYMENT` | Payment `CANCELLED` / `FAILED` | - | `CANCELLED` | - | - |
+| T4 | `ACTIVE` | Job hằng ngày | `valid_to < hôm nay` | `EXPIRED` | - | [[#SM-16 Shared room publication\|SM-16]] T4 cho mọi phòng; [[#SM-17 PMS forwarded booking\|SM-17]] từ chối booking mới |
+| T5 | `EXPIRED` | Gia hạn | - | (bản ghi mới) | Theo Q4: tạo subscription mới → T1 | - |
+
+Trang hồ sơ FE đọc `status`, `valid_from`, `valid_to` qua `/pms` (PP-PMS-S01).
+
+## SM-15 PMS subscription payment
+
+`pms_subscription_payment.status` - `ENUM(CREATED, APPROVED, CAPTURED, FAILED, CANCELLED)` (luồng PayPal Orders).
+
+| # | Từ | Sự kiện | Guard | Đến | Hành động | Kích hoạt |
+|---|---|---|---|---|---|---|
+| T1 | `[*]` | [[#SM-14 PMS subscription\|SM-14]] T1 | - | `CREATED` | Tạo PayPal order, lưu `paypal_order_id` (UK), `idempotency_key` | FE chuyển sang trang duyệt PayPal |
+| T2 | `CREATED` | Provider duyệt trên PayPal (return URL) | - | `APPROVED` | - | - |
+| T3 | `APPROVED` | Capture thành công | - | `CAPTURED` | `capture_id`, `captured_at` | [[#SM-14 PMS subscription\|SM-14]] T2 |
+| T4 | `CREATED`, `APPROVED` | Provider hủy / quá 3 giờ | - | `CANCELLED` | - | [[#SM-14 PMS subscription\|SM-14]] T3 |
+| T5 | `APPROVED` | Capture lỗi | - | `FAILED` | `failure_reason` | [[#SM-14 PMS subscription\|SM-14]] T3 |
+
+## SM-16 Shared room publication
+
+`shared_room_publication.status` - `ENUM(PENDING_PUBLISH, PUBLISHED, PENDING_WITHDRAW, WITHDRAWN, FAILED)`. Requirement: PP-PMS-S02, BE-U09, Forum D02 §1b.
+
+| # | Từ | Sự kiện | Guard | Đến | Hành động | Kích hoạt |
+|---|---|---|---|---|---|---|
+| T1 | `[*]`, `WITHDRAWN` | listing-changed `shared_to_pms = true` hoặc [[#SM-14 PMS subscription\|SM-14]] T2 | Gói `ACTIVE` | `PENDING_PUBLISH` | `listing_snapshot` + rating summary; outbox topic PMS | [[#SM-18 Outbox message\|SM-18]] T1 |
+| T2 | `PENDING_PUBLISH` | PMS xác nhận | - | `PUBLISHED` | Lưu `pms_listing_id`, `published_at` | - |
+| T3 | `PUBLISHED` | listing-changed (giá, số lượng...) | Gói `ACTIVE`; `listing_version` mới hơn | `PENDING_PUBLISH` | Gửi bản cập nhật | - |
+| T4 | `PUBLISHED`, `PENDING_PUBLISH` | Gói `EXPIRED`, phòng archive, hoặc bỏ cờ chia sẻ | - | `PENDING_WITHDRAW` | Outbox lệnh gỡ khỏi PMS (trong 1 lần chạy scheduler, 1 phút) | - |
+| T5 | `PENDING_WITHDRAW` | PMS xác nhận | - | `WITHDRAWN` | `withdrawn_at` | - |
+| T6 | `PENDING_*` | PMS từ chối / hết lần thử | - | `FAILED` | Cảnh báo; job thử lại đưa về `PENDING_*` | - |
+
+## SM-17 PMS forwarded booking
+
+`pms_forwarded_booking.status` - `ENUM(RECEIVED, FORWARDED, CONFIRMED, CANCELLED, REJECTED)`. Topic PMS chờ PMS contract hai squad (S1-16).
+
+| # | Từ | Sự kiện | Guard | Đến | Hành động | Kích hoạt |
+|---|---|---|---|---|---|---|
+| T1 | `[*]` | Message booking từ PMS | `pms_booking_id` chưa có (PK); publication `PUBLISHED`; gói `ACTIVE` (PP-PMS-S02) | `RECEIVED` | Lưu `guest_snapshot` (chỉ trường squad đã thống nhất) | - |
+| T1b | `[*]` | như T1 | Guard sai | `REJECTED` | Trả lỗi cho PMS | - |
+| T2 | `RECEIVED` | Gửi sang Booking | - | `FORWARDED` | Outbox `pp.pms.booking-forwarded`; Booking trả `booking_id` | [[#SM-08 Reservation status\|SM-08]] T1 (`source = PMS_PARTNER`) |
+| T3 | `FORWARDED` | `pp.booking.status-changed` = `CONFIRMED` | - | `CONFIRMED` | Báo PMS | - |
+| T4 | `FORWARDED`, `CONFIRMED` | `pp.booking.status-changed` = `CANCELLED` | - | `CANCELLED` | Báo PMS | - |
+
+## SM-18 Outbox message
+
+`outbox_message.status` - `ENUM(PENDING, PUBLISHED, FAILED)`. Có trong DB của mọi service publish Kafka.
+
+| # | Từ | Sự kiện | Guard | Đến | Hành động | Kích hoạt |
+|---|---|---|---|---|---|---|
+| T1 | `[*]` | Bất kỳ bước nào ở trên cần báo ra ngoài | Cùng transaction với thay đổi nghiệp vụ | `PENDING` | `topic`, `message_key` (giữ thứ tự theo đối tượng), `payload` | - |
+| T2 | `PENDING` | Relay gửi được, broker ack | - | `PUBLISHED` | `published_at = now` | Consumer nhận (ghi `processed_message`) |
+| T3 | `PENDING` | Broker sập | - | `PENDING` | `attempt_count += 1`, thử lại tới khi broker sống (D03 R13) - không mất outcome | - |
+| T4 | `PENDING` | Lỗi không thể thử lại (payload không serialize) | - | `FAILED` | Cảnh báo, sửa tay | - |
+
+## 🔗 Liên kết kiến thức
+- [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d04-service-data-model/01-provider-portal-erd-all-services-v02.excalidraw|ERD D04]]
+- [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d04-service-data-model/02-data-model-walkthrough|D04 Walkthrough]]
+- [[sandbox/handoffs/handoffs-milestone-1/ho-m1-03-d04-data-model-erd-conventions/02-erd-design-conventions|ERD Design Conventions]]
+- [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d03-service-decomposition/01-service-decomposition-walkthrough|D03 Service Decomposition]] (R13, R14)
+- [[design-rationales/architecture-design-rationales/03-data-model-per-service-rationale|Data Model per Service Rationale]]

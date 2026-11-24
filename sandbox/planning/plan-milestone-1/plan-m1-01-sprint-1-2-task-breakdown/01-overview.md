@@ -64,20 +64,20 @@ flowchart TB
     style C1 fill:#935116,stroke:#6E2C00,color:#ffffff
 ```
 
-| Ngày | Mốc | Requirement | Task |
-|---|---|---|---|
-| 22/11 (CN) | Sprint 1 Planning | TW-S05 | Đã họp |
-| 25/11 (T4) | Draft design + service decomposition; Stand-up 1 | TW-S04 | S1-06, S1-09 |
-| 27/11 (T6) | Data model v1 cả 3 cụm; Project Charter đã duyệt; Stand-up 2 | M1-D01, M1-D02, TW-E04 | S1-08, S1-10, S1-17 → S1-19 |
-| 28/11 (T7) | Container diagram v1, wireframe v1, traceability matrix | ARCH-D01, TW-S07 | S1-20 → S1-23 |
-| 28-29/11 | Sprint 1 Review & Retrospective + Sprint 2 Planning (giờ hẹn cụ thể gần cuối tuần, theo quyết định #1 của biên bản) | TW-S05 | S1-12, S1-13 |
-| 01/12 (T3) | **Freeze sơ đồ**: 2 container + 4 component + squad data model; Stand-up 3 | ARCH-D01…D06 | S2-04 → S2-11, S2-23 |
-| 02/12 (T4) | Report đủ chương (bản draft) | M1-D01, M1-P02, M1-P03 | S2-12 → S2-18 |
-| 03/12 (T5) | Cross-review report, Contribution Declaration, mock interview; Stand-up 4; từ 18:00 được public repo | TW-S09, TW-E01, TW-E02 | S2-19 → S2-27 |
-| 04/12 (T6) | 12:00 chốt zip nội bộ · **18:00 hạn nộp** | M1-D01, M1-D02, TW-E03 | S2-28 |
-| 05/12 (T7) | Sprint 2 Review & Retrospective | TW-S05 | S2-29 |
-| 06/12 (CN) | 18:00 hạn peer review (48 h sau hạn nộp) | TW-S08 | S2-31 |
-| TBA | Phỏng vấn kiến trúc; buổi retrospective cả squad với giảng viên ("tuần trước hạn nộp") | Presentation, TW-S05 | S2-26, S2-27, S2-30 |
+| Ngày       | Mốc                                                                                                                 | Requirement            | Task                        |
+| ---------- | ------------------------------------------------------------------------------------------------------------------- | ---------------------- | --------------------------- |
+| 22/11 (CN) | Sprint 1 Planning                                                                                                   | TW-S05                 | Đã họp                      |
+| 25/11 (T4) | Draft design + service decomposition; Stand-up 1                                                                    | TW-S04                 | S1-06, S1-09                |
+| 27/11 (T6) | Data model v1 cả 3 cụm; Project Charter đã duyệt; Stand-up 2                                                        | M1-D01, M1-D02, TW-E04 | S1-08, S1-10, S1-17 → S1-19 |
+| 28/11 (T7) | Container diagram v1, wireframe v1, traceability matrix                                                             | ARCH-D01, TW-S07       | S1-20 → S1-23               |
+| 28-29/11   | Sprint 1 Review & Retrospective + Sprint 2 Planning (giờ hẹn cụ thể gần cuối tuần, theo quyết định #1 của biên bản) | TW-S05                 | S1-12, S1-13                |
+| 01/12 (T3) | **Freeze sơ đồ**: 2 container + 4 component + squad data model; Stand-up 3                                          | ARCH-D01…D06           | S2-04 → S2-11, S2-23        |
+| 02/12 (T4) | Report đủ chương (bản draft)                                                                                        | M1-D01, M1-P02, M1-P03 | S2-12 → S2-18               |
+| 03/12 (T5) | Cross-review report, Contribution Declaration, mock interview; Stand-up 4; từ 18:00 được public repo                | TW-S09, TW-E01, TW-E02 | S2-19 → S2-27               |
+| 04/12 (T6) | 12:00 chốt zip nội bộ · **18:00 hạn nộp**                                                                           | M1-D01, M1-D02, TW-E03 | S2-28                       |
+| 05/12 (T7) | Sprint 2 Review & Retrospective                                                                                     | TW-S05                 | S2-29                       |
+| 06/12 (CN) | 18:00 hạn peer review (48 h sau hạn nộp)                                                                            | TW-S08                 | S2-31                       |
+| TBA        | Phỏng vấn kiến trúc; buổi retrospective cả squad với giảng viên ("tuần trước hạn nộp")                              | Presentation, TW-S05   | S2-26, S2-27, S2-30         |
 
 ## 3. Thành viên và vai trò đề xuất
 

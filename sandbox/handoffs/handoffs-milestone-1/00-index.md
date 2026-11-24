@@ -15,6 +15,8 @@ aliases: [Milestone 1 Handoffs]
 |---|---|---|
 | HO-M1-01 | [[sandbox/handoffs/handoffs-milestone-1/ho-m1-01-api-contract-pp-side/00-index\|API Contract PP Side]] | Phần PP của API contract v0.2.0, đã merge và nộp trước hạn; còn việc bổ sung bằng chứng review |
 | HO-M1-02 | [[sandbox/handoffs/handoffs-milestone-1/ho-m1-02-ultimo-target-tier/00-index\|Ultimo Target Tier]] | Quyết định nhắm cấp Ultimo; việc rà lại C4, data model, API contract |
+| HO-M1-03 | [[sandbox/handoffs/handoffs-milestone-1/ho-m1-03-d04-data-model-erd-conventions/00-index\|D04 Data Model & ERD Conventions]] | ERD per service v0.1, quy ước ERD cho CP, state machines |
+| HO-M1-04 | [[sandbox/handoffs/handoffs-milestone-1/ho-m1-04-d02-system-context-decisions/00-index\|D02 System Context Decisions]] | Quyết định D02 chốt 2026-11-24 (N1, N2, N5, N6), tài liệu đã cập nhật, việc còn mở N3, N4 |
 
 ## 🔗 Liên kết kiến thức
 - [[assignment-requirements/milestone-1/00-index|Milestone 1 Requirements]]

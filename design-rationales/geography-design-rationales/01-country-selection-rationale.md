@@ -86,9 +86,9 @@ updated: 2026-11-24
 | Hạng mục | Trạng thái |
 |---|---|
 | Phê duyệt | ⚪ Đề xuất; người dùng đã chốt số nước = 2, chờ team PP duyệt |
-| DoD S1-02 | ✅ Bảng so sánh ≥ 2 phương án · ✅ Rationale trong `design-rationales/` · ⬜ Báo team CP để dùng chung danh sách city (S1-14) |
+| DoD S1-02 | ✅ Bảng so sánh ≥ 2 phương án · ✅ Rationale trong `design-rationales/` · ✅ Báo team CP để dùng chung danh sách city (S1-14) - CP duyệt 12 mã 2026-11-24 |
 | Mở 1 | Hỏi squad đối tác PMS sub-region của họ trước khi chốt (R6, CP K27) |
-| Mở 2 | CP đồng ý bảng `country_shard_map` cho tài khoản (G8) và danh sách city (G5) |
+| Mở 2 | ✅ Đóng 2026-11-24: CP duyệt đủ 12 city (G5, CP C5); `country_shard_map` không cần dùng chung - mỗi portal shard tài khoản của mình (G8, CP C8) |
 | Mở 3 | Tải thủ công văn bản Nghị quyết 202/2025/QH15 vào `references/` nếu cần đính kèm report |
 
 ## 🔗 Liên kết kiến thức

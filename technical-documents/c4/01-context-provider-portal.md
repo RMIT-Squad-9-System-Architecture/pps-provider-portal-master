@@ -8,7 +8,7 @@ design: D02
 # 🌐 C4 L1 - System Context của Provider Portal
 
 > [!abstract] Tóm tắt
-> Sơ đồ System Context (C4 L1) của **Provider Portal** (Team 17, Squad 9), vẽ bằng Excalidraw theo [[c4-rules/00-index|C4 Rules]]. Có đúng một hệ thống in-scope, 2 person (Accommodation Provider, Guest) và 7 hệ thống ngoài/đối tác: Customer Portal, Shared PMS, Partner Squad RoomScanner, Google Identity, Email Service, PayPal Sandbox, Cloudflare R2. Ba boundary nhóm hệ sinh thái: RoomScanner Squad 9 (PP + CP), Third-party services (Google, Email, PayPal, R2), Cross-squad PMS network (Shared PMS + squad đối tác). Trạng thái: **Draft v0.3, chờ team review** trong walkthrough [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d02-system-context/01-system-context-walkthrough|D02]]. Bốn điểm còn là đề xuất (đánh dấu `*` trên sơ đồ): SSO dùng Google, payment gateway là PayPal, kho ảnh là Cloudflare R2, PMS chuyển booking của squad đối tác về PP.
+> Sơ đồ System Context (C4 L1) của **Provider Portal** (Team 17, Squad 9), vẽ bằng Excalidraw theo [[c4-rules/00-index|C4 Rules]]. Có đúng một hệ thống in-scope, 2 person (Accommodation Provider, Guest) và 7 hệ thống ngoài/đối tác: Customer Portal, Shared PMS, Partner Squad RoomScanner, Google Identity, Email Service, PayPal Sandbox, Cloudflare R2. Ba boundary nhóm hệ sinh thái: RoomScanner Squad 9 (PP + CP), Third-party services (Google, Email, PayPal, R2), Cross-squad PMS network (Shared PMS + squad đối tác). Trạng thái: **v0.3 đã duyệt 2026-11-24** (người dùng chốt, xem [[sandbox/handoffs/handoffs-milestone-1/ho-m1-04-d02-system-context-decisions/00-index|HO-M1-04]]) trong walkthrough [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d02-system-context/01-system-context-walkthrough|D02]]. Dấu `*` trên sơ đồ đánh dấu 4 điểm từng là đề xuất. Sau 2026-11-24: SSO Google và PayPal **đã chốt**; PMS chuyển booking về PP đã duyệt về hướng, chi tiết chờ PMS contract (O4); Cloudflare R2 vẫn chờ team review (O3b). Bỏ dấu `*` của Google và PayPal ở lần sửa sơ đồ tới (HO-M1-04 việc tiếp theo).
 
 **Điều hướng:** [[technical-documents/c4/00-index|🏠 C4 Architecture]] · [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d02-system-context/00-index|D02 Walkthrough]] · Next → D03 [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d03-service-decomposition/01-service-decomposition-walkthrough|Service Decomposition]]
 
@@ -49,7 +49,7 @@ design: D02
 | `google_identity` | Google Identity* | External System (SSO, OIDC) | Nhà cung cấp SSO duy nhất cho đăng ký và đăng nhập | PP-REG-U01, PP-LOGIN-U01; G02 |
 | `email_service` | Email Service | External System (SMTP) | Gửi email kích hoạt tài khoản | PP-REG-S03; G02 |
 | `payment_gateway` | PayPal Sandbox* | External System (payment gateway) | Tài khoản platform dùng chung: CP authorize + capture; PP release/payout/refund; PP thu phí gói PMS (provider tự duyệt order trên trang PayPal) | PP-MONEY-U01, PP-PMS-S01; contract "Escrow operations at Ultimo"; CP K15 |
-| `object_storage` | Cloudflare R2* | External System (S3-compatible object storage, managed) | Lưu ảnh phòng và logo provider; trả ảnh cho trình duyệt qua URL có chữ ký | PP-ROOM-S05, PP-PROFILE-M01; G07; [[design-rationales/architecture-design-rationales/02-system-context-and-service-decomposition-rationale#2. Quyết định đề xuất\|Rationale D02/D03 - SD11]] |
+| `object_storage` | Cloudflare R2* | External System (S3-compatible object storage, managed) | Lưu ảnh phòng và logo provider; trả ảnh cho trình duyệt và CP qua URL công khai không hết hạn (CP P1, 2026-11-24) | PP-ROOM-S05, PP-PROFILE-M01; G07; [[design-rationales/architecture-design-rationales/02-system-context-and-service-decomposition-rationale#2. Quyết định đề xuất\|Rationale D02/D03 - SD11]] |
 
 Boundary (khung nét đứt, không nền, nhãn góc dưới trái):
 
@@ -85,15 +85,15 @@ Không vẽ: quan hệ CP → PayPal (authorize + capture là việc của CP, t
 | 13 | Customer Portal → Shared PMS | Reads partner-squad rooms [Kafka] | Kafka | BE-U09 phía CP; Forum D02 §1b ("CP needs to get the rooms provided by the other Squad from your PMS") |
 | 14 | Partner Squad → Shared PMS | Shares partner rooms and bookings [Kafka] | Kafka | Forum D02 §1b (cả 4 team của 2 squad nối PMS) |
 | 15 | Shared PMS → Partner Squad | Provides PP shared rooms [Kafka] | Kafka | Forum D02 §1b ("PP publishes rooms so customers of both squads can access them"); PP-PMS-S02 |
-| 16 | Provider Portal → Cloudflare R2 | Stores and serves images [S3 API/HTTPS] | Đồng bộ | PP-ROOM-S05, PP-PROFILE-M01; Account và Catalogue upload, trình duyệt tải ảnh bằng URL có chữ ký (SD11) |
+| 16 | Provider Portal → Cloudflare R2 | Stores and serves images [S3 API/HTTPS] | Đồng bộ | PP-ROOM-S05, PP-PROFILE-M01; Account và Catalogue upload, trình duyệt và CP tải ảnh bằng URL công khai không hết hạn (SD11, CP P1 2026-11-24) |
 
 Đối chiếu ma trận ngược của D01 ([[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d01-requirements-traceability/03-traceability-matrix#6. Ma trận ngược: sơ đồ → ID|D01 §6]]):
 
 | ID phải thấy ở D02 | Thể hiện ở | Kết quả |
 |---|---|---|
 | PP-REG-S03 | Quan hệ 6, 7 | ✅ |
-| PP-REG-U01, PP-LOGIN-U01 | Quan hệ 8 | ✅ (G02: chọn Google - đề xuất) |
-| PP-MONEY-U01 | Quan hệ 9 | ✅ (G02: PayPal - đề xuất theo CP K15) |
+| PP-REG-U01, PP-LOGIN-U01 | Quan hệ 8 | ✅ (G02: Google - chốt 2026-11-24) |
+| PP-MONEY-U01 | Quan hệ 9 | ✅ (G02: PayPal - chốt 2026-11-24, khớp CP K15) |
 | PP-PMS-S01 | Quan hệ 9 (thu phí gói PMS), 10b (provider duyệt thanh toán) | ✅ |
 | PP-ROOM-S05, PP-PROFILE-M01 | Quan hệ 16 (Cloudflare R2) | ✅ (G07 - đề xuất SD11) |
 | PP-DISCOUNT-S02 | Quan hệ 3 (hạng thành viên đi kèm request quote/create) | ✅ |
@@ -145,7 +145,7 @@ Bảy mục bắt buộc theo [[c4-rules/04-c4-review-and-discussion#1. Khung de
 
 Provider Portal keeps all authoritative provider, room and booking data in its own self-hosted PostgreSQL and Redis stores on the team's backend machines (DEP-U02), so no managed cloud database appears as an external system. Four kinds of data leave the boundary: guest-payment state in the shared PayPal sandbox platform account, identity assertions from Google, the shared-room copies published to the Shared PMS on Machine 5, and room images and provider logos, which are the one data set deliberately moved to a managed cloud store, Cloudflare R2.
 
-Images move to R2 because binary files do not belong in the relational databases (Common Requirements only allow MySQL, MongoDB or PostgreSQL as databases, and R2 is object storage, not a database), because R2 charges no egress fees, so serving photos to Customer Portal's guests costs nothing per view, and because browsers download images straight from R2 through short-lived signed URLs instead of through the laptops and ngrok tunnels, which removes the heaviest traffic from the slowest link. Images are public listing content and carry no personal data, so data residency and compliance are not affected. Vendor lock-in is limited because the services use the standard S3 API: switching to AWS S3 or a self-hosted MinIO only changes the endpoint and credential variables. The trade-off is a dependency on an internet service during the demo; uploads fail fast through a circuit breaker, and pages still render with a placeholder when an image cannot load.
+Images move to R2 because binary files do not belong in the relational databases (Common Requirements only allow MySQL, MongoDB or PostgreSQL as databases, and R2 is object storage, not a database), because R2 charges no egress fees, so serving photos to Customer Portal's guests costs nothing per view, and because browsers download images straight from R2 through public, non-expiring URLs (so Customer Portal can cache search pages, event suggestions and order snapshots) instead of through the laptops and ngrok tunnels, which removes the heaviest traffic from the slowest link. Images are public listing content and carry no personal data, so data residency and compliance are not affected. Vendor lock-in is limited because the services use the standard S3 API: switching to AWS S3 or a self-hosted MinIO only changes the endpoint and credential variables. The trade-off is a dependency on an internet service during the demo; uploads fail fast through a circuit breaker, and pages still render with a placeholder when an image cannot load.
 
 Publishing to the PMS is the main data-residency decision for business data: only squad-agreed room fields and the CP-sourced rating summary are sent, never account or passport data, which limits the security boundary and egress. Keeping compute on laptops or free-tier VMs (Forum D02 §4) avoids vendor lock-in; the trade-off is that latency between machines depends on tunnels such as ngrok.
 
@@ -204,11 +204,11 @@ Theo [[c4-rules/03-excalidraw-c4-drawing#6. Checklist trước khi lưu sơ đ�
 
 | # | Điểm | Trạng thái | Việc cần làm |
 |---|---|---|---|
-| O1 | SSO provider = **Google** (PP-REG-U01 cho chọn Google, Microsoft hoặc Facebook) | Đề xuất (G02) | Team PP chốt ở walkthrough D02; nếu đổi chỉ đổi tên element |
-| O2 | Payment gateway = **PayPal Sandbox**, một tài khoản platform dùng chung, mỗi team một REST app | Lập trường CP (K15, R-03); PP chưa xác nhận | Chốt ở S1-14; ghi vào contract mục "open item: gateway choice" |
-| O3 | Email Service: chưa chọn nhà cung cấp SMTP cụ thể | Đề xuất: SMTP sandbox (ví dụ Mailtrap) cho dev | Chốt khi làm devops registry |
+| O1 | SSO provider = **Google** (PP-REG-U01 cho chọn Google, Microsoft hoặc Facebook) | ✅ Chốt 2026-11-24 (D02 C3, N1) | Không còn việc |
+| O2 | Payment gateway = **PayPal Sandbox**, một tài khoản platform dùng chung, mỗi team một REST app | ✅ PP xác nhận 2026-11-24 (D02 C4, N2), khớp CP K15, R-03 | Ghi vào contract mục "open item: gateway choice" (S1-14) |
+| O3 | Email Service: chưa chọn nhà cung cấp SMTP cụ thể | ✅ Vai trò "Email Service [SMTP]" chốt 2026-11-24 (D02 C5); tên sản phẩm chọn sau, đề xuất Mailtrap cho dev | Chốt tên sản phẩm khi làm devops registry |
 | O3b | Kho ảnh = **Cloudflare R2** (S3 API, 2 bucket riêng cho Catalogue và Account) | Người dùng chọn 2026-11-24; đề xuất, chờ team review (SD11) | Đăng ký tài khoản R2 khi bắt đầu M2; khai báo biến ở devops registry |
-| O4 | PMS lưu bản sao phòng và **chuyển booking** về PP sở hữu phòng (quan hệ 12) | Lập trường CP K37; Q3 chưa chốt | Chốt trong PMS contract với squad đối tác (S1-16, S2-11) |
+| O4 | PMS lưu bản sao phòng và **chuyển booking** về PP sở hữu phòng (quan hệ 12) | Hướng đã duyệt 2026-11-24 (D02 C7); Q3 chưa chốt | Chốt trong PMS contract với squad đối tác (S1-16, S2-11) |
 | O5 | CP nối PMS trực tiếp (quan hệ 13) - từng **mâu thuẫn** với `pp-provided/04-cross-ecosystem-pms.md` của contract ("CP never connects to the PMS") | Forum D02 (23/11) mới hơn contract (20/11) → theo forum (AGENTS §3e.2). Đã sửa file contract thành draft 0.2.1 ngày 2026-11-24 (chưa commit, chờ CP review) | Mở PR ở repo contract, nhờ CP duyệt |
 | O6 | Tên squad đối tác và sub-region chưa biết | Chờ phân squad đối tác | Cập nhật tên element `partner_squad` khi có |
 
