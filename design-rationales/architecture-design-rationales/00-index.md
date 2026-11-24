@@ -15,6 +15,7 @@ aliases: [Architecture Design Rationales]
 |---|---|---|
 | 01 | [[design-rationales/architecture-design-rationales/01-ultimo-target-tier-rationale\|Ultimo Target Tier Rationale]] | Quyết định luôn nhắm cấp Ultimo cho mọi mảng, kèm trade-off và rủi ro |
 | 02 | [[design-rationales/architecture-design-rationales/02-system-context-and-service-decomposition-rationale\|System Context and Service Decomposition Rationale]] | Đề xuất D02 + D03: hệ thống ngoài, 7 microservice, escrow trong Booking (chưa duyệt) |
+| 03 | [[design-rationales/architecture-design-rationales/03-data-model-per-service-rationale\|Data Model per Service Rationale]] | D04: crow's foot + stub, `ENUM(...)`, soft delete, object key, outbox, directory shard (chưa duyệt) |
 
 ## 🔗 Liên kết kiến thức
 - [[AGENTS|Project Rules]]

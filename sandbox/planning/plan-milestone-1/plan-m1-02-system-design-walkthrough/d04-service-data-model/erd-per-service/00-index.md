@@ -1,0 +1,98 @@
+---
+id: PLAN-M1-02
+design: D04
+tags: [moc, planning, milestone-1, data-model, erd, pps]
+aliases: [D04 ERD per Service, ERD per Service]
+---
+# 🗂️ D04 - ERD per Service - Mục lục
+
+> [!abstract] Phạm vi
+> ERD của Provider Portal chia **mỗi service một file Excalidraw**, cộng một file legend + bảng chung. Mỗi file có legend ở trên cùng nên đọc riêng được. Bảng của service khác mà service này tham chiếu tới (stub, bảng xám "ref only") nằm **ngoài** boundary của service. **Mỗi service được tham chiếu có đúng một khung đại diện** trong view: khung viền đứt mang tên và màu của service đó, chứa tất cả stub của nó; nét đứt đi xuyên qua cạnh boundary. Bản hiện tại: **draft v0.2** (file có hậu tố `-v02`). Bản tổng [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d04-service-data-model/01-provider-portal-erd-all-services-v02.excalidraw|ERD all services]] chỉ đặt 7 file này cạnh nhau; tất cả sinh từ cùng một nguồn dữ liệu.
+
+**Điều hướng:** ⬆ [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d04-service-data-model/00-index|D04 Index]] · [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d04-service-data-model/02-data-model-walkthrough|D04 Walkthrough]]
+
+## 📚 Danh sách
+
+| # | File | Nội dung | Review |
+|---|---|---|---|
+| 01 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d04-service-data-model/erd-per-service/01-legend-and-common-tables-v02.excalidraw\|Legend + Common tables]] | Ký hiệu crow's foot, cột khóa `PK FK UK SK RF`, kiểu dữ liệu, tag shard; `outbox_message`, `processed_message` có trong mọi DB | Mọi người đọc trước |
+| 02 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d04-service-data-model/erd-per-service/02-account-service-erd-v02.excalidraw\|Account Service]] | Tài khoản provider, hồ sơ, SSO, token kích hoạt/refresh, login sai và khóa, `country_shard_map`, directory, chuyển shard | Cụm A - S1-17 (#21) |
+| 03 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d04-service-data-model/erd-per-service/03-catalogue-service-erd-v02.excalidraw\|Catalogue Service]] | Branch, phòng, ảnh (object key R2), tiện ích, gói giảm giá, `country`/`city`, bảng archive, directory | Cụm B - S1-18 (#22) |
+| 04 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d04-service-data-model/erd-per-service/04-search-service-erd-v02.excalidraw\|Search Service]] | Read model FTS (`*_doc`) nhận từ Kafka, phòng trống theo đêm, snapshot rating, directory | Cụm B - S1-18 (#22) |
+| 05 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d04-service-data-model/erd-per-service/05-pms-integration-service-erd-v02.excalidraw\|PMS Integration Service]] | Gói PMS 200 USD/năm và thanh toán, phòng chia sẻ sang PMS, booking do PMS chuyển tới, snapshot rating đối tác | Cụm B - S1-18 (#22) |
+| 06 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d04-service-data-model/erd-per-service/06-booking-service-erd-v02.excalidraw\|Booking Service]] | Reservation, quote, khách, tồn kho theo đêm, replica, escrow, payment operation, archive workflow, directory | Cụm C - S1-19 (#23) |
+| 07 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d04-service-data-model/erd-per-service/07-rating-service-erd-v02.excalidraw\|Rating Service]] | Yêu cầu rating và bản sao thống kê do CP tính (tổng, theo tiêu chí, lựa chọn có sẵn, review) | Cụm C - S1-19 (#23) |
+| 08 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d04-service-data-model/erd-per-service/08-event-notification-service-erd-v02.excalidraw\|Event Notification Service]] | Lịch gửi thông báo theo favorite, gợi ý event và provider được gợi ý | Cụm C - S1-19 (#23) |
+
+## 🧭 Thứ tự đọc
+
+```mermaid
+flowchart TB
+    L["01 Legend + Common tables"] --> A["02 Account"]
+    A --> C["03 Catalogue"] --> S["04 Search"]
+    C --> P["05 PMS Integration"]
+    A --> B["06 Booking"] --> R["07 Rating"]
+    B --> E["08 Event Notification"]
+    style L fill:#1F618D,stroke:#154360,color:#ffffff
+    style A fill:#d6eaf8,stroke:#2980b9,color:#1a1a1a
+    style C fill:#e9f7ef,stroke:#27ae60,color:#1a1a1a
+    style S fill:#e9f7ef,stroke:#27ae60,color:#1a1a1a
+    style P fill:#e9f7ef,stroke:#27ae60,color:#1a1a1a
+    style B fill:#f4ecf7,stroke:#8e44ad,color:#1a1a1a
+    style R fill:#f4ecf7,stroke:#8e44ad,color:#1a1a1a
+    style E fill:#f4ecf7,stroke:#8e44ad,color:#1a1a1a
+```
+
+Mũi tên là thứ tự nên đọc: service ở dưới tham chiếu tới bảng của service ở trên (stub trong khung mang tên service đó). Màu theo cụm review: xanh dương = A, xanh lá = B, tím = C.
+
+## 🔗 Khung đại diện service trong từng file
+
+Mỗi dòng dưới đây là **một** khung trong view; bảng xám liệt kê là các stub nằm chung khung đó.
+
+| File | Khung service được tham chiếu → stub bên trong | Phía đặt |
+|---|---|---|
+| 02 Account | - (không tham chiếu ra ngoài) | - |
+| 03 Catalogue | Account Service → `provider_account` | Trên |
+| 04 Search | Account Service → `provider_account` | Trái |
+| 04 Search | Catalogue Service → `branch`, `room_listing` | Trái |
+| 05 PMS Integration | Account Service → `provider_account` | Trái |
+| 05 PMS Integration | Catalogue Service → `room_listing` | Trái |
+| 05 PMS Integration | Booking Service → `reservation` | Phải |
+| 06 Booking | Catalogue Service → `room_listing` | Trên |
+| 06 Booking | Account Service → `provider_account` | Trên |
+| 06 Booking | Customer Portal → `order`, `customer` | Dưới |
+| 06 Booking | PMS Integration Service → `pms_forwarded_booking` | Dưới |
+| 07 Rating | Account Service → `provider_account` | Trái |
+| 07 Rating | Customer Portal → `review` | Dưới |
+| 08 Event Notification | Customer Portal → `event_favorite` | Trái |
+| 08 Event Notification | Account Service → `provider_account` | Phải |
+
+> [!note] Booking - `customer`
+> Để `order` và `customer` chung một khung Customer Portal, `customer` chuyển từ bên phải xuống dưới; nét đứt `customer` → `reservation_guest.customer_id` chạy theo hành lang ngay ngoài cạnh phải boundary rồi vào bảng từ bên phải.
+
+## 🔍 Kiểm tra đã chạy
+
+| File | Text element | Tổng element | Đường cắt bảng | Đường cắt nhau |
+|---|---|---|---|---|
+| 01 Legend + Common | 24 | 55 | 0 | 0 |
+| 02 Account | 70 | 205 | 0 | 0 |
+| 03 Catalogue | 67 | 200 | 0 | 0 |
+| 04 Search | 63 | 165 | 0 | 0 |
+| 05 PMS Integration | 57 | 154 | 0 | 0 |
+| 06 Booking | 95 | 276 | 0 | 1 |
+| 07 Rating | 56 | 146 | 0 | 0 |
+| 08 Event Notification | 41 | 107 | 0 | 0 |
+| Bản tổng | 389 | 1091 | 0 | 1 |
+
+- Mỗi service được tham chiếu đúng một khung; khung cách boundary ít nhất 20 px và không chồng nhau; không đường nào cắt khung của service khác, chữ tiêu đề service hay chữ tên khung.
+- Mọi id text đúng 8 ký tự, tách đúng bằng regex `\s\^(.{8})[
+]+` của plugin, nội dung khớp `originalText`; không emoji; id element không trùng.
+- Mọi file là tên mới, chưa từng mở trong Obsidian; theo dõi hash 21 giây không đổi, khối dữ liệu vẫn là `json`.
+- **Chưa** thấy plugin render thật trong Obsidian: mở từng file một lần để xác nhận.
+- Sửa model thì sinh lại **cả 8 file và bản tổng** từ cùng nguồn, ghi sang tên mới để Obsidian không ghi đè.
+
+## 🔗 Liên kết kiến thức
+- [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d04-service-data-model/01-provider-portal-erd-all-services-v02.excalidraw|ERD all services]]
+- [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d04-service-data-model/03-pending-decisions|D04 Pending Decisions]]
+- [[sandbox/handoffs/handoffs-milestone-1/ho-m1-03-d04-data-model-erd-conventions/02-erd-design-conventions|ERD Design Conventions]]
+- [[obsidian-skills/05-excalidraw|Excalidraw rules]]

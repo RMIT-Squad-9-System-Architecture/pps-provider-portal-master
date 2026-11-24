@@ -15,10 +15,13 @@ aliases: [PLAN-M1-02 D04, Data Model per Service]
 
 ## 📚 Danh sách
 
-Chưa có note walkthrough nào; thêm note khi bắt đầu walkthrough D04.
-
 | # | Note | Nội dung |
 |---|---|---|
+| 01 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d04-service-data-model/01-provider-portal-erd-all-services-v02.excalidraw\|Provider Portal ERD all services]] | Bản tổng: 7 service đặt cạnh nhau + legend + bảng chung; draft v0.1, chờ team review và CP đồng ý ký hiệu |
+| 02 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d04-service-data-model/02-data-model-walkthrough\|D04 Walkthrough]] | Danh mục bảng, tham chiếu liên service, mẫu thiết kế, độ phủ requirement, câu hỏi mở |
+| 03 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d04-service-data-model/03-pending-decisions\|D04 Pending Decisions]] | 4 quyết định agent tự chọn, chờ team PP / CP chốt: khóa 15 phút, hủy sau release escrow, thanh toán PMS, công cụ vẽ |
+| 📁 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d04-service-data-model/erd-per-service/00-index\|ERD per Service]] | **Mỗi service một file** Excalidraw + file legend/bảng chung; stub của service khác nằm ngoài boundary |
+| 🤝 | [[sandbox/handoffs/handoffs-milestone-1/ho-m1-03-d04-data-model-erd-conventions/00-index\|HO-M1-03]] | ERD conventions cho CP + state machines SM-01 → SM-18 |
 
 ## 🔗 Liên kết kiến thức
 - [[design-rationales/geography-design-rationales/03-administrative-division-model#2. Mô hình dữ liệu đề xuất|Geo Model §2]] - đầu vào S1-02: `Country`, `City`, `BranchAddress`, `country_shard_map` (VN + TH)
