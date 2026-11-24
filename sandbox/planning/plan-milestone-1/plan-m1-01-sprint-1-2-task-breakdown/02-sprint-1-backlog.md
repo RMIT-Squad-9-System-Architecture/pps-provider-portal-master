@@ -283,6 +283,7 @@ Mỗi task tick **DoD chung D1-D5** ([[sandbox/planning/plan-milestone-1/plan-m1
 - [ ] Câu hỏi mở đưa vào `03-pending-questions/` (PQ-NN) và tự clear/update; câu hỏi cần thầy đã log cho Bách
 - [ ] Cập nhật trạng thái design trong `02-dependency-matrix.md` và [[sandbox/status-tracking|Status Tracking]]
 - [ ] Làm trên branch `feature/<tên>/...`, rebase theo `main` mới nhất, PR link vào issue
+- [ ] PR có bảng **Thay đổi truy vết** (ID · Service/Entity · Phủ · lỗ hổng `G-NN` mới); ma trận D01 được người tổng hợp cập nhật khi merge, người làm design không tự sửa ma trận (PQ-30, chờ Bách xác nhận)
 
 ### S1-32 - Clear pending questions
 - [ ] Rà mọi mục mở trong note 01 (thầy), 02 (team PP), 03 (team CP); mục của team PP do Hải chốt kèm lý do ngắn

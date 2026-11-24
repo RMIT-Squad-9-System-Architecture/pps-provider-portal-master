@@ -144,7 +144,7 @@ flowchart TB
 | FK | `subscription_id` | `UUID` | Gói cho phép publish | FK, PP-PMS-S02 |
 | UK | `pms_listing_id` | `VARCHAR(64) NULL` | ID PMS cấp cho phòng sau khi publish | `UK` |
 | - | `status` | `ENUM(PENDING_PUBLISH, PUBLISHED, PENDING_WITHDRAW, WITHDRAWN, FAILED)` | Chờ publish, đã publish, chờ gỡ, đã gỡ, lỗi | SM-16 |
-| - | `listing_snapshot` | `JSONB` | Dữ liệu phòng đã gửi PMS (kèm rating summary) | - |
+| - | `listing_snapshot` | `JSONB` | Dữ liệu phòng tĩnh đã gửi PMS (PQ-33: không kèm rating, CP trả lời PMS trực tiếp - chờ CP đồng ý) | - |
 | - | `listing_version` | `BIGINT` | Version listing đã gửi; event có version cũ hơn bị bỏ | SM-16 T3 |
 | - | `published_at` | `TIMESTAMPTZ NULL` | Thời điểm PMS xác nhận publish | - |
 | - | `withdrawn_at` | `TIMESTAMPTZ NULL` | Thời điểm PMS xác nhận gỡ | - |

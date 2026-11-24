@@ -5,36 +5,40 @@ aliases: [Pending Questions - PP Team, Việc của team PP]
 status: Active
 created: 2026-11-24
 ---
-# 🟦 Team PP (việc cần làm + câu chưa có giả định)
+# 🟦 Team PP (việc cần làm + câu hỏi mở)
 
 > [!abstract] Tóm tắt
-> Những gì team PP tự xử lý. Mục 1 là **việc cần làm** (quyết định đã có, chỉ còn làm). Mục 2 là **câu hỏi chưa có giả định nào**, chốt khi làm tới design tương ứng. Mọi mục đã có giả định / đề xuất đều đã ✅ và nằm ở [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/04-closed-history|Đã chốt]].
+> Những gì team PP tự xử lý. Ngày 2026-11-25 Tran Dinh Hai rà từng câu (S1-32): 11 mục chuyển sang [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/04-closed-history|Đã chốt]], còn **4 việc** chờ người khác xác nhận hoặc gửi đi và **1 câu hỏi mở** (PQ-43).
 
 **Điều hướng:** ⬆ [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/00-index|Pending Questions]] · ← Prev [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/01-lecturer-questions|Hỏi thầy]] · Next → [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/03-cp-team|Team CP]]
 
 ## 1. Việc cần làm
 
-| PQ    | Việc                                                                                                                                 | Ghi chú                                                 | Hạn / task                                                                                                     |
-| ----- | ------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
-| PQ-39 | Gửi CP: kết quả PQ-13 (`PARTNER_COLLECTED`) cho kế hoạch PMS của CP, và luật PQ-37 (lễ tân hủy sau release) để CP hiển thị cho khách | CP O3, P3                                               | Trước CP T64 (26/11)                                                                                           |
-| PQ-38 | Sinh lại 4 file ERD Excalidraw sang v03: ghi chú "presigned GET URL" → "public URL, no expiry"                                       | Schema không đổi; làm cùng lần sinh lại sau team review | Sau S1-17 → S1-19                                                                                              |
-| PQ-28 | Tạo issue "Feature flow traces (sequence)" cho D14                                                                                   | G01                                                     | Sprint 2                                                                                                       |
-| PQ-29 | Viết quy tắc giảm giá (cách tính, thời điểm xét, đổi / hủy chính sách) vào contract + snapshot trong `reservation`                   | G06                                                     | Gắn S1-15 hoặc S2                                                                                              |
-| PQ-30 | Thêm bước "cập nhật ma trận D01" vào DoD của mọi task design                                                                         | G10                                                     | PLAN-M1-01                                                                                                     |
+| PQ | Việc | Ghi chú | Hạn / task |
+|---|---|---|---|
+| PQ-16 | Bách và Minh **xác nhận owner** 7 service (bảng §3) | Hải chọn phương án A + 3 điều chỉnh ngày 2026-11-25; đây là phân việc của người khác nên phải xác nhận | 25/11 |
+| PQ-30 | Bách **xác nhận làm người tổng hợp** ma trận D01; thêm dòng DoD vào issue #75 → #80 | Hải chọn phương án E ngày 2026-11-25: PR ghi bảng "Thay đổi truy vết", Bách cập nhật D01 khi merge, Minh kiểm ở S1-22, S2-14. Backlog đã sửa; issue chưa | 25/11 |
+| PQ-38 | Bách **sinh lại ERD v03** một lần sau khi review xong | Hải chọn phương án B. **5 bộ hình**: tổng, legend, Account, Catalogue (URL công khai) và **Booking** (`PARTNER_COLLECTED`), cùng `03-erd-conventions-sample` của HO-M1-03. Gộp kết quả PQ-43. Ghi chú cũ "4 file, schema không đổi" là sai | Sau S1-17 → S1-19 (27/11), trước khi CP ghép T05 |
+| PQ-42 | Gửi CP đề xuất PMS ([[design-rationales/integration-design-rationales/02-pms-shared-design-rationale\|PMS Shared Design Rationale]]) để CP xác nhận và đưa Squad 10; hỏi lại ai làm T64, T65, T66 | PQ-31 → PQ-34, PQ-36. PM8 (CP trả lời rating trực tiếp) phải sửa contract 0.2.1 qua PR #3 | Trước T64 của CP (26/11) |
 
-## 2. Chưa có giả định - chốt khi làm design
+## 2. Câu hỏi mở
 
-| PQ    | Mã gốc  | Câu hỏi                                                                                                                                      | Chốt ở                  |
-| ----- | ------- | -------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------- |
-| PQ-16 | Q-D03-3 | Chia owner 7 service cho 3 người (cụm A Account · B Catalogue, Search, PMS Integration · C Booking, Rating, Event) - cần team xác nhận người | Họp team PP             |
-| PQ-22 | O1      | Shard vật lý: 2 schema trong 1 PostgreSQL hay 2 instance                                                                                     | D05 + D15 (phân bổ máy) |
-| PQ-27 | D03 R13 | Có hot standby cho Booking DB không                                                                                                          | D05                     |
-| PQ-31 | D18 P2  | Ai host PMS, PMS gồm service nào, mỗi team trong 4 team góp phần nào (Forum D02: cả 4 team phải góp và kết nối)                              | D18, làm cùng CP        |
-| PQ-32 | D18 P4  | Topic Kafka, cặp request/response, correlation, resend PP ↔ PMS ↔ squad đối tác                                                              | D18                     |
-| PQ-33 | D18 P5  | PP được chia sẻ dữ liệu gì lên PMS; rating của đối tác lấy thế nào                                                                           | D18                     |
-| PQ-34 | D18 P6  | Gói PMS 200 USD/năm: ai thu tiền, hết hạn thì gỡ phòng khỏi PMS ra sao                                                                       | D18                     |
-| PQ-35 | D18 P7  | Bên trong PMS Integration thể hiện ở D11 hay chỉ ở D14                                                                                       | D18 / D11               |
-| PQ-36 | D18 P8  | Squad 10 (đối tác) phục vụ nước nào, `cityCode` có cùng định dạng không                                                                      | D18                     |
+| PQ | Mã gốc | Câu hỏi | Gợi ý | Chốt ở |
+|---|---|---|---|---|
+| PQ-43 | PQ-13, PQ-23 | Schema chưa theo kịp hai quyết định đã chốt: (a) `PARTNER_COLLECTED`: `payment_reference` đang NOT NULL, `payment_status` không có giá trị hợp, `pms_forwarded_booking` không có số tiền, SM-08 chưa nhắc; (b) Booking cần `room_directory` để biết shard từ `roomId`, nhưng bảng này chỉ có ở Catalogue DB (đọc chéo trái BE-U03) | (a) cho NULL khi `PARTNER_COLLECTED`, thêm `total_amount`, `currency` vào `pms_forwarded_booking`; (b) bản sao `room_directory` ở Booking global, nạp từ `pp.catalogue.listing-changed` | S1-19 (Hải) cùng Bách, trước PQ-38 |
+
+## 3. Owner đề xuất (PQ-16, chờ xác nhận)
+
+| Service | Owner | Người phụ |
+|---|---|---|
+| Account | Luong Chi Bach | Tran Dinh Hai (D07) |
+| Catalogue, Search | Tran Nhat Minh | Luong Chi Bach |
+| PMS Integration | Tran Nhat Minh | Tran Dinh Hai (D18) |
+| Booking | Tran Dinh Hai | Tran Nhat Minh (D10, S2-05) |
+| Rating, Event Notification | Tran Dinh Hai | Tran Nhat Minh |
+| API Gateway, Discovery, Kafka | Luong Chi Bach | - |
+
+Owner giữ thiết kế nhất quán và trả lời phỏng vấn; người phụ để không ai là điểm lỗi đơn. M2 chia lại khi ước lượng khối lượng (S2-32).
 
 Nguyên tắc PMS (2026-11-24): PP + CP tự chốt, không chờ squad đối tác; đối tác trễ thì dùng mock (Forum D02).
 

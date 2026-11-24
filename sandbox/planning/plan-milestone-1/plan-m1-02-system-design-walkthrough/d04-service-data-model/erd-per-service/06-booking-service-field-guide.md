@@ -221,7 +221,7 @@ flowchart TB
 | - | `cancellation_reason` | `VARCHAR(500) NULL` | Lý do hủy | - |
 | - | `total_amount` | `NUMERIC(10,2)` | Tổng tiền booking | - |
 | - | `currency` | `CHAR(3)` | Tiền tệ | - |
-| - | `payment_mode` | `ENUM(SIMULATED, DIRECT, ESCROW)` | Cách thanh toán; giữ đủ 3 giá trị của contract để tương thích CP, team dùng `ESCROW` | PP-MONEY-U01 🎁; nếu bỏ bonus thì dùng `DIRECT` |
+| - | `payment_mode` | `ENUM(SIMULATED, DIRECT, ESCROW, PARTNER_COLLECTED)` | Cách thanh toán; giữ đủ 3 giá trị của contract để tương thích CP, team dùng `ESCROW`; `PARTNER_COLLECTED` cho booking `source = PMS_PARTNER` (PQ-13; hình ERD v02 chưa có, sửa ở PQ-38) | PP-MONEY-U01 🎁; nếu bỏ bonus thì dùng `DIRECT` |
 | - | `payment_gateway` | `ENUM(NONE, STRIPE, PAYPAL)` | Cổng thanh toán (PayPal sandbox) | G02 |
 | - | `payment_reference` | `VARCHAR(64)` | Tham chiếu thanh toán gốc do CP gửi; giữ để báo kết quả và đối soát | PP-MONEY-M03 (giữ tham chiếu) |
 | - | `payment_status` | `ENUM(SIMULATED_ISSUED, CAPTURED, CAPTURED_HELD)` | Trạng thái tiền lúc CP gửi booking; với escrow là `CAPTURED_HELD` (đã thu, đang giữ) | PP-MONEY-U01 🎁 |

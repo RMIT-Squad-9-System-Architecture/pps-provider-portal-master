@@ -22,7 +22,17 @@ Chưa có note walkthrough nào; thêm note khi bắt đầu walkthrough D18 (sa
 
 ## ❓ Câu hỏi cần chốt khi bắt đầu
 
-Đã chuyển P1 → P8 sang [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/02-pp-team|Pending Questions - PMS]]: P1, P3 đã chốt (PQ-12, PQ-13); P2, P4 → P8 là PQ-31 → PQ-36.
+Đã chuyển P1 → P8 sang [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/02-pp-team|Pending Questions - PMS]]: P1, P3 đã chốt (PQ-12, PQ-13); P2, P4 → P8 đã có đáp án phía PP ngày 2026-11-25 (PQ-31 → PQ-36, [[design-rationales/integration-design-rationales/02-pms-shared-design-rationale|PMS Shared Design Rationale]]). **D18 còn phải làm:** luồng báo giá và hủy cho SM-17, rating theo provider hay theo phòng, gia hạn gói không bị hở, `PARTNER_COLLECTED` trong PMS contract.
+
+## 📥 Đầu vào đã chốt
+
+| PQ | Nội dung | Trạng thái |
+|---|---|---|
+| PQ-31 | Host Máy 5, modular monolith, 4 module cho 4 team | 🟡 PP đề xuất, chờ CP + Squad 10 |
+| PQ-32 | Broker từng squad, topic `pms.*`, gửi lại 3 s + 1 lần | 🟡 PP đề xuất, chờ CP + Squad 10 |
+| PQ-33 | Dữ liệu phòng tĩnh, khách tối thiểu, CP trả lời rating | 🟡 PP đề xuất, chờ CP + Squad 10 |
+| PQ-34 | PP mỗi squad thu tiền; hết hạn chỉ chặn booking mới | 🟡 PP đề xuất, chờ CP + Squad 10 |
+| PQ-36 | Squad 10: Hàn Quốc, Nhật Bản; `cityCode` chung + đủ thông tin | 🟡 PP đề xuất, chờ CP + Squad 10 |
 
 ## 🔗 Liên kết kiến thức
 - [[assignment-requirements/forum-qna/discussion-02/03-interpretation|Forum D02 Interpretation]] - PMS: cả 4 team đóng góp, PP publish phòng, contract riêng

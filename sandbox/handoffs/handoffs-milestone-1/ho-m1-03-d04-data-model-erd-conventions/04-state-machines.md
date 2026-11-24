@@ -275,7 +275,7 @@ Không lưu thành cột riêng; Booking tính khi tạo `BookingOutcome` (`Fund
 | T1 | `[*]` | Provider bấm mua gói | Không có gói `ACTIVE` khác | `PENDING_PAYMENT` | `annual_fee = 200.00 USD` | [[#SM-15 PMS subscription payment\|SM-15]] T1 |
 | T2 | `PENDING_PAYMENT` | [[#SM-15 PMS subscription payment\|SM-15]] `CAPTURED` | - | `ACTIVE` | `valid_from = hôm nay`, `valid_to = +1 năm` | [[#SM-16 Shared room publication\|SM-16]] T1 cho phòng `shared_to_pms` |
 | T3 | `PENDING_PAYMENT` | Payment `CANCELLED` / `FAILED` | - | `CANCELLED` | - | - |
-| T4 | `ACTIVE` | Job hằng ngày | `valid_to < hôm nay` | `EXPIRED` | - | [[#SM-16 Shared room publication\|SM-16]] T4 cho mọi phòng; [[#SM-17 PMS forwarded booking\|SM-17]] từ chối booking mới |
+| T4 | `ACTIVE` | Job **mỗi phút** (PQ-34, trước là hằng ngày); mọi thao tác liên nền tảng cũng tự kiểm `valid_to`, không chờ job | `valid_to < hôm nay` | `EXPIRED` | - | [[#SM-16 Shared room publication\|SM-16]] T4 cho mọi phòng; [[#SM-17 PMS forwarded booking\|SM-17]] từ chối booking **mới**; booking đã nhận xử lý tiếp tới khi xong (PQ-34) |
 | T5 | `EXPIRED` | Gia hạn | - | (bản ghi mới) | Theo Q4: tạo subscription mới → T1 | - |
 
 Trang hồ sơ FE đọc `status`, `valid_from`, `valid_to` qua `/pms` (PP-PMS-S01).
@@ -298,7 +298,7 @@ Trang hồ sơ FE đọc `status`, `valid_from`, `valid_to` qua `/pms` (PP-PMS-S
 
 | # | Từ | Sự kiện | Guard | Đến | Hành động | Kích hoạt |
 |---|---|---|---|---|---|---|
-| T1 | `[*]`, `WITHDRAWN` | listing-changed `shared_to_pms = true` hoặc [[#SM-14 PMS subscription\|SM-14]] T2 | Gói `ACTIVE` | `PENDING_PUBLISH` | `listing_snapshot` + rating summary; outbox topic PMS | [[#SM-18 Outbox message\|SM-18]] T1 |
+| T1 | `[*]`, `WITHDRAWN` | listing-changed `shared_to_pms = true` hoặc [[#SM-14 PMS subscription\|SM-14]] T2 | Gói `ACTIVE` | `PENDING_PUBLISH` | `listing_snapshot` (không kèm rating, PQ-33 - chờ CP đồng ý); outbox `pms.listing.publish.request` (PQ-32, đề xuất) | [[#SM-18 Outbox message\|SM-18]] T1 |
 | T2 | `PENDING_PUBLISH` | PMS xác nhận | - | `PUBLISHED` | Lưu `pms_listing_id`, `published_at` | - |
 | T3 | `PUBLISHED` | listing-changed (giá, số lượng...) | Gói `ACTIVE`; `listing_version` mới hơn | `PENDING_PUBLISH` | Gửi bản cập nhật | - |
 | T4 | `PUBLISHED`, `PENDING_PUBLISH` | Gói `EXPIRED`, phòng archive, hoặc bỏ cờ chia sẻ | - | `PENDING_WITHDRAW` | Outbox lệnh gỡ khỏi PMS (trong 1 lần chạy scheduler, 1 phút) | - |
@@ -307,11 +307,11 @@ Trang hồ sơ FE đọc `status`, `valid_from`, `valid_to` qua `/pms` (PP-PMS-S
 
 ## SM-17 PMS forwarded booking
 
-`pms_forwarded_booking.status` - `ENUM(RECEIVED, FORWARDED, CONFIRMED, CANCELLED, REJECTED)`. Topic PMS chờ PMS contract hai squad (S1-16).
+`pms_forwarded_booking.status` - `ENUM(RECEIVED, FORWARDED, CONFIRMED, CANCELLED, REJECTED)`. Topic: PP đề xuất `pms.reservation.*` (PQ-32), chờ PMS contract hai squad (S1-16). **Còn thiếu luồng báo giá và hủy từ PMS - D18 bổ sung.**
 
 | # | Từ | Sự kiện | Guard | Đến | Hành động | Kích hoạt |
 |---|---|---|---|---|---|---|
-| T1 | `[*]` | Message booking từ PMS | `pms_booking_id` chưa có (PK); publication `PUBLISHED`; gói `ACTIVE` (PP-PMS-S02) | `RECEIVED` | Lưu `guest_snapshot` (chỉ trường squad đã thống nhất) | - |
+| T1 | `[*]` | Message booking từ PMS | `pms_booking_id` chưa có (PK); publication `PUBLISHED`; gói `ACTIVE` và `valid_to` chưa qua (PP-PMS-S02, PQ-34) | `RECEIVED` | Lưu `guest_snapshot` (chỉ trường squad đã thống nhất) | - |
 | T1b | `[*]` | như T1 | Guard sai | `REJECTED` | Trả lỗi cho PMS | - |
 | T2 | `RECEIVED` | Gửi sang Booking | - | `FORWARDED` | Outbox `pp.pms.booking-forwarded`; Booking trả `booking_id` | [[#SM-08 Reservation status\|SM-08]] T1 (`source = PMS_PARTNER`) |
 | T3 | `FORWARDED` | `pp.booking.status-changed` = `CONFIRMED` | - | `CONFIRMED` | Báo PMS | - |

@@ -7,7 +7,7 @@ aliases: [PLAN-M1-02 D11, BE Component 2 - PMS Integration, BE Component 2 - Roo
 # D11 - BE Component 2 - PMS Integration - Mục lục
 
 > [!abstract] Phạm vi
-> Component diagram của service Room Catalogue: quản lý phòng, ảnh, phân loại, phục vụ search và publish phòng lên PMS qua Kafka.
+> Component diagram của **PMS Integration Service** (PQ-15): gói PMS, publish/gỡ phòng, nhận booking từ PMS, rating đối tác. Nội bộ: Catalogue, Booking; hệ sinh thái đối tác: Shared PMS; ngoài: PayPal.
 >
 > **Requirement:** ARCH-D02, ARCH-D04, ARCH-D05, PP-ROOM-*, PP-SEARCH-*, PP-PMS-*, BE-U09 · **Đầu ra cuối:** `technical-documents/c4/`
 
@@ -20,8 +20,15 @@ Chưa có note walkthrough nào; thêm note khi bắt đầu walkthrough D11.
 | # | Note | Nội dung |
 |---|---|---|
 
+## 📥 Đầu vào đã chốt
+
+| PQ | Nội dung | Trạng thái |
+|---|---|---|
+| PQ-15, PQ-35 | D11 là component **PMS Integration**; D14 chỉ vẽ luồng | ✅ Chốt |
+| PQ-32 → PQ-34 | Topic, dữ liệu, gói PMS ([[design-rationales/integration-design-rationales/02-pms-shared-design-rationale\|Rationale PMS]]) | 🟡 PP đề xuất, chờ CP + Squad 10 |
+
 ## 🔗 Liên kết kiến thức
-- [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d18-pms-shared-design/00-index|D18 PMS Shared Design]] - đầu vào: phần PMS (publish phòng, booking forward, PMS Integration Service); câu hỏi P7 quyết định PMS Integration Service vẽ trong D11 hay chỉ ở D14
+- [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d18-pms-shared-design/00-index|D18 PMS Shared Design]] - đầu vào: phần PMS (publish phòng, booking forward, PMS Integration Service) (P7 đã chốt ở PQ-35: vẽ trong D11)
 - [[design-rationales/geography-design-rationales/03-administrative-division-model#4. Design pattern theo quốc gia|Geo Model §4]] - đầu vào S1-02: `CountryAddressPolicy` (Strategy) + `CountryPolicyRegistry` trong Catalogue
 - [[design-rationales/geography-design-rationales/01-country-selection-rationale|Country Selection Rationale]] (S1-02)
 - [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/01-overview|PLAN-M1-02 Overview]]

@@ -20,6 +20,14 @@ Chưa có note walkthrough nào; thêm note khi bắt đầu walkthrough D05.
 | # | Note | Nội dung |
 |---|---|---|
 
+## 📥 Đầu vào đã chốt
+
+| PQ | Nội dung | Trạng thái |
+|---|---|---|
+| PQ-22 | 2 instance PostgreSQL mỗi service có shard ([[design-rationales/architecture-design-rationales/04-physical-shard-and-booking-standby-rationale\|Rationale PS1]]) | ✅ Chốt 2026-11-25 |
+| PQ-27 | Standby bất đồng bộ cho Booking, promote thủ công ([[design-rationales/architecture-design-rationales/04-physical-shard-and-booking-standby-rationale\|Rationale PS2]]); **xác nhận Máy 1 và 2 cùng mạng** | ✅ Chốt 2026-11-25 |
+| PQ-43 | Schema `PARTNER_COLLECTED` và `room_directory` ở Booking | ⏳ Còn mở |
+
 ## 🔗 Liên kết kiến thức
 - [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d04-service-data-model/04-sharding-strategy-explained|Sharding Strategy Explained]] - giải thích sharding hiện tại + điểm mở O1 → O6 cần chốt ở D05
 - [[design-rationales/geography-design-rationales/03-administrative-division-model#5. Quy tắc chọn shard|Geo Model §5]] - đầu vào S1-02: 2 shard `vn`, `th`; account shard qua `country_shard_map`

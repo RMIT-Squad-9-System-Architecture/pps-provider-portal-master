@@ -18,6 +18,7 @@ aliases: [PPS Project Rules, PPS Agent Instructions]
 | Repository ứng dụng | Chưa clone; `codebase/` đang để trống và được Git ignore |
 | DevOps variable registry | Chưa khai báo biến triển khai; cập nhật tại `technical-documents/devops/` trước khi cấu hình deploy |
 | Cấp độ mục tiêu | **Ultimo** cho mọi mảng (người dùng quyết định 2026-11-21) — xem §3b và [[design-rationales/architecture-design-rationales/01-ultimo-target-tier-rationale\|rationale]] |
+| Thứ tự làm việc | Tuyến tính theo §6; trạng thái từng câu ở [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/00-index\|Pending Questions]] |
 
 Chỉ cập nhật trạng thái khi có bằng chứng trong tài liệu hoặc xác nhận của người dùng. Không tự suy diễn tiến độ, quyết định đã duyệt, đóng góp thành viên hay trạng thái triển khai.
 
@@ -154,6 +155,56 @@ Mọi thư mục dùng để chứa tài liệu Markdown phải có `00-index.md
 | Milestone-1 | Active |
 | Milestone-2 | N/A |
 
+## 6. Thứ tự làm việc tuyến tính
+
+Mục tiêu: mỗi lúc chỉ một luồng sửa tài liệu, không làm trùng, không ghi đè. (Ngày 2026-11-25 hai phiên agent chạy cùng một yêu cầu và toàn bộ thay đổi chưa commit bị discard.) **Sổ PQ là nguồn trạng thái duy nhất**; mục này chỉ ghi thứ tự.
+
+### 6.1. Mỗi phiên làm việc
+
+1. **Đồng bộ:** `git fetch`; chậm hơn `origin/main` thì pull trước khi sửa. Working tree có thay đổi lạ thì hỏi người dùng, không sửa đè, không discard.
+2. **Một phiên một yêu cầu:** không chạy cùng yêu cầu ở CLI và IDE; thấy phiên khác đang sửa thì dừng và báo.
+3. **Đọc theo thứ tự:** AGENTS → [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/00-index|Pending Questions]] → `clarifications/`, `forum-qna/` (§3d, §3e) → mục "📥 Đầu vào đã chốt" trong index của design đang làm.
+4. **Kiểm tra đã xong chưa** trước khi hỏi: tra [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/04-closed-history|Đã chốt]], contract, và repo CP / PMS **sau khi fetch**.
+5. **Câu hỏi mở làm từng câu:** context → phương án kèm ưu nhược → gợi ý → người dùng chọn. Chưa chọn thì chưa ghi file.
+6. **Ghi cùng đợt:** sổ PQ (02/03 → 04, dashboard), rationale, design index, state machine / field guide, dependency matrix, status-tracking (§3c.8, §4). Việc giao cho người khác ghi "chờ xác nhận", không tự đóng.
+7. **Commit trước, rồi pull, rồi push.** Conflict: giữ nguyên nội dung của `origin/main`, chỉ thêm phần mới của mình. Không `push --force`, không "Discard all changes" khi chưa xem.
+8. **Sau khi push:** báo team rebase nhánh design.
+
+### 6.2. Nguồn ngoài repo
+
+| Nguồn | Quy tắc |
+|---|---|
+| Contract squad | Mọi thay đổi đi qua **PR #3** (đề nghị của CP 2026-11-24), không push thẳng `main` |
+| Repo PMS | Chỉ ghi "Đã chốt" khi **mọi squad** xác nhận; trước đó ghi đề xuất và tên squad |
+| Canvas | Câu hỏi mới ghi `forum-qna/discussion-NN/` trạng thái ⚪ → ⏳ → ✅; chỉ ✅ là requirement |
+
+### 6.3. Hàng đợi tới hạn M1 (cập nhật 2026-11-25)
+
+Hạn lấy từ [[meeting-minutes/sprint-1-22-11-2026/02-2026-11-24-daily-stand-up|Stand-up 24/11]] và PLAN-M1-01; chi tiết và phụ thuộc ở [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/02-dependency-matrix|Dependency Matrix]].
+
+| Thứ tự | Việc | Ai | Hạn |
+|---|---|---|---|
+| 1 | S1-32: sổ PQ lên `main`; ping thầy về Forum D03, D04 | Hải | 25/11 09:00 |
+| 2 | Xác nhận PQ-16, PQ-30; kiểm mạng Máy 1 - Máy 2 (PQ-27) | Bách, Minh | 25/11 |
+| 3 | D05, D06 · D07, D09, D12, D13 | Minh · Hải | 25/11 21:00 |
+| 4 | PQ-42: gửi CP đề xuất PMS | Hải | 26/11, trước T64 |
+| 5 | D15 · D08, D10, D11, D14 | Hải · Minh | 26/11 21:00 · 22:00 |
+| 6 | S1-17 → S1-19 review data model, PQ-43 | Bách, Minh, Hải | 27/11 22:00 |
+| 7 | D18 · D17 | Hải · Minh | 27/11 21:00 · 22:00 |
+| 8 | PQ-38: ERD v03, rồi D16 / S2-04 | Bách | Sau 27/11 · 01/12 |
+| 9 | S1-22 traceability · freeze sơ đồ · S2-14 | Minh · cả team · Minh | 28/11 · 01/12 · 02/12 |
+| 10 | Nộp M1 | Cả team | 04/12 18:00 |
+
+**Hạn lệch phụ thuộc, xử lý như sau:**
+
+| Design | Cần | Nhưng | Cách làm |
+|---|---|---|---|
+| D12 (25/11) | D10 | D10 hạn 26/11 | Dựa trên API Booking trong contract, rà lại sau D10 |
+| D15 (26/11 21:00) | D08, D09 | D08 hạn 22:00 cùng ngày | Dùng D03 + "Đầu vào đã chốt", rà lại sau D08 |
+| D11 (26/11) | D18 | D18 hạn 27/11 | Dùng [[design-rationales/integration-design-rationales/02-pms-shared-design-rationale|PMS Shared Design Rationale]], rà lại sau D18 |
+
+Khi xong một dòng: cập nhật sổ PQ và status-tracking trước, rồi mới sửa bảng này.
+
 ## 🔗 Liên kết kiến thức
 - [[00-index|Project Index]]
 - [[pps-provider-portal-master/obsidian-skills/obsidian-skills/00-index|Obsidian Skills]]
@@ -165,4 +216,5 @@ Mọi thư mục dùng để chứa tài liệu Markdown phải có `00-index.md
 - [[assignment-requirements/forum-qna/00-index|Forum Q&A]]
 - [[templates/05-milestone-1-report-template/00-index|Milestone 1 Report Template]]
 - [[sandbox/status-tracking|Sandbox Status Tracking]]
+- [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/00-index|PLAN-M1-02 Pending Questions]]
 - [[templates/01-meeting-minutes/01-meeting-minutes-template|Meeting Minutes Template]]

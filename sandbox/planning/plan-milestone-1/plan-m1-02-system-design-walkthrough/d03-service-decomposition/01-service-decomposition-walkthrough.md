@@ -97,7 +97,7 @@ Mỗi dữ liệu có **một** service sở hữu authoritative; service khác 
 
 | Phương án | Ưu | Nhược |
 |---|---|---|
-| R1-A. **Một Account Service** (gộp IAM + PRF) | PP-PROFILE-U02 "di chuyển toàn bộ bản ghi tài khoản" khi đổi shard key nằm trong **một** service, một DB → migrate bằng transaction cục bộ + `AccountDirectory` cập nhật cùng lúc; login và hồ sơ cùng đọc một shard | Service lớn nhất cụm A; scale login thì scale cả hồ sơ |
+| R1-A. **Một Account Service** (gộp IAM + PRF) | PP-PROFILE-U02 "di chuyển toàn bộ bản ghi tài khoản" khi đổi shard key nằm trong **một** service, một DB → migrate trong một service + cập nhật `AccountDirectory` (PQ-22: hai shard là hai instance nên chạy theo bước SM-04, không còn là một transaction); login và hồ sơ cùng đọc một shard | Service lớn nhất cụm A; scale login thì scale cả hồ sơ |
 | R1-B. Hai service IAM và Provider Profile | Mỗi service nhỏ; hồ sơ lỗi không ảnh hưởng login | Đổi quốc gia cư trú phải chuyển bản ghi ở **hai** DB → saga, trong lúc chuyển login có thể tìm sai shard (vi phạm PP-LOGIN-U03) |
 
 **Đề xuất: R1-A.** Shard key đề xuất là `countryOfResidence` (trường sửa được ở PP-PROFILE-S01) để demo được việc chuyển shard; CP cũng chọn cách này cho account (CP B8). Bảng `AccountDirectory` (email, phone → shard) giải G08, G09; chi tiết ở D05. Vì quốc gia cư trú là mọi nước (PP-REG-S04) mà chỉ có 2 shard, `countryOfResidence` đi qua bảng ánh xạ cố định `country_shard_map` (VN → `vn`, TH → `th`, nước khác → shard ghi trong bảng) theo [[design-rationales/geography-design-rationales/01-country-selection-rationale\|Geo Rationale G1-G8]] G8.
@@ -148,7 +148,7 @@ Câu trả lời chuẩn bị sẵn khi bị hỏi "vì sao Gateway dùng chung 
 
 ### R8 - PMS Integration là adapter riêng
 
-**Đề xuất:** một service riêng nói chuyện với PMS (T4), kiểm quyền lợi gói trước mọi thao tác liên nền tảng (PP-PMS-S02), consume `listing-changed` để publish/gỡ phòng, và chuyển booking PMS gửi về sang Booking qua `pp.pms.booking-forwarded`. Topic PMS chưa đặt tên (chờ PMS contract hai squad).
+**Đề xuất:** một service riêng nói chuyện với PMS (T4), kiểm quyền lợi gói trước mọi thao tác liên nền tảng (PP-PMS-S02), consume `listing-changed` để publish/gỡ phòng, và chuyển booking PMS gửi về sang Booking qua `pp.pms.booking-forwarded`. Topic: PP đề xuất `pms.*` (PQ-32, [[design-rationales/integration-design-rationales/02-pms-shared-design-rationale|Rationale PMS]]), chờ PMS contract hai squad.
 
 ### R9 - G07: kho ảnh phòng và logo
 
@@ -193,7 +193,7 @@ Lời gọi release hoặc refund tới PayPal và việc đổi trạng thái b
 
 ### R15 - Dữ liệu từ nền tảng đối tác (PP-PMS-S02, PP SRS §1)
 
-Gói PMS cho provider quyền "truy cập dữ liệu khách và phòng từ nền tảng đối tác". **Đề xuất:** PMS Integration nhận từ PMS (a) booking của khách squad đối tác cho phòng PP, kèm các trường khách đã thống nhất, chuyển sang Booking; (b) rating summary và review mà khách squad đối tác viết cho phòng PP đã chia sẻ, lưu bản sao `PartnerRatingSnapshot` và cho FE xem qua `/pms/partner-ratings` (trang hồ sơ, chỉ khi gói còn hạn). Mọi thao tác liên nền tảng kiểm gói còn hạn trước (PP-PMS-S02). Trường dữ liệu cụ thể chờ PMS contract hai squad (Q3).
+Gói PMS cho provider quyền "truy cập dữ liệu khách và phòng từ nền tảng đối tác". **Đề xuất:** PMS Integration nhận từ PMS (a) booking của khách squad đối tác cho phòng PP, kèm các trường khách đã thống nhất, chuyển sang Booking; (b) rating **summary** (PQ-33; review do CP và PMS trao đổi trực tiếp) mà khách squad đối tác viết cho phòng PP đã chia sẻ, lưu bản sao `PartnerRatingSnapshot` và cho FE xem qua `/pms/partner-ratings` (trang hồ sơ, chỉ khi gói còn hạn). Mọi thao tác liên nền tảng kiểm gói còn hạn trước (PP-PMS-S02). Trường dữ liệu: đề xuất ở PQ-33, chờ PMS contract hai squad.
 
 ### R16 - CL-01: thành phần nào phục vụ bonus feature
 
@@ -212,7 +212,7 @@ Gói PMS cho provider quyền "truy cập dữ liệu khách và phòng từ n�
 | REST qua API Gateway | PP Web App → Account, Catalogue, Booking, Rating, PMS Integration; CP → Catalogue (PP-API-01), Booking (PP-API-09) | BE-U05, BE-U06, FE-L04, contract |
 | Kafka `rs.*` (contract) | CP ↔ Search, Booking, Rating, Event | INT-U01 → U03, PP-SEARCH-U02, PP-BOOK-U01, PP-RATING-U01, PP-EVENT-U01 |
 | Kafka `pp.*` (nội bộ, **đề xuất** cho D06) | Service ↔ service | BE-U02 |
-| Kafka topic PMS (chưa đặt tên) | PMS Integration ↔ Shared PMS | BE-U09 |
+| Kafka `pms.*` (PQ-32, PP đề xuất) | PMS Integration ↔ Shared PMS | BE-U09 |
 | HTTPS / SMTP | Account → Google, Email; Booking → PayPal (escrow); PMS Integration → PayPal (phí gói) | PP-REG-U01, PP-REG-S03, PP-MONEY-U01, PP-PMS-S01 |
 | S3 API / HTTPS | Account → R2 (logo), Catalogue → R2 (ảnh phòng); trình duyệt và CP tải ảnh bằng URL công khai (CP P1) | PP-ROOM-S05, PP-PROFILE-M01 |
 | JDBC / Redis | Mỗi service → database của chính nó | BE-U03 |
@@ -282,7 +282,7 @@ Mọi consumer `pp.*` và `rs.*` thử lại 3 lần rồi chuyển message sang
 |---|---|
 | D01 | Đổi cột Service trong ma trận: IAM + PRF → `Account`; RES → `Booking`; G03, G04, G05, A11 chuyển sang "có hướng xử lý" sau khi team duyệt |
 | D04 | ERD chia 8 boundary theo §3; bản sao đọc ở §4 vẽ nét đứt "reference by ID" (thống nhất với CP, K39) |
-| D05 | Shard key: Account theo `countryOfResidence` qua `country_shard_map`; Catalogue, Booking, Search theo country của branch (contract), 2 shard `vn`, `th` ([[design-rationales/geography-design-rationales/03-administrative-division-model\|Geo Model]] §5); `AccountDirectory`, `BookingDirectory` (R10); hai bucket R2 (R9); hot standby cho Booking DB hay không (R13) |
+| D05 | Shard key: Account theo `countryOfResidence` qua `country_shard_map`; Catalogue, Booking, Search theo country của branch (contract), 2 shard `vn`, `th` ([[design-rationales/geography-design-rationales/03-administrative-division-model\|Geo Model]] §5); `AccountDirectory`, `BookingDirectory` (R10); hai bucket R2 (R9); hot standby cho Booking DB: ✅ có (PQ-27) |
 | D06 | Chốt tên và payload `pp.*` ở §6; partition, DLQ, retry |
 | D07 | Route Gateway ở §3; R7 revocation; circuit breaker cho Account; rate limit REST theo partner key, user, IP login và quota Kafka cho principal CP (xem D02 §5.3); quyền bucket R2 theo service |
 | D08 | Dựng BE container chính thức từ hai view này thành **đúng một** sơ đồ (ARCH-D01). Cách gộp để vẫn đọc được: (1) giữ hàng service ở giữa với cùng thứ tự cột; (2) DB và cache đặt ngay trên service sở hữu như View 2; (3) Gateway ở trên cùng bên trái, các mũi tên route đi vào **cạnh trái** của từng service theo một làn ngang riêng; (4) Discovery Service đặt cuối hàng service bên phải, mũi tên đăng ký gom thành một làn ngang dưới hàng service; (5) Kafka là trục ngang dưới cùng như View 2; (6) hệ thống ngoài: Google, Email, R2 bên trái, PayPal, CP, PMS bên phải. Chấp nhận một số giao cắt giữa làn đăng ký và mũi tên Kafka (đồ thị K3,3 không vẽ phẳng được), nhưng không mũi tên nào cắt qua box. Thêm shard cylinder nếu D05 chốt vẽ mỗi shard |

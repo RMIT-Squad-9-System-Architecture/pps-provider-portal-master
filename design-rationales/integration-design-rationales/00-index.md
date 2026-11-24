@@ -14,6 +14,7 @@ aliases: [Integration Design Rationales]
 | # | Tài liệu | Nội dung |
 |---|---|---|
 | 01 | [[design-rationales/integration-design-rationales/01-api-contract-pp-side-rationale\|API Contract PP Side Rationale]] | Lý do các quyết định PP đưa vào API contract v0.2.0 và các thay đổi đề xuất cho CP |
+| 02 | [[design-rationales/integration-design-rationales/02-pms-shared-design-rationale\|PMS Shared Design Rationale]] | PQ-31 → PQ-34, PQ-36: host, module, Kafka, dữ liệu, gói PMS (PP đề xuất 2026-11-25, chờ CP + Squad 10) |
 
 ## 🔗 Liên kết kiến thức
 - [[technical-documents/00-index|Technical Documents]]

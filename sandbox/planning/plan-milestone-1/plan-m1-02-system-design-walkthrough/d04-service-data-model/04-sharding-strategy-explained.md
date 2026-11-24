@@ -67,7 +67,7 @@ flowchart LR
 | Khái niệm | Dữ liệu ở mỗi nơi | Mục đích | PP có dùng không |
 |---|---|---|---|
 | **Sharding** | **Khác nhau** (mỗi shard một phần dữ liệu) | Chia tải ghi/đọc và dung lượng; truy vấn chỉ đụng phần liên quan | ✅ Account, Catalogue, Search, Booking |
-| Replication (primary/replica) | **Giống nhau** (bản sao đầy đủ) | Chịu lỗi, chia tải đọc | Ngoài phạm vi note này (D05/D15) |
+| Replication (primary/replica) | **Giống nhau** (bản sao đầy đủ) | Chịu lỗi, chia tải đọc | Chỉ Booking có standby (PQ-27); chi tiết ở D05/D15 |
 | Partitioning trong một PostgreSQL | Khác nhau, nhưng **cùng một server**, DB tự định tuyến | Quản lý bảng lớn | Không thay được sharding vì requirement muốn ứng dụng tự định tuyến tới shard |
 | Database-per-service (BE-U03) | Mỗi **service** một DB riêng, bảng khác nhau | Tách quyền sở hữu dữ liệu giữa service | ✅ - và sharding nằm **bên trong** DB của từng service |
 | Local replica (CQRS) | Bản sao **một phần** của dữ liệu service khác | Đọc nhanh không gọi sang service khác | ✅ `room_replica`, `*_search_doc` |
@@ -126,7 +126,7 @@ Mức Medium (Modular Monolith + DTO + **sharding** + Redis) đã có sharding; 
 
 ## 6. Bản đồ shard của Provider Portal
 
-Mỗi service sharded có **một DB của riêng service** (BE-U03), bên trong có 3 phần: shard `vn`, shard `th`, schema `global`. Về vật lý là 2 schema trong một PostgreSQL hay 2 instance riêng sẽ chốt ở D05/D15; về logic thì code luôn chọn shard trước khi truy vấn.
+Mỗi service sharded có **một DB của riêng service** (BE-U03), bên trong có 3 phần: shard `vn`, shard `th`, schema `global`. Về vật lý (✅ PQ-22, [[design-rationales/architecture-design-rationales/04-physical-shard-and-booking-standby-rationale|Rationale]]): **2 instance PostgreSQL** mỗi service, `vn` + `global` ở Máy 1, `th` ở Máy 2; về logic thì code luôn chọn shard trước khi truy vấn.
 
 ```mermaid
 flowchart TB
@@ -272,7 +272,7 @@ sequenceDiagram
 |---|---|
 | 2 | Quy tắc chọn shard Account = tra `country_shard_map` |
 | 4 | UUID sinh ở ứng dụng để biết ID trước khi ghi vào hai nơi (directory và shard) |
-| 5 | Directory ghi trước để **giữ chỗ** email/phone. Nếu bước 6 lỗi phải xóa dòng directory (bù trừ). Cả directory và shard nằm trong **cùng Account DB** nên nếu D05 chọn "2 schema trong 1 PostgreSQL" thì gói được vào một transaction; nếu tách instance thì cần bước bù - **chốt ở D05** |
+| 5 | Directory ghi trước để **giữ chỗ** email/phone. Nếu bước 6 lỗi phải xóa dòng directory (bù trừ). Theo PQ-22: shard `vn` cùng instance với directory nên gói được vào một transaction; shard `th` ở instance khác nên cần bước bù trừ |
 | 6 | Bản ghi tài khoản nằm ở đúng shard - đây là "bằng chứng bắt buộc" của PP-REG-U03 |
 
 ### 8.2. Login bằng email hoặc phone (PP-LOGIN-U03, U04)
@@ -407,8 +407,8 @@ Giữ phòng (`SELECT ... FOR UPDATE` trên `room_night_inventory`) là **transa
 | Được | Mất / rủi ro | Giảm thiểu |
 |---|---|---|
 | Search theo city, giữ phòng, booking chỉ đụng 1 shard | **Hot shard**: nếu đa số chỗ ở là VN, shard `vn` gánh phần lớn tải (API Contract Rationale đã ghi hạn chế này) | Chấp nhận ở quy mô assignment; mở rộng bằng cách tách theo city trong cùng nước (cần đổi quy tắc + directory) |
-| Đổi shard tài khoản bằng một dòng directory | Directory global là **điểm phụ thuộc chung** của mọi login | Redis cache phía trước; bảng rất nhỏ; replica ở D05/D15 |
-| Email duy nhất toàn hệ thống | Ghi 2 nơi (directory + shard) khi đăng ký | Một transaction nếu cùng instance, bù trừ nếu khác instance (D05) |
+| Đổi shard tài khoản bằng một dòng directory | Directory global là **điểm phụ thuộc chung** của mọi login | Redis cache phía trước; bảng rất nhỏ; `booking_directory` có standby (PQ-27), các directory khác chưa có |
+| Email duy nhất toàn hệ thống | Ghi 2 nơi (directory + shard) khi đăng ký | Shard `vn` cùng instance với directory: một transaction; shard `th` khác instance: bù trừ (PQ-22) |
 | Giải thích dễ trong phỏng vấn (bảng tra, không có hàm băm) | Thêm nước mới = thêm shard / sửa map, phải migrate tài khoản bị đổi map | `shard_migration` dùng lại được cho migrate hàng loạt |
 | FK thật cho `city` trong shard | Thêm city phải ghi mọi shard | Hiếm khi đổi |
 | Không cần transaction xuyên shard cho nghiệp vụ cốt lõi | Báo cáo tổng (ví dụ tổng doanh thu mọi nước) phải gộp nhiều shard | Không có requirement như vậy; nếu cần, gộp ở tầng ứng dụng |

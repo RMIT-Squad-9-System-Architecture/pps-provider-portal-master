@@ -20,6 +20,13 @@ Chưa có note walkthrough nào; thêm note khi bắt đầu walkthrough D15.
 | # | Note | Nội dung |
 |---|---|---|
 
+## 📥 Đầu vào đã chốt
+
+| PQ | Nội dung | Trạng thái |
+|---|---|---|
+| PQ-22, PQ-27 | `vn` Máy 1, `th` Máy 2, standby Booking chéo máy; đặt 3 DB không shard ở đâu là việc của D15 ([[design-rationales/architecture-design-rationales/04-physical-shard-and-booking-standby-rationale\|Rationale]]) | ✅ Chốt 2026-11-25 |
+| PQ-31 | Squad 9 host Máy 5 ([[design-rationales/integration-design-rationales/02-pms-shared-design-rationale\|Rationale PM1]]) | 🟡 PP đề xuất, chờ CP + Squad 10 |
+
 ## 🔗 Liên kết kiến thức
 - [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/01-overview|PLAN-M1-02 Overview]]
 - [[assignment-requirements/vi/01-common-requirements-vi|Common Requirements (VI)]]

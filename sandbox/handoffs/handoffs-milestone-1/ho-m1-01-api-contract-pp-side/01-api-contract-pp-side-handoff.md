@@ -34,6 +34,7 @@ aliases: [Handoff API Contract PP Side]
 | 5 | Vẽ C4 container diagram khớp các kết nối/protocol/topic của contract | Team PP |
 | 6 | Cập nhật `README.md` của repo contract: dòng Version vẫn ghi "draft, awaiting CP review"; checklist trong `04-pp-review-of-cp-draft.md` (mục 7, 8) vẫn ghi Open | Team PP |
 | 7 | Mở branch + PR cho draft 0.2.1 (4 file: `pp-provided/04-cross-ecosystem-pms.md`, `pp-provided/01-search-catalogue.md`, `README.md`, `01-shared-types.md`), nhờ CP review và ghi lại feedback (TW-M02). Lý do thay đổi: [[design-rationales/integration-design-rationales/01-api-contract-pp-side-rationale\|Rationale D12, D13]] · [[design-rationales/architecture-design-rationales/02-system-context-and-service-decomposition-rationale\|Rationale D02/D03]] | Team PP + CP reviewer |
+| 8 | Gửi CP [[design-rationales/integration-design-rationales/02-pms-shared-design-rationale\|PMS Shared Design Rationale]] (PQ-42); nếu CP đồng ý PM8 thì sửa dòng "CP calculates, PP relays" qua PR #3 | Tran Dinh Hai |
 
 ## 🔗 Liên kết kiến thức
 - [[design-rationales/integration-design-rationales/01-api-contract-pp-side-rationale|API Contract PP Side Rationale]]

@@ -20,6 +20,13 @@ Chưa có note walkthrough nào; thêm note khi bắt đầu walkthrough D06.
 | # | Note | Nội dung |
 |---|---|---|
 
+## 📥 Đầu vào đã chốt
+
+| PQ | Nội dung | Trạng thái |
+|---|---|---|
+| PQ-32 | Topic `pms.*`, broker, correlation, gửi lại ([[design-rationales/integration-design-rationales/02-pms-shared-design-rationale#4. Topic đề xuất\|Rationale PMS §4]]) | 🟡 PP đề xuất, chờ CP + Squad 10 |
+| PQ-33 | CP trả lời PMS về rating; PP không gửi kèm rating | 🟡 PP đề xuất, chờ CP + Squad 10 |
+
 ## 🔗 Liên kết kiến thức
 - [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/01-overview|PLAN-M1-02 Overview]]
 - [[assignment-requirements/vi/01-common-requirements-vi|Common Requirements (VI)]]
