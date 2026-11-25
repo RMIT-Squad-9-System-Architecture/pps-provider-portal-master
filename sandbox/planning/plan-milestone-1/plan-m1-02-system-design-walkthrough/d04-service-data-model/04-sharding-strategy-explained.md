@@ -328,7 +328,7 @@ sequenceDiagram
     participant SRC as shard vn (nguồn)
     participant DST as shard th (đích)
     participant RC as Redis Login Routing Cache
-    ACC->>G: INSERT shard_migration (STARTED), account_directory.status = MIGRATING
+    ACC->>G: Không có lần chuyển chưa xong, directory ACTIVE: INSERT shard_migration (STARTED), MIGRATING
     Note over ACC,G: Chặn sửa hồ sơ khác trong lúc chuyển
     ACC->>SRC: migrating_to = th và commit (đóng băng mọi ghi của tài khoản)
     Note over ACC,SRC: Login, refresh trả lỗi thử lại được trong vài giây
@@ -338,6 +338,7 @@ sequenceDiagram
     ACC->>G: 1 transaction: shard_id = th, ACTIVE, DIRECTORY_SWITCHED, outbox provider-changed
     ACC->>RC: DEL mọi route:* của tài khoản
     Note over ACC,RC: Từ giây này login đi tới shard th
+    ACC->>G: Kiểm directory trỏ đích
     ACC->>DST: Kiểm đích có account
     ACC->>SRC: DELETE bản ghi cũ ở shard vn
     ACC->>G: migration = SOURCE_PURGED → COMPLETED
@@ -345,8 +346,9 @@ sequenceDiagram
 
 | Trạng thái `shard_migration` | Dữ liệu "đúng" đang ở | Login đi tới | Nếu lỗi |
 |---|---|---|---|
-| `STARTED` | Nguồn | Nguồn | `ROLLED_BACK`: xóa bản dở ở đích |
-| `COPIED` | Nguồn (đích là bản copy) | Nguồn | `ROLLED_BACK` |
+| `STARTED` | Nguồn | Lỗi `retryable` khi đã đóng băng | Chuyển `ROLLING_BACK` |
+| `COPIED` | Nguồn (đích là bản copy) | Lỗi `retryable` | Chuyển `ROLLING_BACK` |
+| `ROLLING_BACK` | Nguồn | Lỗi `retryable` khi còn đóng băng | Chặn lần chuyển mới; hoàn tất cleanup rồi đặt `ROLLED_BACK` và directory `ACTIVE` trong cùng TX-G |
 | `DIRECTORY_SWITCHED` | **Đích** | **Đích** | `FAILED`: job thử lại việc xóa nguồn; login không ảnh hưởng |
 | `COMPLETED` | Đích | Đích | - |
 

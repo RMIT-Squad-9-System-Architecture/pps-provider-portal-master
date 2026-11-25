@@ -282,11 +282,13 @@ flowchart TB
 | Khóa | Cột | Kiểu | Mục đích | Requirement / ghi chú |
 |---|---|---|---|---|
 | PK | `migration_id` | `UUID` | Khóa chính | - |
-| RF | `provider_id` | `UUID` | Tài khoản được chuyển | `RF` (bản ghi ở shard) |
+| RF | `provider_id` | `UUID` | Tài khoản được chuyển. Mỗi tài khoản tối đa **một** lần chuyển chưa xong: partial unique index với `status` khác `COMPLETED`, `ROLLED_BACK` - **Đề xuất D05, chưa có trên ERD v0.2** (PQ-46) | `RF` (bản ghi ở shard); SM-04 T1 |
 | - | `source_shard` | `VARCHAR(8)` | Shard nguồn | - |
 | - | `target_shard` | `VARCHAR(8)` | Shard đích (tra từ `country_shard_map` theo quốc gia mới) | - |
 | - | `new_country` | `CHAR(2)` | Quốc gia cư trú mới; nhiều nước chung một shard nên job chạy tiếp cần cột này - **Đề xuất D05, chưa có trên ERD v0.2** (PQ-46) | SM-04 |
-| - | `status` | `ENUM(STARTED, COPIED, DIRECTORY_SWITCHED, SOURCE_PURGED, COMPLETED, FAILED, ROLLED_BACK)` | Bước hiện tại của quá trình chuyển | SM-04 T1 → T6 |
+| - | `lease_owner` | `VARCHAR(64) NULL` | Worker đang giữ lần chuyển; mọi bước kiểm đúng chủ - **Đề xuất D05, chưa có trên ERD v0.2** (PQ-46) | SM-04, D05 §5.2 |
+| - | `lease_until` | `TIMESTAMPTZ NULL` | Hạn giữ (60 s); worker khác chỉ tiếp quản khi đã hết hạn - **Đề xuất D05, chưa có trên ERD v0.2** (PQ-46) | SM-04, D05 §5.2 |
+| - | `status` | `ENUM(STARTED, COPIED, DIRECTORY_SWITCHED, SOURCE_PURGED, COMPLETED, FAILED, ROLLING_BACK, ROLLED_BACK)` | Bước hiện tại; `ROLLING_BACK` giữ chỗ đến khi cleanup xong và TX-G khôi phục directory. **Đề xuất D05, chưa có trên ERD v0.2** (PQ-46) | SM-04 T1 → T6 |
 | - | `started_at` | `TIMESTAMPTZ` | Thời điểm bắt đầu | - |
 | - | `finished_at` | `TIMESTAMPTZ NULL` | Thời điểm kết thúc (thành công, lỗi hoặc rollback) | - |
 | - | `failure_reason` | `VARCHAR(255) NULL` | Mô tả lỗi khi `FAILED` / `ROLLED_BACK` | - |

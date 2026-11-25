@@ -220,19 +220,21 @@ sequenceDiagram
 
 ### 5.2. Chuyển shard tài khoản (SM-04, PP-PROFILE-U02)
 
-Thêm cột `provider_account.migrating_to VARCHAR(8) NULL` (đề xuất). Không dùng `status` để đóng băng vì sẽ mất giá trị `LOCKED`. Cột này khác `account_directory.status = MIGRATING`. `shard_migration` thêm `new_country CHAR(2)` (đề xuất): nhiều nước chung một shard nên chỉ `target_shard` thì job chạy tiếp sau crash không biết nước mới. Mỗi migration chỉ một worker (advisory lock theo `provider_id` ở `account_global`).
+Thêm cột `provider_account.migrating_to VARCHAR(8) NULL` (đề xuất). Không dùng `status` để đóng băng vì sẽ mất giá trị `LOCKED`. Cột này khác `account_directory.status = MIGRATING`. `shard_migration` thêm `new_country CHAR(2)` (đề xuất): nhiều nước chung một shard nên chỉ `target_shard` thì job chạy tiếp sau crash không biết nước mới. Mỗi lần chuyển có một `migration_id`. Worker giữ advisory lock theo `provider_id` ở `account_global` và lease trên đúng dòng migration. Mọi TX-S ở bước 2, 3, 7 và rollback bật `transaction_timeout` 5 s ngay tại shard trước thao tác. Sau `BEGIN`, worker gia hạn lease 60 s bằng TX-G có điều kiện đúng `migration_id`, `lease_owner`, trạng thái đúng bước và lease chưa hết hạn. Không gia hạn được thì rollback TX-S. Worker mới chỉ nhận lease hết hạn khi đã giữ advisory lock. Các chuyển trạng thái TX-G cũng kiểm `migration_id`, chủ lease và trạng thái hiện tại. Tham số này có từ [PostgreSQL 17](https://www.postgresql.org/docs/17/release-17.html).
 
 | Bước | Ở đâu | Việc | Crash sau bước này |
 |---|---|---|---|
-| 1 | TX-G | `shard_migration = STARTED`, `account_directory.status = MIGRATING` | Job chạy tiếp |
-| 2 | TX-S nguồn | **Đóng băng:** `UPDATE provider_account SET migrating_to = 'th'` và commit. **Mọi ghi** vào shard của tài khoản (auth, hồ sơ, logo, worker token kích hoạt, applier phone) khóa dòng này trước và từ chối `retryable` nếu `migrating_to` có giá trị: TX sẽ sửa `provider_account` lấy `FOR NO KEY UPDATE` ngay từ đầu, TX khác lấy `FOR SHARE` (tránh deadlock khi nâng khóa) | Job chạy tiếp |
-| 3 | TX-S đích | Trong **cùng một TX**: `DELETE` mọi dòng của `provider_id` ở đích rồi `INSERT` bản copy (chạy lại được, không nhân đôi). **Không** mang cờ `migrating_to`; ghi `country_of_residence = new_country`, `shard_id = đích`; `login_attempt` sinh `attempt_id` mới (PK `BIGINT` có thể trùng ở đích) | Job chạy tiếp |
-| 4 | TX-G | `shard_migration`: `COPIED` `WHERE status = STARTED` (**0 dòng thì dừng**: đã rollback) | như trên |
-| 5 | TX-G | **Bật công tắc** trong một transaction: `UPDATE shard_migration SET status = DIRECTORY_SWITCHED WHERE status = COPIED` (**0 dòng thì dừng**: đã rollback), `account_directory.shard_id = th`, `status = ACTIVE`, outbox `pp.account.provider-changed` | Login đã tới đích |
+| 1 | TX-G | Chỉ bắt đầu khi **không có `shard_migration` chưa xong** của `provider_id` (partial unique index trên `provider_id` với `status` khác `COMPLETED`, `ROLLED_BACK`) và `account_directory` `ACTIVE` → `MIGRATING` `WHERE shard_id = nguồn` (**0 dòng hoặc trùng index thì từ chối `retryable`**); ghi `shard_migration = STARTED` kèm `new_country`, `lease_owner` và `lease_until` | Job chạy tiếp |
+| 2 | TX-S nguồn | **Đóng băng:** `UPDATE provider_account SET migrating_to = 'th'` (**0 dòng thì dừng và rollback**) và commit. **Mọi ghi** vào shard của tài khoản (auth, hồ sơ, logo, worker token kích hoạt, applier phone) khóa dòng này trước và từ chối `retryable` nếu `migrating_to` có giá trị: TX sẽ sửa `provider_account` lấy `FOR NO KEY UPDATE` ngay từ đầu, TX khác lấy `FOR SHARE` (tránh deadlock khi nâng khóa) | Job chạy tiếp |
+| 3 | TX-S đích | Đọc nguồn phải thấy dòng có `migrating_to = đích`, **không thấy thì dừng, không `DELETE`**. Trong **cùng một TX**: `DELETE` mọi dòng của `provider_id` ở đích rồi `INSERT` bản copy (chạy lại được, không nhân đôi). **Không** mang cờ `migrating_to`; ghi `country_of_residence = new_country`, `shard_id = đích`; `login_attempt` sinh `attempt_id` mới (PK `BIGINT` có thể trùng ở đích) | Job chạy tiếp |
+| 4 | TX-G | `shard_migration`: `COPIED` `WHERE status = STARTED` và đúng `lease_owner` (**0 dòng thì dừng**: đã rollback) | như trên |
+| 5 | TX-G | **Bật công tắc** trong một transaction: `UPDATE shard_migration SET status = DIRECTORY_SWITCHED WHERE status = COPIED` và đúng `lease_owner` (**0 dòng thì dừng**: đã rollback), `account_directory.shard_id = th`, `status = ACTIVE`, outbox `pp.account.provider-changed` | Login đã tới đích |
 | 6 | Redis | `DEL` mọi `route:*` của tài khoản (email, phone, provider, sso) | Cache cũ tự sửa bằng luật đọc lại directory (§4.2) |
-| 7 | TX-S nguồn | **Kiểm shard đích có account** (không có thì dừng và cảnh báo), rồi xóa bản nguồn → `SOURCE_PURGED` → `COMPLETED` | Job xóa lại |
+| 7 | TX-S nguồn | **Kiểm directory đang trỏ shard đích và shard đích có account** (không thì dừng và cảnh báo), rồi xóa bản nguồn → `SOURCE_PURGED` → `COMPLETED` | Job xóa lại từ `DIRECTORY_SWITCHED` / `FAILED`; `SOURCE_PURGED` thì chỉ đổi sang `COMPLETED` |
 
-Rollback (SM-04 T5, chỉ trước bước 5): **TX-G đổi `STARTED` / `COPIED` → `ROLLED_BACK` trước** (có điều kiện, để worker chậm không bật được công tắc), rồi xóa bản dở ở đích, gỡ `migrating_to` ở nguồn, cuối cùng directory về `ACTIVE`. Job làm tiếp khi thấy `ROLLED_BACK` mà directory còn `MIGRATING`, và gỡ `migrating_to` **chỉ khi đủ cả ba**: không còn `shard_migration` `STARTED` / `COPIED` / `DIRECTORY_SWITCHED` / `FAILED` của `provider_id`, không ở chế độ khôi phục, và shard ghi trong `migrating_to` tới được và **không có** account này; shard đó có account thì không gỡ, cảnh báo xử lý tay. Trong lúc đóng băng, access token còn hạn vẫn dùng được; login và refresh trả lỗi `retryable` trong vài giây, không phải "sai mật khẩu".
+Rollback (SM-04 T5, chỉ trước bước 5): TX-G đổi `STARTED` / `COPIED` → `ROLLING_BACK` có điều kiện. Trạng thái này giữ chỗ trong partial unique index và ngăn worker bật công tắc. Job chỉ chạy tiếp trên đúng `migration_id` còn `ROLLING_BACK`, directory còn `MIGRATING` và trỏ nguồn của lần chuyển đó. Xóa bản dở ở đích trước, sau đó gỡ `migrating_to` ở nguồn. Cả hai TX-S có thể chạy lại khi xác nhận được điều kiện và không ở chế độ khôi phục. Khi cả hai đã commit, một TX-G kiểm lại directory và lease rồi đổi directory về `ACTIVE` ở nguồn đồng thời đánh dấu `ROLLED_BACK`. Nếu một điều kiện sai hoặc shard không tới được, giữ `ROLLING_BACK`, cảnh báo và thử lại sau khi xử lý. Job cũ gặp `ROLLED_BACK` thì dừng. Trong lúc đóng băng, access token còn hạn vẫn dùng được, còn login và refresh trả lỗi `retryable`.
+
+**Vì sao bước 1 phải chặn lần chuyển thứ hai:** sau bước 5 directory đã `ACTIVE` nhưng nguồn có thể chưa xóa (`DIRECTORY_SWITCHED`, `FAILED`). Nếu cho chuyển ngược lại lúc đó, job của lần đầu chạy tiếp sẽ xóa đúng bản vừa thành bản chuẩn; advisory lock không chặn được vì hai lần chạy nối tiếp. Trong lúc `ROLLING_BACK`, lần chuyển mới cũng bị chặn cho tới khi cleanup và TX-G cuối hoàn tất.
 
 ### 5.3. Tạo booking và gửi lại
 
@@ -307,16 +309,16 @@ Consumer ghi vào nhiều shard xem §6.2.
 | Shard | Một shard theo `cityCode` (PP-SEARCH-U01) | như trái; index ES cũng tách theo nước |
 | `matchScore` | 0 | Số term khớp + số giá trị lọc khớp |
 
-**Chữ được nhập (Q3, sửa 2026-11-25 - PQ-51).** Tên provider, branch, phòng viết bằng **chữ Latin hoặc chữ Thái**, trộn được trong một tên, dùng được ở cả hai nước. FE và BE cùng kiểm khi tạo / sửa: chỉ nhận chữ Latin, chữ Thái, số, dấu câu, ký hiệu, khoảng trắng và phải có ít nhất một chữ cái hoặc số. Trước khi kiểm và lưu, cả hai chuẩn hóa NFC và bỏ ký tự rộng 0 (hay có trong chữ Thái dán từ nơi khác). Bộ chữ đã chốt; luật ký tự chi tiết là đề xuất (G11). Luật này không áp cho `description`, địa chỉ và text tự do khác. Contract không giới hạn bộ chữ của tên và `q` nên không phải sửa, chỉ báo CP (PQ-47).
+**Chữ được nhập (Q3, sửa 2026-11-25 - PQ-51).** Tên provider, branch, phòng viết bằng **chữ Latin hoặc chữ Thái**, trộn được trong một tên, dùng được ở cả hai nước. FE và BE cùng kiểm khi tạo / sửa: chỉ nhận chữ Latin, chữ Thái, số, dấu câu, ký hiệu, khoảng trắng và phải có ít nhất một chữ cái hoặc số. Trước khi kiểm và lưu, cả hai bỏ ký tự rộng 0 (U+200B → U+200D, U+2060, U+FEFF; hay có trong chữ Thái dán từ nơi khác) **rồi mới** chuẩn hóa NFC. Bộ chữ đã chốt; luật ký tự chi tiết là đề xuất (G11). Luật này không áp cho `description`, địa chỉ và text tự do khác. Contract không giới hạn bộ chữ của tên và `q` nên không phải sửa, chỉ báo CP (PQ-47).
 
 | Giá trị (đề xuất G11) | Do ai tính | Quy tắc | Dùng ở |
 |---|---|---|---|
-| `name_normalized` | Search, khi nhận event; `q` đi qua **cùng hàm** | (1) tách NFD, bỏ dấu kết hợp U+0300 → U+036F, ghép NFC; (2) viết thường; `đ` → `d`, `ø` → `o`, `ł` → `l`, `ı` → `i`, `ß` → `ss`, `æ` → `ae`; (3) bỏ ký tự rộng 0; U+0E4D, thanh điệu (nếu có), U+0E32 → thanh điệu, U+0E33; số Thái → `0-9`; (4) gộp khoảng trắng | `ALL`, sắp xếp, phần Thái của `ANY` |
+| `name_normalized` | Search, khi nhận event; `q` đi qua **cùng hàm** | (1) bỏ ký tự rộng 0 (U+200B → U+200D, U+2060, U+FEFF) **trước**, tách NFD, bỏ dấu kết hợp U+0300 → U+036F, ghép NFC; (2) viết thường; `đ` → `d`, `ø` → `o`, `ł` → `l`, `ı` → `i`, `ß` → `ss`, `æ` → `ae`; (3) U+0E4D, thanh điệu (nếu có), U+0E32 → thanh điệu, U+0E33; số Thái → `0-9`; (4) gộp khoảng trắng | `ALL`, sắp xếp, phần Thái của `ANY` |
 | `fts_text` | Search, từ `name_normalized` | Thay mọi chuỗi ngoài `[a-z0-9]` bằng một khoảng trắng, giá trị enum ghi liền (`singletwinbed`). ES và PostgreSQL tách dấu câu khác nhau nên bỏ dấu câu **trước** khi đưa vào cả hai | Phần Latin của `ANY` |
 
 Hệ quả: tìm không phân biệt dấu tiếng Việt, rộng hơn contract một chút; nguyên âm và thanh điệu Thái **giữ nguyên** vì nằm ngoài dải ở bước (1). Không được dùng kiểu "bỏ mọi dấu kết hợp" (`\p{M}`): `บ้าน` sẽ thành `บาน`.
 
-**Tiếng Thái không có dấu cách nên phải tách từ, nhưng chỉ tách `q`.** Search Service tách phần Thái của `q` bằng **ICU4J** rồi khớp từng từ dạng **chuỗi con** trên `name_normalized`; tên không bị tách. Vì vậy ES và B1 cùng kết quả, `fts_text` và `search_vector` không đổi, nâng phiên bản ICU4J không phải dựng lại index. Kết quả thử 2026-11-25 (12 tên, 32 lượt tìm, JDK 21; mẫu nhỏ nhóm tự soạn, đo lại ở GĐ2):
+**Tiếng Thái không có dấu cách nên phải tách từ, nhưng chỉ tách `q`.** Search Service tách phần Thái của `q` bằng **ICU4J** rồi khớp từng từ dạng **chuỗi con** trên `name_normalized`; tên không bị tách. ES và B1 dùng cùng luật khớp trên dữ liệu đã đồng bộ. `fts_text` và `search_vector` không đổi, nâng phiên bản ICU4J không phải dựng lại index. Kết quả thử 2026-11-25 (12 tên, 32 lượt tìm, JDK 21; mẫu nhỏ nhóm tự soạn, đo lại ở GĐ2):
 
 | Cách | Tìm ra | Ghi chú |
 |---|---|---|
@@ -324,7 +326,7 @@ Hệ quả: tìm không phân biệt dấu tiếng Việt, rộng hơn contract 
 | Bộ tách từ có sẵn của JDK (tokenizer `thai` của ES dùng thuật toán của Java), tách cả hai | 28 / 32 | `รีสอร์ท` bị cắt thành 3 mảnh `รี·สอ·ร์ท` nên sai `matchScore` |
 | **ICU4J tách `q`, tên khớp chuỗi con** | **32 / 32** | Được chọn |
 
-Mẫu thử, dạng tên (các `q`): บ้านสวนรีสอร์ท (สวน, รีสอร์ท, บ้าน) · ป่าตองบีชวิลล่า (ป่าตอง, บีช, วิลล่า) · สุขุมวิทแกรนด์โฮเทล (สุขุมวิท, แกรนด์, โฮเทล) · เชียงใหม่ฮอสเทล (เชียงใหม่, ฮอสเทล) · โรงแรมริมน้ำกรุงเทพ (โรงแรม, ริมน้ำ, กรุงเทพ) · พัทยาซีวิวคอนโด (พัทยา, ซีวิว, คอนโด) · เกาะสมุยบูทีครีสอร์ท (เกาะสมุย, บูทีค, รีสอร์ท) · อ่าวนางพาราไดซ์ (อ่าวนาง, พาราไดซ์) · ภูเก็ตโอเชียนวิว (ภูเก็ต, โอเชียน, วิว) · กระบี่การ์เด้นโฮมสเตย์ (กระบี่, การ์เด้น, โฮมสเตย์) · ห้องเตียงเดี่ยววิวทะเล (เตียงเดี่ยว, วิวทะเล) · นิมมานเกสต์เฮาส์ (นิมมาน, เกสต์เฮาส์). Một lượt tính là tìm ra khi **mọi** term của `q` khớp tên.
+Mẫu thử, dạng tên (các `q`): บ้านสวนรีสอร์ท (สวน, รีสอร์ท, บ้าน) · ป่าตองบีชวิลล่า (ป่าตอง, บีช, วิลล่า) · สุขุมวิทแกรนด์โฮเทล (สุขุมวิท, แกรนด์, โฮเทล) · เชียงใหม่ฮอสเทล (เชียงใหม่, ฮอสเทล) · โรงแรมริมน้ำกรุงเทพ (โรงแรม, ริมน้ำ, กรุงเทพ) · พัทยาซีวิวคอนโด (พัทยา, ซีวิว, คอนโด) · เกาะสมุยบูทีครีสอร์ท (เกาะสมุย, บูทีค, รีสอร์ท) · อ่าวนางพาราไดซ์ (อ่าวนาง, พาราไดซ์) · ภูเก็ตโอเชียนวิว (ภูเก็ต, โอเชียน, วิว) · กระบี่การ์เด้นโฮมสเตย์ (กระบี่, การ์เด้น, โฮมสเตย์) · ห้องเตียงเดี่ยววิวทะเล (เตียงเดี่ยว, วิวทะเล) · นิมมานเกสต์เฮาส์ (นิมมาน, เกสต์เฮาส์). Một lượt tính là tìm ra khi **mọi** term của `q` khớp tên. Cách được chọn **không sót theo cấu tạo** (mọi `q` trong mẫu là chuỗi con của tên nên mảnh nào của `q` cũng khớp); phần phải đo ở GĐ2 là **kết quả thừa** và `matchScore`.
 
 ### 7.2. `ALL` trên PostgreSQL
 
@@ -346,7 +348,7 @@ ORDER BY rs.overall_average DESC NULLS LAST, p.name_normalized COLLATE "C", p.pr
 LIMIT :limit + 1
 ```
 
-Đây là dạng đầy đủ để đọc; code **ghép động** các điều kiện tùy chọn thay cho `IS NULL OR` để dùng được index. `available_rooms` là cách viết gọn của phép lọc `quantity - max(held + confirmed) >= :rooms` trên các đêm ở; không có ngày thì `quantity >= :rooms`. Với `ANY`, điều kiện keyset nằm ở `HAVING`. `he` → khớp "Sheraton Hotel" và "Henry Suites". Giá trị trong một bộ lọc là lựa chọn thay thế (`&&`, `= ANY`), các bộ lọc nối AND. Index: GIN `gin_trgm_ops` trên `name_normalized`, B-tree `(city_code, provider_id)`. Từ khóa 1 - 2 ký tự không dùng được trigram nên quét trong phạm vi city; chấp nhận ở quy mô bài. Chữ Thái tìm chuỗi con không cần tách từ; `pg_trgm` có sinh trigram cho chữ Thái hay không tùy `lc_ctype`, không sinh thì `LIKE` **vẫn đúng**, chỉ chậm hơn (kiểm bằng `show_trgm` ở GĐ2).
+Đây là dạng đầy đủ để đọc; code **ghép động** các điều kiện tùy chọn thay cho `IS NULL OR` để dùng được index. `available_rooms` là cách viết gọn của phép lọc `quantity - max(held + confirmed) >= :rooms` trên các đêm ở; không có ngày thì `quantity >= :rooms`. Với `ANY`, điều kiện keyset nằm ở `HAVING`. `he` → khớp "Sheraton Hotel" và "Henry Suites". Giá trị trong một bộ lọc là lựa chọn thay thế (`&&`, `= ANY`), các bộ lọc nối AND. Index: GIN `gin_trgm_ops` trên `name_normalized`, B-tree `(city_code, provider_id)`. Từ khóa 1 - 2 ký tự không dùng được trigram nên quét trong phạm vi city; chấp nhận ở quy mô bài. `q` rỗng sau chuẩn hóa thì coi như không có `q` (nếu không `LIKE '%%'` khớp mọi tên). Chữ Thái tìm chuỗi con không cần tách từ; `pg_trgm` có sinh trigram cho chữ Thái hay không tùy `lc_ctype`, không sinh thì `LIKE` **vẫn đúng**, chỉ chậm hơn (kiểm bằng `show_trgm` ở GĐ2).
 
 ### 7.3. `ANY` bằng Elasticsearch + PostgreSQL
 
@@ -373,7 +375,7 @@ sequenceDiagram
 
 1. **Tách term** (`SearchTermParser`, dùng chung cho ES và B1), hai phần:
    - **Phần Latin:** chuẩn hóa như `fts_text`, bỏ term rỗng; khớp **cụm dài nhất trước** theo từ điển đồng nghĩa của contract và tên hiển thị của enum ("single bed" → `SINGLE_TWIN_BED`, "free wifi", "wifi" → `FREE_WIFI`...); còn lại mỗi từ một term.
-   - **Phần Thái** (mỗi đoạn ký tự Thái liền nhau sau `name_normalized`; đoạn này cũng ngắt cụm Latin): tách bằng ICU4J `BreakIterator`; bỏ mảnh còn dưới 2 ký tự sau khi bỏ U+0E47 → U+0E4E (mảnh vụn của từ mượn); cả đoạn đều bị bỏ thì lấy nguyên đoạn làm một term. Từ điển đồng nghĩa của contract chỉ có tiếng Anh nên chữ Thái chỉ khớp **tên**.
+   - **Phần Thái** (mỗi đoạn liền nhau trong `[U+0E01 → U+0E3A, U+0E40 → U+0E4E]` sau `name_normalized`, nên không chứa `%`, `_`, `*`, `?`, `\` và không cần escape; `฿`, `๏` là ký hiệu, ngắt đoạn; đoạn này cũng ngắt cụm Latin): tách bằng ICU4J `BreakIterator`; bỏ mảnh còn dưới 2 ký tự sau khi bỏ U+0E47 → U+0E4E (mảnh vụn của từ mượn); cả đoạn đều bị bỏ thì lấy nguyên đoạn làm một term. Từ điển đồng nghĩa của contract chỉ có tiếng Anh nên chữ Thái chỉ khớp **tên**.
    - Bỏ term trùng, giữ tối đa **50 term** đầu theo thứ tự trong `q`. Không còn term nào: `q` không có chữ cái hay số nào (chỉ dấu câu, ký hiệu) thì xử lý như không có `q`; `q` chỉ có chữ khác (ví dụ chữ Hán, Hàn) thì coi là **một term không khớp gì**, nên chỉ còn bit của bộ lọc và không có bộ lọc thì kết quả rỗng.
 2. **Document ES theo phòng**, gồm tên phòng, loại phòng, tiện nghi và (lặp lại) tên, loại provider, kèm `city_code`, `provider_id` để lọc; **không** có `description` vì không thuộc trường FTS của PP-API-02. Analyzer chỉ tách khoảng trắng trên `fts_text`, không `fuzzy`, không stemming. Thêm trường `names` kiểu `wildcard` chứa `name_normalized` của phòng và của provider: term Latin hỏi `fts_text`, term Thái hỏi `names` bằng `*term*`, mỗi term một named query.
 3. **PostgreSQL** nhận mảng `(room_id, term_mask)`, thêm bit cho mỗi **giá trị lọc** khớp, giữ phòng có `bit_count(mask) > 0` và còn phòng, rồi `matchScore = bit_count(bit_or(mask))` theo provider. Mặt nạ kiểu `BIT(64)` (tối đa 50 term theo bước 1 + 14 giá trị lọc).
@@ -394,13 +396,13 @@ sequenceDiagram
 
 ### 7.4. B1 - FTS PostgreSQL khi Elasticsearch không dùng được
 
-Cùng danh sách term, cùng phép tính điểm: term Latin dùng `plainto_tsquery('simple', term)` khớp `room_search_doc.search_vector` **hoặc** `provider_search_doc.search_vector`; term Thái dùng `name_normalized LIKE '%' || term || '%'` trên cùng hai bảng (index `gin_trgm_ops` sẵn có). `search_vector` xây trên `fts_text`, **bỏ `description`** (sửa so với ERD v0.2), nên B1 và ES cho cùng điểm. Breaker (Resilience4j) mở sau khi ES lỗi liên tiếp, thử lại sau 30 s; bulkhead riêng để ES chậm không giữ hết thread.
+Cùng danh sách term, cùng phép tính điểm: term Latin dùng `plainto_tsquery('simple', term)` khớp `room_search_doc.search_vector` **hoặc** `provider_search_doc.search_vector`; term Thái dùng `name_normalized LIKE '%' || term || '%'` trên cùng hai bảng (index `gin_trgm_ops` sẵn có). `search_vector` xây trên `fts_text`, **bỏ `description`** (sửa so với ERD v0.2). B1 và ES cho cùng điểm khi dữ liệu đã đồng bộ. Độ trễ gồm hàng đợi outbox, indexer và refresh (§7.6); đo ở GĐ2. Breaker (Resilience4j) mở sau khi ES lỗi liên tiếp, thử lại sau 30 s; bulkhead riêng để ES chậm không giữ hết thread.
 
 ### 7.5. Phân trang
 
 - Keyset trên bộ khóa ở §7.3 bước 4 (`ALL` có `matchScore` = 0). Rating `NULL` so sánh như `-1`.
 - `nextCursor` = base64 của bộ khóa cuối + **hash tiêu chí** + chữ ký; hash khác → 400 `INVALID_CURSOR`.
-- **Engine không nằm trong cursor**: vì ES và B1 cho cùng điểm, ES chết giữa hai trang vẫn cuộn tiếp được. Rating hoặc tồn kho đổi giữa hai trang có thể làm lệch vài dòng, chấp nhận.
+- **Engine không nằm trong cursor**: B1 có thể tiếp tục từ cursor ES khi đổi engine giữa hai trang. Nếu index ES còn trễ hoặc rating/tồn kho đã đổi, một provider chuyển qua ranh giới cursor có thể bị lặp hoặc bỏ sót. Tải lại từ trang đầu để lấy thứ tự theo dữ liệu hiện tại.
 
 ### 7.6. Đồng bộ PostgreSQL → Elasticsearch
 
@@ -549,7 +551,7 @@ Dồn 15 PostgreSQL, 4 Redis và Elasticsearch vào một VM 2 vCPU thì việc 
 | PP-PMS-S01, S02 | `pms_integration` | §2.1 |
 | INT-U02, INT-U03 | `request_response`, `resp:{correlationId}` | §5.3 |
 
-Các ID còn lại của ma trận D01 (PP-REG-M01 → M03 validate, PP-LOGIN-M01 JWE, PP-LOGIN-U06 circuit breaker, PP-EVENT-S01 do CP sở hữu) không tạo yêu cầu riêng về kho dữ liệu; xem D07, D09.
+Các ID còn lại của ma trận D01 (PP-REG-M01 → M03 validate, PP-LOGIN-M01 JWE, PP-LOGIN-U06 circuit breaker, PP-EVENT-S01 do CP sở hữu) và các ID đã bị Ultimo thay thế (PP-LOGIN-S02, PP-MONEY-M01, M02, PP-EVENT-M01; ma trận D01 §3.4) không tạo yêu cầu riêng về kho dữ liệu; xem D07, D09.
 
 **Thay đổi truy vết** (dán vào PR theo PQ-30; không sửa trực tiếp ma trận D01):
 
@@ -573,7 +575,10 @@ Các ID còn lại của ma trận D01 (PP-REG-M01 → M03 validate, PP-LOGIN-M0
 | Reliability | Mọi luồng ghi hai nơi có bù trừ và reconciler; gửi lại không nhân đôi | Nhiều giao thức phải test; RPO bằng chu kỳ backup |
 | Security | Credential riêng mỗi service, key Redis băm PII, ES không mở internet, backup private | Nhiều credential phải quản lý |
 | Maintainability | Một kiểu vận hành, không runbook promote; một `SearchTermParser` cho cả hai engine | 15 migration Flyway, thêm Elasticsearch phải đồng bộ, thêm thư viện ICU4J |
+| Extensibility | Nước **cư trú** mới: thêm dòng `country_shard_map`, dùng shard sẵn có. Bản sao đọc mới: thêm một consumer group, không sửa service nguồn | Nước **có chỗ ở** mới: thêm shard cho Catalogue, Search, Booking, index ES, consumer group, seed city, luật địa chỉ và sửa contract; đổi `country_shard_map` phải chạy SM-04 cho tài khoản bị đổi; bitmask đã dùng đủ 64 bit nên thêm giá trị lọc phải hạ trần term hoặc đổi bitmask |
 | Usability | Provider Thái ghi tên bằng chữ Thái, khách tìm được bằng chữ Thái | Không tìm chéo giữa chữ Thái và phiên âm Latin; từ mượn có thể tách thành nhiều mảnh nên `matchScore` cao hơn số từ thật |
+
+M1-P03 đòi 2 ưu và 2 hạn chế cho mỗi trong sáu thuộc tính (bảng trên là đầu vào cho D17, chưa đủ 2 + 2 ở mọi dòng): **resilience** = Availability + Reliability ở bảng trên; năm thuộc tính còn lại cùng tên. Usability chỉ để tham khảo.
 
 ## 12. Tác động tới các design sau
 
@@ -590,7 +595,7 @@ Các ID còn lại của ma trận D01 (PP-REG-M01 → M03 validate, PP-LOGIN-M0
 | D17 | §9.3, §9.4, §11 |
 | D18 | Tên phòng publish lên PMS có thể là chữ Thái (chuỗi UTF-8); báo Squad 10 để hiển thị đúng |
 | PLAN-M2-01 GĐ5 | Đề xuất thêm hai drill: khôi phục một `*_global` từ backup cũ hơn shard (không mất account, booking); dừng Account giữa các bước SM-04 (login vẫn tới đúng một shard) |
-| ERD v03 (PQ-38, PQ-46) | `account_directory` (`PENDING`, `lease_until`, `sso_subject`), `provider_account.migrating_to`, `shard_migration.new_country`, `booking_directory.touched_at`, `request_response`, `parked_event`, `branch_directory`, `room_directory_replica` ở Search, `name_normalized` (so sánh theo `COLLATE "C"`), `doc_version`, bản số s1, s4, s7 của Search; bỏ `description` khỏi `search_vector` |
+| ERD v03 (PQ-38, PQ-46) | `account_directory` (`PENDING`, `lease_until`, `sso_subject`), `provider_account.migrating_to`, `shard_migration.new_country`, `lease_owner`, `lease_until`, trạng thái `ROLLING_BACK` và partial unique index (mỗi `provider_id` một lần chuyển chưa xong), `booking_directory.touched_at`, `request_response`, `parked_event`, `branch_directory`, `room_directory_replica` ở Search, `name_normalized` (so sánh theo `COLLATE "C"`), `doc_version`, bản số s1, s4, s7 của Search; bỏ `description` khỏi `search_vector` |
 
 ## 13. Câu hỏi mở
 

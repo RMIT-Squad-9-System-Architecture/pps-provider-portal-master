@@ -40,11 +40,11 @@ Chi tiết thiết kế: [[sandbox/planning/plan-milestone-1/plan-m1-02-system-d
 |---|---|---|---|
 | Q1 | Shard `vn`, `th` là hai instance PostgreSQL | Một process chết chỉ mất một nước; chuyển máy bằng đổi connection string | ✅ (PQ-22) |
 | Q2 | `global` là instance riêng; tổng **15 PostgreSQL** | `vn` chết không kéo theo `th`; directory nhẹ, sao lưu riêng | ✅ PQ-44: Tran Nhat Minh đề xuất, Tran Dinh Hai xác nhận 2026-11-25 (Minh báo lại). Sửa PS1 |
-| Q3 | Giữ VN + TH; tên provider / branch / phòng bằng chữ **Latin hoặc Thái**; `q` tiếng Thái tách từ bằng **ICU4J trong Search Service**; PostgreSQL là Search DB và phục vụ `ALL` bằng `pg_trgm` | Provider Thái dùng được tên thật; `ALL` là chuỗi con nên không cần tách từ; tách ở Search Service nên ES và B1 cùng điểm, không cần plugin ES | ✅ Tran Nhat Minh 2026-11-25 (PQ-51), thay bản đầu (§2.1); báo CP (PQ-47) |
+| Q3 | Giữ VN + TH; tên provider / branch / phòng bằng chữ **Latin hoặc Thái**; `q` tiếng Thái tách từ bằng **ICU4J trong Search Service**; PostgreSQL là Search DB và phục vụ `ALL` bằng `pg_trgm` | Provider Thái dùng được tên thật; `ALL` là chuỗi con nên không cần tách từ; tách ở Search Service nên ES và B1 dùng cùng luật tính điểm trên dữ liệu đã đồng bộ, không cần plugin ES | ✅ Tran Nhat Minh 2026-11-25 (PQ-51), thay bản đầu (§2.1); báo CP (PQ-47) |
 | Q4 | **Không hot standby**; volume + WAL, tự khởi động lại, backup ngoài Máy 6 | Tránh promote thủ công và split-brain; PP-BOOK-U01 chỉ đòi dự phòng **service** | ✅ PQ-44 như Q2. Sửa PS2. **Là hạ mức so với PS2 bản đầu**, do người dùng quyết định (AGENTS §3b.3); không có ID Ultimo nào đòi standby DB |
 | Q5 | Cache search vô hiệu hóa bằng `ver:{cityCode}` | Key chứa hash nên không xóa từng trang được; chặn luôn race "ghi lại trang cũ" | ✅ Tran Nhat Minh 2026-11-25 |
 | Q6 | D05 = walkthrough + rationale + đồng bộ note; **SDD và ERD v03 làm sau** | Kịp hạn 21:00; ERD v03 chỉ sinh một lần (PQ-38) | ✅ Tran Nhat Minh 2026-11-25 |
-| Q7 | `ANY` dùng Elasticsearch 1 node; lỗi thì FTS PostgreSQL (B1) | Tách phần khớp chữ khỏi Search DB; mất ES vẫn trả cùng kết quả | ✅ Tran Nhat Minh 2026-11-25 |
+| Q7 | `ANY` dùng Elasticsearch 1 node; lỗi thì FTS PostgreSQL (B1) | Tách phần khớp chữ khỏi Search DB; mất ES vẫn phục vụ bằng B1; đổi engine giữa trang có thể lặp hoặc sót provider khi index còn trễ | ✅ Tran Nhat Minh 2026-11-25 |
 | Q8 | Mọi DB, Redis, ES ở **Máy 6** | Hệ quả của Q2 + Q4 và phương án A; tắt Máy 1 / 2 không mất DB | ✅ PQ-119 phương án (d), như Q2 |
 
 **Ngoại lệ AGENTS §4.2:** `technical-documents/sdd/` **không** cập nhật cùng đợt theo Q6; theo dõi ở PQ-49.
@@ -62,7 +62,7 @@ Chi tiết thiết kế: [[sandbox/planning/plan-milestone-1/plan-m1-02-system-d
 |---|---|---|
 | G1 | Directory ghi trước với `PENDING` + `lease_until`; finalize đọc lại; job **kiểm shard trước khi xóa**; reconciler mặc định **dựng lại**, không xóa | §5.1 |
 | G2 | Token mang `providerId`; `sso_subject` UK trong directory → không broadcast | §5.1 |
-| G3 | SM-04 đóng băng bằng `migrating_to` + khóa dòng cho **mọi ghi**; rollback và switch loại trừ nhau bằng CAS `shard_migration`; switch directory và outbox cùng transaction global | §5.2 |
+| G3 | SM-04 chỉ mở khi không còn lần chuyển chưa xong (partial unique index); lease + `transaction_timeout` chặn worker chậm; đóng băng bằng `migrating_to` + khóa dòng cho **mọi ghi**; rollback và switch loại trừ nhau bằng CAS `shard_migration`; `ROLLING_BACK` giữ quyền độc chiếm qua cleanup, TX-G cuối mới khôi phục directory và đặt `ROLLED_BACK`; switch directory và outbox cùng transaction global | §5.2 |
 | G4 | `bookingId = UUIDv5(orderId)`; CAS shard khi dòng cũ hơn 60 s; reconciler hai chiều | §5.3 |
 | G5 | `request_response` chỉ lưu `OK` và lỗi không `retryable` | §5.3 |
 | G6 | Bảng dẫn xuất ở global chỉ đi qua outbox của shard | §5.4 |
