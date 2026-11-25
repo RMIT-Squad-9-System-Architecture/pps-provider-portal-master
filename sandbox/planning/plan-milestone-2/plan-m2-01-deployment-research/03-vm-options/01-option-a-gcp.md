@@ -116,7 +116,7 @@ Tổng chỉ đủ **hai lượt** 2 vCPU. Nếu cả A và B cùng phải chuy�
 | Hạng mục | Trạng thái |
 |---|---|
 | Phương án A, 3 tài khoản, 10 VM, region Singapore, loại máy từng VM | ✅ Chốt 2026-11-25 |
-| Máy 6 riêng cho DB/cache mỗi team | ✅ Chốt cùng phương án A; hỏi thầy xác nhận (PQ-103) không chặn |
+| Máy 6 riêng cho DB/cache mỗi team | ✅ Chốt cùng phương án A; hỏi thầy xác nhận (PQ-103) không chặn. ⚠ DB nào nằm trên Máy 6 lệch với [[design-rationales/architecture-design-rationales/04-physical-shard-and-booking-standby-rationale\|Rationale 04]] → PQ-119 |
 | Dải IP, VPC custom mode, peering hình sao A-C, B-C, IP nội bộ | ✅ Chốt 2026-11-25 |
 | Docker Compose trước, k3s sau khi Compose ổn | ✅ Chốt 2026-11-25; điều kiện go/no-go chi tiết còn PQ-109 |
 | Login và Booking chạy trên cả hai máy | ✅ Chốt 2026-11-25 |

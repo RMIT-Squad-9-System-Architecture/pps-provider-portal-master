@@ -6,7 +6,7 @@ aliases: [PLAN-M2-01 Pending Questions, Câu hỏi chờ chốt PLAN-M2-01]
 # 📋 PLAN-M2-01 - Sổ câu hỏi - Mục lục
 
 > [!abstract] Phạm vi
-> Nơi duy nhất chứa câu hỏi mở của PLAN-M2-01, chia theo người chốt. Mã bắt đầu từ **PQ-101** để không trùng PQ-01 → PQ-41 của PLAN-M1-02; tăng dần, không tái sử dụng, **mã kế tiếp PQ-119**. Chốt một mục = chuyển dòng sang note Đã chốt kèm nguồn, sửa tài liệu liên quan cùng đợt (AGENTS §3c.8).
+> Nơi duy nhất chứa câu hỏi mở của PLAN-M2-01, chia theo người chốt. Mã bắt đầu từ **PQ-101** để không trùng PQ-01 → PQ-43 của PLAN-M1-02; tăng dần, không tái sử dụng, **mã kế tiếp PQ-120**. Chốt một mục = chuyển dòng sang note Đã chốt kèm nguồn, sửa tài liệu liên quan cùng đợt (AGENTS §3c.8).
 
 **Điều hướng:** ⬆ [[sandbox/planning/plan-milestone-2/plan-m2-01-deployment-research/00-index|PLAN-M2-01]] · [[sandbox/status-tracking|Status Tracking]]
 
@@ -15,17 +15,17 @@ aliases: [PLAN-M2-01 Pending Questions, Câu hỏi chờ chốt PLAN-M2-01]
 | # | Note | Ai chốt | Nội dung | Còn mở |
 |---|---|---|---|---|
 | 01 | [[sandbox/planning/plan-milestone-2/plan-m2-01-deployment-research/09-pending-questions/01-lecturer-questions\|Hỏi thầy]] | Thầy | Mạng/lịch phỏng vấn, Máy 6 | 2 (không chặn) |
-| 02 | [[sandbox/planning/plan-milestone-2/plan-m2-01-deployment-research/09-pending-questions/02-pp-team\|Team PP / người dùng]] | Team PP, người dùng | Tài khoản, domain, đường ra, registry, go/no-go k3s, cách lùi, Search, FE → Gateway | 8 (2 chặn GĐ1) |
+| 02 | [[sandbox/planning/plan-milestone-2/plan-m2-01-deployment-research/09-pending-questions/02-pp-team\|Team PP / người dùng]] | Team PP, người dùng | Tài khoản, domain, đường ra, registry, go/no-go k3s, cách lùi, Search, FE → Gateway, nơi đặt DB | 9 (2 chặn GĐ1; PQ-119 gấp vì D05, D15) |
 | 03 | [[sandbox/planning/plan-milestone-2/plan-m2-01-deployment-research/09-pending-questions/03-cp-team\|Team CP]] | Team CP | Gateway/Discovery chung, xác nhận phương án A, dung lượng CP | 3 (2 chặn GĐ1) |
 | 04 | [[sandbox/planning/plan-milestone-2/plan-m2-01-deployment-research/09-pending-questions/04-partner-squad\|Squad đối tác]] | Hai squad | Host Máy 5, đường Kafka, cách truy cập | 3 (không chặn GĐ1, chặn GĐ3) |
 | 05 | [[sandbox/planning/plan-milestone-2/plan-m2-01-deployment-research/09-pending-questions/05-closed-history\|Đã chốt]] | - | Lịch sử | 2 mục |
 
-**Dashboard (2026-11-25):** 16 mở · 2 đóng (PQ-101, PQ-104) · 4 chặn GĐ1 (PQ-105, 106, 110, 111).
+**Dashboard (2026-11-25):** 17 mở · 2 đóng (PQ-101, PQ-104) · 4 chặn GĐ1 (PQ-105, 106, 110, 111).
 
 ```mermaid
 flowchart LR
     L["Hỏi thầy<br/>2"] --> H["Đã chốt<br/>2"]
-    PP["Team PP<br/>8"] --> H
+    PP["Team PP<br/>9"] --> H
     CP["Team CP<br/>3"] --> H
     SQ["Squad đối tác<br/>3"] --> H
     style PP fill:#1F618D,stroke:#154360,color:#ffffff
@@ -38,9 +38,9 @@ flowchart LR
 
 | Mã | Nội dung | Ảnh hưởng ở đây |
 |---|---|---|
-| PLAN-M1-02 PQ-22 | Shard vật lý: 2 schema hay 2 instance | Số PostgreSQL trên Máy 6 |
-| PLAN-M1-02 PQ-27 | Hot standby Booking DB | Máy 6, drill T04 |
-| PLAN-M1-02 PQ-31, PQ-32 | PMS host, topic PMS | PQ-113, PQ-114 |
+| PLAN-M1-02 PQ-22 (✅ 2026-11-25) | 2 instance PostgreSQL mỗi service có shard, `vn` Máy 1, `th` Máy 2 | **Lệch với Máy 6** → PQ-119 |
+| PLAN-M1-02 PQ-27 (✅ 2026-11-25; còn chờ Minh xác nhận Máy 1, 2 cùng mạng) | Standby Booking đặt ở máy kia | PQ-119, drill T04, T06. Theo phương án A, Máy 1 và 2 của PP cùng subnet 10.20.0.0/24 |
+| PLAN-M1-02 PQ-31, PQ-32 (PP đề xuất 2026-11-25, chờ CP + Squad 10 qua PQ-42) | Squad 9 host Máy 5; PMS nối broker của từng squad | PQ-113, PQ-114 |
 
 ## 🔗 Liên kết kiến thức
 - [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/00-index|PLAN-M1-02 Pending Questions]]

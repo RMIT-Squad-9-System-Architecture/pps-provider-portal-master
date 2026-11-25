@@ -29,6 +29,9 @@ Chưa có note walkthrough nào; thêm note khi bắt đầu walkthrough D15.
 | PQ-22, PQ-27 | `vn` Máy 1, `th` Máy 2, standby Booking chéo máy; đặt 3 DB không shard ở đâu là việc của D15 ([[design-rationales/architecture-design-rationales/04-physical-shard-and-booking-standby-rationale\|Rationale]]) | ✅ Chốt 2026-11-25 |
 | PQ-31 | Squad 9 host Máy 5 ([[design-rationales/integration-design-rationales/02-pms-shared-design-rationale\|Rationale PM1]]) | 🟡 PP đề xuất, chờ CP + Squad 10 |
 
+> [!warning] Chưa thống nhất
+> Nơi đặt DB lệch giữa PQ-22, PQ-27 (Máy 1, 2) và phương án A (Máy 6): [[sandbox/planning/plan-milestone-2/plan-m2-01-deployment-research/09-pending-questions/02-pp-team|PLAN-M2-01 PQ-119]].
+
 ## 🔗 Liên kết kiến thức
 - [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/01-overview|PLAN-M1-02 Overview]]
 - [[assignment-requirements/vi/01-common-requirements-vi|Common Requirements (VI)]]

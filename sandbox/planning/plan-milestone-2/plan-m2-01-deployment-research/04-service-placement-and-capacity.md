@@ -75,7 +75,9 @@ Giả định khi ước tính: mỗi JVM Spring Boot giới hạn 768 MB, OS + 
 | 1, 2 | 5 x 0.75 + 0.7 | ~4.5 GB | 8 GB | Vượt máy 4 GB → e2-standard-2 là cần thiết |
 | 3 | nginx + OS | ~0.8 GB | 2 GB | Đủ; thêm k3s agent 0.5 GB → ~1.3 GB |
 | 6 (7 PostgreSQL) | 7 x 0.3 + 4 x 0.1 + 0.7 | ~3.2 GB | 8 GB | Đủ |
-| 6 (11 PostgreSQL, shard tách instance) | 11 x 0.3 + 0.4 + 0.7 | ~4.4 GB | 8 GB | Đủ; số thật theo PLAN-M1-02 PQ-22 |
+| 6 (11 PostgreSQL, shard tách instance - PQ-22) | 11 x 0.3 + 0.4 + 0.7 | ~4.4 GB | 8 GB | Đủ |
+| 6 (13 PostgreSQL, gồm 2 standby Booking - PQ-27) | 13 x 0.3 + 0.4 + 0.7 | ~5.0 GB | 8 GB | Đủ RAM, nhưng standby cùng máy với bản chính thì mất ý nghĩa (PQ-119) |
+| 1, 2 nếu DB theo rationale 04 (5 PostgreSQL mỗi máy) | 4.5 + 5 x 0.3 | ~6.0 GB | 8 GB | Đủ; một máy gánh thêm 3 DB không shard + 4 Redis thì ~7.3 GB, sát |
 | 4 (Gateway + Eureka dùng chung) | 1.5 + 0.75 + 2 x 0.5 + 0.1 (Redis rate limit) + 0.7 | ~4.05 GB | 8 GB | Đủ; thêm k3s ~6.05 GB |
 | 4 (**đề xuất PQ-110**: Gateway riêng, Eureka chung) | 1.5 + 2 x 0.75 + 2 x 0.5 + 0.1 + 0.1 (proxy) + 0.7 | ~4.9 GB | 8 GB | Đủ; thêm k3s ~6.9 GB, sát |
 | 4 (hai team riêng Gateway + Eureka) | 1.5 + 2 x 0.75 + 4 x 0.5 + 0.1 + 0.1 + 0.7 | ~5.9 GB | 8 GB | Đủ; **thêm k3s ~7.9 GB, quá sát** |
@@ -83,6 +85,11 @@ Giả định khi ước tính: mỗi JVM Spring Boot giới hạn 768 MB, OS + 
 | 5 (có Kafka riêng) | 2.6 + 1.5 | ~4.1 GB | 4 GB | **Không đủ** - ảnh hưởng PQ-114 |
 
 Kết luận: giữ e2-standard-2 cho Máy 1, 2, 6. Máy 4 là ràng buộc chính; nếu làm k3s cùng Gateway riêng thì nâng lên e2-standard-4: C tăng từ 4 lên 6 vCPU, dùng 2 trong 4 vCPU dư (DR-19). e2-small (Máy 3) và e2-medium (Máy 5) là loại shared-core, CPU duy trì khoảng 0.5 và 1 vCPU ([GCP E2](https://docs.cloud.google.com/compute/docs/general-purpose-machines), kiểm lại ở GĐ1): đủ cho nginx, còn PMS phải đo ở GĐ2.
+
+> [!warning] Nơi đặt PostgreSQL chưa thống nhất (DR-24, PQ-119)
+> Phương án A (chốt 2026-11-25) đặt **mọi** DB trên Máy 6. [[design-rationales/architecture-design-rationales/04-physical-shard-and-booking-standby-rationale|Rationale 04]] (chốt cùng ngày) đặt shard `vn` ở Máy 1, `th` ở Máy 2, standby Booking chéo máy. Bảng và sơ đồ ở §1 đang theo phương án A cho tới khi PQ-119 chốt.
+>
+> Hệ quả cần cân: theo rationale 04, tắt cả Máy 1 thì Account và Search mất DB `vn` và phần `global` (chỉ Booking có standby), nên drill T06 không đạt như đang viết. Theo phương án A, T06 đạt nhưng Máy 6 là điểm lỗi đơn và hai shard chung một máy.
 
 ## 3. Ổ đĩa
 

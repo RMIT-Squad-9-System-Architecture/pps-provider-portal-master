@@ -44,7 +44,7 @@ updated: 2026-11-25
 | Đặt container PP lên Máy 1, 2, 3, 6; phần PP trên Máy 4, 5 | Chia service của CP lên máy của CP (CP tự quyết, PP chỉ ghi lại) |
 | Mạng, firewall, domain, HTTPS, egress, secret | Thiết kế bên trong PMS (D18) |
 | Docker Compose, registry image, k3s (điểm cộng) | Sơ đồ C4 Deployment chính thức (D15, Excalidraw theo AGENTS §3a) |
-| Kịch bản kiểm thử failover và bằng chứng demo | Số shard vật lý, hot standby DB (D05, PLAN-M1-02 PQ-22, PQ-27) |
+| Kịch bản kiểm thử failover và bằng chứng demo | Chốt shard vật lý, hot standby DB (đã chốt ở PLAN-M1-02 PQ-22, PQ-27; chỗ lệch ghi ở DR-24) |
 
 ## 3. Trace requirement
 
@@ -72,7 +72,7 @@ updated: 2026-11-25
 | 2 | Kafka 1 broker dùng chung CP trên Máy 4 | ✅ Đã chốt | Người dùng 2026-11-24 (D03 R13) |
 | 3 | Kho ảnh ở Cloudflare R2, không nằm trên VM | ✅ Đã chốt | Người dùng 2026-11-24 (D03 R9) |
 | 4 | **Phương án A**: 10 VM, 3 tài khoản GCP Free Trial, Singapore, loại máy từng VM; không nâng lên tài khoản trả phí | ✅ Đã chốt | Tài liệu nguồn, 25/11/2026 (PQ-104); [[design-rationales/architecture-design-rationales/05-deployment-hosting-rationale\|Rationale]] |
-| 5 | Máy 6 riêng cho DB/cache mỗi team | ✅ Đã chốt cùng #4 | Tài liệu nguồn; PQ-103 hỏi thầy xác nhận, không chặn |
+| 5 | Máy 6 riêng cho DB/cache mỗi team | ✅ Đã chốt cùng #4 | Tài liệu nguồn; PQ-103 hỏi thầy, không chặn. ⚠ **DB nào nằm trên Máy 6** lệch với [[design-rationales/architecture-design-rationales/04-physical-shard-and-booking-standby-rationale\|Rationale 04]] (cùng ngày) → DR-24, PQ-119 |
 | 6 | VPC custom mode, peering hình sao A-C, B-C, dải IP 10.10 / 10.20 / 10.30, IP nội bộ | ✅ Đã chốt | Tài liệu nguồn, 25/11/2026 |
 | 7 | Docker Compose trước; k3s chỉ khi Compose ổn, không kịp thì bỏ | ✅ Đã chốt | Tài liệu nguồn, 25/11/2026; điều kiện go/no-go chi tiết: PQ-109 |
 | 8 | Login (Account) và Booking chạy trên cả Máy 1 và 2 | ✅ Đã chốt | Tài liệu nguồn, 25/11/2026 |
@@ -114,9 +114,9 @@ flowchart LR
 
 | Cần từ | Để làm | Nếu chưa có |
 |---|---|---|
-| D05 (PQ-22 của PLAN-M1-02) | Số container PostgreSQL trên Máy 6 | Tính theo cận trên 11 container |
+| D05 (PQ-22, PQ-27 của PLAN-M1-02, **đã chốt 2026-11-25**: 13 PostgreSQL gồm 2 standby) | Đặt 13 PostgreSQL ở Máy 1, 2 hay Máy 6 | PQ-119 |
 | D07 | Nơi đặt kho đếm rate limit, TLS ở Gateway | Giả định Redis riêng cạnh Gateway |
-| D18 (PQ-31, PQ-32 của PLAN-M1-02) | Bên host PMS, đường Kafka | Giả định Máy 5 ở tài khoản C của squad |
+| D18 (PQ-31, PQ-32 của PLAN-M1-02) | Bên host PMS, đường Kafka | PP đề xuất Squad 9 host, PMS nối broker của từng squad ([[design-rationales/integration-design-rationales/02-pms-shared-design-rationale\|Rationale PMS]] PM1, PM4), chờ CP + Squad 10 |
 | Service thật | GĐ4 | Dùng 2 mock service của S1-04 làm walking skeleton ở GĐ2, GĐ3 |
 
 ## 🔗 Liên kết kiến thức

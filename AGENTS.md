@@ -147,14 +147,14 @@ Mọi thư mục dùng để chứa tài liệu Markdown phải có `00-index.md
 
 | Context | Giá trị (2026-11-25) |
 |---|---|
-| Tài liệu nguồn | "RoomScanner – Kế hoạch phân bổ và sử dụng VM (Ultimo)" (`@Neko`, 23/11/2026, **bản chốt 25/11/2026**), file ở thư mục cha của repository, không được Git theo dõi; nội dung đã đưa vào PLAN-M2-01. Khi hai bên khác nhau thì **theo PLAN-M2-01** (đã đối chiếu DR-01 → DR-23; điểm 🔴 còn chờ PQ). File đổi thì đối chiếu lại và cập nhật plan cùng đợt |
+| Tài liệu nguồn | "RoomScanner – Kế hoạch phân bổ và sử dụng VM (Ultimo)" (`@Neko`, 23/11/2026, **bản chốt 25/11/2026**), file ở thư mục cha của repository, không được Git theo dõi; nội dung đã đưa vào PLAN-M2-01. Khi hai bên khác nhau thì **theo PLAN-M2-01** (đã đối chiếu DR-01 → DR-24; điểm 🔴 còn chờ PQ). File đổi thì đối chiếu lại và cập nhật plan cùng đợt |
 | Phương án | ✅ **A — thuần GCP, 3 tài khoản Free Trial** (chốt 2026-11-25, PQ-104; [[design-rationales/architecture-design-rationales/05-deployment-hosting-rationale\|Rationale Hosting]]). B (AWS + GCP), laptop, Oracle **không chọn**, chỉ là hồ sơ; cách lùi khi mất tài khoản chờ PQ-116. CP xác nhận chờ PQ-111 |
-| Phân bổ máy | 10 VM, region asia-southeast1. Mỗi team: Máy 1, 2 (backend, e2-standard-2), Máy 3 (frontend, e2-small), Máy 6 (DB/cache, e2-standard-2); chung squad: Máy 4 (Kafka + Gateway + Discovery, e2-standard-2), Máy 5 (PMS, e2-medium) |
+| Phân bổ máy | ⚠ **Nơi đặt DB chưa thống nhất** (Máy 6 theo phương án A; Máy 1, 2 theo [[design-rationales/architecture-design-rationales/04-physical-shard-and-booking-standby-rationale\|Rationale 04]]) → PQ-119, không tự chọn. 10 VM, region asia-southeast1. Mỗi team: Máy 1, 2 (backend, e2-standard-2), Máy 3 (frontend, e2-small), Máy 6 (DB/cache, e2-standard-2); chung squad: Máy 4 (Kafka + Gateway + Discovery, e2-standard-2), Máy 5 (PMS, e2-medium) |
 | Tài khoản và mạng | A = CP (8 vCPU, 10.10.0.0/24) · B = PP (8 vCPU, 10.20.0.0/24) · C = chung Máy 4, 5 (4 vCPU, 10.30.0.0/24). VPC custom mode, peering A-C và B-C (A-B chỉ khi làm k3s), dùng IP nội bộ; internet chỉ vào FE 80/443 và Gateway 443. Trial không xin tăng quota được: 4 vCPU dư ở C là chỗ dư duy nhất (DR-19) |
 | Chi phí và lịch | Đăng ký khoảng 05/12 (credit $300, 90 ngày); tới 05/01 chỉ bật khi làm việc, từ 06/01 chạy 24/7 tới hết phỏng vấn; cảnh báo $150 / $240 / $300 |
 | Service PP | 7 service / 10 instance theo D03; Account, Booking trên cả Máy 1 và 2 (đã chốt); plan **đề xuất** thêm Search (DR-01, PQ-117) |
 | Compose và k3s | Docker Compose trước; k3s (DEP-U06) chỉ ở GĐ6 khi Compose đã ổn, không kịp thì bỏ (nguyên tắc đã chốt; điều kiện go/no-go chờ PQ-109) |
-| Giai đoạn hiện tại | Xem [[sandbox/planning/plan-milestone-2/plan-m2-01-deployment-research/02-roadmap#1. Con trỏ hiện tại\|Roadmap §1]] (2026-11-25: **GĐ0**, chặn GĐ1 bởi PQ-105, PQ-106, PQ-110, PQ-111) |
+| Giai đoạn hiện tại | Xem [[sandbox/planning/plan-milestone-2/plan-m2-01-deployment-research/02-roadmap#1. Con trỏ hiện tại\|Roadmap §1]] (2026-11-25: **GĐ0**, chặn GĐ1 bởi PQ-105, PQ-106, PQ-110, PQ-111; gấp: PQ-119) |
 | Đã chốt từ trước | Ultimo (§3b); Kafka 1 broker dùng chung CP; kho ảnh R2; 5 máy là điều kiện HD (Forum D02) |
 
 1. **Thứ tự đọc mỗi phiên deploy:** `02-roadmap.md` §1 (con trỏ) → giai đoạn đang làm ở §3 → `09-pending-questions/` → note chuyên đề (03 → 08) của việc đang làm → [[technical-documents/devops/00-index|DevOps registry]]. Vẫn đọc `clarifications/` và `forum-qna/` theo §3d, §3e.

@@ -20,7 +20,7 @@ aliases: [PLAN-M2-01, Deployment Research Index, Nghiên cứu deploy M2]
 | 04 | [[sandbox/planning/plan-milestone-2/plan-m2-01-deployment-research/04-service-placement-and-capacity\|Service Placement & Capacity]] | Container nào ở máy nào, ngân sách RAM, thứ tự khởi động |
 | 05 | [[sandbox/planning/plan-milestone-2/plan-m2-01-deployment-research/05-network-and-security\|Network & Security]] | VPC peering, ma trận luồng, firewall, domain/HTTPS, egress, secret |
 | 06 | [[sandbox/planning/plan-milestone-2/plan-m2-01-deployment-research/06-kubernetes-bonus\|Kubernetes Bonus]] | DEP-U06 với k3s: điều kiện làm, thiết kế, phương án lùi |
-| 07 | [[sandbox/planning/plan-milestone-2/plan-m2-01-deployment-research/07-source-review\|Source Review]] | Đối chiếu tài liệu nguồn với requirement, D03, contract: 23 điểm DR-01 → DR-23 |
+| 07 | [[sandbox/planning/plan-milestone-2/plan-m2-01-deployment-research/07-source-review\|Source Review]] | Đối chiếu tài liệu nguồn với requirement, D03, contract: 24 điểm DR-01 → DR-24 |
 | 08 | [[sandbox/planning/plan-milestone-2/plan-m2-01-deployment-research/08-risks-and-drills\|Risks & Drills]] | Rủi ro, kịch bản kiểm thử failover T01 → T12 làm bằng chứng |
 | 09 | [[sandbox/planning/plan-milestone-2/plan-m2-01-deployment-research/09-pending-questions/00-index\|📁 Pending Questions]] | **Sổ câu hỏi chờ chốt** của PLAN-M2-01 (PQ-101 trở đi) |
 

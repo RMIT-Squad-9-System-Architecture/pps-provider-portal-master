@@ -23,7 +23,7 @@ Rủi ro riêng của phương án B đã chuyển sang [[sandbox/planning/plan-
 | Không đủ 3 người đủ điều kiện Free Trial | Không mở đủ 3 tài khoản | Kiểm tra điều kiện trước khi chọn người (DR-23, PQ-105, PQ-111) |
 | Thiếu quota 8 vCPU, trial không xin tăng được | Không tạo đủ máy | Kiểm tra Quotas ngay sau khi đăng ký (GĐ1); chuyển FE hoặc DB sang C trong ngân sách 4 vCPU (DR-19) |
 | Hết credit hoặc hết 90 ngày trước/trong lúc phỏng vấn | VM dừng, dữ liệu bị đánh dấu xóa | Cảnh báo $150/$240/$300, bật/tắt theo lịch, không đăng ký sớm, cột đệm ở Comparison §2 |
-| Máy 6 là điểm lỗi đơn | Hai backend của team cùng dừng | Chấp nhận có chủ đích, giải thích khi vấn đáp; snapshot trước demo |
+| Máy 6 là điểm lỗi đơn | Hai backend của team cùng dừng | Chấp nhận có chủ đích, giải thích khi vấn đáp; snapshot trước demo. Standby Booking (PQ-27) có giảm rủi ro này hay không tùy PQ-119 |
 | Máy 4 là điểm lỗi đơn | Cả squad mất REST và Kafka | Do DEP-U04; outbox, Docker volume, `restart: always` (D03 R13) |
 | IP public đổi sau stop/start | FE gọi sai Gateway | Domain + IP tĩnh cho Máy 3, 4 |
 | Mở nhầm port DB, Redis, Kafka | Bị dò quét | Firewall theo ma trận luồng; drill T08 |
@@ -46,7 +46,7 @@ Mỗi drill ghi: ngày, người chạy, lệnh, kết quả mong đợi, kết 
 | T03 | Service lạ đăng ký Eureka không có credential | Bị từ chối | BE-U06 | ✅ |
 | T04 | Dừng booking-1 khi đặt từ FE PP **và** từ CP qua Kafka | booking-2 tiếp tục, không mất và không trùng booking | PP-BOOK-U01, INT-U01 | ✅ |
 | T05 | Dừng Kafka rồi bật lại trong lúc có outcome | Outbox gửi lại, requester gửi lại, không mất message | INT-U03, D03 R13 | ✅ |
-| T06 | Tắt cả VM Máy 1 | Account, Booking, Search sống; Catalogue, Rating trả `503` có kiểm soát | BE-U07, DEP-U02 | ✅ |
+| T06 | Tắt cả VM Máy 1 | Account, Booking, Search sống; Catalogue, Rating trả `503` có kiểm soát (đúng khi DB ở Máy 6; DB ở Máy 1, 2 thì phải viết lại - PQ-119) | BE-U07, DEP-U02 | ✅ |
 | T07 | Gọi vượt ngưỡng | Gateway từ chối đúng phản hồi đã định nghĩa | BE-U04 | ✅ |
 | T08 | Quét port từ ngoài internet | Chỉ thấy 80/443 của Máy 3 và 443 của Máy 4 | Bảo mật | ✅ |
 | T09 | SSO Google, email kích hoạt, PayPal sandbox, ảnh R2 trên môi trường deploy | Chạy hết | PP-REG-U01, PP-REG-S03, PP-MONEY-U01 🎁, PP-ROOM-S05 | ✅ |

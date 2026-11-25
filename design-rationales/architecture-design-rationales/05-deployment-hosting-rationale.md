@@ -26,7 +26,7 @@ approved: 2026-11-25
 | # | Nội dung | Lý do | Trạng thái |
 |---|---|---|---|
 | H1 | Phương án A: 3 tài khoản GCP Free Trial, 10 VM, region Singapore, loại máy từng VM; không nâng lên tài khoản trả phí | Một cloud; tài khoản C dư 4 vCPU; 8 vCPU/tài khoản nằm trong giới hạn trial; không bị tính tiền thật | ✅ Chốt 2026-11-25 |
-| H2 | Máy 6 riêng cho DB/cache mỗi team | Tắt một máy backend không mất dữ liệu; DEP-U02 cho phép (tùy chọn) | ✅ Chốt cùng H1 (PQ-103 hỏi thầy, không chặn) |
+| H2 | Máy 6 riêng cho DB/cache mỗi team | Tắt một máy backend không mất dữ liệu; DEP-U02 cho phép (tùy chọn) | ✅ Chốt cùng H1 (PQ-103 hỏi thầy, không chặn). ⚠ DB nào nằm trên Máy 6 lệch với [[design-rationales/architecture-design-rationales/04-physical-shard-and-booking-standby-rationale\|Rationale 04]] PS1, PS2 → PQ-119 |
 | H3 | Account, Booking chạy trên cả Máy 1 và 2; plan thêm **Search** | PP-LOGIN-U06, PP-BOOK-U01; Search: contract ≥ 2 instance mỗi request topic | ✅ Account, Booking · 📝 Search (PQ-117) |
 | H4 | VPC custom mode, peering hình sao A-C, B-C, dải 10.10 / 10.20 / 10.30, IP nội bộ | A và B chỉ gặp nhau qua Kafka và Gateway | ✅ Chốt 2026-11-25 |
 | H5 | Một domain chung + HTTPS | Google SSO không nhận IP thô; R2 cần domain; cookie cùng site. Tài liệu nguồn chỉ ghi "IP tĩnh hoặc domain" | 📝 Đề xuất (PQ-106) |
@@ -62,7 +62,7 @@ So sánh đầy đủ: [[sandbox/planning/plan-milestone-2/plan-m2-01-deployment
 | Trạng thái | **Đã duyệt phần hosting** 2026-11-25 (H1, H2, H4, H7; H3 phần Account + Booking; H6 phần nguyên tắc) |
 | Nguồn duyệt | Dòng "Quyết định: chọn phương án A (thuần GCP, 3 tài khoản), chốt ngày 25/11/2026" của tài liệu nguồn; người dùng yêu cầu cập nhật plan 2026-11-25. Tài liệu không ghi tên người duyệt; CP xác nhận: PQ-111 |
 | Phạm vi | Chốt phương án **không** cho phép tự tạo tài nguyên cloud (AGENTS §3f.5) |
-| Việc còn mở | [[sandbox/planning/plan-milestone-2/plan-m2-01-deployment-research/09-pending-questions/00-index\|16 PQ]]; chặn GĐ1: PQ-105, PQ-106, PQ-110, PQ-111 |
+| Việc còn mở | [[sandbox/planning/plan-milestone-2/plan-m2-01-deployment-research/09-pending-questions/00-index\|17 PQ]]; gấp: PQ-119; chặn GĐ1: PQ-105, PQ-106, PQ-110, PQ-111 |
 | Lịch sử | 2026-11-24 đề xuất A chính, B dự phòng → 2026-11-25 chốt A, bỏ B |
 
 ## 🔗 Liên kết kiến thức
