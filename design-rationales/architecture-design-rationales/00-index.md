@@ -19,6 +19,7 @@ aliases: [Architecture Design Rationales]
 | 04 | [[design-rationales/architecture-design-rationales/04-physical-shard-and-booking-standby-rationale\|Physical Shard and Booking Standby Rationale]] | PQ-22, PQ-27, sửa ở PQ-44: 3 instance PostgreSQL mỗi service có shard (tổng 15) ở Máy 6, không standby (chốt 2026-11-25) |
 | 05 | [[design-rationales/architecture-design-rationales/05-deployment-hosting-rationale\|Deployment Hosting Rationale]] | Hosting và phân bổ máy M2: 10 VM trên 3 tài khoản GCP (phương án A, **chốt 2026-11-25**), Compose trước k3s |
 | 06 | [[design-rationales/architecture-design-rationales/06-data-storage-strategy-rationale\|Data Storage Strategy Rationale]] | D05: bố trí 15 PostgreSQL (chốt), Elasticsearch cho `ANY`, cache theo phiên bản city, giao thức ghi nhiều instance (đề xuất, PQ-48) |
+| 07 | [[design-rationales/architecture-design-rationales/07-edge-security-resilience-rationale\|Edge, Security & Resilience Rationale]] | D07: fail-closed khi Redis thu hồi lỗi và nơi giữ token (chốt 2026-11-25); JWE có chữ ký, breaker theo instance, Eureka, rate limit, quota (đề xuất, PQ-56) |
 
 ## 🔗 Liên kết kiến thức
 - [[AGENTS|Project Rules]]

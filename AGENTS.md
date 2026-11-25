@@ -21,6 +21,8 @@ aliases: [PPS Project Rules, PPS Agent Instructions]
 | Thứ tự làm việc | Tuyến tính theo §6; trạng thái từng câu ở [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/00-index\|Pending Questions]] |
 | Lưu trữ dữ liệu (D05) | 🟡 Nội dung xong 2026-11-25, đã push nhánh `feature/minh/d05-S1-26`, **chưa mở PR**; bố trí đã chốt, tên nhận chữ Latin và Thái (PQ-51), giao thức G1 → G11 chờ PQ-48. Cách dùng cho design sau: §6.4 |
 | Messaging & Integration (D06) | 🟡 Có nội dung trên nhánh `feature/minh/d06-S1-26`; plan đã được người dùng duyệt; giao thức chờ PQ-52, partner chờ PQ-53/55, ERD chờ PQ-54. Xem §6.5 và [[sandbox/handoffs/handoffs-milestone-1/ho-m1-05-d06-messaging-integration/00-index\|HO-M1-05]] |
+| Edge, Security & Resilience (D07) | 🟡 Có nội dung trên nhánh `feature/hai/d07-S1-29`; E1 (fail-closed), E2 (nơi giữ token) chốt 2026-11-25; E3 → E13 chờ PQ-56, quota chờ PQ-53. Cách dùng cho design sau: §6.7 |
+| Frontend Architecture (D09) | 🟡 Có nội dung và frontend container v1 trên nhánh `feature/hai/d07-S1-29`; F1 → F10 chờ PQ-58; nơi giữ token theo D07 E2 (chốt). Cách dùng cho design sau: §6.8 |
 | Kế hoạch deploy M2 | PLAN-M2-01 🟡 In Progress, giai đoạn GĐ0; **phương án A (thuần GCP, 3 tài khoản, 10 VM) chốt 2026-11-25**; còn 4 PQ chặn GĐ1 — xem §3f và [[sandbox/planning/plan-milestone-2/plan-m2-01-deployment-research/02-roadmap\|Roadmap]] |
 
 Chỉ cập nhật trạng thái khi có bằng chứng trong tài liệu hoặc xác nhận của người dùng. Không tự suy diễn tiến độ, quyết định đã duyệt, đóng góp thành viên hay trạng thái triển khai.
@@ -224,17 +226,20 @@ Hạn lấy từ [[meeting-minutes/sprint-1-22-11-2026/02-2026-11-24-daily-stand
 | 4b | PR D05: mở PR (dán bảng "Thay đổi truy vết" của D05 §10), review, duyệt giao thức G1 → G11 (PQ-48), báo Bách phạm vi ERD v03 (PQ-46) | Minh mở PR; Bách review; cả team duyệt | [CẦN ĐIỀN] | #4 | ⚪ |
 | 4c | D06 (S1-26) | Minh | 25/11 21:00 | D03, #4 (D05 §6), PQ-32 | 🟡 Có nội dung [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d06-messaging-integration/01-messaging-integration-walkthrough\|Walkthrough]], rationale 03 và catalog JSON; D05 `df89cdd` đã tích hợp vào nhánh D06; xem #4d |
 | 4d | Review D06: giao thức và recovery (PQ-52), chuyển ERD cho vòng review (PQ-54), thông tin partner theo #7c/PQ-55 | [CẦN ĐIỀN] | [CẦN ĐIỀN] | #4c | ⏳ [[sandbox/handoffs/handoffs-milestone-1/ho-m1-05-d06-messaging-integration/00-index\|HO-M1-05]]; đầu vào có thể dùng kèm nhãn §6.5 |
-| 5 | D07, D09, D12, D13 (S1-29) | Hải | 25/11 21:00 | D03; D07 thêm #4 (D05 §8, §9) và #4c (D06 §8); D12 thêm #4 (D05 §7.1), xem bảng dưới | ⚪ |
+| 5 | D07, D09, D12, D13 (S1-29) | Hải | 25/11 21:00 | D03; D07 thêm #4 (D05 §8, §9) và #4c (D06 §8); D12 thêm #4 (D05 §7.1), xem bảng dưới | 🟡 D07 có nội dung ([[sandbox/handoffs/handoffs-milestone-1/ho-m1-06-s1-29-edge-frontend-design/00-index\|HO-M1-06]]), chờ review PQ-56; D09 có nội dung và sơ đồ v1 ([[sandbox/handoffs/handoffs-milestone-1/ho-m1-06-s1-29-edge-frontend-design/02-d09-frontend-container-handoff\|D09 Handoff]]), chờ review PQ-58; D12, D13 ⚪ |
+| 5b | Review D07: duyệt E3 → E10, E12, E13 (PQ-56); xác nhận prompt theo DoD #78; mở PR dán bảng "Thay đổi truy vết" của D07 §11 | Hải mở PR; Bách review; cả team duyệt | [CẦN ĐIỀN] | #5 (D07) | ⏳ [[sandbox/handoffs/handoffs-milestone-1/ho-m1-06-s1-29-edge-frontend-design/00-index\|HO-M1-06]]; design sau dùng kèm nhãn §6.7 |
+| 5c | Review D09: duyệt F1 → F10 và frontend container v1 (PQ-58); dùng luôn cho S1-21 (#25, hạn 28/11) | Bách review; cả team duyệt | [CẦN ĐIỀN] | #5 (D09) | ⏳ [[sandbox/handoffs/handoffs-milestone-1/ho-m1-06-s1-29-edge-frontend-design/02-d09-frontend-container-handoff\|D09 Handoff]]; design sau dùng kèm nhãn §6.8 |
 | 6 | Gửi CP đề xuất PMS (PQ-42, PQ-41), kèm báo tên có thể là chữ Thái (PQ-51; phần thêm chờ Hải xác nhận) | Hải | 26/11, trước T64 | #1 | ⚪ [[sandbox/handoffs/handoffs-milestone-1/ho-m1-01-api-contract-pp-side/02-outgoing-messages-2026-11-25\|Tin soạn sẵn §3]] |
 | 7 | Review PR #3 contract (PQ-09, S1-15) | Hải | 26/11 22:00 | - | ⚪ [[sandbox/handoffs/handoffs-milestone-1/ho-m1-01-api-contract-pp-side/02-outgoing-messages-2026-11-25\|Comment soạn sẵn §2]] |
 | 7b | Gửi CP ba điểm của D05 qua PR #3 (PQ-47; điểm tên chữ Thái chỉ báo, không sửa schema) | [CẦN ĐIỀN] | 26/11, cùng #7 | #4 | ⚪ |
 | 7c | Gửi CP các câu D06 qua PR #3 (PQ-53, phần PMS chuyển S1-16/PQ-55) | [CẦN ĐIỀN] | [CẦN ĐIỀN] | #4c, #7 | ⚪ Bản nháp tại [[sandbox/handoffs/handoffs-milestone-1/ho-m1-05-d06-messaging-integration/00-index\|HO-M1-05]] |
-| 8 | D15 (S1-30) | Hải | 26/11 21:00 | #4 (D05 §3, §12), #4c (D06 §5–6), D09, #3; D08 xem bảng dưới; chốt PQ-50 (backup, biến devops, `lc_ctype`) | ⚪ |
-| 9 | D08, D10, D11, D14 (S1-27) | Minh | 26/11 22:00 | #4, #4c, D07; D11 xem bảng dưới | ⚪ |
+| 7d | Gửi CP phần D07 qua PR #3: số chia quota (PQ-53), mã `503` cho PP-API-01 (PQ-57); gửi cùng lượt với #7c | [CẦN ĐIỀN] | [CẦN ĐIỀN] | #5 (D07), #7 | ⚪ Bản nháp tại [[sandbox/handoffs/handoffs-milestone-1/ho-m1-06-s1-29-edge-frontend-design/01-d07-edge-security-resilience-handoff\|HO-M1-06 §3]] |
+| 8 | D15 (S1-30) | Hải | 26/11 21:00 | #4 (D05 §3, §12), #4c (D06 §5–6), #5 (D07 §4, §9, §12; D09 §11), #3; D08 xem bảng dưới; chốt PQ-50 (backup, biến devops, `lc_ctype`) | ⚪ |
+| 9 | D08, D10, D11, D14 (S1-27) | Minh | 26/11 22:00 | #4, #4c, #5 (D07, §6.7); D11 xem bảng dưới | ⚪ |
 | 10 | Review data model S1-17 → S1-19, gồm PQ-43 và phần D05 thêm (PQ-46) | Bách, Minh, Hải | 27/11 22:00 | D04, #4 | ⚪ |
 | 11 | D18 (S1-31) | Hải | 27/11 21:00 | D04, #4 (D05 §12), #4c, #6 | ⚪ |
-| 12 | D17 (S1-28) | Minh | 27/11 22:00 | D05 §9, §11; D06 rationale §3; D13, D14, D15; D16 bổ sung sau | ⚪ |
-| 13 | ERD v03 (PQ-38, gồm PQ-46) | Bách | Ngay sau #10 | #3, #4b, #10; rà PQ-54 với PQ-38/46 | ⚪ |
+| 12 | D17 (S1-28) | Minh | 27/11 22:00 | D05 §9, §11; D06 rationale §3; D07 §9, §13 và rationale 07 §4, §5; D09 §12 và rationale FE 02 §4, §5; D13, D14, D15; D16 bổ sung sau | ⚪ |
+| 13 | ERD v03 (PQ-38, gồm PQ-46) | Bách | Ngay sau #10 | #3, #4b, #10; rà PQ-54 (gồm index `refresh_token (revoked_at)` của D07) với PQ-38/46 | ⚪ |
 | 13b | SDD phần lưu trữ D05 (PQ-49) | [CẦN ĐIỀN] | Trước 01/12 | #4b | ⚪ |
 | 14 | S1-22 traceability | Minh | 28/11 | Ma trận D01 được cập nhật theo PR (PQ-30) | ⚪ |
 | 15 | D16 / S2-04 squad data model, đổi tên stub (PQ-40) | Bách + CP | 01/12 | #13, CP gửi tên bảng (28/11) | ⚪ |
@@ -250,6 +255,8 @@ Hạn lấy từ [[meeting-minutes/sprint-1-22-11-2026/02-2026-11-24-daily-stand
 | D11 (26/11) | D18 | D18 hạn 27/11 | Dùng [[design-rationales/integration-design-rationales/02-pms-shared-design-rationale\|PMS Shared Design Rationale]], rà lại sau D18 |
 | D17 (27/11) | D16 | D16 hạn 01/12 | Viết theo D14, D15 trước, bổ sung ví dụ từ D16 sau |
 | D07, D12 (25/11), D08, D10, D11, D14, D15 (26/11), D18 (27/11) | D05 được duyệt (#4b) | D05 chưa merge, giao thức chưa duyệt | Dùng phần ✅ ở §6.4 như đã chốt; phần 📝 ghi nhãn **đề xuất D05 (PQ-48)**, rà lại khi #4b xong |
+| D09, D12, D13 (25/11), D08, D10, D11, D14, D15 (26/11), D17 (27/11) | D07 được duyệt (#5b) | D07 chưa merge, E3 → E13 chưa duyệt | Dùng E1, E2 như đã chốt; phần khác ghi nhãn **đề xuất D07 (PQ-56)**, rà lại khi #5b xong |
+| D12, D13 (25/11), D14, D15 (26/11), D17 (27/11) | D09 được duyệt (#5c) | D09 chưa merge, F1 → F10 chưa duyệt | Dùng tên container và quy tắc phụ thuộc của D09 kèm nhãn **đề xuất D09 (PQ-58)**, rà lại khi #5c xong |
 
 ### 6.4. Dùng D05 cho các việc sau
 
@@ -302,6 +309,62 @@ Hạn lấy từ [[meeting-minutes/sprint-1-22-11-2026/02-2026-11-24-daily-stand
 
 **Khi #4d và #7c có kết quả:** ghi nguồn chốt vào sổ PQ, cập nhật rationale/catalog và các design đã dùng rồi đổi trạng thái ở §1, §6.3 và status-tracking. Handoff [[sandbox/handoffs/handoffs-milestone-1/ho-m1-05-d06-messaging-integration/00-index\|HO-M1-05]] giữ bản nháp câu hỏi cho CP và thứ tự downstream.
 
+### 6.7. Dùng D07 cho các việc sau
+
+> [!note] Số mục
+> §6.6 dành cho thứ tự S1-27 trên nhánh `feature/minh/d08-d10`. Khi merge giữ cả §6.6 của nhánh đó và §6.7, §6.8 ở đây.
+
+**D07 là nguồn chuẩn về Gateway, Discovery, rate limit, token, circuit breaker và failover cấp service.** Con số, mã lỗi, ACL chỉ sửa ở [[technical-documents/sdd/01-edge-security-resilience|SDD Edge]]; lý do ở [[design-rationales/architecture-design-rationales/07-edge-security-resilience-rationale|Rationale 07]]; hành vi khi hỏng ở [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d07-edge-security-resilience/01-edge-security-resilience-walkthrough|Walkthrough]]. Đổi một điểm thì sửa cả ba cùng sổ PQ. Lưu trữ theo D05 (§6.4), giao thức Kafka theo D06 (§6.5); contract đã xác nhận thắng mọi đề xuất.
+
+| Phần | Trạng thái | Cách dùng |
+|---|---|---|
+| E1: Token Revocation Store lỗi thì từ chối, trả `503` | ✅ Tran Dinh Hai 2026-11-25 | Dùng thẳng, không mở lại |
+| E2: access JWE 15 phút trong bộ nhớ, refresh 7 ngày ở cookie HttpOnly; cùng domain gốc, có CORS | ✅ Tran Dinh Hai 2026-11-25 | Dùng thẳng, không mở lại |
+| E3 → E10, E12, E13 | 📝 Đề xuất (PQ-56) | Dùng kèm nhãn đề xuất |
+| E11: chia quota Kafka; mã `503` của PP-API-01 | 🤝 Chờ CP (PQ-53, PQ-57) | Không ghi thành contract |
+| Ngưỡng, timeout, quota (trừ 15 phút, 7 ngày và ngưỡng có trong contract) | 📝 Ước tính chưa đo | Làm mặc định, đo ở GĐ2 |
+| Số instance, số Redis, số PostgreSQL | Không đổi so với D03, D05 | Không thêm Redis cho rate limit |
+| [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d07-edge-security-resilience/02-edge-security-view.excalidraw\|Edge Security View]] | Bản làm việc | Đầu vào của D08; **không nộp** thành container diagram thứ hai (ARCH-D01) |
+
+| Design | Đọc | Phải làm |
+|---|---|---|
+| D08 | D07 §2, §12 và Edge Security View | Gateway x 1, `Discovery Service` x 2, mũi tên Gateway → Token Revocation Store **chỉ đọc**; Search, Event không có route REST |
+| D09 | D07 §6, SDD §6, §9 | Nơi giữ token, refresh một tab, xử lý từng mã lỗi, CORS |
+| D10, D11 | D07 §4.3, §7.2, §8 | Readiness không gồm DB, timeout SQL 1 s, thao tác ghi lặp lại an toàn |
+| D12, D13 | D07 §8, SDD §9 | `504 OUTCOME_UNKNOWN` thì đọc lại trạng thái, không tự gửi lại |
+| D14 | D07 §6 → §8 | Vẽ chính thức login, logout, refresh, hai cơ chế failover (Mermaid trong D07 là nháp) |
+| D15 | D07 §4, §9, §12; SDD §7, §10 | TLS nội bộ, domain cho cookie, PLAN-M2-01 PQ-118 theo (a), tắt self-preservation |
+| D17 | D07 §9, §13; Rationale 07 §4, §5 | Trade-off và câu vấn đáp |
+| ERD v03 | PQ-56, PQ-54 | Chỉ thêm index `refresh_token (revoked_at)`, không thêm cột |
+
+**Khi D05, D06, D07 chưa merge vào `main`:** nhánh `feature/hai/d07-S1-29` nối từ `origin/feature/minh/d06-S1-26` (`c5194b5`). Thứ tự merge: D05 → D06 → D07. D06 đổi thì rà lại D07 §8, §10. Nhánh đã push thì lấy `main` mới bằng **merge**, không rebase (giống §6.4).
+
+**Khi #5b, #7d xong:** chuyển PQ-56, PQ-57 sang Đã chốt, đổi Rationale 07 và SDD Edge `proposed` → `approved`, bỏ nhãn đề xuất ở design đã dùng, cập nhật §1, dòng #5, #5b, #7d và status-tracking.
+
+### 6.8. Dùng D09 cho các việc sau
+
+**D09 là nguồn chuẩn về kiến trúc frontend.** Sơ đồ chính thức là [[technical-documents/c4/03-container-frontend|Frontend Container]] (**duy nhất**, ARCH-D01; không vẽ bản thứ hai). Lý do ở [[design-rationales/frontend-design-rationales/02-frontend-architecture-rationale|Rationale FE 02]], cách dùng ở [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d09-frontend-container/01-frontend-architecture-walkthrough|Walkthrough]]. Mã lỗi và token theo [[technical-documents/sdd/01-edge-security-resilience|SDD Edge]] (§6.7), không chép lại số.
+
+| Phần | Trạng thái | Cách dùng |
+|---|---|---|
+| Nơi giữ token | ✅ D07 E2 | Dùng thẳng |
+| Tên 14 container và nhóm Business Components | 📝 F1, F2 (PQ-58) | D12, D13, D14 dùng **đúng tên này**; đổi tên thì sửa sơ đồ trước |
+| Headless không import service, State, gói nghiệp vụ; hai gói không import nhau | 📝 F8 | Giữ làm ràng buộc khi vẽ D12, D13 |
+| Vite, React, TypeScript, React Router, Redux Toolkit, Axios | 📝 F3 | Ghi trên sơ đồ kèm nhãn đề xuất |
+| Polling 15 s, khóa refresh giữa các tab, URL lúc chạy | 📝 F5, F9, F10 | Làm mặc định; đo, thử ở M2 |
+
+| Design | Đọc | Phải làm |
+|---|---|---|
+| D12 | D09 §3 → §5, §8 | Phóng to **Booking Components**; UI không gọi service |
+| D13 | D09 §5 | Phóng to **Headless Components**, trọng tâm `useHeadlessTable`; là headless **của** D12 (ARCH-D03) |
+| D14 | D09 §7, §9 | Luồng bắt đầu từ Page; mở trang, refresh, duyệt booking |
+| D15 | D09 §11, C4 note §5.2 | nginx x 1 ở Máy 3, `PP_API_BASE_URL`, CSP |
+| D16 | D09 §11 | Frontend không có data model riêng |
+| D17 | D09 §12; Rationale FE 02 §4, §5 | Trade-off và câu vấn đáp |
+| S2-10 | C4 note §6 | Đối chiếu tên với D08, D12, D13 rồi lên v2 |
+
+**Khi #5c xong:** chuyển PQ-58 sang Đã chốt, đổi Rationale FE 02 `proposed` → `approved`, bỏ nhãn "pending team review" trên sơ đồ, cập nhật §1, dòng #5, #5c và status-tracking.
+
 Xong một dòng: cập nhật sổ PQ và status-tracking trước, rồi đổi trạng thái ở bảng §6.3. Dòng mới thêm vào đúng vị trí phụ thuộc; chèn giữa thì dùng hậu tố `b`, `c` để không đổi số các dòng khác.
 
 ## 🔗 Liên kết kiến thức
@@ -311,6 +374,8 @@ Xong một dòng: cập nhật sổ PQ và status-tracking trước, rồi đổ
 - [[technical-documents/devops/00-index|DevOps Documentation]]
 - [[sandbox/planning/plan-milestone-2/plan-m2-01-deployment-research/00-index|PLAN-M2-01 Deployment Research]]
 - [[c4-rules/00-index|C4 Rules]]
+- [[design-rationales/architecture-design-rationales/07-edge-security-resilience-rationale|Edge, Security & Resilience Rationale (D07)]]
+- [[design-rationales/frontend-design-rationales/02-frontend-architecture-rationale|Frontend Architecture Rationale (D09)]]
 - [[communications-chanel/00-index|Communications Channel]]
 - [[assignment-requirements/clarifications/00-index|Clarifications]]
 - [[assignment-requirements/forum-qna/00-index|Forum Q&A]]

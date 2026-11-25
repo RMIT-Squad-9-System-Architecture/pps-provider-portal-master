@@ -8,7 +8,7 @@ created: 2026-11-24
 # 🗃️ Đã chốt - lịch sử
 
 > [!abstract] Tóm tắt
-> Lịch sử lưu 66 mục đã chốt tính đến 2026-11-25, kèm nguồn. Cột "Mã gốc" dùng để tra từ tài liệu cũ. D06 ghi sáu quyết định phỏng vấn Q0–Q5 tại đây. Các đề xuất cần quyết định của team hoặc partner tiếp tục theo dõi trong sổ mở.
+> Lịch sử lưu 68 mục đã chốt tính đến 2026-11-25, kèm nguồn. Cột "Mã gốc" dùng để tra từ tài liệu cũ. D06 ghi sáu quyết định phỏng vấn Q0–Q5 tại đây. Các đề xuất cần quyết định của team hoặc partner tiếp tục theo dõi trong sổ mở.
 
 **Điều hướng:** ⬆ [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/00-index|Pending Questions]] · ← Prev [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/03-cp-team|Team CP]] · Next → [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/05-d04-decision-analysis|Phân tích D04]]
 
@@ -82,6 +82,8 @@ created: 2026-11-24
 | D06 Q3 | Phương án credential PP | Đưa đề xuất một SASL/SCRAM principal mỗi service vào PR #3, chuẩn bị cấu hình lùi dùng principal PP chung. Cấp quyền và quota do CP xác nhận ở PQ-53 | Tran Nhat Minh, phỏng vấn 2026-11-25 |
 | D06 Q4 | Phân loại lỗi | Event gặp lỗi hạ tầng tiếp tục thử lại với backoff và pause partition bị ảnh hưởng. Request trả `ERROR` retryable khi gửi được. Message hỏng vào DLT ngay, lỗi không rõ thử ba lần, thiếu cha ghi `parked_event`. Chi tiết ack/offset và replay thuộc PQ-52 | Tran Nhat Minh, phỏng vấn 2026-11-25 |
 | D06 Q5 | Dựng lại bản sao đọc | Topic state compact và replay từ đầu khi nguồn/log còn lành. Thiết kế generation, fencing và cắt chuyển khi mất log hoặc rollback nguồn thuộc PQ-52/D15 | Tran Nhat Minh, phỏng vấn 2026-11-25 |
+| D07 Q1 · E1 · D03 R7 | Token Revocation Store lỗi thì xử lý request có JWE thế nào | **Fail-closed, trả `503`**, vì không kiểm được thu hồi thì không hứa được PP-LOGIN-M03. Đã loại: fail-open tới khi hết hạn, đọc cho qua / ghi chặn ([[design-rationales/architecture-design-rationales/07-edge-security-resilience-rationale\|Rationale 07]]) | Tran Dinh Hai 2026-11-25 |
+| D07 Q2 · E2 | Thời hạn và nơi giữ token trên FE | **Access JWE 15 phút trong bộ nhớ, refresh 7 ngày trong cookie HttpOnly**, vì XSS không đọc được refresh token; FE và Gateway cùng domain gốc, có CORS. Đã loại: cả hai ở `localStorage`, cả hai ở cookie ([[design-rationales/architecture-design-rationales/07-edge-security-resilience-rationale\|Rationale 07]]) | Tran Dinh Hai 2026-11-25 |
 
 ## 🔗 Liên kết kiến thức
 - [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d06-messaging-integration/01-messaging-integration-walkthrough|D06 Messaging & Integration]]

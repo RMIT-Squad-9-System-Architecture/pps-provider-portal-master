@@ -20,6 +20,12 @@ Chưa có note walkthrough nào; thêm note khi bắt đầu walkthrough D13.
 | # | Note | Nội dung |
 |---|---|---|
 
+## 📥 Đầu vào đã chốt
+
+| PQ / nguồn | Nội dung | Trạng thái |
+|---|---|---|
+| D09 | Phóng to **Headless Components**, trọng tâm `useHeadlessTable`; không service, không nghiệp vụ ([[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d09-frontend-container/01-frontend-architecture-walkthrough#5. Headless cho FE-U01, FE-U02\|D09]]) | 📝 Đề xuất, chờ PQ-58 |
+
 ## 🔗 Liên kết kiến thức
 - [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/01-overview|PLAN-M1-02 Overview]]
 - [[assignment-requirements/vi/01-common-requirements-vi|Common Requirements (VI)]]

@@ -8,7 +8,7 @@ created: 2026-11-24
 # 🟦 Team PP (việc chờ xác nhận)
 
 > [!abstract] Tóm tắt
-> Team PP còn **3 câu mở và 8 việc chờ**. D06 thêm PQ-52 cho giao thức nội bộ, PQ-54 cho bàn giao ERD và PQ-55 cho đối soát với PMS. Quyết định phỏng vấn Q0–Q5 nằm trong [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/04-closed-history|Đã chốt]].
+> Team PP còn **3 câu mở và 10 việc chờ**. D07 thêm PQ-56 (duyệt đề xuất edge, security, resilience), D09 thêm PQ-58 (duyệt kiến trúc frontend). D06 thêm PQ-52 cho giao thức nội bộ, PQ-54 cho bàn giao ERD và PQ-55 cho đối soát với PMS. Quyết định phỏng vấn Q0–Q5 nằm trong [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/04-closed-history|Đã chốt]].
 
 **Điều hướng:** ⬆ [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/00-index|Pending Questions]] · ← Prev [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/01-lecturer-questions|Hỏi thầy]] · Next → [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/03-cp-team|Team CP]]
 
@@ -27,6 +27,8 @@ created: 2026-11-24
 | PQ-52 | Team PP duyệt các đề xuất giao thức nội bộ D06 và quyền phục hồi dữ liệu | Xem §3. Kết hợp rà giao thức lưu trữ D05 ở PQ-48 và kế hoạch backup D15 ở PQ-50 | Review D06 / D15 |
 | PQ-54 | Chuyển các đề xuất mô hình dữ liệu D06 cho Bách rà | Xem §4. Gộp với PQ-38 và PQ-46 trong lần cập nhật ERD v03 sau review | Trước khi sinh ERD v03 |
 | PQ-55 | D18/S1-16 đưa giao thức đối soát booking commit muộn ra bàn với CP và Squad 10 | Xem §5. Dùng lại PQ-32/33/41/42 cho kênh, dữ liệu, thanh toán và phối hợp PMS | D18 / S1-16 |
+| PQ-56 | Team **duyệt đề xuất D07** E3 → E10, E12, E13 của [[design-rationales/architecture-design-rationales/07-edge-security-resilience-rationale\|Rationale 07]] | Xem §6. Không duyệt điểm nào thì sửa D07 và SDD Edge cùng đợt; E1, E2 đã chốt không bị ảnh hưởng. Reviewer: Luong Chi Bach | Cùng review S1-29 |
+| PQ-58 | Team **duyệt đề xuất D09** F1 → F10 của [[design-rationales/frontend-design-rationales/02-frontend-architecture-rationale\|Rationale FE 02]] và sơ đồ [[technical-documents/c4/03-container-frontend\|Frontend Container v1]] | Xem §7. Không duyệt điểm nào thì sửa D09, sơ đồ và D12, D13 cùng đợt. Reviewer: Luong Chi Bach | Cùng review S1-29, S1-21 (28/11) |
 
 ## 2. Owner đề xuất (PQ-16, chờ xác nhận)
 
@@ -64,6 +66,29 @@ Rà thêm mốc publisher/outbox per-key, version marker cho key rời shard, co
 Khi create đã commit gần deadline nhưng PMS hết resend hoặc restart trước khi nhận phản hồi, D18/S1-16 cần CP và Squad 10 xác nhận trạng thái hiển thị khi chưa biết kết quả, định danh và đường tra cứu hoặc đối soát outcome, quy tắc nhận response muộn, cùng bên chịu trách nhiệm hủy/nhả giữ chỗ và xử lý thanh toán. Chốt tuổi attempt, dung sai lệch đồng hồ và phần deadline truyền tiếp nếu hợp đồng đối tác hỗ trợ. Giữ mở khi chưa có đồng thuận.
 
 Tái dùng PQ-32 cho tên topic, correlation và lịch resend; PQ-33 cho cấu trúc/trường dữ liệu và rating; PQ-41 cho chiều thu tiền của CP; PQ-42 cho kênh gửi đề xuất. Ba cặp request/response nội bộ đã chốt ở D06 Q2, còn semantics bên ngoài do D18/S1-16 thống nhất.
+
+## 6. PQ-56 - Đề xuất D07
+
+| Điểm | Cần team trả lời |
+|---|---|
+| E3 | Đồng ý JWE bọc một JWT đã ký? Phương án nhẹ hơn: JWE đối xứng không chữ ký, chấp nhận mọi service giữ khóa đều tạo được token |
+| E4, E5 | Đồng ý `revoked:sid`, `revoked:ready`, job ghi lại 10 s, khoảng 10 s khi refresh? |
+| E6, E8 | Đồng ý đếm rate limit trong bộ nhớ và chỉ gửi lại khi chưa kết nối được? |
+| E7, E10 | Đồng ý tự viết breaker theo instance và readiness không gồm DB? |
+| E9, E12, E13 | Đồng ý credential Eureka theo service, tắt self-preservation, secret Gateway, khóa không đá phiên? |
+| Con số | Ngưỡng, timeout trong [[technical-documents/sdd/01-edge-security-resilience\|SDD Edge]] dùng làm mặc định tới khi đo ở GĐ2? |
+| ERD | Thêm index `refresh_token (revoked_at)`, không thêm cột (gộp PQ-54) |
+
+## 7. PQ-58 - Đề xuất D09
+
+| Điểm | Cần team trả lời |
+|---|---|
+| F1 | Đồng ý vẽ mỗi nhóm module React là một container theo W3? Nếu không: một hộp SPA, chi tiết chuyển hết sang component diagram |
+| F2, F7, F8 | Đồng ý gói theo tính năng, bốn headless, headless không biết service? |
+| F3 | Đồng ý Vite, React, TypeScript, React Router, Redux Toolkit, Axios? |
+| F4, F5, F6 | Đồng ý state tối thiểu, khóa refresh giữa các tab, `HttpUtil` chỉ tự thử lại `GET`? |
+| F9 | Đồng ý polling 15 s, không socket? |
+| F10 | Đồng ý URL backend đọc lúc khởi động? |
 
 ## 🔗 Liên kết kiến thức
 - [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d06-messaging-integration/01-messaging-integration-walkthrough|D06 Messaging & Integration]]
