@@ -27,7 +27,7 @@ created: 2026-11-24
 
 Search DB: PostgreSQL full-text search. Read model (CQRS) fed by Kafka events; shards vn, th by country of the branch + global directory.
 
-**Sửa 2026-11-25 (D05):** `search_vn`, `search_th`, `search_global` là **ba instance** PostgreSQL (PQ-44); thêm Elasticsearch 1 node (§5). Đề xuất thêm, vẽ ở ERD v03 (PQ-46): `name_normalized` ở `provider_search_doc` và `room_search_doc` (index `gin_trgm_ops` cho `ALL`), `doc_version BIGINT` ở `room_search_doc` (đồng bộ Elasticsearch), bảng global `room_directory_replica` (`room_id` → `shard_id`, cùng mẫu với Booking) cho PP-API-05.
+**Sửa 2026-11-25 (D05):** `search_vn`, `search_th`, `search_global` là **ba instance** PostgreSQL (PQ-44); thêm Elasticsearch 1 node (§5). Đề xuất thêm, vẽ ở ERD v03 (PQ-46): `name_normalized` ở `provider_search_doc` và `room_search_doc` (index `gin_trgm_ops` cho `ALL` và cho term tiếng Thái của B1; giữ chữ Thái, D05 §7.1), `doc_version BIGINT` ở `room_search_doc` (đồng bộ Elasticsearch), bảng global `room_directory_replica` (`room_id` → `shard_id`, cùng mẫu với Booking) cho PP-API-05.
 
 | # | Bảng | Vị trí | Vai trò | Requirement chính | State machine |
 |---|---|---|---|---|---|
@@ -97,13 +97,13 @@ flowchart TB
 | Khóa | Cột | Kiểu | Mục đích | Requirement / ghi chú |
 |---|---|---|---|---|
 | PK,RF | `provider_id` | `UUID` | Provider của document | `RF` tới Account |
-| - | `display_name` | `VARCHAR(150)` | Tên hiển thị; tìm "tên chứa từ khóa, không phân biệt hoa thường" | PP-SEARCH-S01 |
+| - | `display_name` | `VARCHAR(150)` | Tên hiển thị, chữ Latin hoặc Thái (PQ-51); tìm "tên chứa từ khóa, không phân biệt hoa thường" | PP-SEARCH-S01 |
 | - | `provider_category` | `ENUM(RESORT, HOTEL, MOTEL_HOSTEL, HOMESTAY)` | Loại provider để lọc | PP-SEARCH-S01, A06 |
 | - | `logo_object_key` | `VARCHAR(255) NULL` | Key logo R2 để trả icon | PP-SEARCH-S02 |
 | - | `description` | `VARCHAR(2000) NULL` | Mô tả, chỉ để trả về. **Không** đưa vào FTS vì không thuộc trường tìm của PP-API-02 (đề xuất D05 §7.4, sửa so với ERD v0.2) | PP-SEARCH-S02 |
 | - | `public_website` | `VARCHAR(255) NULL` | Website công khai trả trong chi tiết | PP-SEARCH-S02 |
 | - | `public_phone_e164` | `VARCHAR(16) NULL` | Phone công khai trả trong chi tiết | PP-SEARCH-S02 |
-| - | `search_vector` | `TSVECTOR` | Vector Full Text Search của PostgreSQL (tên, loại; trên `fts_text` - D05 §7.1), có GIN index. Đường chính của `ANY` là Elasticsearch; cột này phục vụ **B1** khi Elasticsearch lỗi và cho cùng điểm (D05 §7.4) | PP-SEARCH-M01 🎁 |
+| - | `search_vector` | `TSVECTOR` | Vector Full Text Search của PostgreSQL (tên, loại; trên `fts_text` nên chỉ phần Latin, chữ Thái khớp chuỗi con trên `name_normalized` - D05 §7.1), có GIN index. Đường chính của `ANY` là Elasticsearch; cột này phục vụ **B1** khi Elasticsearch lỗi và cho cùng điểm (D05 §7.4) | PP-SEARCH-M01 🎁 |
 | - | `source_version` | `BIGINT` | Version của event nguồn; event đến trễ có version nhỏ hơn thì bỏ qua | Mẫu local replica |
 | - | `updated_at` | `TIMESTAMPTZ` | Thời điểm cập nhật document | - |
 
@@ -173,7 +173,7 @@ flowchart TB
 |---|---|---|---|---|
 | PK,RF | `room_id` | `UUID` | Phòng | `RF` tới Catalogue |
 | FK | `branch_id` | `UUID` | Branch chứa phòng | FK |
-| - | `name` | `VARCHAR(120)` | Tên phòng | PP-SEARCH-S03 |
+| - | `name` | `VARCHAR(120)` | Tên phòng, chữ Latin hoặc Thái (PQ-51) | PP-SEARCH-S03 |
 | - | `room_type` | `ENUM(BUNK_BED, SINGLE_TWIN_BED, DOUBLE_BED)` | Loại phòng để lọc và đưa vào FTS ("Single Bed") | PP-SEARCH-M01 🎁 |
 | - | `amenities` | `ENUM(FREE_WIFI, PRIVATE_BATHROOM, AIR_CONDITIONING, DISABLED_FACILITIES, KITCHEN, WASHING_MACHINE, PETS_ALLOWED)[]` | Mảng tiện nghi; lọc theo ngữ nghĩa **OR** bằng toán tử giao mảng `&&` | PP-SEARCH-S01, M01 🎁 |
 | - | `max_guests` | `SMALLINT` | Số khách tối đa mỗi phòng | - |
@@ -182,7 +182,7 @@ flowchart TB
 | - | `premium_discount` | `JSONB NULL` | Gói giảm giá đang áp cho khách Premium (tên, phần trăm) để CP hiển thị; `NULL` = không có | PP-DISCOUNT-S01 |
 | - | `cover_thumbnail_key` | `VARCHAR(255) NULL` | Key thumbnail ảnh bìa cho danh sách | PP-SEARCH-S03 |
 | - | `image_object_keys` | `VARCHAR(255)[]` | Mảng key ảnh cho trang chi tiết | PP-SEARCH-S03 |
-| - | `search_vector` | `TSVECTOR` | Vector FTS của tên, loại phòng, tiện nghi; đường lùi B1 (D05 §7.4) | PP-SEARCH-M01 🎁 |
+| - | `search_vector` | `TSVECTOR` | Vector FTS của tên (phần Latin), loại phòng, tiện nghi; đường lùi B1 (D05 §7.4) | PP-SEARCH-M01 🎁 |
 | - | `source_version` | `BIGINT` | Version event nguồn | - |
 
 ### 3.6. room_night_availability

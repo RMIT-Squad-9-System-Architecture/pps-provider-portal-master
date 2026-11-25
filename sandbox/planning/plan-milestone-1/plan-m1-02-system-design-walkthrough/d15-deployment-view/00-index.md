@@ -27,6 +27,7 @@ Chưa có note walkthrough nào; thêm note khi bắt đầu walkthrough D15.
 | PQ | Nội dung | Trạng thái |
 |---|---|---|
 | PQ-22, PQ-27 (sửa ở PQ-44), PLAN-M2-01 PQ-119 | **15 PostgreSQL + 4 Redis + 1 Elasticsearch ở Máy 6**, không standby, backup ngoài Máy 6 ([[design-rationales/architecture-design-rationales/04-physical-shard-and-booking-standby-rationale\|Rationale 04]], [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d05-data-storage-strategy/01-data-storage-strategy-walkthrough#3. Bố trí vật lý và dung lượng\|D05 §3]], việc của D15 ở D05 §12) | ✅ Chốt 2026-11-25 |
+| PQ-51 | PostgreSQL encoding `UTF8`, chọn `lc_ctype` để `pg_trgm` sinh được trigram chữ Thái ([[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d05-data-storage-strategy/01-data-storage-strategy-walkthrough#7. Tìm kiếm\|D05 §7.2]]) | ✅ Tên có chữ Thái chốt 2026-11-25 · 📝 `lc_ctype` chốt ở PQ-50, đo ở GĐ2 |
 | PQ-31 | Squad 9 host Máy 5 ([[design-rationales/integration-design-rationales/02-pms-shared-design-rationale\|Rationale PM1]]) | 🟡 PP đề xuất, chờ CP + Squad 10 |
 
 > [!note] Đã thống nhất 2026-11-25

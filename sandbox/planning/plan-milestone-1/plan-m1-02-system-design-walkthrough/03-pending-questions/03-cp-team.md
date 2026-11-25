@@ -19,7 +19,7 @@ created: 2026-11-24
 | PQ-09 | Xử lý PR #3 của API contract thế nào? | **Yêu cầu CP sửa 3 chỗ rồi mới merge**; câu về rating hỏi riêng, không chặn merge | Hải đăng comment (26/11) → CP sửa và merge | ✅ PP chốt · ⏳ chờ CP |
 | PQ-40 | Tên bảng thật của CP để thay bảng stub trong ERD của PP? | **Giữ tên stub hiện tại, đổi một lần** khi ghép data model cả squad | CP gửi tên bảng (T02, T09, T15, hạn 28/11) | ✅ PP chốt · ⏳ chờ CP |
 | PQ-41 | Khách của CP đặt phòng Squad 10 qua PMS thì ai thu tiền? | **Đề xuất CP thu và hoàn tiền** | CP chốt trong kế hoạch PMS (T64, 26/11) | ✅ PP đề xuất · ⏳ chờ CP |
-| PQ-47 | CP đồng ý ba điểm của D05 chạm tới contract? | **Đề xuất**, xem §2 | PP gửi qua PR #3, CP trả lời | 📝 PP đề xuất · ⏳ chờ gửi |
+| PQ-47 | CP đồng ý ba điểm của D05 chạm tới contract (một điểm chỉ báo)? | **Đề xuất**, xem §2 | PP gửi qua PR #3, CP trả lời | 📝 PP đề xuất · ⏳ chờ gửi |
 
 PQ-11 (CP chọn SSO provider nào) đã đóng: hai portal dùng OAuth client riêng nên CP chọn gì cũng không ảnh hưởng PP ([[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/04-closed-history|Đã chốt]]).
 
@@ -66,11 +66,11 @@ Comment soạn sẵn: [[sandbox/handoffs/handoffs-milestone-1/ho-m1-01-api-contr
 
 | Điểm | Đề xuất của PP | Nếu CP không đồng ý |
 |---|---|---|
-| Tên chữ Latin | Tên provider, branch, phòng nhập bằng chữ Latin ở cả hai nước; tìm không phân biệt dấu | Bỏ kiểm ở FE / BE, tìm kiếm tiếng Thái chỉ khớp nguyên chuỗi |
+| Tên có chữ Thái (**báo**, PQ-51) | Tên provider, branch, phòng là chữ Latin hoặc chữ Thái; `q` nhận cả hai, không phân biệt dấu tiếng Việt. Contract không giới hạn bộ chữ nên **không sửa schema**; CP cần gửi `q` dạng UTF-8 (REST thì percent-encode) và font hiển thị được chữ Thái | CP chưa có font Thái: kết quả và điểm không đổi, chỉ lỗi hiển thị; PP gợi ý provider ghi thêm tên Latin |
 | Lỗi thử lại được | Quote với `roomId` lạ: `ROOM_NOT_FOUND` như contract (phòng vừa tạo có thể 404 vài giây). Tạo booking mà directory chưa kịp, hoặc một shard lỗi: `ERROR` với `retryable = true`, PP đề xuất **dùng mã đã có** `BOOKING_UNAVAILABLE`, `SEARCH_UNAVAILABLE`; bảng lỗi của **quote** chưa có `BOOKING_UNAVAILABLE`, xin thêm | Thêm mã mới qua PR #3 |
 | `matchScore` | Đếm mỗi **term** và mỗi **giá trị** lọc khớp là một điểm (contract ghi "matched terms and filters") | Đếm theo bộ lọc thay vì theo giá trị, chỉ sửa bitmask |
 
-Nguồn: [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d05-data-storage-strategy/01-data-storage-strategy-walkthrough|D05 Walkthrough]] §4.2, §7.1, §7.3. Ảnh hưởng: S1-15, D06.
+Nguồn: [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d05-data-storage-strategy/01-data-storage-strategy-walkthrough|D05 Walkthrough]] §4.2, §7.1, §7.3. Ảnh hưởng: S1-15, D06, S1-25 (font).
 
 ## 🔗 Liên kết kiến thức
 - [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/06-cp-alignment-2026-11-24|CP Alignment 2026-11-24]]

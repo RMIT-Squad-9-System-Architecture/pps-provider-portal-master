@@ -131,7 +131,7 @@ flowchart TB
 | Khóa | Cột | Kiểu | Mục đích | Requirement / ghi chú |
 |---|---|---|---|---|
 | PK,FK | `provider_id` | `UUID` | Vừa là khóa chính vừa là FK tới `provider_account` → mỗi tài khoản đúng một hồ sơ | Quan hệ 1 - 1 |
-| - | `display_name` | `VARCHAR(150)` | Tên hiển thị cho khách (có thể khác `company_name` pháp lý) | PP-PROFILE-S01, PP-SEARCH-S01 (tìm theo tên chứa từ khóa) |
+| - | `display_name` | `VARCHAR(150)` | Tên hiển thị cho khách (có thể khác `company_name` pháp lý); chữ Latin hoặc Thái, kiểm ở FE và BE (D05 §7.1, PQ-51) | PP-PROFILE-S01, PP-SEARCH-S01 (tìm theo tên chứa từ khóa) |
 | - | `provider_category` | `ENUM(RESORT, HOTEL, MOTEL_HOSTEL, HOMESTAY)` | Loại provider: Resort, Hotel, Motel/Hostel, Homestay. Là trục phân loại **của provider**, tách khỏi `room_type` của phòng | PP-ROOM-S06, PP-SEARCH-S01, A06 |
 | - | `description` | `VARCHAR(2000) NULL` | Mô tả giới thiệu provider | PP-PROFILE-S01, PP-SEARCH-S02 |
 | - | `public_website` | `VARCHAR(255) NULL` | Website công khai, tùy chọn | PP-PROFILE-S01 |

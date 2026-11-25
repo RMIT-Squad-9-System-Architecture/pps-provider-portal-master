@@ -7,7 +7,7 @@ created: 2026-11-25
 # 🗄️ Data Storage Strategy (D05) - Design Rationale
 
 > [!abstract] Tóm tắt
-> Ghi lý do của D05: 15 PostgreSQL tách theo shard và `global`, không hot standby, mọi kho ở Máy 6 (Q1, Q2, Q4, Q8 - **đã chốt 2026-11-25**, PS1 và PS2 ở rationale 04 sửa theo); Elasticsearch chỉ cho FTS `ANY` kèm đường lùi PostgreSQL (Q3, Q7); cache search theo phiên bản city (Q5). Các **giao thức ghi, đồng bộ và cache là đề xuất**, chờ team duyệt ở PQ-48.
+> Ghi lý do của D05: 15 PostgreSQL tách theo shard và `global`, không hot standby, mọi kho ở Máy 6 (Q1, Q2, Q4, Q8 - **đã chốt 2026-11-25**, PS1 và PS2 ở rationale 04 sửa theo); Elasticsearch chỉ cho FTS `ANY` kèm đường lùi PostgreSQL (Q7); tên nhận chữ Latin và chữ Thái (Q3, sửa 2026-11-25); cache search theo phiên bản city (Q5). Các **giao thức ghi, đồng bộ và cache là đề xuất**, chờ team duyệt ở PQ-48.
 
 **Điều hướng:** [[design-rationales/00-index|Design Rationales]] · [[design-rationales/architecture-design-rationales/00-index|Architecture Rationale Index]] · ← Prev [[design-rationales/architecture-design-rationales/05-deployment-hosting-rationale|Deployment Hosting]]
 
@@ -29,7 +29,7 @@ created: 2026-11-25
 |---|---|
 | Yêu cầu | BE-U03, BE-M07, BE-M08, PP-REG-U03, PP-LOGIN-U03, U04, M04, PP-PROFILE-U01, U02, PP-SEARCH-*, PP-BOOK-*, INT-U02, U03 |
 | Đầu vào | [[design-rationales/architecture-design-rationales/04-physical-shard-and-booking-standby-rationale\|Rationale 04]] (PQ-22, PQ-27), PQ-43, [[design-rationales/architecture-design-rationales/05-deployment-hosting-rationale\|Rationale 05]] (Máy 6), CL-01 |
-| Vấn đề | (1) Rationale 04 đặt DB ở Máy 1, 2 còn phương án A đặt ở Máy 6 (PQ-119). (2) `global` chung instance `vn` nên mất `vn` thì `th` không tạo mới được. (3) D03 R10 và ERD v0.2 giả định ghi directory **cùng transaction** với shard, không còn đúng. (4) `ALL` là tìm chuỗi con, `TSVECTOR` không phục vụ được. (5) Key cache là hash nên không xóa được theo city. (6) Search thiếu đường tra `roomId` → shard, Catalogue thiếu `branchId` → shard, Account thiếu đường tra cho SSO và refresh token |
+| Vấn đề | (1) Rationale 04 đặt DB ở Máy 1, 2 còn phương án A đặt ở Máy 6 (PQ-119). (2) `global` chung instance `vn` nên mất `vn` thì `th` không tạo mới được. (3) D03 R10 và ERD v0.2 giả định ghi directory **cùng transaction** với shard, không còn đúng. (4) `ALL` là tìm chuỗi con, `TSVECTOR` không phục vụ được. (5) Key cache là hash nên không xóa được theo city. (6) Search thiếu đường tra `roomId` → shard, Catalogue thiếu `branchId` → shard, Account thiếu đường tra cho SSO và refresh token. (7) Provider Thái cần ghi tên bằng chữ Thái, mà chữ Thái viết liền không có dấu cách |
 | Nguồn | Trao đổi từng câu với Tran Nhat Minh ngày 2026-11-25 (S1-26); plan qua hai lượt review kiến trúc |
 
 Chi tiết thiết kế: [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d05-data-storage-strategy/01-data-storage-strategy-walkthrough|D05 Walkthrough]].
@@ -40,7 +40,7 @@ Chi tiết thiết kế: [[sandbox/planning/plan-milestone-1/plan-m1-02-system-d
 |---|---|---|---|
 | Q1 | Shard `vn`, `th` là hai instance PostgreSQL | Một process chết chỉ mất một nước; chuyển máy bằng đổi connection string | ✅ (PQ-22) |
 | Q2 | `global` là instance riêng; tổng **15 PostgreSQL** | `vn` chết không kéo theo `th`; directory nhẹ, sao lưu riêng | ✅ PQ-44: Tran Nhat Minh đề xuất, Tran Dinh Hai xác nhận 2026-11-25 (Minh báo lại). Sửa PS1 |
-| Q3 | Giữ VN + TH; tên chữ Latin; PostgreSQL là Search DB và phục vụ `ALL` bằng `pg_trgm` | Một cách chuẩn hóa tên cho hai nước; không cần tách từ tiếng Thái | ✅ Tran Nhat Minh 2026-11-25; báo CP (PQ-47) |
+| Q3 | Giữ VN + TH; tên provider / branch / phòng bằng chữ **Latin hoặc Thái**; `q` tiếng Thái tách từ bằng **ICU4J trong Search Service**; PostgreSQL là Search DB và phục vụ `ALL` bằng `pg_trgm` | Provider Thái dùng được tên thật; `ALL` là chuỗi con nên không cần tách từ; tách ở Search Service nên ES và B1 cùng điểm, không cần plugin ES | ✅ Tran Nhat Minh 2026-11-25 (PQ-51), thay bản đầu (§2.1); báo CP (PQ-47) |
 | Q4 | **Không hot standby**; volume + WAL, tự khởi động lại, backup ngoài Máy 6 | Tránh promote thủ công và split-brain; PP-BOOK-U01 chỉ đòi dự phòng **service** | ✅ PQ-44 như Q2. Sửa PS2. **Là hạ mức so với PS2 bản đầu**, do người dùng quyết định (AGENTS §3b.3); không có ID Ultimo nào đòi standby DB |
 | Q5 | Cache search vô hiệu hóa bằng `ver:{cityCode}` | Key chứa hash nên không xóa từng trang được; chặn luôn race "ghi lại trang cũ" | ✅ Tran Nhat Minh 2026-11-25 |
 | Q6 | D05 = walkthrough + rationale + đồng bộ note; **SDD và ERD v03 làm sau** | Kịp hạn 21:00; ERD v03 chỉ sinh một lần (PQ-38) | ✅ Tran Nhat Minh 2026-11-25 |
@@ -48,6 +48,13 @@ Chi tiết thiết kế: [[sandbox/planning/plan-milestone-1/plan-m1-02-system-d
 | Q8 | Mọi DB, Redis, ES ở **Máy 6** | Hệ quả của Q2 + Q4 và phương án A; tắt Máy 1 / 2 không mất DB | ✅ PQ-119 phương án (d), như Q2 |
 
 **Ngoại lệ AGENTS §4.2:** `technical-documents/sdd/` **không** cập nhật cùng đợt theo Q6; theo dõi ở PQ-49.
+
+### 2.1. Lịch sử Q3
+
+| Bản | Nội dung nguyên văn | Trạng thái |
+|---|---|---|
+| Đầu (2026-11-25) | "Giữ VN + TH; tên chữ Latin; PostgreSQL là Search DB và phục vụ `ALL` bằng `pg_trgm`" - vì sao: "Một cách chuẩn hóa tên cho hai nước; không cần tách từ tiếng Thái" | ♻ Thay cùng ngày |
+| Hiện tại (2026-11-25) | Như dòng Q3 ở trên. Tran Nhat Minh nêu vì FTS đã có Elasticsearch; khi phân tích thấy ES chưa đủ (`ALL` và B1 vẫn ở PostgreSQL) nên chọn tách từ ở Search Service | ✅ |
 
 ## 3. Giao thức đề xuất
 
@@ -63,6 +70,7 @@ Chi tiết thiết kế: [[sandbox/planning/plan-milestone-1/plan-m1-02-system-d
 | G8 | `ANY` = hợp phòng ES và phòng khớp bộ lọc, `bit_or` theo provider, không cắt | §7.3 |
 | G9 | Cursor không gắn engine; `description` bỏ khỏi FTS ở cả hai engine | §7.4, §7.5 |
 | G10 | ES đồng bộ bằng đọc lại PostgreSQL + `external_gte`; tăng phiên bản hai lần | §7.6, §8.2 |
+| G11 | Luật ký tự chi tiết của tên; chuẩn hóa chỉ bỏ U+0300 → U+036F; ICU4J chỉ tách phần Thái của `q`, khớp chuỗi con trên `name_normalized` ở cả ES (`wildcard`) và B1 (`LIKE`); tối đa 50 term; sắp xếp tên theo `COLLATE "C"` | §7.1, §7.3, §7.4 |
 
 ## 4. Lựa chọn thay thế đã cân nhắc
 
@@ -79,7 +87,12 @@ Chi tiết thiết kế: [[sandbox/planning/plan-milestone-1/plan-m1-02-system-d
 | Cache | Chỉ TTL 60 s | Trái contract "evicts the cached pages of its city" |
 | Ghi hai nơi | Two-phase commit (`PREPARE TRANSACTION`) | Global hoặc shard treo thì giữ khóa vô hạn, cần transaction manager |
 | Ghi hai nơi | Shard trước, directory sau | Crash giữa chừng thì có booking không ai tìm được |
-| Quốc gia | VN + SG | Chỉ lợi phần tách từ; Q3 dùng tên Latin nên không cần |
+| Quốc gia | VN + SG | Chỉ lợi phần tách từ; ICU4J đã lo phần này |
+| Tên tiếng Thái | Chỉ cho chữ Latin (Q3 bản đầu) | Provider Thái phải phiên âm tên, khách Thái không tìm được bằng chữ Thái |
+| Tên tiếng Thái | Tokenizer `thai` có sẵn của ES | Dùng thuật toán của Java: thử JDK 21, `รีสอร์ท` bị cắt thành 3 mảnh; B1 không có bộ tách này nên lệch điểm, cursor (G9) hỏng. Ngoài ra thuật toán này cần module `jdk.localedata`, ICU4J mang sẵn từ điển |
+| Tên tiếng Thái | Plugin `analysis-icu` trong ES | Thêm plugin vào image ES; B1 vẫn không tách được từ Thái |
+| Tên tiếng Thái | ICU4J tách cả tên lẫn `q`, so từ bằng nhau | Thử 32 lượt chỉ ra 26; từ mượn trong tên bị cắt sai; nâng ICU4J phải dựng lại index |
+| Tên tiếng Thái | Bắt nhập thêm tên Latin ở cột riêng | Thêm cột và sửa contract; chỉ để FE gợi ý ghi cả hai trong một tên |
 
 ## 5. Trade-off và rủi ro
 
@@ -92,6 +105,9 @@ Chi tiết thiết kế: [[sandbox/planning/plan-milestone-1/plan-m1-02-system-d
 | Giao thức nhiều bước dễ sai | Từng điểm lỗi ghi ở D05 §5; test crash giữa các bước ở M2 |
 | Common Requirements chỉ liệt kê MySQL, MongoDB, PostgreSQL làm database | **Giả định của nhóm:** Elasticsearch là index dẫn xuất, không phải database của service; PostgreSQL vẫn là DB của Search. Không được chấp nhận thì B1 thành đường chính, gỡ ES khỏi D08, D15; không sửa contract |
 | ERD v03 nở phạm vi | PQ-46 báo Bách trước khi sinh lại hình |
+| Khớp chuỗi con tiếng Thái cho thêm kết quả gần đúng (`ตา` khớp trong từ dài hơn) | Bỏ mảnh vụn, sắp theo `matchScore`; chấp nhận vì `ALL` vốn cũng là chuỗi con |
+| Mẫu thử tách từ nhỏ (12 tên, nhóm tự soạn) | Đo lại bằng dữ liệu seed ở GĐ2; không đạt thì chỉ sửa `SearchTermParser` |
+| Tên Thái và phiên âm Latin không tìm chéo được | FE gợi ý ghi cả hai, ví dụ `Baan Suan (บ้านสวน)` |
 
 ## 6. Tác động tới quality attributes
 
@@ -102,15 +118,16 @@ Chi tiết thiết kế: [[sandbox/planning/plan-milestone-1/plan-m1-02-system-d
 | Availability | Cô lập process theo nước, có đường lùi ES / Redis; mất Máy 6 thì dừng |
 | Reliability | Bù trừ, reconciler, idempotent theo `orderId` và `correlationId` |
 | Security | Credential theo service, key cache băm PII, backup ở nơi private |
-| Maintainability | Một kiểu vận hành, đổi lại nhiều instance và đồng bộ ES |
+| Maintainability | Một kiểu vận hành, một bộ tách term cho hai engine; đổi lại nhiều instance, đồng bộ ES, thêm ICU4J |
+| Usability | Nhập và tìm được tên tiếng Thái; không tìm chéo chữ Thái với phiên âm |
 
 ## 7. Trạng thái phê duyệt
 
 | Hạng mục | Trạng thái |
 |---|---|
 | Q1, Q2, Q4, Q8 | ✅ 2026-11-25 (PQ-22, PQ-44, PQ-119) |
-| Q3, Q5, Q6, Q7 | ✅ Tran Nhat Minh 2026-11-25 |
-| G1 → G10 | 📝 Đề xuất, chờ team duyệt (PQ-48); reviewer PR: Luong Chi Bach |
+| Q3, Q5, Q6, Q7 | ✅ Tran Nhat Minh 2026-11-25 (Q3 sửa cùng ngày, PQ-51) |
+| G1 → G11 | 📝 Đề xuất, chờ team duyệt (PQ-48); reviewer PR: Luong Chi Bach |
 | SDD, ERD v03 | ⏳ PQ-49, PQ-46 |
 
 ## 🔗 Liên kết kiến thức

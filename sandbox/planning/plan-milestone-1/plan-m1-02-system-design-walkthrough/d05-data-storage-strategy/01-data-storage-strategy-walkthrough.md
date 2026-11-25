@@ -9,7 +9,7 @@ created: 2026-11-25
 # 🗄️ D05 - Walkthrough Data Storage Strategy
 
 > [!abstract] Tóm tắt
-> Provider Portal lưu dữ liệu ở **15 PostgreSQL, 4 Redis, 1 Elasticsearch** 🎁 trên Máy 6 (không hot standby) cùng 2 bucket ảnh R2; mỗi service có shard dùng ba instance `vn`, `th`, `global` nên mọi luồng ghi qua hai nơi đều có thứ tự và bù trừ. Tìm kiếm `ALL` chạy trên PostgreSQL, `ANY` dùng Elasticsearch và lùi về PostgreSQL khi lỗi; cache search vô hiệu hóa theo phiên bản từng city. Bố trí đã chốt 2026-11-25; **giao thức ở §5 → §8 là đề xuất** (PQ-48).
+> Provider Portal lưu dữ liệu ở **15 PostgreSQL, 4 Redis, 1 Elasticsearch** 🎁 trên Máy 6 (không hot standby) cùng 2 bucket ảnh R2; mỗi service có shard dùng ba instance `vn`, `th`, `global` nên mọi luồng ghi qua hai nơi đều có thứ tự và bù trừ. Tìm kiếm `ALL` chạy trên PostgreSQL, `ANY` dùng Elasticsearch và lùi về PostgreSQL khi lỗi; tên nhận chữ Latin và chữ Thái; cache search vô hiệu hóa theo phiên bản từng city. Bố trí đã chốt 2026-11-25; **giao thức ở §5 → §8 là đề xuất** (PQ-48).
 
 **Điều hướng:** ⬆ [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d05-data-storage-strategy/00-index|D05 Index]] · ← Prev [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d04-service-data-model/04-sharding-strategy-explained|Sharding Explained]] · [[design-rationales/architecture-design-rationales/06-data-storage-strategy-rationale|Rationale 06]]
 
@@ -37,7 +37,7 @@ created: 2026-11-25
 |---|---|---|---|
 | Q1 | Shard `vn`, `th` là hai instance PostgreSQL riêng cho Account, Catalogue, Search, Booking | Tran Dinh Hai (PS1 bản đầu, PQ-22) | ✅ 2026-11-25 |
 | Q2 | Phần `global` của mỗi service có shard là **instance riêng** → 4 x 3 + 3 = **15 PostgreSQL** (sửa PS1) | Tran Nhat Minh đề xuất, Tran Dinh Hai xác nhận (Minh báo lại) | ✅ 2026-11-25 (PQ-44) |
-| Q3 | Giữ VN + TH, tên provider / branch / phòng nhập bằng **chữ Latin**; PostgreSQL là Search DB và phục vụ `ALL` | Tran Nhat Minh | ✅ 2026-11-25 |
+| Q3 | Giữ VN + TH; tên provider / branch / phòng nhập bằng **chữ Latin hoặc chữ Thái**, `q` tiếng Thái tách từ bằng **ICU4J trong Search Service** (sửa bản đầu chỉ cho chữ Latin); PostgreSQL là Search DB và phục vụ `ALL` | Tran Nhat Minh | ✅ 2026-11-25 (PQ-51); cách khớp §7 là đề xuất |
 | Q4 | **Không hot standby**; volume + WAL, tự khởi động lại, backup ngoài Máy 6 (sửa PS2) | như Q2 | ✅ 2026-11-25 (PQ-44) |
 | Q5 | Cache search vô hiệu hóa theo **phiên bản city** | Tran Nhat Minh | ✅ 2026-11-25; giao thức §8.2 là đề xuất |
 | Q6 | Phạm vi D05: walkthrough + rationale + đồng bộ note; SDD, ERD v03 làm sau | Tran Nhat Minh | ✅ 2026-11-25 |
@@ -74,7 +74,7 @@ Tên datasource, port là **đề xuất**, khai báo chính thức ở [[techni
 | 14 | Event Notification | `event_notification` | Không shard | 5424 |
 | 15 | PMS Integration | `pms_integration` | Không shard | 5425 |
 
-Mỗi instance có `outbox_message`, `processed_message` riêng (§6), một user ứng dụng chỉ có quyền trên DB đó và một user migration (Flyway). Service khác không có credential (BE-U03). Giao thức JDBC.
+Mỗi instance có `outbox_message`, `processed_message` riêng (§6), một user ứng dụng chỉ có quyền trên DB đó và một user migration (Flyway). Service khác không có credential (BE-U03). Giao thức JDBC. Mọi instance dùng encoding `UTF8` (tên có chữ Thái, §7.1); `lc_ctype` khai báo ở D15 (PQ-50).
 
 ### 2.2. Redis, Elasticsearch, object storage, backup
 
@@ -307,7 +307,24 @@ Consumer ghi vào nhiều shard xem §6.2.
 | Shard | Một shard theo `cityCode` (PP-SEARCH-U01) | như trái; index ES cũng tách theo nước |
 | `matchScore` | 0 | Số term khớp + số giá trị lọc khớp |
 
-`name_normalized` (đề xuất) do Search tính khi nhận event: viết thường, bỏ dấu, `đ` → `d`, gộp khoảng trắng; `q` chuẩn hóa cùng một hàm. Riêng FTS dùng `fts_text` = `name_normalized` rồi thay mọi chuỗi ký tự ngoài `[a-z0-9]` bằng một khoảng trắng, giá trị enum ghi liền (`singletwinbed`): ES và PostgreSQL tách dấu câu khác nhau nên phải bỏ dấu câu **trước** khi đưa vào cả hai. Hệ quả: tìm không phân biệt dấu, rộng hơn contract một chút. Tên **chữ Latin** (Q3) kiểm ở FE và BE khi tạo / sửa provider, branch, phòng; cần báo CP (PQ-47).
+**Chữ được nhập (Q3, sửa 2026-11-25 - PQ-51).** Tên provider, branch, phòng viết bằng **chữ Latin hoặc chữ Thái**, trộn được trong một tên, dùng được ở cả hai nước. FE và BE cùng kiểm khi tạo / sửa: chỉ nhận chữ Latin, chữ Thái, số, dấu câu, ký hiệu, khoảng trắng và phải có ít nhất một chữ cái hoặc số. Trước khi kiểm và lưu, cả hai chuẩn hóa NFC và bỏ ký tự rộng 0 (hay có trong chữ Thái dán từ nơi khác). Bộ chữ đã chốt; luật ký tự chi tiết là đề xuất (G11). Luật này không áp cho `description`, địa chỉ và text tự do khác. Contract không giới hạn bộ chữ của tên và `q` nên không phải sửa, chỉ báo CP (PQ-47).
+
+| Giá trị (đề xuất G11) | Do ai tính | Quy tắc | Dùng ở |
+|---|---|---|---|
+| `name_normalized` | Search, khi nhận event; `q` đi qua **cùng hàm** | (1) tách NFD, bỏ dấu kết hợp U+0300 → U+036F, ghép NFC; (2) viết thường; `đ` → `d`, `ø` → `o`, `ł` → `l`, `ı` → `i`, `ß` → `ss`, `æ` → `ae`; (3) bỏ ký tự rộng 0; U+0E4D, thanh điệu (nếu có), U+0E32 → thanh điệu, U+0E33; số Thái → `0-9`; (4) gộp khoảng trắng | `ALL`, sắp xếp, phần Thái của `ANY` |
+| `fts_text` | Search, từ `name_normalized` | Thay mọi chuỗi ngoài `[a-z0-9]` bằng một khoảng trắng, giá trị enum ghi liền (`singletwinbed`). ES và PostgreSQL tách dấu câu khác nhau nên bỏ dấu câu **trước** khi đưa vào cả hai | Phần Latin của `ANY` |
+
+Hệ quả: tìm không phân biệt dấu tiếng Việt, rộng hơn contract một chút; nguyên âm và thanh điệu Thái **giữ nguyên** vì nằm ngoài dải ở bước (1). Không được dùng kiểu "bỏ mọi dấu kết hợp" (`\p{M}`): `บ้าน` sẽ thành `บาน`.
+
+**Tiếng Thái không có dấu cách nên phải tách từ, nhưng chỉ tách `q`.** Search Service tách phần Thái của `q` bằng **ICU4J** rồi khớp từng từ dạng **chuỗi con** trên `name_normalized`; tên không bị tách. Vì vậy ES và B1 cùng kết quả, `fts_text` và `search_vector` không đổi, nâng phiên bản ICU4J không phải dựng lại index. Kết quả thử 2026-11-25 (12 tên, 32 lượt tìm, JDK 21; mẫu nhỏ nhóm tự soạn, đo lại ở GĐ2):
+
+| Cách | Tìm ra | Ghi chú |
+|---|---|---|
+| ICU4J 79.1 tách **cả tên lẫn `q`**, so từ bằng nhau | 26 / 32 | Từ mượn trong tên bị cắt sai: `ป่าตองบีชวิลล่า` → `ป่า·ตอ·งบี·ชวิล·ล่า`, tìm `วิลล่า` không ra |
+| Bộ tách từ có sẵn của JDK (tokenizer `thai` của ES dùng thuật toán của Java), tách cả hai | 28 / 32 | `รีสอร์ท` bị cắt thành 3 mảnh `รี·สอ·ร์ท` nên sai `matchScore` |
+| **ICU4J tách `q`, tên khớp chuỗi con** | **32 / 32** | Được chọn |
+
+Mẫu thử, dạng tên (các `q`): บ้านสวนรีสอร์ท (สวน, รีสอร์ท, บ้าน) · ป่าตองบีชวิลล่า (ป่าตอง, บีช, วิลล่า) · สุขุมวิทแกรนด์โฮเทล (สุขุมวิท, แกรนด์, โฮเทล) · เชียงใหม่ฮอสเทล (เชียงใหม่, ฮอสเทล) · โรงแรมริมน้ำกรุงเทพ (โรงแรม, ริมน้ำ, กรุงเทพ) · พัทยาซีวิวคอนโด (พัทยา, ซีวิว, คอนโด) · เกาะสมุยบูทีครีสอร์ท (เกาะสมุย, บูทีค, รีสอร์ท) · อ่าวนางพาราไดซ์ (อ่าวนาง, พาราไดซ์) · ภูเก็ตโอเชียนวิว (ภูเก็ต, โอเชียน, วิว) · กระบี่การ์เด้นโฮมสเตย์ (กระบี่, การ์เด้น, โฮมสเตย์) · ห้องเตียงเดี่ยววิวทะเล (เตียงเดี่ยว, วิวทะเล) · นิมมานเกสต์เฮาส์ (นิมมาน, เกสต์เฮาส์). Một lượt tính là tìm ra khi **mọi** term của `q` khớp tên.
 
 ### 7.2. `ALL` trên PostgreSQL
 
@@ -325,11 +342,11 @@ WHERE b.city_code = :city_code
   AND (:amenities  IS NULL OR x.amenities && :amenities)
 GROUP BY p.provider_id, rs.overall_average, p.name_normalized
 -- + điều kiện keyset của §7.5
-ORDER BY rs.overall_average DESC NULLS LAST, p.name_normalized, p.provider_id
+ORDER BY rs.overall_average DESC NULLS LAST, p.name_normalized COLLATE "C", p.provider_id
 LIMIT :limit + 1
 ```
 
-Đây là dạng đầy đủ để đọc; code **ghép động** các điều kiện tùy chọn thay cho `IS NULL OR` để dùng được index. `available_rooms` là cách viết gọn của phép lọc `quantity - max(held + confirmed) >= :rooms` trên các đêm ở; không có ngày thì `quantity >= :rooms`. Với `ANY`, điều kiện keyset nằm ở `HAVING`. `he` → khớp "Sheraton Hotel" và "Henry Suites". Giá trị trong một bộ lọc là lựa chọn thay thế (`&&`, `= ANY`), các bộ lọc nối AND. Index: GIN `gin_trgm_ops` trên `name_normalized`, B-tree `(city_code, provider_id)`. Từ khóa 1 - 2 ký tự không dùng được trigram nên quét trong phạm vi city; chấp nhận ở quy mô bài.
+Đây là dạng đầy đủ để đọc; code **ghép động** các điều kiện tùy chọn thay cho `IS NULL OR` để dùng được index. `available_rooms` là cách viết gọn của phép lọc `quantity - max(held + confirmed) >= :rooms` trên các đêm ở; không có ngày thì `quantity >= :rooms`. Với `ANY`, điều kiện keyset nằm ở `HAVING`. `he` → khớp "Sheraton Hotel" và "Henry Suites". Giá trị trong một bộ lọc là lựa chọn thay thế (`&&`, `= ANY`), các bộ lọc nối AND. Index: GIN `gin_trgm_ops` trên `name_normalized`, B-tree `(city_code, provider_id)`. Từ khóa 1 - 2 ký tự không dùng được trigram nên quét trong phạm vi city; chấp nhận ở quy mô bài. Chữ Thái tìm chuỗi con không cần tách từ; `pg_trgm` có sinh trigram cho chữ Thái hay không tùy `lc_ctype`, không sinh thì `LIKE` **vẫn đúng**, chỉ chậm hơn (kiểm bằng `show_trgm` ở GĐ2).
 
 ### 7.3. `ANY` bằng Elasticsearch + PostgreSQL
 
@@ -354,14 +371,19 @@ sequenceDiagram
     S->>C: SET search:VN-SGN:ver:hash TTL 60 s
 ```
 
-1. **Tách term** (`SearchTermParser`, dùng chung cho ES và B1): chuẩn hóa như `fts_text`, bỏ term rỗng; khớp **cụm dài nhất trước** theo từ điển đồng nghĩa của contract và tên hiển thị của enum ("single bed" → `SINGLE_TWIN_BED`, "free wifi", "wifi" → `FREE_WIFI`...); phần còn lại mỗi từ một term; bỏ term trùng. Không còn term nào (`q` chỉ có dấu câu) thì xử lý như không có `q`.
-2. **Document ES theo phòng**, gồm tên phòng, loại phòng, tiện nghi và (lặp lại) tên, loại provider, kèm `city_code`, `provider_id` để lọc; **không** có `description` vì không thuộc trường FTS của PP-API-02. Analyzer chỉ tách khoảng trắng trên `fts_text`, không `fuzzy`, không stemming.
-3. **PostgreSQL** nhận mảng `(room_id, term_mask)`, thêm bit cho mỗi **giá trị lọc** khớp, giữ phòng có `bit_count(mask) > 0` và còn phòng, rồi `matchScore = bit_count(bit_or(mask))` theo provider. Mặt nạ kiểu `BIT(64)` (tối đa 50 term của `q` 100 ký tự + 14 giá trị lọc).
-4. Sắp xếp `matchScore` giảm dần → rating giảm dần (`NULLS LAST`) → `name_normalized` → `provider_id`.
+1. **Tách term** (`SearchTermParser`, dùng chung cho ES và B1), hai phần:
+   - **Phần Latin:** chuẩn hóa như `fts_text`, bỏ term rỗng; khớp **cụm dài nhất trước** theo từ điển đồng nghĩa của contract và tên hiển thị của enum ("single bed" → `SINGLE_TWIN_BED`, "free wifi", "wifi" → `FREE_WIFI`...); còn lại mỗi từ một term.
+   - **Phần Thái** (mỗi đoạn ký tự Thái liền nhau sau `name_normalized`; đoạn này cũng ngắt cụm Latin): tách bằng ICU4J `BreakIterator`; bỏ mảnh còn dưới 2 ký tự sau khi bỏ U+0E47 → U+0E4E (mảnh vụn của từ mượn); cả đoạn đều bị bỏ thì lấy nguyên đoạn làm một term. Từ điển đồng nghĩa của contract chỉ có tiếng Anh nên chữ Thái chỉ khớp **tên**.
+   - Bỏ term trùng, giữ tối đa **50 term** đầu theo thứ tự trong `q`. Không còn term nào: `q` không có chữ cái hay số nào (chỉ dấu câu, ký hiệu) thì xử lý như không có `q`; `q` chỉ có chữ khác (ví dụ chữ Hán, Hàn) thì coi là **một term không khớp gì**, nên chỉ còn bit của bộ lọc và không có bộ lọc thì kết quả rỗng.
+2. **Document ES theo phòng**, gồm tên phòng, loại phòng, tiện nghi và (lặp lại) tên, loại provider, kèm `city_code`, `provider_id` để lọc; **không** có `description` vì không thuộc trường FTS của PP-API-02. Analyzer chỉ tách khoảng trắng trên `fts_text`, không `fuzzy`, không stemming. Thêm trường `names` kiểu `wildcard` chứa `name_normalized` của phòng và của provider: term Latin hỏi `fts_text`, term Thái hỏi `names` bằng `*term*`, mỗi term một named query.
+3. **PostgreSQL** nhận mảng `(room_id, term_mask)`, thêm bit cho mỗi **giá trị lọc** khớp, giữ phòng có `bit_count(mask) > 0` và còn phòng, rồi `matchScore = bit_count(bit_or(mask))` theo provider. Mặt nạ kiểu `BIT(64)` (tối đa 50 term theo bước 1 + 14 giá trị lọc).
+4. Sắp xếp `matchScore` giảm dần → rating giảm dần (`NULLS LAST`) → `name_normalized` → `provider_id`. Tên so theo mã ký tự (`COLLATE "C"`) ở cả `ALL`, `ANY` và keyset, nên tên Latin đứng trước tên Thái và thứ tự không đổi khi nâng hệ điều hành. Điều kiện keyset cũng viết `name_normalized COLLATE "C"`.
 
 | Ca | Kết quả |
 |---|---|
 | "Single Bed Free WiFi Homestay" | 3 term `SINGLE_TWIN_BED`, `FREE_WIFI`, `HOMESTAY`. Homestay có phòng single và WiFi: điểm **3**, đứng đầu; khách sạn có WiFi: điểm 1 - đúng ví dụ contract |
+| "วิลล่า ป่าตอง wifi" | Term Thái `วิลล่า`, `ป่า`, `ตอง` và term `FREE_WIFI`. Provider `ป่าตองบีชวิลล่า` có phòng WiFi: điểm **4** |
+| "Baan Suan" trong khi tên là `บ้านสวน` | **Không ra**: không phiên âm giữa hai bộ chữ. FE gợi ý provider ghi cả hai, ví dụ `Baan Suan (บ้านสวน)` |
 | Phòng single và phòng có WiFi là hai phòng khác nhau của một provider | `bit_or` cộng cả hai bit: điểm theo provider |
 | Provider **chỉ khớp bộ lọc**, không khớp chữ nào của `q` | Vẫn có trong kết quả (OR), nhờ phép **hợp** ở bước 3; nếu chỉ lấy phòng từ ES thì sẽ sót |
 | Không có `q` | Bỏ qua ES; chỉ có bit của bộ lọc |
@@ -372,7 +394,7 @@ sequenceDiagram
 
 ### 7.4. B1 - FTS PostgreSQL khi Elasticsearch không dùng được
 
-Cùng danh sách term, cùng phép tính điểm: mỗi term là một từ sau chuẩn hóa, `plainto_tsquery('simple', term)` khớp `room_search_doc.search_vector` **hoặc** `provider_search_doc.search_vector`. `search_vector` xây trên `fts_text`, **bỏ `description`** (sửa so với ERD v0.2), nên B1 và ES cho cùng điểm. Breaker (Resilience4j) mở sau khi ES lỗi liên tiếp, thử lại sau 30 s; bulkhead riêng để ES chậm không giữ hết thread.
+Cùng danh sách term, cùng phép tính điểm: term Latin dùng `plainto_tsquery('simple', term)` khớp `room_search_doc.search_vector` **hoặc** `provider_search_doc.search_vector`; term Thái dùng `name_normalized LIKE '%' || term || '%'` trên cùng hai bảng (index `gin_trgm_ops` sẵn có). `search_vector` xây trên `fts_text`, **bỏ `description`** (sửa so với ERD v0.2), nên B1 và ES cho cùng điểm. Breaker (Resilience4j) mở sau khi ES lỗi liên tiếp, thử lại sau 30 s; bulkhead riêng để ES chậm không giữ hết thread.
 
 ### 7.5. Phân trang
 
@@ -490,6 +512,7 @@ Dồn 15 PostgreSQL, 4 Redis và Elasticsearch vào một VM 2 vCPU thì việc 
 | All fifteen run on one VM. What did you gain? | *"Process isolation, not machine isolation. We say so openly. The free-tier budget gives us one database machine per team. Each shard is its own datasource, so moving one to another VM is a configuration change, not a code change."* |
 | No standby for bookings. Is PP-BOOK-U01 still met? | *"Yes. It asks for redundant booking service instances, which we run on two machines in one consumer group. A standby would add manual promotion and split-brain risk for a three-person team."* |
 | There is no transaction across the directory and the shard. How is it correct? | *"We write the directory first and the shard second. The booking id is derived from the order id, so a retry lands on the same row. Orphans are removed only after checking that the shard is reachable and has no reservation."* |
+| Thai has no spaces between words. How does full-text search handle it? | *"The Search Service splits only the query, with ICU4J, and matches each word as a substring of the name. We tested splitting the names too, and loan words were cut in the wrong place. Because the same terms go to Elasticsearch and PostgreSQL, both return the same score."* |
 | Why Elasticsearch if PostgreSQL has full-text search? | *"It takes text matching off the search database and scales on its own. It never decides availability and never stores anything we cannot rebuild. If it fails, the same terms run on PostgreSQL with the same score."* |
 | The requirement lists MySQL, MongoDB or PostgreSQL. Why Elasticsearch? | *"The list names databases of record. Elasticsearch holds only a rebuildable index; PostgreSQL is the Search database. If Elasticsearch were not accepted, the PostgreSQL path already gives the same results."* |
 | Can a customer see a stale page? | *"For at most 60 seconds, and only if Redis fails while we bump the city version. Overbooking is impossible either way, because Booking checks inventory under a row lock."* |
@@ -513,8 +536,8 @@ Dồn 15 PostgreSQL, 4 Redis và Elasticsearch vào một VM 2 vCPU thì việc 
 | PP-ROOM-S01, S02, S03, S04, S06, M01 | `catalogue_*`, `room_directory`, archive | §5.4 |
 | PP-ROOM-M02 | `workflow_archive` ở `booking_*` | §2.1 |
 | PP-ROOM-U02, PP-SEARCH-U02 | Search trả lời qua Kafka, lưu response | §5.3, §7.7 |
-| PP-SEARCH-S01, S02, S03 | `search_*`, `pg_trgm`, rating snapshot | §7.2, §7.7 |
-| PP-SEARCH-M01 🎁 | Elasticsearch + B1 | §7.3, §7.4 |
+| PP-SEARCH-S01, S02, S03 | `search_*`, `pg_trgm` (tên Latin và Thái), rating snapshot | §7.1, §7.2, §7.7 |
+| PP-SEARCH-M01 🎁 | Elasticsearch + B1, `q` tiếng Thái tách bằng ICU4J | §7.1, §7.3, §7.4 |
 | PP-SEARCH-M02 | Keyset | §7.5 |
 | PP-SEARCH-U01 | Một shard theo `cityCode` | §4.2 |
 | PP-BOOK-S01, S02, U01 | `booking_*`, hai instance service | §5.3, §9 |
@@ -549,7 +572,8 @@ Các ID còn lại của ma trận D01 (PP-REG-M01 → M03 validate, PP-LOGIN-M0
 | Availability | Lỗi một process chỉ ảnh hưởng một nước; ES và Redis có đường lùi | Máy 6 là điểm lỗi đơn; `global` chặn tạo mới của cả hai nước |
 | Reliability | Mọi luồng ghi hai nơi có bù trừ và reconciler; gửi lại không nhân đôi | Nhiều giao thức phải test; RPO bằng chu kỳ backup |
 | Security | Credential riêng mỗi service, key Redis băm PII, ES không mở internet, backup private | Nhiều credential phải quản lý |
-| Maintainability | Một kiểu vận hành, không runbook promote | 15 migration Flyway, thêm Elasticsearch phải đồng bộ |
+| Maintainability | Một kiểu vận hành, không runbook promote; một `SearchTermParser` cho cả hai engine | 15 migration Flyway, thêm Elasticsearch phải đồng bộ, thêm thư viện ICU4J |
+| Usability | Provider Thái ghi tên bằng chữ Thái, khách tìm được bằng chữ Thái | Không tìm chéo giữa chữ Thái và phiên âm Latin; từ mượn có thể tách thành nhiều mảnh nên `matchScore` cao hơn số từ thật |
 
 ## 12. Tác động tới các design sau
 
@@ -557,17 +581,20 @@ Các ID còn lại của ma trận D01 (PP-REG-M01 → M03 validate, PP-LOGIN-M0
 |---|---|
 | D06 | Consumer group theo shard, `parked_event`, DLT, topic `pp.*` mang `country_code` và `source_version`; partition của `rs.*` giữ 3 |
 | D07 | Redis Revocation khi lỗi, ACL Redis, TLS và user Elasticsearch, `503` khi `account_global` chết |
-| D08 | Vẽ cylinder theo shard + `global`, 4 Redis, **Elasticsearch là container riêng** nối Search; relay, indexer, applier là component, không vẽ thành container |
+| D08 | Vẽ cylinder theo shard + `global`, 4 Redis, **Elasticsearch là container riêng** nối Search; relay, indexer, applier, `SearchTermParser` (ICU4J) là component, không vẽ thành container |
 | D10, D11 | Repository theo shard; relay và reconciler trong BE component |
+| D12 | Form provider, branch, phòng kiểm bộ chữ như §7.1 (Latin, Thái), gợi ý ghi cả tên Latin; hiển thị chữ Thái |
+| S1-25 (branding) | Font có đủ chữ Việt và Thái, dấu Thái xếp chồng không bị cắt |
 | D14 | Luồng login miss, đổi shard, tạo booking gửi lại, ES lỗi |
-| D15 | Máy 6: 15 PostgreSQL + 4 Redis + ES; giới hạn RAM / CPU, `vm.max_map_count` cho ES, pool ở §3, Flyway từng instance, thứ tự khởi động DB → Redis / ES → service |
+| D15 | Máy 6: 15 PostgreSQL + 4 Redis + ES; giới hạn RAM / CPU, `vm.max_map_count` cho ES, encoding `UTF8` và `lc_ctype` (§2.1, §7.2), pool ở §3, Flyway từng instance, thứ tự khởi động DB → Redis / ES → service |
 | D17 | §9.3, §9.4, §11 |
+| D18 | Tên phòng publish lên PMS có thể là chữ Thái (chuỗi UTF-8); báo Squad 10 để hiển thị đúng |
 | PLAN-M2-01 GĐ5 | Đề xuất thêm hai drill: khôi phục một `*_global` từ backup cũ hơn shard (không mất account, booking); dừng Account giữa các bước SM-04 (login vẫn tới đúng một shard) |
-| ERD v03 (PQ-38, PQ-46) | `account_directory` (`PENDING`, `lease_until`, `sso_subject`), `provider_account.migrating_to`, `shard_migration.new_country`, `booking_directory.touched_at`, `request_response`, `parked_event`, `branch_directory`, `room_directory_replica` ở Search, `name_normalized`, `doc_version`, bản số s1, s4, s7 của Search; bỏ `description` khỏi `search_vector` |
+| ERD v03 (PQ-38, PQ-46) | `account_directory` (`PENDING`, `lease_until`, `sso_subject`), `provider_account.migrating_to`, `shard_migration.new_country`, `booking_directory.touched_at`, `request_response`, `parked_event`, `branch_directory`, `room_directory_replica` ở Search, `name_normalized` (so sánh theo `COLLATE "C"`), `doc_version`, bản số s1, s4, s7 của Search; bỏ `description` khỏi `search_vector` |
 
 ## 13. Câu hỏi mở
 
-Không ghi câu hỏi ở note này: xem PQ-46 → PQ-50 trong [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/00-index|📋 Pending Questions]].
+Không ghi câu hỏi ở note này: xem PQ-46 → PQ-50 (PQ-51 về tên tiếng Thái đã chốt) trong [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/00-index|📋 Pending Questions]].
 
 ## 🔗 Liên kết kiến thức
 - [[design-rationales/architecture-design-rationales/06-data-storage-strategy-rationale|Data Storage Strategy Rationale]]

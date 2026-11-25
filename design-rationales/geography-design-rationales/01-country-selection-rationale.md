@@ -3,7 +3,7 @@ tags: [design-rationale, geography, country-selection, sharding, milestone-1, pp
 aliases: [Country Selection Rationale, Rationale chọn quốc gia, S1-02 Rationale]
 status: proposed
 created: 2026-11-24
-updated: 2026-11-24
+updated: 2026-11-25
 ---
 # 🌏 Chọn sub-region và quốc gia - Design Rationale
 
@@ -79,7 +79,7 @@ updated: 2026-11-24
 | PLAN-M1-02 D05 | Shard `vn`, `th`; bảng `country_shard_map` cho account (G8) |
 | PLAN-M1-02 D03 R11 | Ghi rõ 2 shard là `vn`, `th` |
 | Rationale D02/D03 SD5 | Bổ sung quy tắc ánh xạ nước ngoài sub-region (G8) |
-| S1-25 Branding (#72) | Font phải hỗ trợ tiếng Việt và tiếng Thái |
+| S1-25 Branding (#72) | Font phải hỗ trợ tiếng Việt và tiếng Thái (tên provider, branch, phòng có thể là chữ Thái: [[design-rationales/architecture-design-rationales/06-data-storage-strategy-rationale\|Rationale 06]] Q3) |
 
 ## 6. Trạng thái và việc còn mở
 

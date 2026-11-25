@@ -161,7 +161,7 @@ flowchart TB
 |---|---|---|---|---|
 | PK | `branch_id` | `UUID` | Khóa chính | - |
 | RF | `provider_id` | `UUID` | Provider sở hữu branch | `RF` tới Account |
-| - | `name` | `VARCHAR(150)` | Tên branch | - |
+| - | `name` | `VARCHAR(150)` | Tên branch; chữ Latin hoặc Thái, kiểm ở FE và BE (D05 §7.1) | PQ-51 |
 | SK | `country_code` | `CHAR(2)` | Quốc gia của branch = **shard key** của Catalogue, Search, Booking. Phải bằng tiền tố của `city_code` | `SK`, Geo Model §5 |
 | FK | `city_code` | `VARCHAR(6)` | City của branch; chỉ nhận city trong danh mục của squad | PP-ROOM-S01 |
 | - | `subdivision_name` | `VARCHAR(100)` | Đơn vị dưới city cấp thứ nhất (xã/phường VN, amphoe TH), lưu dạng chuỗi chứ không lưu danh mục đầy đủ | Geo Model §2 |
@@ -210,7 +210,7 @@ flowchart TB
 | FK | `branch_id` | `UUID` | Branch chứa listing | FK |
 | SK | `country_code` | `CHAR(2)` | Shard key, lặp từ branch để định tuyến mà không cần join | `SK` |
 | RF | `discount_package_id` | `UUID NULL` | Gói giảm giá đang gán; `NULL` = không giảm. Một phòng tối đa một gói (contract: "policies never stack") | PP-DISCOUNT-S01; `RF` vì gói ở instance `global` |
-| - | `name` | `VARCHAR(120)` | Tên listing | PP-SEARCH-S03 |
+| - | `name` | `VARCHAR(120)` | Tên listing; chữ Latin hoặc Thái, kiểm ở FE và BE (D05 §7.1) | PP-SEARCH-S03, PQ-51 |
 | - | `description` | `VARCHAR(2000) NULL` | Mô tả phòng | - |
 | - | `room_type` | `ENUM(BUNK_BED, SINGLE_TWIN_BED, DOUBLE_BED)` | Loại phòng: giường tầng, đơn/đôi riêng, giường đôi - tách khỏi loại provider | A06, PP-SEARCH-M01 🎁 |
 | - | `max_guests` | `SMALLINT` | Số khách tối đa mỗi phòng; dùng lọc tìm kiếm theo số khách | PP-SEARCH-S01 |

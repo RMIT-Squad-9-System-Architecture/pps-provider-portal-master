@@ -50,6 +50,7 @@ Chào CP, PP vừa chốt đề xuất phía mình cho PMS và cần CP xác nh�
 5. Gói 200 USD: PP mỗi squad tự thu. Hết hạn chỉ chặn booking mới.
 6. cityCode theo ^[A-Z]{2}-[A-Z]{3}$ cho cả hai squad, kèm name, countryCode, timeZone.
 7. Khách CP đặt phòng Squad 10: PP đề xuất CP tự thu và tự hoàn tiền, đối xứng với PARTNER_COLLECTED (O3).
+8. Tên provider, branch, phòng của PP có thể là chữ Thái (UTF-8), nhờ CP và Squad 10 dùng font hiển thị được.
 
 Chi tiết và phương án đã loại: design-rationales/integration-design-rationales/02-pms-shared-design-rationale.md trong repo master của PP.
 
@@ -58,6 +59,8 @@ PP cũng hỏi thêm:
 - Khi xong T02, T09, T15 (28/11), CP gửi tên bảng thật để PP đổi stub customer, order, event_favorite. Nên tránh đặt tên bảng là "order" vì trùng từ khóa SQL.
 - Hạn T05 ghép data model squad là 1/12 đúng không? PP sẽ xong ERD v03 trước khi CP ghép.
 ```
+
+Mục 8 thêm ngày 2026-11-25 theo PQ-51 (Tran Nhat Minh); **chờ Tran Dinh Hai xác nhận** trước khi gửi.
 
 ## 4. Tin nhắc giảng viên
 

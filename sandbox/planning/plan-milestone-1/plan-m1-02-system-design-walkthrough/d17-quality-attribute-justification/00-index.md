@@ -24,7 +24,7 @@ Chưa có note walkthrough nào; thêm note khi bắt đầu walkthrough D17.
 
 | PQ / nguồn | Nội dung | Trạng thái |
 |---|---|---|
-| D05 | Phản biện, câu vấn đáp và trade-off 6 thuộc tính ([[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d05-data-storage-strategy/01-data-storage-strategy-walkthrough#9. Sẵn sàng và bền dữ liệu\|D05 §9]], [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d05-data-storage-strategy/01-data-storage-strategy-walkthrough#11. Trade-off theo quality attributes\|§11]]) | ✅ Bố trí chốt · 📝 giao thức chờ PQ-48 |
+| D05 | Phản biện, câu vấn đáp và trade-off 6 thuộc tính ([[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d05-data-storage-strategy/01-data-storage-strategy-walkthrough#9. Sẵn sàng và bền dữ liệu\|D05 §9]], [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d05-data-storage-strategy/01-data-storage-strategy-walkthrough#11. Trade-off theo quality attributes\|§11]]); tìm tiếng Thái ([[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d05-data-storage-strategy/01-data-storage-strategy-walkthrough#7. Tìm kiếm\|D05 §7.1]]) | ✅ Bố trí, luật tên chốt · 📝 giao thức chờ PQ-48 |
 
 ## 🔗 Liên kết kiến thức
 - [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/01-overview|PLAN-M1-02 Overview]]

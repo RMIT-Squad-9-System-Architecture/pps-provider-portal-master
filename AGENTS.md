@@ -19,7 +19,7 @@ aliases: [PPS Project Rules, PPS Agent Instructions]
 | DevOps variable registry | Chưa khai báo biến triển khai; cập nhật tại `technical-documents/devops/` trước khi cấu hình deploy |
 | Cấp độ mục tiêu | **Ultimo** cho mọi mảng (người dùng quyết định 2026-11-21) — xem §3b và [[design-rationales/architecture-design-rationales/01-ultimo-target-tier-rationale\|rationale]] |
 | Thứ tự làm việc | Tuyến tính theo §6; trạng thái từng câu ở [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/00-index\|Pending Questions]] |
-| Lưu trữ dữ liệu (D05) | 🟡 Nội dung xong 2026-11-25, đã push nhánh `feature/minh/d05-S1-26`, **chưa mở PR**; bố trí đã chốt, giao thức chờ PQ-48. Cách dùng cho design sau: §6.4 |
+| Lưu trữ dữ liệu (D05) | 🟡 Nội dung xong 2026-11-25, đã push nhánh `feature/minh/d05-S1-26`, **chưa mở PR**; bố trí đã chốt, tên nhận chữ Latin và Thái (PQ-51), giao thức G1 → G11 chờ PQ-48. Cách dùng cho design sau: §6.4 |
 | Kế hoạch deploy M2 | PLAN-M2-01 🟡 In Progress, giai đoạn GĐ0; **phương án A (thuần GCP, 3 tài khoản, 10 VM) chốt 2026-11-25**; còn 4 PQ chặn GĐ1 — xem §3f và [[sandbox/planning/plan-milestone-2/plan-m2-01-deployment-research/02-roadmap\|Roadmap]] |
 
 Chỉ cập nhật trạng thái khi có bằng chứng trong tài liệu hoặc xác nhận của người dùng. Không tự suy diễn tiến độ, quyết định đã duyệt, đóng góp thành viên hay trạng thái triển khai.
@@ -216,20 +216,20 @@ Hạn lấy từ [[meeting-minutes/sprint-1-22-11-2026/02-2026-11-24-daily-stand
 
 | # | Việc | Ai | Hạn | Cần trước | Trạng thái |
 |---|---|---|---|---|---|
-| 1 | Chốt sổ PQ của PP (S1-32) | Hải | 25/11 09:00 | - | ✅ Chốt 09:00; sau D05 (PQ-46 → PQ-50) sổ còn 1 câu mở (PQ-50), 7 việc chờ ở note 02, 4 việc ở note 03 |
+| 1 | Chốt sổ PQ của PP (S1-32) | Hải | 25/11 09:00 | - | ✅ Chốt 09:00; sau D05 (PQ-46 → PQ-51, PQ-51 đã đóng) sổ còn 1 câu mở (PQ-50), 7 việc chờ ở note 02, 4 việc ở note 03 |
 | 2 | Nhắc giảng viên về Forum D03, D04 (S1-32) | Hải | 25/11 09:00 | - | ⚪ [[sandbox/handoffs/handoffs-milestone-1/ho-m1-01-api-contract-pp-side/02-outgoing-messages-2026-11-25\|Tin soạn sẵn §4]] |
 | 3 | Xác nhận PQ-16, PQ-30, PQ-38 (phần kiểm mạng Máy 1 - Máy 2 hết cần từ PQ-44) | Bách, Minh | 25/11 | #1 | ⏳ |
-| 4 | D05 (S1-26) | Minh | 25/11 21:00 | D03, D04, PQ-22, 27, 43 | 🟡 Nội dung xong, đã push `feature/minh/d05-S1-26`; chờ #4b ([[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d05-data-storage-strategy/01-data-storage-strategy-walkthrough\|Walkthrough]]) |
-| 4b | PR D05: mở PR (dán bảng "Thay đổi truy vết" của D05 §10), review, duyệt giao thức (PQ-48), báo Bách phạm vi ERD v03 (PQ-46) | Minh mở PR; Bách review; cả team duyệt | [CẦN ĐIỀN] | #4 | ⚪ |
+| 4 | D05 (S1-26) | Minh | 25/11 21:00 | D03, D04, PQ-22, 27, 43 | 🟡 Nội dung xong, đã push `feature/minh/d05-S1-26`; PQ-51 (tên chữ Thái) sửa thêm 25/11; chờ #4b ([[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d05-data-storage-strategy/01-data-storage-strategy-walkthrough\|Walkthrough]]) |
+| 4b | PR D05: mở PR (dán bảng "Thay đổi truy vết" của D05 §10), review, duyệt giao thức G1 → G11 (PQ-48), báo Bách phạm vi ERD v03 (PQ-46) | Minh mở PR; Bách review; cả team duyệt | [CẦN ĐIỀN] | #4 | ⚪ |
 | 4c | D06 (S1-26) | Minh | 25/11 21:00 | D03, #4 (D05 §6), PQ-32 | ⚪ Việc kế tiếp |
-| 5 | D07, D09, D12, D13 (S1-29) | Hải | 25/11 21:00 | D03; D07 thêm #4 (D05 §8, §9); D12 xem bảng dưới | ⚪ |
-| 6 | Gửi CP đề xuất PMS (PQ-42, PQ-41) | Hải | 26/11, trước T64 | #1 | ⚪ [[sandbox/handoffs/handoffs-milestone-1/ho-m1-01-api-contract-pp-side/02-outgoing-messages-2026-11-25\|Tin soạn sẵn §3]] |
+| 5 | D07, D09, D12, D13 (S1-29) | Hải | 25/11 21:00 | D03; D07 thêm #4 (D05 §8, §9); D12 thêm #4 (D05 §7.1), xem bảng dưới | ⚪ |
+| 6 | Gửi CP đề xuất PMS (PQ-42, PQ-41), kèm báo tên có thể là chữ Thái (PQ-51; phần thêm chờ Hải xác nhận) | Hải | 26/11, trước T64 | #1 | ⚪ [[sandbox/handoffs/handoffs-milestone-1/ho-m1-01-api-contract-pp-side/02-outgoing-messages-2026-11-25\|Tin soạn sẵn §3]] |
 | 7 | Review PR #3 contract (PQ-09, S1-15) | Hải | 26/11 22:00 | - | ⚪ [[sandbox/handoffs/handoffs-milestone-1/ho-m1-01-api-contract-pp-side/02-outgoing-messages-2026-11-25\|Comment soạn sẵn §2]] |
-| 7b | Gửi CP ba điểm của D05 qua PR #3 (PQ-47) | [CẦN ĐIỀN] | 26/11, cùng #7 | #4 | ⚪ |
-| 8 | D15 (S1-30) | Hải | 26/11 21:00 | #4 (D05 §3, §12), D09, #3; D08 xem bảng dưới; chốt PQ-50 (backup, biến devops) | ⚪ |
+| 7b | Gửi CP ba điểm của D05 qua PR #3 (PQ-47; điểm tên chữ Thái chỉ báo, không sửa schema) | [CẦN ĐIỀN] | 26/11, cùng #7 | #4 | ⚪ |
+| 8 | D15 (S1-30) | Hải | 26/11 21:00 | #4 (D05 §3, §12), D09, #3; D08 xem bảng dưới; chốt PQ-50 (backup, biến devops, `lc_ctype`) | ⚪ |
 | 9 | D08, D10, D11, D14 (S1-27) | Minh | 26/11 22:00 | #4, #4c, D07; D11 xem bảng dưới | ⚪ |
 | 10 | Review data model S1-17 → S1-19, gồm PQ-43 và phần D05 thêm (PQ-46) | Bách, Minh, Hải | 27/11 22:00 | D04, #4 | ⚪ |
-| 11 | D18 (S1-31) | Hải | 27/11 21:00 | D04, #4c, #6 | ⚪ |
+| 11 | D18 (S1-31) | Hải | 27/11 21:00 | D04, #4 (D05 §12), #4c, #6 | ⚪ |
 | 12 | D17 (S1-28) | Minh | 27/11 22:00 | D05 §9, §11; D13, D14, D15; D16 bổ sung sau | ⚪ |
 | 13 | ERD v03 (PQ-38, gồm PQ-46) | Bách | Ngay sau #10 | #3, #4b, #10 | ⚪ |
 | 13b | SDD phần lưu trữ D05 (PQ-49) | [CẦN ĐIỀN] | Trước 01/12 | #4b | ⚪ |
@@ -246,7 +246,7 @@ Hạn lấy từ [[meeting-minutes/sprint-1-22-11-2026/02-2026-11-24-daily-stand
 | D15 (26/11 21:00) | D08 | D08 hạn 22:00 cùng ngày | Dùng D03 + "Đầu vào đã chốt", rà lại sau D08 |
 | D11 (26/11) | D18 | D18 hạn 27/11 | Dùng [[design-rationales/integration-design-rationales/02-pms-shared-design-rationale\|PMS Shared Design Rationale]], rà lại sau D18 |
 | D17 (27/11) | D16 | D16 hạn 01/12 | Viết theo D14, D15 trước, bổ sung ví dụ từ D16 sau |
-| D06, D07 (25/11), D08, D10, D11, D14, D15 (26/11) | D05 được duyệt (#4b) | D05 chưa merge, giao thức chưa duyệt | Dùng phần ✅ ở §6.4 như đã chốt; phần 📝 ghi nhãn **đề xuất D05 (PQ-48)**, rà lại khi #4b xong |
+| D06, D07, D12 (25/11), D08, D10, D11, D14, D15 (26/11), D18 (27/11) | D05 được duyệt (#4b) | D05 chưa merge, giao thức chưa duyệt | Dùng phần ✅ ở §6.4 như đã chốt; phần 📝 ghi nhãn **đề xuất D05 (PQ-48)**, rà lại khi #4b xong |
 
 ### 6.4. Dùng D05 cho các việc sau
 
@@ -255,22 +255,25 @@ Hạn lấy từ [[meeting-minutes/sprint-1-22-11-2026/02-2026-11-24-daily-stand
 | Phần | Trạng thái | Được làm gì |
 |---|---|---|
 | 15 PostgreSQL (`vn`, `th`, `global` riêng), 4 Redis, 1 Elasticsearch, ở Máy 6, không standby | ✅ Chốt (PQ-22, PQ-44, PQ-119) | Dùng thẳng; không mở lại, không đổi số instance |
-| Elasticsearch chỉ cho `ANY` 🎁, lùi FTS PostgreSQL; `ALL` bằng `pg_trgm`; cache theo phiên bản city; tên Latin | ✅ Chọn (Q3, Q5, Q7) | Dùng thẳng; tên Latin chờ CP (PQ-47) |
-| Giao thức ghi nhiều instance, outbox / inbox, SM-04, reconciler, cột và bảng mới (G1 → G10) | 📝 Đề xuất (PQ-48) | Dùng kèm nhãn đề xuất; không vẽ vào ERD trước #13 |
+| Elasticsearch chỉ cho `ANY` 🎁, lùi FTS PostgreSQL; `ALL` bằng `pg_trgm`; cache theo phiên bản city | ✅ Chọn (Q5, Q7) | Dùng thẳng |
+| Tên provider, branch, phòng bằng **chữ Latin hoặc chữ Thái**; `q` tiếng Thái tách từ bằng ICU4J trong Search Service | ✅ Chốt (Q3, PQ-51) | Dùng thẳng; bản "chỉ chữ Latin" hết hiệu lực. PQ-47 chỉ báo CP, không chờ. Luật ký tự chi tiết là G11 (📝) |
+| Giao thức ghi nhiều instance, outbox / inbox, SM-04, reconciler, cột và bảng mới, cách khớp tiếng Thái (G1 → G11) | 📝 Đề xuất (PQ-48) | Dùng kèm nhãn đề xuất; không vẽ vào ERD trước #13 |
 | Port, pool, timeout, RAM, chu kỳ backup | 📝 Ước tính (PQ-50) | Không ghi thành số chính thức; đo ở GĐ2 |
 
 | Design | Đọc ở D05 | Phải làm |
 |---|---|---|
 | D06 | §6 | Consumer group theo shard, `parked_event`, DLT, event mang `country_code`, `source_version` |
 | D07 | §8, §9 | ACL Redis, Token Revocation Store lỗi, TLS Elasticsearch, `503` khi `account_global` chết, token mang `providerId` |
-| D08 | §2, §12 | **Vẽ chính thức** 15 PostgreSQL, 4 Redis, Elasticsearch bằng Excalidraw (D05 cố ý không vẽ); relay, indexer, applier là component |
+| D08 | §2, §12 | **Vẽ chính thức** 15 PostgreSQL, 4 Redis, Elasticsearch bằng Excalidraw (D05 cố ý không vẽ); relay, indexer, applier, `SearchTermParser` (ICU4J) là component |
 | D10, D11 | §5.3, §5.4 | Repository theo shard, ghi directory trước, `request_response` |
+| D12 | §7.1 | Form tên kiểm bộ chữ Latin / Thái, gợi ý ghi cả tên Latin; S1-25 (branding) chọn font có chữ Thái |
 | D14 | §5, §7, §9 | Vẽ chính thức các sequence (Mermaid trong D05 chỉ là nháp) |
-| D15 | §3, §9, §12 | Máy 6, giới hạn RAM / CPU, thứ tự khởi động, backup (PQ-50) |
+| D15 | §3, §7.2, §9, §12 | Máy 6, giới hạn RAM / CPU, thứ tự khởi động, encoding `UTF8` và `lc_ctype`, backup (PQ-50) |
 | D17 | §9.3, §9.4, §11 | Trade-off và câu vấn đáp |
+| D18 | §12 | Tên phòng publish lên PMS có thể là chữ Thái (UTF-8) |
 | ERD v03 | §12 | Cột và bảng mới (PQ-46) |
 
-**Khi D05 chưa merge:** `git fetch` rồi tách nhánh design từ `origin/feature/minh/d05-S1-26` (hoặc đọc file bằng `git show origin/feature/minh/d05-S1-26:<path>`); D05 merge xong thì lấy `main` mới về nhánh (nhánh đã push thì merge, không rebase, vì rebase phải `push --force`). Mục "📥 Đầu vào đã chốt" của index D06 → D08, D10, D11, D14, D15, D17 trỏ tới đúng phần cần đọc.
+**Khi D05 chưa merge:** `git fetch` rồi tách nhánh design từ `origin/feature/minh/d05-S1-26` (hoặc đọc file bằng `git show origin/feature/minh/d05-S1-26:<path>`); D05 merge xong thì lấy `main` mới về nhánh (nhánh đã push thì merge, không rebase, vì rebase phải `push --force`). Mục "📥 Đầu vào đã chốt" của index D06 → D08, D10 → D12, D14, D15, D17, D18 trỏ tới đúng phần cần đọc.
 
 **Khi #4b xong:** chuyển PQ-48 sang Đã chốt, đổi rationale 06 `proposed` → `approved`, bỏ nhãn đề xuất ở các design đã dùng, cập nhật §1, dòng #4, #4b và status-tracking.
 

@@ -19,7 +19,7 @@ Hình Excalidraw D03 và ERD v0.2 chưa vẽ lại theo D05; chỗ khác thì D0
 
 | # | Note | Nội dung |
 |---|---|---|
-| 01 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d05-data-storage-strategy/01-data-storage-strategy-walkthrough\|Data Storage Strategy Walkthrough]] | 15 PostgreSQL, 4 Redis, Elasticsearch; shard và định tuyến; ghi qua nhiều instance; tìm kiếm `ALL` / `ANY`; cache theo phiên bản; sẵn sàng; độ phủ. Bố trí đã chốt, giao thức là đề xuất (PQ-48) |
+| 01 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d05-data-storage-strategy/01-data-storage-strategy-walkthrough\|Data Storage Strategy Walkthrough]] | 15 PostgreSQL, 4 Redis, Elasticsearch; shard và định tuyến; ghi qua nhiều instance; tìm kiếm `ALL` / `ANY`, tên chữ Latin và Thái; cache theo phiên bản; sẵn sàng; độ phủ. Bố trí đã chốt, giao thức là đề xuất (PQ-48) |
 
 ## 📥 Đầu vào đã chốt
 
@@ -29,6 +29,7 @@ Hình Excalidraw D03 và ERD v0.2 chưa vẽ lại theo D05; chỗ khác thì D0
 | PQ-27 | Không hot standby; volume + WAL + backup ngoài Máy 6 ([[design-rationales/architecture-design-rationales/04-physical-shard-and-booking-standby-rationale\|Rationale PS2]]) | ✅ Chốt 2026-11-25, sửa ở PQ-44 cùng ngày |
 | PQ-119 (PLAN-M2-01) | Mọi DB, Redis, Elasticsearch ở Máy 6 (phương án (d)) | ✅ Chốt 2026-11-25 |
 | PQ-23, PQ-24, PQ-26 | Định tuyến `roomId`, danh sách booking lễ tân (fan-out 2 shard), đọc lại directory một lần khi cache sai ([[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/04-closed-history\|Đã chốt]]) | ✅ Chốt 2026-11-24 |
+| PQ-51 | Tên provider, branch, phòng bằng chữ Latin hoặc Thái; `q` tiếng Thái tách bằng ICU4J trong Search Service ([[design-rationales/architecture-design-rationales/06-data-storage-strategy-rationale\|Rationale 06 Q3]]) | ✅ Chốt 2026-11-25; cách khớp là đề xuất (PQ-48) |
 | PQ-43 | `room_directory_replica` ở Booking; cột thanh toán cho `NULL` khi `PARTNER_COLLECTED` ([[design-rationales/architecture-design-rationales/03-data-model-per-service-rationale\|Rationale R15]]) | ✅ Chốt 2026-11-25 |
 
 ## 🔗 Liên kết kiến thức
