@@ -61,9 +61,9 @@ Ví dụ - Booking Service (service có nhiều tham chiếu ra ngoài nhất):
 
 | Service | Bảng (vị trí) | Store ngoài DB |
 |---|---|---|
-| Account | `provider_account`, `provider_profile`, `sso_identity`, `activation_token`, `login_attempt`, `account_lock`, `refresh_token` (shard) · `account_directory`, `country_shard_map`, `shard_migration` (global) | R2 `pp-provider-logos`, Redis Token Revocation Store, Redis Login Routing Cache |
+| Account (`global` là instance riêng ở cả 4 service có shard - PQ-44) | `provider_account`, `provider_profile`, `sso_identity`, `activation_token`, `login_attempt`, `account_lock`, `refresh_token` (shard) · `account_directory`, `country_shard_map`, `shard_migration` (global) | R2 `pp-provider-logos`, Redis Token Revocation Store, Redis Login Routing Cache |
 | Catalogue | `branch`, `room_listing`, `room_image`, `room_amenity`, `archived_room_listing` (shard) · `country`, `city` (copy mọi shard) · `discount_package`, `room_directory` (global) | R2 `pp-room-images` |
-| Search | `provider_search_doc`, `rating_summary_snapshot`, `branch_search_doc`, `room_search_doc`, `room_night_availability` (shard) · `provider_shard_directory` (global) | Redis Search Cache |
+| Search | `provider_search_doc`, `rating_summary_snapshot`, `branch_search_doc`, `room_search_doc`, `room_night_availability` (shard) · `provider_shard_directory` (global) | Redis Search Cache, Elasticsearch `pp-rooms-*` 🎁 (dẫn xuất, D05 §7) |
 | Booking | `room_replica`, `provider_replica`, `room_night_inventory`, `booking_quote`, `reservation`, `reservation_guest`, `workflow_archive`, `escrow_transaction`, `payment_operation` (shard) · `booking_directory`, `room_directory_replica` (global; bảng sau thêm ở PQ-43) | Redis Booking Routing Cache |
 | Rating | `rating_request`, `rating_stats_result`, `rating_subcategory_stat`, `predefined_option_stat`, `review_snapshot`, `provider_rating_summary` | - |
 | Event Notification | `event_favorite_schedule`, `event_suggestion`, `suggested_provider` | - |
@@ -95,7 +95,7 @@ Mọi tham chiếu sang service khác là cột `RF` + nét đứt tới **stub*
 | Archive table | `archived_room_listing` | PP-ROOM-S04 bắt chuyển sang bảng riêng; truy vấn active không bao giờ đọc archive | Hai bảng cùng schema; chuyển phải trong một transaction |
 | Chỉ lưu object key | `logo_object_key`, `room_image.object_key`, `logo_object_key` ở Search/Event | DB nhỏ, ảnh tải thẳng từ R2 bằng URL công khai không hết hạn (CP P1, 2026-11-24) nên CP cache được; đổi CDN/bucket không phải sửa dữ liệu | URL ghép khi đọc (base URL + key); phụ thuộc R2 khi demo |
 | Transactional outbox + idempotent consumer | Mọi service | Không mất event khi Kafka sập (D03 R13); xử lý message trùng đúng một lần | Thêm relay và bảng dọn dẹp |
-| Directory cho shard + Redis cache | `account_directory`, `booking_directory`, `room_directory` (+ `room_directory_replica` ở Booking), `provider_shard_directory` | Route đúng shard khi chỉ có ID, không quét shard (PP-LOGIN-U03, PP-SEARCH-U01, BE-M07); email duy nhất toàn subsystem (G08) | Một bảng global nhỏ là điểm phụ thuộc chung |
+| Directory cho shard + Redis cache | `account_directory`, `booking_directory`, `room_directory` (+ `room_directory_replica` ở Booking), `provider_shard_directory` | Route đúng shard khi chỉ có ID, không quét shard (PP-LOGIN-U03, PP-SEARCH-U01, BE-M07); email duy nhất toàn subsystem (G08) | `global` là instance riêng (PQ-44): chết thì service đó không tạo mới được ở cả hai nước. Ghi directory trước, có bù trừ (D05 §5) |
 | Bảng tham chiếu nhân bản | `country`, `city` | FK nét liền trong từng shard | Đổi danh sách city phải ghi mọi shard |
 | Local replica (CQRS) có `source_version` | `room_replica`, `provider_replica`, `*_search_doc` | Booking giữ phòng trong một transaction cục bộ (D03 R5); bỏ event đến trễ | Eventual consistency vài giây |
 | JSONB snapshot | `applied_discount`, `branch_ref`, `listing_snapshot`, `event_snapshot`, `guest_snapshot` | Giữ giá trị tại thời điểm quyết định (G06: đổi chính sách không ảnh hưởng booking cũ) | Không truy vấn/join theo trường bên trong |
@@ -111,7 +111,7 @@ Mọi tham chiếu sang service khác là cột `RF` + nét đứt tới **stub*
 | Đăng nhập | PP-LOGIN-S01, M01 → M04, U01 → U04 | Redis `login:fail:{providerId}` (một bộ đếm cho email + phone, cửa sổ trượt 60 s, Rationale R11), `login_attempt` (audit + dự phòng), `account_lock`, `refresh_token`, Redis revocation, Redis routing |
 | Hồ sơ | PP-PROFILE-S01, M01, U01, U02 | `provider_profile`, `logo_object_key`, `shard_migration` |
 | Phòng | PP-ROOM-S01 → S06, M01, M02 | `branch` + `city`, `room_listing`, `room_image`, `room_amenity` (`ENUM` 7 giá trị), `archived_room_listing`, `workflow_archive` |
-| Tìm kiếm | PP-SEARCH-S01 → S03, M01 🎁, M02, U01 | `*_search_doc` + `TSVECTOR` (🎁 FTS), `room_night_availability`, `rating_summary_snapshot`, `provider_shard_directory` |
+| Tìm kiếm | PP-SEARCH-S01 → S03, M01 🎁, M02, U01 | `*_search_doc` (`ALL`: `pg_trgm`), 🎁 FTS `ANY`: Elasticsearch, `TSVECTOR` là đường lùi (D05 §7), `room_night_availability`, `rating_summary_snapshot`, `provider_shard_directory` |
 | Booking, tiền | PP-BOOK-S01, S02, U01, PP-MONEY-S01, M03, U01 🎁 | `reservation`, `reservation_guest`, `room_night_inventory`, `booking_quote`, `escrow_transaction` 🎁, `payment_operation` 🎁, `booking_directory` |
 | Rating | PP-RATING-S01, M01, U01, U02 | `rating_request` (`correlation_id`, `retry_count`), `rating_stats_result`, `rating_subcategory_stat`, `predefined_option_stat`, `review_snapshot` |
 | Giảm giá | PP-DISCOUNT-S01, S02 | `discount_package`, `room_listing.discount_package_id`, `booking_quote.applied_discount` |
@@ -129,8 +129,7 @@ Ghi chú cấp độ (AGENTS §3b.1): `payment_operation.operation_type` chỉ c
 | Đường cắt qua bảng | 0 ở cả 8 file service và bản tổng (script kiểm tra hình học) |
 | Stub nằm ngoài boundary | Mỗi service được tham chiếu đúng một khung; khung cách boundary ≥ 20 px, không chồng nhau; không đường nào cắt khung của service khác hay chữ tiêu đề |
 | Đường chồng lên nhau ngoài trunk chung | 0; còn 1 giao cắt giữa hai đường (Booking) |
-| Id text 8 ký tự, regex `\s\^(.{8})[
-]+` của plugin | Khớp `originalText` ở mọi file (bản tổng 389/389) |
+| Id text 8 ký tự, regex `\s\^(.{8})[\n]+` của plugin | Khớp `originalText` ở mọi file (bản tổng 389/389) |
 | Emoji | Không có |
 | File bị Obsidian ghi đè | Không (hash không đổi sau 21 s); mọi file là tên mới, chưa từng mở |
 | Đã thấy plugin render thật | **Chưa** - cần mở trong Obsidian để xác nhận |

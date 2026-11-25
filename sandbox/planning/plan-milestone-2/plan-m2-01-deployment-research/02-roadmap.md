@@ -28,8 +28,8 @@ updated: 2026-11-25
 | Hạng mục | Giá trị |
 |---|---|
 | Giai đoạn đang làm | **GĐ0 - Chốt đầu vào** (🟡 In Progress) |
-| Đã xong trong GĐ0 | Phương án A chốt 2026-11-25 (PQ-104 đóng); PQ-101 đóng vì chỉ liên quan phương án B |
-| Việc tiếp theo | 1) Chốt 3 chủ tài khoản đủ điều kiện Free Trial (PQ-105, PQ-111) · 2) CP xác nhận phương án A và cách dùng chung Máy 4 (PQ-110, PQ-111) · 3) Chốt domain (PQ-106) · 4) Chốt bên host Máy 5 (PQ-113, PQ-114) · 5) **Chốt sớm PQ-119** (DB ở Máy 6 hay Máy 1, 2) vì D05 hạn 25/11, D15 hạn 26/11 |
+| Đã xong trong GĐ0 | Phương án A chốt 2026-11-25 (PQ-104 đóng); PQ-101 đóng vì chỉ liên quan phương án B; nơi đặt DB chốt 2026-11-25 (PQ-119 (d): mọi DB ở Máy 6) |
+| Việc tiếp theo | 1) Chốt 3 chủ tài khoản đủ điều kiện Free Trial (PQ-105, PQ-111) · 2) CP xác nhận phương án A và cách dùng chung Máy 4 (PQ-110, PQ-111) · 3) Chốt domain (PQ-106) · 4) Chốt bên host Máy 5 (PQ-113, PQ-114) |
 | Đang chặn | Bốn PQ chặn GĐ1: chủ tài khoản B, C (PQ-105), domain (PQ-106), Gateway/Discovery trên Máy 4 (PQ-110), CP đồng ý + chủ tài khoản A (PQ-111) |
 | Cập nhật | 2026-11-25 |
 
@@ -74,7 +74,7 @@ Chạy song song M1 nên chỉ đọc, hỏi và quyết; không tạo tài nguy
 - [x] Chọn phương án hosting: **A** (PQ-104, 2026-11-25)
 - [x] Cập nhật trạng thái rationale (phần hosting đã duyệt, 2026-11-25)
 - [ ] Team PP review plan này; xác nhận Search chạy trên cả Máy 1 và 2 (PQ-117)
-- [ ] Hải và Minh chốt nơi đặt 13 PostgreSQL (PQ-119, DR-24), sửa rationale 04 hoặc 05 cùng đợt
+- [x] Hải và Minh chốt nơi đặt DB (PQ-119, DR-24): 15 PostgreSQL ở Máy 6, rationale 04 và 05 sửa cùng đợt (2026-11-25, Hải xác nhận qua Minh)
 - [ ] Ba chủ tài khoản là ba người khác nhau, đủ điều kiện Free Trial: chưa từng trả tiền Google Cloud / Maps / Firebase, chưa từng đăng ký trial (PQ-105, PQ-111, DR-23)
 - [ ] Chốt domain (PQ-106)
 - [ ] CP xác nhận phương án A, dải IP, Gateway/Discovery chung hay riêng (PQ-110 → PQ-112)
@@ -162,6 +162,7 @@ Chạy song song M1 nên chỉ đọc, hỏi và quyết; không tạo tài nguy
 | 2026-11-24 | GĐ0 | Tạo PLAN-M2-01 từ tài liệu nguồn 23/11; rà đối chiếu ra DR-01 → DR-18 | Yêu cầu người dùng 2026-11-24 |
 | 2026-11-25 | GĐ0 | Tài liệu nguồn chốt phương án A, bỏ phương án B: đóng PQ-104, PQ-101; rationale hosting duyệt; thêm DR-19 → DR-23, PQ-116 → PQ-118; GĐ0 ⚪ → 🟡 | Tài liệu nguồn (bản 25/11/2026), yêu cầu người dùng 2026-11-25 |
 | 2026-11-25 | GĐ0 | Pull `main` (f5382c1): PQ-22, PQ-27 chốt đặt DB ở Máy 1, 2 lệch với Máy 6 của phương án A → thêm DR-24, PQ-119; PQ-31, PQ-32 có đề xuất của PP → cập nhật PQ-113, PQ-114; rationale hosting đổi số 04 → 05 | `main` f5382c1 |
+| 2026-11-25 | GĐ0 | D05 sửa PS1, PS2: 15 PostgreSQL, không standby; **PQ-119 chốt (d)**, DR-24 xử lý; thêm Elasticsearch vào Máy 6, luồng N6 thêm 9200. Chưa tạo tài nguyên cloud nào | Tran Nhat Minh đề xuất, Tran Dinh Hai xác nhận 2026-11-25 (Minh báo lại) |
 
 ## 🔗 Liên kết kiến thức
 - [[sandbox/planning/plan-milestone-2/plan-m2-01-deployment-research/01-overview|Overview]]

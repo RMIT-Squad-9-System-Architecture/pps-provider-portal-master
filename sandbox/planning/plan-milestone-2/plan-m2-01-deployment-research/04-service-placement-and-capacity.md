@@ -9,7 +9,7 @@ updated: 2026-11-25
 # 🧩 Phân bổ service lên máy và ngân sách tài nguyên
 
 > [!abstract] Tóm tắt
-> Đặt **7 service PP (10 instance)** của D03 lên Máy 1 và 2, mỗi máy 5 instance; Account, Booking chạy trên cả hai máy (đã chốt 2026-11-25), plan đề xuất thêm **Search** (PQ-117). Máy 6 chứa PostgreSQL và 4 Redis. Máy 4 là điểm nghẽn: thêm k3s server thì 8 GB rất sát, nhất là khi hai team dùng Gateway/Discovery riêng. Mọi số RAM là **ước tính, phải đo ở GĐ2**.
+> Đặt **7 service PP (10 instance)** của D03 lên Máy 1 và 2, mỗi máy 5 instance; Account, Booking chạy trên cả hai máy (đã chốt 2026-11-25), plan đề xuất thêm **Search** (PQ-117). Máy 6 chứa 15 PostgreSQL, 4 Redis và 1 Elasticsearch (PQ-119, D05). Máy 4 là điểm nghẽn: thêm k3s server thì 8 GB rất sát, nhất là khi hai team dùng Gateway/Discovery riêng. Mọi số RAM là **ước tính, phải đo ở GĐ2**.
 
 **Điều hướng:** [[sandbox/planning/plan-milestone-2/plan-m2-01-deployment-research/00-index|🏠 PLAN-M2-01]] · ← Prev [[sandbox/planning/plan-milestone-2/plan-m2-01-deployment-research/03-vm-options/00-index|VM Options]] · Next → [[sandbox/planning/plan-milestone-2/plan-m2-01-deployment-research/05-network-and-security|Network & Security]]
 
@@ -31,7 +31,7 @@ Danh mục service và số instance lấy từ [[sandbox/planning/plan-mileston
 | Máy | Container |
 |---|---|
 | Máy 3 | `provider_web_app` (nginx, React SPA) |
-| Máy 6 | PostgreSQL của 7 service; Token Revocation Store, Account Routing Cache, Search Cache, Booking Routing Cache (4 Redis - DR-02) |
+| Máy 6 | 15 PostgreSQL của 7 service (D05 §2), Elasticsearch 1 node 🎁; Token Revocation Store, Account Routing Cache, Search Cache, Booking Routing Cache (4 Redis - DR-02) |
 | Máy 4 (chung) | Kafka KRaft x 1, PP API Gateway x 1, Eureka x 2 (D03 R13); phần của CP theo PQ-110; reverse proxy nếu cần chia 443 |
 | Máy 5 (chung) | PMS + DB/cache (D18) |
 | Ngoài VM | Cloudflare R2 (ảnh), Google SSO, PayPal sandbox, Email |
@@ -52,7 +52,7 @@ flowchart TB
         e2["event-notification"]
         p2["pms-integration"]
     end
-    M6["Máy 6<br/>PostgreSQL + 4 Redis"]
+    M6["Máy 6<br/>15 PostgreSQL + 4 Redis + Elasticsearch"]
     M4["Máy 4<br/>Kafka, Gateway, Eureka x 2"]
     M4 --> M1 & M2
     M1 --> M6
@@ -75,9 +75,10 @@ Giả định khi ước tính: mỗi JVM Spring Boot giới hạn 768 MB, OS + 
 | 1, 2 | 5 x 0.75 + 0.7 | ~4.5 GB | 8 GB | Vượt máy 4 GB → e2-standard-2 là cần thiết |
 | 3 | nginx + OS | ~0.8 GB | 2 GB | Đủ; thêm k3s agent 0.5 GB → ~1.3 GB |
 | 6 (7 PostgreSQL) | 7 x 0.3 + 4 x 0.1 + 0.7 | ~3.2 GB | 8 GB | Đủ |
-| 6 (11 PostgreSQL, shard tách instance - PQ-22) | 11 x 0.3 + 0.4 + 0.7 | ~4.4 GB | 8 GB | Đủ |
-| 6 (13 PostgreSQL, gồm 2 standby Booking - PQ-27) | 13 x 0.3 + 0.4 + 0.7 | ~5.0 GB | 8 GB | Đủ RAM, nhưng standby cùng máy với bản chính thì mất ý nghĩa (PQ-119) |
-| 1, 2 nếu DB theo rationale 04 (5 PostgreSQL mỗi máy) | 4.5 + 5 x 0.3 | ~6.0 GB | 8 GB | Đủ; một máy gánh thêm 3 DB không shard + 4 Redis thì ~7.3 GB, sát |
+| 6 (11 PostgreSQL, shard tách instance - PQ-22) | 11 x 0.3 + 0.4 + 0.7 | ~4.4 GB | 8 GB | Không dùng (PQ-44) |
+| 6 (13 PostgreSQL, gồm 2 standby - bản cũ của rationale 04) | 13 x 0.3 + 0.4 + 0.7 | ~5.0 GB | 8 GB | Không dùng (PQ-44) |
+| **6 (15 PostgreSQL + Elasticsearch 1 GB - đã chốt, PQ-119 (d))** | 15 x 0.3 + 0.4 + 1.0 + 0.7 | **~6.6 GB** | 8 GB | Đủ nhưng còn ~1.4 GB; phải đo ở GĐ2. Thêm k3s agent 0.5 GB → ~7.1 GB, sát |
+| 1, 2 nếu DB theo bản cũ của rationale 04 (5 PostgreSQL mỗi máy) | 4.5 + 5 x 0.3 | ~6.0 GB | 8 GB | Không dùng (PQ-44, PQ-119) |
 | 4 (Gateway + Eureka dùng chung) | 1.5 + 0.75 + 2 x 0.5 + 0.1 (Redis rate limit) + 0.7 | ~4.05 GB | 8 GB | Đủ; thêm k3s ~6.05 GB |
 | 4 (**đề xuất PQ-110**: Gateway riêng, Eureka chung) | 1.5 + 2 x 0.75 + 2 x 0.5 + 0.1 + 0.1 (proxy) + 0.7 | ~4.9 GB | 8 GB | Đủ; thêm k3s ~6.9 GB, sát |
 | 4 (hai team riêng Gateway + Eureka) | 1.5 + 2 x 0.75 + 4 x 0.5 + 0.1 + 0.1 + 0.7 | ~5.9 GB | 8 GB | Đủ; **thêm k3s ~7.9 GB, quá sát** |
@@ -86,24 +87,24 @@ Giả định khi ước tính: mỗi JVM Spring Boot giới hạn 768 MB, OS + 
 
 Kết luận: giữ e2-standard-2 cho Máy 1, 2, 6. Máy 4 là ràng buộc chính; nếu làm k3s cùng Gateway riêng thì nâng lên e2-standard-4: C tăng từ 4 lên 6 vCPU, dùng 2 trong 4 vCPU dư (DR-19). e2-small (Máy 3) và e2-medium (Máy 5) là loại shared-core, CPU duy trì khoảng 0.5 và 1 vCPU ([GCP E2](https://docs.cloud.google.com/compute/docs/general-purpose-machines), kiểm lại ở GĐ1): đủ cho nginx, còn PMS phải đo ở GĐ2.
 
-> [!warning] Nơi đặt PostgreSQL chưa thống nhất (DR-24, PQ-119)
-> Phương án A (chốt 2026-11-25) đặt **mọi** DB trên Máy 6. [[design-rationales/architecture-design-rationales/04-physical-shard-and-booking-standby-rationale|Rationale 04]] (chốt cùng ngày) đặt shard `vn` ở Máy 1, `th` ở Máy 2, standby Booking chéo máy. Bảng và sơ đồ ở §1 đang theo phương án A cho tới khi PQ-119 chốt.
+> [!note] Nơi đặt PostgreSQL đã chốt (DR-24, PQ-119, 2026-11-25)
+> **Mọi** DB, Redis, Elasticsearch trên Máy 6, không standby; [[design-rationales/architecture-design-rationales/04-physical-shard-and-booking-standby-rationale|Rationale 04]] đã sửa theo (PQ-44 của PLAN-M1-02).
 >
-> Hệ quả cần cân: theo rationale 04, tắt cả Máy 1 thì Account và Search mất DB `vn` và phần `global` (chỉ Booking có standby), nên drill T06 không đạt như đang viết. Theo phương án A, T06 đạt nhưng Máy 6 là điểm lỗi đơn và hai shard chung một máy.
+> Hệ quả: tắt Máy 1 hoặc 2 không mất DB nên drill T06 đạt như đang viết; đổi lại **Máy 6 là điểm lỗi đơn** của toàn PP và hai shard chung một máy (D05 §9).
 
 ## 3. Ổ đĩa
 
 | Máy | Cần | Ghi chú |
 |---|---|---|
 | 4 | Dành dung lượng cho log Kafka | Forum D02 §4 "decent storage space for Kafka"; tài liệu nguồn chưa ghi dung lượng → đề xuất đặt retention theo giờ và giới hạn byte, chốt số ở GĐ3 (DR-17) |
-| 6 | Dữ liệu PostgreSQL + WAL | Docker volume; snapshot ổ đĩa trước ngày demo |
+| 6 | Dữ liệu PostgreSQL + WAL, index Elasticsearch | Docker volume; snapshot ổ đĩa trước ngày demo; `pg_dump` ra nơi private **ngoài Máy 6** (PQ-50 của PLAN-M1-02). `vm.max_map_count` cho Elasticsearch |
 | Còn lại | Image + log container | Giới hạn log driver để không đầy đĩa |
 
 ## 4. Thứ tự khởi động
 
 ```mermaid
 flowchart LR
-    S1["1. Máy 6<br/>PostgreSQL, Redis"] --> S2["2. Máy 4<br/>Kafka, Eureka"]
+    S1["1. Máy 6<br/>PostgreSQL, Redis, Elasticsearch"] --> S2["2. Máy 4<br/>Kafka, Eureka"]
     S2 --> S3["3. Máy 5<br/>PMS"]
     S3 --> S4["4. Máy 1, 2<br/>service"]
     S4 --> S5["5. Máy 4<br/>Gateway nhận traffic"]

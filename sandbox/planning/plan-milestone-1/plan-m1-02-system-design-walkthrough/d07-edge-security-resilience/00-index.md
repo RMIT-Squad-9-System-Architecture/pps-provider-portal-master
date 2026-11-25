@@ -20,6 +20,12 @@ Chưa có note walkthrough nào; thêm note khi bắt đầu walkthrough D07.
 | # | Note | Nội dung |
 |---|---|---|
 
+## 📥 Đầu vào đã chốt
+
+| PQ / nguồn | Nội dung | Trạng thái |
+|---|---|---|
+| D05 | ACL của 4 Redis, hành vi khi Token Revocation Store lỗi, TLS và user Elasticsearch, `503` khi `account_global` chết, token mang `providerId` ([[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d05-data-storage-strategy/01-data-storage-strategy-walkthrough#8. Redis và vô hiệu hóa cache\|D05 §8]], [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d05-data-storage-strategy/01-data-storage-strategy-walkthrough#9. Sẵn sàng và bền dữ liệu\|§9]]) | 📝 Đề xuất D05, chờ PQ-48 |
+
 ## 🔗 Liên kết kiến thức
 - [[design-rationales/architecture-design-rationales/03-data-model-per-service-rationale#R13a - Circuit breaker cho lời gọi PayPal (release / refund)|Rationale R13a]] - đầu vào: circuit breaker `paypal` trong Booking Service (fallback queue + idempotency key), theo [[knowledge/w8/04-circuit-breaker/00-index|W8 Circuit Breaker]]
 - [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/01-overview|PLAN-M1-02 Overview]]

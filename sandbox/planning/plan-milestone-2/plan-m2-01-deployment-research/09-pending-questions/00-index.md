@@ -15,17 +15,17 @@ aliases: [PLAN-M2-01 Pending Questions, Câu hỏi chờ chốt PLAN-M2-01]
 | # | Note | Ai chốt | Nội dung | Còn mở |
 |---|---|---|---|---|
 | 01 | [[sandbox/planning/plan-milestone-2/plan-m2-01-deployment-research/09-pending-questions/01-lecturer-questions\|Hỏi thầy]] | Thầy | Mạng/lịch phỏng vấn, Máy 6 | 2 (không chặn) |
-| 02 | [[sandbox/planning/plan-milestone-2/plan-m2-01-deployment-research/09-pending-questions/02-pp-team\|Team PP / người dùng]] | Team PP, người dùng | Tài khoản, domain, đường ra, registry, go/no-go k3s, cách lùi, Search, FE → Gateway, nơi đặt DB | 9 (2 chặn GĐ1; PQ-119 gấp vì D05, D15) |
+| 02 | [[sandbox/planning/plan-milestone-2/plan-m2-01-deployment-research/09-pending-questions/02-pp-team\|Team PP / người dùng]] | Team PP, người dùng | Tài khoản, domain, đường ra, registry, go/no-go k3s, cách lùi, Search, FE → Gateway | 8 (2 chặn GĐ1) |
 | 03 | [[sandbox/planning/plan-milestone-2/plan-m2-01-deployment-research/09-pending-questions/03-cp-team\|Team CP]] | Team CP | Gateway/Discovery chung, xác nhận phương án A, dung lượng CP | 3 (2 chặn GĐ1) |
 | 04 | [[sandbox/planning/plan-milestone-2/plan-m2-01-deployment-research/09-pending-questions/04-partner-squad\|Squad đối tác]] | Hai squad | Host Máy 5, đường Kafka, cách truy cập | 3 (không chặn GĐ1, chặn GĐ3) |
-| 05 | [[sandbox/planning/plan-milestone-2/plan-m2-01-deployment-research/09-pending-questions/05-closed-history\|Đã chốt]] | - | Lịch sử | 2 mục |
+| 05 | [[sandbox/planning/plan-milestone-2/plan-m2-01-deployment-research/09-pending-questions/05-closed-history\|Đã chốt]] | - | Lịch sử | 3 mục |
 
-**Dashboard (2026-11-25):** 17 mở · 2 đóng (PQ-101, PQ-104) · 4 chặn GĐ1 (PQ-105, 106, 110, 111).
+**Dashboard (2026-11-25):** 16 mở · 3 đóng (PQ-101, PQ-104, PQ-119) · 4 chặn GĐ1 (PQ-105, 106, 110, 111).
 
 ```mermaid
 flowchart LR
-    L["Hỏi thầy<br/>2"] --> H["Đã chốt<br/>2"]
-    PP["Team PP<br/>9"] --> H
+    L["Hỏi thầy<br/>2"] --> H["Đã chốt<br/>3"]
+    PP["Team PP<br/>8"] --> H
     CP["Team CP<br/>3"] --> H
     SQ["Squad đối tác<br/>3"] --> H
     style PP fill:#1F618D,stroke:#154360,color:#ffffff
@@ -38,8 +38,9 @@ flowchart LR
 
 | Mã | Nội dung | Ảnh hưởng ở đây |
 |---|---|---|
-| PLAN-M1-02 PQ-22 (✅ 2026-11-25) | 2 instance PostgreSQL mỗi service có shard, `vn` Máy 1, `th` Máy 2 | **Lệch với Máy 6** → PQ-119 |
-| PLAN-M1-02 PQ-27 (✅ 2026-11-25; còn chờ Minh xác nhận Máy 1, 2 cùng mạng) | Standby Booking đặt ở máy kia | PQ-119, drill T04, T06. Theo phương án A, Máy 1 và 2 của PP cùng subnet 10.20.0.0/24 |
+| PLAN-M1-02 PQ-22 (✅ 2026-11-25, sửa ở PQ-44) | 3 instance PostgreSQL mỗi service có shard, tổng 15, ở Máy 6 | Hết lệch; PQ-119 đóng |
+| PLAN-M1-02 PQ-27 (✅ 2026-11-25, sửa ở PQ-44) | Không standby | Không cần luồng replication giữa Máy 1 và 2 |
+| PLAN-M1-02 PQ-50 | Nơi và chu kỳ backup, biến devops | GĐ2, GĐ3 |
 | PLAN-M1-02 PQ-31, PQ-32 (PP đề xuất 2026-11-25, chờ CP + Squad 10 qua PQ-42) | Squad 9 host Máy 5; PMS nối broker của từng squad | PQ-113, PQ-114 |
 
 ## 🔗 Liên kết kiến thức

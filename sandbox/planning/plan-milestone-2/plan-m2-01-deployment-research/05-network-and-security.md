@@ -36,7 +36,7 @@ Port là giá trị mặc định của công nghệ; port service chốt ở G�
 | N3 | Máy 4 Gateway | Máy 1, 2 | HTTP, port service | Định tuyến theo Eureka (BE-U05, U06) | Chỉ từ IP Máy 4 |
 | N4 | Máy 1, 2 | Máy 4 Eureka | 8761 + credential | Đăng ký, heartbeat | Chỉ subnet backend |
 | N5 | Máy 1, 2 | Máy 4 Kafka | 9092 SASL | `pp.*`, `rs.*`, topic PMS | Chỉ subnet backend |
-| N6 | Máy 1, 2 | Máy 6 | 5432, 6379 | DB và Redis của chính service (nơi đặt DB chờ PQ-119; nếu DB ở Máy 1, 2 thì thêm luồng 5432 giữa Máy 1 và 2 cho truy vấn shard và replication) | Chỉ Máy 1, 2 |
+| N6 | Máy 1, 2 | Máy 6 | 5411 - 5425 (15 PostgreSQL), 6381 - 6384 (4 Redis), 9200 TLS (Elasticsearch, chỉ Search) - port là đề xuất của D05 §2, chốt ở DevOps registry | DB, Redis, Elasticsearch của chính service; mỗi kho một credential | Chỉ Máy 1, 2; không mở internet |
 | N7 | **Máy 4 Gateway** | **Máy 6** Token Revocation Store | Redis, user chỉ đọc | Từ chối token đã thu hồi (D03 R7, PP-LOGIN-M03) | Chỉ IP Máy 4, chỉ port Redis đó |
 | N8 | Máy 5 PMS | Máy 4 Kafka | 9092 SASL | BE-U09 | Chỉ IP Máy 5 |
 | N9 | Squad đối tác; Máy 5 ra Kafka của squad đối tác (PM4) | Máy 5 / Kafka | Theo PQ-114, PQ-115 | PMS liên squad | Danh sách IP + xác thực |

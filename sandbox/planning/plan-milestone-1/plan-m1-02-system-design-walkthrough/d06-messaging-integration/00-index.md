@@ -26,6 +26,7 @@ Chưa có note walkthrough nào; thêm note khi bắt đầu walkthrough D06.
 |---|---|---|
 | PQ-32 | Topic `pms.*`, broker, correlation, gửi lại ([[design-rationales/integration-design-rationales/02-pms-shared-design-rationale#4. Topic đề xuất\|Rationale PMS §4]]) | 🟡 PP đề xuất, chờ CP + Squad 10 |
 | PQ-33 | CP trả lời PMS về rating; PP không gửi kèm rating | 🟡 PP đề xuất, chờ CP + Squad 10 |
+| D05 | Consumer group riêng mỗi shard (`search.vn`, `search.th`...), `parked_event`, DLT, event `pp.*` mang `country_code` và `source_version` ([[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d05-data-storage-strategy/01-data-storage-strategy-walkthrough#6. Outbox và inbox\|D05 §6]]) | 📝 Đề xuất D05, chờ PQ-48 |
 
 ## 🔗 Liên kết kiến thức
 - [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/01-overview|PLAN-M1-02 Overview]]

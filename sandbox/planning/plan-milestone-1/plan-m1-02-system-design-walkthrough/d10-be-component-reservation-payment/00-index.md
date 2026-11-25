@@ -20,6 +20,12 @@ Chưa có note walkthrough nào; thêm note khi bắt đầu walkthrough D10.
 | # | Note | Nội dung |
 |---|---|---|
 
+## 📥 Đầu vào đã chốt
+
+| PQ / nguồn | Nội dung | Trạng thái |
+|---|---|---|
+| D05 | Repository theo shard, ghi `booking_directory` trước, `request_response`, relay và reconciler ([[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d05-data-storage-strategy/01-data-storage-strategy-walkthrough#5.3. Tạo booking và gửi lại\|D05 §5.3]]) | 📝 Đề xuất D05, chờ PQ-48 |
+
 ## 🔗 Liên kết kiến thức
 - [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/01-overview|PLAN-M1-02 Overview]]
 - [[assignment-requirements/vi/03-provider-portal-srs-vi|PP SRS (VI)]]

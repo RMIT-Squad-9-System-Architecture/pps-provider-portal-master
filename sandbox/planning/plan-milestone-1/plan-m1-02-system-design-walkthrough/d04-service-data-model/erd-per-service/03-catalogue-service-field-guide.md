@@ -27,6 +27,8 @@ created: 2026-11-24
 
 Catalogue DB: PostgreSQL. Shards vn, th by country of the branch + global schema. Authoritative owner of branches, rooms, images, amenities, discounts.
 
+**Sửa 2026-11-25 (PQ-44):** `catalogue_vn`, `catalogue_th`, `catalogue_global` là **ba instance** PostgreSQL; ghi `room_directory` trước, shard sau ([[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d05-data-storage-strategy/01-data-storage-strategy-walkthrough#5.4. Các luồng khác|D05 §5.4]]). Đề xuất thêm bảng global `branch_directory` (`branch_id` PK → `shard_id`) vì hiện chưa có đường tra `branchId` → shard - **Đề xuất D05, chưa có trên ERD v0.2** (PQ-46).
+
 | #   | Bảng                                                     | Vị trí                                       | Vai trò                                                                                                                                                                                                                    | Requirement chính                                  | State machine                                                                                                                                       |
 | --- | -------------------------------------------------------- | -------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
 | 3.1 | [[#3.1. discount_package\|`discount_package`]]           | global (not sharded)                         | Gói giảm giá do lễ tân định nghĩa (nhiều gói mỗi provider), áp cho khách **Premium**, hiệu lực tới khi hủy chương trình.                                                                                                   | PP-DISCOUNT-S01, PP-DISCOUNT-S02                   | [[sandbox/handoffs/handoffs-milestone-1/ho-m1-03-d04-data-model-erd-conventions/04-state-machines#SM-06 Discount package\|SM-06]]                   |
@@ -207,7 +209,7 @@ flowchart TB
 | PK | `room_id` | `UUID` | Khóa chính, giữ nguyên cả khi archive | Contract `roomId` |
 | FK | `branch_id` | `UUID` | Branch chứa listing | FK |
 | SK | `country_code` | `CHAR(2)` | Shard key, lặp từ branch để định tuyến mà không cần join | `SK` |
-| RF | `discount_package_id` | `UUID NULL` | Gói giảm giá đang gán; `NULL` = không giảm. Một phòng tối đa một gói (contract: "policies never stack") | PP-DISCOUNT-S01; `RF` vì gói ở schema global |
+| RF | `discount_package_id` | `UUID NULL` | Gói giảm giá đang gán; `NULL` = không giảm. Một phòng tối đa một gói (contract: "policies never stack") | PP-DISCOUNT-S01; `RF` vì gói ở instance `global` |
 | - | `name` | `VARCHAR(120)` | Tên listing | PP-SEARCH-S03 |
 | - | `description` | `VARCHAR(2000) NULL` | Mô tả phòng | - |
 | - | `room_type` | `ENUM(BUNK_BED, SINGLE_TWIN_BED, DOUBLE_BED)` | Loại phòng: giường tầng, đơn/đôi riêng, giường đôi - tách khỏi loại provider | A06, PP-SEARCH-M01 🎁 |
@@ -234,7 +236,7 @@ flowchart TB
 |---|---|---|---|---|
 | PK,RF | `room_id` | `UUID` | Phòng được tra | `RF` tới `room_listing` / `archived_room_listing` ở shard |
 | - | `shard_id` | `VARCHAR(8)` | Shard chứa phòng | - |
-| - | `state` | `ENUM(ACTIVE, ARCHIVED)` | Phòng đang active hay đã archive → biết đọc bảng nào | SM-05 T2 |
+| - | `state` | `ENUM(ACTIVE, ARCHIVED)` | Phòng đang active hay đã archive → biết đọc bảng nào. Cập nhật sau qua outbox của shard nên chỉ là **gợi ý**; sai thì đọc bảng còn lại trong cùng shard (D05 §5.4) | SM-05 T2 |
 | - | `updated_at` | `TIMESTAMPTZ` | Thời điểm cập nhật | - |
 
 ### 3.8. room_image

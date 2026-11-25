@@ -43,7 +43,7 @@ Bản áp dụng đầy đủ cho PP: [[sandbox/planning/plan-milestone-1/plan-m
 | Kiểu đường | Khi nào dùng |
 |---|---|
 | **Nét liền** | FK trong **cùng một database**, DB kiểm tra được (`REFERENCES`) |
-| **Nét đứt** | Tham chiếu bằng ID, **không** có ràng buộc DB: sang service khác, sang database khác của cùng service (schema global ↔ shard), hoặc sang object storage |
+| **Nét đứt** | Tham chiếu bằng ID, **không** có ràng buộc DB: sang service khác, sang database khác của cùng service (instance `global` ↔ shard), hoặc sang object storage |
 
 - Đường vuông góc (orthogonal), đi ra từ **dòng PK** của bảng cha và đi vào **dòng FK** của bảng con; tuyến dọc chỉ khi hai bảng xếp chồng.
 - Nhiều bảng con cùng phía của một bảng cha dùng chung một **trục (trunk)** rồi tách nhánh.
@@ -77,7 +77,7 @@ Quy tắc nhất quán: mỗi cột `RF` có **đúng một** nét đứt; mỗi
 | Phần trăm, rating | `NUMERIC(5,2)`, `NUMERIC(2,1)` | `percent_off` |
 | Mã | `CHAR(2)` quốc gia ISO, `VARCHAR(6)` `cityCode` `VN-SGN` | |
 | Snapshot | `JSONB` cho value object sao chép tại một thời điểm | `booking_quote.applied_discount` |
-| Full-text | `TSVECTOR` | `search_vector` |
+| Full-text | `TSVECTOR`; ở Search Service là đường lùi của Elasticsearch 🎁 (D05 §7.4) | `search_vector` |
 
 ## 5. Đặt tên
 

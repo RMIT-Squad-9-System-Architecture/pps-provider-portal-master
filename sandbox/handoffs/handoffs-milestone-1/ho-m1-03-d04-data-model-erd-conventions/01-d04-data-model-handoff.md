@@ -29,11 +29,12 @@ created: 2026-11-24
 | Quy ước ERD | [[sandbox/handoffs/handoffs-milestone-1/ho-m1-03-d04-data-model-erd-conventions/02-erd-design-conventions\|02-erd-design-conventions]] + [[sandbox/handoffs/handoffs-milestone-1/ho-m1-03-d04-data-model-erd-conventions/03-erd-conventions-sample.excalidraw\|sơ đồ mẫu]] | Để gửi CP |
 | State machines | [[sandbox/handoffs/handoffs-milestone-1/ho-m1-03-d04-data-model-erd-conventions/04-state-machines\|04-state-machines]] | SM-01 → SM-18, liên kết chéo theo mã bước |
 | Rationale | [[design-rationales/architecture-design-rationales/03-data-model-per-service-rationale\|Data Model per Service Rationale]] | Lựa chọn, phương án thay thế, trade-off |
-| Rationale shard vật lý + standby | [[design-rationales/architecture-design-rationales/04-physical-shard-and-booking-standby-rationale\|Physical Shard and Booking Standby]] | PQ-22, PQ-27 (2026-11-25) |
+| Rationale shard vật lý + standby | [[design-rationales/architecture-design-rationales/04-physical-shard-and-booking-standby-rationale\|Physical Shard and Booking Standby]] | PQ-22, PQ-27 (2026-11-25); sửa cùng ngày ở PQ-44: 15 PostgreSQL ở Máy 6, không standby |
+| Rationale lưu trữ D05 | [[design-rationales/architecture-design-rationales/06-data-storage-strategy-rationale\|Data Storage Strategy Rationale]] + [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d05-data-storage-strategy/01-data-storage-strategy-walkthrough\|D05 Walkthrough]] | Giao thức ghi nhiều instance, Elasticsearch, cache theo phiên bản (đề xuất, PQ-48); cột và bảng mới cho ERD v03 (PQ-46) |
 
 ## Gửi team CP
 
-**CP đã trả lời 2026-11-24** (note `06-pp-design-alignment` của CP vault, ghi lại ở [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/06-cp-alignment-2026-11-24\|CP Alignment]]): CP nhận toàn bộ mục 1 → 3 (K45), cả squad dùng Excalidraw (K46), luật hủy escrow theo phương án A (C4) thay cho mục 5 cũ.
+**CP đã trả lời 2026-11-24** (note `06-pp-design-alignment` của CP vault, ghi lại ở [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/06-cp-alignment-2026-11-24|CP Alignment]]): CP nhận toàn bộ mục 1 → 3 (K45), cả squad dùng Excalidraw (K46), luật hủy escrow theo phương án A (C4) thay cho mục 5 cũ.
 
 | # | Nội dung cần CP xác nhận | Vì sao | CP trả lời |
 |---|---|---|---|

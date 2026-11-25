@@ -149,12 +149,12 @@ Mọi thư mục dùng để chứa tài liệu Markdown phải có `00-index.md
 |---|---|
 | Tài liệu nguồn | "RoomScanner – Kế hoạch phân bổ và sử dụng VM (Ultimo)" (`@Neko`, 23/11/2026, **bản chốt 25/11/2026**), file ở thư mục cha của repository, không được Git theo dõi; nội dung đã đưa vào PLAN-M2-01. Khi hai bên khác nhau thì **theo PLAN-M2-01** (đã đối chiếu DR-01 → DR-24; điểm 🔴 còn chờ PQ). File đổi thì đối chiếu lại và cập nhật plan cùng đợt |
 | Phương án | ✅ **A — thuần GCP, 3 tài khoản Free Trial** (chốt 2026-11-25, PQ-104; [[design-rationales/architecture-design-rationales/05-deployment-hosting-rationale\|Rationale Hosting]]). B (AWS + GCP), laptop, Oracle **không chọn**, chỉ là hồ sơ; cách lùi khi mất tài khoản chờ PQ-116. CP xác nhận chờ PQ-111 |
-| Phân bổ máy | ⚠ **Nơi đặt DB chưa thống nhất** (Máy 6 theo phương án A; Máy 1, 2 theo [[design-rationales/architecture-design-rationales/04-physical-shard-and-booking-standby-rationale\|Rationale 04]]) → PQ-119, không tự chọn. 10 VM, region asia-southeast1. Mỗi team: Máy 1, 2 (backend, e2-standard-2), Máy 3 (frontend, e2-small), Máy 6 (DB/cache, e2-standard-2); chung squad: Máy 4 (Kafka + Gateway + Discovery, e2-standard-2), Máy 5 (PMS, e2-medium) |
+| Phân bổ máy | ✅ **Mọi DB của PP ở Máy 6**: 15 PostgreSQL + 4 Redis + 1 Elasticsearch, không standby (PQ-119 (d), chốt 2026-11-25; [[design-rationales/architecture-design-rationales/04-physical-shard-and-booking-standby-rationale\|Rationale 04]]). 10 VM, region asia-southeast1. Mỗi team: Máy 1, 2 (backend, e2-standard-2), Máy 3 (frontend, e2-small), Máy 6 (DB/cache, e2-standard-2); chung squad: Máy 4 (Kafka + Gateway + Discovery, e2-standard-2), Máy 5 (PMS, e2-medium) |
 | Tài khoản và mạng | A = CP (8 vCPU, 10.10.0.0/24) · B = PP (8 vCPU, 10.20.0.0/24) · C = chung Máy 4, 5 (4 vCPU, 10.30.0.0/24). VPC custom mode, peering A-C và B-C (A-B chỉ khi làm k3s), dùng IP nội bộ; internet chỉ vào FE 80/443 và Gateway 443. Trial không xin tăng quota được: 4 vCPU dư ở C là chỗ dư duy nhất (DR-19) |
 | Chi phí và lịch | Đăng ký khoảng 05/12 (credit $300, 90 ngày); tới 05/01 chỉ bật khi làm việc, từ 06/01 chạy 24/7 tới hết phỏng vấn; cảnh báo $150 / $240 / $300 |
 | Service PP | 7 service / 10 instance theo D03; Account, Booking trên cả Máy 1 và 2 (đã chốt); plan **đề xuất** thêm Search (DR-01, PQ-117) |
 | Compose và k3s | Docker Compose trước; k3s (DEP-U06) chỉ ở GĐ6 khi Compose đã ổn, không kịp thì bỏ (nguyên tắc đã chốt; điều kiện go/no-go chờ PQ-109) |
-| Giai đoạn hiện tại | Xem [[sandbox/planning/plan-milestone-2/plan-m2-01-deployment-research/02-roadmap#1. Con trỏ hiện tại\|Roadmap §1]] (2026-11-25: **GĐ0**, chặn GĐ1 bởi PQ-105, PQ-106, PQ-110, PQ-111; gấp: PQ-119) |
+| Giai đoạn hiện tại | Xem [[sandbox/planning/plan-milestone-2/plan-m2-01-deployment-research/02-roadmap#1. Con trỏ hiện tại\|Roadmap §1]] (2026-11-25: **GĐ0**, chặn GĐ1 bởi PQ-105, PQ-106, PQ-110, PQ-111) |
 | Đã chốt từ trước | Ultimo (§3b); Kafka 1 broker dùng chung CP; kho ảnh R2; 5 máy là điều kiện HD (Forum D02) |
 
 1. **Thứ tự đọc mỗi phiên deploy:** `02-roadmap.md` §1 (con trỏ) → giai đoạn đang làm ở §3 → `09-pending-questions/` → note chuyên đề (03 → 08) của việc đang làm → [[technical-documents/devops/00-index|DevOps registry]]. Vẫn đọc `clarifications/` và `forum-qna/` theo §3d, §3e.
@@ -193,7 +193,7 @@ Mục tiêu: làm lần lượt theo phụ thuộc, không làm trùng, không g
 | 1. Đồng bộ | `git fetch`; chậm hơn `origin/main` thì pull trước khi sửa | Working tree sạch và ngang `origin/main`. Có thay đổi lạ thì hỏi chủ của nó, không sửa đè |
 | 2. Nhận việc | Lấy dòng trên cùng còn mở ở §6.3 mà cột "Cần trước" đã đủ; một việc chỉ một người làm tại một thời điểm | Issue trên board ở In-Progress, đúng người |
 | 3. Đọc đầu vào | AGENTS → sổ PQ → `clarifications/`, `forum-qna/` (§3d, §3e) → mục "📥 Đầu vào đã chốt" trong index của design → rationale liên quan | Biết phần nào đã chốt, phần nào mới là đề xuất |
-| 4. Kiểm tra đã có chưa | Tra [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/04-closed-history|Đã chốt]], contract, repo CP và PMS **sau khi fetch** | Không mở lại điều đã chốt, không hỏi trùng |
+| 4. Kiểm tra đã có chưa | Tra [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/04-closed-history\|Đã chốt]], contract, repo CP và PMS **sau khi fetch** | Không mở lại điều đã chốt, không hỏi trùng |
 | 5. Làm | Nhánh `feature/<tên>/...` cho design; discussion, requirement và sổ PQ đi thẳng `main` (Stand-up 24/11) | Trace được tới ID requirement |
 | 6. Ghi cùng đợt | Rationale → design index → state machine / field guide → sổ PQ (02, 03 → 04, dashboard) → dependency matrix → status-tracking (§3c.8, §4) | Không còn tài liệu nào nói trạng thái cũ |
 | 7. Commit, pull, push | Commit **trước**, rồi pull, rồi push. Conflict: giữ nội dung của `origin/main`, chỉ thêm phần mới | Không `push --force`, không discard khi chưa xem |
@@ -215,10 +215,10 @@ Hạn lấy từ [[meeting-minutes/sprint-1-22-11-2026/02-2026-11-24-daily-stand
 
 | # | Việc | Ai | Hạn | Cần trước | Trạng thái |
 |---|---|---|---|---|---|
-| 1 | Chốt sổ PQ của PP (S1-32) | Hải | 25/11 09:00 | - | ✅ Không còn câu hỏi mở; 4 việc chờ ở note 02, 3 việc chờ CP ở note 03 |
+| 1 | Chốt sổ PQ của PP (S1-32) | Hải | 25/11 09:00 | - | ✅ Chốt 09:00; sau D05 (PQ-46 → PQ-50) sổ còn 1 câu mở (PQ-50), 7 việc chờ ở note 02, 4 việc ở note 03 |
 | 2 | Nhắc giảng viên về Forum D03, D04 (S1-32) | Hải | 25/11 09:00 | - | ⚪ [[sandbox/handoffs/handoffs-milestone-1/ho-m1-01-api-contract-pp-side/02-outgoing-messages-2026-11-25\|Tin soạn sẵn §4]] |
-| 3 | Xác nhận PQ-16, PQ-30, PQ-38; kiểm mạng Máy 1 - Máy 2 (PQ-27) | Bách, Minh | 25/11 | #1 | ⏳ |
-| 4 | D05, D06 (S1-26) | Minh | 25/11 21:00 | D03, D04, PQ-22, 27, 32, 43 | ⚪ |
+| 3 | Xác nhận PQ-16, PQ-30, PQ-38 (phần kiểm mạng Máy 1 - Máy 2 hết cần từ PQ-44) | Bách, Minh | 25/11 | #1 | ⏳ |
+| 4 | D05, D06 (S1-26) | Minh | 25/11 21:00 | D03, D04, PQ-22, 27, 32, 43 | 🟡 D05 có walkthrough chờ review (PQ-48); D06 ⚪ |
 | 5 | D07, D09, D12, D13 (S1-29) | Hải | 25/11 21:00 | D03; D12 xem bảng dưới | ⚪ |
 | 6 | Gửi CP đề xuất PMS (PQ-42, PQ-41) | Hải | 26/11, trước T64 | #1 | ⚪ [[sandbox/handoffs/handoffs-milestone-1/ho-m1-01-api-contract-pp-side/02-outgoing-messages-2026-11-25\|Tin soạn sẵn §3]] |
 | 7 | Review PR #3 contract (PQ-09, S1-15) | Hải | 26/11 22:00 | - | ⚪ [[sandbox/handoffs/handoffs-milestone-1/ho-m1-01-api-contract-pp-side/02-outgoing-messages-2026-11-25\|Comment soạn sẵn §2]] |
@@ -239,7 +239,7 @@ Hạn lấy từ [[meeting-minutes/sprint-1-22-11-2026/02-2026-11-24-daily-stand
 |---|---|---|---|
 | D12 (25/11) | D10 | D10 hạn 26/11 | Dựa trên API Booking trong contract, rà lại sau D10 |
 | D15 (26/11 21:00) | D08 | D08 hạn 22:00 cùng ngày | Dùng D03 + "Đầu vào đã chốt", rà lại sau D08 |
-| D11 (26/11) | D18 | D18 hạn 27/11 | Dùng [[design-rationales/integration-design-rationales/02-pms-shared-design-rationale|PMS Shared Design Rationale]], rà lại sau D18 |
+| D11 (26/11) | D18 | D18 hạn 27/11 | Dùng [[design-rationales/integration-design-rationales/02-pms-shared-design-rationale\|PMS Shared Design Rationale]], rà lại sau D18 |
 | D17 (27/11) | D16 | D16 hạn 01/12 | Viết theo D14, D15 trước, bổ sung ví dụ từ D16 sau |
 
 Xong một dòng: cập nhật sổ PQ và status-tracking trước, rồi đổi trạng thái ở bảng này. Dòng mới thêm vào đúng vị trí phụ thuộc.

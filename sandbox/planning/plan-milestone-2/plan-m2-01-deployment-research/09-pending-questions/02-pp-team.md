@@ -9,7 +9,7 @@ updated: 2026-11-25
 # 🟦 Team PP và người dùng
 
 > [!abstract] Tóm tắt
-> Chín quyết định thuộc về team PP và người dùng; PQ-105, PQ-106 chặn GĐ1; **PQ-119 cần chốt gấp** vì D05, D15. PQ-104 (phương án) đã chốt A ngày 2026-11-25. Đề xuất chỉ là khuyến nghị của plan, chưa có hiệu lực tới khi được xác nhận.
+> Tám quyết định thuộc về team PP và người dùng; PQ-105, PQ-106 chặn GĐ1. PQ-104 (phương án) đã chốt A và PQ-119 (nơi đặt DB) đã chốt (d) ngày 2026-11-25. Đề xuất chỉ là khuyến nghị của plan, chưa có hiệu lực tới khi được xác nhận.
 
 **Điều hướng:** ⬆ [[sandbox/planning/plan-milestone-2/plan-m2-01-deployment-research/09-pending-questions/00-index|Pending Questions]] · ← Prev [[sandbox/planning/plan-milestone-2/plan-m2-01-deployment-research/09-pending-questions/01-lecturer-questions|Hỏi thầy]] · Next → [[sandbox/planning/plan-milestone-2/plan-m2-01-deployment-research/09-pending-questions/03-cp-team|Team CP]]
 
@@ -23,7 +23,6 @@ updated: 2026-11-25
 | PQ-116 | Khi A không khả thi (không đủ 3 người đủ điều kiện) hoặc một tài khoản bị khóa sát demo thì lùi về đâu? C chỉ dư 4 vCPU, không chứa nổi 8 vCPU của A hay B (DR-20) | Người thứ tư đủ điều kiện sẵn sàng đăng ký tài khoản thay thế khi cần; cứu hộ cuối là chạy Compose trên laptop nối Tailscale. Không mở lại B | GĐ5 (T10) |
 | PQ-117 | Search chạy trên cả Máy 1 và 2? Tài liệu nguồn chỉ ghi login và booking, service khác mỗi service một máy (DR-01) | Có: contract `02-kafka-topics.md` đòi ≥ 2 instance mỗi request topic, D03 ghi Search x 2 | GĐ4 |
 | PQ-118 | FE gọi Gateway: (a) trình duyệt gọi thẳng HTTPS public hay (b) nginx Máy 3 proxy qua peering? (DR-21) | (a); chốt cùng D07 và cách chia 443 của PQ-110 | GĐ3 |
-| PQ-119 | 13 PostgreSQL (PQ-22, PQ-27) đặt ở đâu? Phương án A: mọi DB trên Máy 6. [[design-rationales/architecture-design-rationales/04-physical-shard-and-booking-standby-rationale\|Rationale 04]]: `vn` Máy 1, `th` Máy 2, standby Booking chéo máy. Người chốt: Hải (rationale 04, D15) và Minh (phương án A, D05). (a) theo rationale 04, Máy 6 chỉ còn Redis và DB không shard; (b) bản chính ở Máy 6, standby Booking ở Máy 1, 2; (c) theo rationale 04 và bỏ Máy 6 | **(b)**: tắt Máy 1 vẫn còn mọi DB (T06), mất Máy 6 vẫn promote được Booking, vẫn 2 instance mỗi service; đổi lại hai shard chung một máy nên phải sửa PS1 và phần scalability của rationale 04. **Chưa chốt** | D05 (25/11), D15 (26/11), GĐ2 |
 
 ## 🔗 Liên kết kiến thức
 - [[sandbox/planning/plan-milestone-2/plan-m2-01-deployment-research/03-vm-options/03-comparison-and-cost|Comparison & Cost]]

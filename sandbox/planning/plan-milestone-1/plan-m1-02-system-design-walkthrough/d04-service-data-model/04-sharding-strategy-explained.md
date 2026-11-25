@@ -9,7 +9,7 @@ created: 2026-11-24
 # 🧭 Giải thích Sharding Strategy của Provider Portal
 
 > [!abstract] Tóm tắt
-> Note **giải thích** (không phải quyết định mới) gom lại sharding đã thiết kế rải rác ở Geo Model §5, D03 R10/R11, D04 Rationale R7 và các field guide. Ý chính: mỗi service sharded có **2 shard `vn`, `th`** + **1 schema global** nhỏ. Dữ liệu chỗ ở (branch, phòng, search doc, booking) shard theo **quốc gia của branch**; tài khoản provider shard theo **quốc gia cư trú** qua bảng `country_shard_map`. Khi request chỉ có ID (email, `bookingId`, `roomId`) thì tra **directory global** (có Redis cache phía trước) để tới **đúng một shard**, không bao giờ quét mọi shard. Phần 1-4 là nguyên lý chung, phần 5-7 là áp dụng vào PP, phần 8 là các flow.
+> Note **giải thích** (không phải quyết định mới) gom lại sharding đã thiết kế rải rác ở Geo Model §5, D03 R10/R11, D04 Rationale R7 và các field guide. Ý chính: mỗi service sharded có **2 shard `vn`, `th`** + **1 phần `global`** nhỏ; từ 2026-11-25 cả ba là **instance PostgreSQL riêng** (PQ-44, [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d05-data-storage-strategy/01-data-storage-strategy-walkthrough|D05]]). Dữ liệu chỗ ở (branch, phòng, search doc, booking) shard theo **quốc gia của branch**; tài khoản provider shard theo **quốc gia cư trú** qua bảng `country_shard_map`. Khi request chỉ có ID (email, `bookingId`, `roomId`) thì tra **directory global** (có Redis cache phía trước) để tới **đúng một shard**, không bao giờ quét mọi shard. Phần 1-4 là nguyên lý chung, phần 5-7 là áp dụng vào PP, phần 8 là các flow.
 
 **Điều hướng:** ⬆ [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d04-service-data-model/00-index|D04 Index]] · ← Prev [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d04-service-data-model/02-data-model-walkthrough|D04 Walkthrough]] · [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d05-data-storage-strategy/00-index|D05 Data Storage]]
 
@@ -67,7 +67,7 @@ flowchart LR
 | Khái niệm | Dữ liệu ở mỗi nơi | Mục đích | PP có dùng không |
 |---|---|---|---|
 | **Sharding** | **Khác nhau** (mỗi shard một phần dữ liệu) | Chia tải ghi/đọc và dung lượng; truy vấn chỉ đụng phần liên quan | ✅ Account, Catalogue, Search, Booking |
-| Replication (primary/replica) | **Giống nhau** (bản sao đầy đủ) | Chịu lỗi, chia tải đọc | Chỉ Booking có standby (PQ-27); chi tiết ở D05/D15 |
+| Replication (primary/replica) | **Giống nhau** (bản sao đầy đủ) | Chịu lỗi, chia tải đọc | Không dùng (PQ-27 sửa ở PQ-44, 2026-11-25); chi tiết ở D05 §9 |
 | Partitioning trong một PostgreSQL | Khác nhau, nhưng **cùng một server**, DB tự định tuyến | Quản lý bảng lớn | Không thay được sharding vì requirement muốn ứng dụng tự định tuyến tới shard |
 | Database-per-service (BE-U03) | Mỗi **service** một DB riêng, bảng khác nhau | Tách quyền sở hữu dữ liệu giữa service | ✅ - và sharding nằm **bên trong** DB của từng service |
 | Local replica (CQRS) | Bản sao **một phần** của dữ liệu service khác | Đọc nhanh không gọi sang service khác | ✅ `room_replica`, `*_search_doc` |
@@ -82,7 +82,7 @@ flowchart LR
 | Shard key | Cột quyết định dòng nằm ở shard nào; ERD đánh dấu `SK` | `branch.country_code`, `provider_account.shard_id` (suy từ `country_of_residence`) |
 | Quy tắc chọn shard (shard function) | Hàm từ giá trị shard key ra `shard_id` | `VN` → `vn`, `TH` → `th`; nước khác → tra bảng |
 | Shard resolver | Class trong service thực hiện quy tắc trên | `BranchShardResolver`, `AccountShardResolver` (Geo Model §4, Strategy pattern) |
-| Global schema | Phần **không shard** của cùng DB service, chứa bảng nhỏ dùng chung | `account_directory`, `country_shard_map`, `room_directory`, `discount_package` |
+| Global | Phần **không shard** của service, nằm ở **instance riêng** `<service>_global` (PQ-44), chứa bảng nhỏ dùng chung | `account_directory`, `country_shard_map`, `room_directory`, `discount_package` |
 | Directory (lookup table) | Bảng ánh xạ "ID → shard đang chứa nó" | `booking_directory(booking_id → shard_id)` |
 | Routing cache | Redis cache phía trước directory để khỏi đọc DB mỗi lần | `route:email:*`, `booking:{bookingId}:shard` |
 | Reference data nhân bản | Bảng nhỏ, ít đổi, copy vào mọi shard để FK vẫn nằm trong một shard | `country`, `city` |
@@ -126,29 +126,29 @@ Mức Medium (Modular Monolith + DTO + **sharding** + Redis) đã có sharding; 
 
 ## 6. Bản đồ shard của Provider Portal
 
-Mỗi service sharded có **một DB của riêng service** (BE-U03), bên trong có 3 phần: shard `vn`, shard `th`, schema `global`. Về vật lý (✅ PQ-22, [[design-rationales/architecture-design-rationales/04-physical-shard-and-booking-standby-rationale|Rationale]]): **2 instance PostgreSQL** mỗi service, `vn` + `global` ở Máy 1, `th` ở Máy 2; về logic thì code luôn chọn shard trước khi truy vấn.
+Mỗi service sharded có **DB của riêng service** (BE-U03) gồm 3 phần: shard `vn`, shard `th`, phần `global`. Về vật lý (✅ PQ-22 sửa ở PQ-44, [[design-rationales/architecture-design-rationales/04-physical-shard-and-booking-standby-rationale|Rationale]]): **3 instance PostgreSQL** mỗi service, tất cả ở Máy 6; về logic thì code luôn chọn shard trước khi truy vấn.
 
 ```mermaid
 flowchart TB
     subgraph ACC["Account DB (shard theo nước cư trú)"]
         A_VN["shard vn<br/>provider_account, provider_profile,<br/>sso_identity, refresh_token..."]
         A_TH["shard th<br/>cùng các bảng"]
-        A_G["global<br/>account_directory, country_shard_map,<br/>shard_migration"]
+        A_G["global (instance riêng)<br/>account_directory, country_shard_map,<br/>shard_migration"]
     end
     subgraph CAT["Catalogue DB (shard theo nước của branch)"]
         C_VN["shard vn<br/>branch, room_listing, room_image,<br/>+ copy country, city"]
         C_TH["shard th<br/>cùng các bảng"]
-        C_G["global<br/>room_directory, discount_package"]
+        C_G["global (instance riêng)<br/>room_directory, discount_package"]
     end
     subgraph SEA["Search DB (shard theo nước của branch)"]
         S_VN["shard vn<br/>*_search_doc, room_night_availability"]
         S_TH["shard th"]
-        S_G["global<br/>provider_shard_directory"]
+        S_G["global (instance riêng)<br/>provider_shard_directory"]
     end
     subgraph BOK["Booking DB (shard theo nước của branch)"]
         B_VN["shard vn<br/>reservation, room_night_inventory,<br/>escrow_transaction..."]
         B_TH["shard th"]
-        B_G["global<br/>booking_directory,<br/>room_directory_replica"]
+        B_G["global (instance riêng)<br/>booking_directory,<br/>room_directory_replica"]
     end
     R1["Redis Login Routing Cache<br/>route:email / route:phone"] -.-> A_G
     R2["Redis Search Cache<br/>provider:{id}:shards"] -.-> S_G
@@ -262,17 +262,18 @@ sequenceDiagram
     ACC->>G: SELECT shard_id FROM country_shard_map WHERE country_code = 'VN'
     G-->>ACC: vn
     ACC->>ACC: Sinh provider_id (UUID) ở ứng dụng
-    ACC->>G: INSERT account_directory (provider_id, email, phone, shard_id = vn)
+    ACC->>G: INSERT account_directory PENDING (provider_id, email, phone, shard_id = vn)
     Note over ACC,G: UK email / phone toàn hệ thống: trùng thì 409, dừng ở đây
-    ACC->>SH: INSERT provider_account (shard_id = vn), activation_token, outbox
-    ACC-->>FE: 201 PENDING_ACTIVATION, gửi email kích hoạt
+    ACC->>SH: INSERT provider_account (shard_id = vn), outbox
+    ACC->>G: account_directory PENDING sang ACTIVE, outbox gửi email
+    ACC-->>FE: 201 PENDING_ACTIVATION, email kích hoạt gửi sau bước 7
 ```
 
 | Bước | Giải thích |
 |---|---|
 | 2 | Quy tắc chọn shard Account = tra `country_shard_map` |
 | 4 | UUID sinh ở ứng dụng để biết ID trước khi ghi vào hai nơi (directory và shard) |
-| 5 | Directory ghi trước để **giữ chỗ** email/phone. Nếu bước 6 lỗi phải xóa dòng directory (bù trừ). Theo PQ-22: shard `vn` cùng instance với directory nên gói được vào một transaction; shard `th` ở instance khác nên cần bước bù trừ |
+| 5 | Directory ghi trước để **giữ chỗ** email/phone. Nếu bước 6 lỗi phải xóa dòng directory (bù trừ). Từ PQ-44 directory ở instance riêng nên **cả hai nước** đều cần `PENDING` + lease + bù trừ; bước 7 finalize (đề xuất, [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d05-data-storage-strategy/01-data-storage-strategy-walkthrough#5.1. Định danh và `account_directory`\|D05 §5.1]]) |
 | 6 | Bản ghi tài khoản nằm ở đúng shard - đây là "bằng chứng bắt buộc" của PP-REG-U03 |
 
 ### 8.2. Login bằng email hoặc phone (PP-LOGIN-U03, U04)
@@ -303,7 +304,7 @@ sequenceDiagram
 |---|---|
 | Routing ≠ authentication | Cache chỉ nói "tài khoản ở shard nào". Mật khẩu vẫn kiểm tra với `password_hash` **trong shard** (PP-LOGIN-U04 ghi rõ) |
 | Phone cũng không quét | `account_directory` có `UK phone_e164` nên phone miss cache vẫn tra được (G09) |
-| Cache sai thì sao | Chỉ xảy ra sau chuyển shard; SM-04 T3 xóa `route:email:*`, `route:phone:*` ngay khi đổi directory. Phòng thủ thêm: nếu shard trả "không có dòng" thì đọc lại directory một lần (đề xuất, chờ D05) |
+| Cache sai thì sao | Chỉ xảy ra sau chuyển shard; SM-04 T3 xóa mọi `route:*` của tài khoản ngay khi đổi directory. Phòng thủ thêm: nếu shard trả "không có dòng" thì đọc lại directory đúng một lần (PQ-26, D05 §4.2) |
 | Redis chết | Đọc thẳng `account_directory` - chậm hơn nhưng vẫn đúng shard |
 | Bộ đếm sai 5 lần | Key `login:fail:{providerId}` gắn với `providerId` (lấy từ bước route) nên email và phone dùng chung bộ đếm ([[design-rationales/architecture-design-rationales/03-data-model-per-service-rationale#2a. R11 - Bộ đếm login sai bằng Redis\|R11]]) |
 
@@ -328,15 +329,18 @@ sequenceDiagram
     participant DST as shard th (đích)
     participant RC as Redis Login Routing Cache
     ACC->>G: INSERT shard_migration (STARTED), account_directory.status = MIGRATING
-    Note over ACC,G: Chặn sửa hồ sơ khác trong lúc chuyển. Login vẫn đọc shard nguồn
+    Note over ACC,G: Chặn sửa hồ sơ khác trong lúc chuyển
+    ACC->>SRC: migrating_to = th và commit (đóng băng mọi ghi của tài khoản)
+    Note over ACC,SRC: Login, refresh trả lỗi thử lại được trong vài giây
     ACC->>SRC: Đọc mọi bảng của tài khoản
-    ACC->>DST: INSERT provider_account, profile, sso_identity, tokens, lock, login_attempt (1 transaction)
-    ACC->>G: shard_migration = COPIED
-    ACC->>G: account_directory.shard_id = th, status = ACTIVE, migration = DIRECTORY_SWITCHED
-    ACC->>RC: DEL route:email:{email}, route:phone:{phone}
+    ACC->>DST: DELETE rồi INSERT provider_account, profile, sso_identity, tokens, lock, login_attempt (1 transaction)
+    ACC->>G: shard_migration STARTED sang COPIED (có điều kiện)
+    ACC->>G: 1 transaction: shard_id = th, ACTIVE, DIRECTORY_SWITCHED, outbox provider-changed
+    ACC->>RC: DEL mọi route:* của tài khoản
     Note over ACC,RC: Từ giây này login đi tới shard th
+    ACC->>DST: Kiểm đích có account
     ACC->>SRC: DELETE bản ghi cũ ở shard vn
-    ACC->>G: migration = SOURCE_PURGED → COMPLETED, outbox pp.account.provider-changed
+    ACC->>G: migration = SOURCE_PURGED → COMPLETED
 ```
 
 | Trạng thái `shard_migration` | Dữ liệu "đúng" đang ở | Login đi tới | Nếu lỗi |
@@ -346,7 +350,7 @@ sequenceDiagram
 | `DIRECTORY_SWITCHED` | **Đích** | **Đích** | `FAILED`: job thử lại việc xóa nguồn; login không ảnh hưởng |
 | `COMPLETED` | Đích | Đích | - |
 
-Điểm mấu chốt: **cái công tắc là một dòng `account_directory`**. Trước khi bật, mọi thứ đọc nguồn; sau khi bật, mọi thứ đọc đích. Không có lúc nào login phải "thử cả hai shard" - đúng PP-LOGIN-U03. Đây cũng là lý do D03 R1 gộp Account + Profile vào **một** service: chuyển shard chỉ là việc trong một DB, không cần saga liên service.
+Điểm mấu chốt: **cái công tắc là một dòng `account_directory`**. Trước khi bật, mọi thứ đọc nguồn; sau khi bật, mọi thứ đọc đích. Không có lúc nào login phải "thử cả hai shard" - đúng PP-LOGIN-U03. Đây cũng là lý do D03 R1 gộp Account + Profile vào **một** service: chuyển shard chỉ là việc trong một service, không cần saga liên service. Từ PQ-22 và PQ-44 các bước chạy trên **ba instance** nên phải đóng băng bằng `migrating_to` và chạy lại được sau crash ([[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d05-data-storage-strategy/01-data-storage-strategy-walkthrough#5.2. Chuyển shard tài khoản (SM-04, PP-PROFILE-U02)|D05 §5.2]]).
 
 ### 8.5. Tạo branch và phòng (Catalogue)
 
@@ -354,9 +358,9 @@ sequenceDiagram
 |---|---|---|
 | 1 | Lễ tân tạo branch với `city_code = TH-HKT` | `BranchShardResolver`: `TH` → `th` |
 | 2 | Kiểm tra `country_code` = tiền tố `city_code`, FK `city_code` có trong bảng `city` **của shard `th`** | Reference data copy trong shard |
-| 3 | `INSERT branch`, `room_listing`... vào shard `th`; `INSERT room_directory (room_id → th, ACTIVE)` ở global | Directory cho tra theo `roomId` |
+| 3 | `INSERT room_directory (room_id → th, ACTIVE)` ở global **trước**, rồi `INSERT room_listing`... + outbox vào shard `th` (branch tương tự với `branch_directory`, đề xuất) | Hai instance nên không chung transaction; dòng mồ côi do reconciler dọn (D05 §5.4) |
 | 4 | Outbox `pp.catalogue.listing-changed` (có `country_code`) | Search, Booking, PMS nhận event và ghi bản sao vào **shard `th` của DB mình** |
-| 5 | Xóa phòng (PP-ROOM-S04): chuyển dòng sang `archived_room_listing` **cùng shard**, `room_directory.state = ARCHIVED` | Mở booking cũ vẫn tìm được phòng đã archive |
+| 5 | Xóa phòng (PP-ROOM-S04): chuyển dòng sang `archived_room_listing` **cùng shard** + outbox; applier đặt `room_directory.state = ARCHIVED` sau | Mở booking cũ vẫn tìm được phòng đã archive |
 
 Event mang `country_code` nên mỗi service đích tự chọn shard của nó bằng cùng quy tắc - không service nào phải hỏi service khác "phòng này ở shard nào".
 
@@ -366,7 +370,7 @@ Event mang `country_code` nên mỗi service đích tự chọn shard của nó 
 |---|---|---|
 | `cityCode = VN-DAD` (tìm phòng, sự kiện) | Chỉ `vn` | 2 ký tự đầu của `cityCode` (contract D2), không cần tra gì |
 | `providerId` | Các shard có branch của provider | Search Cache `provider:{providerId}:shards`, miss → `provider_shard_directory` |
-| Chỉ từ khóa tên provider, không city | `vn` và `th` **song song** | Tiêu chí không giới hạn nước nên cả 2 shard đều "liên quan"; fan-out bị chặn ở số nước squad phục vụ (2), không tăng theo số provider |
+| Chỉ từ khóa tên provider, không city (**không xảy ra với CP**: `cityCode` bắt buộc ở PP-API-02) | `vn` và `th` **song song** | Tiêu chí không giới hạn nước nên cả 2 shard đều "liên quan"; fan-out bị chặn ở số nước squad phục vụ (2), không tăng theo số provider |
 
 ```mermaid
 sequenceDiagram
@@ -378,12 +382,12 @@ sequenceDiagram
     participant SV as Search DB shard vn
     CP->>K: rs.search.request (cityCode = VN-DAD, dates, filters)
     K->>S: consume
-    S->>SC: GET page theo hash(tiêu chí + cursor)
+    S->>SC: GET ver:VN-DAD rồi GET search:VN-DAD:ver:hash
     alt Cache hit
         SC-->>S: trang kết quả
     else Cache miss
         S->>S: "VN-DAD" → "VN" → shard vn
-        S->>SV: FTS + lọc + room_night_availability + rating_summary_snapshot (chỉ shard vn)
+        S->>SV: ALL bằng pg_trgm, hoặc ANY (Elasticsearch khớp chữ trước), lọc còn phòng + rating (chỉ shard vn)
         SV-->>S: rows
         S->>SC: SET page TTL 60 s
     end
@@ -396,9 +400,9 @@ Vì `rating_summary_snapshot` và `provider_search_doc` nằm **cùng shard** v�
 
 | Thao tác | Request mang | Shard | Ghi chú |
 |---|---|---|---|
-| Tạo booking (`rs.booking.create.request`) | Phòng / quote của một branch | Shard của nước branch (`room_replica.country_code`) | Cùng transaction: `reservation`, giữ `room_night_inventory`, `INSERT booking_directory (booking_id → shard)` |
+| Tạo booking (`rs.booking.create.request`) | Phòng / quote của một branch | Shard của nước branch (`room_replica.country_code`) | `booking_directory` ở global ghi **trước**; rồi một transaction ở shard: `reservation`, giữ `room_night_inventory`, outbox (D05 §5.3) |
 | Xem / hủy / duyệt / outcome (`GET /bookings/{bookingId}`...) | Chỉ `bookingId` (UUID) | Redis `booking:{bookingId}:shard` → miss thì `booking_directory` | Không bao giờ quét mọi shard |
-| Danh sách booking của lễ tân | `providerId` | Các shard có branch của provider | Xem §10 - cần chốt nguồn tập shard cho Booking |
+| Danh sách booking của lễ tân | `providerId` | Cả 2 shard song song (PQ-24) | Một shard lỗi thì trả lỗi thử lại được, không trả thiếu (D05 §4.2) |
 
 Giữ phòng (`SELECT ... FOR UPDATE` trên `room_night_inventory`) là **transaction trong một shard** vì inventory, replica phòng và reservation của cùng một branch luôn nằm cùng shard - đây là lợi ích lớn của việc shard theo nước của branch: không bao giờ cần transaction xuyên shard cho việc giữ phòng.
 
@@ -407,15 +411,15 @@ Giữ phòng (`SELECT ... FOR UPDATE` trên `room_night_inventory`) là **transa
 | Được | Mất / rủi ro | Giảm thiểu |
 |---|---|---|
 | Search theo city, giữ phòng, booking chỉ đụng 1 shard | **Hot shard**: nếu đa số chỗ ở là VN, shard `vn` gánh phần lớn tải (API Contract Rationale đã ghi hạn chế này) | Chấp nhận ở quy mô assignment; mở rộng bằng cách tách theo city trong cùng nước (cần đổi quy tắc + directory) |
-| Đổi shard tài khoản bằng một dòng directory | Directory global là **điểm phụ thuộc chung** của mọi login | Redis cache phía trước; bảng rất nhỏ; `booking_directory` có standby (PQ-27), các directory khác chưa có |
-| Email duy nhất toàn hệ thống | Ghi 2 nơi (directory + shard) khi đăng ký | Shard `vn` cùng instance với directory: một transaction; shard `th` khác instance: bù trừ (PQ-22) |
+| Đổi shard tài khoản bằng một dòng directory | Directory global là **điểm phụ thuộc chung** của mọi login | Redis cache phía trước; bảng rất nhỏ, instance riêng nên lỗi của `vn` không kéo theo (PQ-44); không standby nào |
+| Email duy nhất toàn hệ thống | Ghi 2 nơi (directory + shard) khi đăng ký | Cả hai shard khác instance với directory (PQ-44): `PENDING` + lease + bù trừ (D05 §5.1) |
 | Giải thích dễ trong phỏng vấn (bảng tra, không có hàm băm) | Thêm nước mới = thêm shard / sửa map, phải migrate tài khoản bị đổi map | `shard_migration` dùng lại được cho migrate hàng loạt |
 | FK thật cho `city` trong shard | Thêm city phải ghi mọi shard | Hiếm khi đổi |
 | Không cần transaction xuyên shard cho nghiệp vụ cốt lõi | Báo cáo tổng (ví dụ tổng doanh thu mọi nước) phải gộp nhiều shard | Không có requirement như vậy; nếu cần, gộp ở tầng ứng dụng |
 
 ## 10. Điểm còn mở và chỗ chưa nhất quán
 
-Đã chuyển O1 → O6 sang [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/02-pp-team|Pending Questions - Chốt ở D05]] (O2 ở [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/03-cp-team|PQ-10]]).
+Đã chuyển O1 → O6 sang [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/02-pp-team|Pending Questions - Chốt ở D05]] (O2 ở [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/03-cp-team|PQ-10]]). Cả sáu điểm đã có lời giải ở [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d05-data-storage-strategy/01-data-storage-strategy-walkthrough|D05 Walkthrough]] (2026-11-25).
 
 ## 11. Cheat sheet trả lời phỏng vấn
 
@@ -428,7 +432,7 @@ Giữ phòng (`SELECT ... FOR UPDATE` trên `room_night_inventory`) là **transa
 | Đổi nước cư trú thì sao? | Cùng shard → update tại chỗ; khác shard → SM-04: copy → bật công tắc directory → xóa cache → xóa nguồn; lỗi trước công tắc thì rollback |
 | Vì sao không hash theo ID? | Search theo city sẽ phải quét mọi shard (vi phạm PP-SEARCH-U01) và không đổi shard được khi sửa dữ liệu |
 | Vì sao không nhét mã nước vào UUID? | Contract chốt UUID; ID phải bất biến khi tài khoản đổi shard |
-| Search không có city đọc shard nào? | Theo `providerId` → directory; theo tên → cả 2 shard song song, vì cả hai đều liên quan tới tiêu chí |
+| Search không có city đọc shard nào? | Theo `providerId` → directory; theo `roomId` → directory. Tìm theo tên luôn kèm `cityCode` (PP-API-02) nên chỉ 1 shard |
 | Giữ phòng có cần transaction phân tán không? | Không: inventory, replica và reservation của một branch luôn cùng shard |
 | Rủi ro lớn nhất? | Hot shard `vn`; directory global là điểm phụ thuộc chung (giảm bằng Redis) |
 

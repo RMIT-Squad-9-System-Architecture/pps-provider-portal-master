@@ -45,7 +45,7 @@ updated: 2026-11-24
 | G4 | Phần `XXX` của `cityCode` lấy **mã IATA của sân bay/thành phố chính** khi có (`VN-SGN`, `TH-BKK`), nếu không có thì team tự đặt và ghi rõ | Dễ nhận biết, khớp ví dụ `VN-SGN` đã có trong contract | Contract R-04 |
 | G5 | Danh sách city khởi đầu: 6 city mỗi nước ([[design-rationales/geography-design-rationales/03-administrative-division-model#3. Danh sách city đề xuất\|note 03 §3]]) | Đủ để demo search, top 2 provider theo city, sự kiện khu vực (gồm Phú Thọ của ví dụ SRS) | PP-SEARCH-S01, PP-EVENT-S02, CP-EVENT-M02 |
 | G6 | Địa chỉ branch lưu **cấp 1 chung** (`cityCode`) + **cấp dưới theo quốc gia**; kiểm tra bằng `CountryAddressPolicy` (Strategy) lấy từ `CountryPolicyRegistry` | VN 2 cấp, TH 3 cấp là khác biệt duy nhất → đóng gói một chỗ, thêm nước mới = thêm một policy (Open/Closed) | PP-ROOM-S01, FE/BE validate |
-| G7 | Shard dữ liệu primary resource theo country của branch: **2 shard** `vn`, `th` | Giữ đúng contract D2; số shard cố định bằng số quốc gia → fan-out tối đa 2 khi search không có city (D03 R11) | PP-SEARCH-U01, BE-M07 |
+| G7 | Shard dữ liệu primary resource theo country của branch: **2 shard** `vn`, `th` | Giữ đúng contract D2; số shard cố định bằng số quốc gia → fan-out tối đa 2 (với CP, search luôn có `cityCode` nên chỉ 1 shard; fan-out chỉ còn khi tra theo `providerId` - D05 §4.2) | PP-SEARCH-U01, BE-M07 |
 | G8 | Shard tài khoản theo `countryOfResidence` qua **bảng ánh xạ cố định** `country_shard_map`: VN → `vn`, TH → `th`, các nước khác ánh xạ cố định vào một trong hai shard | Quốc gia cư trú là danh sách chọn mọi nước (PP-REG-S04), không giới hạn ở VN/TH; cần quy tắc rõ cho nước ngoài sub-region. Thống nhất với CP (CP decision B8) | PP-REG-U03, PP-PROFILE-U02, PP-LOGIN-U03 |
 
 ## 3. Lựa chọn thay thế đã cân nhắc
@@ -65,7 +65,7 @@ updated: 2026-11-24
 |---|---|
 | Maintainability | Tăng: một mô hình địa lý, khác biệt quốc gia nằm trong một Strategy; thêm nước = thêm policy + dòng dữ liệu, không sửa service |
 | Scalability | Shard theo country chia tải theo nước; hạn chế: chỉ 2 shard, nếu một nước chiếm đa số listing thì vẫn có hot shard (đã ghi ở Rationale D02/D03) |
-| Performance | Search có `cityCode` chỉ đọc 1 shard; search không có city fan-out tối đa 2 shard song song |
+| Performance | Search có `cityCode` chỉ đọc 1 shard; tra theo `providerId` fan-out tối đa 2 shard song song |
 | Usability | Tên city theo điểm đến quen thuộc (Phuket, Đà Lạt qua Lâm Đồng); cần hiển thị tên điểm đến kèm tên tỉnh vì một số điểm đến chỉ còn là phường/xã ở VN |
 | Reliability | Cùng UTC+7, không giờ mùa hè → mốc 60 ngày của Event Scheduler và cutoff ngày không có trường hợp lệch giờ |
 | Security | Không đổi |

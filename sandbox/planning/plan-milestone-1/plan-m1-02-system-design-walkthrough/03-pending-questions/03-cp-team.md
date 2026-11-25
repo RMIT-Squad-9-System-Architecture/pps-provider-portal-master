@@ -5,10 +5,10 @@ aliases: [Pending Questions - CP Team, Việc của team CP, Chốt cùng team C
 status: Active
 created: 2026-11-24
 ---
-# 🟩 Team CP (không còn câu hỏi, 3 việc chờ làm)
+# 🟩 Team CP (không còn câu hỏi chặn design, 4 việc chờ)
 
 > [!abstract] Tóm tắt
-> **PP không còn câu hỏi nào phải quyết ở nhóm này** (Tran Dinh Hai chốt 2026-11-25). Ba mục dưới đây chỉ còn **việc chờ CP làm**; PP đã quyết cách xử lý nên không chặn design. Giữ ở đây tới khi CP làm xong để không quên. Phản hồi đầy đủ của CP ngày 2026-11-24 ở [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/06-cp-alignment-2026-11-24|CP Alignment]].
+> **PP không còn câu hỏi nào phải quyết ở nhóm này** (Tran Dinh Hai chốt 2026-11-25). Các mục dưới đây chỉ còn **việc chờ CP làm hoặc xác nhận** (PQ-47 thêm 2026-11-25 từ D05); PP đã quyết cách xử lý nên không chặn design. Giữ ở đây tới khi CP làm xong để không quên. Phản hồi đầy đủ của CP ngày 2026-11-24 ở [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/06-cp-alignment-2026-11-24|CP Alignment]].
 
 **Điều hướng:** ⬆ [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/00-index|Pending Questions]] · ← Prev [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/02-pp-team|Team PP]] · Next → [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/04-closed-history|Đã chốt]]
 
@@ -19,6 +19,7 @@ created: 2026-11-24
 | PQ-09 | Xử lý PR #3 của API contract thế nào? | **Yêu cầu CP sửa 3 chỗ rồi mới merge**; câu về rating hỏi riêng, không chặn merge | Hải đăng comment (26/11) → CP sửa và merge | ✅ PP chốt · ⏳ chờ CP |
 | PQ-40 | Tên bảng thật của CP để thay bảng stub trong ERD của PP? | **Giữ tên stub hiện tại, đổi một lần** khi ghép data model cả squad | CP gửi tên bảng (T02, T09, T15, hạn 28/11) | ✅ PP chốt · ⏳ chờ CP |
 | PQ-41 | Khách của CP đặt phòng Squad 10 qua PMS thì ai thu tiền? | **Đề xuất CP thu và hoàn tiền** | CP chốt trong kế hoạch PMS (T64, 26/11) | ✅ PP đề xuất · ⏳ chờ CP |
+| PQ-47 | CP đồng ý ba điểm của D05 chạm tới contract? | **Đề xuất**, xem §2 | PP gửi qua PR #3, CP trả lời | 📝 PP đề xuất · ⏳ chờ gửi |
 
 PQ-11 (CP chọn SSO provider nào) đã đóng: hai portal dùng OAuth client riêng nên CP chọn gì cũng không ảnh hưởng PP ([[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/04-closed-history|Đã chốt]]).
 
@@ -60,6 +61,16 @@ Comment soạn sẵn: [[sandbox/handoffs/handoffs-milestone-1/ho-m1-01-api-contr
 | Vì sao | Một luật cho cả hai chiều; khách trả qua cổng quen thuộc; ít tích hợp nhất |
 | Đã loại | Squad 10 thu tiền (khách phải trả qua cổng của squad khác); chia đôi (phải đối soát giữa hai squad) |
 | Ai chốt | CP, trong T64. Tin soạn sẵn: [[sandbox/handoffs/handoffs-milestone-1/ho-m1-01-api-contract-pp-side/02-outgoing-messages-2026-11-25\|Outgoing Messages §3]] (chưa gửi). Ảnh hưởng: PMS contract (S1-16) |
+
+### PQ-47 - Ba điểm của D05 chạm tới contract
+
+| Điểm | Đề xuất của PP | Nếu CP không đồng ý |
+|---|---|---|
+| Tên chữ Latin | Tên provider, branch, phòng nhập bằng chữ Latin ở cả hai nước; tìm không phân biệt dấu | Bỏ kiểm ở FE / BE, tìm kiếm tiếng Thái chỉ khớp nguyên chuỗi |
+| Lỗi thử lại được | Quote với `roomId` lạ: `ROOM_NOT_FOUND` như contract (phòng vừa tạo có thể 404 vài giây). Tạo booking mà directory chưa kịp, hoặc một shard lỗi: `ERROR` với `retryable = true`, PP đề xuất **dùng mã đã có** `BOOKING_UNAVAILABLE`, `SEARCH_UNAVAILABLE`; bảng lỗi của **quote** chưa có `BOOKING_UNAVAILABLE`, xin thêm | Thêm mã mới qua PR #3 |
+| `matchScore` | Đếm mỗi **term** và mỗi **giá trị** lọc khớp là một điểm (contract ghi "matched terms and filters") | Đếm theo bộ lọc thay vì theo giá trị, chỉ sửa bitmask |
+
+Nguồn: [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d05-data-storage-strategy/01-data-storage-strategy-walkthrough|D05 Walkthrough]] §4.2, §7.1, §7.3. Ảnh hưởng: S1-15, D06.
 
 ## 🔗 Liên kết kiến thức
 - [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/06-cp-alignment-2026-11-24|CP Alignment 2026-11-24]]

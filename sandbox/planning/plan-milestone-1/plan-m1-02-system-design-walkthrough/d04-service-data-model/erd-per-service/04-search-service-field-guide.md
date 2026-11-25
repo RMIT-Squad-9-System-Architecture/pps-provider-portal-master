@@ -9,7 +9,7 @@ created: 2026-11-24
 # 📖 D04 - Field Guide 04 - Search Service
 
 > [!abstract] Tóm tắt
-> Giải thích **mục đích từng trường** của view [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d04-service-data-model/erd-per-service/04-search-service-erd-v02.excalidraw|Search Service ERD]]. Search Service là **read model (CQRS)** nạp từ Kafka để trả kết quả tìm kiếm cho CP: document provider/branch/phòng có `search_vector` cho Full Text Search 🎁, tồn kho theo đêm và rating snapshot. Shard theo quốc gia của branch; `provider_shard_directory` giúp chỉ truy vấn shard liên quan (PP-SEARCH-U01). Khóa và kiểu dữ liệu sinh từ cùng nguồn với file Excalidraw (draft v0.2) nên khớp từng cột; phần "Mục đích" và "Requirement / ghi chú" là diễn giải của nhóm, **đề xuất, chờ team review**. Nhãn 🎁 = phục vụ bonus feature theo [[assignment-requirements/clarifications/01-2026-11-24-bonus-feature-announcement|CL-01]].
+> Giải thích **mục đích từng trường** của view [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d04-service-data-model/erd-per-service/04-search-service-erd-v02.excalidraw|Search Service ERD]]. Search Service là **read model (CQRS)** nạp từ Kafka để trả kết quả tìm kiếm cho CP: document provider/branch/phòng, tồn kho theo đêm và rating snapshot. `ALL` tìm chuỗi con bằng `pg_trgm`; `ANY` 🎁 dùng **Elasticsearch** khớp chữ, `search_vector` là **đường lùi** khi Elasticsearch lỗi ([[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d05-data-storage-strategy/01-data-storage-strategy-walkthrough#7. Tìm kiếm|D05 §7]]). Shard theo quốc gia của branch; `provider_shard_directory` giúp chỉ truy vấn shard liên quan (PP-SEARCH-U01). Khóa và kiểu dữ liệu sinh từ cùng nguồn với file Excalidraw (draft v0.2) nên khớp từng cột; phần "Mục đích" và "Requirement / ghi chú" là diễn giải của nhóm, **đề xuất, chờ team review**. Nhãn 🎁 = phục vụ bonus feature theo [[assignment-requirements/clarifications/01-2026-11-24-bonus-feature-announcement|CL-01]].
 
 **Điều hướng:** ⬆ [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d04-service-data-model/erd-per-service/00-index|ERD per Service]] · View: [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d04-service-data-model/erd-per-service/04-search-service-erd-v02.excalidraw|Search Service ERD]] · ← Prev [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d04-service-data-model/erd-per-service/03-catalogue-service-field-guide|Catalogue Service fields]] · Next → [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d04-service-data-model/erd-per-service/05-pms-integration-service-field-guide|PMS Integration Service fields]]
 
@@ -26,6 +26,8 @@ created: 2026-11-24
 ## 1. Tổng quan bảng trong view
 
 Search DB: PostgreSQL full-text search. Read model (CQRS) fed by Kafka events; shards vn, th by country of the branch + global directory.
+
+**Sửa 2026-11-25 (D05):** `search_vn`, `search_th`, `search_global` là **ba instance** PostgreSQL (PQ-44); thêm Elasticsearch 1 node (§5). Đề xuất thêm, vẽ ở ERD v03 (PQ-46): `name_normalized` ở `provider_search_doc` và `room_search_doc` (index `gin_trgm_ops` cho `ALL`), `doc_version BIGINT` ở `room_search_doc` (đồng bộ Elasticsearch), bảng global `room_directory_replica` (`room_id` → `shard_id`, cùng mẫu với Booking) cho PP-API-05.
 
 | # | Bảng | Vị trí | Vai trò | Requirement chính | State machine |
 |---|---|---|---|---|---|
@@ -88,7 +90,7 @@ flowchart TB
 | Hạng mục | Nội dung |
 |---|---|
 | Vị trí | shard: vn \| th |
-| Mục đích | Document tìm kiếm của provider - bản **read model (CQRS)** nạp từ `pp.account.provider-changed`. Mỗi shard có một document cho provider có branch ở shard đó, nên search theo city chỉ đụng một shard. |
+| Mục đích | Document tìm kiếm của provider - bản **read model (CQRS)** nạp từ `pp.account.provider-changed`. Mỗi shard có một document cho provider có branch ở shard đó, nên search theo city chỉ đụng một shard. D05 §6.2 đề xuất upsert vào **mọi** shard để branch đến sau không kẹt FK; chỉ provider có branch ở shard mới ra kết quả. |
 | Requirement | PP-SEARCH-S01, S02, M01 🎁, U01 |
 | State machine | - |
 
@@ -98,10 +100,10 @@ flowchart TB
 | - | `display_name` | `VARCHAR(150)` | Tên hiển thị; tìm "tên chứa từ khóa, không phân biệt hoa thường" | PP-SEARCH-S01 |
 | - | `provider_category` | `ENUM(RESORT, HOTEL, MOTEL_HOSTEL, HOMESTAY)` | Loại provider để lọc | PP-SEARCH-S01, A06 |
 | - | `logo_object_key` | `VARCHAR(255) NULL` | Key logo R2 để trả icon | PP-SEARCH-S02 |
-| - | `description` | `VARCHAR(2000) NULL` | Mô tả, cũng được đưa vào `search_vector` | PP-SEARCH-S02 |
+| - | `description` | `VARCHAR(2000) NULL` | Mô tả, chỉ để trả về. **Không** đưa vào FTS vì không thuộc trường tìm của PP-API-02 (đề xuất D05 §7.4, sửa so với ERD v0.2) | PP-SEARCH-S02 |
 | - | `public_website` | `VARCHAR(255) NULL` | Website công khai trả trong chi tiết | PP-SEARCH-S02 |
 | - | `public_phone_e164` | `VARCHAR(16) NULL` | Phone công khai trả trong chi tiết | PP-SEARCH-S02 |
-| - | `search_vector` | `TSVECTOR` | Vector Full Text Search của PostgreSQL (tên, loại, mô tả), có GIN index; truy vấn đa trường thay vì `ILIKE` từng cột | PP-SEARCH-M01 🎁 |
+| - | `search_vector` | `TSVECTOR` | Vector Full Text Search của PostgreSQL (tên, loại; trên `fts_text` - D05 §7.1), có GIN index. Đường chính của `ANY` là Elasticsearch; cột này phục vụ **B1** khi Elasticsearch lỗi và cho cùng điểm (D05 §7.4) | PP-SEARCH-M01 🎁 |
 | - | `source_version` | `BIGINT` | Version của event nguồn; event đến trễ có version nhỏ hơn thì bỏ qua | Mẫu local replica |
 | - | `updated_at` | `TIMESTAMPTZ` | Thời điểm cập nhật document | - |
 
@@ -147,7 +149,7 @@ flowchart TB
 | Hạng mục | Nội dung |
 |---|---|
 | Vị trí | global (not sharded) |
-| Mục đích | Bảng tra **global**: provider có document ở những shard nào. Dùng khi request mang `providerId` (chi tiết provider, phòng của provider): Search chỉ truy vấn các shard trong bảng này; Search Cache giữ bản sao `provider:{providerId}:shards`. Tìm **chỉ theo tên** provider (không city, không `providerId`) thì truy vấn song song cả 2 shard `vn`, `th` theo [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d03-service-decomposition/01-service-decomposition-walkthrough#R11 - Search không có city thì truy vấn shard nào (PP-SEARCH-U01)\|D03 R11]] (sửa 2026-11-24, PQ-25). |
+| Mục đích | Bảng tra **global**: provider có document ở những shard nào. Dùng khi request mang `providerId` (chi tiết provider, phòng của provider): Search chỉ truy vấn các shard trong bảng này; Search Cache giữ bản sao `provider:{providerId}:shards`. Tìm **chỉ theo tên** provider (không city, không `providerId`) thì truy vấn song song cả 2 shard `vn`, `th` theo [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d03-service-decomposition/01-service-decomposition-walkthrough#R11 - Search không có city thì truy vấn shard nào (PP-SEARCH-U01)\|D03 R11]] (sửa 2026-11-24, PQ-25); với CP trường hợp này không xảy ra vì `cityCode` bắt buộc (D05 §4.2). Nạp qua outbox của shard (D05 §5.4). |
 | Requirement | PP-SEARCH-U01 |
 | State machine | - |
 
@@ -155,7 +157,7 @@ flowchart TB
 |---|---|---|---|---|
 | PK,RF | `provider_id` | `UUID` | Provider | PK + `RF` |
 | PK | `shard_id` | `VARCHAR(8)` | Một shard có branch của provider | PK ghép |
-| - | `branch_count` | `INT` | Số branch của provider ở shard đó; về 0 thì xóa dòng | - |
+| - | `branch_count` | `INT` | Số branch của provider ở shard đó, **đặt theo giá trị shard tính được** (không cộng trừ); về 0 thì xóa dòng | D05 §6.2 |
 | - | `updated_at` | `TIMESTAMPTZ` | Thời điểm cập nhật | - |
 
 ### 3.5. room_search_doc
@@ -180,7 +182,7 @@ flowchart TB
 | - | `premium_discount` | `JSONB NULL` | Gói giảm giá đang áp cho khách Premium (tên, phần trăm) để CP hiển thị; `NULL` = không có | PP-DISCOUNT-S01 |
 | - | `cover_thumbnail_key` | `VARCHAR(255) NULL` | Key thumbnail ảnh bìa cho danh sách | PP-SEARCH-S03 |
 | - | `image_object_keys` | `VARCHAR(255)[]` | Mảng key ảnh cho trang chi tiết | PP-SEARCH-S03 |
-| - | `search_vector` | `TSVECTOR` | Vector FTS của tên, loại phòng, tiện nghi | PP-SEARCH-M01 🎁 |
+| - | `search_vector` | `TSVECTOR` | Vector FTS của tên, loại phòng, tiện nghi; đường lùi B1 (D05 §7.4) | PP-SEARCH-M01 🎁 |
 | - | `source_version` | `BIGINT` | Version event nguồn | - |
 
 ### 3.6. room_night_availability
@@ -204,13 +206,13 @@ flowchart TB
 
 | # | Cha | Con | Bản số (cha : con) | Nét | Cột nối | Ý nghĩa |
 |---|---|---|---|---|---|---|
-| s1 | `provider_account` (stub) | `provider_search_doc` | 1 : 0..N | Nét đứt (`RF`) | `provider_id` | Một provider có document ở mỗi shard có branch của nó |
+| s1 | `provider_account` (stub) | `provider_search_doc` | 1 : 0..N | Nét đứt (`RF`) | `provider_id` | Một provider có document ở mỗi shard có branch của nó (đề xuất D05 §6.2: ở **mọi** shard) |
 | s2 | `branch` (stub) | `branch_search_doc` | 1 : 0..1 | Nét đứt (`RF`) | `branch_id` | Mỗi branch tối đa một document |
 | s3 | `room_listing` (stub) | `room_search_doc` | 1 : 0..1 | Nét đứt (`RF`) | `room_id` | Mỗi phòng active tối đa một document |
-| s4 | `provider_search_doc` | `branch_search_doc` | 1 : 1..N | Nét liền (FK) | `provider_id` | Document provider gồm các document branch |
+| s4 | `provider_search_doc` | `branch_search_doc` | 1 : 1..N (đề xuất D05: 1 : 0..N) | Nét liền (FK) | `provider_id` | Document provider gồm các document branch |
 | s5 | `branch_search_doc` | `room_search_doc` | 1 : 0..N | Nét liền (FK) | `branch_id` | Branch gồm các document phòng |
 | s6 | `provider_search_doc` | `rating_summary_snapshot` | 1 : 0..1 | Nét liền (FK) | `provider_id` | Provider có tối đa một rating snapshot |
-| s7 | `provider_search_doc` | `provider_shard_directory` | 1 : 1 | Nét đứt (`RF`) | `provider_id` | Document provider ứng với dòng directory global |
+| s7 | `provider_search_doc` | `provider_shard_directory` | 1 : 1 (đề xuất D05: 1 : 0..1 mỗi shard) | Nét đứt (`RF`) | `provider_id` | Document provider ứng với dòng directory global, chỉ khi có branch ở shard đó |
 | s8 | `room_search_doc` | `room_night_availability` | 1 : 0..N | Nét liền (FK) | `room_id` | Phòng có tồn kho theo từng đêm |
 
 ## 5. Stub và store ngoài database
@@ -225,7 +227,8 @@ Stub là bảng xám "ref only": chỉ một dòng khóa của bảng thuộc se
 
 | Store | Nội dung | Requirement |
 |---|---|---|
-| Redis: Search Cache | Redis cache một trang kết quả theo hash tiêu chí + cursor (TTL 60 s, xóa theo city khi dữ liệu đổi) và tập shard của provider | BE-M08, PP-SEARCH-M02, U01 |
+| Redis: Search Cache | Trang kết quả `search:{cityCode}:{ver}:{hash}` (TTL 60 s); dữ liệu đổi thì tăng `ver:{cityCode}` nên trang cũ không ai đọc (D05 §8.2); tập shard của provider, phòng → shard, response đã trả | BE-M08, PP-SEARCH-M02, U01, INT-U03 |
+| Elasticsearch: `pp-rooms-vn`, `pp-rooms-th` 🎁 | Document theo phòng cho FTS `ANY`; dẫn xuất từ PostgreSQL, dựng lại được; chỉ Search Service dùng (D05 §7, chưa có trên ERD v0.2) | PP-SEARCH-M01 🎁 |
 
 ## 🔗 Liên kết kiến thức
 - [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d04-service-data-model/erd-per-service/04-search-service-erd-v02.excalidraw|Search Service ERD (Excalidraw)]]

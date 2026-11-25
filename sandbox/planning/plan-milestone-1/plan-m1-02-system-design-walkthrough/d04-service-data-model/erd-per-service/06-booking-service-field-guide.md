@@ -27,6 +27,8 @@ created: 2026-11-24
 
 Booking DB: PostgreSQL. Shards vn, th by country of the branch + global booking_directory, room_directory_replica. Reservations, rooms held, escrow with PayPal.
 
+**Sửa 2026-11-25 (PQ-44):** `booking_vn`, `booking_th`, `booking_global` là **ba instance** PostgreSQL, không standby. Ghi `booking_directory` **trước**, shard sau, có bù trừ ([[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d05-data-storage-strategy/01-data-storage-strategy-walkthrough#5.3. Tạo booking và gửi lại|D05 §5.3]]). Đề xuất thêm bảng shard `request_response` (`correlation_id` PK, response đã trả, giữ ≥ 24 h; chỉ lưu `OK` và lỗi không `retryable`) cho gửi lại theo contract `00-conventions.md` §8.3 - **Đề xuất D05, chưa có trên ERD v0.2** (PQ-46).
+
 | #    | Bảng                                                   | Vị trí                                  | Vai trò                                                                                                                                                                                                       | Requirement chính                                                     | State machine                                                                                                                                                                                                                                                             |
 | ---- | ------------------------------------------------------ | --------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | 3.1  | [[#3.1. room_replica\|`room_replica`]]                 | shard: vn \| th (local copy from Kafka) | Bản sao cục bộ của listing phòng (nạp từ `pp.catalogue.listing-changed`).                                                                                                                                     | PP-BOOK-S01, S02, PP-DISCOUNT-S02                                     | -                                                                                                                                                                                                                                                                         |
@@ -237,14 +239,15 @@ flowchart TB
 | Hạng mục | Nội dung |
 |---|---|
 | Vị trí | global (not sharded) |
-| Mục đích | Bảng tra **global**: `booking_id` → shard. Lễ tân hay CP chỉ có `bookingId` vẫn tới đúng shard (Redis cache phía trước). |
+| Mục đích | Bảng tra **global**: `booking_id` → shard. Lễ tân hay CP chỉ có `bookingId` vẫn tới đúng shard (Redis cache phía trước). Dòng này ghi trước reservation nên có thể mồ côi: reconciler chỉ xóa khi shard tới được, không có reservation và quá 24 h (D05 §5.3). |
 | Requirement | BE-M07 |
 | State machine | - |
 
 | Khóa | Cột | Kiểu | Mục đích | Requirement / ghi chú |
 |---|---|---|---|---|
-| PK,RF | `booking_id` | `UUID` | Booking | PK + `RF` |
+| PK,RF | `booking_id` | `UUID` | Booking; đề xuất `UUIDv5` từ `orderId` hoặc `pmsBookingId` để gửi lại không nhân đôi (D05 §5.3) | PK + `RF` |
 | - | `shard_id` | `VARCHAR(8)` | Shard chứa booking | - |
+| - | `touched_at` | `TIMESTAMPTZ` | Lần cuối một request tạo booking chạm dòng này; chặn reconciler và CAS đổi shard chạy sớm - **Đề xuất D05, chưa có trên ERD v0.2** (PQ-46) | D05 §5.3 |
 | - | `created_at` | `TIMESTAMPTZ` | Thời điểm ghi | - |
 
 ### 3.7. reservation_guest
@@ -331,7 +334,7 @@ flowchart TB
 | Hạng mục | Nội dung |
 |---|---|
 | Vị trí | global (not sharded) |
-| Mục đích | Bản sao `room_directory` của Catalogue: `rs.booking.quote.request`, `rs.booking.create.request` chỉ có `roomId` nên Booking cần bảng này để chọn shard mà **không** đọc DB của Catalogue (BE-U03) và không dò mọi shard (BE-M07). Nạp từ `pp.catalogue.listing-changed`; Redis `room:{roomId}:shard` đứng trước. |
+| Mục đích | Bản sao `room_directory` của Catalogue: `rs.booking.quote.request`, `rs.booking.create.request` chỉ có `roomId` nên Booking cần bảng này để chọn shard mà **không** đọc DB của Catalogue (BE-U03) và không dò mọi shard (BE-M07). Nạp từ `pp.catalogue.listing-changed` qua outbox của shard (D05 §5.4: global không có consumer group riêng); Redis `room:{roomId}:shard` đứng trước. |
 | Requirement | BE-M07, BE-U03 (PQ-23, PQ-43) |
 | State machine | - |
 
@@ -380,7 +383,7 @@ Stub là bảng xám "ref only": chỉ một dòng khóa của bảng thuộc se
 
 | Store | Nội dung | Requirement |
 |---|---|---|
-| Redis: Booking Routing Cache | Redis cache của `booking_directory`: `booking:{bookingId}:shard`, và của `room_directory_replica`: `room:{roomId}:shard` (PQ-43) | BE-M07 |
+| Redis: Booking Routing Cache | Redis cache của `booking_directory`: `booking:{bookingId}:shard`, và của `room_directory_replica`: `room:{roomId}:shard` (PQ-43). Ánh xạ bất biến, TTL 24 h, Redis lỗi thì đọc `booking_global` (D05 §8.1) | BE-M07 |
 
 ## 🔗 Liên kết kiến thức
 - [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d04-service-data-model/erd-per-service/06-booking-service-erd-v02.excalidraw|Booking Service ERD (Excalidraw)]]

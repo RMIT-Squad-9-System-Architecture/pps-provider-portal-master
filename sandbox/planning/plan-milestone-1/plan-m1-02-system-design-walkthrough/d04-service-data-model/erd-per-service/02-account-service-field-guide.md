@@ -27,6 +27,8 @@ created: 2026-11-24
 
 Account DB: PostgreSQL. Shards vn, th by country_of_residence (via country_shard_map) + global schema. Owner of provider identity and public profile.
 
+**Sửa 2026-11-25 (PQ-44):** `account_vn`, `account_th`, `account_global` là **ba instance** PostgreSQL. Giao thức ghi ở [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d05-data-storage-strategy/01-data-storage-strategy-walkthrough#5. Ghi dữ liệu qua nhiều instance|D05 §5]]. `provider_account` thêm `migrating_to VARCHAR(8) NULL`: cờ đóng băng khi chuyển shard (SM-04) - **Đề xuất D05, chưa có trên ERD v0.2** (PQ-46).
+
 | # | Bảng | Vị trí | Vai trò | Requirement chính | State machine |
 |---|---|---|---|---|---|
 | 3.1 | [[#3.1. provider_account\|`provider_account`]] | shard: vn \| th (shard key from country_of_residence) | Bản ghi gốc của **một tài khoản provider** (một provider = một tài khoản; lễ tân dùng chung, A13). | PP-REG-S01 → S04, PP-REG-M01 → M03, PP-REG-U01 → U03, PP-LOGIN-S01, PP-LOGIN-M01, PP-PROFILE-U01, U02 | [[sandbox/handoffs/handoffs-milestone-1/ho-m1-03-d04-data-model-erd-conventions/04-state-machines#SM-01 Provider account status\|SM-01]] |
@@ -154,7 +156,7 @@ flowchart TB
 | PK | `sso_identity_id` | `UUID` | Khóa chính kỹ thuật của liên kết | - |
 | FK,UK | `provider_id` | `UUID` | Tài khoản được liên kết. `UK` → mỗi tài khoản tối đa một danh tính SSO | Quan hệ 1 - 0..1 |
 | - | `sso_provider` | `ENUM(GOOGLE)` | Nhà cung cấp SSO. Chỉ `GOOGLE` vì requirement cho chọn **một** provider | PP-REG-U01 |
-| UK | `subject` | `VARCHAR(255)` | Claim `sub` của Google: định danh ổn định suốt đời của người dùng phía Google (email có thể đổi, `sub` thì không). Dùng để tìm tài khoản khi login SSO | PP-LOGIN-U01; `UK` |
+| UK | `subject` | `VARCHAR(255)` | Claim `sub` của Google: định danh ổn định suốt đời của người dùng phía Google (email có thể đổi, `sub` thì không). Dùng để tìm tài khoản khi login SSO; định tuyến tới shard bằng `account_directory.sso_subject` (D05 §5.1) | PP-LOGIN-U01; `UK` |
 | - | `provider_email` | `VARCHAR(254)` | Email Google trả về lúc liên kết; chỉ để hiển thị và đối chiếu, không cần validate định dạng | PP-REG-U02 |
 | - | `linked_at` | `TIMESTAMPTZ` | Thời điểm liên kết | Audit |
 
@@ -171,7 +173,7 @@ flowchart TB
 |---|---|---|---|---|
 | PK | `token_id` | `UUID` | Khóa chính | - |
 | FK | `provider_id` | `UUID` | Tài khoản cần kích hoạt; một tài khoản có thể có nhiều token (gửi lại link thì tạo token mới, token cũ giữ để audit) | Quan hệ 1 - 0..N |
-| UK | `token_hash` | `CHAR(64)` | SHA-256 (64 ký tự hex) của token trong link. Chỉ lưu hash: lộ DB thì kẻ tấn công vẫn không dựng được link | `UK` để tra nhanh khi bấm link |
+| UK | `token_hash` | `CHAR(64)` | SHA-256 (64 ký tự hex) của token trong link. Link mang kèm `providerId` để tới đúng shard; token sinh lúc gửi email, sau khi directory `ACTIVE` (đề xuất D05 §5.1). Chỉ lưu hash: lộ DB thì kẻ tấn công vẫn không dựng được link | `UK` để tra nhanh khi bấm link |
 | - | `expires_at` | `TIMESTAMPTZ` | Hạn của link; quá hạn phải xin gửi lại | SM-01 T4 |
 | - | `used_at` | `TIMESTAMPTZ NULL` | Thời điểm đã dùng; `NULL` = chưa dùng. Token chỉ dùng **một lần** | SM-01 T3 guard `used_at IS NULL` |
 | - | `created_at` | `TIMESTAMPTZ` | Thời điểm phát token | Audit |
@@ -187,7 +189,7 @@ flowchart TB
 
 | Khóa | Cột | Kiểu | Mục đích | Requirement / ghi chú |
 |---|---|---|---|---|
-| PK | `attempt_id` | `BIGINT` | Khóa chính tăng dần; `BIGINT` vì bảng ghi rất nhiều dòng | - |
+| PK | `attempt_id` | `BIGINT` | Khóa chính tăng dần; `BIGINT` vì bảng ghi rất nhiều dòng. Chuyển shard thì **sinh lại** ở đích vì có thể trùng (D05 §5.2) | SM-04 |
 | FK | `provider_id` | `UUID` | Tài khoản bị thử đăng nhập - là **bộ đếm chung** cho email và phone | PP-LOGIN-M02 (bộ đếm chung email + phone) |
 | - | `identifier_type` | `ENUM(EMAIL, PHONE)` | Người dùng nhập email hay phone; chỉ để audit, không tách bộ đếm | - |
 | - | `succeeded` | `BOOLEAN` | Lần thử thành công hay thất bại; chỉ lần sai được đếm | SM-02 T1 |
@@ -226,7 +228,7 @@ flowchart TB
 |---|---|---|---|---|
 | PK | `token_id` | `UUID` | Khóa chính | - |
 | FK | `provider_id` | `UUID` | Chủ token; một tài khoản có nhiều phiên đăng nhập | Quan hệ 1 - 0..N |
-| UK | `token_hash` | `CHAR(64)` | SHA-256 của refresh token; không lưu token gốc | `UK` |
+| UK | `token_hash` | `CHAR(64)` | SHA-256 của refresh token; không lưu token gốc. Chuỗi token gửi client mang kèm `providerId` để `POST /auth/refresh` biết shard (đề xuất D05 §5.1) | `UK` |
 | - | `family_id` | `UUID` | Định danh chuỗi xoay vòng: mọi token sinh ra từ cùng một lần đăng nhập chung `family_id`. Phát hiện dùng lại token cũ → thu hồi cả family (dấu hiệu token bị đánh cắp) | SM-03 T4 |
 | - | `session_type` | `ENUM(LOCAL, SSO)` | Phiên đăng nhập cục bộ hay SSO - requirement bắt Access/Refresh Token cho **cả hai** | PP-LOGIN-U02 |
 | - | `issued_at` | `TIMESTAMPTZ` | Thời điểm phát | - |
@@ -245,11 +247,13 @@ flowchart TB
 
 | Khóa | Cột | Kiểu | Mục đích | Requirement / ghi chú |
 |---|---|---|---|---|
-| PK,RF | `provider_id` | `UUID` | Tài khoản được tra; `RF` vì bản ghi gốc nằm ở schema shard khác | Quan hệ 1 - 1 với `provider_account` |
+| PK,RF | `provider_id` | `UUID` | Tài khoản được tra; `RF` vì bản ghi gốc nằm ở instance shard, khác instance `global` | Quan hệ 1 - 1 với `provider_account` |
 | UK | `email` | `VARCHAR(254)` | Email, `UK` toàn subsystem - đây mới là chỗ chặn email trùng | PP-REG-S02, G08 |
 | UK | `phone_e164` | `VARCHAR(16)` | Phone, `UK` toàn subsystem; giúp login bằng phone tìm được shard cả khi Redis cache miss | G09 |
 | - | `shard_id` | `VARCHAR(8)` | Shard đang chứa tài khoản | PP-LOGIN-U03 |
-| - | `status` | `ENUM(ACTIVE, MIGRATING)` | `MIGRATING` khi đang chuyển shard → chặn sửa hồ sơ khác trong lúc chuyển | SM-04 T1, T3 |
+| - | `status` | `ENUM(ACTIVE, MIGRATING)` | `MIGRATING` khi đang chuyển shard → chặn sửa hồ sơ khác trong lúc chuyển. Thêm `PENDING`: đã giữ chỗ email/phone, chưa có bản ghi ở shard; login không định tuyến dòng này - **Đề xuất D05, chưa có trên ERD v0.2** (PQ-46) | SM-01 T1, SM-04 T1, T3 |
+| - | `lease_until` | `TIMESTAMPTZ NULL` | Hạn của dòng `PENDING`; quá hạn thì job kiểm shard rồi finalize hoặc xóa - **Đề xuất D05, chưa có trên ERD v0.2** (PQ-46) | D05 §5.1 |
+| UK | `sso_subject` | `VARCHAR(255) NULL` | Google `sub` → shard, để login SSO không broadcast - **Đề xuất D05, chưa có trên ERD v0.2** (PQ-46) | PP-LOGIN-U01, U03 |
 | - | `updated_at` | `TIMESTAMPTZ` | Thời điểm cập nhật gần nhất | - |
 
 ### 3.9. country_shard_map
@@ -281,6 +285,7 @@ flowchart TB
 | RF | `provider_id` | `UUID` | Tài khoản được chuyển | `RF` (bản ghi ở shard) |
 | - | `source_shard` | `VARCHAR(8)` | Shard nguồn | - |
 | - | `target_shard` | `VARCHAR(8)` | Shard đích (tra từ `country_shard_map` theo quốc gia mới) | - |
+| - | `new_country` | `CHAR(2)` | Quốc gia cư trú mới; nhiều nước chung một shard nên job chạy tiếp cần cột này - **Đề xuất D05, chưa có trên ERD v0.2** (PQ-46) | SM-04 |
 | - | `status` | `ENUM(STARTED, COPIED, DIRECTORY_SWITCHED, SOURCE_PURGED, COMPLETED, FAILED, ROLLED_BACK)` | Bước hiện tại của quá trình chuyển | SM-04 T1 → T6 |
 | - | `started_at` | `TIMESTAMPTZ` | Thời điểm bắt đầu | - |
 | - | `finished_at` | `TIMESTAMPTZ NULL` | Thời điểm kết thúc (thành công, lỗi hoặc rollback) | - |
@@ -310,7 +315,7 @@ Không có stub: view này không tham chiếu bảng của service khác.
 |---|---|---|
 | Cloudflare R2 bucket: pp-provider-logos | Logo provider: key `providers/{providerId}/logo-{uuid}.webp`, WebP 256 x 256, đọc bằng URL công khai không hết hạn (CP P1) | PP-PROFILE-M01 |
 | Redis: Token Revocation Store (own instance) | Redis **riêng**, không cho evict key. (1) `revoked:{jti}` của JWE đã thu hồi, TTL bằng thời gian còn lại của token; Account ghi, API Gateway đọc (ACL chỉ `revoked:*`). (2) `login:fail:{providerId}`: sorted set mốc thời gian các lần sai, cửa sổ trượt 60 s, TTL 60 s; chỉ Account đọc/ghi, `>= 5` thì khóa, login đúng thì xóa (R11) | PP-LOGIN-M03, M04, M02 |
-| Redis: Login Routing Cache | Redis cache của `account_directory`: `route:email:*`, `route:phone:*` → `{shardId, providerId}`, TTL 24 h; chỉ là ánh xạ, không phải xác thực | PP-LOGIN-U03, U04 |
+| Redis: Login Routing Cache | Redis cache của `account_directory`: `route:email:*`, `route:phone:*` → `{shardId, providerId}`, TTL 24 h; chỉ là ánh xạ, không phải xác thực. D05 §8.1 đề xuất thêm `route:provider:*`, `route:sso:*` và băm email, phone, `sub` trong key | PP-LOGIN-U03, U04 |
 
 ## 🔗 Liên kết kiến thức
 - [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d04-service-data-model/erd-per-service/02-account-service-erd-v02.excalidraw|Account Service ERD (Excalidraw)]]

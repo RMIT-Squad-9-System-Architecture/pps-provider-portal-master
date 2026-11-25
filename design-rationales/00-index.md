@@ -15,7 +15,7 @@ aliases: [Design Rationales, Technical Decisions]
 |---|---|---|
 | 01 | [[design-rationales/frontend-design-rationales/00-index\|Frontend Design Rationales]] | Rationale về ngôn ngữ và phong cách thiết kế giao diện |
 | 02 | [[design-rationales/integration-design-rationales/00-index\|Integration Design Rationales]] | Rationale về API contract và tích hợp PP–CP, PMS |
-| 03 | [[design-rationales/architecture-design-rationales/00-index\|Architecture Design Rationales]] | Rationale về định hướng kiến trúc tổng thể, gồm cấp độ mục tiêu Ultimo và hosting M2 (phương án A, chốt 2026-11-25) |
+| 03 | [[design-rationales/architecture-design-rationales/00-index\|Architecture Design Rationales]] | Rationale về định hướng kiến trúc tổng thể, gồm cấp độ mục tiêu Ultimo, hosting M2 (phương án A, chốt 2026-11-25) và lưu trữ dữ liệu D05 |
 | 04 | [[design-rationales/geography-design-rationales/00-index\|Geography Design Rationales]] | Rationale chọn sub-region và quốc gia (S1-02): Đông Nam Á, VN + TH, mô hình city/địa chỉ/shard (đề xuất) |
 
 ## 🔗 Liên kết kiến thức

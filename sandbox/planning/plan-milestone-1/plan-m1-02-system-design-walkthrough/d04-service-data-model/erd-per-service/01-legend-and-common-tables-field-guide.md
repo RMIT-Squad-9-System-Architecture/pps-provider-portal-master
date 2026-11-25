@@ -80,7 +80,7 @@ Ký hiệu đặt cạnh bảng nào thì nói **bao nhiêu dòng của bảng �
 
 ## 4. Bảng chung outbox và inbox
 
-Hai bảng này có trong database của mọi service (mỗi service một bản, BE-U03), vẽ một lần ở view 01.
+Hai bảng này có trong **mọi instance PostgreSQL** của mọi service (BE-U03): service có shard có 3 bản (`vn`, `th`, `global`), vẽ một lần ở view 01. Transaction không vượt instance, nên outbox / inbox luôn nằm cùng instance với dữ liệu nó đi kèm ([[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d05-data-storage-strategy/01-data-storage-strategy-walkthrough#6. Outbox và inbox|D05 §6]]).
 
 ```mermaid
 flowchart LR
@@ -100,8 +100,8 @@ flowchart LR
 
 | Hạng mục | Nội dung |
 |---|---|
-| Vị trí | in every service DB that publishes to Kafka |
-| Mục đích | **Transactional outbox**: event cần gửi Kafka được ghi vào bảng này **cùng transaction** với thay đổi nghiệp vụ; relay đọc và gửi sau. Kafka sập thì event vẫn nằm trong DB, không mất. |
+| Vị trí | in every service DB that publishes to Kafka (D05: mỗi instance một bảng; `global` dùng cho applier, email) |
+| Mục đích | **Transactional outbox**: event cần gửi Kafka được ghi vào bảng này **cùng transaction** với thay đổi nghiệp vụ; relay đọc và gửi sau. Kafka sập thì event vẫn nằm trong DB, không mất. Mỗi outbox chỉ một relay chạy (advisory lock); đích có thể là Kafka, applier của `global` hoặc indexer Elasticsearch (D05 §6.1). |
 | Requirement | BE-U02, D03 R13 |
 | State machine | [[sandbox/handoffs/handoffs-milestone-1/ho-m1-03-d04-data-model-erd-conventions/04-state-machines#SM-18 Outbox message\|SM-18]] |
 
@@ -122,8 +122,8 @@ flowchart LR
 
 | Hạng mục | Nội dung |
 |---|---|
-| Vị trí | in every service DB that consumes from Kafka |
-| Mục đích | **Idempotent consumer**: consumer ghi ID message đã xử lý cùng transaction với tác dụng của nó; message đến lần hai thấy ID đã có thì bỏ qua. |
+| Vị trí | in every service DB that consumes from Kafka (D05: mỗi shard một bảng, consumer group riêng mỗi shard) |
+| Mục đích | **Idempotent consumer**: consumer ghi ID message đã xử lý cùng transaction với tác dụng của nó; message đến lần hai thấy ID đã có thì bỏ qua. Search: message trùng vẫn tăng phiên bản cache trước khi ack (D05 §6.2). Event đến trước bản ghi cha ghi vào `parked_event` - **Đề xuất D05, chưa có trên ERD v0.2** (PQ-46). |
 | Requirement | BE-U02, INT-U03 |
 | State machine | - |
 

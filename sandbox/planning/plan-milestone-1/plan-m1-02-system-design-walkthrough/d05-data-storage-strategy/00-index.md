@@ -7,7 +7,7 @@ aliases: [PLAN-M1-02 D05, Data Storage Strategy]
 # D05 - Data Storage Strategy - Mục lục
 
 > [!abstract] Phạm vi
-> Chọn DB engine mỗi service, cách shard Primary Resource, full-text search trên shard và Redis cache kèm invalidation.
+> Chọn DB engine mỗi service, cách shard Primary Resource, full-text search trên shard và Redis cache kèm invalidation. Trạng thái: 🟡 walkthrough và rationale đã viết, chờ review (PQ-48); SDD làm sau (PQ-49).
 >
 > **Requirement:** BE-U03, BE-M07, BE-M08, PP-SEARCH-*, PP-BOOK-* · **Đầu ra cuối:** `technical-documents/sdd/`, rationale
 
@@ -15,21 +15,25 @@ aliases: [PLAN-M1-02 D05, Data Storage Strategy]
 
 ## 📚 Danh sách
 
-Chưa có note walkthrough nào; thêm note khi bắt đầu walkthrough D05.
+Hình Excalidraw D03 và ERD v0.2 chưa vẽ lại theo D05; chỗ khác thì D05 thắng.
 
 | # | Note | Nội dung |
 |---|---|---|
+| 01 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d05-data-storage-strategy/01-data-storage-strategy-walkthrough\|Data Storage Strategy Walkthrough]] | 15 PostgreSQL, 4 Redis, Elasticsearch; shard và định tuyến; ghi qua nhiều instance; tìm kiếm `ALL` / `ANY`; cache theo phiên bản; sẵn sàng; độ phủ. Bố trí đã chốt, giao thức là đề xuất (PQ-48) |
 
 ## 📥 Đầu vào đã chốt
 
 | PQ | Nội dung | Trạng thái |
 |---|---|---|
-| PQ-22 | 2 instance PostgreSQL mỗi service có shard ([[design-rationales/architecture-design-rationales/04-physical-shard-and-booking-standby-rationale\|Rationale PS1]]) | ✅ Chốt 2026-11-25 |
-| PQ-27 | Standby bất đồng bộ cho Booking, promote thủ công ([[design-rationales/architecture-design-rationales/04-physical-shard-and-booking-standby-rationale\|Rationale PS2]]); **xác nhận Máy 1 và 2 cùng mạng** | ✅ Chốt 2026-11-25 |
+| PQ-22 | 3 instance PostgreSQL mỗi service có shard (`vn`, `th`, `global`), tổng 15 ([[design-rationales/architecture-design-rationales/04-physical-shard-and-booking-standby-rationale\|Rationale PS1]]) | ✅ Chốt 2026-11-25, sửa ở PQ-44 cùng ngày |
+| PQ-27 | Không hot standby; volume + WAL + backup ngoài Máy 6 ([[design-rationales/architecture-design-rationales/04-physical-shard-and-booking-standby-rationale\|Rationale PS2]]) | ✅ Chốt 2026-11-25, sửa ở PQ-44 cùng ngày |
+| PQ-119 (PLAN-M2-01) | Mọi DB, Redis, Elasticsearch ở Máy 6 (phương án (d)) | ✅ Chốt 2026-11-25 |
+| PQ-23, PQ-24, PQ-26 | Định tuyến `roomId`, danh sách booking lễ tân (fan-out 2 shard), đọc lại directory một lần khi cache sai ([[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/04-closed-history\|Đã chốt]]) | ✅ Chốt 2026-11-24 |
 | PQ-43 | `room_directory_replica` ở Booking; cột thanh toán cho `NULL` khi `PARTNER_COLLECTED` ([[design-rationales/architecture-design-rationales/03-data-model-per-service-rationale\|Rationale R15]]) | ✅ Chốt 2026-11-25 |
 
 ## 🔗 Liên kết kiến thức
-- [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d04-service-data-model/04-sharding-strategy-explained|Sharding Strategy Explained]] - giải thích sharding hiện tại + điểm mở O1 → O6 cần chốt ở D05
+- [[design-rationales/architecture-design-rationales/06-data-storage-strategy-rationale|Data Storage Strategy Rationale]]
+- [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d04-service-data-model/04-sharding-strategy-explained|Sharding Strategy Explained]] - giải thích sharding; điểm mở O1 → O6 đã có lời giải ở walkthrough D05
 - [[design-rationales/geography-design-rationales/03-administrative-division-model#5. Quy tắc chọn shard|Geo Model §5]] - đầu vào S1-02: 2 shard `vn`, `th`; account shard qua `country_shard_map`
 - [[design-rationales/geography-design-rationales/01-country-selection-rationale|Country Selection Rationale]] (S1-02)
 - [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/01-overview|PLAN-M1-02 Overview]]

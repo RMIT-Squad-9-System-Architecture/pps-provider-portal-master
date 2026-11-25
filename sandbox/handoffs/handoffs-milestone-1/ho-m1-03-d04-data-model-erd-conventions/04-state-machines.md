@@ -8,7 +8,7 @@ created: 2026-11-24
 # 🔄 State machines của data model Provider Portal
 
 > [!abstract] Tóm tắt
-> 18 state machine (SM-01 → SM-18) cho mọi cột `status` / vòng đời trong [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d04-service-data-model/01-provider-portal-erd-all-services-v02.excalidraw|ERD D04]]. Mỗi máy là **một bảng chuyển trạng thái**: từ trạng thái nào, sự kiện gì, điều kiện chặn (guard), sang trạng thái nào, hành động đi kèm trong cùng transaction, và **liên kết sang máy khác** mà bước đó kích hoạt (ví dụ duyệt booking → [[#SM-09 Escrow transaction|SM-09]] T2 → [[#SM-10 Payment operation|SM-10]] T1). Giá trị enum khớp đúng kiểu `ENUM(...)` trong ERD và `01-shared-types.md` của API contract. Trạng thái: **đề xuất, chờ team review**.
+> 18 state machine (SM-01 → SM-18) cho mọi cột `status` / vòng đời trong [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d04-service-data-model/01-provider-portal-erd-all-services-v02.excalidraw|ERD D04]]. Mỗi máy là **một bảng chuyển trạng thái**: từ trạng thái nào, sự kiện gì, điều kiện chặn (guard), sang trạng thái nào, hành động đi kèm trong cùng transaction của một instance, và **liên kết sang máy khác** mà bước đó kích hoạt (ví dụ duyệt booking → [[#SM-09 Escrow transaction|SM-09]] T2 → [[#SM-10 Payment operation|SM-10]] T1). Giá trị enum khớp đúng kiểu `ENUM(...)` trong ERD và `01-shared-types.md` của API contract. Trạng thái: **đề xuất, chờ team review**.
 
 **Điều hướng:** ⬆ [[sandbox/handoffs/handoffs-milestone-1/ho-m1-03-d04-data-model-erd-conventions/00-index|HO-M1-03]] · ← Prev [[sandbox/handoffs/handoffs-milestone-1/ho-m1-03-d04-data-model-erd-conventions/02-erd-design-conventions|ERD Conventions]] · [[sandbox/handoffs/handoffs-milestone-1/ho-m1-03-d04-data-model-erd-conventions/01-d04-data-model-handoff|Handoff]]
 
@@ -44,7 +44,7 @@ created: 2026-11-24
 | Từ → Đến | Giá trị enum đúng như ERD; `[*]` = bản ghi chưa tồn tại / đã xóa |
 | Sự kiện | Ai/cái gì gây ra: request REST qua Gateway, message Kafka, job định kỳ |
 | Guard | Điều kiện phải đúng, sai thì từ chối và **không** đổi trạng thái |
-| Hành động | Việc làm **trong cùng transaction** DB của service (kể cả ghi `outbox_message`) |
+| Hành động | Việc làm **trong cùng transaction** của **một instance** DB (kể cả ghi `outbox_message`). Việc ở instance khác (shard khác, `global`) không chung transaction: theo thứ tự và bù trừ ở [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d05-data-storage-strategy/01-data-storage-strategy-walkthrough#5. Ghi dữ liệu qua nhiều instance\|D05 §5]] (PQ-44, 2026-11-25) |
 | Kích hoạt | Máy khác đổi trạng thái do bước này (link tới bảng đích) |
 
 Quy tắc chung cho mọi máy:
@@ -52,8 +52,8 @@ Quy tắc chung cho mọi máy:
 | # | Quy tắc | Lý do |
 |---|---|---|
 | Q1 | Mọi chuyển trạng thái dùng optimistic lock: `UPDATE ... SET status = :to, version = version + 1 WHERE id = :id AND status = :from AND version = :v`; 0 dòng bị sửa = có người đã đổi trước → trả `409` | Hai instance Booking (PP-BOOK-U01) xử lý cùng booking không ghi đè nhau |
-| Q2 | Chuyển trạng thái cần báo service khác thì ghi `outbox_message` **cùng transaction** ([[#SM-18 Outbox message|SM-18]]); không publish Kafka trực tiếp | Không mất event khi Kafka sập (D03 R13) |
-| Q3 | Consumer ghi `processed_message` cùng transaction với thay đổi; message trùng thì bỏ qua | Kafka giao "at least once"; resend 2/4/8 s của contract |
+| Q2 | Chuyển trạng thái cần báo service khác thì ghi `outbox_message` **cùng transaction, cùng instance** ([[#SM-18 Outbox message\|SM-18]]); không publish Kafka trực tiếp | Không mất event khi Kafka sập (D03 R13) |
+| Q3 | Consumer ghi `processed_message` cùng transaction với thay đổi, ở chính shard đó (consumer group riêng mỗi shard, D05 §6.2); message trùng thì bỏ qua | Kafka giao "at least once"; resend 2/4/8 s của contract |
 | Q4 | Trạng thái kết thúc (terminal) không bao giờ quay lại; muốn làm lại thì tạo **bản ghi mới** (ví dụ gói PMS mới, payment operation mới) | Giữ lịch sử và tham chiếu (PP-MONEY-M03) |
 
 ```mermaid
@@ -86,8 +86,8 @@ flowchart LR
 
 | # | Từ | Sự kiện | Guard | Đến | Hành động | Kích hoạt |
 |---|---|---|---|---|---|---|
-| T1 | `[*]` | Đăng ký local (`POST /auth/register`) | Email/phone chưa có trong `account_directory` (PP-REG-S02); validate M01-M03 | `PENDING_ACTIVATION` | Ghi `provider_account` vào shard theo `country_shard_map`; ghi `account_directory`; tạo `activation_token`; gửi email | - |
-| T2 | `[*]` | Đăng ký SSO Google xong form bổ sung | Subject chưa liên kết | `ACTIVE` | `password_hash = NULL`, `account_type = SSO`, tạo `sso_identity`; không gửi email (PP-REG-U02) | - |
+| T1 | `[*]` | Đăng ký local (`POST /auth/register`) | Email/phone chưa có trong `account_directory` (PP-REG-S02); validate M01-M03 | `PENDING_ACTIVATION` | (1) Ghi `account_directory` `PENDING`; (2) ghi `provider_account` vào shard theo `country_shard_map`; (3) directory `ACTIVE` + outbox gửi email; worker tạo `activation_token` lúc gửi. Ba transaction, có lease và bù trừ (đề xuất D05 §5.1) | - |
+| T2 | `[*]` | Đăng ký SSO Google xong form bổ sung | Subject chưa liên kết | `ACTIVE` | Như T1 nhưng directory mang thêm `sso_subject` (đề xuất D05 §5.1); `password_hash = NULL`, `account_type = SSO`, tạo `sso_identity`; không gửi email (PP-REG-U02) | - |
 | T3 | `PENDING_ACTIVATION` | Bấm link kích hoạt | Token hash khớp, `used_at IS NULL`, chưa hết hạn | `ACTIVE` | `activation_token.used_at = now`, `activated_at = now` | - |
 | T4 | `PENDING_ACTIVATION` | Xin gửi lại link | Token cũ hết hạn | `PENDING_ACTIVATION` | Tạo token mới; token cũ giữ để audit | - |
 | T5 | `ACTIVE` | Lần login sai thứ 5 trong 60 s | Bộ đếm Redis `login:fail:{providerId}` (cửa sổ trượt 60 s, email + phone chung) `>= 5`; Redis lỗi thì đếm `login_attempt` | `LOCKED` | Tạo `account_lock` | [[#SM-02 Account lock\|SM-02]] T1 |
@@ -124,15 +124,15 @@ Trạng thái suy ra từ cột: `ACTIVE` (chưa thu hồi, chưa hết hạn, c
 
 ## SM-04 Shard migration
 
-`shard_migration.status` - `ENUM(STARTED, COPIED, DIRECTORY_SWITCHED, SOURCE_PURGED, COMPLETED, FAILED, ROLLED_BACK)`; kèm `account_directory.status` - `ENUM(ACTIVE, MIGRATING)`. Requirement: PP-PROFILE-U01, PP-PROFILE-U02, PP-LOGIN-U03.
+`shard_migration.status` - `ENUM(STARTED, COPIED, DIRECTORY_SWITCHED, SOURCE_PURGED, COMPLETED, FAILED, ROLLED_BACK)`; kèm `account_directory.status` - `ENUM(ACTIVE, MIGRATING)` (đề xuất thêm `PENDING`, dùng cho đăng ký). Requirement: PP-PROFILE-U01, PP-PROFILE-U02, PP-LOGIN-U03. Chạy trên **ba instance** (nguồn, đích, `account_global`); thứ tự, crash và rollback ở [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d05-data-storage-strategy/01-data-storage-strategy-walkthrough#5.2. Chuyển shard tài khoản (SM-04, PP-PROFILE-U02)|D05 §5.2]] (đề xuất, 2026-11-25).
 
 | # | Từ | Sự kiện | Guard | Đến | Hành động | Kích hoạt |
 |---|---|---|---|---|---|---|
-| T1 | `[*]` | Lưu hồ sơ đổi `country_of_residence` | Shard đích theo `country_shard_map` **khác** shard hiện tại (cùng shard thì chỉ update tại chỗ) | `STARTED` | `account_directory.status = MIGRATING`; chặn sửa hồ sơ khác trong lúc chuyển | - |
-| T2 | `STARTED` | Copy xong | Copy **mọi** bảng shard của tài khoản (`provider_account`, `provider_profile`, `sso_identity`, `activation_token`, `refresh_token`, `account_lock`, `login_attempt`) trong một transaction ở shard đích | `COPIED` | Login vẫn đọc shard nguồn | - |
-| T3 | `COPIED` | Chuyển directory | - | `DIRECTORY_SWITCHED` | `account_directory.shard_id = đích`, `status = ACTIVE`; xóa `route:email:*`, `route:phone:*` trong Redis | Login từ giờ tới shard đích |
-| T4 | `DIRECTORY_SWITCHED` | Xóa ở nguồn | - | `SOURCE_PURGED` → `COMPLETED` | Xóa bản ghi ở shard nguồn; outbox `pp.account.provider-changed` | [[#SM-18 Outbox message\|SM-18]] T1 |
-| T5 | `STARTED`, `COPIED` | Lỗi | - | `ROLLED_BACK` | Xóa bản sao dở dang ở đích; directory về `ACTIVE` với shard cũ | - |
+| T1 | `[*]` | Lưu hồ sơ đổi `country_of_residence` | Shard đích theo `country_shard_map` **khác** shard hiện tại (cùng shard thì chỉ update tại chỗ) | `STARTED` | `account_directory.status = MIGRATING`; chặn sửa hồ sơ khác trong lúc chuyển. Rồi ở nguồn: `provider_account.migrating_to = đích` và **commit** - **mọi ghi** vào shard của tài khoản khóa dòng `provider_account` trước và trả lỗi thử lại được | - |
+| T2 | `STARTED` | Copy xong | Copy **mọi** bảng shard của tài khoản (`provider_account`, `provider_profile`, `sso_identity`, `activation_token`, `refresh_token`, `account_lock`, `login_attempt`) trong một transaction ở shard đích (`DELETE` dòng của `provider_id` rồi `INSERT`), chạy lại được; `STARTED` → `COPIED` có điều kiện (0 dòng thì dừng); ghi quốc gia mới; không mang `migrating_to`; `login_attempt` sinh `attempt_id` mới | `COPIED` | Directory vẫn trỏ nguồn; ghi auth còn đóng băng | - |
+| T3 | `COPIED` | Chuyển directory | - | `DIRECTORY_SWITCHED` | Một transaction ở `account_global`: `shard_migration` `COPIED` → `DIRECTORY_SWITCHED` có điều kiện (0 dòng thì dừng), `shard_id = đích`, `status = ACTIVE`, outbox `pp.account.provider-changed`; rồi xóa mọi `route:*` của tài khoản trong Redis | Login từ giờ tới shard đích · [[#SM-18 Outbox message\|SM-18]] T1 |
+| T4 | `DIRECTORY_SWITCHED` | Xóa ở nguồn | - | `SOURCE_PURGED` → `COMPLETED` | Kiểm shard đích có account (không có thì dừng, cảnh báo), rồi xóa bản ghi ở shard nguồn (outbox đã ghi ở T3) | - |
+| T5 | `STARTED`, `COPIED` | Lỗi | - | `ROLLED_BACK` | Đổi `shard_migration` sang `ROLLED_BACK` **trước** (có điều kiện); rồi xóa bản sao ở đích; gỡ `migrating_to` ở nguồn; directory về `ACTIVE` với shard cũ | - |
 | T6 | `DIRECTORY_SWITCHED` | Lỗi khi xóa nguồn | - | `FAILED` | Job thử lại xóa nguồn; dữ liệu đúng nằm ở đích nên login không ảnh hưởng | - |
 
 ## SM-05 Branch room image lifecycle
@@ -141,8 +141,8 @@ Hai mẫu xóa khác nhau, đúng theo requirement: **soft delete** (`deleted_at
 
 | # | Bảng | Từ | Sự kiện | Guard | Đến | Hành động | Kích hoạt |
 |---|---|---|---|---|---|---|---|
-| T1 | `room_listing` | `[*]` | Tạo phòng | Branch thuộc provider, chưa xóa | Active | Ghi `room_directory` (`ACTIVE`); outbox `pp.catalogue.listing-changed` | Search, Booking (`room_replica`), PMS |
-| T2 | `room_listing` | Active | Archive | `active_booking_count = 0` (bản sao từ [[#SM-07 Room night inventory\|SM-07]]); chỉ provider sở hữu | Archived | Một transaction: `INSERT archived_room_listing` (giữ `room_id`, `listing_snapshot` gồm ảnh, tiện nghi) + `DELETE room_listing`; `room_directory.state = ARCHIVED`; outbox listing-changed `ARCHIVED` | [[#SM-16 Shared room publication\|SM-16]] T4; Booking từ chối quote mới |
+| T1 | `room_listing` | `[*]` | Tạo phòng | Branch thuộc provider, chưa xóa | Active | Ghi `room_directory` (`ACTIVE`) ở global **trước**, rồi transaction ở shard: phòng + outbox `pp.catalogue.listing-changed` (D05 §5.4) | Search, Booking (`room_replica`), PMS |
+| T2 | `room_listing` | Active | Archive | `active_booking_count = 0` (bản sao từ [[#SM-07 Room night inventory\|SM-07]]); chỉ provider sở hữu | Archived | Một transaction: `INSERT archived_room_listing` (giữ `room_id`, `listing_snapshot` gồm ảnh, tiện nghi) + `DELETE room_listing` + outbox listing-changed `ARCHIVED`; applier của outbox đặt `room_directory.state = ARCHIVED` sau (D05 §5.4) | [[#SM-16 Shared room publication\|SM-16]] T4; Booking từ chối quote mới |
 | T3 | `branch` | Active | Xóa branch | Không còn `room_listing` active | Deleted | `deleted_at = now`; unique index chỉ trên dòng `deleted_at IS NULL` | Search xóa document |
 | T4 | `room_image` | Active | Xóa ảnh | Còn ≥ 1 ảnh khác | Deleted | `deleted_at = now`; object R2 giữ lại để `listing_snapshot` của archive vẫn tham chiếu được | - |
 
@@ -153,8 +153,8 @@ Hai mẫu xóa khác nhau, đúng theo requirement: **soft delete** (`deleted_at
 | # | Từ | Sự kiện | Guard | Đến | Hành động | Kích hoạt |
 |---|---|---|---|---|---|---|
 | T1 | `[*]` | Lễ tân tạo gói | `0 < percent_off <= 100` | `ACTIVE` | - | - |
-| T2 | `ACTIVE` | Gán gói cho phòng | Phòng cùng provider | `ACTIVE` | `room_listing.discount_package_id = package_id`; outbox listing-changed | Booking cập nhật `room_replica.discount_policy` |
-| T3 | `ACTIVE` | Hủy chương trình | - | `CANCELLED` | `cancelled_at = now`; mọi phòng đang gán → `discount_package_id = NULL`; outbox listing-changed cho từng phòng | Quote mới không giảm giá; quote/booking cũ giữ giá trong `booking_quote.applied_discount` (snapshot) |
+| T2 | `ACTIVE` | Gán gói cho phòng | Phòng cùng provider; gói còn `ACTIVE`, gán xong đọc lại global (D05 §5.4) | `ACTIVE` | `room_listing.discount_package_id = package_id`; outbox listing-changed | Booking cập nhật `room_replica.discount_policy` |
+| T3 | `ACTIVE` | Hủy chương trình | - | `CANCELLED` | Ở global: `cancelled_at = now` + outbox; rồi fan-out từng shard, chạy lại được: mọi phòng đang gán → `discount_package_id = NULL`, outbox listing-changed cho từng phòng. Booking, Search ngừng giảm khi nhận listing-changed, trễ vài giây (D05 §5.4) | Quote mới không giảm giá; quote/booking cũ giữ giá trong `booking_quote.applied_discount` (snapshot) |
 
 ## SM-07 Room night inventory
 
@@ -173,7 +173,7 @@ Không có cột `status`; "trạng thái" là cặp bộ đếm của từng (`
 
 | # | Từ | Sự kiện | Guard | Đến | Hành động | Kích hoạt |
 |---|---|---|---|---|---|---|
-| T1 | `[*]` | `rs.booking.create.request` (CP) hoặc `pp.pms.booking-forwarded` | Idempotent theo `order_id` / `pms_booking_id` (UK); quote còn hạn hoặc `captured_at <= expires_at`; `quantity <= adults + children`; còn phòng | `PENDING_APPROVAL` | Ghi `reservation`, `reservation_guest`, `booking_directory`; Redis `booking:{id}:shard`; phòng giữ **không hết hạn** | [[#SM-07 Room night inventory\|SM-07]] T1 · [[#SM-09 Escrow transaction\|SM-09]] T1 (nếu `ESCROW`) |
+| T1 | `[*]` | `rs.booking.create.request` (CP) hoặc `pp.pms.booking-forwarded` | Idempotent theo `order_id` / `pms_booking_id` (UK); quote còn hạn hoặc `captured_at <= expires_at`; `quantity <= adults + children`; còn phòng | `PENDING_APPROVAL` | Ghi `booking_directory` ở global **trước**; rồi transaction ở shard: `reservation`, `reservation_guest`, tồn kho, outbox; Redis `booking:{id}:shard`; phòng giữ **không hết hạn**. Bù trừ và gửi lại ở D05 §5.3 | [[#SM-07 Room night inventory\|SM-07]] T1 · [[#SM-09 Escrow transaction\|SM-09]] T1 (nếu `ESCROW`) |
 | T2 | `PENDING_APPROVAL` | Lễ tân duyệt (PP FE qua Gateway) | Token của provider sở hữu `provider_id` (A13: lễ tân dùng tài khoản provider) | `CONFIRMED` | `decided_at = now`; outbox `rs.booking.outcome` `BOOKING_CONFIRMED` (funds `NONE`, escrow **vẫn `HELD`** - [[design-rationales/architecture-design-rationales/03-data-model-per-service-rationale#R13 - Luật hủy booking dùng escrow\|R13]] phương án A); nguồn PMS thì outbox `pp.booking.status-changed` | [[#SM-07 Room night inventory\|SM-07]] T2 · [[#SM-17 PMS forwarded booking\|SM-17]] T3. Nếu `ESCROW` và hôm nay ≥ `check_in` (giờ branch): cùng transaction kích hoạt [[#SM-09 Escrow transaction\|SM-09]] T2 |
 | T3 | `PENDING_APPROVAL` | Lễ tân hủy hoặc `rs.booking.cancel.request` của khách | Khách: `order_id` + `customer_id` khớp, hôm nay < `check_in` | `CANCELLED` | `cancelled_by`, `cancellation_reason`; outbox `BOOKING_CANCELLED` | [[#SM-07 Room night inventory\|SM-07]] T3 · [[#SM-09 Escrow transaction\|SM-09]] T4 · [[#SM-17 PMS forwarded booking\|SM-17]] T4 |
 | T4 | `CONFIRMED` | Khách hủy trước `check_in`, hoặc lễ tân hủy | Khách: như T3 (hôm nay < `check_in`, escrow luôn còn `HELD` vì chưa tới ngày release). Lễ tân từ ngày `check_in` với `ESCROW`: escrow còn `HELD` / `FAILED` (PQ-37) - [[design-rationales/architecture-design-rationales/03-data-model-per-service-rationale#R13 - Luật hủy booking dùng escrow\|R13]] | `CANCELLED` | như T3 | [[#SM-07 Room night inventory\|SM-07]] T4 · [[#SM-09 Escrow transaction\|SM-09]] T4 · [[#SM-17 PMS forwarded booking\|SM-17]] T4 |
@@ -321,12 +321,12 @@ Trang hồ sơ FE đọc `status`, `valid_from`, `valid_to` qua `/pms` (PP-PMS-S
 
 ## SM-18 Outbox message
 
-`outbox_message.status` - `ENUM(PENDING, PUBLISHED, FAILED)`. Có trong DB của mọi service publish Kafka.
+`outbox_message.status` - `ENUM(PENDING, PUBLISHED, FAILED)`. Có trong **từng instance** DB của mọi service (service có shard: `vn`, `th`, `global`); mỗi outbox một relay đang chạy, đích là Kafka, applier của `global`, email hoặc indexer Elasticsearch ([[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d05-data-storage-strategy/01-data-storage-strategy-walkthrough#6. Outbox và inbox|D05 §6]]).
 
 | # | Từ | Sự kiện | Guard | Đến | Hành động | Kích hoạt |
 |---|---|---|---|---|---|---|
 | T1 | `[*]` | Bất kỳ bước nào ở trên cần báo ra ngoài | Cùng transaction với thay đổi nghiệp vụ | `PENDING` | `topic`, `message_key` (giữ thứ tự theo đối tượng), `payload` | - |
-| T2 | `PENDING` | Relay gửi được, broker ack | - | `PUBLISHED` | `published_at = now` | Consumer nhận (ghi `processed_message`) |
+| T2 | `PENDING` | Relay gửi được, đích xác nhận (broker ack; với Elasticsearch là sau refresh và tăng phiên bản cache) | - | `PUBLISHED` | `published_at = now` | Consumer nhận (ghi `processed_message`) |
 | T3 | `PENDING` | Broker sập | - | `PENDING` | `attempt_count += 1`, thử lại tới khi broker sống (D03 R13) - không mất outcome | - |
 | T4 | `PENDING` | Lỗi không thể thử lại (payload không serialize) | - | `FAILED` | Cảnh báo, sửa tay | - |
 
