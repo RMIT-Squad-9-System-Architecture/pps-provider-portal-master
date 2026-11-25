@@ -9,7 +9,7 @@ created: 2026-11-25
 # 🗄️ D05 - Walkthrough Data Storage Strategy
 
 > [!abstract] Tóm tắt
-> Provider Portal lưu dữ liệu ở **15 PostgreSQL, 4 Redis, 1 Elasticsearch** 🎁 trên Máy 6 (không hot standby) cùng 2 bucket ảnh R2; mỗi service có shard dùng ba instance `vn`, `th`, `global` nên mọi luồng ghi qua hai nơi đều có thứ tự và bù trừ. Tìm kiếm `ALL` chạy trên PostgreSQL, `ANY` dùng Elasticsearch và lùi về PostgreSQL khi lỗi; tên nhận chữ Latin và chữ Thái; cache search vô hiệu hóa theo phiên bản từng city. Bố trí đã chốt 2026-11-25; **giao thức ở §5 → §8 là đề xuất** (PQ-48).
+> Provider Portal lưu dữ liệu ở **15 PostgreSQL, 4 Redis, 1 Elasticsearch** 🎁 trên Máy 6 (không hot standby) cùng 2 bucket ảnh R2; mỗi service có shard dùng ba instance `vn`, `th`, `global` và xác định thứ tự ghi, cách đối soát khi ghi qua hai nơi. Tìm kiếm `ALL` chạy trên PostgreSQL, `ANY` dùng Elasticsearch và lùi về PostgreSQL khi lỗi; tên nhận chữ Latin và chữ Thái; cache search vô hiệu hóa theo phiên bản từng city. Bố trí đã chốt 2026-11-25; **giao thức ở §5 → §8 là đề xuất** (PQ-48).
 
 **Điều hướng:** ⬆ [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d05-data-storage-strategy/00-index|D05 Index]] · ← Prev [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d04-service-data-model/04-sharding-strategy-explained|Sharding Explained]] · [[design-rationales/architecture-design-rationales/06-data-storage-strategy-rationale|Rationale 06]]
 
@@ -238,6 +238,10 @@ Rollback (SM-04 T5, chỉ trước bước 5): TX-G đổi `STARTED` / `COPIED` 
 
 ### 5.3. Tạo booking và gửi lại
 
+Với thao tác tạo, khóa nghiệp vụ là nguồn đã xác thực + thao tác + `orderId` của CP hoặc `pmsBookingId` của PMS. Sinh `bookingId` bằng UUIDv5 từ ID nghiệp vụ trong namespace của nguồn và thao tác. Chuẩn hóa nội dung nghiệp vụ để tính `request_fingerprint` trước khi ghi. Fingerprint gồm các trường quyết định hiệu ứng, kể cả phòng, và bỏ metadata của lần gửi như `correlationId`, `messageId`, attempt và thời điểm gửi.
+
+**Lần ghi thành công đầu tiên cố định shard.** TX-G dùng PK `booking_id` để ghi `shard_id`, `request_fingerprint` và `touched_at` bằng `INSERT ... ON CONFLICT DO NOTHING`. Nếu tranh chấp, đọc lại dòng đã commit để kiểm fingerprint và lấy shard đã giữ chỗ. Với request đã có directory, dùng shard trong directory ngay cả khi cache định tuyến phòng trỏ khác. TX-S chỉ được bắt đầu sau khi đã xác nhận TX-G commit và request khớp bản ghi. `touched_at` chỉ dùng để theo dõi, không cấp quyền đổi shard.
+
 ```mermaid
 sequenceDiagram
     autonumber
@@ -246,20 +250,25 @@ sequenceDiagram
     participant G as booking_global
     participant S as booking_vn / booking_th
     K->>B: orderId, roomId, correlationId
-    B->>B: roomId ra shard S (Redis, miss thì room_directory_replica)
-    B->>B: bookingId = UUIDv5(namespace, orderId)
-    B->>G: TX-G: booking_directory ON CONFLICT, touched_at = now
-    B->>S: TX-S: khóa tồn kho, reservation, request_response, outbox
-    B-->>K: response (hoặc response đã lưu)
+    B->>B: Tính bookingId và fingerprint
+    B->>G: Đọc khóa, nếu mới thì ghi shard theo roomId
+    G-->>B: Shard cố định và fingerprint đã lưu
+    alt Request khớp bản ghi
+        B->>S: TX-S trên shard đã giữ chỗ
+        S-->>B: Kết quả đã commit hoặc kết quả lưu trước đó
+        B-->>K: Response theo correlation hiện tại
+    else Nội dung hoặc shard yêu cầu khác
+        B-->>K: Lỗi xung đột khóa nghiệp vụ
+    end
 ```
 
 | Tình huống | Xử lý |
 |---|---|
-| Gửi lại cùng `orderId` | `bookingId` luôn giống nhau (namespace riêng cho CP `orderId` và PMS `pmsBookingId`), nên dòng directory và `reservation` không nhân đôi; UK `order_id` chặn lần nữa ở shard |
-| Gửi lại cùng khóa nghiệp vụ hoặc đổi `correlationId` | Đề xuất D06 (PQ-52, semantics với CP chờ PQ-53): claim khóa theo nguồn đã xác thực + operation + ID nghiệp vụ, khóa/kiểm payload chuẩn hóa trong TX-S trước hiệu ứng. Cùng khóa và payload thì đọc kết quả terminal (`OK` hoặc từ chối nghiệp vụ không retryable), bọc lại với correlation hiện tại. Payload nghiệp vụ khác bị từ chối. Lưu `request_response` ≥ 24 h theo contract §7–8; bản ghi chính vẫn giữ ràng buộc duy nhất của create. Lỗi retryable trước kết quả terminal có thể thử lại. Search đọc thuần dùng Redis có TTL |
-| Directory đã có `bookingId` nhưng **shard khác** | Kiểm reservation và kết quả terminal ở shard cũ trước. Nếu chưa có và `touched_at` cũ hơn 60 s, dùng CAS `WHERE shard_id = cũ AND touched_at = giá trị đã đọc`, đặt `touched_at = now`. Còn mới hoặc shard cũ không tới được → lỗi retryable. Giữ ngưỡng TX-S 7 s hiện có của D05 khi deadline cho phép và áp dụng deadline còn lại ngắn hơn của chặng D06. Reconciler cảnh báo khi phát hiện hai reservation cùng khóa nghiệp vụ |
-| Lỗi sau TX-G, trước TX-S | Dòng directory mồ côi. Tra `bookingId` đó trả 404. Reconciler xóa khi **đủ cả ba**: không có `reservation`, `touched_at` quá 24 h, shard tới được (`DELETE ... WHERE touched_at < now - 24h` để không đua với lần gửi lại) |
-| `booking_global` khôi phục từ backup cũ | Reconciler chiều ngược: quét `reservation` mới và bù dòng directory thiếu |
+| Cùng khóa và fingerprint, kể cả đổi `correlationId` | Dùng shard trong directory. Khóa và ràng buộc duy nhất trong TX-S chặn chạy song song cùng booking. Nếu đã có kết quả terminal (`OK` hoặc từ chối nghiệp vụ không retryable), bọc lại với correlation hiện tại. Lưu `request_response` ≥ 24 h theo contract §7–8. Nếu kết quả đã hết thời gian lưu, dùng kết quả còn xác minh được hoặc đối soát trước khi cho phép hiệu ứng mới. Search đọc thuần dùng Redis có TTL. |
+| Cùng khóa nhưng nội dung hoặc đích nghiệp vụ của request khác | Từ chối xung đột, giữ nguyên shard và fingerprint đã lưu, không tạo hold. Khác biệt chỉ do cache định tuyến không làm thay đổi đích nghiệp vụ. Đề xuất semantics chung ở PQ-52, cách biểu diễn lỗi với CP/PMS theo contract và PQ-53/55. |
+| Shard đã giữ chỗ lỗi hoặc chưa rõ TX-S đã commit | Giữ nguyên directory. Khi shard phục hồi, kiểm kết quả theo khóa tại shard đó; chỉ thử lại trên cùng shard nếu còn đủ ngân sách và lỗi có thể thử lại. Ngưỡng TX-S 7 s áp dụng khi deadline cho phép, ngắn hơn nếu chặng D06 còn ít thời gian. Reconciler cảnh báo và đối soát tại shard đã giữ chỗ. |
+| Lỗi sau TX-G, trước TX-S | Giữ dòng directory kể cả khi chưa có `reservation`. Tra booking chưa tồn tại vẫn trả 404. Job chỉ đánh dấu cần đối soát, không xóa để nhường lại khóa theo tuổi hoặc theo kết quả tra shard rỗng. |
+| `booking_global` khôi phục từ backup cũ | Tạm dừng tạo mới trong phạm vi phục hồi và chờ các TX-S đang chạy kết thúc hoặc bảo đảm chúng không còn quyền commit. Khôi phục cả khóa đã ghi directory nhưng chưa có `reservation` từ backup/WAL nếu còn. Đối chiếu các shard và bằng chứng request hoặc kết quả cũ để dựng lại đúng shard và fingerprint. Nếu chưa thể phân biệt khóa bị mất với khóa thực sự mới, giữ chặn tạo mới trong phạm vi chưa xác minh. Chỉ mở lại khi có bằng chứng đủ để bảo toàn binding cũ. |
 
 Giữ phòng vẫn là **một transaction trong một shard** (D03 R5): tồn kho, `room_replica`, `reservation`, escrow của một branch luôn cùng shard. Dòng directory nằm ngoài. Theo đề xuất PQ-52, ghi kết quả terminal cùng commit với hiệu ứng. Khi từ chối terminal sau một nhánh ghi dở, rollback nhánh bằng savepoint trong transaction giữ claim, rồi ghi kết quả terminal. Publish response sau commit và đợi ack trước commit offset request. Chi tiết khóa, deadline, response đến muộn và đối soát trường hợp CP chỉ còn `orderId` ở [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d06-messaging-integration/01-messaging-integration-walkthrough|D06]]. Contract đang có 10 s mỗi lần, 54 s danh nghĩa cả bốn lần. Chặng PMS nội bộ đề xuất ≤ 2 s theo deadline còn lại.
 
@@ -268,7 +277,7 @@ Giữ phòng vẫn là **một transaction trong một shard** (D03 R5): tồn k
 | Luồng | Thứ tự | Điểm lỗi và bù trừ |
 |---|---|---|
 | Bảng dẫn xuất ở global (`provider_shard_directory`, `room_directory_replica`, `room_directory.state`) | **Một mẫu duy nhất:** TX-S ghi bản sao + outbox → applier của chính service cập nhật global. Global không có consumer group riêng | Outbox thử lại; applier bỏ event có `source_version` cũ |
-| Tạo phòng | TX-G `room_directory` → TX-S `room_listing` + outbox | Như booking: dòng mồ côi → reconciler kiểm shard trước khi xóa |
+| Tạo phòng | TX-G `room_directory` → TX-S `room_listing` + outbox | Reconciler kiểm shard trước khi xóa dòng room directory mồ côi |
 | Tạo branch | TX-G `branch_directory` (đề xuất) → TX-S `branch` | như trên |
 | Archive phòng (SM-05 T2) | TX-S chuyển bảng + outbox → applier đặt `room_directory.state = ARCHIVED` | Shard quyết định, directory chỉ là gợi ý đọc bảng nào; gợi ý sai thì đọc bảng còn lại **trong cùng shard** |
 | Gán / hủy gói giảm giá (SM-06) | `discount_package` (global) là nguồn trạng thái. Hủy: TX-G `CANCELLED` + outbox → fan-out từng shard, chạy lại được. Gán: TX-S rồi đọc lại global; gói vừa hủy thì gỡ | Sweep định kỳ bắt ca gán chạy song song với hủy. Catalogue ngừng hiển thị giảm ngay; Booking và Search ngừng khi nhận `listing-changed` của phòng, **trễ vài giây** (chấp nhận) vì Booking tính giá từ `room_replica.discount_policy` |
@@ -519,7 +528,7 @@ Dồn 15 PostgreSQL, 4 Redis và Elasticsearch vào một VM 2 vCPU thì việc 
 | Why three PostgreSQL instances per sharded service? | *"Each shard can fail, be backed up or be moved without touching the other. The global directory is separate too, so a crash of the Vietnam database does not stop Thailand from creating bookings."* |
 | All fifteen run on one VM. What did you gain? | *"Process isolation, not machine isolation. We say so openly. The free-tier budget gives us one database machine per team. Each shard is its own datasource, so moving one to another VM is a configuration change, not a code change."* |
 | No standby for bookings. Is PP-BOOK-U01 still met? | *"Yes. It asks for redundant booking service instances, which we run on two machines in one consumer group. A standby would add manual promotion and split-brain risk for a three-person team."* |
-| There is no transaction across the directory and the shard. How is it correct? | *"We write the directory first and the shard second. The booking id is derived from the order id, so a retry lands on the same row. Orphans are removed only after checking that the shard is reachable and has no reservation."* |
+| There is no transaction across the directory and the shard. How is it correct? | *"The first committed directory entry fixes the shard for the booking key. Retries with the same request use that shard. If a write may still be in flight, we keep the directory entry and check the outcome on that shard. The shard transaction serializes writes for the booking."* |
 | Thai has no spaces between words. How does full-text search handle it? | *"The Search Service splits only the query, with ICU4J, and matches each word as a substring of the name. We tested splitting the names too, and loan words were cut in the wrong place. Because the same terms go to Elasticsearch and PostgreSQL, both return the same score."* |
 | Why Elasticsearch if PostgreSQL has full-text search? | *"It takes text matching off the search database and scales on its own. It never decides availability and never stores anything we cannot rebuild. If it fails, the same terms run on PostgreSQL with the same score."* |
 | The requirement lists MySQL, MongoDB or PostgreSQL. Why Elasticsearch? | *"The list names databases of record. Elasticsearch holds only a rebuildable index; PostgreSQL is the Search database. If Elasticsearch were not accepted, the PostgreSQL path already gives the same results."* |
@@ -578,7 +587,7 @@ Các ID còn lại của ma trận D01 (PP-REG-M01 → M03 validate, PP-LOGIN-M0
 | Performance | Search theo city, giữ phòng chỉ đụng 1 shard; cache 60 s; ES gánh phần khớp chữ | 15 instance tranh 2 vCPU; login miss thêm một lần đọc `global` |
 | Scalability | Mỗi shard là datasource riêng, tách máy chỉ đổi cấu hình | Hiện cùng một VM nên **chưa** tách tải thật (mất luận điểm của PS1 bản đầu); 2 shard, một nước đông vẫn là hot shard |
 | Availability | Lỗi một process chỉ ảnh hưởng một nước; ES và Redis có đường lùi | Máy 6 là điểm lỗi đơn; `global` chặn tạo mới của cả hai nước |
-| Reliability | Mọi luồng ghi hai nơi có bù trừ và reconciler; gửi lại không nhân đôi | Nhiều giao thức phải test; RPO bằng chu kỳ backup |
+| Reliability | Ghi qua hai nơi có quy tắc bù trừ hoặc đối soát theo từng luồng. Booking cố định shard để tránh giữ phòng trùng khi gửi lại | Nhiều giao thức phải test; RPO bằng chu kỳ backup |
 | Security | Credential riêng mỗi service, key Redis băm PII, ES không mở internet, backup private | Nhiều credential phải quản lý |
 | Maintainability | Một kiểu vận hành, không runbook promote; một `SearchTermParser` cho cả hai engine | 15 migration Flyway, thêm Elasticsearch phải đồng bộ, thêm thư viện ICU4J |
 | Extensibility | Nước **cư trú** mới: thêm dòng `country_shard_map`, dùng shard sẵn có. Bản sao đọc mới: thêm một consumer group, không sửa service nguồn | Nước **có chỗ ở** mới: thêm shard cho Catalogue, Search, Booking, index ES, consumer group, seed city, luật địa chỉ và sửa contract; đổi `country_shard_map` phải chạy SM-04 cho tài khoản bị đổi; bitmask đã dùng đủ 64 bit nên thêm giá trị lọc phải hạ trần term hoặc đổi bitmask |
@@ -601,7 +610,7 @@ M1-P03 đòi 2 ưu và 2 hạn chế cho mỗi trong sáu thuộc tính (bảng 
 | D17 | §9.3, §9.4, §11 |
 | D18 | Tên phòng publish lên PMS có thể là chữ Thái (chuỗi UTF-8); báo Squad 10 để hiển thị đúng |
 | PLAN-M2-01 GĐ5 | Đề xuất thêm hai drill: khôi phục một `*_global` từ backup cũ hơn shard (không mất account, booking); dừng Account giữa các bước SM-04 (login vẫn tới đúng một shard) |
-| ERD v03 (PQ-38, PQ-46) | `account_directory` (`PENDING`, `lease_until`, `sso_subject`), `provider_account.migrating_to`, `shard_migration.new_country`, `lease_owner`, `lease_until`, trạng thái `ROLLING_BACK` và partial unique index (mỗi `provider_id` một lần chuyển chưa xong), `booking_directory.touched_at`, `request_response`, `parked_event`, `branch_directory`, `room_directory_replica` ở Search, `name_normalized` (so sánh theo `COLLATE "C"`), `doc_version`, bản số s1, s4, s7 của Search; bỏ `description` khỏi `search_vector` |
+| ERD v03 (PQ-38, PQ-46, PQ-54) | `account_directory` (`PENDING`, `lease_until`, `sso_subject`), `provider_account.migrating_to`, `shard_migration.new_country`, `lease_owner`, `lease_until`, trạng thái `ROLLING_BACK` và partial unique index (mỗi `provider_id` một lần chuyển chưa xong), shard cố định trong `booking_directory` (`request_fingerprint`, `touched_at`), `request_response`, `parked_event`, `branch_directory`, `room_directory_replica` ở Search, `name_normalized` (so sánh theo `COLLATE "C"`), `doc_version`, bản số s1, s4, s7 của Search; bỏ `description` khỏi `search_vector` |
 
 ## 13. Câu hỏi mở
 

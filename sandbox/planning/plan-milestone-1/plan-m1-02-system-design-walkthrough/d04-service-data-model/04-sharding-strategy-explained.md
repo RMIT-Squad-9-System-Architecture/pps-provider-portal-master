@@ -402,7 +402,7 @@ Vì `rating_summary_snapshot` và `provider_search_doc` nằm **cùng shard** v�
 
 | Thao tác | Request mang | Shard | Ghi chú |
 |---|---|---|---|
-| Tạo booking (`rs.booking.create.request`) | Phòng / quote của một branch | Shard của nước branch (`room_replica.country_code`) | `booking_directory` ở global ghi **trước**; rồi một transaction ở shard: `reservation`, giữ `room_night_inventory`, outbox (D05 §5.3) |
+| Tạo booking (`rs.booking.create.request`) | Khóa nghiệp vụ và phòng / quote của một branch | Shard của branch ở lần ghi directory đầu tiên | Global cố định shard và fingerprint **trước** transaction giữ phòng. Retry khớp dùng shard đã ghi; request đổi phòng hoặc shard bị từ chối (D05 §5.3). |
 | Xem / hủy / duyệt / outcome (`GET /bookings/{bookingId}`...) | Chỉ `bookingId` (UUID) | Redis `booking:{bookingId}:shard` → miss thì `booking_directory` | Không bao giờ quét mọi shard |
 | Danh sách booking của lễ tân | `providerId` | Cả 2 shard song song (PQ-24) | Một shard lỗi thì trả lỗi thử lại được, không trả thiếu (D05 §4.2) |
 

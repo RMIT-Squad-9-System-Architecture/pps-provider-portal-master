@@ -27,7 +27,7 @@ created: 2026-11-24
 
 Booking DB: PostgreSQL. Shards vn, th by country of the branch + global booking_directory, room_directory_replica. Reservations, rooms held, escrow with PayPal.
 
-**Sửa 2026-11-25 (PQ-44):** `booking_vn`, `booking_th`, `booking_global` là **ba instance** PostgreSQL, không standby. Ghi `booking_directory` **trước**, shard sau, có bù trừ ([[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d05-data-storage-strategy/01-data-storage-strategy-walkthrough#5.3. Tạo booking và gửi lại|D05 §5.3]]). Đề xuất thêm bảng shard `request_response` (`correlation_id` PK, response đã trả, giữ ≥ 24 h; chỉ lưu `OK` và lỗi không `retryable`) cho gửi lại theo contract `00-conventions.md` §8.3 - **Đề xuất D05, chưa có trên ERD v0.2** (PQ-46).
+**Sửa 2026-11-25 (PQ-44):** `booking_vn`, `booking_th`, `booking_global` là **ba instance** PostgreSQL, không standby. Theo đề xuất [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d05-data-storage-strategy/01-data-storage-strategy-walkthrough#5.3. Tạo booking và gửi lại|D05 §5.3]], ghi `booking_directory` **trước** để cố định shard và giữ dòng khi cần đối soát. `request_response` tại shard lưu kết quả terminal theo khóa nguồn, thao tác và ID nghiệp vụ ít nhất 24 h; retry khớp fingerprint trả lại kết quả theo correlation hiện tại. **Đề xuất ERD v03**, xem PQ-46/54.
 
 | #    | Bảng                                                   | Vị trí                                  | Vai trò                                                                                                                                                                                                       | Requirement chính                                                     | State machine                                                                                                                                                                                                                                                             |
 | ---- | ------------------------------------------------------ | --------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -239,15 +239,16 @@ flowchart TB
 | Hạng mục | Nội dung |
 |---|---|
 | Vị trí | global (not sharded) |
-| Mục đích | Bảng tra **global**: `booking_id` → shard. Lễ tân hay CP chỉ có `bookingId` vẫn tới đúng shard (Redis cache phía trước). Dòng này ghi trước reservation nên có thể mồ côi: reconciler chỉ xóa khi shard tới được, không có reservation và quá 24 h (D05 §5.3). |
+| Mục đích | Bảng tra **global** từ `booking_id` tới shard. Luồng tạo ghi trước để cố định shard, kể cả khi chưa có reservation. Reconciler đối soát tại shard đã ghi và giữ dòng trong khi kết quả chưa rõ (D05 §5.3). Redis chỉ là cache cho tra cứu. |
 | Requirement | BE-M07 |
 | State machine | - |
 
 | Khóa | Cột | Kiểu | Mục đích | Requirement / ghi chú |
 |---|---|---|---|---|
-| PK,RF | `booking_id` | `UUID` | Booking; đề xuất `UUIDv5` từ `orderId` hoặc `pmsBookingId` để gửi lại không nhân đôi (D05 §5.3) | PK + `RF` |
-| - | `shard_id` | `VARCHAR(8)` | Shard chứa booking | - |
-| - | `touched_at` | `TIMESTAMPTZ` | Lần cuối một request tạo booking chạm dòng này; chặn reconciler và CAS đổi shard chạy sớm - **Đề xuất D05, chưa có trên ERD v0.2** (PQ-46) | D05 §5.3 |
+| PK,RF | `booking_id` | `UUID` | Booking; đề xuất UUIDv5 từ ID nghiệp vụ với namespace theo nguồn và thao tác để retry giữ nguyên khóa | PK + `RF` |
+| - | `shard_id` | `VARCHAR(8)` | Shard được TX-G đầu tiên cố định cho booking | D05 §5.3 |
+| - | `request_fingerprint` | Dấu băm của payload nghiệp vụ chuẩn hóa | Kiểm retry giữ nguyên nội dung, bỏ metadata của từng lần gửi. **Đề xuất ERD v03** (PQ-46/54) | D05 §5.3 |
+| - | `touched_at` | `TIMESTAMPTZ` | Lần cuối nhận request tạo booking khớp binding, dùng để theo dõi và đối soát. **Đề xuất ERD v03** (PQ-46) | D05 §5.3 |
 | - | `created_at` | `TIMESTAMPTZ` | Thời điểm ghi | - |
 
 ### 3.7. reservation_guest
