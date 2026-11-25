@@ -7,7 +7,7 @@ created: 2026-11-25
 # 🗄️ Data Storage Strategy (D05) - Design Rationale
 
 > [!abstract] Tóm tắt
-> Ghi lý do của D05: 15 PostgreSQL tách theo shard và `global`, không hot standby, mọi kho ở Máy 6 (Q1, Q2, Q4, Q8 - **đã chốt 2026-11-25**, PS1 và PS2 ở rationale 04 sửa theo); Elasticsearch chỉ cho FTS `ANY` kèm đường lùi PostgreSQL (Q7); tên nhận chữ Latin và chữ Thái (Q3, sửa 2026-11-25); cache search theo phiên bản city (Q5). Các **giao thức ghi, đồng bộ và cache là đề xuất**, chờ team duyệt ở PQ-48.
+> Ghi lý do của D05: 15 PostgreSQL tách theo shard và `global`, không hot standby, mọi kho ở Máy 6 (Q1, Q2, Q4, Q8 - **đã chốt 2026-11-25**, PS1 và PS2 ở rationale 04 sửa theo); Elasticsearch chỉ cho FTS `ANY` kèm đường lùi PostgreSQL (Q7); tên nhận chữ Latin và chữ Thái (Q3, sửa 2026-11-25); cache search theo phiên bản city (Q5). Các **giao thức ghi, đồng bộ và cache là đề xuất**, chờ team duyệt ở PQ-48; ngân sách CPU Máy 6 và ngưỡng chuyển ES → B1 (G12) là đề xuất, chờ PQ-62.
 
 **Điều hướng:** [[design-rationales/00-index|Design Rationales]] · [[design-rationales/architecture-design-rationales/00-index|Architecture Rationale Index]] · ← Prev [[design-rationales/architecture-design-rationales/05-deployment-hosting-rationale|Deployment Hosting]]
 
@@ -76,6 +76,19 @@ Chi tiết thiết kế: [[sandbox/planning/plan-milestone-1/plan-m1-02-system-d
 
 Khi DB đọc mất và nguồn/log lành, replay từ đầu đến watermark trên projection trống hoặc đã chứng minh đủ tập key, với inbox phù hợp và kiểm phiên bản. Khi nguồn rollback hoặc mất Kafka, đề xuất fence writer/routing cũ, đối soát dữ liệu ngoài RPO, phát snapshot nguồn vào topic generation mới, dựng staging và kiểm key, phiên bản cùng watermark trước cutover. Dùng trạng thái đối tượng để biểu diễn xóa. Luồng trạng thái booking PMS là sự kiện giữ theo thời gian. Hiệu ứng bên ngoài và lịch sử request/outcome được đối soát riêng. PQ-52 giữ phần giao thức này ở trạng thái đề xuất. RPO và runbook triển khai thuộc PQ-50/D15.
 
+### 3.2. G12 - Ngưỡng chuyển ES → B1 và ngân sách CPU (đề xuất 2026-11-26, PQ-62)
+
+Nguồn: Tran Nhat Minh yêu cầu (trao đổi trực tiếp, 2026-11-25) tính CPU cho Máy 6 (trước đó D05 chỉ có RAM) và đặt ngưỡng để ES quá chậm thì **đổi hẳn** sang B1. Con số cụ thể là đề xuất của D05.
+
+| Điểm | Đề xuất | Vì sao | Mục D05 |
+|---|---|---|---|
+| CPU Máy 6 | 0.35 vCPU ở tải demo, 1.0 / 2 vCPU ở trần contract (mức cơ sở); mức cao 2.21 vượt máy | Có công thức và giả định riêng từng thao tác nên đo xong chỉ thay số | §3.2 |
+| `cpus`, `cpu_shares` | ES 256, DB của Search và các service khác 512, DB của Booking / Account và Redis 1024 | Thiếu CPU thì phần có đường lùi chậm trước, giữ phòng và tiền chậm sau cùng | §3.2 |
+| Ba mức | Từng request → breaker tạm 30 s → cờ B1 hẳn trong bảng `search_engine_flag` của shard | Chờ ES hết giờ rồi mới B1 tốn hơn B1 khoảng 36% CPU, nên không thể để request nào cũng thử ES | §7.8 |
+| Ngưỡng vào | 50% lỗi hoặc chậm > 200 ms trong 20 lần gọi; mở 3 lần / 10 phút hoặc ≥ 20% chậm suốt 5 phút; outbox indexer trễ > 45 s | Bắt được "chậm mà không lỗi" và "nhanh mà dữ liệu cũ" | §7.8 |
+| Ngưỡng ra | ≥ 15 phút, 20 lần thử < 100 ms; chuyển lần hai trong 60 phút thì người vận hành gỡ | Không nhảy qua lại giữa hai engine | §7.8 |
+| Bảo vệ B1 | Trần bulkhead tìm kiếm trừ 1 (3 → 2) mỗi shard mỗi instance, vượt thì `SEARCH_UNAVAILABLE` `retryable` | B1 không rẻ hơn ES và chung PostgreSQL với `ALL` | §7.8 |
+
 ## 4. Lựa chọn thay thế đã cân nhắc
 
 | Điểm | Phương án | Vì sao không chọn |
@@ -87,6 +100,13 @@ Khi DB đọc mất và nguồn/log lành, replay từ đầu đến watermark t
 | `ANY` | FTS PostgreSQL là đường chính | Không trễ, ít thành phần hơn; người dùng chọn ES, giữ phương án này làm B1 |
 | `ANY` | ES tự lọc còn phòng | Reindex mỗi lần đặt phòng |
 | `ANY` | ES 2 node | Cụm 2 node không chịu được mất node bất kỳ (tài liệu Elasticsearch 8.19); 3 node không đủ RAM |
+| ES chậm | Chỉ có timeout + breaker (bản trước) | Breaker thử lại ES mỗi 30 s mãi mãi; ES chậm kéo dài thì vẫn có request phải chờ |
+| ES chậm | Quyết định theo CPU của Máy 6 | Service không tự đo được, và B1 không rẻ hơn nên CPU cao không có nghĩa là nên đổi engine |
+| ES chậm | `FORCED_OPEN` của Resilience4j | Chỉ có hiệu lực trong một process; hai instance Search có thể lệch nhau |
+| ES chậm | Cờ B1 chỉ để ở Redis | Redis mất dữ liệu thì mất `REBUILD`, `MANUAL`; ES phục vụ index dựng dở |
+| ES chậm | p95 > 200 ms trong 10 phút | 5% lần gọi chậm đã đủ, ES khựng khoảng 30 s là khóa B1 15 phút |
+| ES chậm | Tự quay lại ES không giới hạn số lần | Lần thử chạy lúc ES rỗi nên đạt, có tải lại chậm: nhảy qua lại |
+| ES chậm | Cắt bớt term hoặc kết quả khi B1 quá tải | Sai kết quả; D05 chọn chậm hoặc trả lỗi `retryable` thay vì sai |
 | Cache | Set các key theo city rồi xóa | Race: người đọc ghi lại trang cũ sau khi xóa |
 | Cache | Chỉ TTL 60 s | Trái contract "evicts the cached pages of its city" |
 | Ghi hai nơi | Two-phase commit (`PREPARE TRANSACTION`) | Global hoặc shard treo thì giữ khóa vô hạn, cần transaction manager |
@@ -105,7 +125,9 @@ Khi DB đọc mất và nguồn/log lành, replay từ đầu đến watermark t
 | Máy 6 là điểm lỗi đơn của toàn PP | Volume + backup ngoài máy + snapshot; nói thẳng khi vấn đáp; PQ-50 chốt chu kỳ backup |
 | `global` của một service chết thì hai nước không tạo mới được | Redis che phần đọc; instance nhỏ, khởi động nhanh |
 | `vn`, `th` chung VM nên **mất luận điểm "tách máy thật"** của PS1 bản đầu | Chuyển shard chỉ đổi connection string; ghi đúng sự thật ở D17 |
-| 15 container + ES trên 2 vCPU | Ước tính ~6.6 / 8 GB, **phải đo ở GĐ2**; giới hạn RAM / CPU, pool nhỏ |
+| 20 container trên 2 vCPU (hai luồng của một core) | Ước tính ~6.6 / 8 GB; CPU 0.35 vCPU ở demo, 1.0 ở trần contract, **mức cao vượt máy** (D05 §3.2). **Phải đo ở GĐ2**; giới hạn RAM / CPU, pool nhỏ, bulkhead Search. Máy 6 không nâng tại chỗ được vì tài khoản B hết 8 vCPU |
+| ES cùng Máy 6 nên gần như không giảm tổng CPU (13 so với 14 ms ở mức cơ sở) | Nói thẳng khi vấn đáp; ES chuyển sang máy khác chỉ đổi cấu hình. Đo thấy B1 nhanh bằng ES thì báo người dùng xem lại Q7 |
+| Ngưỡng ES → B1 đặt trước khi có số đo | Mọi ngưỡng là cấu hình, hiệu chỉnh ở GĐ2 (D05 §7.8) |
 | Giao thức nhiều bước dễ sai | Từng điểm lỗi ghi ở D05 §5; test crash giữa các bước ở M2 |
 | Giải thích lựa chọn công nghệ FTS | Giảng viên xác nhận được dùng Elasticsearch cho PP-SEARCH-M01. Trình bày cách Elasticsearch xử lý khớp chữ cho `ANY`, cách dựng lại chỉ mục từ PostgreSQL và đường lùi B1. [[assignment-requirements/clarifications/02-2026-11-25-elasticsearch-fts\|CL-02]] |
 | ERD v03 nở phạm vi | PQ-46 báo Bách trước khi sinh lại hình |
@@ -117,9 +139,9 @@ Khi DB đọc mất và nguồn/log lành, replay từ đầu đến watermark t
 
 | Thuộc tính | Tác động |
 |---|---|
-| Performance | Tốt: một shard mỗi request, cache theo phiên bản, ES gánh khớp chữ. Xấu: tranh tài nguyên một VM |
+| Performance | Tốt: một shard mỗi request, cache theo phiên bản, ES tách khớp chữ khỏi process PostgreSQL. Xấu: tranh tài nguyên một VM, ES gần như không giảm tổng CPU |
 | Scalability | Mỗi shard là datasource riêng; chưa tách tải máy ở M2 |
-| Availability | Cô lập process theo nước, có đường lùi ES / Redis; mất Máy 6 thì dừng |
+| Availability | Cô lập process theo nước, có đường lùi ES / Redis và ngưỡng chuyển hẳn khi ES chậm; mất Máy 6 thì dừng |
 | Reliability | Bù trừ, reconciler, kết quả terminal theo khóa nghiệp vụ có phạm vi và correlation để ghép response; bản sao có quy trình dựng lại theo tình huống (PQ-52) |
 | Security | Credential theo service, key cache băm PII, backup ở nơi private |
 | Maintainability | Một kiểu vận hành, một bộ tách term cho hai engine; đổi lại nhiều instance, đồng bộ ES, thêm ICU4J |
@@ -133,6 +155,7 @@ Khi DB đọc mất và nguồn/log lành, replay từ đầu đến watermark t
 | Q3, Q5, Q6, Q7 | ✅ Tran Nhat Minh 2026-11-25 (Q3 sửa cùng ngày, PQ-51) |
 | Dùng Elasticsearch cho PP-SEARCH-M01 | ✅ Giảng viên xác nhận ([[assignment-requirements/clarifications/02-2026-11-25-elasticsearch-fts\|CL-02]], PQ-56). Nhóm cần giải thích lựa chọn |
 | G1 → G11 | 📝 Đề xuất, chờ team duyệt (PQ-48); reviewer PR: Luong Chi Bach |
+| G12, ngân sách CPU, ngưỡng vận hành | 📝 Đề xuất 2026-11-26, chờ team duyệt (PQ-62); số đo ở GĐ2 |
 | Giao thức bổ sung từ D06 | 📝 PQ-52 (PP), PQ-53 (CP), PQ-54 (ERD) |
 | SDD, ERD v03 | ⏳ PQ-49, PQ-46 |
 

@@ -4,12 +4,12 @@ tags: [planning, milestone-2, deployment, capacity, microservices, pps]
 aliases: [Service Placement, Phân bổ service lên máy, Capacity Budget]
 status: Đề xuất
 created: 2026-11-24
-updated: 2026-11-25
+updated: 2026-11-26
 ---
 # 🧩 Phân bổ service lên máy và ngân sách tài nguyên
 
 > [!abstract] Tóm tắt
-> Đặt **7 service PP (10 instance)** của D03 lên Máy 1 và 2, mỗi máy 5 instance; Account, Booking chạy trên cả hai máy (đã chốt 2026-11-25), plan đề xuất thêm **Search** (PQ-117). Máy 6 chứa 15 PostgreSQL, 4 Redis và 1 Elasticsearch (PQ-119, D05). Máy 4 là điểm nghẽn: thêm k3s server thì 8 GB rất sát, nhất là khi hai team dùng Gateway/Discovery riêng. Mọi số RAM là **ước tính, phải đo ở GĐ2**.
+> Đặt **7 service PP (10 instance)** của D03 lên Máy 1 và 2, mỗi máy 5 instance; Account, Booking chạy trên cả hai máy (đã chốt 2026-11-25), plan đề xuất thêm **Search** (PQ-117). Máy 6 chứa 15 PostgreSQL, 4 Redis và 1 Elasticsearch (PQ-119, D05). Máy 4 là điểm nghẽn: thêm k3s server thì 8 GB rất sát, nhất là khi hai team dùng Gateway/Discovery riêng. Mọi số RAM và CPU (Máy 6: 18% ở demo, 50% ở trần contract, mức cao vượt máy) là **ước tính, phải đo ở GĐ2**.
 
 **Điều hướng:** [[sandbox/planning/plan-milestone-2/plan-m2-01-deployment-research/00-index|🏠 PLAN-M2-01]] · ← Prev [[sandbox/planning/plan-milestone-2/plan-m2-01-deployment-research/03-vm-options/00-index|VM Options]] · Next → [[sandbox/planning/plan-milestone-2/plan-m2-01-deployment-research/05-network-and-security|Network & Security]]
 
@@ -91,6 +91,18 @@ Kết luận: giữ e2-standard-2 cho Máy 1, 2, 6. Máy 4 là ràng buộc chí
 > **Mọi** DB, Redis, Elasticsearch trên Máy 6, không standby; [[design-rationales/architecture-design-rationales/04-physical-shard-and-booking-standby-rationale|Rationale 04]] đã sửa theo (PQ-44 của PLAN-M1-02).
 >
 > Hệ quả: tắt Máy 1 hoặc 2 không mất DB nên drill T06 đạt như đang viết; đổi lại **Máy 6 là điểm lỗi đơn** của toàn PP và hai shard chung một máy (D05 §9).
+
+### 2.1. CPU Máy 6
+
+Công thức, giả định và cách đo: [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d05-data-storage-strategy/01-data-storage-strategy-walkthrough#3.2. CPU|D05 §3.2]] (PQ-62 của PLAN-M1-02). Đề xuất, chưa đo; CPU các máy khác chưa tính.
+
+| Kịch bản (2 vCPU) | Thấp | Cơ sở | Cao |
+|---|---|---|---|
+| Demo | 12% | 18% | 31% |
+| Trần contract (search 50, booking 10, event 5 mỗi giây), ES bình thường | 28% | 50% | 111% |
+| Trần contract, `ANY` qua B1 | 28% | 51% | 121% |
+
+Tài khoản B đã dùng hết 8 vCPU nên Máy 6 không nâng tại chỗ được. Đo thấy thiếu CPU thì chuyển Elasticsearch sang máy mới ở tài khoản C, lấy 2 trong 4 vCPU dư (tranh với việc nâng Máy 4 - DR-19) và **phải hỏi người dùng**. Prometheus, Grafana của D02 chưa được xếp vào máy nào.
 
 ## 3. Ổ đĩa
 

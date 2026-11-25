@@ -101,8 +101,9 @@ Chạy song song M1 nên chỉ đọc, hỏi và quyết; không tạo tài nguy
 - [ ] Compose theo từng máy (`machine-1` → `machine-6`), chạy được chung trên một máy
 - [ ] 2 mock service (S1-04) đăng ký Eureka **có credential**, gọi nhau qua Kafka
 - [ ] Đặt giới hạn RAM từng container và đo thật so với [[sandbox/planning/plan-milestone-2/plan-m2-01-deployment-research/04-service-placement-and-capacity#2. Ngân sách RAM|ngân sách RAM]]
+- [ ] Đặt `cpus`, `cpu_shares` và đo CPU Máy 6 so với [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d05-data-storage-strategy/01-data-storage-strategy-walkthrough#3.2. CPU|D05 §3.2]]; hiệu chỉnh ngưỡng ES → B1 theo [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d05-data-storage-strategy/01-data-storage-strategy-walkthrough#7.8. Ngưỡng chuyển ES → B1|D05 §7.8]] (PLAN-M1-02 PQ-62)
 
-**Ra:** lệnh khởi động một dòng, README, bảng RAM đo được.
+**Ra:** lệnh khởi động một dòng, README, bảng RAM và CPU đo được.
 
 ### GĐ3 - Walking skeleton trên 10 VM
 
