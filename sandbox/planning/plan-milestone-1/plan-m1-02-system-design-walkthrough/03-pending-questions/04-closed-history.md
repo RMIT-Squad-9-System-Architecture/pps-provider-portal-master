@@ -8,7 +8,7 @@ created: 2026-11-24
 # 🗃️ Đã chốt - lịch sử
 
 > [!abstract] Tóm tắt
-> Lịch sử lưu 66 mục đã chốt tính đến 2026-11-25, kèm nguồn. Cột "Mã gốc" dùng để tra từ tài liệu cũ. D06 ghi sáu quyết định phỏng vấn Q0–Q5 tại đây. Các đề xuất cần quyết định của team hoặc partner tiếp tục theo dõi trong sổ mở.
+> Lịch sử lưu 67 mục đã chốt tính đến 2026-11-25, kèm nguồn. Cột "Mã gốc" dùng để tra từ tài liệu cũ. D06 ghi sáu quyết định phỏng vấn Q0–Q5 tại đây. Các đề xuất cần quyết định của team hoặc partner tiếp tục theo dõi trong sổ mở.
 
 **Điều hướng:** ⬆ [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/00-index|Pending Questions]] · ← Prev [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/03-cp-team|Team CP]] · Next → [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/05-d04-decision-analysis|Phân tích D04]]
 
@@ -82,6 +82,7 @@ created: 2026-11-24
 | D06 Q3 | Phương án credential PP | Đưa đề xuất một SASL/SCRAM principal mỗi service vào PR #3, chuẩn bị cấu hình lùi dùng principal PP chung. Cấp quyền và quota do CP xác nhận ở PQ-53 | Tran Nhat Minh, phỏng vấn 2026-11-25 |
 | D06 Q4 | Phân loại lỗi | Event gặp lỗi hạ tầng tiếp tục thử lại với backoff và pause partition bị ảnh hưởng. Request trả `ERROR` retryable khi gửi được. Message hỏng vào DLT ngay, lỗi không rõ thử ba lần, thiếu cha ghi `parked_event`. Chi tiết ack/offset và replay thuộc PQ-52 | Tran Nhat Minh, phỏng vấn 2026-11-25 |
 | D06 Q5 | Dựng lại bản sao đọc | Topic state compact và replay từ đầu khi nguồn/log còn lành. Thiết kế generation, fencing và cắt chuyển khi mất log hoặc rollback nguồn thuộc PQ-52/D15 | Tran Nhat Minh, phỏng vấn 2026-11-25 |
+| PQ-56 · CL-02 · D05 Q7 | Có thể dùng Elasticsearch cho PP-SEARCH-M01? | ✅ Giảng viên cho phép và yêu cầu giải thích lựa chọn. D05 dùng chỉ mục dẫn xuất từ PostgreSQL cho `ANY` | Dr. Tri Huynh, [[assignment-requirements/clarifications/02-2026-11-25-elasticsearch-fts\|CL-02]] |
 
 ## 🔗 Liên kết kiến thức
 - [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d06-messaging-integration/01-messaging-integration-walkthrough|D06 Messaging & Integration]]

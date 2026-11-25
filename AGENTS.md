@@ -19,7 +19,7 @@ aliases: [PPS Project Rules, PPS Agent Instructions]
 | DevOps variable registry | Chưa khai báo biến triển khai; cập nhật tại `technical-documents/devops/` trước khi cấu hình deploy |
 | Cấp độ mục tiêu | **Ultimo** cho mọi mảng (người dùng quyết định 2026-11-21) — xem §3b và [[design-rationales/architecture-design-rationales/01-ultimo-target-tier-rationale\|rationale]] |
 | Thứ tự làm việc | Tuyến tính theo §6; trạng thái từng câu ở [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/00-index\|Pending Questions]] |
-| Lưu trữ dữ liệu (D05) | 🟡 Nội dung xong 2026-11-25. Đã mở PR [S1-26 - D05 Data Storage Strategy và D06 Messaging & Integration #84](https://github.com/8Knights-Squad-System-Architecture/pps-provider-portal-master/pull/84) từ `feature/minh/d05-S1-26` vào `main`, gộp cả D05 và D06, chờ review. Bố trí đã chốt, tên nhận chữ Latin và Thái (PQ-51), giao thức G1 → G11 chờ PQ-48. Cách dùng cho design sau: §6.4 |
+| Lưu trữ dữ liệu (D05) | 🟡 Nội dung xong 2026-11-25. Đã mở PR [S1-26 - D05 Data Storage Strategy và D06 Messaging & Integration #84](https://github.com/8Knights-Squad-System-Architecture/pps-provider-portal-master/pull/84) từ `feature/minh/d05-S1-26` vào `main`, gộp cả D05 và D06, chờ review. Bố trí đã chốt, tên nhận chữ Latin và Thái (PQ-51), giảng viên xác nhận dùng Elasticsearch cho FTS ([[assignment-requirements/clarifications/02-2026-11-25-elasticsearch-fts\|CL-02]], PQ-56). Giao thức G1 → G11 chờ PQ-48. Cách dùng cho design sau: §6.4 |
 | Messaging & Integration (D06) | 🟡 Có nội dung trong [PR #84](https://github.com/8Knights-Squad-System-Architecture/pps-provider-portal-master/pull/84) gộp D05 và D06. Plan đã được người dùng duyệt; giao thức chờ PQ-52, partner chờ PQ-53/55, ERD chờ PQ-54. Xem §6.5 và [[sandbox/handoffs/handoffs-milestone-1/ho-m1-05-d06-messaging-integration/00-index\|HO-M1-05]] |
 | Kế hoạch deploy M2 | PLAN-M2-01 🟡 In Progress, giai đoạn GĐ0; **phương án A (thuần GCP, 3 tài khoản, 10 VM) chốt 2026-11-25**; còn 4 PQ chặn GĐ1 — xem §3f và [[sandbox/planning/plan-milestone-2/plan-m2-01-deployment-research/02-roadmap\|Roadmap]] |
 
@@ -233,7 +233,7 @@ Hạn lấy từ [[meeting-minutes/sprint-1-22-11-2026/02-2026-11-24-daily-stand
 | 9 | D08, D10, D11, D14 (S1-27) | Minh | 26/11 22:00 | #4, #4c, D07; D11 xem bảng dưới | ⚪ |
 | 10 | Review data model S1-17 → S1-19, gồm PQ-43 và phần D05 thêm (PQ-46) | Bách, Minh, Hải | 27/11 22:00 | D04, #4 | ⚪ |
 | 11 | D18 (S1-31) | Hải | 27/11 21:00 | D04, #4 (D05 §12), #4c, #6 | ⚪ |
-| 12 | D17 (S1-28) | Minh | 27/11 22:00 | D05 §9, §11; D06 rationale §3; D13, D14, D15; D16 bổ sung sau | ⚪ |
+| 12 | D17 (S1-28) | Minh | 27/11 22:00 | D05 §7, §9, §11; D06 rationale §3; D13, D14, D15; D16 bổ sung sau | ⚪ Trích [[assignment-requirements/clarifications/02-2026-11-25-elasticsearch-fts\|CL-02]] trong report. Chuẩn bị giải thích vai trò của chỉ mục Elasticsearch, PostgreSQL và B1 theo D05 §9.4 |
 | 13 | ERD v03 (PQ-38, gồm PQ-46) | Bách | Ngay sau #10 | #3, #4b, #10; rà PQ-54 với PQ-38/46 | ⚪ |
 | 13b | SDD phần lưu trữ D05 (PQ-49) | [CẦN ĐIỀN] | Trước 01/12 | #4b | ⚪ |
 | 14 | S1-22 traceability | Minh | 28/11 | Ma trận D01 được cập nhật theo PR (PQ-30) | ⚪ |
@@ -258,7 +258,7 @@ Hạn lấy từ [[meeting-minutes/sprint-1-22-11-2026/02-2026-11-24-daily-stand
 | Phần | Trạng thái | Được làm gì |
 |---|---|---|
 | 15 PostgreSQL (`vn`, `th`, `global` riêng), 4 Redis, 1 Elasticsearch, ở Máy 6, không standby | ✅ Chốt (PQ-22, PQ-44, PQ-119) | Dùng thẳng; không mở lại, không đổi số instance |
-| Elasticsearch chỉ cho `ANY` 🎁, lùi FTS PostgreSQL; `ALL` bằng `pg_trgm`; cache theo phiên bản city | ✅ Chọn (Q5, Q7) | Dùng thẳng |
+| Elasticsearch cho `ANY` 🎁, lùi FTS PostgreSQL. `ALL` bằng `pg_trgm`. Cache theo phiên bản city | ✅ Chọn (Q5, Q7). Giảng viên xác nhận công nghệ FTS ([[assignment-requirements/clarifications/02-2026-11-25-elasticsearch-fts\|CL-02]], PQ-56) | Dùng Elasticsearch làm chỉ mục dẫn xuất. PostgreSQL giữ dữ liệu gốc. D17 giải thích lựa chọn và đường lùi |
 | Tên provider, branch, phòng bằng **chữ Latin hoặc chữ Thái**; `q` tiếng Thái tách từ bằng ICU4J trong Search Service | ✅ Chốt (Q3, PQ-51) | Dùng thẳng; bản "chỉ chữ Latin" hết hiệu lực. PQ-47 chỉ báo CP, không chờ. Luật ký tự chi tiết là G11 (📝) |
 | Giao thức ghi nhiều instance, outbox / inbox, SM-04, reconciler, cột và bảng mới, cách khớp tiếng Thái (G1 → G11) | 📝 Đề xuất (PQ-48) | Dùng kèm nhãn đề xuất; không vẽ vào ERD trước #13 |
 | Port, pool, timeout, RAM, chu kỳ backup | 📝 Ước tính (PQ-50) | Không ghi thành số chính thức; đo ở GĐ2 |

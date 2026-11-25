@@ -33,6 +33,7 @@ Theo AGENTS §3d.2 và §3e.2: câu trả lời giảng viên (`clarifications/`
 | Nguồn | Trạng thái tại 2026-11-24 | Ảnh hưởng tới baseline |
 |---|---|---|
 | [[assignment-requirements/clarifications/01-2026-11-24-bonus-feature-announcement\|CL-01 Bonus Feature]] | Đang hiệu lực | 4 ID thành bonus 🎁: không làm không bị trừ. Team vẫn làm (AGENTS §3b) → hiệu lực giữ nguyên; xem §5 |
+| [[assignment-requirements/clarifications/02-2026-11-25-elasticsearch-fts\|CL-02]] | Đang hiệu lực | PP-SEARCH-M01 cho phép dùng Elasticsearch. Nhóm cần giải thích lựa chọn và vai trò của chỉ mục dẫn xuất |
 | [[assignment-requirements/forum-qna/discussion-01/03-interpretation\|Forum D01]] | Đang hiệu lực | Không đổi ID nào; ảnh hưởng cách vẽ ERD (D04, D16) |
 | [[assignment-requirements/forum-qna/discussion-02/03-interpretation\|Forum D02]] | Đang hiệu lực | Không đổi ID nào; làm rõ PP-PMS-S01/S02 (PP **phải publish phòng lên PMS**), quốc gia = nơi chỗ ở tọa lạc (PP-ROOM-S01) |
 | `ProviderPortalSRS_v1.0.pdf` | Nguồn chính thức | Danh sách ID trích trực tiếp từ PDF bằng `pdftotext`, khớp 62/62 với [[assignment-requirements/vi/03-provider-portal-srs-vi\|PP SRS (VI)]] |
@@ -153,7 +154,7 @@ Cột "Tóm tắt" là tóm tắt ngắn để tra cứu; nội dung đầy đ�
 | PP-SEARCH-S01 | S | Provider có tên chứa từ khóa (không phân biệt hoa thường) + phòng theo city và loại provider; lọc dịch vụ ≥ 4 giá trị | ✅ | PP là bên search **authoritative** |
 | PP-SEARCH-S02 | S | Trả tóm tắt + chi tiết provider (số lượng, icon, dịch vụ, rating, bình luận, loại phòng); không lộ dữ liệu riêng tư | ✅ | Rating lấy từ CP (snapshot, API contract D3) |
 | PP-SEARCH-S03 | S | Listing phòng trống của một provider: tên, số lượng trống, giá/đêm, ảnh | ✅ | |
-| PP-SEARCH-M01 | M | **FTS đa trường** + bộ lọc theo ngữ nghĩa **OR** | ✅ 🎁 | Ví dụ "Single Bed Free WiFi Homestay"; **bonus** (CL-01) |
+| PP-SEARCH-M01 | M | **FTS đa trường** + bộ lọc theo ngữ nghĩa **OR** | ✅ 🎁 | Ví dụ "Single Bed Free WiFi Homestay"; **bonus** (CL-01). Elasticsearch được phép theo [[assignment-requirements/clarifications/02-2026-11-25-elasticsearch-fts\|CL-02]] |
 | PP-SEARCH-M02 | M | Lazy load provider phù hợp | ✅ | Phân trang keyset (API contract) |
 | PP-SEARCH-U01 | U | Chỉ truy vấn shard liên quan tới tiêu chí tìm kiếm | ✅ | "rating information" trong bản gốc (bất thường A03) |
 | PP-SEARCH-U02 | U | CP gửi Kafka request → PP trả trên **kênh response khác**, có correlation | ✅ | Hỗ trợ CP là monolith hay microservices |

@@ -317,6 +317,8 @@ Consumer ghi vào nhiều shard xem §6.2.
 
 ### 7.1. Hai chế độ của PP-API-02
 
+Giảng viên xác nhận được dùng Elasticsearch cho PP-SEARCH-M01 🎁 và yêu cầu nhóm giải thích lựa chọn. D05 dùng Elasticsearch làm chỉ mục dẫn xuất cho `ANY`. PostgreSQL giữ dữ liệu gốc và cung cấp đường lùi B1. [[assignment-requirements/clarifications/02-2026-11-25-elasticsearch-fts|CL-02]]
+
 | | `ALL` (PP-SEARCH-S01) | `ANY` (PP-SEARCH-M01 🎁) |
 |---|---|---|
 | Ngữ nghĩa contract | `q` là **chuỗi con** của tên provider, khớp `q` **và** mọi bộ lọc | `q` tách từ, term và bộ lọc nối **OR**, xếp theo số khớp → rating → tên |
@@ -531,7 +533,7 @@ Dồn 15 PostgreSQL, 4 Redis và Elasticsearch vào một VM 2 vCPU thì việc 
 | There is no transaction across the directory and the shard. How is it correct? | *"The first committed directory entry fixes the shard for the booking key. Retries with the same request use that shard. If a write may still be in flight, we keep the directory entry and check the outcome on that shard. The shard transaction serializes writes for the booking."* |
 | Thai has no spaces between words. How does full-text search handle it? | *"The Search Service splits only the query, with ICU4J, and matches each word as a substring of the name. We tested splitting the names too, and loan words were cut in the wrong place. Because the same terms go to Elasticsearch and PostgreSQL, both return the same score."* |
 | Why Elasticsearch if PostgreSQL has full-text search? | *"It takes text matching off the search database and scales on its own. It never decides availability and never stores anything we cannot rebuild. If it fails, the same terms run on PostgreSQL with the same score."* |
-| The requirement lists MySQL, MongoDB or PostgreSQL. Why Elasticsearch? | *"The list names databases of record. Elasticsearch holds only a rebuildable index; PostgreSQL is the Search database. If Elasticsearch were not accepted, the PostgreSQL path already gives the same results."* |
+| The requirement lists MySQL, MongoDB or PostgreSQL. Why Elasticsearch? | *"The lecturer confirmed that FTS has no technology constraint. PostgreSQL remains our source of truth. Elasticsearch provides a rebuildable index for text matching, and the PostgreSQL fallback handles the same query terms if the index is unavailable."* [[assignment-requirements/clarifications/02-2026-11-25-elasticsearch-fts\|CL-02]] |
 | Can a customer see a stale page? | *"For at most 60 seconds, and only if Redis fails while we bump the city version. Overbooking is impossible either way, because Booking checks inventory under a row lock."* |
 
 ## 10. Độ phủ requirement và thay đổi truy vết

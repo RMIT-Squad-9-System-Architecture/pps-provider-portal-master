@@ -28,7 +28,7 @@ created: 2026-11-25
 | Hạng mục | Nội dung |
 |---|---|
 | Yêu cầu | BE-U03, BE-M07, BE-M08, PP-REG-U03, PP-LOGIN-U03, U04, M04, PP-PROFILE-U01, U02, PP-SEARCH-*, PP-BOOK-*, INT-U02, U03 |
-| Đầu vào | [[design-rationales/architecture-design-rationales/04-physical-shard-and-booking-standby-rationale\|Rationale 04]] (PQ-22, PQ-27), PQ-43, [[design-rationales/architecture-design-rationales/05-deployment-hosting-rationale\|Rationale 05]] (Máy 6), CL-01 |
+| Đầu vào | [[design-rationales/architecture-design-rationales/04-physical-shard-and-booking-standby-rationale\|Rationale 04]] (PQ-22, PQ-27), PQ-43, [[design-rationales/architecture-design-rationales/05-deployment-hosting-rationale\|Rationale 05]] (Máy 6), CL-01, [[assignment-requirements/clarifications/02-2026-11-25-elasticsearch-fts\|CL-02]] |
 | Vấn đề | (1) Rationale 04 đặt DB ở Máy 1, 2 còn phương án A đặt ở Máy 6 (PQ-119). (2) `global` chung instance `vn` nên mất `vn` thì `th` không tạo mới được. (3) D03 R10 và ERD v0.2 giả định ghi directory **cùng transaction** với shard, không còn đúng. (4) `ALL` là tìm chuỗi con, `TSVECTOR` không phục vụ được. (5) Key cache là hash nên không xóa được theo city. (6) Search thiếu đường tra `roomId` → shard, Catalogue thiếu `branchId` → shard, Account thiếu đường tra cho SSO và refresh token. (7) Provider Thái cần ghi tên bằng chữ Thái, mà chữ Thái viết liền không có dấu cách |
 | Nguồn | Trao đổi từng câu với Tran Nhat Minh ngày 2026-11-25 (S1-26); plan qua hai lượt review kiến trúc |
 
@@ -107,7 +107,7 @@ Khi DB đọc mất và nguồn/log lành, replay từ đầu đến watermark t
 | `vn`, `th` chung VM nên **mất luận điểm "tách máy thật"** của PS1 bản đầu | Chuyển shard chỉ đổi connection string; ghi đúng sự thật ở D17 |
 | 15 container + ES trên 2 vCPU | Ước tính ~6.6 / 8 GB, **phải đo ở GĐ2**; giới hạn RAM / CPU, pool nhỏ |
 | Giao thức nhiều bước dễ sai | Từng điểm lỗi ghi ở D05 §5; test crash giữa các bước ở M2 |
-| Common Requirements chỉ liệt kê MySQL, MongoDB, PostgreSQL làm database | **Giả định của nhóm:** Elasticsearch là index dẫn xuất, không phải database của service; PostgreSQL vẫn là DB của Search. Không được chấp nhận thì B1 thành đường chính, gỡ ES khỏi D08, D15; không sửa contract |
+| Giải thích lựa chọn công nghệ FTS | Giảng viên xác nhận được dùng Elasticsearch cho PP-SEARCH-M01. Trình bày cách Elasticsearch xử lý khớp chữ cho `ANY`, cách dựng lại chỉ mục từ PostgreSQL và đường lùi B1. [[assignment-requirements/clarifications/02-2026-11-25-elasticsearch-fts\|CL-02]] |
 | ERD v03 nở phạm vi | PQ-46 báo Bách trước khi sinh lại hình |
 | Khớp chuỗi con tiếng Thái cho thêm kết quả gần đúng (`ตา` khớp trong từ dài hơn) | Bỏ mảnh vụn, sắp theo `matchScore`; chấp nhận vì `ALL` vốn cũng là chuỗi con |
 | Mẫu thử tách từ nhỏ (12 tên, nhóm tự soạn) | Đo lại bằng dữ liệu seed ở GĐ2; không đạt thì chỉ sửa `SearchTermParser` |
@@ -131,6 +131,7 @@ Khi DB đọc mất và nguồn/log lành, replay từ đầu đến watermark t
 |---|---|
 | Q1, Q2, Q4, Q8 | ✅ 2026-11-25 (PQ-22, PQ-44, PQ-119) |
 | Q3, Q5, Q6, Q7 | ✅ Tran Nhat Minh 2026-11-25 (Q3 sửa cùng ngày, PQ-51) |
+| Dùng Elasticsearch cho PP-SEARCH-M01 | ✅ Giảng viên xác nhận ([[assignment-requirements/clarifications/02-2026-11-25-elasticsearch-fts\|CL-02]], PQ-56). Nhóm cần giải thích lựa chọn |
 | G1 → G11 | 📝 Đề xuất, chờ team duyệt (PQ-48); reviewer PR: Luong Chi Bach |
 | Giao thức bổ sung từ D06 | 📝 PQ-52 (PP), PQ-53 (CP), PQ-54 (ERD) |
 | SDD, ERD v03 | ⏳ PQ-49, PQ-46 |
