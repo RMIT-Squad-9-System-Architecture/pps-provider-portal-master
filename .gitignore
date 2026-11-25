@@ -1,2 +1,5 @@
 /codebase/
 /obsidian-skills/
+.omc/
+.idea/
+.vscode/

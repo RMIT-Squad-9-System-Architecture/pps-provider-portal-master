@@ -40,4 +40,6 @@ Các dòng trên đến từ thiết kế **đề xuất** [[design-rationales/a
 ## 🔗 Liên kết kiến thức
 - [[technical-documents/00-index|Technical Documents]]
 - [[design-rationales/00-index|Design Rationales]]
+- [[sandbox/planning/plan-milestone-2/plan-m2-01-deployment-research/00-index|PLAN-M2-01 Deployment Research]] - lộ trình deploy GĐ0 → GĐ7; khai báo biến ở đây trước GĐ3
+- [[design-rationales/architecture-design-rationales/05-deployment-hosting-rationale|Deployment Hosting Rationale]]
 - [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d03-service-decomposition/01-service-decomposition-walkthrough|D03 Service Decomposition]]

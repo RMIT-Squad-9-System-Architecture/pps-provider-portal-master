@@ -19,6 +19,7 @@ aliases: [PPS Project Rules, PPS Agent Instructions]
 | DevOps variable registry | Chưa khai báo biến triển khai; cập nhật tại `technical-documents/devops/` trước khi cấu hình deploy |
 | Cấp độ mục tiêu | **Ultimo** cho mọi mảng (người dùng quyết định 2026-11-21) — xem §3b và [[design-rationales/architecture-design-rationales/01-ultimo-target-tier-rationale\|rationale]] |
 | Thứ tự làm việc | Tuyến tính theo §6; trạng thái từng câu ở [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/00-index\|Pending Questions]] |
+| Kế hoạch deploy M2 | PLAN-M2-01 🟡 In Progress, giai đoạn GĐ0; **phương án A (thuần GCP, 3 tài khoản, 10 VM) chốt 2026-11-25**; còn 4 PQ chặn GĐ1 — xem §3f và [[sandbox/planning/plan-milestone-2/plan-m2-01-deployment-research/02-roadmap\|Roadmap]] |
 
 Chỉ cập nhật trạng thái khi có bằng chứng trong tài liệu hoặc xác nhận của người dùng. Không tự suy diễn tiến độ, quyết định đã duyệt, đóng góp thành viên hay trạng thái triển khai.
 
@@ -76,7 +77,7 @@ Mọi thư mục dùng để chứa tài liệu Markdown phải có `00-index.md
 |---|---|---|
 | Backend | Microservices + Kafka giữa service, DB riêng mỗi service, API Gateway, Service Discovery có credential, rate limit, circuit breaker, giao tiếp PMS qua Kafka | BE-U01 → BE-U09 |
 | Frontend | Headless component, giữ tầng UI / hook / service (+ state riêng) | FE-U01, FE-U02, FE-L01 → FE-L05 |
-| Deployment (M2) | ≥ 5 máy/team theo phân bổ Máy 1–5, Docker hóa; Kubernetes là điểm cộng | DEP-U01 → DEP-U06 |
+| Deployment (M2) | ≥ 5 máy/team theo phân bổ Máy 1–5, Docker hóa; Kubernetes là điểm cộng | DEP-U01 → DEP-U06 (kế hoạch: §3f) |
 | Tích hợp | Kafka request/response với partner thật, correlation, resend | INT-U01 → INT-U03 |
 | Teamwork | DoD dạng checkbox, < 10% task Done không hợp lệ, contract có ví dụ JSON | TW-U01 → TW-U06 |
 | Tính năng PP | Mọi ID `PP-*-U*`; nhóm không có Ultimo (2.4 Phòng, 2.8 Giảm giá) thì làm cấp cao nhất có | PP SRS |
@@ -139,6 +140,32 @@ Mọi thư mục dùng để chứa tài liệu Markdown phải có `00-index.md
    - **D02 — PMS:** cả 4 team của 2 squad phải đóng góp và **kết nối** PMS; PP phải publish phòng lên PMS; PMS contract riêng với squad partner, mỗi bên giữ một bản trong repo; được dùng mock app cho partner nếu partner trễ.
    - **D02 — Teamwork:** mọi task giao qua **GitHub Project** (link với issue); biên bản stand-up đặt ở cột **Documentation**, retrospective ở cột **"Retrospective Meeting"** của GitHub Project — bản Markdown trong `meeting-minutes/` chỉ là bản lưu, **không thay thế** việc đăng lên GitHub Project.
    - **D02 — Khác:** "≥ 2 quốc gia" = nơi chỗ ở tọa lạc; Máy 4 chung Kafka + API Gateway + Service Discovery là đủ; 5 máy là điều kiện HD (giữ theo §3b); thiết kế Ultimo ở M1 không bị ảnh hưởng nếu M2 không đạt Ultimo.
+
+## 3f. Quy tắc bắt buộc: deploy M2 làm tuyến tính theo PLAN-M2-01
+
+**Strictly follow — không có ngoại lệ.** Mọi việc về deploy (hosting, VM, Docker, mạng, domain, CI/CD, Kubernetes, drill, môi trường demo) đi theo [[sandbox/planning/plan-milestone-2/plan-m2-01-deployment-research/00-index|PLAN-M2-01 Deployment Research]]. Không mở plan deploy thứ hai; muốn đổi hướng thì sửa plan này.
+
+| Context | Giá trị (2026-11-25) |
+|---|---|
+| Tài liệu nguồn | "RoomScanner – Kế hoạch phân bổ và sử dụng VM (Ultimo)" (`@Neko`, 23/11/2026, **bản chốt 25/11/2026**), file ở thư mục cha của repository, không được Git theo dõi; nội dung đã đưa vào PLAN-M2-01. Khi hai bên khác nhau thì **theo PLAN-M2-01** (đã đối chiếu DR-01 → DR-24; điểm 🔴 còn chờ PQ). File đổi thì đối chiếu lại và cập nhật plan cùng đợt |
+| Phương án | ✅ **A — thuần GCP, 3 tài khoản Free Trial** (chốt 2026-11-25, PQ-104; [[design-rationales/architecture-design-rationales/05-deployment-hosting-rationale\|Rationale Hosting]]). B (AWS + GCP), laptop, Oracle **không chọn**, chỉ là hồ sơ; cách lùi khi mất tài khoản chờ PQ-116. CP xác nhận chờ PQ-111 |
+| Phân bổ máy | ⚠ **Nơi đặt DB chưa thống nhất** (Máy 6 theo phương án A; Máy 1, 2 theo [[design-rationales/architecture-design-rationales/04-physical-shard-and-booking-standby-rationale\|Rationale 04]]) → PQ-119, không tự chọn. 10 VM, region asia-southeast1. Mỗi team: Máy 1, 2 (backend, e2-standard-2), Máy 3 (frontend, e2-small), Máy 6 (DB/cache, e2-standard-2); chung squad: Máy 4 (Kafka + Gateway + Discovery, e2-standard-2), Máy 5 (PMS, e2-medium) |
+| Tài khoản và mạng | A = CP (8 vCPU, 10.10.0.0/24) · B = PP (8 vCPU, 10.20.0.0/24) · C = chung Máy 4, 5 (4 vCPU, 10.30.0.0/24). VPC custom mode, peering A-C và B-C (A-B chỉ khi làm k3s), dùng IP nội bộ; internet chỉ vào FE 80/443 và Gateway 443. Trial không xin tăng quota được: 4 vCPU dư ở C là chỗ dư duy nhất (DR-19) |
+| Chi phí và lịch | Đăng ký khoảng 05/12 (credit $300, 90 ngày); tới 05/01 chỉ bật khi làm việc, từ 06/01 chạy 24/7 tới hết phỏng vấn; cảnh báo $150 / $240 / $300 |
+| Service PP | 7 service / 10 instance theo D03; Account, Booking trên cả Máy 1 và 2 (đã chốt); plan **đề xuất** thêm Search (DR-01, PQ-117) |
+| Compose và k3s | Docker Compose trước; k3s (DEP-U06) chỉ ở GĐ6 khi Compose đã ổn, không kịp thì bỏ (nguyên tắc đã chốt; điều kiện go/no-go chờ PQ-109) |
+| Giai đoạn hiện tại | Xem [[sandbox/planning/plan-milestone-2/plan-m2-01-deployment-research/02-roadmap#1. Con trỏ hiện tại\|Roadmap §1]] (2026-11-25: **GĐ0**, chặn GĐ1 bởi PQ-105, PQ-106, PQ-110, PQ-111; gấp: PQ-119) |
+| Đã chốt từ trước | Ultimo (§3b); Kafka 1 broker dùng chung CP; kho ảnh R2; 5 máy là điều kiện HD (Forum D02) |
+
+1. **Thứ tự đọc mỗi phiên deploy:** `02-roadmap.md` §1 (con trỏ) → giai đoạn đang làm ở §3 → `09-pending-questions/` → note chuyên đề (03 → 08) của việc đang làm → [[technical-documents/devops/00-index|DevOps registry]]. Vẫn đọc `clarifications/` và `forum-qna/` theo §3d, §3e.
+2. **Tuyến tính:** chỉ làm giai đoạn đầu tiên chưa 🟢 trong GĐ0 → GĐ7; thiếu "Điều kiện vào" thì không bắt đầu. Việc của giai đoạn sau phát hiện sớm thì ghi vào checklist giai đoạn đó. Chỉ GĐ6 (Kubernetes) được bỏ qua, theo điều kiện go/no-go và phải ghi lý do.
+3. **Đóng giai đoạn** khi đủ bằng chứng ra; cập nhật **cùng đợt**: con trỏ + bảng + nhật ký trong `02-roadmap.md`, toàn bộ pending questions (§3c.8), dòng PLAN-M2-01 trong [[sandbox/status-tracking|Status Tracking]], và §1 + bảng context ở trên nếu giá trị đổi.
+4. Mã câu hỏi của PLAN-M2-01 bắt đầu từ **PQ-101** để không trùng PLAN-M1-02; điểm lệch của tài liệu nguồn dùng mã **DR-NN**, drill dùng **TNN** (`08-risks-and-drills.md`).
+5. **Không tự tạo, xóa, nâng cấp tài nguyên cloud, mua domain hay mở port** khi người dùng chưa đồng ý; việc chốt phương án A **không** thay cho sự đồng ý này. Không nâng tài khoản trial lên trả phí. Ba tài khoản do **ba người khác nhau** tự đăng ký bằng danh tính và thẻ của mình, đủ điều kiện Free Trial (DR-23).
+6. Trước GĐ3: khai báo biến vào DevOps registry (§4.4). Không đặt secret trong repository; repo phải public trong 24 giờ trước hạn nộp (TW-E02) nên cả lịch sử Git cũng phải sạch.
+7. Sơ đồ deploy chính thức vẽ ở D15 bằng Excalidraw (§3a); Mermaid trong PLAN-M2-01 chỉ để lập kế hoạch.
+8. Mọi ước tính RAM, chi phí, ngày trong plan là **đề xuất** tới khi đo hoặc được xác nhận.
+9. Không cấu hình theo phương án B. Muốn đổi phương án: hỏi người dùng, sửa rationale, mở PQ mới (mã kế tiếp ghi ở index `09-pending-questions/`).
 
 ## 4. Quy trình cập nhật và lưu vết
 
@@ -222,6 +249,7 @@ Xong một dòng: cập nhật sổ PQ và status-tracking trước, rồi đổ
 - [[pps-provider-portal-master/obsidian-skills/obsidian-skills/00-index|Obsidian Skills]]
 - [[assignment-requirements/milestone-1/01-milestone-1-overview|Milestone 1 Overview and Rubric]]
 - [[technical-documents/devops/00-index|DevOps Documentation]]
+- [[sandbox/planning/plan-milestone-2/plan-m2-01-deployment-research/00-index|PLAN-M2-01 Deployment Research]]
 - [[c4-rules/00-index|C4 Rules]]
 - [[communications-chanel/00-index|Communications Channel]]
 - [[assignment-requirements/clarifications/00-index|Clarifications]]
