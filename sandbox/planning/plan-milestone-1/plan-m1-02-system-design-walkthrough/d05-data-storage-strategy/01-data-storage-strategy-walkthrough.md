@@ -36,7 +36,7 @@ created: 2026-11-25
 | # | Quyết định | Ai chốt | Trạng thái |
 |---|---|---|---|
 | Q1 | Shard `vn`, `th` là hai instance PostgreSQL riêng cho Account, Catalogue, Search, Booking | Tran Dinh Hai (PS1 bản đầu, PQ-22) | ✅ 2026-11-25 |
-| Q2 | Phần `global` của mỗi service có shard là **instance riêng** → 4 x 3 + 3 = **15 PostgreSQL** (sửa PS1) | Tran Nhat Minh đề xuất, Tran Dinh Hai xác nhận (Minh báo lại) | ✅ 2026-11-25 (PQ-44) |
+| Q2 | Phần `global` của mỗi service có shard là **instance riêng** → 4 x 3 + 3 = **15 PostgreSQL** (sửa PS1) | Tran Nhat Minh đề xuất, Tran Dinh Hai xác nhận (trực tiếp) | ✅ 2026-11-25 (PQ-44) |
 | Q3 | Giữ VN + TH; tên provider / branch / phòng nhập bằng **chữ Latin hoặc chữ Thái**, `q` tiếng Thái tách từ bằng **ICU4J trong Search Service** (sửa bản đầu chỉ cho chữ Latin); PostgreSQL là Search DB và phục vụ `ALL` | Tran Nhat Minh | ✅ 2026-11-25 (PQ-51); cách khớp §7 là đề xuất |
 | Q4 | **Không hot standby**; volume + WAL, tự khởi động lại, backup ngoài Máy 6 (sửa PS2) | như Q2 | ✅ 2026-11-25 (PQ-44) |
 | Q5 | Cache search vô hiệu hóa theo **phiên bản city** | Tran Nhat Minh | ✅ 2026-11-25; giao thức §8.2 là đề xuất |
