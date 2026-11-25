@@ -15,6 +15,10 @@ aliases: [C4 Architecture Documents]
 |---|---|---|
 | 01 | [[technical-documents/c4/01-context-provider-portal\|C4 L1 - System Context]] | Note giải thích: element, quan hệ + traceability, spec, 7 mục design discussion, checklist (Draft v0.1, D02) |
 | 01 | [[technical-documents/c4/01-context-provider-portal.excalidraw\|01-context-provider-portal.excalidraw]] | Sơ đồ Excalidraw System Context của Provider Portal |
+| 03 | [[technical-documents/c4/03-container-frontend\|C4 L2 - Frontend Container]] | Frontend container diagram duy nhất (ARCH-D01): element, traceability, spec, 7 mục discussion, checklist (Draft v1, D09, PQ-58). Số 02 dành cho backend container (D08) |
+| 03 | [[technical-documents/c4/03-container-frontend.excalidraw\|03-container-frontend.excalidraw]] | Sơ đồ Excalidraw frontend container (Headless) |
+| 06 | [[technical-documents/c4/06-component-booking-components\|C4 L3 - Booking Components]] | Frontend component 1/2 (ARCH-D03): element, traceability, spec, 7 mục discussion, checklist (Draft v1, D12, PQ-59). Số 04, 05 dành cho D10, D11; 07 cho S2-08 |
+| 06 | [[technical-documents/c4/06-component-booking-components.excalidraw\|06-component-booking-components.excalidraw]] | Sơ đồ Excalidraw Booking Components |
 
 ## 🔗 Liên kết kiến thức
 - [[knowledge/w1/03-c4-model/00-index|C4 Model Knowledge]]
