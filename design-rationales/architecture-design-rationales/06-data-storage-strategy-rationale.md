@@ -39,7 +39,7 @@ Chi tiết thiết kế: [[sandbox/planning/plan-milestone-1/plan-m1-02-system-d
 | # | Quyết định | Vì sao | Trạng thái |
 |---|---|---|---|
 | Q1 | Shard `vn`, `th` là hai instance PostgreSQL | Một process chết chỉ mất một nước; chuyển máy bằng đổi connection string | ✅ (PQ-22) |
-| Q2 | `global` là instance riêng; tổng **15 PostgreSQL** | `vn` chết không kéo theo `th`; directory nhẹ, sao lưu riêng | ✅ PQ-44: Tran Nhat Minh đề xuất, Tran Dinh Hai xác nhận 2026-11-25 (trực tiếp). Sửa PS1 |
+| Q2 | `global` là instance riêng; tổng **15 PostgreSQL** | `vn` chết không kéo theo `th`; directory nhẹ, sao lưu riêng | ✅ PQ-44: Tran Nhat Minh đề xuất, Tran Dinh Hai xác nhận 2026-11-25 (Minh báo lại). Sửa PS1 |
 | Q3 | Giữ VN + TH; tên provider / branch / phòng bằng chữ **Latin hoặc Thái**; `q` tiếng Thái tách từ bằng **ICU4J trong Search Service**; PostgreSQL là Search DB và phục vụ `ALL` bằng `pg_trgm` | Provider Thái dùng được tên thật; `ALL` là chuỗi con nên không cần tách từ; tách ở Search Service nên ES và B1 dùng cùng luật tính điểm trên dữ liệu đã đồng bộ, không cần plugin ES | ✅ Tran Nhat Minh 2026-11-25 (PQ-51), thay bản đầu (§2.1); báo CP (PQ-47) |
 | Q4 | **Không hot standby**; volume + WAL, tự khởi động lại, backup ngoài Máy 6 | Tránh promote thủ công và split-brain; PP-BOOK-U01 chỉ đòi dự phòng **service** | ✅ PQ-44 như Q2. Sửa PS2. **Là hạ mức so với PS2 bản đầu**, do người dùng quyết định (AGENTS §3b.3); không có ID Ultimo nào đòi standby DB |
 | Q5 | Cache search vô hiệu hóa bằng `ver:{cityCode}` | Key chứa hash nên không xóa từng trang được; chặn luôn race "ghi lại trang cũ" | ✅ Tran Nhat Minh 2026-11-25 |

@@ -8,7 +8,7 @@ updated: 2026-11-25
 # 🗄️ Shard vật lý và standby của Booking DB - Design Rationale
 
 > [!abstract] Tóm tắt
-> Chốt hai điểm mở của D05. **PQ-22:** mỗi shard là một instance PostgreSQL riêng, phần `global` của mỗi service **cũng là instance riêng** → **15 PostgreSQL**, tất cả ở Máy 6. **PQ-27:** **không** hot standby; dùng volume + WAL, tự khởi động lại, backup ngoài Máy 6. Đây là **bản sửa ngày 2026-11-25** (PQ-44): Tran Nhat Minh đề xuất, Tran Dinh Hai xác nhận cùng ngày (trực tiếp). Bản đầu (13 PostgreSQL ở Máy 1 và 2, Booking có standby, do Hải chốt theo quyết định #5 của Stand-up 24/11) giữ nguyên văn ở [[#7. Lịch sử]].
+> Chốt hai điểm mở của D05. **PQ-22:** mỗi shard là một instance PostgreSQL riêng, phần `global` của mỗi service **cũng là instance riêng** → **15 PostgreSQL**, tất cả ở Máy 6. **PQ-27:** **không** hot standby; dùng volume + WAL, tự khởi động lại, backup ngoài Máy 6. Đây là **bản sửa ngày 2026-11-25** (PQ-44): Tran Nhat Minh đề xuất, Tran Dinh Hai xác nhận cùng ngày (Minh báo lại). Bản đầu (13 PostgreSQL ở Máy 1 và 2, Booking có standby, do Hải chốt theo quyết định #5 của Stand-up 24/11) giữ nguyên văn ở [[#7. Lịch sử]].
 
 **Điều hướng:** [[design-rationales/00-index|Design Rationales]] · [[design-rationales/architecture-design-rationales/00-index|Architecture Rationale Index]] · ← Prev [[design-rationales/architecture-design-rationales/03-data-model-per-service-rationale|Data Model per Service]] · Next → [[design-rationales/architecture-design-rationales/05-deployment-hosting-rationale|Deployment Hosting]]
 
@@ -88,7 +88,7 @@ Chi tiết datasource, port, dung lượng: [[sandbox/planning/plan-milestone-1/
 | Mất dữ liệu tới lần backup cuối khi hỏng đĩa | Chu kỳ backup (PQ-50); đối chiếu PayPal; CP gửi lại theo `orderId` (idempotent) |
 | 15 PostgreSQL + 4 Redis + Elasticsearch trên 8 GB | Ước tính ~6.6 GB, đo ở GĐ2 |
 
-**Hạ mức.** So với bản đầu, bỏ standby và bỏ cô lập máy là **hạ mức** (AGENTS §3b.3); Tran Nhat Minh quyết định, Tran Dinh Hai xác nhận (trực tiếp). Không có ID Ultimo nào đòi standby DB hay shard khác máy nên cấp mục tiêu ở AGENTS §1 không đổi. Gộp instance sau này vẫn phải hỏi người dùng và ghi rationale. Forum D02 §3b: thiết kế Ultimo ở M1 không bị ảnh hưởng nếu M2 không đạt.
+**Hạ mức.** So với bản đầu, bỏ standby và bỏ cô lập máy là **hạ mức** (AGENTS §3b.3); Tran Nhat Minh quyết định, Tran Dinh Hai xác nhận (Minh báo lại). Không có ID Ultimo nào đòi standby DB hay shard khác máy nên cấp mục tiêu ở AGENTS §1 không đổi. Gộp instance sau này vẫn phải hỏi người dùng và ghi rationale. Forum D02 §3b: thiết kế Ultimo ở M1 không bị ảnh hưởng nếu M2 không đạt.
 
 ## 5. Tác động tới quality attributes
 
@@ -103,7 +103,7 @@ Chi tiết datasource, port, dung lượng: [[sandbox/planning/plan-milestone-1/
 
 | Hạng mục | Trạng thái |
 |---|---|
-| PS1, PS2 (bản sửa) | ✅ Tran Nhat Minh đề xuất, Tran Dinh Hai xác nhận 2026-11-25 (PQ-44, trực tiếp) |
+| PS1, PS2 (bản sửa) | ✅ Tran Nhat Minh đề xuất, Tran Dinh Hai xác nhận 2026-11-25 (PQ-44, Minh báo lại) |
 | Nơi đặt DB | ✅ Máy 6, PQ-119 phương án (d), cùng nguồn |
 | Biến môi trường, chu kỳ và nơi backup | PQ-50; devops registry trước khi deploy |
 | Luồng "Máy 6 chết", "Máy 1 chết" | D14 |
@@ -114,7 +114,7 @@ Chi tiết datasource, port, dung lượng: [[sandbox/planning/plan-milestone-1/
 | Ngày | Việc | Nguồn |
 |---|---|---|
 | 2026-11-25 | Bản đầu: PS1, PS2 dưới đây | Tran Dinh Hai chốt theo Stand-up 24/11 #5 |
-| 2026-11-25 | Sửa PS1 (thêm instance `global`, mọi DB ở Máy 6) và PS2 (bỏ standby) | Tran Nhat Minh đề xuất khi làm D05; Tran Dinh Hai xác nhận trực tiếp (PQ-44, PQ-119) |
+| 2026-11-25 | Sửa PS1 (thêm instance `global`, mọi DB ở Máy 6) và PS2 (bỏ standby) | Tran Nhat Minh đề xuất khi làm D05; Tran Dinh Hai xác nhận, Minh báo lại (PQ-44, PQ-119) |
 
 **Nguyên văn bản đầu, hết hiệu lực:**
 

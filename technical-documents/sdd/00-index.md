@@ -11,9 +11,10 @@ aliases: [Software Design Description]
 
 ## 📚 Danh sách
 
+Chưa có SDD nào được ghi nhận.
+
 | # | Tài liệu | Nội dung |
 |---|---|---|
-| 01 | [[technical-documents/sdd/01-edge-security-resilience\|Edge, Security & Resilience]] | Route, rate limit, token, Redis ACL, quota Kafka, breaker, mã lỗi (D07; đề xuất, chờ PQ-61) |
 
 ## 🔗 Liên kết kiến thức
 - [[technical-documents/c4/00-index|C4 Architecture]]

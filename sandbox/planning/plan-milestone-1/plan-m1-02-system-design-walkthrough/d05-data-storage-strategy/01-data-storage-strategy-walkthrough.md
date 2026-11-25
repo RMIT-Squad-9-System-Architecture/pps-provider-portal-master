@@ -36,7 +36,7 @@ created: 2026-11-25
 | # | Quyết định | Ai chốt | Trạng thái |
 |---|---|---|---|
 | Q1 | Shard `vn`, `th` là hai instance PostgreSQL riêng cho Account, Catalogue, Search, Booking | Tran Dinh Hai (PS1 bản đầu, PQ-22) | ✅ 2026-11-25 |
-| Q2 | Phần `global` của mỗi service có shard là **instance riêng** → 4 x 3 + 3 = **15 PostgreSQL** (sửa PS1) | Tran Nhat Minh đề xuất, Tran Dinh Hai xác nhận (trực tiếp) | ✅ 2026-11-25 (PQ-44) |
+| Q2 | Phần `global` của mỗi service có shard là **instance riêng** → 4 x 3 + 3 = **15 PostgreSQL** (sửa PS1) | Tran Nhat Minh đề xuất, Tran Dinh Hai xác nhận (Minh báo lại) | ✅ 2026-11-25 (PQ-44) |
 | Q3 | Giữ VN + TH; tên provider / branch / phòng nhập bằng **chữ Latin hoặc chữ Thái**, `q` tiếng Thái tách từ bằng **ICU4J trong Search Service** (sửa bản đầu chỉ cho chữ Latin); PostgreSQL là Search DB và phục vụ `ALL` | Tran Nhat Minh | ✅ 2026-11-25 (PQ-51); cách khớp §7 là đề xuất |
 | Q4 | **Không hot standby**; volume + WAL, tự khởi động lại, backup ngoài Máy 6 (sửa PS2) | như Q2 | ✅ 2026-11-25 (PQ-44) |
 | Q5 | Cache search vô hiệu hóa theo **phiên bản city** | Tran Nhat Minh | ✅ 2026-11-25; giao thức §8.2 là đề xuất |
@@ -454,9 +454,7 @@ Cùng danh sách term, cùng phép tính điểm: term Latin dùng `plainto_tsqu
 | `resp:{correlationId}` | Search Cache | Response đã trả | 24 h | - | Tính lại (chỉ đọc) |
 | `route:email:{h}`, `route:phone:{h}`, `route:provider:{id}`, `route:sso:{h}` | Account Routing Cache | `{shardId, providerId}`; `h` = HMAC-SHA256 để key không lộ PII | 24 h | `DEL` khi đổi định danh, SM-04 bước 6 | Đọc `account_global` |
 | `booking:{id}:shard`, `room:{id}:shard` | Booking Routing Cache | Ánh xạ bất biến | 24 h | Không cần | Đọc `booking_global` |
-| `revoked:{jti}` | Token Revocation Store | JWE đã thu hồi | Thời gian còn lại của token | - | Lỗi thì trả `503` (D07 E1) |
-| `revoked:sid:{familyId}` (đề xuất PQ-61) | Token Revocation Store | Phiên đã thu hồi | 16 phút | - | Lỗi thì trả `503` (D07 E1) |
-| `revoked:ready` (đề xuất PQ-61) | Token Revocation Store | Cờ báo store đã dựng lại xong | Không TTL | - | Thiếu cờ thì trả `503` (D07 E1, E4) |
+| `revoked:{jti}` | Token Revocation Store | JWE đã thu hồi | Thời gian còn lại của token | - | Chốt ở D07 |
 | `login:fail:{providerId}` | Token Revocation Store | Cửa sổ trượt 60 s | 60 s | `DEL` khi login đúng | `COUNT` trên `login_attempt` (D04 R11) |
 
 `maxmemory-policy`: Search Cache, Account Routing, Booking Routing dùng `volatile-lru` (key không TTL như `ver:*` không bị đuổi); Token Revocation Store dùng `noeviction`. Cache định tuyến **không phải xác thực**: mật khẩu vẫn kiểm ở shard (PP-LOGIN-U04).
@@ -501,7 +499,7 @@ Danh sách city (PP-API-01) nằm trong bộ nhớ Catalogue 24 h, không thêm 
 | `<service>_vn` (hoặc `_th`) | Nước kia của service đó, mọi service khác | Đọc / ghi nước đó của service đó; CP nhận lỗi `retryable` |
 | `<service>_global` | Request đã có shard key, hoặc ID còn trong Redis (login hit vẫn chạy) | **Tạo mới ở cả hai nước** của service đó; cache miss trả lỗi |
 | Redis định tuyến, Search Cache | Mọi thứ, chậm hơn | - |
-| Token Revocation Store | Bộ đếm login có đường dự phòng | Kiểm thu hồi: lỗi thì trả `503` (D07 E1) |
+| Token Revocation Store | Bộ đếm login có đường dự phòng | Kiểm thu hồi: chốt ở D07 |
 | Elasticsearch | `ALL`, `ANY` qua B1 | - |
 | Máy 6 | FE tĩnh, Gateway trả `503` có kiểm soát | **Toàn bộ PP**, kể cả B1. Khôi phục từ volume hoặc backup |
 | Máy 1 hoặc Máy 2 | Mọi DB; Account, Booking (và Search nếu PQ-117 chốt) còn instance ở máy kia | Service 1 instance nằm trên máy đó |
