@@ -24,6 +24,7 @@ aliases: [PPS Project Rules, PPS Agent Instructions]
 | Edge, Security & Resilience (D07) | 🟡 Có nội dung trên `main` từ 2026-11-26 ([PR #83](https://github.com/8Knights-Squad-System-Architecture/pps-provider-portal-master/pull/83)); E1 (fail-closed), E2 (nơi giữ token) chốt 2026-11-25; E3 → E13 chờ PQ-61, quota chờ PQ-53. Cách dùng cho design sau: §6.7 |
 | Frontend Architecture (D09) | 🟡 Có nội dung và frontend container v1 trên `main` từ 2026-11-26 ([PR #83](https://github.com/8Knights-Squad-System-Architecture/pps-provider-portal-master/pull/83)); F1 → F10 chờ PQ-58; nơi giữ token theo D07 E2 (chốt). Cách dùng cho design sau: §6.8 |
 | FE Components (D12, D13) | 🟡 Có nội dung trên `main` từ 2026-11-26 ([PR #83](https://github.com/8Knights-Squad-System-Architecture/pps-provider-portal-master/pull/83)): D12 có component diagram v1, D13 có bản vẽ làm việc (sơ đồ chính thức S2-08, Minh); chờ PQ-59; API frontend chờ D10 (PQ-60). Cách dùng: §6.9 |
+| Backend Container (D08, S1-27) | 🟡 Có [[technical-documents/c4/02-container-provider-portal\|sơ đồ Excalidraw, SVG và đặc tả]] từ D03/D05/D06 trên nhánh `feature/minh/d08-d10`. Phần bảo mật và khả năng phục hồi chờ D07. Việc kế tiếp là D10 theo §6.6 |
 | Kế hoạch deploy M2 | PLAN-M2-01 🟡 In Progress, giai đoạn GĐ0; **phương án A (thuần GCP, 3 tài khoản, 10 VM) chốt 2026-11-25**; còn 4 PQ chặn GĐ1 — xem §3f và [[sandbox/planning/plan-milestone-2/plan-m2-01-deployment-research/02-roadmap\|Roadmap]] |
 
 Chỉ cập nhật trạng thái khi có bằng chứng trong tài liệu hoặc xác nhận của người dùng. Không tự suy diễn tiến độ, quyết định đã duyệt, đóng góp thành viên hay trạng thái triển khai.
@@ -190,7 +191,7 @@ Mọi thư mục dùng để chứa tài liệu Markdown phải có `00-index.md
 
 ## 6. Thứ tự làm việc tuyến tính
 
-Mục tiêu: làm lần lượt theo phụ thuộc, không làm trùng, không ghi đè. **Sổ PQ ([[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/00-index|Pending Questions]]) là nguồn trạng thái duy nhất của câu hỏi**, [[sandbox/status-tracking|Status Tracking]] là nguồn trạng thái của plan / handoff; mục này chỉ ghi thứ tự.
+Mục tiêu: làm lần lượt theo phụ thuộc, không làm trùng, không ghi đè. Với S1-27 của Minh, dùng §6.6 để xác định bước đủ đầu vào tiếp theo. **Sổ PQ ([[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/00-index|Pending Questions]]) là nguồn trạng thái duy nhất của câu hỏi**, [[sandbox/status-tracking|Status Tracking]] là nguồn trạng thái của plan / handoff; mục này chỉ ghi thứ tự.
 
 ### 6.1. Quy trình một việc
 
@@ -242,7 +243,7 @@ Hạn lấy từ [[meeting-minutes/sprint-1-22-11-2026/02-2026-11-24-daily-stand
 | 7c | Gửi CP các câu D06 qua PR #3 (PQ-53, phần PMS chuyển S1-16/PQ-55) | [CẦN ĐIỀN] | [CẦN ĐIỀN] | #4c, #7 | ⚪ Bản nháp tại [[sandbox/handoffs/handoffs-milestone-1/ho-m1-05-d06-messaging-integration/00-index\|HO-M1-05]] |
 | 7d | Gửi CP phần D07 qua PR #3: số chia quota (PQ-53), mã `503` cho PP-API-01 (PQ-57); gửi cùng lượt với #7c | [CẦN ĐIỀN] | [CẦN ĐIỀN] | #5 (D07), #7 | ⚪ Bản nháp tại [[sandbox/handoffs/handoffs-milestone-1/ho-m1-06-s1-29-edge-frontend-design/01-d07-edge-security-resilience-handoff\|HO-M1-06 §3]] |
 | 8 | D15 (S1-30) | Hải | 26/11 21:00 | #4 (D05 §3, §7.8, §9.5, §12), #4c (D06 §5–6), #5 (D07 §4, §9, §12; D09 §11), #3; D08 và #4e xem bảng dưới; chốt PQ-50 (backup, biến devops, `lc_ctype`) | ⚪ |
-| 9 | D08, D10, D11, D14 (S1-27) | Minh | 26/11 22:00 | #4 (D14 thêm D05 §7.8), #4c, #5 (D07, §6.7; D12 §5 cho D10); D11 và #4e xem bảng dưới | ⚪ |
+| 9 | D08, D10, D11, D14 (S1-27) | Minh | 26/11 22:00 | #4 (D14 thêm D05 §7.8), #4c, #5 (D07, §6.7; D12 §5 cho D10); D11 và #4e xem bảng dưới | 🟡 D08 có bản từ D03/D05/D06. D10 là bước kế tiếp; tiếp tục D11 rồi D14 theo §6.6 |
 | 10 | Review data model S1-17 → S1-19, gồm PQ-43 và phần D05 thêm (PQ-46) | Bách, Minh, Hải | 27/11 22:00 | D04, #4 | ⚪ |
 | 11 | D18 (S1-31) | Hải | 27/11 21:00 | D04, #4 (D05 §12), #4c, #6 | ⚪ |
 | 12 | D17 (S1-28) | Minh | 27/11 22:00 | D05 §3.2, §7, §9, §11; D06 rationale §3; D07 §9, §13 và rationale 07 §4, §5; D09 §12 và rationale FE 02 §4, §5; D12 §10, D13 §5, §10 và rationale FE 03 §4, §5; D14, D15; D16 bổ sung sau | ⚪ Trích [[assignment-requirements/clarifications/02-2026-11-25-elasticsearch-fts\|CL-02]] trong report. Chuẩn bị giải thích vai trò của chỉ mục Elasticsearch, PostgreSQL và B1 theo D05 §9.4 |
@@ -339,7 +340,7 @@ Tóm tắt để tra nhanh. **Số gốc ở [[sandbox/planning/plan-milestone-1
 
 | Design | Đọc | Việc nối tiếp |
 |---|---|---|
-| D07 → D08 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d06-messaging-integration/01-messaging-integration-walkthrough#8. ACL và phân vùng tin cậy\|D06 §8]] · [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d06-messaging-integration/01-messaging-integration-walkthrough#3. Topic và group PP\|§3]] | D07 định lượng quota và ACL; D08 vẽ container dùng kết quả D07 và group D06, theo C4 rules |
+| D07 → D08 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d06-messaging-integration/01-messaging-integration-walkthrough#8. ACL và phân vùng tin cậy\|D06 §8]] · [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d06-messaging-integration/01-messaging-integration-walkthrough#3. Topic và group PP\|§3]] | D08 đã vẽ topology từ D03/D05/D06. Khi có quyết định D07, cập nhật D08 theo §6.6. |
 | D10/D11 → D14 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d06-messaging-integration/01-messaging-integration-walkthrough#4. Request/response, thời gian và idempotency\|D06 §4]] · [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d06-messaging-integration/01-messaging-integration-walkthrough#7. PMS — giao thức phía PP đề xuất\|§7]] | Booking idempotency/failover, PMS quote/create/cancel, sequence ack/offset và late commit |
 | D15 → D17 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d06-messaging-integration/01-messaging-integration-walkthrough#5. Consumer, lỗi, DLT và broker outage\|D06 §5]] · [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d06-messaging-integration/01-messaging-integration-walkthrough#6. Phục hồi bản sao và thứ tự publish\|§6]] | D15 chuyển thành runbook và đo GĐ2; D17 dùng bằng chứng và trade-off |
 | D18/S1-16 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d06-messaging-integration/01-messaging-integration-walkthrough#7. PMS — giao thức phía PP đề xuất\|D06 §7]] | Chốt schemas bên ngoài, ngân sách deadline, đối soát và mock với các bên |
@@ -347,10 +348,20 @@ Tóm tắt để tra nhanh. **Số gốc ở [[sandbox/planning/plan-milestone-1
 
 **Khi #4d và #7c có kết quả:** ghi nguồn chốt vào sổ PQ, cập nhật rationale/catalog và các design đã dùng rồi đổi trạng thái ở §1, §6.3 và status-tracking. Handoff [[sandbox/handoffs/handoffs-milestone-1/ho-m1-05-d06-messaging-integration/00-index\|HO-M1-05]] giữ bản nháp câu hỏi cho CP và thứ tự downstream.
 
-### 6.7. Dùng D07 cho các việc sau
+### 6.6. Thứ tự thực hiện S1-27
 
-> [!note] Số mục
-> §6.6 dành cho thứ tự S1-27 trên nhánh `feature/minh/d08-d10`. Khi merge giữ cả §6.6 của nhánh đó và §6.7 → §6.9 ở đây.
+Tiếp tục trên nhánh `feature/minh/d08-d10` (tách từ D06 ở `c5194b5`, rebase lên `main` ngày 2026-11-26). Dùng [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d08-backend-container/01-backend-container-walkthrough|D08 Walkthrough]] để tra ranh giới container. Đối chiếu §6.4 và §6.5 để giữ đúng trạng thái của các đề xuất D05 và D06.
+
+| Bước | Trạng thái | Đầu vào và việc cần làm |
+|---|---|---|
+| D08 từ D03/D05/D06 | 🟡 Đã dựng, chờ phần D07 | Sơ đồ thể hiện 7 service nghiệp vụ, 15 PostgreSQL theo chủ sở hữu, 4 Redis, Elasticsearch, Gateway, Discovery và các luồng REST/Kafka. D10 và D11 có thể dùng các ranh giới này. |
+| [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d10-be-component-reservation-payment/00-index\|D10 — Reservation & Payment]] | ⚪ Kế tiếp | Vẽ Component diagram cho Booking Service. Dùng D05 §5.3 và D06 §4 cho shard, idempotency, resend và đối soát với CP. Truy vết escrow 🎁 qua PayPal. Đánh dấu các nhánh chờ D07 hoặc quyết định CP. |
+| [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d11-be-component-room-catalogue-pms/00-index\|D11 — PMS Integration]] | ⚪ Sau khi D10 có ranh giới Booking | Vẽ Component diagram cho PMS Integration Service. Đối chiếu điểm giao với Booking ở D10. Dùng D06 §7 và PMS Shared Design Rationale cho publish phòng, booking và thu phí. Ghi giao thức với partner là **PP đề xuất** đến khi có xác nhận qua D18 hoặc contract. |
+| [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d14-feature-flow-traces/00-index\|D14 — Feature Flow Traces]] | ⚪ Sau khi có đầu vào D10 và D11 | Dùng D08 cho lifeline cấp container và D10/D11 cho luồng Booking, escrow 🎁 và PMS. Đối chiếu D12 và D18 khi có đầu ra. Bổ sung các nhánh phụ thuộc D07 hoặc contract CP/PMS sau khi có quyết định. |
+
+**Khi có đầu ra [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d07-edge-security-resilience/00-index|D07]]:** cập nhật D08 ở lần chuyển bước kế tiếp. Thể hiện vị trí kiểm JWE và thu hồi token, rate limit ở Gateway, credential và failover của Discovery, ACL Redis/Kafka, luồng khi hết instance và vị trí circuit breaker. Thêm container hoặc đường nối nếu D07 xác nhận topology thay đổi. Ghi quota, timeout và ngưỡng cụ thể trong đặc tả. Cập nhật Excalidraw, SVG, đặc tả và walkthrough cùng đợt, rồi rà các nhánh D10/D11/D14 bị ảnh hưởng theo sổ PQ.
+
+### 6.7. Dùng D07 cho các việc sau
 
 **D07 là nguồn chuẩn về Gateway, Discovery, rate limit, token, circuit breaker và failover cấp service.** Con số, mã lỗi, ACL chỉ sửa ở [[technical-documents/sdd/01-edge-security-resilience|SDD Edge]]; lý do ở [[design-rationales/architecture-design-rationales/07-edge-security-resilience-rationale|Rationale 07]]; hành vi khi hỏng ở [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d07-edge-security-resilience/01-edge-security-resilience-walkthrough|Walkthrough]]. Đổi một điểm thì sửa cả ba cùng sổ PQ. Lưu trữ theo D05 (§6.4), giao thức Kafka theo D06 (§6.5); contract đã xác nhận thắng mọi đề xuất.
 
