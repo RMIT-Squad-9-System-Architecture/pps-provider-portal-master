@@ -5,16 +5,15 @@ aliases: [External Systems]
 # External Systems — Mục lục
 
 > [!abstract] Phạm vi
-> Ghi nhận các hệ thống ngoài, API hoặc dịch vụ phụ thuộc và các quyết định tích hợp liên quan.
+> Ghi nhận các hệ thống ngoài, hợp đồng API và Kafka, cùng tài liệu triển khai tích hợp giữa các service.
 
 **Điều hướng:** ⬆ [[technical-documents/00-index|Technical Documents]]
 
 ## 📚 Danh sách
 
-Chưa có phụ thuộc hệ thống ngoài nào được ghi nhận.
-
 | # | Tài liệu | Nội dung |
 |---|---|---|
+| 01 | [[technical-documents/external-systems/01-pp-kafka-message-catalog\|Danh mục message Kafka PP]] | Catalog `pp.*`, envelope, key, consumer group, retention và JSON mẫu (D06, đề xuất) |
 
 ## 🔗 Liên kết kiến thức
 - [[technical-documents/SRS/00-index|SRS]]

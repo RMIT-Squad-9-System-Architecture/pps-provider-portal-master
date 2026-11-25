@@ -34,6 +34,7 @@ Chưa có note walkthrough nào; thêm note khi bắt đầu walkthrough D18 (sa
 | PQ-34 | PP mỗi squad thu tiền; hết hạn chỉ chặn booking mới | 🟡 PP đề xuất, chờ CP + Squad 10 |
 | PQ-36 | Squad 10: Hàn Quốc, Nhật Bản; `cityCode` chung + đủ thông tin | 🟡 PP đề xuất, chờ CP + Squad 10 |
 | PQ-51, D05 | Tên provider, branch, phòng publish lên PMS có thể là chữ Thái (UTF-8) ([[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d05-data-storage-strategy/01-data-storage-strategy-walkthrough#12. Tác động tới các design sau\|D05 §12]]) | ✅ Phía PP chốt 2026-11-25; báo CP và Squad 10 khi gửi PQ-42 (chờ Hải xác nhận) |
+| D06 | chốt schema ngoài, deadline, late commit, đối soát và mock ([[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d06-messaging-integration/01-messaging-integration-walkthrough#7. PMS — giao thức phía PP đề xuất\|D06]]) | 📝 Đề xuất, xem PQ-32/33/41/42/55 |
 
 ## 🔗 Liên kết kiến thức
 - [[assignment-requirements/forum-qna/discussion-02/03-interpretation|Forum D02 Interpretation]] - PMS: cả 4 team đóng góp, PP publish phòng, contract riêng

@@ -27,6 +27,7 @@ Chưa có note walkthrough nào; thêm note khi bắt đầu walkthrough D11.
 | PQ-15, PQ-35 | D11 là component **PMS Integration**; D14 chỉ vẽ luồng | ✅ Chốt |
 | PQ-32 → PQ-34 | Topic, dữ liệu, gói PMS ([[design-rationales/integration-design-rationales/02-pms-shared-design-rationale\|Rationale PMS]]) | 🟡 PP đề xuất, chờ CP + Squad 10 |
 | D05 | PMS Integration một PostgreSQL không shard; `bookingId = UUIDv5(pmsBookingId)` ([[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d05-data-storage-strategy/01-data-storage-strategy-walkthrough#5.3. Tạo booking và gửi lại\|D05 §5.3]]) | ✅ Kho chốt · 📝 UUIDv5 chờ PQ-48 |
+| D06 | ba cặp quote/create/cancel, listing/outcome và mapping ([[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d06-messaging-integration/01-messaging-integration-walkthrough#7. PMS — giao thức phía PP đề xuất\|D06]]) | 📝 Đề xuất, xem PQ-52/55 |
 
 ## 🔗 Liên kết kiến thức
 - [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d18-pms-shared-design/00-index|D18 PMS Shared Design]] - đầu vào: phần PMS (publish phòng, booking forward, PMS Integration Service) (P7 đã chốt ở PQ-35: vẽ trong D11)

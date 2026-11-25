@@ -64,13 +64,17 @@ Chi tiết thiết kế: [[sandbox/planning/plan-milestone-1/plan-m1-02-system-d
 | G2 | Token mang `providerId`; `sso_subject` UK trong directory → không broadcast | §5.1 |
 | G3 | SM-04 chỉ mở khi không còn lần chuyển chưa xong (partial unique index); lease + `transaction_timeout` chặn worker chậm; đóng băng bằng `migrating_to` + khóa dòng cho **mọi ghi**; rollback và switch loại trừ nhau bằng CAS `shard_migration`; `ROLLING_BACK` giữ quyền độc chiếm qua cleanup, TX-G cuối mới khôi phục directory và đặt `ROLLED_BACK`; switch directory và outbox cùng transaction global | §5.2 |
 | G4 | `bookingId = UUIDv5(orderId)`; CAS shard khi dòng cũ hơn 60 s; reconciler hai chiều | §5.3 |
-| G5 | `request_response` chỉ lưu `OK` và lỗi không `retryable` | §5.3 |
+| G5 | `request_response` lưu `OK` và lỗi nghiệp vụ terminal. D06 đề xuất claim khóa theo nguồn, operation và ID nghiệp vụ trong TX-S, kiểm payload, lưu kết quả cùng hiệu ứng và bọc lại theo correlation hiện tại. Semantics cùng khóa hoặc đổi correlation chờ PP (PQ-52) và CP (PQ-53) | §5.3 |
 | G6 | Bảng dẫn xuất ở global chỉ đi qua outbox của shard | §5.4 |
-| G7 | Consumer group theo shard, `provider-changed` upsert mọi shard, `parked_event` | §6.2 |
+| G7 | Projection dùng group riêng mỗi shard, `provider-changed` upsert mọi shard, cha chưa đến ghi `parked_event`; request/response dùng group chung theo service. D06 đề xuất năm topic full-state compact, thứ tự append qua canonical publisher có fencing và quy trình dựng lại theo watermark hoặc generation mới (PQ-52) | §6.1–6.3 |
 | G8 | `ANY` = hợp phòng ES và phòng khớp bộ lọc, `bit_or` theo provider, không cắt | §7.3 |
 | G9 | Cursor không gắn engine; `description` bỏ khỏi FTS ở cả hai engine | §7.4, §7.5 |
 | G10 | ES đồng bộ bằng đọc lại PostgreSQL + `external_gte`; tăng phiên bản hai lần | §7.6, §8.2 |
 | G11 | Luật ký tự chi tiết của tên; chuẩn hóa chỉ bỏ U+0300 → U+036F; ICU4J chỉ tách phần Thái của `q`, khớp chuỗi con trên `name_normalized` ở cả ES (`wildcard`) và B1 (`LIKE`); tối đa 50 term; sắp xếp tên theo `COLLATE "C"` | §7.1, §7.3, §7.4 |
+
+### 3.1. Dựng lại bản sao theo D06
+
+Khi DB đọc mất và nguồn/log lành, replay từ đầu đến watermark trên projection trống hoặc đã chứng minh đủ tập key, với inbox phù hợp và kiểm phiên bản. Khi nguồn rollback hoặc mất Kafka, đề xuất fence writer/routing cũ, đối soát dữ liệu ngoài RPO, phát snapshot nguồn vào topic generation mới, dựng staging và kiểm key, phiên bản cùng watermark trước cutover. Dùng trạng thái đối tượng để biểu diễn xóa. Luồng trạng thái booking PMS là sự kiện giữ theo thời gian. Hiệu ứng bên ngoài và lịch sử request/outcome được đối soát riêng. PQ-52 giữ phần giao thức này ở trạng thái đề xuất. RPO và runbook triển khai thuộc PQ-50/D15.
 
 ## 4. Lựa chọn thay thế đã cân nhắc
 
@@ -116,7 +120,7 @@ Chi tiết thiết kế: [[sandbox/planning/plan-milestone-1/plan-m1-02-system-d
 | Performance | Tốt: một shard mỗi request, cache theo phiên bản, ES gánh khớp chữ. Xấu: tranh tài nguyên một VM |
 | Scalability | Mỗi shard là datasource riêng; chưa tách tải máy ở M2 |
 | Availability | Cô lập process theo nước, có đường lùi ES / Redis; mất Máy 6 thì dừng |
-| Reliability | Bù trừ, reconciler, idempotent theo `orderId` và `correlationId` |
+| Reliability | Bù trừ, reconciler, kết quả terminal theo khóa nghiệp vụ có phạm vi và correlation để ghép response; bản sao có quy trình dựng lại theo tình huống (PQ-52) |
 | Security | Credential theo service, key cache băm PII, backup ở nơi private |
 | Maintainability | Một kiểu vận hành, một bộ tách term cho hai engine; đổi lại nhiều instance, đồng bộ ES, thêm ICU4J |
 | Usability | Nhập và tìm được tên tiếng Thái; không tìm chéo chữ Thái với phiên âm |
@@ -128,9 +132,11 @@ Chi tiết thiết kế: [[sandbox/planning/plan-milestone-1/plan-m1-02-system-d
 | Q1, Q2, Q4, Q8 | ✅ 2026-11-25 (PQ-22, PQ-44, PQ-119) |
 | Q3, Q5, Q6, Q7 | ✅ Tran Nhat Minh 2026-11-25 (Q3 sửa cùng ngày, PQ-51) |
 | G1 → G11 | 📝 Đề xuất, chờ team duyệt (PQ-48); reviewer PR: Luong Chi Bach |
+| Giao thức bổ sung từ D06 | 📝 PQ-52 (PP), PQ-53 (CP), PQ-54 (ERD) |
 | SDD, ERD v03 | ⏳ PQ-49, PQ-46 |
 
 ## 🔗 Liên kết kiến thức
+- [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d06-messaging-integration/01-messaging-integration-walkthrough|D06]] — thay đổi giao thức phục hồi và idempotency đề xuất
 - [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d05-data-storage-strategy/01-data-storage-strategy-walkthrough|D05 Walkthrough]]
 - [[design-rationales/architecture-design-rationales/04-physical-shard-and-booking-standby-rationale|Physical Shard Rationale]]
 - [[design-rationales/architecture-design-rationales/03-data-model-per-service-rationale|Data Model per Service Rationale]]

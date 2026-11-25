@@ -25,6 +25,7 @@ Chưa có note walkthrough nào; thêm note khi bắt đầu walkthrough D14.
 | PQ / nguồn | Nội dung | Trạng thái |
 |---|---|---|
 | D05 | Luồng cần vẽ: login cache miss, đổi shard (SM-04), tạo booking gửi lại, Elasticsearch lỗi lùi B1, mất Máy 6 ([[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d05-data-storage-strategy/01-data-storage-strategy-walkthrough#12. Tác động tới các design sau\|D05 §12]]) | 📝 Đề xuất D05, chờ PQ-48 |
+| D06 | request/resend, offset, DLT và nhánh CP/PMS commit sát timeout ([[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d06-messaging-integration/01-messaging-integration-walkthrough#4. Request/response, thời gian và idempotency\|D06]]) | 📝 Đề xuất, xem PQ-52/53/55 |
 
 ## 🔗 Liên kết kiến thức
 - [[design-rationales/geography-design-rationales/03-administrative-division-model#5. Quy tắc chọn shard|Geo Model §5]] - đầu vào S1-02: luồng tạo branch kiểm tra policy, luồng đổi cư trú chuyển shard

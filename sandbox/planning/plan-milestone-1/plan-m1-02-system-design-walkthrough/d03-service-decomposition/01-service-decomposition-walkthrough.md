@@ -134,7 +134,7 @@ Mỗi dữ liệu có **một** service sở hữu authoritative; service khác 
 | R5-A. **Booking giữ phần đã giữ/đã xác nhận**, Catalogue giữ tổng số lượng | Giữ phòng (PP-BOOK-S02) là transaction cục bộ trong Booking DB, không cần saga; đáp ứng T1 | Catalogue biết số booking active qua event → có độ trễ khi provider archive phòng ngay sau booking mới |
 | R5-B. Catalogue giữ tồn kho, Booking hỏi qua Kafka | Một nơi giữ số lượng | Mỗi booking là saga hai service; failover của booking phụ thuộc thêm Catalogue |
 
-**Đề xuất: R5-A.** Rủi ro độ trễ được chặn bằng cách Booking từ chối giữ phòng của listing đã nhận `listing-changed` trạng thái archived, và Catalogue chỉ archive khi bản sao `activeBookings = 0`.
+**Đề xuất: R5-A.** Catalogue kiểm bản sao `activeBookingCount = 0` và Booking từ chối giữ phòng khi đã nhận trạng thái archived. Hai kiểm tra bất đồng bộ vẫn có thể đua với create đang commit. Để bảo đảm PP-ROOM-S04, đề xuất D11/D14 chốt cơ chế Booking chặn giữ mới và kiểm số booking active có thẩm quyền trước khi Catalogue commit archive (PQ-52).
 
 **Giải trình eventual consistency (chuẩn bị phỏng vấn).** Số phòng trống mà Search trả cho CP được ghép từ hai event: tổng số lượng (Catalogue, `listing-changed`) trừ số đang giữ và đã xác nhận (Booking, `inventory-changed`), nên có thể lệch trong vài giây, cộng tối đa 60 s của Search Cache (contract §Limitation 1). Điều này chấp nhận được vì Search chỉ là read model để hiển thị: **nguồn chặn overbooking duy nhất là Booking**, nơi việc giữ phòng kiểm tra `quantity - held - confirmed >= requested` trong một transaction cục bộ trên **một shard** của Booking DB (khóa hàng theo `roomId` và đêm ở). Nếu khách thấy phòng "còn" mà thực tế đã hết, request quote hoặc create bị từ chối với lỗi rõ ràng, không có booking sai nào được tạo. Đây là đánh đổi chuẩn của CQRS: đọc nhanh, chịu lệch ngắn; ghi luôn đúng.
 
@@ -150,7 +150,7 @@ Câu trả lời chuẩn bị sẵn khi bị hỏi "vì sao Gateway dùng chung 
 
 ### R8 - PMS Integration là adapter riêng
 
-**Đề xuất:** một service riêng nói chuyện với PMS (T4), kiểm quyền lợi gói trước mọi thao tác liên nền tảng (PP-PMS-S02), consume `listing-changed` để publish/gỡ phòng, và chuyển booking PMS gửi về sang Booking qua `pp.pms.booking-forwarded`. Topic: PP đề xuất `pms.*` (PQ-32, [[design-rationales/integration-design-rationales/02-pms-shared-design-rationale|Rationale PMS]]), chờ PMS contract hai squad.
+PMS Integration giữ vai trò adapter (T4), kiểm quyền lợi gói (PP-PMS-S02) theo nghiệp vụ, consume `listing-changed` để publish/gỡ phòng. Theo D06 Q2, adapter gọi Booking qua ba cặp `pp.pms.quote`, `pp.pms.booking-create`, `pp.pms.booking-cancel` với hậu tố `.request` và `.response`; Booking sở hữu tồn kho và hiệu ứng đặt/hủy. Timeout nội bộ đề xuất ≤ 2 s theo deadline còn lại (PQ-52). Topic ngoài `pms.*` do PP đề xuất (PQ-32, [[design-rationales/integration-design-rationales/02-pms-shared-design-rationale|Rationale PMS]]), chờ PMS contract hai squad.
 
 ### R9 - G07: kho ảnh phòng và logo
 
@@ -185,7 +185,7 @@ Search Cache (Redis, chỉ Search Service dùng) giữ trang kết quả theo kh
 
 | Thành phần | Trước v0.4 | Đề xuất | Lý do |
 |---|---|---|---|
-| Kafka | 1 broker | **Giữ 1 broker** dùng chung CP (người dùng chốt 2026-11-24) | Máy 4 dùng chung với CP; 3 broker tốn gấp ba RAM và đĩa trên máy đó mà vẫn chết cùng Máy 4. Giảm thiệt hại thay vì ngăn lỗi: dữ liệu topic trên Docker volume, broker tự khởi động lại; mọi message quan trọng (`rs.booking.outcome`, `pp.*`) ghi vào outbox trong DB của service trước rồi mới publish, publish lại tới khi broker sống lại; consumer đọc tiếp từ offset đã commit. Khi broker sập: luồng async dừng tạm, **không mất outcome**; luồng REST qua Gateway vẫn chạy |
+| Kafka | 1 broker | **Giữ 1 broker** dùng chung CP (người dùng chốt 2026-11-24) | Máy 4 dùng chung với CP; 3 broker tốn gấp ba RAM và đĩa trên máy đó mà vẫn chết cùng Máy 4. Topic trên Docker volume; broker tự khởi động lại. Outbox còn giữ outcome chưa publish khi DB lành; consumer đọc tiếp từ offset đã commit khi volume còn lành. Mất volume cần phục hồi và đối soát theo D06. REST qua Gateway còn phục vụ các thao tác không phụ thuộc Kafka |
 | Discovery Service | 1 | **2 peer** | Rẻ (Eureka tự sao chép registry); Gateway vẫn resolve khi một peer chết |
 | API Gateway | 1 | **Giữ 1**, stateless, Docker `restart: always` | Thêm gateway thứ 2 trên cùng Máy 4 cần thêm load balancer phía trước (lại là điểm lỗi đơn) và không giải quyết việc cả Máy 4 chết, vốn do DEP-U04 bắt đặt chung một máy. Ghi rõ là trade-off chấp nhận; Kubernetes (DEP-U06) có liveness probe |
 | PostgreSQL | - | **Không standby** (PQ-27 sửa ở PQ-44, 2026-11-25) | Volume + WAL, tự khởi động lại, backup ngoài Máy 6; Máy 6 là điểm lỗi đơn cấp máy ([[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d05-data-storage-strategy/01-data-storage-strategy-walkthrough#9. Sẵn sàng và bền dữ liệu\|D05 §9]]) |
@@ -231,20 +231,32 @@ Topic `rs.*` theo service PP sở hữu (từ `02-kafka-topics.md`):
 | Rating | `rs.rating.statistics.response`, `rs.rating.summaries.response`, `rs.rating.reviews.response` | Các `.request` tương ứng |
 | Event Notification | `rs.event.favorite`, `rs.event.favorite.dlt` | `rs.event.notification`, `rs.event.favorite.dlt` |
 
-Outline topic nội bộ (tên theo event, CP K32 dùng cùng quy ước; key giữ thứ tự theo đối tượng):
+Danh mục tóm tắt topic nội bộ theo [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d06-messaging-integration/01-messaging-integration-walkthrough|D06]]. Key giữ thứ tự theo đối tượng. Cặp request/response ghép theo `correlationId`.
 
 | Topic | Producer | Consumer | Key | Mục đích |
 |---|---|---|---|---|
-| `pp.account.provider-changed` | Account | Search, Booking | `providerId` | Tên, loại, logo, `payee` |
-| `pp.catalogue.branch-changed` | Catalogue | Search, Booking | `branchId` | Địa chỉ, `cityCode` |
-| `pp.catalogue.listing-changed` | Catalogue | Search, Booking, PMS Integration | `roomId` | Tạo/sửa/archive phòng, giá, tổng số lượng, chính sách giảm giá, cờ chia sẻ |
-| `pp.booking.inventory-changed` | Booking | Search, Catalogue | `roomId` | Số đang giữ/đã xác nhận |
-| `pp.booking.status-changed` | Booking | PMS Integration | `bookingId` | Quyết định của lễ tân cho booking do PMS chuyển về |
-| `pp.rating.summary-updated` | Rating | Search | `providerId` | Rating snapshot cho search |
+| `pp.account.provider-changed` | Account | Search, Booking, Event Notification | `providerId` | Snapshot provider, `compact` |
+| `pp.catalogue.branch-changed` | Catalogue | Search, Booking | `branchId` | Snapshot branch, `compact` |
+| `pp.catalogue.listing-changed` | Catalogue | Search, Booking, PMS Integration | `roomId` | Snapshot phòng, gồm trạng thái archive và cờ chia sẻ, `compact` |
+| `pp.booking.inventory-changed` | Booking | Search, Catalogue | `roomId` | Snapshot tồn kho theo đêm và `activeBookingCount` (đề xuất PQ-52), `compact` |
+| `pp.booking.status-changed` | Booking | PMS Integration | `bookingId` | Sự kiện nghiệp vụ về trạng thái booking PMS, `delete` |
+| `pp.rating.summary-updated` | Rating | Search | `providerId` | Snapshot rating summary, `compact` |
 | `pp.search.top-providers.request` / `.response` | Event Notification / Search | Search / Event Notification | `cityCode` | Top 2 provider của city sự kiện |
-| `pp.pms.booking-forwarded` | PMS Integration | Booking | `pmsBookingId` | Booking của squad đối tác cho phòng của PP |
+| `pp.pms.quote.request` / `.response` | PMS Integration / Booking | Booking / PMS Integration | `roomId` | Báo giá |
+| `pp.pms.booking-create.request` / `.response` | PMS Integration / Booking | Booking / PMS Integration | `pmsBookingId` | Tạo, trả `bookingId` và kết quả giữ phòng |
+| `pp.pms.booking-cancel.request` / `.response` | PMS Integration / Booking | Booking / PMS Integration | `pmsBookingId` | Hủy booking |
 
-Mọi consumer `pp.*` và `rs.*` thử lại 3 lần rồi chuyển message sang `<topic>.dlt` (theo mẫu `rs.event.favorite.dlt` của contract) và bắn cảnh báo; consumer lưu ID đã xử lý để idempotent.
+Đề xuất PQ-52 dùng group `pp-<service>-<shard>` cho projection ghi shard và một group chung mỗi service cho request/response. Group Booking có hai instance và định tuyến tới shard đích. CP chờ 10 s mỗi lần gửi, tổng danh nghĩa 54 s với backoff 2/4/8 s. Chặng PMS đề xuất 3 + 1 + 3 = 7 s trong ngân sách ngoài 10 s, chặng PP nội bộ tối đa 2 s mỗi lần và bị giới hạn bởi deadline còn lại. Top providers đề xuất 10 s mỗi lần.
+
+| Loại lỗi | Xử lý theo D06 Q4 |
+|---|---|
+| Hạ tầng, event | Pause partition ở group shard lỗi, vẫn poll và thử lại vô hạn với backoff. Shard lành tiếp tục chạy |
+| Hạ tầng, request | Trả `ERROR` retryable ngay nếu kênh trả lời hoạt động. Giữ offset chưa commit tới khi response được ack |
+| Message hỏng | Đưa vào `<topic>.dlt` ngay |
+| Lỗi chưa phân loại | Tối đa 3 lần xử lý tổng cộng, tính cả lần đầu, sau đó đưa vào `<topic>.dlt` |
+| Cha chưa đến | Ghi bền `parked_event`, commit offset và xử lý khi cha tới |
+
+Commit offset nguồn sau khi DLT được ack, rồi cảnh báo. Consumer projection lưu ID đã xử lý trong cùng transaction với thay đổi. Request mutation tra kết quả theo khóa nghiệp vụ có phạm vi (đề xuất PQ-52, semantics CP chờ PQ-53).
 
 ## 7. Năm luồng chính qua các service
 

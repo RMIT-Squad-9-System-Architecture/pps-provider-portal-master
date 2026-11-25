@@ -256,12 +256,12 @@ sequenceDiagram
 | Tình huống | Xử lý |
 |---|---|
 | Gửi lại cùng `orderId` | `bookingId` luôn giống nhau (namespace riêng cho CP `orderId` và PMS `pmsBookingId`), nên dòng directory và `reservation` không nhân đôi; UK `order_id` chặn lần nữa ở shard |
-| Gửi lại cùng `correlationId` | Trả response trong bảng `request_response` (đề xuất, cùng TX-S, giữ ≥ 24 h). **Chỉ lưu `OK` và lỗi không `retryable`**; lỗi nghiệp vụ làm rollback thì lưu ở transaction thứ hai; chưa xác định được shard thì không lưu. Ghi bằng `ON CONFLICT DO NOTHING` rồi đọc lại (hai consumer cùng xử lý khi rebalance). Search lưu trong Redis có TTL. Đáp ứng contract `00-conventions.md` §8.3; §7 (theo `orderId`) do `reservation` đáp ứng khi thành công, còn lỗi không `retryable` gửi lại với `correlationId` mới thì **xử lý lại** (không có tác dụng kép) |
-| Directory đã có `bookingId` nhưng **shard khác** | Không cập nhật `touched_at`. Kiểm shard cũ: có `reservation` → trả booking đã lưu; không có và `touched_at` cũ hơn 60 s → CAS `WHERE shard_id = cũ AND touched_at = giá trị đã đọc`, đặt `touched_at = now`; còn mới hoặc shard cũ không tới được → lỗi `retryable`. Người ghi kiểm hạn 7 s **ngay trước COMMIT** nên thực tế sau 60 s không còn TX-S nào cho dòng đó; JVM treo lâu hơn thì reconciler phát hiện hai `reservation` cùng `order_id` và cảnh báo |
+| Gửi lại cùng khóa nghiệp vụ hoặc đổi `correlationId` | Đề xuất D06 (PQ-52, semantics với CP chờ PQ-53): claim khóa theo nguồn đã xác thực + operation + ID nghiệp vụ, khóa/kiểm payload chuẩn hóa trong TX-S trước hiệu ứng. Cùng khóa và payload thì đọc kết quả terminal (`OK` hoặc từ chối nghiệp vụ không retryable), bọc lại với correlation hiện tại. Payload nghiệp vụ khác bị từ chối. Lưu `request_response` ≥ 24 h theo contract §7–8; bản ghi chính vẫn giữ ràng buộc duy nhất của create. Lỗi retryable trước kết quả terminal có thể thử lại. Search đọc thuần dùng Redis có TTL |
+| Directory đã có `bookingId` nhưng **shard khác** | Kiểm reservation và kết quả terminal ở shard cũ trước. Nếu chưa có và `touched_at` cũ hơn 60 s, dùng CAS `WHERE shard_id = cũ AND touched_at = giá trị đã đọc`, đặt `touched_at = now`. Còn mới hoặc shard cũ không tới được → lỗi retryable. Giữ ngưỡng TX-S 7 s hiện có của D05 khi deadline cho phép và áp dụng deadline còn lại ngắn hơn của chặng D06. Reconciler cảnh báo khi phát hiện hai reservation cùng khóa nghiệp vụ |
 | Lỗi sau TX-G, trước TX-S | Dòng directory mồ côi. Tra `bookingId` đó trả 404. Reconciler xóa khi **đủ cả ba**: không có `reservation`, `touched_at` quá 24 h, shard tới được (`DELETE ... WHERE touched_at < now - 24h` để không đua với lần gửi lại) |
 | `booking_global` khôi phục từ backup cũ | Reconciler chiều ngược: quét `reservation` mới và bù dòng directory thiếu |
 
-Giữ phòng vẫn là **một transaction trong một shard** (D03 R5): tồn kho, `room_replica`, `reservation`, escrow của một branch luôn cùng shard. Chỉ dòng directory nằm ngoài.
+Giữ phòng vẫn là **một transaction trong một shard** (D03 R5): tồn kho, `room_replica`, `reservation`, escrow của một branch luôn cùng shard. Dòng directory nằm ngoài. Theo đề xuất PQ-52, ghi kết quả terminal cùng commit với hiệu ứng. Khi từ chối terminal sau một nhánh ghi dở, rollback nhánh bằng savepoint trong transaction giữ claim, rồi ghi kết quả terminal. Publish response sau commit và đợi ack trước commit offset request. Chi tiết khóa, deadline, response đến muộn và đối soát trường hợp CP chỉ còn `orderId` ở [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d06-messaging-integration/01-messaging-integration-walkthrough|D06]]. Contract đang có 10 s mỗi lần, 54 s danh nghĩa cả bốn lần. Chặng PMS nội bộ đề xuất ≤ 2 s theo deadline còn lại.
 
 ### 5.4. Các luồng khác
 
@@ -285,18 +285,24 @@ Consumer ghi vào nhiều shard xem §6.2.
 |---|---|
 | Vị trí | `outbox_message`, `processed_message` có ở **từng instance**. TX nghiệp vụ và outbox luôn cùng một instance |
 | Relay | Một relay đang chạy cho mỗi outbox (advisory lock phiên); instance kia tiếp quản khi kết nối giữ lock đứt. Relay là **component** trong service, không phải container |
-| Thứ tự | Trong một shard, theo `message_key`. Giữa hai shard không cần thứ tự vì mỗi đối tượng chỉ ở một shard |
+| Thứ tự | Theo `message_key`. Với topic compact, outbox shard chỉ báo cần đọc lại full state từ nguồn. Một canonical publisher cho mỗi topic/generation dùng `transactional.id` ổn định để fence publisher cũ, consumer dùng `read_committed` (PQ-52). Không append snapshot phiên bản cũ sau phiên bản mới, kể cả Account chuyển shard, relay failover hoặc phát lại DLT. Khi chưa đọc được shard nguồn có thẩm quyền, giữ tác vụ của key đó chờ thử lại |
 | Consumer nội bộ (applier, email, indexer) | Đọc cùng outbox nhưng đích không phải Kafka; chỉ đánh dấu `PUBLISHED` khi đích xác nhận |
 
 ### 6.2. Consumer ghi vào nhiều shard
 
 | Quy tắc | Nội dung |
 |---|---|
-| Consumer group riêng mỗi shard | `search.vn`, `search.th` (Booking, Catalogue tương tự). Mỗi group đọc mọi event, bỏ event của nước khác, ghi inbox **ở chính shard đó**. Shard `th` chết thì offset của group `th` dừng, group `vn` chạy tiếp |
+| Consumer group riêng mỗi shard | Đề xuất `pp-<service>-<shard>`. Mỗi group đọc bản sao theo phạm vi của nó, ghi inbox **ở chính shard đó**. Shard lỗi pause partition của group đó, vẫn poll và thử lại vô hạn với backoff. Các request/response dùng group chung mỗi service và định tuyến shard. Request trả `ERROR` retryable ngay khi kênh trả lời hoạt động, giữ offset chưa commit đến khi ack response |
 | `pp.account.provider-changed` | **Luôn upsert vào mọi shard** (Search `provider_search_doc`, Booking `provider_replica`), nên branch đến sau không kẹt FK |
 | Cha chưa tới (branch của phòng, phòng của tồn kho) | Ghi `parked_event` (đề xuất) cùng TX-S rồi ack, **không chặn partition**; phát lại khi cha tới; quá hạn thì sang `<topic>.dlt` |
 | `branch_count` | Đặt theo giá trị shard tính được, không cộng trừ |
 | Message trùng | Thấy trong `processed_message` thì bỏ qua thay đổi DB **nhưng vẫn tăng phiên bản cache** (§8.2) rồi mới ack: lần trước có thể chết giữa commit và `INCR` |
+
+### 6.3. Dựng lại bản sao đọc (D06, đề xuất PQ-52)
+
+- Năm topic full-state dùng `compact`: `pp.account.provider-changed`, `pp.catalogue.branch-changed`, `pp.catalogue.listing-changed`, `pp.booking.inventory-changed`, `pp.rating.summary-updated`. Snapshot mang phiên bản nguồn, thể hiện xóa/ngừng hiệu lực bằng trạng thái. `pp.booking.status-changed` là sự kiện nghiệp vụ giữ theo thời gian (`delete`).
+- DB đọc mất nhưng nguồn và log còn lành: dừng group bị ảnh hưởng, dựng projection và kho dẫn xuất trống hoặc chứng minh đủ tập key, phát lại từ đầu đến watermark. Dùng `source_version` theo key và inbox mới cho lần dựng. Chạy ở chế độ chỉ cập nhật projection và dữ liệu dẫn xuất. Đối soát key, số lượng, phiên bản và trạng thái disable trước cắt chuyển.
+- DB nguồn rollback hoặc mất Kafka: dừng ghi/relay trong phạm vi ảnh hưởng, fence writer và routing cũ, đối soát nguồn với hiệu ứng bên ngoài và phần dữ liệu ngoài RPO. Phát snapshot nguồn vào generation mới có định danh ngoài miền backup hoặc cô lập topic/group bằng ACL. Dựng staging, gồm Redis/Elasticsearch nếu phụ thuộc, bắt kịp watermark, kiểm key mồ côi và phiên bản rồi mới cắt chuyển, giữ đường quay lại. Phiên bản Account phải tăng xuyên shard. Lịch sử request/outcome và hiệu ứng Booking/PayPal/CP/PMS cần đối soát riêng. D15 chi tiết hóa runbook với PQ-50.
 
 ## 7. Tìm kiếm
 
@@ -495,12 +501,12 @@ Danh sách city (PP-API-01) nằm trong bộ nhớ Catalogue 24 h, không thêm 
 |---|---|---|---|
 | Container PostgreSQL chết | Healthcheck `pg_isready` | Docker `restart: always`, WAL tự phục hồi | Không (giao dịch đã commit) |
 | Máy 6 khởi động lại | Healthcheck của service | Container tự lên, volume còn nguyên; service có `depends_on` và thử kết nối lại | Không |
-| Hỏng / mất đĩa Máy 6 | VM không lên | Tạo VM mới, dựng volume từ backup, chạy reconciler ở chế độ dựng lại directory từ shard, chưa xóa gì (§5.1, §5.3), dựng lại ES, đối chiếu PayPal, CP gửi lại theo `orderId` | Từ lần backup cuối (chu kỳ chốt ở PQ-50) |
+| Hỏng / mất đĩa Máy 6 | VM không lên | Tạo VM mới, restore backup, dựng lại directory từ shard (§5.1, §5.3), giữ các bản ghi để đối soát. Vì DB nguồn có thể rollback, áp dụng đề xuất generation mới ở §6.3 (PQ-52) trước cutover và đối soát Booking/PayPal/CP/PMS | RPO theo lần backup còn dùng được (chu kỳ chốt ở PQ-50) |
 | Xóa nhầm dữ liệu | Người dùng báo | Khôi phục `pg_dump` vào DB phụ, chép lại dòng cần | như trên |
 
 Backup: `pg_dump` từng instance lưu **ngoài Máy 6** ở nơi private, cộng snapshot ổ đĩa trước demo. Chưa chốt chu kỳ và nơi lưu (PQ-50). Giữ `login_attempt` 90 ngày vẫn là đề xuất của D04 R11.
 
-**Giới hạn chờ của CP.** Một request Kafka chờ 10 s rồi gửi lại sau 2, 4, 8 s, tối đa 4 lần: nếu PP **im lặng**, CP chờ khoảng 54 s rồi báo lỗi; nếu PP trả lỗi `retryable` ngay thì khoảng 14 s. Vì vậy DB khởi động lại trong vài chục giây thì CP tự phục hồi, lâu hơn thì khách thấy lỗi.
+**Giới hạn chờ của CP.** Một request Kafka chờ 10 s mỗi lần, tối đa 4 lần với backoff 2, 4, 8 s: tổng danh nghĩa 54 s khi cả bốn lần đều timeout, xấp xỉ 14 s khi các phản hồi retryable đến ngay. DB phục hồi trước một lần gửi còn lại thì request có cơ hội chạy lại. Chính sách CP khi hết lượt mà kết quả chưa xác định chờ PQ-53.
 
 ### 9.3. Phản biện chính
 
@@ -584,7 +590,7 @@ M1-P03 đòi 2 ưu và 2 hạn chế cho mỗi trong sáu thuộc tính (bảng 
 
 | Design | Việc |
 |---|---|
-| D06 | Consumer group theo shard, `parked_event`, DLT, topic `pp.*` mang `country_code` và `source_version`; partition của `rs.*` giữ 3 |
+| D06 | Group riêng mỗi shard cho projection, group chung theo service cho request/response; `parked_event`, DLT, full-state compact và quy trình dựng lại theo §6 (PQ-52); semantics idempotency với CP chờ PQ-53 |
 | D07 | Redis Revocation khi lỗi, ACL Redis, TLS và user Elasticsearch, `503` khi `account_global` chết |
 | D08 | Vẽ cylinder theo shard + `global`, 4 Redis, **Elasticsearch là container riêng** nối Search; relay, indexer, applier, `SearchTermParser` (ICU4J) là component, không vẽ thành container |
 | D10, D11 | Repository theo shard; relay và reconciler trong BE component |
@@ -602,6 +608,7 @@ M1-P03 đòi 2 ưu và 2 hạn chế cho mỗi trong sáu thuộc tính (bảng 
 Không ghi câu hỏi ở note này: xem PQ-46 → PQ-50 (PQ-51 về tên tiếng Thái đã chốt) trong [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/00-index|📋 Pending Questions]].
 
 ## 🔗 Liên kết kiến thức
+- [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d06-messaging-integration/01-messaging-integration-walkthrough|D06]] — giao thức messaging và khôi phục bản sao (PQ-52)
 - [[design-rationales/architecture-design-rationales/06-data-storage-strategy-rationale|Data Storage Strategy Rationale]]
 - [[design-rationales/architecture-design-rationales/04-physical-shard-and-booking-standby-rationale|Physical Shard Rationale]]
 - [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d03-service-decomposition/01-service-decomposition-walkthrough|D03 Service Decomposition]]

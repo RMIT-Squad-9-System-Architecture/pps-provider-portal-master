@@ -8,7 +8,7 @@ created: 2026-11-24
 # 🗃️ Đã chốt - lịch sử
 
 > [!abstract] Tóm tắt
-> Mọi câu hỏi và quyết định đã chốt (60 mục tính đến 2026-11-25), kèm nguồn chốt. Ngày 2026-11-24 người dùng yêu cầu **chốt mọi mục đã có giả định / đề xuất**, nên các mục PQ-14 → PQ-26 (trừ PQ-16, PQ-22), PQ-37 và giả định của 4 câu hỏi thầy chuyển sang đây. Cột "Mã gốc" giữ mã cũ (Q-NN, Dn, On, Gnn, Cn, Pn) để tra từ tài liệu cũ.
+> Lịch sử lưu 66 mục đã chốt tính đến 2026-11-25, kèm nguồn. Cột "Mã gốc" dùng để tra từ tài liệu cũ. D06 ghi sáu quyết định phỏng vấn Q0–Q5 tại đây. Các đề xuất cần quyết định của team hoặc partner tiếp tục theo dõi trong sổ mở.
 
 **Điều hướng:** ⬆ [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/00-index|Pending Questions]] · ← Prev [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/03-cp-team|Team CP]] · Next → [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/05-d04-decision-analysis|Phân tích D04]]
 
@@ -76,8 +76,15 @@ created: 2026-11-24
 | PQ-44 | Sửa PS1, PS2 của rationale 04 khi làm D05 | **Đồng ý.** Mỗi service có shard 3 instance (`vn`, `th`, `global` riêng) → **15 PostgreSQL**; **không standby** (volume + WAL + backup ngoài Máy 6); mọi DB ở Máy 6 (PLAN-M2-01 PQ-119 (d)). Đã loại: giữ 13 PostgreSQL ở Máy 1, 2 (`vn` chết kéo theo `th`, tắt Máy 1 mất DB); standby Booking (promote thủ công, split-brain). Bỏ standby và cô lập máy là hạ mức so với bản đầu, do người dùng quyết định ([[design-rationales/architecture-design-rationales/04-physical-shard-and-booking-standby-rationale\|Rationale 04]], [[design-rationales/architecture-design-rationales/06-data-storage-strategy-rationale\|Rationale 06]]) | Tran Nhat Minh đề xuất, Tran Dinh Hai xác nhận 2026-11-25 (Minh báo lại) |
 | PQ-51 · D05 Q3 | Tên provider, branch, phòng có được dùng chữ Thái? | **Được: chữ Latin hoặc chữ Thái.** `q` tiếng Thái tách từ bằng ICU4J trong Search Service, dùng chung cho Elasticsearch và B1. Vì provider Thái dùng được tên thật và hai engine vẫn cùng điểm. Đã loại: chỉ chữ Latin (Q3 bản đầu; phải phiên âm, khách Thái không tìm được bằng chữ Thái), tách trong Elasticsearch (B1 không tách được nên lệch điểm, cursor hỏng). Chi tiết khớp là đề xuất G11, duyệt cùng PQ-48 ([[design-rationales/architecture-design-rationales/06-data-storage-strategy-rationale\|Rationale 06]], [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d05-data-storage-strategy/01-data-storage-strategy-walkthrough#7. Tìm kiếm\|D05 §7]]) | Tran Nhat Minh 2026-11-25 |
 | PQ-11 (phía CP) · CP C10 | CP chọn SSO provider nào | Đóng phía PP: hai portal dùng OAuth client riêng nên CP chọn gì cũng không đổi PP (PP giữ Google). CP nghiêng về Google, chốt ở kickoff 25/11 | Tran Dinh Hai 2026-11-25 (ủy quyền chọn phương án tối ưu) |
+| D06 Q0 | Phạm vi walkthrough | Đủ sáu phần D06. D18 giữ nghiệp vụ và trường dữ liệu PMS, D07 định lượng quota/rate limit | Tran Nhat Minh, phỏng vấn 2026-11-25 |
+| D06 Q1 | Đầu ra | Walkthrough, rationale 03 và một note kỹ thuật chứa catalog cùng JSON mẫu cho mọi message `pp.*`. JSON của `pms.*` ở D18/S1-16 | Tran Nhat Minh, phỏng vấn 2026-11-25 |
+| D06 Q2 | Giao tiếp nội bộ PMS Integration ↔ Booking | Ba cặp request/response quote, booking-create, booking-cancel thay `pp.pms.booking-forwarded`, giữ R8. Timeout 2 s là đề xuất ở PQ-52 | Tran Nhat Minh, phỏng vấn 2026-11-25 |
+| D06 Q3 | Phương án credential PP | Đưa đề xuất một SASL/SCRAM principal mỗi service vào PR #3, chuẩn bị cấu hình lùi dùng principal PP chung. Cấp quyền và quota do CP xác nhận ở PQ-53 | Tran Nhat Minh, phỏng vấn 2026-11-25 |
+| D06 Q4 | Phân loại lỗi | Event gặp lỗi hạ tầng tiếp tục thử lại với backoff và pause partition bị ảnh hưởng. Request trả `ERROR` retryable khi gửi được. Message hỏng vào DLT ngay, lỗi không rõ thử ba lần, thiếu cha ghi `parked_event`. Chi tiết ack/offset và replay thuộc PQ-52 | Tran Nhat Minh, phỏng vấn 2026-11-25 |
+| D06 Q5 | Dựng lại bản sao đọc | Topic state compact và replay từ đầu khi nguồn/log còn lành. Thiết kế generation, fencing và cắt chuyển khi mất log hoặc rollback nguồn thuộc PQ-52/D15 | Tran Nhat Minh, phỏng vấn 2026-11-25 |
 
 ## 🔗 Liên kết kiến thức
+- [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d06-messaging-integration/01-messaging-integration-walkthrough|D06 Messaging & Integration]]
 - [[design-rationales/architecture-design-rationales/02-system-context-and-service-decomposition-rationale|System Context and Service Decomposition Rationale]]
 - [[design-rationales/architecture-design-rationales/03-data-model-per-service-rationale|Data Model per Service Rationale]]
 - [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/06-cp-alignment-2026-11-24|CP Alignment 2026-11-24]]

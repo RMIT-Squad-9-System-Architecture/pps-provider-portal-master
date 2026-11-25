@@ -17,7 +17,7 @@ aliases: [Technical Documents, Technical Updates]
 | 02 | [[technical-documents/c4/00-index\|C4]] | System context, container, component và các sơ đồ C4 |
 | 03 | [[technical-documents/codestyles/00-index\|Code Styles]] | Quy ước code và tiêu chuẩn kỹ thuật |
 | 04 | [[technical-documents/devops/00-index\|DevOps]] | Registry biến/cấu hình kiểm soát build và deploy |
-| 05 | [[technical-documents/external-systems/00-index\|External Systems]] | Tích hợp và phụ thuộc hệ thống bên ngoài |
+| 05 | [[technical-documents/external-systems/00-index\|External Systems]] | Tích hợp và phụ thuộc hệ thống bên ngoài, gồm catalog Kafka PP D06 |
 | 06 | [[technical-documents/sdd/00-index\|SDD]] | Software Design Description và tài liệu thiết kế |
 
 ## 🔗 Liên kết kiến thức

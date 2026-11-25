@@ -53,12 +53,12 @@ Quy tắc chung cho mọi máy:
 |---|---|---|
 | Q1 | Mọi chuyển trạng thái dùng optimistic lock: `UPDATE ... SET status = :to, version = version + 1 WHERE id = :id AND status = :from AND version = :v`; 0 dòng bị sửa = có người đã đổi trước → trả `409` | Hai instance Booking (PP-BOOK-U01) xử lý cùng booking không ghi đè nhau |
 | Q2 | Chuyển trạng thái cần báo service khác thì ghi `outbox_message` **cùng transaction, cùng instance** ([[#SM-18 Outbox message\|SM-18]]); không publish Kafka trực tiếp | Không mất event khi Kafka sập (D03 R13) |
-| Q3 | Consumer ghi `processed_message` cùng transaction với thay đổi, ở chính shard đó (consumer group riêng mỗi shard, D05 §6.2); message trùng thì bỏ qua | Kafka giao "at least once"; resend 2/4/8 s của contract |
+| Q3 | Snapshot compact áp dụng cùng transaction tại shard đích khi `sourceVersion` mới hơn (group riêng mỗi shard). Event nghiệp vụ dùng `processed_message` cùng transaction với thay đổi; mutation kiểm khóa nghiệp vụ và kết quả terminal trước broker ack và commit offset. Request/response dùng group chung theo service (đề xuất PQ-52, [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d06-messaging-integration/01-messaging-integration-walkthrough\|D06]]) | Điều kiện giao lại at least once |
 | Q4 | Trạng thái kết thúc (terminal) không bao giờ quay lại; muốn làm lại thì tạo **bản ghi mới** (ví dụ gói PMS mới, payment operation mới) | Giữ lịch sử và tham chiếu (PP-MONEY-M03) |
 
 ```mermaid
 flowchart LR
-    SM17["SM-17 PMS forwarded booking"] -- "T2 tạo booking" --> SM08["SM-08 Reservation"]
+    SM17["SM-17 PMS forwarded booking"] -- "T1 gửi create request" --> SM08["SM-08 Reservation"]
     SM08 -- "giữ / xác nhận / nhả phòng" --> SM07["SM-07 Room night inventory"]
     SM08 -- "hủy / ngày check-in" --> SM09["SM-09 Escrow"]
     SM09 -- "mỗi lần chuyển tiền" --> SM10["SM-10 Payment operation"]
@@ -139,10 +139,12 @@ Trạng thái suy ra từ cột: `ACTIVE` (chưa thu hồi, chưa hết hạn, c
 
 Hai mẫu xóa khác nhau, đúng theo requirement: **soft delete** (`deleted_at`) cho `branch`, `room_image`, `provider_account`; **archive table** cho `room_listing` (PP-ROOM-S04 bắt chuyển sang bảng riêng).
 
+Bản sao `active_booking_count` có độ trễ. D11/D14 cần chốt giao thức với Booking để chặn giữ mới và kiểm booking active tại nguồn trước commit archive (đề xuất PQ-52, D03 R5).
+
 | # | Bảng | Từ | Sự kiện | Guard | Đến | Hành động | Kích hoạt |
 |---|---|---|---|---|---|---|---|
 | T1 | `room_listing` | `[*]` | Tạo phòng | Branch thuộc provider, chưa xóa | Active | Ghi `room_directory` (`ACTIVE`) ở global **trước**, rồi transaction ở shard: phòng + outbox `pp.catalogue.listing-changed` (D05 §5.4) | Search, Booking (`room_replica`), PMS |
-| T2 | `room_listing` | Active | Archive | `active_booking_count = 0` (bản sao từ [[#SM-07 Room night inventory\|SM-07]]); chỉ provider sở hữu | Archived | Một transaction: `INSERT archived_room_listing` (giữ `room_id`, `listing_snapshot` gồm ảnh, tiện nghi) + `DELETE room_listing` + outbox listing-changed `ARCHIVED`; applier của outbox đặt `room_directory.state = ARCHIVED` sau (D05 §5.4) | [[#SM-16 Shared room publication\|SM-16]] T4; Booking từ chối quote mới |
+| T2 | `room_listing` | Active | Archive | Provider sở hữu; Booking đã chặn giữ mới và xác nhận không có booking active tại nguồn (giao thức chờ PQ-52) | Archived | Một transaction: `INSERT archived_room_listing` (giữ `room_id`, `listing_snapshot` gồm ảnh, tiện nghi) + `DELETE room_listing` + outbox listing-changed `ARCHIVED`; applier của outbox đặt `room_directory.state = ARCHIVED` sau (D05 §5.4) | [[#SM-16 Shared room publication\|SM-16]] T4; Booking từ chối quote mới |
 | T3 | `branch` | Active | Xóa branch | Không còn `room_listing` active | Deleted | `deleted_at = now`; unique index chỉ trên dòng `deleted_at IS NULL` | Search xóa document |
 | T4 | `room_image` | Active | Xóa ảnh | Còn ≥ 1 ảnh khác | Deleted | `deleted_at = now`; object R2 giữ lại để `listing_snapshot` của archive vẫn tham chiếu được | - |
 
@@ -173,7 +175,7 @@ Không có cột `status`; "trạng thái" là cặp bộ đếm của từng (`
 
 | # | Từ | Sự kiện | Guard | Đến | Hành động | Kích hoạt |
 |---|---|---|---|---|---|---|
-| T1 | `[*]` | `rs.booking.create.request` (CP) hoặc `pp.pms.booking-forwarded` | Idempotent theo `order_id` / `pms_booking_id` (UK); quote còn hạn hoặc `captured_at <= expires_at`; `quantity <= adults + children`; còn phòng | `PENDING_APPROVAL` | Ghi `booking_directory` ở global **trước**; rồi transaction ở shard: `reservation`, `reservation_guest`, tồn kho, outbox; Redis `booking:{id}:shard`; phòng giữ **không hết hạn**. Bù trừ và gửi lại ở D05 §5.3 | [[#SM-07 Room night inventory\|SM-07]] T1 · [[#SM-09 Escrow transaction\|SM-09]] T1 (nếu `ESCROW`) |
+| T1 | `[*]` | `rs.booking.create.request` (CP) hoặc `pp.pms.booking-create.request` (PMS Integration) | Idempotent theo khóa nghiệp vụ có phạm vi (đề xuất PQ-52); quote còn hạn hoặc `captured_at <= expires_at`; `quantity <= adults + children`; còn phòng | `PENDING_APPROVAL` | Ghi `booking_directory` ở global **trước**; rồi transaction ở shard: `reservation`, `reservation_guest`, tồn kho, kết quả terminal và outbox. Trả qua `.response` tương ứng sau commit, với `correlationId` của request. Redis `booking:{id}:shard`; phòng giữ **không hết hạn**. Bù trừ và gửi lại ở D05 §5.3 | [[#SM-07 Room night inventory\|SM-07]] T1 · [[#SM-09 Escrow transaction\|SM-09]] T1 (nếu `ESCROW`) |
 | T2 | `PENDING_APPROVAL` | Lễ tân duyệt (PP FE qua Gateway) | Token của provider sở hữu `provider_id` (A13: lễ tân dùng tài khoản provider) | `CONFIRMED` | `decided_at = now`; outbox `rs.booking.outcome` `BOOKING_CONFIRMED` (funds `NONE`, escrow **vẫn `HELD`** - [[design-rationales/architecture-design-rationales/03-data-model-per-service-rationale#R13 - Luật hủy booking dùng escrow\|R13]] phương án A); nguồn PMS thì outbox `pp.booking.status-changed` | [[#SM-07 Room night inventory\|SM-07]] T2 · [[#SM-17 PMS forwarded booking\|SM-17]] T3. Nếu `ESCROW` và hôm nay ≥ `check_in` (giờ branch): cùng transaction kích hoạt [[#SM-09 Escrow transaction\|SM-09]] T2 |
 | T3 | `PENDING_APPROVAL` | Lễ tân hủy hoặc `rs.booking.cancel.request` của khách | Khách: `order_id` + `customer_id` khớp, hôm nay < `check_in` | `CANCELLED` | `cancelled_by`, `cancellation_reason`; outbox `BOOKING_CANCELLED` | [[#SM-07 Room night inventory\|SM-07]] T3 · [[#SM-09 Escrow transaction\|SM-09]] T4 · [[#SM-17 PMS forwarded booking\|SM-17]] T4 |
 | T4 | `CONFIRMED` | Khách hủy trước `check_in`, hoặc lễ tân hủy | Khách: như T3 (hôm nay < `check_in`, escrow luôn còn `HELD` vì chưa tới ngày release). Lễ tân từ ngày `check_in` với `ESCROW`: escrow còn `HELD` / `FAILED` (PQ-37) - [[design-rationales/architecture-design-rationales/03-data-model-per-service-rationale#R13 - Luật hủy booking dùng escrow\|R13]] | `CANCELLED` | như T3 | [[#SM-07 Room night inventory\|SM-07]] T4 · [[#SM-09 Escrow transaction\|SM-09]] T4 · [[#SM-17 PMS forwarded booking\|SM-17]] T4 |
@@ -182,6 +184,8 @@ Không có cột `status`; "trạng thái" là cặp bộ đếm của từng (`
 | T5 | `CANCELLED` | Khách gửi lại yêu cầu hủy | Cùng khách | `CANCELLED` | Trả `Booking` đã lưu (idempotent, contract PP-API-08) | - |
 
 **Booking từ PMS (`PARTNER_COLLECTED`, PQ-13, PQ-43):** T1 không có quote CP và không kiểm `captured_at`; không tạo escrow. T2 → T4 không gọi PayPal và không gửi `rs.booking.outcome`, chỉ outbox `pp.booking.status-changed`; hoàn tiền do squad đã thu thực hiện. T7 không áp dụng. Luồng khách đối tác hủy qua `pms.reservation.cancel` do D18 bổ sung.
+
+Với booking `PMS_PARTNER`, `pp.pms.booking-cancel.request` đi vào T3/T4 theo quyền và định danh booking của partner, chờ chính sách hủy ở D18. Booking commit kết quả và hiệu ứng rồi trả `pp.pms.booking-cancel.response`. Thay đổi trạng thái phát thêm `pp.booking.status-changed` qua outbox cho SM-17.
 
 **Archive quy trình (PP-ROOM-M02)** là trục độc lập với `status`: thêm dòng `workflow_archive` = ẩn khỏi danh sách quy trình active; xóa dòng = khôi phục. Đề xuất chỉ cho archive khi `status` là `CONFIRMED` hoặc `CANCELLED` để booking chờ duyệt không bị ẩn. Archive **không** đổi `status`, không nhả phòng, khác hủy booking và khác archive phòng ([[#SM-05 Branch room image lifecycle|SM-05]] T2).
 
@@ -250,10 +254,10 @@ Không lưu thành cột riêng; Booking tính khi tạo `BookingOutcome` (`Fund
 
 | # | Từ | Sự kiện | Guard | Đến | Hành động | Kích hoạt |
 |---|---|---|---|---|---|---|
-| T1 | `[*]` | Lễ tân mở trang rating | - | `PENDING` | `correlation_id` mới; outbox `rs.rating.*.request` | [[#SM-18 Outbox message\|SM-18]] T1 |
-| T2 | `PENDING` / `RETRYING` | Response cùng `correlation_id` | Chưa xử lý (UK) | `ANSWERED` | Ghi `rating_stats_result` + bảng con / `review_snapshot` | - |
-| T3 | `PENDING` | 10 s không có response | - | `RETRYING` | Gửi lại sau 2, 4, 8 s, `retry_count += 1` | - |
-| T4 | `RETRYING` | Hết 3 lần gửi lại | - | `FAILED` | FE hiện lỗi và nút yêu cầu lại (tạo request mới) | - |
+| T1 | `[*]` | Lễ tân mở trang rating | - | `PENDING` | Lưu request chờ với `correlation_id`, lịch và outbox `rs.rating.*.request` trước publish, phục hồi từ DB sau restart (đề xuất PQ-52) | [[#SM-18 Outbox message\|SM-18]] T1 |
+| T2 | `PENDING` / `RETRYING` | Response thành công cùng `correlation_id` | Chưa xử lý (UK) | `ANSWERED` | Ghi `rating_stats_result` + bảng con / `review_snapshot` | - |
+| T3 | `PENDING` / `RETRYING` | 10 s không có response hoặc nhận lỗi retryable | Còn lượt gửi | `RETRYING` | Gửi lại sau 2, 4, 8 s, cùng `correlation_id`, `messageId` mới, `retry_count += 1`; tổng danh nghĩa 54 s | - |
+| T4 | `PENDING` / `RETRYING` | Hết lượt và hết chờ, hoặc lỗi terminal | - | `FAILED` | FE hiện lỗi và nút yêu cầu lại (tạo request mới). Response trùng, muộn sau khi đã đóng hoặc sai ID được ghi log và bỏ | - |
 
 ## SM-13 Event favorite schedule
 
@@ -262,11 +266,12 @@ Không lưu thành cột riêng; Booking tính khi tạo `BookingOutcome` (`Fund
 | # | Từ | Sự kiện | Guard | Đến | Hành động | Kích hoạt |
 |---|---|---|---|---|---|---|
 | T1 | `[*]` | `rs.event.favorite` | `favorite_id` chưa có (PK) | `SCHEDULED` | Sự kiện đang diễn ra hoặc bắt đầu trong ≤ 60 ngày → `IMMEDIATE`, `due_at = now`; còn lại → `TWO_MONTHS_BEFORE`, `due_at = start_date - 60 ngày` | - |
-| T2 | `SCHEDULED` | Job tới `due_at` | `end_date >= hôm nay` | `AWAITING_TOP_PROVIDERS` | `correlation_id` mới; outbox `pp.search.top-providers.request` | Search trả top 2 |
+| T2 | `SCHEDULED` | Job tới `due_at` | `end_date >= hôm nay` | `AWAITING_TOP_PROVIDERS` | Lưu request chờ, `correlation_id` và deadline 10 s đề xuất, cùng outbox `pp.search.top-providers.request`. Job tiếp tục từ DB sau restart (PQ-52) | Search trả top 2 |
 | T3 | `SCHEDULED` | Job tới `due_at` | `end_date < hôm nay` | `SKIPPED_EVENT_ENDED` | - | - |
-| T4 | `AWAITING_TOP_PROVIDERS` | Response từ Search | `correlation_id` khớp | `PUBLISHED` | Một transaction: `event_suggestion` (UK `favorite_id` → đúng một lần) + `suggested_provider` + outbox `rs.event.notification` | [[#SM-18 Outbox message\|SM-18]] T1 |
-| T5 | `AWAITING_TOP_PROVIDERS` | Timeout | `attempt_count < 3` | `SCHEDULED` | `due_at = now + 1 phút` | - |
-| T6 | `AWAITING_TOP_PROVIDERS` | Timeout lần 3 | - | `DEAD_LETTERED` | Đẩy message gốc sang `rs.event.favorite.dlt` + cảnh báo | - |
+| T4 | `AWAITING_TOP_PROVIDERS` | `pp.search.top-providers.response` thành công | `correlation_id` khớp request đang chờ, trong deadline và `end_date >= hôm nay` | `PUBLISHED` | Một transaction: `event_suggestion` (UK `favorite_id` → đúng một lần) + `suggested_provider` + outbox `rs.event.notification`; response trùng, muộn hoặc sai ID ghi log và bỏ | [[#SM-18 Outbox message\|SM-18]] T1 |
+| T5 | `AWAITING_TOP_PROVIDERS` | Timeout hoặc lỗi retryable | `attempt_count < 3` và `end_date >= hôm nay` | `SCHEDULED` | `due_at = now + 1 phút`; đóng correlation cũ | - |
+| T6 | `AWAITING_TOP_PROVIDERS` | Hết 3 lần tổng cộng hoặc lỗi terminal | `end_date >= hôm nay` | `DEAD_LETTERED` | Ghi outbox chuyển message gốc sang `rs.event.favorite.dlt` và cảnh báo | - |
+| T7 | `AWAITING_TOP_PROVIDERS` | Job kiểm hạn hoặc xử lý response | `end_date < hôm nay` | `SKIPPED_EVENT_ENDED` | Đóng request chờ | - |
 
 ## SM-14 PMS subscription
 
@@ -309,15 +314,19 @@ Trang hồ sơ FE đọc `status`, `valid_from`, `valid_to` qua `/pms` (PP-PMS-S
 
 ## SM-17 PMS forwarded booking
 
-`pms_forwarded_booking.status` - `ENUM(RECEIVED, FORWARDED, CONFIRMED, CANCELLED, REJECTED)`. Topic: PP đề xuất `pms.reservation.*` (PQ-32), chờ PMS contract hai squad (S1-16). **Còn thiếu luồng báo giá và hủy từ PMS - D18 bổ sung.**
+`pms_forwarded_booking.status` dùng các trạng thái hiện có `RECEIVED, FORWARDED, CONFIRMED, CANCELLED, REJECTED`. Tên topic ngoài `pms.reservation.*` do PP đề xuất (PQ-32), chờ PMS contract hai squad (S1-16/D18). Theo D06, các lệnh quote/create/cancel đều có request/response nội bộ. Adapter đề xuất lưu request chờ và outbox trước publish, ghép response cùng `correlationId`, khôi phục từ DB sau restart (PQ-52/54). Hạn nội bộ ≤ 2 s với 1 s dành cho routing, queue và publish ở mỗi chặng ngoài 3 s. Lịch PMS đề xuất 3 + 1 + 3 = 7 s để lại 3 s trong ngân sách ngoài 10 s. Mọi chặng dùng deadline còn lại.
 
 | # | Từ | Sự kiện | Guard | Đến | Hành động | Kích hoạt |
 |---|---|---|---|---|---|---|
-| T1 | `[*]` | Message booking từ PMS | `pms_booking_id` chưa có (PK); publication `PUBLISHED`; gói `ACTIVE` và `valid_to` chưa qua (PP-PMS-S02, PQ-34) | `RECEIVED` | Lưu `guest_snapshot` (chỉ trường squad đã thống nhất) | - |
-| T1b | `[*]` | như T1 | Guard sai | `REJECTED` | Trả lỗi cho PMS | - |
-| T2 | `RECEIVED` | Gửi sang Booking | - | `FORWARDED` | Outbox `pp.pms.booking-forwarded`; Booking trả `booking_id` | [[#SM-08 Reservation status\|SM-08]] T1 (`source = PMS_PARTNER`) |
-| T3 | `FORWARDED` | `pp.booking.status-changed` = `CONFIRMED` | - | `CONFIRMED` | Báo PMS | - |
-| T4 | `FORWARDED`, `CONFIRMED` | `pp.booking.status-changed` = `CANCELLED` | - | `CANCELLED` | Báo PMS | - |
+| T1 | `[*]` | Create request từ PMS | Booking mới; publication `PUBLISHED`; gói `ACTIVE` và `valid_to` chưa qua (PP-PMS-S02, PQ-34) | `RECEIVED` | Lưu `guest_snapshot` theo trường sẽ chốt với partner và outbox `pp.pms.booking-create.request`. Lặp lại tra request và kết quả đã lưu theo khóa nghiệp vụ có phạm vi (PQ-52) | [[#SM-08 Reservation status\|SM-08]] T1 (`source = PMS_PARTNER`) |
+| T1b | `[*]` | Create request từ PMS | Guard sai cho booking mới | `REJECTED` | Trả lỗi cho PMS | - |
+| T2 | `RECEIVED` | `pp.pms.booking-create.response` thành công | `correlationId` khớp | `FORWARDED` | Lưu `booking_id` từ response và gửi response tương ứng lên PMS | - |
+| T2b | `RECEIVED` | Create response terminal từ Booking | `correlationId` khớp và nghiệp vụ đã từ chối | `REJECTED` | Lưu kết quả và gửi lỗi nghiệp vụ cho PMS | - |
+| T3 | `FORWARDED` | `pp.booking.status-changed` = `CONFIRMED` | Có liên kết `booking_id`; nếu event đến trước T2 thì park đến khi liên kết được ghi (đề xuất PQ-52) | `CONFIRMED` | Báo PMS | - |
+| T4 | `FORWARDED`, `CONFIRMED` | `pp.booking.status-changed` = `CANCELLED` | Có liên kết `booking_id`; nếu event đến trước T2 thì park (đề xuất PQ-52) | `CANCELLED` | Báo PMS | - |
+| T5 | Giữ trạng thái | Quote request từ PMS | Phòng được chia sẻ theo gói còn hiệu lực | Giữ trạng thái | Gửi `pp.pms.quote.request`, nhận `pp.pms.quote.response` rồi trả kết quả cho PMS | - |
+| T6 | `FORWARDED`, `CONFIRMED` | Cancel request từ PMS | Tra booking đã nhận và áp dụng guard ở Booking; booking đã nhận vẫn được xử lý sau khi gói hết hạn (PQ-34) | Theo T4 khi có event | Gửi `pp.pms.booking-cancel.request`; nhận `pp.pms.booking-cancel.response` rồi trả kết quả cho PMS | [[#SM-08 Reservation status\|SM-08]] T3/T4 |
+| T7 | Giữ trạng thái | Timeout/lỗi retryable hoặc response muộn | Đối chiếu request chờ và deadline | Giữ trạng thái | Nếu kênh ngoài hoạt động, trả lỗi retryable theo đề xuất; không đưa create sang `REJECTED` vì có thể Booking đã commit. Đối soát response muộn và trạng thái chưa xác định theo PQ-55 | - |
 
 ## SM-18 Outbox message
 
@@ -326,11 +335,12 @@ Trang hồ sơ FE đọc `status`, `valid_from`, `valid_to` qua `/pms` (PP-PMS-S
 | # | Từ | Sự kiện | Guard | Đến | Hành động | Kích hoạt |
 |---|---|---|---|---|---|---|
 | T1 | `[*]` | Bất kỳ bước nào ở trên cần báo ra ngoài | Cùng transaction với thay đổi nghiệp vụ | `PENDING` | `topic`, `message_key` (giữ thứ tự theo đối tượng), `payload` | - |
-| T2 | `PENDING` | Relay gửi được, đích xác nhận (broker ack; với Elasticsearch là sau refresh và tăng phiên bản cache) | - | `PUBLISHED` | `published_at = now` | Consumer nhận (ghi `processed_message`) |
-| T3 | `PENDING` | Broker sập | - | `PENDING` | `attempt_count += 1`, thử lại tới khi broker sống (D03 R13) - không mất outcome | - |
+| T2 | `PENDING` | Relay gửi được, đích xác nhận (broker ack; với Elasticsearch là sau refresh và tăng phiên bản cache) | Topic compact theo đề xuất PQ-52 chỉ gửi qua canonical publisher của topic/generation | `PUBLISHED` | `published_at = now`; đề xuất relay Kafka dùng `acks=all`, `enable.idempotence`; publisher compact fence instance cũ và giữ thứ tự append theo key | Consumer áp dụng full state theo version hoặc ghi `processed_message` cho event nghiệp vụ |
+| T3 | `PENDING` | Broker sập | - | `PENDING` | `attempt_count += 1`, giữ outcome trong outbox nếu DB còn lành và thử lại với backoff tới khi broker sống (D03 R13) | - |
 | T4 | `PENDING` | Lỗi không thể thử lại (payload không serialize) | - | `FAILED` | Cảnh báo, sửa tay | - |
 
 ## 🔗 Liên kết kiến thức
+- [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d06-messaging-integration/01-messaging-integration-walkthrough|D06]] — giao thức request/response, replay và xử lý lỗi
 - [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d04-service-data-model/01-provider-portal-erd-all-services-v02.excalidraw|ERD D04]]
 - [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d04-service-data-model/02-data-model-walkthrough|D04 Walkthrough]]
 - [[sandbox/handoffs/handoffs-milestone-1/ho-m1-03-d04-data-model-erd-conventions/02-erd-design-conventions|ERD Design Conventions]]

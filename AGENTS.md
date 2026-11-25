@@ -20,6 +20,7 @@ aliases: [PPS Project Rules, PPS Agent Instructions]
 | Cấp độ mục tiêu | **Ultimo** cho mọi mảng (người dùng quyết định 2026-11-21) — xem §3b và [[design-rationales/architecture-design-rationales/01-ultimo-target-tier-rationale\|rationale]] |
 | Thứ tự làm việc | Tuyến tính theo §6; trạng thái từng câu ở [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/00-index\|Pending Questions]] |
 | Lưu trữ dữ liệu (D05) | 🟡 Nội dung xong 2026-11-25, đã push nhánh `feature/minh/d05-S1-26`, **chưa mở PR**; bố trí đã chốt, tên nhận chữ Latin và Thái (PQ-51), giao thức G1 → G11 chờ PQ-48. Cách dùng cho design sau: §6.4 |
+| Messaging & Integration (D06) | 🟡 Có nội dung trên nhánh `feature/minh/d06-S1-26`; plan đã được người dùng duyệt; giao thức chờ PQ-52, partner chờ PQ-53/55, ERD chờ PQ-54. Xem §6.5 và [[sandbox/handoffs/handoffs-milestone-1/ho-m1-05-d06-messaging-integration/00-index\|HO-M1-05]] |
 | Kế hoạch deploy M2 | PLAN-M2-01 🟡 In Progress, giai đoạn GĐ0; **phương án A (thuần GCP, 3 tài khoản, 10 VM) chốt 2026-11-25**; còn 4 PQ chặn GĐ1 — xem §3f và [[sandbox/planning/plan-milestone-2/plan-m2-01-deployment-research/02-roadmap\|Roadmap]] |
 
 Chỉ cập nhật trạng thái khi có bằng chứng trong tài liệu hoặc xác nhận của người dùng. Không tự suy diễn tiến độ, quyết định đã duyệt, đóng góp thành viên hay trạng thái triển khai.
@@ -216,22 +217,24 @@ Hạn lấy từ [[meeting-minutes/sprint-1-22-11-2026/02-2026-11-24-daily-stand
 
 | # | Việc | Ai | Hạn | Cần trước | Trạng thái |
 |---|---|---|---|---|---|
-| 1 | Chốt sổ PQ của PP (S1-32) | Hải | 25/11 09:00 | - | ✅ Chốt 09:00; sau D05 (PQ-46 → PQ-51, PQ-51 đã đóng) sổ còn 1 câu mở (PQ-50), 7 việc chờ ở note 02, 4 việc ở note 03 |
+| 1 | Chốt sổ PQ của PP (S1-32) | Hải | 25/11 09:00 | - | ✅ Chốt 09:00; sau D05 (PQ-46 → PQ-51, PQ-51 đã đóng) xem sổ PQ để lấy số đếm hiện hành, gồm PQ-52–55 của D06 |
 | 2 | Nhắc giảng viên về Forum D03, D04 (S1-32) | Hải | 25/11 09:00 | - | ⚪ [[sandbox/handoffs/handoffs-milestone-1/ho-m1-01-api-contract-pp-side/02-outgoing-messages-2026-11-25\|Tin soạn sẵn §4]] |
 | 3 | Xác nhận PQ-16, PQ-30, PQ-38 (phần kiểm mạng Máy 1 - Máy 2 hết cần từ PQ-44) | Bách, Minh | 25/11 | #1 | ⏳ |
 | 4 | D05 (S1-26) | Minh | 25/11 21:00 | D03, D04, PQ-22, 27, 43 | 🟡 Nội dung xong, đã push `feature/minh/d05-S1-26`; PQ-51 (tên chữ Thái) sửa thêm 25/11; chờ #4b ([[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d05-data-storage-strategy/01-data-storage-strategy-walkthrough\|Walkthrough]]) |
 | 4b | PR D05: mở PR (dán bảng "Thay đổi truy vết" của D05 §10), review, duyệt giao thức G1 → G11 (PQ-48), báo Bách phạm vi ERD v03 (PQ-46) | Minh mở PR; Bách review; cả team duyệt | [CẦN ĐIỀN] | #4 | ⚪ |
-| 4c | D06 (S1-26) | Minh | 25/11 21:00 | D03, #4 (D05 §6), PQ-32 | ⚪ Việc kế tiếp |
-| 5 | D07, D09, D12, D13 (S1-29) | Hải | 25/11 21:00 | D03; D07 thêm #4 (D05 §8, §9); D12 thêm #4 (D05 §7.1), xem bảng dưới | ⚪ |
+| 4c | D06 (S1-26) | Minh | 25/11 21:00 | D03, #4 (D05 §6), PQ-32 | 🟡 Có nội dung [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d06-messaging-integration/01-messaging-integration-walkthrough\|Walkthrough]], rationale 03 và catalog JSON; D05 `df89cdd` đã tích hợp vào nhánh D06; xem #4d |
+| 4d | Review D06: giao thức và recovery (PQ-52), chuyển ERD cho vòng review (PQ-54), thông tin partner theo #7c/PQ-55 | [CẦN ĐIỀN] | [CẦN ĐIỀN] | #4c | ⏳ [[sandbox/handoffs/handoffs-milestone-1/ho-m1-05-d06-messaging-integration/00-index\|HO-M1-05]]; đầu vào có thể dùng kèm nhãn §6.5 |
+| 5 | D07, D09, D12, D13 (S1-29) | Hải | 25/11 21:00 | D03; D07 thêm #4 (D05 §8, §9) và #4c (D06 §8); D12 thêm #4 (D05 §7.1), xem bảng dưới | ⚪ |
 | 6 | Gửi CP đề xuất PMS (PQ-42, PQ-41), kèm báo tên có thể là chữ Thái (PQ-51; phần thêm chờ Hải xác nhận) | Hải | 26/11, trước T64 | #1 | ⚪ [[sandbox/handoffs/handoffs-milestone-1/ho-m1-01-api-contract-pp-side/02-outgoing-messages-2026-11-25\|Tin soạn sẵn §3]] |
 | 7 | Review PR #3 contract (PQ-09, S1-15) | Hải | 26/11 22:00 | - | ⚪ [[sandbox/handoffs/handoffs-milestone-1/ho-m1-01-api-contract-pp-side/02-outgoing-messages-2026-11-25\|Comment soạn sẵn §2]] |
 | 7b | Gửi CP ba điểm của D05 qua PR #3 (PQ-47; điểm tên chữ Thái chỉ báo, không sửa schema) | [CẦN ĐIỀN] | 26/11, cùng #7 | #4 | ⚪ |
-| 8 | D15 (S1-30) | Hải | 26/11 21:00 | #4 (D05 §3, §12), D09, #3; D08 xem bảng dưới; chốt PQ-50 (backup, biến devops, `lc_ctype`) | ⚪ |
+| 7c | Gửi CP các câu D06 qua PR #3 (PQ-53, phần PMS chuyển S1-16/PQ-55) | [CẦN ĐIỀN] | [CẦN ĐIỀN] | #4c, #7 | ⚪ Bản nháp tại [[sandbox/handoffs/handoffs-milestone-1/ho-m1-05-d06-messaging-integration/00-index\|HO-M1-05]] |
+| 8 | D15 (S1-30) | Hải | 26/11 21:00 | #4 (D05 §3, §12), #4c (D06 §5–6), D09, #3; D08 xem bảng dưới; chốt PQ-50 (backup, biến devops, `lc_ctype`) | ⚪ |
 | 9 | D08, D10, D11, D14 (S1-27) | Minh | 26/11 22:00 | #4, #4c, D07; D11 xem bảng dưới | ⚪ |
 | 10 | Review data model S1-17 → S1-19, gồm PQ-43 và phần D05 thêm (PQ-46) | Bách, Minh, Hải | 27/11 22:00 | D04, #4 | ⚪ |
 | 11 | D18 (S1-31) | Hải | 27/11 21:00 | D04, #4 (D05 §12), #4c, #6 | ⚪ |
-| 12 | D17 (S1-28) | Minh | 27/11 22:00 | D05 §9, §11; D13, D14, D15; D16 bổ sung sau | ⚪ |
-| 13 | ERD v03 (PQ-38, gồm PQ-46) | Bách | Ngay sau #10 | #3, #4b, #10 | ⚪ |
+| 12 | D17 (S1-28) | Minh | 27/11 22:00 | D05 §9, §11; D06 rationale §3; D13, D14, D15; D16 bổ sung sau | ⚪ |
+| 13 | ERD v03 (PQ-38, gồm PQ-46) | Bách | Ngay sau #10 | #3, #4b, #10; rà PQ-54 với PQ-38/46 | ⚪ |
 | 13b | SDD phần lưu trữ D05 (PQ-49) | [CẦN ĐIỀN] | Trước 01/12 | #4b | ⚪ |
 | 14 | S1-22 traceability | Minh | 28/11 | Ma trận D01 được cập nhật theo PR (PQ-30) | ⚪ |
 | 15 | D16 / S2-04 squad data model, đổi tên stub (PQ-40) | Bách + CP | 01/12 | #13, CP gửi tên bảng (28/11) | ⚪ |
@@ -246,7 +249,7 @@ Hạn lấy từ [[meeting-minutes/sprint-1-22-11-2026/02-2026-11-24-daily-stand
 | D15 (26/11 21:00) | D08 | D08 hạn 22:00 cùng ngày | Dùng D03 + "Đầu vào đã chốt", rà lại sau D08 |
 | D11 (26/11) | D18 | D18 hạn 27/11 | Dùng [[design-rationales/integration-design-rationales/02-pms-shared-design-rationale\|PMS Shared Design Rationale]], rà lại sau D18 |
 | D17 (27/11) | D16 | D16 hạn 01/12 | Viết theo D14, D15 trước, bổ sung ví dụ từ D16 sau |
-| D06, D07, D12 (25/11), D08, D10, D11, D14, D15 (26/11), D18 (27/11) | D05 được duyệt (#4b) | D05 chưa merge, giao thức chưa duyệt | Dùng phần ✅ ở §6.4 như đã chốt; phần 📝 ghi nhãn **đề xuất D05 (PQ-48)**, rà lại khi #4b xong |
+| D07, D12 (25/11), D08, D10, D11, D14, D15 (26/11), D18 (27/11) | D05 được duyệt (#4b) | D05 chưa merge, giao thức chưa duyệt | Dùng phần ✅ ở §6.4 như đã chốt; phần 📝 ghi nhãn **đề xuất D05 (PQ-48)**, rà lại khi #4b xong |
 
 ### 6.4. Dùng D05 cho các việc sau
 
@@ -273,9 +276,31 @@ Hạn lấy từ [[meeting-minutes/sprint-1-22-11-2026/02-2026-11-24-daily-stand
 | D18 | §12 | Tên phòng publish lên PMS có thể là chữ Thái (UTF-8) |
 | ERD v03 | §12 | Cột và bảng mới (PQ-46) |
 
-**Khi D05 chưa merge:** `git fetch` rồi tách nhánh design từ `origin/feature/minh/d05-S1-26` (hoặc đọc file bằng `git show origin/feature/minh/d05-S1-26:<path>`); D05 merge xong thì lấy `main` mới về nhánh (nhánh đã push thì merge, không rebase, vì rebase phải `push --force`). Mục "📥 Đầu vào đã chốt" của index D06 → D08, D10 → D12, D14, D15, D17, D18 trỏ tới đúng phần cần đọc.
+**Khi D05 chưa merge vào `main`:** `git fetch` rồi tách nhánh design từ `origin/feature/minh/d05-S1-26` (hoặc đọc file bằng `git show origin/feature/minh/d05-S1-26:<path>`); D05 merge xong thì lấy `main` mới về nhánh (nhánh đã push thì merge, không rebase, vì rebase phải `push --force`). Mục "📥 Đầu vào đã chốt" của index D06 → D08, D10 → D12, D14, D15, D17, D18 trỏ tới đúng phần cần đọc.
 
 **Khi #4b xong:** chuyển PQ-48 sang Đã chốt, đổi rationale 06 `proposed` → `approved`, bỏ nhãn đề xuất ở các design đã dùng, cập nhật §1, dòng #4, #4b và status-tracking.
+
+### 6.5. Dùng D06 cho các việc sau
+
+**Nguồn giao thức Kafka:** [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d06-messaging-integration/01-messaging-integration-walkthrough|D06 Walkthrough]] và [[technical-documents/external-systems/01-pp-kafka-message-catalog|catalog JSON]]. D05 vẫn là nguồn chuẩn lưu trữ (§6.4). Khi sửa giao thức ảnh hưởng D05, đồng bộ hai walkthrough, hai rationale, state machine và sổ PQ cùng đợt. Contract CP/PMS đã ký hoặc được các bên xác nhận ưu tiên hơn mọi đề xuất nội bộ.
+
+| Phần | Trạng thái | Cách dùng |
+|---|---|---|
+| Bảy service, Kafka một broker chung CP, đường biên PMS Integration | ✅ D03; D05 `df89cdd` đã tích hợp vào D06 | Dùng làm topology. Booking failover cấp instance, broker RF1 |
+| `rs.*` | 📌 Bản contract PR #3 ở `5e71144`, gồm một DLT do PP đề xuất | Đối chiếu lại PR trước khi chốt hoặc gửi thay đổi |
+| `pp.*`, projection/offset, retry/DLT, schema và recovery | 📝 PQ-52 và PQ-54 | Dùng làm đầu vào thiết kế kèm nhãn đề xuất; ERD v03 theo #13 |
+| Quota/ACL và order CP bất định | ⏳ PQ-53 | D07 làm định lượng, D10/D14 giữ nhánh đối soát; gửi bản nháp qua PR #3 ở #7c |
+| `pms.*` và late commit | ⏳ PQ-32/33/41/42/55 | D11/D14 theo đề xuất; D18/S1-16 chốt ngoài squad, dùng mock nếu partner trễ |
+
+| Design | Đọc | Việc nối tiếp |
+|---|---|---|
+| D07 → D08 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d06-messaging-integration/01-messaging-integration-walkthrough#8. ACL và phân vùng tin cậy\|D06 §8]] · [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d06-messaging-integration/01-messaging-integration-walkthrough#3. Topic và group PP\|§3]] | D07 định lượng quota và ACL; D08 vẽ container dùng kết quả D07 và group D06, theo C4 rules |
+| D10/D11 → D14 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d06-messaging-integration/01-messaging-integration-walkthrough#4. Request/response, thời gian và idempotency\|D06 §4]] · [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d06-messaging-integration/01-messaging-integration-walkthrough#7. PMS — giao thức phía PP đề xuất\|§7]] | Booking idempotency/failover, PMS quote/create/cancel, sequence ack/offset và late commit |
+| D15 → D17 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d06-messaging-integration/01-messaging-integration-walkthrough#5. Consumer, lỗi, DLT và broker outage\|D06 §5]] · [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d06-messaging-integration/01-messaging-integration-walkthrough#6. Phục hồi bản sao và thứ tự publish\|§6]] | D15 chuyển thành runbook và đo GĐ2; D17 dùng bằng chứng và trade-off |
+| D18/S1-16 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d06-messaging-integration/01-messaging-integration-walkthrough#7. PMS — giao thức phía PP đề xuất\|D06 §7]] | Chốt schemas bên ngoài, ngân sách deadline, đối soát và mock với các bên |
+| ERD v03 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/00-index\|PQ-54]] | Gộp review với PQ-38/PQ-46 |
+
+**Khi #4d và #7c có kết quả:** ghi nguồn chốt vào sổ PQ, cập nhật rationale/catalog và các design đã dùng rồi đổi trạng thái ở §1, §6.3 và status-tracking. Handoff [[sandbox/handoffs/handoffs-milestone-1/ho-m1-05-d06-messaging-integration/00-index\|HO-M1-05]] giữ bản nháp câu hỏi cho CP và thứ tự downstream.
 
 Xong một dòng: cập nhật sổ PQ và status-tracking trước, rồi đổi trạng thái ở bảng §6.3. Dòng mới thêm vào đúng vị trí phụ thuộc; chèn giữa thì dùng hậu tố `b`, `c` để không đổi số các dòng khác.
 

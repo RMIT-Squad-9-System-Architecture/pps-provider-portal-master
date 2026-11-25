@@ -8,7 +8,7 @@ created: 2026-11-24
 # 🟦 Team PP (việc chờ xác nhận)
 
 > [!abstract] Tóm tắt
-> Những gì team PP tự xử lý. Ngày 2026-11-25 Tran Dinh Hai rà từng câu (S1-32): 12 mục (gồm PQ-43) chuyển sang [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/04-closed-history|Đã chốt]], còn **4 việc** chờ người khác xác nhận hoặc gửi đi. D05 (2026-11-25) thêm **4 mục** PQ-46, 48, 49, 50, trong đó chỉ PQ-50 là câu hỏi mở.
+> Team PP còn **3 câu mở và 8 việc chờ**. D06 thêm PQ-52 cho giao thức nội bộ, PQ-54 cho bàn giao ERD và PQ-55 cho đối soát với PMS. Quyết định phỏng vấn Q0–Q5 nằm trong [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/04-closed-history|Đã chốt]].
 
 **Điều hướng:** ⬆ [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/00-index|Pending Questions]] · ← Prev [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/01-lecturer-questions|Hỏi thầy]] · Next → [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/03-cp-team|Team CP]]
 
@@ -24,6 +24,9 @@ created: 2026-11-24
 | PQ-48 | Team **duyệt giao thức** G1 → G11 của [[design-rationales/architecture-design-rationales/06-data-storage-strategy-rationale\|Rationale 06]] | Đang là đề xuất. Không duyệt điểm nào thì sửa D05 §5 → §8; bố trí 15 PostgreSQL không bị ảnh hưởng. Reviewer PR: Luong Chi Bach | Cùng review S1-26 |
 | PQ-49 | Viết SDD phần lưu trữ ở `technical-documents/sdd/` | Hoãn theo Q6 (ngoại lệ AGENTS §4.2), làm sau khi PQ-48 xong. Owner `[CẦN ĐIỀN]` | Trước 01/12 |
 | PQ-50 | Backup lưu **ở đâu**, **bao lâu một lần**; tên biến connection string, port, credential của 15 PostgreSQL, 4 Redis, Elasticsearch trong DevOps registry; **`lc_ctype`** nào để `pg_trgm` sinh được trigram chữ Thái | Đề xuất: bucket R2 **private riêng** (không dùng 2 bucket ảnh public-read), `pg_dump` mỗi ngày + snapshot trước demo; encoding `UTF8`, `lc_ctype` kiểm bằng `show_trgm` ở GĐ2 (D05 §7.2); tên datasource và port như [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d05-data-storage-strategy/01-data-storage-strategy-walkthrough#2. Kiểm kê kho dữ liệu\|D05 §2]]. Chốt ở D15 và GĐ2 | Trước GĐ3 |
+| PQ-52 | Team PP duyệt các đề xuất giao thức nội bộ D06 và quyền phục hồi dữ liệu | Xem §3. Kết hợp rà giao thức lưu trữ D05 ở PQ-48 và kế hoạch backup D15 ở PQ-50 | Review D06 / D15 |
+| PQ-54 | Chuyển các đề xuất mô hình dữ liệu D06 cho Bách rà | Xem §4. Gộp với PQ-38 và PQ-46 trong lần cập nhật ERD v03 sau review | Trước khi sinh ERD v03 |
+| PQ-55 | D18/S1-16 đưa giao thức đối soát booking commit muộn ra bàn với CP và Squad 10 | Xem §5. Dùng lại PQ-32/33/41/42 cho kênh, dữ liệu, thanh toán và phối hợp PMS | D18 / S1-16 |
 
 ## 2. Owner đề xuất (PQ-16, chờ xác nhận)
 
@@ -38,9 +41,32 @@ created: 2026-11-24
 
 Owner giữ thiết kế nhất quán và trả lời phỏng vấn; người phụ để không ai là điểm lỗi đơn. M2 chia lại khi ước lượng khối lượng (S2-32).
 
-Nguyên tắc PMS (2026-11-24): PP + CP tự chốt, không chờ squad đối tác; đối tác trễ thì dùng mock (Forum D02).
+PP và CP thống nhất phương án trước khi trao đổi với Squad 10. Dùng mock nếu đối tác trễ (Forum D02).
+
+## 3. PQ-52 - Giao thức nội bộ và phục hồi D06
+
+- Duyệt envelope và version, key và payload trạng thái đầy đủ của từng topic compact, đặc biệt inventory theo `roomId` với trạng thái theo đêm và `activeBookingCount`. Đo kích thước với booking horizon và cấu hình giới hạn message. Duyệt partition/RF/retention, group request theo service và group projection theo shard. D07 và GĐ2 đo quota, dung lượng và retention.
+- Duyệt pending request bền vững, transaction claim business key và hash payload, lưu kết quả terminal, bọc lại kết quả theo correlation hiện tại, ngân sách chờ theo chặng và resend. Phần semantics chung với CP đi theo PQ-53. Chốt cách giữ thứ tự theo key và ack cho outbox relay/DLT, pause shard theo partition và tiếp tục poll, chạy lại lỗi hạ tầng, chuyển DLT và `parked_event`.
+- D15 xác nhận ai được dừng ghi, fence writer/relay cũ, đối soát hiệu ứng ngoài RPO và cắt chuyển. Dựng lại projection rỗng hoặc chứng minh đủ tập key nếu nguồn và log còn lành. Nếu nguồn rollback hoặc broker mất log, dùng topic generation mới được cấp ngoài miền backup hoặc cô lập bằng ACL, dựng staging (gồm Redis/Elasticsearch liên quan), kiểm key/count/version đến watermark và xử lý key mồ côi trước khi cắt chuyển. Chốt quyền phát lại DLT, đường quay lại và kiểm thử crash quanh cutover.
+
+Đưa vào cùng lượt review giới hạn ba lần xử lý bền theo group/topic/partition/offset, quarantine cục bộ cho topic partner chưa có grant DLT, và thứ tự outbox của các outcome Booking qua failover.
+
+## 4. PQ-54 - Đề xuất cho vòng review ERD v03
+
+- Theo owner từng service, rà cấu trúc pending/correlation của requester (Rating, Event Notification, PMS Integration), deadline và trạng thái phục hồi sau restart. Rà `request_response` của responder theo operation/nguồn với business key duy nhất, hash payload chuẩn hóa, outcome terminal và dữ liệu để trả lại theo correlation của lần gửi hiện tại. Chi tiết tên bảng và cột chờ Bách và team duyệt.
+- Rà version theo key của snapshot tại owner, đặc biệt version Booking tăng theo phòng cho inventory và version Account tiếp tục tăng khi đổi shard. Ghi cách projection lưu/so sánh version đã nhận và cách dọn projection cũ khi rebuild. Vị trí cấp generation, phạm vi fence và metadata cắt chuyển thuộc D15 cùng PQ-52.
+- Gộp phạm vi đã duyệt vào lần sinh ERD v03 ở PQ-38 và PQ-46, giữ ranh giới database-per-service và quy ước tham chiếu đã thống nhất theo Forum D01.
+
+Rà thêm mốc publisher/outbox per-key, version marker cho key rời shard, counter poison record, quarantine và tham chiếu đối soát late response. Kiểm tác động của PMS quote lưu số khách và khả năng một số trường khách chỉ bắt buộc ở luồng CP theo payload chốt tại S1-16.
+
+## 5. PQ-55 - Đối soát kết quả commit muộn với PMS
+
+Khi create đã commit gần deadline nhưng PMS hết resend hoặc restart trước khi nhận phản hồi, D18/S1-16 cần CP và Squad 10 xác nhận trạng thái hiển thị khi chưa biết kết quả, định danh và đường tra cứu hoặc đối soát outcome, quy tắc nhận response muộn, cùng bên chịu trách nhiệm hủy/nhả giữ chỗ và xử lý thanh toán. Chốt tuổi attempt, dung sai lệch đồng hồ và phần deadline truyền tiếp nếu hợp đồng đối tác hỗ trợ. Giữ mở khi chưa có đồng thuận.
+
+Tái dùng PQ-32 cho tên topic, correlation và lịch resend; PQ-33 cho cấu trúc/trường dữ liệu và rating; PQ-41 cho chiều thu tiền của CP; PQ-42 cho kênh gửi đề xuất. Ba cặp request/response nội bộ đã chốt ở D06 Q2, còn semantics bên ngoài do D18/S1-16 thống nhất.
 
 ## 🔗 Liên kết kiến thức
+- [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d06-messaging-integration/01-messaging-integration-walkthrough|D06 Messaging & Integration]]
 - [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d01-requirements-traceability/03-traceability-matrix#5. Lỗ hổng độ phủ và việc đề xuất|D01 - Lỗ hổng G01 → G11]]
 - [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d18-pms-shared-design/00-index|D18 PMS Shared Design]]
 - [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d05-data-storage-strategy/00-index|D05 Data Storage Strategy]]
