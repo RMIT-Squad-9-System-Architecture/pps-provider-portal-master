@@ -118,8 +118,8 @@ Trạng thái suy ra từ cột: `ACTIVE` (chưa thu hồi, chưa hết hạn, c
 |---|---|---|---|---|---|---|
 | T1 | `[*]` | Login local/SSO thành công | - | `ACTIVE` | Tạo token, `family_id` mới; phát JWE access ngắn hạn | - |
 | T2 | `ACTIVE` | `POST /auth/refresh` | Hash khớp, chưa hết hạn | `ROTATED` | Tạo token mới cùng `family_id`; `replaced_by_id` trỏ token mới (quan hệ tự tham chiếu trên ERD) | - |
-| T3 | `ACTIVE` | Logout / đóng tài khoản | - | `REVOKED` | `revoked_at = now`; ghi `revoked:{jti}` của access token vào Token Revocation Store (Redis riêng, PP-LOGIN-M04) | - |
-| T4 | `ROTATED` | Có người dùng lại token đã thay | - | `REVOKED` (cả family) | Thu hồi mọi token cùng `family_id` (phát hiện token bị đánh cắp) | - |
+| T3 | `ACTIVE` | Logout / đóng tài khoản | - | `REVOKED` | `revoked_at = now`; ghi `revoked:{jti}` của access token vào Token Revocation Store (Redis riêng, PP-LOGIN-M04); đề xuất D07 (PQ-61) ghi thêm `revoked:sid:{familyId}` ([[technical-documents/sdd/01-edge-security-resilience#7. Redis, Elasticsearch\|SDD §7]]) | - |
+| T4 | `ROTATED` | Có người dùng lại token đã thay | Đề xuất D07 (PQ-61): token kế tiếp phát **quá 10 s**; trong 10 s trả `409 REFRESH_IN_PROGRESS`, không đổi trạng thái | `REVOKED` (cả family) | Thu hồi mọi token cùng `family_id` (phát hiện token bị đánh cắp) | - |
 | T5 | `ACTIVE` | Quá `expires_at` | - | `EXPIRED` | Không cần ghi; job dọn dẹp xóa sau 30 ngày | - |
 
 ## SM-04 Shard migration
