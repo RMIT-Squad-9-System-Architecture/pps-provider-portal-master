@@ -7,7 +7,7 @@ aliases: [PLAN-M1-02 D05, Data Storage Strategy]
 # D05 - Data Storage Strategy - Mục lục
 
 > [!abstract] Phạm vi
-> Chọn DB engine mỗi service, cách shard Primary Resource, full-text search trên shard và Redis cache kèm invalidation. Trạng thái: 🟡 walkthrough và rationale đã viết, chờ review (PQ-48); SDD làm sau (PQ-49).
+> Chọn DB engine mỗi service, cách shard Primary Resource, full-text search trên shard và Redis cache kèm invalidation. Trạng thái: 🟡 walkthrough và rationale đã ở `main` (PR #84), phần CPU và ngưỡng ở PR #85, chờ duyệt (PQ-48, PQ-62); SDD làm sau (PQ-49).
 >
 > **Requirement:** BE-U03, BE-M07, BE-M08, PP-SEARCH-*, PP-BOOK-* · **Đầu ra cuối:** `technical-documents/sdd/`, rationale
 
@@ -19,7 +19,7 @@ Hình Excalidraw D03 và ERD v0.2 chưa vẽ lại theo D05; chỗ khác thì D0
 
 | # | Note | Nội dung |
 |---|---|---|
-| 01 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d05-data-storage-strategy/01-data-storage-strategy-walkthrough\|Data Storage Strategy Walkthrough]] | 15 PostgreSQL, 4 Redis, Elasticsearch; shard và định tuyến; ghi qua nhiều instance; tìm kiếm `ALL` / `ANY`, tên chữ Latin và Thái; cache theo phiên bản; sẵn sàng; độ phủ. Bố trí đã chốt, giao thức là đề xuất (PQ-48) |
+| 01 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d05-data-storage-strategy/01-data-storage-strategy-walkthrough\|Data Storage Strategy Walkthrough]] | 15 PostgreSQL, 4 Redis, Elasticsearch; shard và định tuyến; ghi qua nhiều instance; tìm kiếm `ALL` / `ANY`, tên chữ Latin và Thái; cache theo phiên bản; sẵn sàng; độ phủ. Ngân sách RAM, CPU Máy 6 (§3) và ngưỡng chuyển ES → B1 (§7.8, §9.5). Bố trí đã chốt, giao thức là đề xuất (PQ-48), CPU và ngưỡng là đề xuất (PQ-62) |
 
 ## 📥 Đầu vào đã chốt
 

@@ -19,7 +19,7 @@ aliases: [PPS Project Rules, PPS Agent Instructions]
 | DevOps variable registry | Chưa khai báo biến triển khai; cập nhật tại `technical-documents/devops/` trước khi cấu hình deploy |
 | Cấp độ mục tiêu | **Ultimo** cho mọi mảng (người dùng quyết định 2026-11-21) — xem §3b và [[design-rationales/architecture-design-rationales/01-ultimo-target-tier-rationale\|rationale]] |
 | Thứ tự làm việc | Tuyến tính theo §6; trạng thái từng câu ở [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/00-index\|Pending Questions]] |
-| Lưu trữ dữ liệu (D05) | 🟡 Nội dung xong 2026-11-25. Đã mở PR [S1-26 - D05 Data Storage Strategy và D06 Messaging & Integration #84](https://github.com/8Knights-Squad-System-Architecture/pps-provider-portal-master/pull/84) từ `feature/minh/d05-S1-26` vào `main`, gộp cả D05 và D06; nội dung tới `1ce58da` vào `main` ngày 2026-11-26, các đề xuất còn chờ duyệt. Bố trí đã chốt, tên nhận chữ Latin và Thái (PQ-51), giảng viên xác nhận dùng Elasticsearch cho FTS ([[assignment-requirements/clarifications/02-2026-11-25-elasticsearch-fts\|CL-02]], PQ-56). Giao thức G1 → G11 chờ PQ-48. Cách dùng cho design sau: §6.4 |
+| Lưu trữ dữ liệu (D05) | 🟡 Nội dung xong 2026-11-25. Đã mở PR [S1-26 - D05 Data Storage Strategy và D06 Messaging & Integration #84](https://github.com/8Knights-Squad-System-Architecture/pps-provider-portal-master/pull/84) từ `feature/minh/d05-S1-26` vào `main`, gộp cả D05 và D06; nội dung tới `1ce58da` vào `main` ngày 2026-11-26, các đề xuất còn chờ duyệt. Bố trí đã chốt, tên nhận chữ Latin và Thái (PQ-51), giảng viên xác nhận dùng Elasticsearch cho FTS ([[assignment-requirements/clarifications/02-2026-11-25-elasticsearch-fts\|CL-02]], PQ-56). Giao thức G1 → G11 chờ PQ-48; ngân sách CPU Máy 6 và ngưỡng ES → B1 (G12) ở [PR #85](https://github.com/8Knights-Squad-System-Architecture/pps-provider-portal-master/pull/85), chờ PQ-62. Cách dùng cho design sau: §6.4 |
 | Messaging & Integration (D06) | 🟡 Có nội dung trong [PR #84](https://github.com/8Knights-Squad-System-Architecture/pps-provider-portal-master/pull/84) gộp D05 và D06, vào `main` ngày 2026-11-26. Plan đã được người dùng duyệt; giao thức chờ PQ-52, partner chờ PQ-53/55, ERD chờ PQ-54. Xem §6.5 và [[sandbox/handoffs/handoffs-milestone-1/ho-m1-05-d06-messaging-integration/00-index\|HO-M1-05]] |
 | Edge, Security & Resilience (D07) | 🟡 Có nội dung trên `main` từ 2026-11-26 ([PR #83](https://github.com/8Knights-Squad-System-Architecture/pps-provider-portal-master/pull/83)); E1 (fail-closed), E2 (nơi giữ token) chốt 2026-11-25; E3 → E13 chờ PQ-61, quota chờ PQ-53. Cách dùng cho design sau: §6.7 |
 | Frontend Architecture (D09) | 🟡 Có nội dung và frontend container v1 trên `main` từ 2026-11-26 ([PR #83](https://github.com/8Knights-Squad-System-Architecture/pps-provider-portal-master/pull/83)); F1 → F10 chờ PQ-58; nơi giữ token theo D07 E2 (chốt). Cách dùng cho design sau: §6.8 |
@@ -156,6 +156,7 @@ Mọi thư mục dùng để chứa tài liệu Markdown phải có `00-index.md
 | Phương án | ✅ **A — thuần GCP, 3 tài khoản Free Trial** (chốt 2026-11-25, PQ-104; [[design-rationales/architecture-design-rationales/05-deployment-hosting-rationale\|Rationale Hosting]]). B (AWS + GCP), laptop, Oracle **không chọn**, chỉ là hồ sơ; cách lùi khi mất tài khoản chờ PQ-116. CP xác nhận chờ PQ-111 |
 | Phân bổ máy | ✅ **Mọi DB của PP ở Máy 6**: 15 PostgreSQL + 4 Redis + 1 Elasticsearch, không standby (PQ-44, PQ-119 (d), chốt 2026-11-25, Tran Dinh Hai xác nhận trực tiếp; [[design-rationales/architecture-design-rationales/04-physical-shard-and-booking-standby-rationale\|Rationale 04]]). 10 VM, region asia-southeast1. Mỗi team: Máy 1, 2 (backend, e2-standard-2), Máy 3 (frontend, e2-small), Máy 6 (DB/cache, e2-standard-2); chung squad: Máy 4 (Kafka + Gateway + Discovery, e2-standard-2), Máy 5 (PMS, e2-medium) |
 | Tài khoản và mạng | A = CP (8 vCPU, 10.10.0.0/24) · B = PP (8 vCPU, 10.20.0.0/24) · C = chung Máy 4, 5 (4 vCPU, 10.30.0.0/24). VPC custom mode, peering A-C và B-C (A-B chỉ khi làm k3s), dùng IP nội bộ; internet chỉ vào FE 80/443 và Gateway 443. Trial không xin tăng quota được: 4 vCPU dư ở C là chỗ dư duy nhất (DR-19) |
+| CPU Máy 6 | 📝 **Ước tính, chưa đo** (PQ-62): 18% của 2 vCPU ở demo, 50% ở trần contract, mức cao 111%. Máy 6 không nâng tại chỗ được (tài khoản B hết 8 vCPU); thiếu thì chuyển Elasticsearch sang C, phải hỏi người dùng. Chi tiết: [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d05-data-storage-strategy/01-data-storage-strategy-walkthrough#3.2. CPU\|D05 §3.2]] và mục CPU ở §6.4 |
 | Chi phí và lịch | Đăng ký khoảng 05/12 (credit $300, 90 ngày); tới 05/01 chỉ bật khi làm việc, từ 06/01 chạy 24/7 tới hết phỏng vấn; cảnh báo $150 / $240 / $300 |
 | Service PP | 7 service / 10 instance theo D03; Account, Booking trên cả Máy 1 và 2 (đã chốt); plan **đề xuất** thêm Search (DR-01, PQ-117) |
 | Compose và k3s | Docker Compose trước; k3s (DEP-U06) chỉ ở GĐ6 khi Compose đã ổn, không kịp thì bỏ (nguyên tắc đã chốt; điều kiện go/no-go chờ PQ-109) |
@@ -169,7 +170,7 @@ Mọi thư mục dùng để chứa tài liệu Markdown phải có `00-index.md
 5. **Không tự tạo, xóa, nâng cấp tài nguyên cloud, mua domain hay mở port** khi người dùng chưa đồng ý; việc chốt phương án A **không** thay cho sự đồng ý này. Không nâng tài khoản trial lên trả phí. Ba tài khoản do **ba người khác nhau** tự đăng ký bằng danh tính và thẻ của mình, đủ điều kiện Free Trial (DR-23).
 6. Trước GĐ3: khai báo biến vào DevOps registry (§4.4). Không đặt secret trong repository; repo phải public trong 24 giờ trước hạn nộp (TW-E02) nên cả lịch sử Git cũng phải sạch.
 7. Sơ đồ deploy chính thức vẽ ở D15 bằng Excalidraw (§3a); Mermaid trong PLAN-M2-01 chỉ để lập kế hoạch.
-8. Mọi ước tính RAM, chi phí, ngày trong plan là **đề xuất** tới khi đo hoặc được xác nhận.
+8. Mọi ước tính RAM, CPU, chi phí, ngày trong plan là **đề xuất** tới khi đo hoặc được xác nhận.
 9. Không cấu hình theo phương án B. Muốn đổi phương án: hỏi người dùng, sửa rationale, mở PQ mới (mã kế tiếp ghi ở index `09-pending-questions/`).
 
 ## 4. Quy trình cập nhật và lưu vết
@@ -223,10 +224,12 @@ Hạn lấy từ [[meeting-minutes/sprint-1-22-11-2026/02-2026-11-24-daily-stand
 | 1 | Chốt sổ PQ của PP (S1-32) | Hải | 25/11 09:00 | - | ✅ Chốt 09:00; sau D05 (PQ-46 → PQ-51, PQ-51 đã đóng) xem sổ PQ để lấy số đếm hiện hành, gồm PQ-52–55 của D06 |
 | 2 | Nhắc giảng viên về Forum D03, D04 (S1-32) | Hải | 25/11 09:00 | - | ⚪ [[sandbox/handoffs/handoffs-milestone-1/ho-m1-01-api-contract-pp-side/02-outgoing-messages-2026-11-25\|Tin soạn sẵn §4]] |
 | 3 | Xác nhận PQ-16, PQ-30, PQ-38 (phần kiểm mạng Máy 1 - Máy 2 hết cần từ PQ-44) | Bách, Minh | 25/11 | #1 | ⏳ |
-| 4 | D05 (S1-26) | Minh | 25/11 21:00 | D03, D04, PQ-22, 27, 43 | 🟡 Nội dung xong, ở `main` từ 2026-11-26; PQ-51 (tên chữ Thái) sửa thêm 25/11; chờ #4b ([[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d05-data-storage-strategy/01-data-storage-strategy-walkthrough\|Walkthrough]]) |
+| 4 | D05 (S1-26) | Minh | 25/11 21:00 | D03, D04, PQ-22, 27, 43 | 🟡 Nội dung xong, ở `main` từ 2026-11-26; PQ-51 (tên chữ Thái) sửa thêm 25/11; CPU và ngưỡng ES → B1 thêm 26/11 (#4e); chờ #4b, #4e ([[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d05-data-storage-strategy/01-data-storage-strategy-walkthrough\|Walkthrough]]) |
 | 4b | Review PR gộp D05 và D06, duyệt giao thức G1 → G11 (PQ-48), báo Bách phạm vi ERD v03 (PQ-46) | Minh mở PR, Bách review, cả team duyệt | [CẦN ĐIỀN] | #4, #4c | 🟡 Đã mở [PR #84](https://github.com/8Knights-Squad-System-Architecture/pps-provider-portal-master/pull/84) vào `main`, kèm bảng "Thay đổi truy vết" của D05 §10. Nội dung vào `main` ngày 2026-11-26; các đề xuất còn chờ duyệt. Phần review D06 ở #4d |
 | 4c | D06 (S1-26) | Minh | 25/11 21:00 | D03, #4 (D05 §6), PQ-32 | 🟡 Có nội dung [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d06-messaging-integration/01-messaging-integration-walkthrough\|Walkthrough]], rationale 03 và catalog JSON; đã gộp với D05 trong [PR #84](https://github.com/8Knights-Squad-System-Architecture/pps-provider-portal-master/pull/84), xem #4d |
 | 4d | Review D06: giao thức và recovery (PQ-52), chuyển ERD cho vòng review (PQ-54), thông tin partner theo #7c/PQ-55 | [CẦN ĐIỀN] | [CẦN ĐIỀN] | #4c | ⏳ [[sandbox/handoffs/handoffs-milestone-1/ho-m1-05-d06-messaging-integration/00-index\|HO-M1-05]]; đầu vào có thể dùng kèm nhãn §6.5 |
+| 4e | Review PR #85: duyệt ngân sách CPU Máy 6, ngưỡng ES → B1 (G12), ngưỡng vận hành (PQ-62); chốt số ngưỡng, người gỡ cờ `MANUAL`, nơi đặt Prometheus / Grafana, bảng `search_engine_flag` (gộp PQ-46) | Minh mở PR; Bách review (chờ xác nhận); cả team duyệt | [CẦN ĐIỀN] | #4 | 🟡 Đã mở [PR #85](https://github.com/8Knights-Squad-System-Architecture/pps-provider-portal-master/pull/85) từ `feature/minh/d05-S1-26`. Đáp ứng góp ý CPU và ngưỡng của Bách ở PR #84; design sau dùng kèm nhãn §6.4 |
+| 4f | Rà D07 theo [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d05-data-storage-strategy/01-data-storage-strategy-walkthrough#3.2. CPU\|D05 §3.2]]: quota byte Kafka không chặn được 50 search/s, cần trần worker và bulkhead | Hải (chờ xác nhận) | [CẦN ĐIỀN] | #4e, #5b | ⚪ |
 | 5 | D07, D09, D12, D13 (S1-29) | Hải | 25/11 21:00 | D03; D07 thêm #4 (D05 §8, §9) và #4c (D06 §8); D12 thêm #4 (D05 §7.1), xem bảng dưới | 🟡 D07 có nội dung ([[sandbox/handoffs/handoffs-milestone-1/ho-m1-06-s1-29-edge-frontend-design/00-index\|HO-M1-06]]), chờ review PQ-61; D09 có nội dung và sơ đồ v1 ([[sandbox/handoffs/handoffs-milestone-1/ho-m1-06-s1-29-edge-frontend-design/02-d09-frontend-container-handoff\|D09 Handoff]]), chờ review PQ-58; D12, D13 có nội dung ([[sandbox/handoffs/handoffs-milestone-1/ho-m1-06-s1-29-edge-frontend-design/03-d12-d13-frontend-components-handoff\|D12, D13 Handoff]]), chờ review PQ-59 |
 | 5b | Review D07: duyệt E3 → E10, E12, E13 (PQ-61); xác nhận prompt theo DoD #78 | Bách review; cả team duyệt | [CẦN ĐIỀN] | #5 (D07), #4b | 🟡 Bách review lần 1 (2026-11-25), đã sửa theo góp ý, nội dung vào `main` ngày 2026-11-26, chờ duyệt. [[sandbox/handoffs/handoffs-milestone-1/ho-m1-06-s1-29-edge-frontend-design/00-index\|HO-M1-06]]; design sau dùng kèm nhãn §6.7 |
 | 5c | Review D09: duyệt F1 → F10 và frontend container v1 (PQ-58); dùng luôn cho S1-21 (#25, hạn 28/11) | Bách review; cả team duyệt | [CẦN ĐIỀN] | #5 (D09) | ⏳ [[sandbox/handoffs/handoffs-milestone-1/ho-m1-06-s1-29-edge-frontend-design/02-d09-frontend-container-handoff\|D09 Handoff]]; design sau dùng kèm nhãn §6.8 |
@@ -238,16 +241,16 @@ Hạn lấy từ [[meeting-minutes/sprint-1-22-11-2026/02-2026-11-24-daily-stand
 | 7b | Gửi CP ba điểm của D05 qua PR #3 (PQ-47; điểm tên chữ Thái chỉ báo, không sửa schema) | [CẦN ĐIỀN] | 26/11, cùng #7 | #4 | ⚪ |
 | 7c | Gửi CP các câu D06 qua PR #3 (PQ-53, phần PMS chuyển S1-16/PQ-55) | [CẦN ĐIỀN] | [CẦN ĐIỀN] | #4c, #7 | ⚪ Bản nháp tại [[sandbox/handoffs/handoffs-milestone-1/ho-m1-05-d06-messaging-integration/00-index\|HO-M1-05]] |
 | 7d | Gửi CP phần D07 qua PR #3: số chia quota (PQ-53), mã `503` cho PP-API-01 (PQ-57); gửi cùng lượt với #7c | [CẦN ĐIỀN] | [CẦN ĐIỀN] | #5 (D07), #7 | ⚪ Bản nháp tại [[sandbox/handoffs/handoffs-milestone-1/ho-m1-06-s1-29-edge-frontend-design/01-d07-edge-security-resilience-handoff\|HO-M1-06 §3]] |
-| 8 | D15 (S1-30) | Hải | 26/11 21:00 | #4 (D05 §3, §12), #4c (D06 §5–6), #5 (D07 §4, §9, §12; D09 §11), #3; D08 xem bảng dưới; chốt PQ-50 (backup, biến devops, `lc_ctype`) | ⚪ |
-| 9 | D08, D10, D11, D14 (S1-27) | Minh | 26/11 22:00 | #4, #4c, #5 (D07, §6.7; D12 §5 cho D10); D11 xem bảng dưới | ⚪ |
+| 8 | D15 (S1-30) | Hải | 26/11 21:00 | #4 (D05 §3, §7.8, §9.5, §12), #4c (D06 §5–6), #5 (D07 §4, §9, §12; D09 §11), #3; D08 và #4e xem bảng dưới; chốt PQ-50 (backup, biến devops, `lc_ctype`) | ⚪ |
+| 9 | D08, D10, D11, D14 (S1-27) | Minh | 26/11 22:00 | #4 (D14 thêm D05 §7.8), #4c, #5 (D07, §6.7; D12 §5 cho D10); D11 và #4e xem bảng dưới | ⚪ |
 | 10 | Review data model S1-17 → S1-19, gồm PQ-43 và phần D05 thêm (PQ-46) | Bách, Minh, Hải | 27/11 22:00 | D04, #4 | ⚪ |
 | 11 | D18 (S1-31) | Hải | 27/11 21:00 | D04, #4 (D05 §12), #4c, #6 | ⚪ |
-| 12 | D17 (S1-28) | Minh | 27/11 22:00 | D05 §7, §9, §11; D06 rationale §3; D07 §9, §13 và rationale 07 §4, §5; D09 §12 và rationale FE 02 §4, §5; D12 §10, D13 §5, §10 và rationale FE 03 §4, §5; D14, D15; D16 bổ sung sau | ⚪ Trích [[assignment-requirements/clarifications/02-2026-11-25-elasticsearch-fts\|CL-02]] trong report. Chuẩn bị giải thích vai trò của chỉ mục Elasticsearch, PostgreSQL và B1 theo D05 §9.4 |
-| 13 | ERD v03 (PQ-38, gồm PQ-46) | Bách | Ngay sau #10 | #3, #4b, #10; rà PQ-54 (gồm index `refresh_token (revoked_at)` của D07) với PQ-38/46 | ⚪ |
+| 12 | D17 (S1-28) | Minh | 27/11 22:00 | D05 §3.2, §7, §9, §11; D06 rationale §3; D07 §9, §13 và rationale 07 §4, §5; D09 §12 và rationale FE 02 §4, §5; D12 §10, D13 §5, §10 và rationale FE 03 §4, §5; D14, D15; D16 bổ sung sau | ⚪ Trích [[assignment-requirements/clarifications/02-2026-11-25-elasticsearch-fts\|CL-02]] trong report. Chuẩn bị giải thích vai trò của chỉ mục Elasticsearch, PostgreSQL và B1 theo D05 §9.4 |
+| 13 | ERD v03 (PQ-38, gồm PQ-46) | Bách | Ngay sau #10 | #3, #4b, #4e (`search_engine_flag`), #10; rà PQ-54 (gồm index `refresh_token (revoked_at)` của D07) với PQ-38/46 | ⚪ |
 | 13b | SDD phần lưu trữ D05 (PQ-49) | [CẦN ĐIỀN] | Trước 01/12 | #4b | ⚪ |
 | 14 | S1-22 traceability | Minh | 28/11 | Ma trận D01 được cập nhật theo PR (PQ-30) | ⚪ |
 | 15 | D16 / S2-04 squad data model, đổi tên stub (PQ-40) | Bách + CP | 01/12 | #13, CP gửi tên bảng (28/11) | ⚪ |
-| 16 | Freeze sơ đồ · S2-14 kiểm traceability cuối | Cả team · Minh | 01/12 · 02/12 | #4b, #9, #11, #13b, #15 | ⚪ |
+| 16 | Freeze sơ đồ · S2-14 kiểm traceability cuối | Cả team · Minh | 01/12 · 02/12 | #4b, #4e, #9, #11, #13b, #15 | ⚪ |
 | 17 | Nộp M1 | Cả team | 04/12 18:00 | #16 | ⚪ |
 
 **Hạn lệch phụ thuộc, xử lý như sau:**
@@ -259,6 +262,7 @@ Hạn lấy từ [[meeting-minutes/sprint-1-22-11-2026/02-2026-11-24-daily-stand
 | D11 (26/11) | D18 | D18 hạn 27/11 | Dùng [[design-rationales/integration-design-rationales/02-pms-shared-design-rationale\|PMS Shared Design Rationale]], rà lại sau D18 |
 | D17 (27/11) | D16 | D16 hạn 01/12 | Viết theo D14, D15 trước, bổ sung ví dụ từ D16 sau |
 | D07, D12 (25/11), D08, D10, D11, D14, D15 (26/11), D18 (27/11) | D05 được duyệt (#4b) | Giao thức chưa duyệt | Dùng phần ✅ ở §6.4 như đã chốt; phần 📝 ghi nhãn **đề xuất D05 (PQ-48)**, rà lại khi #4b xong |
+| D14, D15 (26/11), D17 (27/11) | CPU và ngưỡng của D05 được duyệt (#4e) | PR #85 chưa duyệt, số chưa đo | Dùng kèm nhãn **đề xuất D05 (PQ-62)**, không ghi thành số chính thức; rà lại khi #4e xong, đo ở GĐ2 |
 | D09, D12, D13 (25/11), D08, D10, D11, D14, D15 (26/11), D17 (27/11) | D07 được duyệt (#5b) | E3 → E13 chưa duyệt | Dùng E1, E2 như đã chốt; phần khác ghi nhãn **đề xuất D07 (PQ-61)**, rà lại khi #5b xong |
 | D12, D13 (25/11), D14, D15 (26/11), D17 (27/11) | D09 được duyệt (#5c) | F1 → F10 chưa duyệt | Dùng tên container và quy tắc phụ thuộc của D09 kèm nhãn **đề xuất D09 (PQ-58)**, rà lại khi #5c xong |
 | D10, D14 (26/11), D17 (27/11), S2-08 (01/12) | D12, D13 được duyệt (#5d) | B1 → B7, H1 → H7 chưa duyệt | Dùng kèm nhãn **đề xuất D12 / D13 (PQ-59, PQ-60)**, rà lại khi #5d, #5e xong |
@@ -274,23 +278,52 @@ Hạn lấy từ [[meeting-minutes/sprint-1-22-11-2026/02-2026-11-24-daily-stand
 | Tên provider, branch, phòng bằng **chữ Latin hoặc chữ Thái**; `q` tiếng Thái tách từ bằng ICU4J trong Search Service | ✅ Chốt (Q3, PQ-51) | Dùng thẳng; bản "chỉ chữ Latin" hết hiệu lực. PQ-47 chỉ báo CP, không chờ. Luật ký tự chi tiết là G11 (📝) |
 | Giao thức ghi nhiều instance, outbox / inbox, SM-04, reconciler, cột và bảng mới, cách khớp tiếng Thái (G1 → G11) | 📝 Đề xuất (PQ-48) | Dùng kèm nhãn đề xuất; không vẽ vào ERD trước #13 |
 | Port, pool, timeout, RAM, chu kỳ backup | 📝 Ước tính (PQ-50) | Không ghi thành số chính thức; đo ở GĐ2 |
+| Ngân sách CPU Máy 6 (D05 §3.2), ngưỡng ES → B1 (G12, §7.8), ngưỡng vận hành (§9.5) | 📝 Đề xuất (PQ-62, PR #85) | Dùng kèm nhãn đề xuất; số đo và hiệu chỉnh ở GĐ2. `search_engine_flag` không vẽ vào ERD trước #13 |
 
 | Design | Đọc ở D05 | Phải làm |
 |---|---|---|
 | D06 | §6 | Consumer group theo shard, `parked_event`, DLT, event mang `country_code`, `source_version` |
-| D07 | §8, §9 | ACL Redis, Token Revocation Store lỗi, TLS Elasticsearch, `503` khi `account_global` chết, token mang `providerId` |
+| D07 | §3.2, §8, §9 | ACL Redis, Token Revocation Store lỗi, TLS Elasticsearch, `503` khi `account_global` chết, token mang `providerId` |
 | D08 | §2, §12 | **Vẽ chính thức** 15 PostgreSQL, 4 Redis, Elasticsearch bằng Excalidraw (D05 cố ý không vẽ); relay, indexer, applier, `SearchTermParser` (ICU4J) là component |
 | D10, D11 | §5.3, §5.4 | Repository theo shard, ghi directory trước, `request_response` |
 | D12 | §7.1 | Form tên kiểm bộ chữ Latin / Thái, gợi ý ghi cả tên Latin; S1-25 (branding) chọn font có chữ Thái |
-| D14 | §5, §7, §9 | Vẽ chính thức các sequence (Mermaid trong D05 chỉ là nháp) |
-| D15 | §3, §7.2, §9, §12 | Máy 6, giới hạn RAM / CPU, thứ tự khởi động, encoding `UTF8` và `lc_ctype`, backup (PQ-50) |
-| D17 | §9.3, §9.4, §11 | Trade-off và câu vấn đáp |
+| D14 | §5, §7, §9 | Vẽ chính thức các sequence, gồm ES chậm → B1 hẳn → quay lại (§7.8) (Mermaid trong D05 chỉ là nháp) |
+| D15 | §3, §7.2, §7.8, §9, §12 | Máy 6, giới hạn RAM / CPU (`cpus`, `cpu_shares`), ngưỡng cảnh báo, nơi đặt công cụ đo, thứ tự khởi động, encoding `UTF8` và `lc_ctype`, backup (PQ-50) |
+| D17 | §3.2, §7.8, §9.3, §9.4, §11 | Trade-off và câu vấn đáp |
 | D18 | §12 | Tên phòng publish lên PMS có thể là chữ Thái (UTF-8) |
-| ERD v03 | §12 | Cột và bảng mới (PQ-46) |
+| ERD v03 | §12 | Cột và bảng mới (PQ-46); `search_engine_flag` nếu PQ-62 duyệt |
+
+#### CPU Máy 6 và ngưỡng ES → B1 (đề xuất, PQ-62)
+
+Tóm tắt để tra nhanh. **Số gốc ở [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d05-data-storage-strategy/01-data-storage-strategy-walkthrough#3.2. CPU|D05 §3.2]], [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d05-data-storage-strategy/01-data-storage-strategy-walkthrough#7.8. Ngưỡng chuyển ES → B1|§7.8]], [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d05-data-storage-strategy/01-data-storage-strategy-walkthrough#9.5. Ngưỡng vận hành Máy 6|§9.5]]**; đổi số thì sửa D05 trước rồi mới sửa ở đây.
+
+> CPU Máy 6 (vCPU) = phần nền + Σ (số thao tác mỗi giây x ms CPU mỗi thao tác) / 1000
+
+| Hạng mục | Giá trị mức cơ sở (ước tính, chưa đo) |
+|---|---|
+| Phần nền | 0.30 vCPU |
+| ms CPU mỗi thao tác | Search `ALL` 6 · `ANY` qua ES 13 · `ANY` qua B1 14 · tạo booking 12 · đổi phòng 12 · event 9 · login 2.5 · request FE 2 |
+| Demo (5 search/s) | 0.35 / 2 vCPU (18%); mức cao 31% |
+| Trần contract (search 50, booking 10, event 5 mỗi giây; cache hit 0%) | 1.00 / 2 vCPU (50%); mức cao **111%** |
+| Trần contract, mọi `ANY` qua B1 | 1.03 / 2 vCPU (51%); mức cao 121% |
+| Search tối đa khi giữ CPU ≤ 70% | Khoảng 91/s (mức cao: 16/s) |
+| Ngưỡng CPU | Vàng 70%, đỏ 85%, mỗi mức trong 5 phút |
+| `cpu_shares` | Booking, Account, Redis 1024 · Search và DB còn lại 512 · Elasticsearch 256 |
+| ES → B1 tạm | ≥ 50% lỗi hoặc ≥ 50% chậm hơn 200 ms trong 20 lần gọi: 30 s |
+| ES → B1 hẳn | Breaker mở 3 lần trong 10 phút, hoặc ≥ 20% chậm suốt 5 phút, hoặc index trễ > 45 s |
+| Quay lại ES | ≥ 15 phút và 20 lần thử đạt; `SLOW` lần hai trong 60 phút thì người vận hành gỡ. Index trễ thì tự gỡ khi bắt kịp |
+
+1. **Không ghi 50 search/s là cam kết** trước khi đo ở GĐ2; report và D17 phải nêu cả mức cao.
+2. **Design nào thêm tải lên Máy 6** (container, job nền, chu kỳ quét, truy vấn hoặc consumer mới) thì tính phần thêm bằng công thức trên, ghi vào D05 §3.2 cùng đợt. Vượt 70% ở demo hoặc 85% ở trần contract thì báo người dùng, không tự bỏ bớt thành phần.
+3. **Không tăng pool để chữa chậm**: pool hiện cho tối đa khoảng 106 kết nối trên 2 vCPU. Giới hạn bằng bulkhead Search (3 mỗi shard mỗi instance, B1 ít hơn một chỗ).
+4. **Không nói ES giảm tải cho Máy 6**: ES cùng máy nên tổng CPU gần như không đổi.
+5. Thứ tự làm: #4e duyệt số và ngưỡng → #4f rà D07 → #8 D15 đưa vào deploy → #12 D17 → GĐ2 đo, thay số trong D05 §3.2 và hiệu chỉnh ngưỡng §7.8 ([[sandbox/planning/plan-milestone-2/plan-m2-01-deployment-research/02-roadmap|Roadmap GĐ2]]). CPU các máy khác chưa tính.
 
 **D05, D06 đã ở `main` từ 2026-11-26:** nhánh design mới tách từ `main`; nhánh đang mở thì lấy `main` mới về (nhánh đã push thì merge, không rebase, vì rebase phải `push --force`). Mục "📥 Đầu vào đã chốt" của index D06 → D08, D10 → D12, D14, D15, D17, D18 trỏ tới đúng phần cần đọc.
 
 **Khi #4b xong:** chuyển PQ-48 sang Đã chốt, đổi rationale 06 `proposed` → `approved`, bỏ nhãn đề xuất ở các design đã dùng, cập nhật §1, dòng #4, #4b và status-tracking.
+
+**Khi #4e xong:** chuyển PQ-62 (phần được duyệt) sang Đã chốt, ghi G12 đã duyệt ở rationale 06 §7, báo Bách thêm `search_engine_flag` vào PQ-46, bỏ nhãn đề xuất ở D14, D15, D17, cập nhật §1, dòng #4, #4e, mở #4f và status-tracking. Số đo GĐ2 theo PLAN-M2-01 Roadmap.
 
 ### 6.5. Dùng D06 cho các việc sau
 

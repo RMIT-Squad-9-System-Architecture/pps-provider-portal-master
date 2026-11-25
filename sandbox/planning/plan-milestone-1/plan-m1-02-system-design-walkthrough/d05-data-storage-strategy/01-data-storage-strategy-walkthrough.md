@@ -9,7 +9,7 @@ created: 2026-11-25
 # 🗄️ D05 - Walkthrough Data Storage Strategy
 
 > [!abstract] Tóm tắt
-> Provider Portal lưu dữ liệu ở **15 PostgreSQL, 4 Redis, 1 Elasticsearch** 🎁 trên Máy 6 (không hot standby) cùng 2 bucket ảnh R2; mỗi service có shard dùng ba instance `vn`, `th`, `global` và xác định thứ tự ghi, cách đối soát khi ghi qua hai nơi. Tìm kiếm `ALL` chạy trên PostgreSQL, `ANY` dùng Elasticsearch và lùi về PostgreSQL khi lỗi; tên nhận chữ Latin và chữ Thái; cache search vô hiệu hóa theo phiên bản từng city. Bố trí đã chốt 2026-11-25; **giao thức ở §5 → §8 là đề xuất** (PQ-48).
+> Provider Portal lưu dữ liệu ở **15 PostgreSQL, 4 Redis, 1 Elasticsearch** 🎁 trên Máy 6 (không hot standby) cùng 2 bucket ảnh R2, ước tính ~6.6 / 8 GB RAM và CPU 18% (demo) → 50% (trần contract, mức cao 111%); mỗi service có shard dùng ba instance `vn`, `th`, `global` và xác định thứ tự ghi, cách đối soát khi ghi qua hai nơi. Tìm kiếm `ALL` chạy trên PostgreSQL, `ANY` dùng Elasticsearch, lùi về PostgreSQL (B1) khi lỗi và **chuyển hẳn sang B1 khi chậm quá ngưỡng**; tên nhận chữ Latin và chữ Thái; cache search vô hiệu hóa theo phiên bản từng city. Bố trí đã chốt 2026-11-25; **giao thức ở §5 → §8 là đề xuất** (PQ-48), ngân sách CPU và các ngưỡng cũng vậy (PQ-62).
 
 **Điều hướng:** ⬆ [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d05-data-storage-strategy/00-index|D05 Index]] · ← Prev [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d04-service-data-model/04-sharding-strategy-explained|Sharding Explained]] · [[design-rationales/architecture-design-rationales/06-data-storage-strategy-rationale|Rationale 06]]
 
@@ -44,6 +44,7 @@ created: 2026-11-25
 | Q7 | `ANY` dùng **Elasticsearch 1 node**, lỗi thì dùng FTS PostgreSQL (B1) | Tran Nhat Minh | ✅ 2026-11-25 |
 | Q8 | Mọi DB, Redis, Elasticsearch ở **Máy 6** (phương án (d) của PLAN-M2-01 PQ-119) | như Q2 | ✅ 2026-11-25 (PQ-119) |
 | PQ-43 | `room_directory_replica` ở Booking global | Tran Dinh Hai | ✅ dùng nguyên tên này |
+| PQ-62 | Ngân sách CPU Máy 6 (§3.2), ngưỡng ES → B1 (§7.8), ngưỡng vận hành (§9.5) | Chờ team PP | 📝 Đề xuất 2026-11-26; số đo ở GĐ2 |
 | PQ-04 | BE-M07, BE-M08 còn bắt buộc ở Ultimo | Giả định, [[assignment-requirements/forum-qna/discussion-04/00-index\|Forum D04]] | ⏳ không chặn |
 
 Rationale: [[design-rationales/architecture-design-rationales/06-data-storage-strategy-rationale|06]] (Q1 → Q8 và giao thức) và [[design-rationales/architecture-design-rationales/04-physical-shard-and-booking-standby-rationale|04]] (PS1, PS2 đã sửa). Bản D03 và D04 chỗ nào khác note này thì note này thắng; hình Excalidraw D03 và ERD v0.2 **chưa** vẽ lại.
@@ -138,6 +139,8 @@ flowchart LR
 
 Sơ đồ này chỉ để lập kế hoạch; sơ đồ deploy chính thức vẽ ở D15 bằng Excalidraw.
 
+### 3.1. RAM và connection pool
+
 | Thành phần trên Máy 6 | Tính | Ước tính |
 |---|---|---|
 | PostgreSQL | 15 x 0.3 GB | 4.5 GB |
@@ -149,6 +152,92 @@ Sơ đồ này chỉ để lập kế hoạch; sơ đồ deploy chính thức v�
 Mọi con số là ước tính theo giả định của [[sandbox/planning/plan-milestone-2/plan-m2-01-deployment-research/04-service-placement-and-capacity|PLAN-M2-01 Capacity]], **phải đo ở GĐ2**. Mỗi container có giới hạn RAM và CPU; PostgreSQL `shared_buffers` 64 MB. Nếu đo vượt 7 GB: hạ `shared_buffers`, hạ pool, rồi mới tính tới đổi loại máy. Gộp instance là hạ mức, phải hỏi người dùng (AGENTS §3b.3).
 
 **Connection pool (đề xuất).** Mỗi service instance giữ một HikariCP **riêng cho từng datasource** để shard này treo không ăn hết kết nối của shard kia: shard 5 kết nối, `global` 3. Account, Search, Booking có 2 instance nên mỗi shard nhận tối đa 10 kết nối; `max_connections = 30` để còn chỗ cho relay, Flyway và `pg_dump`.
+
+### 3.2. CPU
+
+Phần này là **ước tính, đề xuất** (PQ-62); chưa đo số nào. e2-standard-2 có 2 vCPU dùng liên tục được (không phải loại shared-core), nhưng trên E2 hai vCPU là **hai luồng của một core** ([GCP vCPU](https://docs.cloud.google.com/docs/compute-area/vcpus)): cả hai cùng bận thì mỗi luồng chậm đi. Chi phí mỗi thao tác dưới đây hiểu là lúc cả hai luồng bận.
+
+> CPU Máy 6 (vCPU) = phần nền + Σ (số thao tác mỗi giây x ms CPU mỗi thao tác) / 1000
+
+**Phần nền**, có cả khi không có request:
+
+| Thành phần | Tính | vCPU |
+|---|---|---|
+| OS, Docker, log | giả định | 0.10 |
+| 15 PostgreSQL rỗi (checkpointer, WAL writer, autovacuum) | 15 x 0.005 | 0.075 |
+| Elasticsearch rỗi | giả định | 0.04 |
+| Healthcheck 20 container, 30 s một lần | 20 / 30 x 50 ms | 0.033 |
+| Agent đo (exporter) | giả định | 0.03 |
+| Relay outbox, mỗi instance 2 lần quét/s | 30 x 0.4 ms | 0.012 |
+| 4 Redis rỗi | 4 x 0.0025 | 0.01 |
+| **Tổng** (thấp x 0.7, cao x 1.6) | | **0.30** (0.21 → 0.48) |
+
+**Chi phí mỗi thao tác**, ms CPU trên Máy 6 (CPU của service ở Máy 1, 2 không tính). Giả định city có tối đa 500 phòng, lưu trú 2 - 3 đêm, `q` 4 term:
+
+| Thao tác | Thấp | Cơ sở | Cao | Gồm |
+|---|---|---|---|---|
+| Search `ALL` | 3 | 6 | 15 | Một truy vấn §7.2 |
+| Search `ANY` qua ES | 6 | 13 | 32 | ES 2 / 5 / 12 + PostgreSQL lọc, xếp hạng 4 / 8 / 20 |
+| Search `ANY` qua B1 | 6 | 14 | 40 | Một truy vấn §7.4, tăng theo số term |
+| Redis cho một search | 0.1 | 0.2 | 0.4 | Đọc phiên bản, đọc / ghi trang |
+| Tạo booking | 6 | 12 | 30 | TX-G, TX-S, relay ~5; projection ở Search, Catalogue, PMS ~7 |
+| Request FE provider | 1 | 2 | 5 | Đọc / ghi nhỏ |
+| Đổi phòng, giá | 6 | 12 | 30 | Projection hai shard, reindex, refresh ES |
+| Event của CP | 5 | 9 | 20 | Ghi `event_notification`, top 2 provider |
+| Đăng nhập | 1.5 | 2.5 | 6 | Băm mật khẩu chạy ở Máy 1, 2 |
+
+**Hai mức tải:**
+
+| | Search/s | Cache hit | `ANY` | Booking/s | FE/s | Đổi phòng/s | Event/s | Login/s |
+|---|---|---|---|---|---|---|---|---|
+| Demo (giả định) | 5 | 50% | 50% | 1 | 5 | 0.2 | 0.5 | 0.2 |
+| Trần contract (search 50, booking 10, event 5 mỗi giây; các cột khác giả định) | 50 | **0%** | 50% | 10 | 20 | 1 | 5 | 1 |
+
+Trần contract tính cache hit 0% vì 10 booking/s chia cho 12 city thì phiên bản mỗi city đổi khoảng 1.2 s một lần (§8.2), trang cache gần như không kịp dùng lại. Đây là tính dư: coi cả 50 request đều là PP-API-02 và cả 10 request booking đều là tạo mới.
+
+| Kịch bản (vCPU, % của 2 vCPU) | Thấp | Cơ sở | Cao |
+|---|---|---|---|
+| Demo, ES bình thường | 0.24 (12%) | **0.35 (18%)** | 0.61 (31%) |
+| Trần contract, ES bình thường | 0.55 (28%) | **1.00 (50%)** | 2.21 (111%) |
+| Trần contract, mọi `ANY` qua B1 | 0.55 (28%) | **1.03 (51%)** | 2.41 (121%) |
+| Trần contract, mọi `ANY` chờ ES hết giờ **rồi** mới B1 | 0.60 (30%) | **1.15 (58%)** | 2.71 (136%) |
+| Trần contract, 100% search là `ANY`, ES bình thường | 0.63 (31%) | **1.18 (59%)** | 2.64 (132%) |
+| Trần contract, 100% `ANY`, qua B1 | 0.63 (31%) | **1.23 (61%)** | 3.04 (152%) |
+| Trần contract, 100% `ANY`, hết giờ rồi B1 | 0.73 (36%) | **1.48 (74%)** | 3.64 (182%) |
+
+Mức cơ sở ở trần contract gồm: nền 0.30, `ALL` 0.15, `ANY` 0.325, booking 0.12, phần còn lại 0.11. Search chiếm gần nửa. Giá trị trên 100% nghĩa là tải không phục vụ kịp, request xếp hàng.
+
+**Đọc kết quả:**
+
+1. **Demo đủ** ở cả ba mức. **Trần contract đủ ở mức cơ sở, không đủ ở mức cao**, nên phải đo trước khi nhận 50 search/s. Giữ CPU dưới 70% khi các tải khác ở trần thì search tối đa khoảng **91/s** (cơ sở) hoặc **16/s** (cao).
+2. **ES gần như không giảm tổng CPU của Máy 6** vì nằm cùng máy: 13 ms so với 14 ms của B1 ở mức cơ sở, 32 so với 40 ms ở mức cao. Cái được là phần khớp chữ rời khỏi process PostgreSQL và chuyển được sang máy khác; chỉ khi chuyển thì Máy 6 mới nhẹ đi.
+3. **Chờ ES hết giờ rồi mới B1 là tốn nhất**: 19 ms, hơn B1 khoảng 36%. Vì vậy cần ngưỡng chuyển hẳn (§7.8) thay vì lần nào cũng thử ES.
+4. Chuyển sang B1 **không** cứu được máy đang nghẽn CPU nói chung, vì B1 không rẻ hơn ES. Lúc đó phải giới hạn số truy vấn (§7.8) và dừng việc nền (§9.5).
+5. Trần 50 / 10 / 5 của contract áp ở **Gateway (REST)**. Đường Kafka chỉ có quota byte (D02, D07 E6): 1 MiB/s với request khoảng 1 KB (giả định) là cỡ 1,000 request/s, nên thứ thật sự chặn là số worker và bulkhead của service. Cần rà D07 theo điểm này (AGENTS §6.3 #4f).
+
+**Vì sao chọn mốc 70% và 85%.** Coi hai vCPU là hàng đợi M/M/2 thì thời gian đáp ứng = thời gian phục vụ / (1 - ρ²), ρ là mức dùng CPU. Mô hình đơn giản hóa, chỉ để chọn mốc:
+
+| ρ | 30% | 50% | 60% | **70%** | **85%** | 95% |
+|---|---|---|---|---|---|---|
+| Chậm đi | x 1.1 | x 1.3 | x 1.6 | **x 2.0** | **x 3.6** | x 10.3 |
+
+**Giới hạn CPU từng container (đề xuất).** `cpus` là trần cứng để một container không chiếm cả máy; tổng các trần lớn hơn 2 nên trần **không** phải phần dành riêng. `cpu_shares` là trọng số, chỉ có tác dụng khi thiếu CPU ([Docker](https://docs.docker.com/engine/containers/resource_constraints/)), và quyết định **ai bị chậm trước**: ES, rồi Search và phần còn lại, cuối cùng mới tới Booking, Account.
+
+| Container trên Máy 6 | `cpus` | `cpu_shares` | Vì sao |
+|---|---|---|---|
+| `booking_*` (3), `account_*` (3) | 1.0 | 1024 | Giữ phòng, tiền và đăng nhập |
+| 4 Redis | 0.5 | 1024 | Rẻ; chậm thì mọi luồng chậm theo |
+| `search_*` (3) | 1.0 | 512 | Gánh B1 khi ES nghỉ; một nước không chiếm quá một vCPU |
+| `catalogue_*` (3), `rating`, `event_notification`, `pms_integration` | 1.0 | 512 | - |
+| Elasticsearch | 1.0 | 256 | Có đường lùi nên nhường trước. Đặt `node.processors: 1`, thread pool search còn 2 luồng ([ES thread pool](https://www.elastic.co/guide/en/elasticsearch/reference/8.19/modules-threadpool.html)) |
+
+**Giảm CPU mà không đổi thiết kế:** healthcheck 30 s thay vì 10 s (0.033 thay vì 0.10 vCPU); `max_parallel_workers_per_gather = 0` để một truy vấn không chiếm cả hai vCPU; `jit = off`; `autovacuum_max_workers = 1` mỗi instance; `pg_dump` chạy **lần lượt** ngoài giờ demo; ES tắt monitoring, ML.
+
+**Số kết nối khác số truy vấn cùng chạy.** Pool ở §3.1 cho tối đa khoảng 106 kết nối (Account, Search, Booking 26 mỗi service vì có 2 instance theo D03, nơi đặt Search chờ PQ-117; Catalogue 13; ba service còn lại 5 mỗi service, giả định) trên 2 vCPU. Vì vậy Search đặt bulkhead **3 truy vấn tìm kiếm cùng lúc mỗi shard mỗi instance** (`ALL` + `ANY`), B1 luôn ít hơn trần này một chỗ (§7.8).
+
+**Nếu đo thấy vượt 70% ở tải demo hoặc vượt 85% ở trần contract:** (1) các mục giảm CPU ở trên; (2) hạ bulkhead Search; (3) chuyển Elasticsearch sang máy khác. Tài khoản B đã dùng hết 8 vCPU nên **không nâng Máy 6 tại chỗ được**; chỗ dư duy nhất là 4 vCPU ở tài khoản C, tranh với việc nâng Máy 4 cho k3s ([[sandbox/planning/plan-milestone-2/plan-m2-01-deployment-research/07-source-review|DR-19]]). Bước (3) phải hỏi người dùng.
+
+**Đo ở GĐ2**, thay số giả định và giữ nguyên công thức: `docker stats` lúc rỗi 10 phút cho phần nền; chạy riêng từng loại thao tác ở tốc độ cố định 5 phút, lấy (CPU đo được - nền) / số thao tác mỗi giây; rồi chạy hỗn hợp ở hai mức tải với ba trường hợp ES bình thường, B1, ES bị làm chậm.
 
 ## 4. Shard key và định tuyến
 
@@ -378,12 +467,12 @@ sequenceDiagram
     participant P as search_vn / search_th
     S->>C: GET ver:VN-SGN, GET search:VN-SGN:ver:hash
     S->>S: Tách q thành term + đồng nghĩa (một bộ dùng chung)
-    S->>E: bool should, mỗi term một named query, filter city_code
-    alt Elasticsearch trả lời và số ứng viên trong ngưỡng
+    alt Không có cờ B1 (trong bộ nhớ), breaker cho gọi, ES trả lời đủ và số ứng viên trong ngưỡng
+        S->>E: bool should, mỗi term một named query, filter city_code
         E-->>S: room_id + matched_queries
         S->>S: bitmask mỗi phòng
         S->>P: hợp (phòng từ ES) và (phòng khớp ít nhất 1 bộ lọc), lọc còn phòng, bit_or theo provider
-    else Lỗi, quá 400 ms, breaker mở, hoặc vượt ngưỡng
+    else Có cờ B1 hoặc breaker mở (không gọi ES), hoặc lỗi, quá 400 ms, vượt ngưỡng
         S->>P: B1: cùng term, FTS PostgreSQL trong một truy vấn
     end
     P-->>S: trang kết quả
@@ -413,7 +502,7 @@ sequenceDiagram
 
 ### 7.4. B1 - FTS PostgreSQL khi Elasticsearch không dùng được
 
-Cùng danh sách term, cùng phép tính điểm: term Latin dùng `plainto_tsquery('simple', term)` khớp `room_search_doc.search_vector` **hoặc** `provider_search_doc.search_vector`; term Thái dùng `name_normalized LIKE '%' || term || '%'` trên cùng hai bảng (index `gin_trgm_ops` sẵn có). `search_vector` xây trên `fts_text`, **bỏ `description`** (sửa so với ERD v0.2). B1 và ES cho cùng điểm khi dữ liệu đã đồng bộ. Độ trễ gồm hàng đợi outbox, indexer và refresh (§7.6); đo ở GĐ2. Breaker (Resilience4j) mở sau khi ES lỗi liên tiếp, thử lại sau 30 s; bulkhead riêng để ES chậm không giữ hết thread.
+Cùng danh sách term, cùng phép tính điểm: term Latin dùng `plainto_tsquery('simple', term)` khớp `room_search_doc.search_vector` **hoặc** `provider_search_doc.search_vector`; term Thái dùng `name_normalized LIKE '%' || term || '%'` trên cùng hai bảng (index `gin_trgm_ops` sẵn có). `search_vector` xây trên `fts_text`, **bỏ `description`** (sửa so với ERD v0.2). B1 và ES cho cùng điểm khi dữ liệu đã đồng bộ. Độ trễ gồm hàng đợi outbox, indexer và refresh (§7.6); đo ở GĐ2. B1 chạy cho từng request, tạm thời (breaker Resilience4j mở) hoặc **hẳn**; ngưỡng, đường quay lại ES và giới hạn tải của B1 ở §7.8. Bulkhead riêng để ES chậm không giữ hết thread.
 
 ### 7.5. Phân trang
 
@@ -439,7 +528,64 @@ Cùng danh sách term, cùng phép tính điểm: term Latin dùng `plainto_tsqu
 | Top 2 provider của city sự kiện (PP-EVENT-S02) | PostgreSQL theo `cityCode`, còn phòng ngày sự kiện, rating → số review → tên. Không dùng ES |
 | PP-API-03, 04 | Theo `providerId`, các shard trong `provider_shard_directory`, một shard lỗi → `SEARCH_UNAVAILABLE` |
 | PP-API-05 | Theo `roomId`, một shard (§4.2) |
-| Timeout đề xuất (đo ở M2) | ES 400 ms · directory 500 ms · truy vấn shard 2 s · `lock_timeout` 3 s. Tổng < 7 s, trong 10 s chờ của contract |
+| Timeout đề xuất (đo ở M2) | ES 400 ms + chờ chỗ 50 ms · chờ chỗ B1 1 s · directory 500 ms · truy vấn shard 2 s · `lock_timeout` 3 s. Tổng < 7 s, trong 10 s chờ của contract |
+
+### 7.8. Ngưỡng chuyển ES → B1
+
+Mục này là **đề xuất** (G12, PQ-62). ES chết hẳn thì dễ nhận ra; **ES chậm** tốn hơn vì request nào cũng chờ rồi vẫn phải chạy B1 (§3.2). Vì vậy có ba mức. Mọi tín hiệu tự động do **Search Service tự đo**, không cần biết CPU của Máy 6. ES và B1 cho cùng điểm khi dữ liệu đã đồng bộ; index còn trễ mà đổi engine giữa hai trang thì có thể lặp hoặc sót provider (§7.5).
+
+```mermaid
+flowchart TB
+    E["Dùng ES<br/>breaker CLOSED"] -- "Mức 2: 50% lỗi<br/>hoặc 50% chậm hơn 200 ms" --> T["B1 tạm 30 s<br/>breaker OPEN"]
+    T -- "thử 5 request,<br/>dưới 3 lỗi hoặc chậm" --> E
+    T -- "Mức 3: mở 3 lần<br/>trong 10 phút" --> L["B1 hẳn<br/>cờ SLOW"]
+    E -- "Mức 3: 20% chậm<br/>suốt 5 phút" --> L
+    L -- "đủ 15 phút và<br/>20 lần thử đạt" --> E
+    L -- "lần chuyển thứ hai<br/>trong 60 phút" --> M["B1 khóa<br/>thêm cờ MANUAL"]
+    M -- "người vận hành gỡ" --> E
+    style E fill:#e9f7ef,stroke:#27ae60,color:#1a1a1a
+    style T fill:#fdebd0,stroke:#e67e22,color:#1a1a1a
+    style L fill:#fdedec,stroke:#c0392b,color:#1a1a1a
+    style M fill:#922B21,stroke:#641E16,color:#ffffff
+```
+
+| Mức | Khi nào | Làm gì | Phạm vi |
+|---|---|---|---|
+| **1. Từng request** | Lỗi kết nối, 4xx / 5xx, quá **400 ms**, `timed_out = true`, `_shards.failed > 0`, hết chỗ trong bulkhead ES, hoặc ứng viên > 2,000 | Request đó chạy B1 | Một request |
+| **2. Tạm** (breaker Resilience4j) | Trong 20 lần gọi gần nhất (tối thiểu 10): **≥ 50% lỗi** hoặc **≥ 50% chậm hơn 200 ms** | Breaker mở 30 s, `ANY` vào thẳng B1; sau đó cho 5 request thử, **từ 3 request** lỗi hoặc chậm thì mở lại | Một Search instance |
+| **3. Hẳn**, cờ `SLOW` | Breaker vào `OPEN` **3 lần trong 10 phút**, hoặc **≥ 20% lần gọi chậm hơn 200 ms trong mỗi phút của 5 phút liên tiếp** (mỗi phút ≥ 10 lần gọi) | Ghi cờ cho cả hai shard; request của khách **không gọi ES** nữa | Cả hai Search instance |
+| **3. Hẳn**, cờ `STALE` | Dòng outbox indexer cũ nhất của shard **> 45 s** (mỗi instance tự kiểm 10 s một lần, không dựa vào indexer tự báo) | Ghi cờ cho shard đó và tăng `ver` của mọi city trong shard để trang đã cache từ ES không còn ai đọc | Một shard, cả hai instance |
+| **3. Hẳn**, cờ `REBUILD`, `MANUAL` | Đang dựng lại index (§7.6); người vận hành bật | như trên | Theo shard |
+
+- **Gọi ES:** gửi kèm `timeout = 300ms` và `allow_partial_search_results = false`; client chờ 400 ms rồi **đóng kết nối HTTP** để ES tự hủy truy vấn. Hết `timeout`, ES có thể trả **phần đã tìm được** ([ES](https://www.elastic.co/guide/en/elasticsearch/reference/8.19/search-your-data.html)); dùng phần đó là sót provider, nên `timed_out` luôn coi là lỗi. Bulkhead ES: **4** lần gọi cùng lúc mỗi instance, chờ chỗ tối đa 50 ms.
+- **Tính là lỗi của breaker:** mọi ca ở mức 1 **trừ** quá 2,000 ứng viên (ES vẫn khỏe) và 4xx do truy vấn sai (lỗi code: chạy B1 và cảnh báo); riêng 429 vẫn tính.
+- **Phải đặt tham số tường minh:** mặc định của Resilience4j là chậm > 60 s, tỉ lệ 100%, tối thiểu 100 lần gọi ([Resilience4j](https://resilience4j.readme.io/docs/circuitbreaker)); với timeout 400 ms thì ngưỡng chậm mặc định không bao giờ kích hoạt.
+- **Cờ ở đâu:** bảng `search_engine_flag` (`reason`, `set_at`, `cleared_at`; đề xuất) ở `search_vn`, `search_th`; **còn lý do nào chưa gỡ thì còn B1**. Không để ở Redis vì Redis mất dữ liệu sẽ mất cả `REBUILD` và `MANUAL`, ES lại phục vụ index dựng dở. Mỗi instance đọc bảng vào bộ nhớ 10 s một lần (cùng lượt kiểm outbox); lúc khởi động, hoặc không đọc được quá 30 s, thì coi như có cờ. `set_at`, `cleared_at` cũ giữ lại để biết lần chuyển thứ hai.
+- **`REBUILD`:** job ghi cờ, **chờ 60 s** cho cả hai instance thấy cờ rồi mới xóa index.
+- **Vì sao 200 ms:** kỳ vọng p95 của ES khi khỏe ≤ 50 ms (ước tính). CPU ở 85% thì khoảng 180 ms nếu lấy hệ số trung bình x 3.6 của §3.2 (giả định: hệ số này dành cho trung bình, không phải p95), nên 200 ms là quá mức máy bận bình thường và bằng nửa timeout. Khi máy thiếu CPU, ES có `cpu_shares` thấp nhất nên chạm ngưỡng trước; đó là chủ ý. **Vì sao 45 s cho `STALE`:** cộng 10 s giữa hai lần kiểm vẫn dưới 60 s mà contract cho phép.
+- **Cái giá tới lúc chuyển hẳn:** ES lỗi mọi lần thì mỗi instance mất 10 request trước lần mở đầu và 5 request cho mỗi lượt thử, tức **20 request** chậm thêm tối đa 450 ms; chỉ lỗi một phần thì nhiều hơn. Cờ `SLOW` bật sớm nhất khoảng 60 s sau lần mở đầu, instance kia thấy sau tối đa 10 s; tải càng thưa càng lâu.
+
+**Quay lại ES** (ngưỡng quay lại chặt hơn ngưỡng rời đi để không nhảy qua lại):
+
+| Cờ | Gỡ khi | Ai gỡ |
+|---|---|---|
+| `SLOW` | Giữ tối thiểu **15 phút**, **20 lần thử liên tiếp < 100 ms** (nửa ngưỡng chậm; 30 s một lần; truy vấn mẫu Latin + Thái, không dùng request của khách) và không shard nào có `STALE` | Job của Search (advisory lock) |
+| `SLOW` lần thứ hai trong 60 phút sau `cleared_at` | Không tự gỡ, ghi thêm `MANUAL`. Lần thử chạy lúc ES rỗi nên có thể đạt mà vẫn không chịu nổi tải thật | Người vận hành |
+| `STALE` | Dòng outbox cũ nhất < **10 s** trong 2 phút | Instance kiểm outbox |
+| `REBUILD` | Dựng xong, số document bằng số dòng `room_search_doc` và không có `STALE` | Job dựng lại |
+| `MANUAL` | Đã xử lý nguyên nhân; gỡ thì gỡ luôn `SLOW` | Người vận hành |
+
+Trong lúc dùng B1, **indexer vẫn chạy** để ES theo kịp. Người vận hành được dừng hẳn container ES để lấy lại RAM: bật `MANUAL` trước; outbox indexer dồn lại; khi bật ES lên thì chờ bắt kịp hoặc dựng lại index rồi mới gỡ cờ.
+
+**Bảo vệ B1.** B1 không rẻ hơn ES (§3.2) và chạy trên cùng PostgreSQL với `ALL`; dồn toàn bộ `ANY` sang mà không giới hạn sẽ kéo `ALL` chậm theo:
+
+| Giới hạn | Giá trị | Vượt thì |
+|---|---|---|
+| B1 cùng lúc, mỗi shard mỗi instance | Trần bulkhead tìm kiếm (§3.2) **trừ 1**: 3 → B1 2, hạ còn 2 → B1 1. `ALL` luôn còn ít nhất một chỗ | Chờ tối đa 1 s rồi trả `SEARCH_UNAVAILABLE` (503, `retryable`) |
+| Thời gian một truy vấn B1 | `statement_timeout` 2 s (§7.7) | như trên |
+| p95 của B1 | > 1 s trong 5 phút | Cảnh báo, xử lý theo §9.5; **không** cắt bớt term hay kết quả (nguyên tắc 5) |
+
+**Hiệu chỉnh ở GĐ2:** đặt ngưỡng chậm = 4 x p95 đo được của ES khi khỏe, giữ trong khoảng 100 → 300 ms. Nếu ở trần contract mà p95(ES + PostgreSQL lọc) **≥** p95(B1) thì ES không có lợi về tốc độ: báo người dùng xem lại Q7, không tự bỏ ES. Mọi ngưỡng là cấu hình, không viết cứng trong code.
 
 ## 8. Redis và vô hiệu hóa cache
 
@@ -502,7 +648,7 @@ Danh sách city (PP-API-01) nằm trong bộ nhớ Catalogue 24 h, không thêm 
 | `<service>_global` | Request đã có shard key, hoặc ID còn trong Redis (login hit vẫn chạy) | **Tạo mới ở cả hai nước** của service đó; cache miss trả lỗi |
 | Redis định tuyến, Search Cache | Mọi thứ, chậm hơn | - |
 | Token Revocation Store | Bộ đếm login có đường dự phòng | Kiểm thu hồi: lỗi thì trả `503` (D07 E1) |
-| Elasticsearch | `ALL`, `ANY` qua B1 | - |
+| Elasticsearch (chết, hoặc chậm quá ngưỡng §7.8) | `ALL`, `ANY` qua B1 | Phần `ANY` vượt giới hạn tải của B1 nhận `SEARCH_UNAVAILABLE` `retryable` |
 | Máy 6 | FE tĩnh, Gateway trả `503` có kiểm soát | **Toàn bộ PP**, kể cả B1. Khôi phục từ volume hoặc backup |
 | Máy 1 hoặc Máy 2 | Mọi DB; Account, Booking (và Search nếu PQ-117 chốt) còn instance ở máy kia | Service 1 instance nằm trên máy đó |
 
@@ -523,7 +669,7 @@ Backup: `pg_dump` từng instance lưu **ngoài Máy 6** ở nơi private, cộn
 
 ### 9.3. Phản biện chính
 
-Dồn 15 PostgreSQL, 4 Redis và Elasticsearch vào một VM 2 vCPU thì việc tách instance theo nước **chỉ che lỗi process, không che lỗi máy**; `vn` và `th` cũng tranh CPU, RAM, đĩa với nhau. `global` của một service chết thì cả hai nước không tạo mới được ở service đó. Đổi lại: một cách vận hành duy nhất, không promote thủ công, không split-brain, tắt Máy 1 hoặc 2 không mất DB nào. Shard vẫn chuyển được sang máy khác chỉ bằng đổi connection string vì code đã coi mỗi shard là một datasource. Requirement nào cũng vẫn đạt: PP-BOOK-U01 đòi dự phòng **service**, DEP-U02 chỉ **cho phép** Máy 6.
+Dồn 15 PostgreSQL, 4 Redis và Elasticsearch vào một VM 2 vCPU thì việc tách instance theo nước **chỉ che lỗi process, không che lỗi máy**; `vn` và `th` cũng tranh CPU, RAM, đĩa với nhau. Elasticsearch cùng máy nên **gần như không giảm tổng CPU** (§3.2); theo ước tính cao, trần contract 50 search/s vượt 2 vCPU. `global` của một service chết thì cả hai nước không tạo mới được ở service đó. Đổi lại: một cách vận hành duy nhất, không promote thủ công, không split-brain, tắt Máy 1 hoặc 2 không mất DB nào. Shard vẫn chuyển được sang máy khác chỉ bằng đổi connection string vì code đã coi mỗi shard là một datasource. Requirement nào cũng vẫn đạt: PP-BOOK-U01 đòi dự phòng **service**, DEP-U02 chỉ **cho phép** Máy 6.
 
 ### 9.4. Chuẩn bị vấn đáp
 
@@ -534,9 +680,27 @@ Dồn 15 PostgreSQL, 4 Redis và Elasticsearch vào một VM 2 vCPU thì việc 
 | No standby for bookings. Is PP-BOOK-U01 still met? | *"Yes. It asks for redundant booking service instances, which we run on two machines in one consumer group. A standby would add manual promotion and split-brain risk for a three-person team."* |
 | There is no transaction across the directory and the shard. How is it correct? | *"The first committed directory entry fixes the shard for the booking key. Retries with the same request use that shard. If a write may still be in flight, we keep the directory entry and check the outcome on that shard. The shard transaction serializes writes for the booking."* |
 | Thai has no spaces between words. How does full-text search handle it? | *"The Search Service splits only the query, with ICU4J, and matches each word as a substring of the name. We tested splitting the names too, and loan words were cut in the wrong place. Because the same terms go to Elasticsearch and PostgreSQL, both return the same score."* |
-| Why Elasticsearch if PostgreSQL has full-text search? | *"It takes text matching off the search database and scales on its own. It never decides availability and never stores anything we cannot rebuild. If it fails, the same terms run on PostgreSQL with the same score."* |
+| Why Elasticsearch if PostgreSQL has full-text search? | *"It takes text matching out of the PostgreSQL process and can move to its own machine by configuration. On one VM it barely lowers total CPU, and we say so. It never decides availability and never stores anything we cannot rebuild. If it fails, the same terms run on PostgreSQL with the same score."* |
 | The requirement lists MySQL, MongoDB or PostgreSQL. Why Elasticsearch? | *"The lecturer confirmed that FTS has no technology constraint. PostgreSQL remains our source of truth. Elasticsearch provides a rebuildable index for text matching, and the PostgreSQL fallback handles the same query terms if the index is unavailable."* [[assignment-requirements/clarifications/02-2026-11-25-elasticsearch-fts\|CL-02]] |
-| Can a customer see a stale page? | *"For at most 60 seconds, and only if Redis fails while we bump the city version. Overbooking is impossible either way, because Booking checks inventory under a row lock."* |
+| What if Elasticsearch is slow, not down? | *"The circuit breaker counts slow calls, not only errors. If half of the last twenty calls fail or take over 200 ms, it opens for 30 seconds. Three openings in ten minutes, or five minutes with a fifth of the calls slow, switch full-text search to PostgreSQL on both instances. It returns only after fifteen minutes and twenty clean probes, and a second switch within an hour needs a person."* |
+| Can two vCPUs carry the contract load? | *"We estimate 18 percent CPU in the demo and 50 percent at the contract limit, but the pessimistic case is above 100 percent. So we measure before we promise it, and CPU weights make search slow down before bookings do."* |
+| Can a customer see a stale page? | *"For at most about 60 seconds, if Redis fails while we bump the city version or if the index falls behind. After 45 seconds of lag we stop using the index. Overbooking is impossible either way, because Booking checks inventory under a row lock."* |
+
+### 9.5. Ngưỡng vận hành Máy 6
+
+Mục này là **đề xuất** (PQ-62). Ngưỡng của ES ở §7.8. "Tự động" = service tự làm theo số nó đo; "tay" = cảnh báo rồi người vận hành làm. Công cụ đo của D02 (Prometheus, Grafana) **chưa có chỗ trong ngân sách máy của PLAN-M2-01**; CPU của VM xem được trên Cloud Monitoring.
+
+| Đo | Vàng | Đỏ | Khi đỏ | Cách |
+|---|---|---|---|---|
+| CPU Máy 6 | > 70% trong 5 phút | > 85% trong 5 phút | Dừng dựng lại index, `pg_dump`; hạ bulkhead Search; rồi các bước ở §3.2 | Tay |
+| RAM Máy 6 | > 6.8 GB | > 7 GB | §3.1 | Tay |
+| Đĩa Máy 6 | > 70% | > 85% | Dọn log, backup cũ. Nếu ES không ghi được index thì `STALE` tự chuyển B1 | Tay + tự động |
+| p95 truy vấn search trên shard | > 500 ms | > 1 s trong 5 phút | Hạ bulkhead từ 3 xuống 2 (B1 còn 1), phần vượt trả `SEARCH_UNAVAILABLE` `retryable` | Tay |
+| HikariCP chờ kết nối | > 0 trong 30 s | Có request hết giờ chờ | Trả lỗi `retryable`; **không** tăng pool vì thêm kết nối không thêm CPU | Tự động |
+| Search Cache, hai Redis định tuyến | Lệnh > 20 ms | 50% của 20 lệnh gần nhất lỗi hoặc > 50 ms | Bỏ qua cache 10 s rồi thử lại, đọc DB (§8.1). Token Revocation Store theo D07 E1 (từ chối, `503`) | Tự động |
+| Dòng outbox cũ nhất (relay Kafka) | > 10 s | > 60 s | Cảnh báo, không bỏ message | Tay |
+
+Thứ tự nhường khi Máy 6 quá tải: việc nền, `ANY`, `ALL`; Booking và Account giữ sau cùng. `cpu_shares` (§3.2) chỉ ép được phần ES, Search, Booking, Account; việc nền phải tự dừng.
 
 ## 10. Độ phủ requirement và thay đổi truy vết
 
@@ -558,7 +722,7 @@ Dồn 15 PostgreSQL, 4 Redis và Elasticsearch vào một VM 2 vCPU thì việc 
 | PP-ROOM-M02 | `workflow_archive` ở `booking_*` | §2.1 |
 | PP-ROOM-U02, PP-SEARCH-U02 | Search trả lời qua Kafka, lưu response | §5.3, §7.7 |
 | PP-SEARCH-S01, S02, S03 | `search_*`, `pg_trgm` (tên Latin và Thái), rating snapshot | §7.1, §7.2, §7.7 |
-| PP-SEARCH-M01 🎁 | Elasticsearch + B1, `q` tiếng Thái tách bằng ICU4J | §7.1, §7.3, §7.4 |
+| PP-SEARCH-M01 🎁 | Elasticsearch + B1, `q` tiếng Thái tách bằng ICU4J, ngưỡng chuyển engine | §7.1, §7.3, §7.4, §7.8 |
 | PP-SEARCH-M02 | Keyset | §7.5 |
 | PP-SEARCH-U01 | Một shard theo `cityCode` | §4.2 |
 | PP-BOOK-S01, S02, U01 | `booking_*`, hai instance service | §5.3, §9 |
@@ -588,9 +752,9 @@ Các ID còn lại của ma trận D01 (PP-REG-M01 → M03 validate, PP-LOGIN-M0
 
 | Thuộc tính | Được | Mất |
 |---|---|---|
-| Performance | Search theo city, giữ phòng chỉ đụng 1 shard; cache 60 s; ES gánh phần khớp chữ | 15 instance tranh 2 vCPU; login miss thêm một lần đọc `global` |
+| Performance | Search theo city, giữ phòng chỉ đụng 1 shard; cache 60 s; ES tách phần khớp chữ khỏi process PostgreSQL | 15 instance và ES tranh 2 vCPU (ước tính 50% ở trần contract, mức cao vượt máy - §3.2); login miss thêm một lần đọc `global` |
 | Scalability | Mỗi shard là datasource riêng, tách máy chỉ đổi cấu hình | Hiện cùng một VM nên **chưa** tách tải thật (mất luận điểm của PS1 bản đầu); 2 shard, một nước đông vẫn là hot shard |
-| Availability | Lỗi một process chỉ ảnh hưởng một nước; ES và Redis có đường lùi | Máy 6 là điểm lỗi đơn; `global` chặn tạo mới của cả hai nước |
+| Availability | Lỗi một process chỉ ảnh hưởng một nước; ES và Redis có đường lùi, ES chậm thì chuyển hẳn sang B1 theo ngưỡng | Máy 6 là điểm lỗi đơn; B1 có giới hạn tải; `global` chặn tạo mới của cả hai nước |
 | Reliability | Ghi qua hai nơi có quy tắc bù trừ hoặc đối soát theo từng luồng. Booking cố định shard để tránh giữ phòng trùng khi gửi lại | Nhiều giao thức phải test; RPO bằng chu kỳ backup |
 | Security | Credential riêng mỗi service, key Redis băm PII, ES không mở internet, backup private | Nhiều credential phải quản lý |
 | Maintainability | Một kiểu vận hành, không runbook promote; một `SearchTermParser` cho cả hai engine | 15 migration Flyway, thêm Elasticsearch phải đồng bộ, thêm thư viện ICU4J |
@@ -604,21 +768,21 @@ M1-P03 đòi 2 ưu và 2 hạn chế cho mỗi trong sáu thuộc tính (bảng 
 | Design | Việc |
 |---|---|
 | D06 | Group riêng mỗi shard cho projection, group chung theo service cho request/response; `parked_event`, DLT, full-state compact và quy trình dựng lại theo §6 (PQ-52); semantics idempotency với CP chờ PQ-53 |
-| D07 | Redis Revocation khi lỗi, ACL Redis, TLS và user Elasticsearch, `503` khi `account_global` chết |
+| D07 | Redis Revocation khi lỗi, ACL Redis, TLS và user Elasticsearch, `503` khi `account_global` chết; trần worker cho đường Kafka vì quota byte không chặn được 50 search/s (§3.2; D07 đã ở `main`, rà lại ở AGENTS §6.3 #4f) |
 | D08 | Vẽ cylinder theo shard + `global`, 4 Redis, **Elasticsearch là container riêng** nối Search; relay, indexer, applier, `SearchTermParser` (ICU4J) là component, không vẽ thành container |
 | D10, D11 | Repository theo shard; relay và reconciler trong BE component |
 | D12 | Form provider, branch, phòng kiểm bộ chữ như §7.1 (Latin, Thái), gợi ý ghi cả tên Latin; hiển thị chữ Thái |
 | S1-25 (branding) | Font có đủ chữ Việt và Thái, dấu Thái xếp chồng không bị cắt |
-| D14 | Luồng login miss, đổi shard, tạo booking gửi lại, ES lỗi |
-| D15 | Máy 6: 15 PostgreSQL + 4 Redis + ES; giới hạn RAM / CPU, `vm.max_map_count` cho ES, encoding `UTF8` và `lc_ctype` (§2.1, §7.2), pool ở §3, Flyway từng instance, thứ tự khởi động DB → Redis / ES → service |
-| D17 | §9.3, §9.4, §11 |
+| D14 | Luồng login miss, đổi shard, tạo booking gửi lại, ES lỗi, ES chậm rồi chuyển hẳn sang B1 và quay lại (§7.8) |
+| D15 | Máy 6: 15 PostgreSQL + 4 Redis + ES; giới hạn RAM, `cpus`, `cpu_shares`, healthcheck và cấu hình PostgreSQL ở §3.2, ngưỡng cảnh báo và nơi đặt công cụ đo ở §9.5, `vm.max_map_count` cho ES, encoding `UTF8` và `lc_ctype` (§2.1, §7.2), pool ở §3, Flyway từng instance, thứ tự khởi động DB → Redis / ES → service |
+| D17 | §3.2, §7.8, §9.3, §9.4, §11 |
 | D18 | Tên phòng publish lên PMS có thể là chữ Thái (chuỗi UTF-8); báo Squad 10 để hiển thị đúng |
-| PLAN-M2-01 GĐ5 | Đề xuất thêm hai drill: khôi phục một `*_global` từ backup cũ hơn shard (không mất account, booking); dừng Account giữa các bước SM-04 (login vẫn tới đúng một shard) |
-| ERD v03 (PQ-38, PQ-46, PQ-54) | `account_directory` (`PENDING`, `lease_until`, `sso_subject`), `provider_account.migrating_to`, `shard_migration.new_country`, `lease_owner`, `lease_until`, trạng thái `ROLLING_BACK` và partial unique index (mỗi `provider_id` một lần chuyển chưa xong), shard cố định trong `booking_directory` (`request_fingerprint`, `touched_at`), `request_response`, `parked_event`, `branch_directory`, `room_directory_replica` ở Search, `name_normalized` (so sánh theo `COLLATE "C"`), `doc_version`, bản số s1, s4, s7 của Search; bỏ `description` khỏi `search_vector` |
+| PLAN-M2-01 GĐ5 | Đề xuất thêm ba drill: khôi phục một `*_global` từ backup cũ hơn shard (không mất account, booking); dừng Account giữa các bước SM-04 (login vẫn tới đúng một shard); làm ES chậm (hạ `cpus` của container ES xuống 0.05 trong lúc có tải `ANY`: kết quả vẫn đúng, cờ `SLOW` bật, trả `cpus` về thì tự quay lại ES) |
+| ERD v03 (PQ-38, PQ-46, PQ-54) | `account_directory` (`PENDING`, `lease_until`, `sso_subject`), `provider_account.migrating_to`, `shard_migration.new_country`, `lease_owner`, `lease_until`, trạng thái `ROLLING_BACK` và partial unique index (mỗi `provider_id` một lần chuyển chưa xong), shard cố định trong `booking_directory` (`request_fingerprint`, `touched_at`), `request_response`, `parked_event`, `branch_directory`, `room_directory_replica` và `search_engine_flag` (PQ-62) ở Search, `name_normalized` (so sánh theo `COLLATE "C"`), `doc_version`, bản số s1, s4, s7 của Search; bỏ `description` khỏi `search_vector` |
 
 ## 13. Câu hỏi mở
 
-Không ghi câu hỏi ở note này: xem PQ-46 → PQ-50 (PQ-51 về tên tiếng Thái đã chốt) trong [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/00-index|📋 Pending Questions]].
+Không ghi câu hỏi ở note này: xem PQ-46 → PQ-50 và PQ-62 (PQ-51 về tên tiếng Thái đã chốt) trong [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/00-index|📋 Pending Questions]].
 
 ## 🔗 Liên kết kiến thức
 - [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d06-messaging-integration/01-messaging-integration-walkthrough|D06]] — giao thức messaging và khôi phục bản sao (PQ-52)
