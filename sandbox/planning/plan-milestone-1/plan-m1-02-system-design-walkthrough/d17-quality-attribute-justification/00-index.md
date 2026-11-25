@@ -28,6 +28,7 @@ Chưa có note walkthrough nào; thêm note khi bắt đầu walkthrough D17.
 | D06 | đánh đổi RF1, thứ tự, bảo mật, độ trễ và khả năng phục hồi ([[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d06-messaging-integration/01-messaging-integration-walkthrough#5. Consumer, lỗi, DLT và broker outage\|D06]]) | 📝 Đề xuất, xem PQ-52 |
 | D07 | Bảng hành vi khi hỏng, câu vấn đáp, trade-off ([[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d07-edge-security-resilience/01-edge-security-resilience-walkthrough#13. Chuẩn bị vấn đáp\|D07]]) | ✅ E1, E2 chốt 2026-11-25 · 📝 phần còn lại chờ PQ-56 |
 | D09 | Trade-off frontend và câu vấn đáp ([[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d09-frontend-container/01-frontend-architecture-walkthrough#12. Chuẩn bị vấn đáp\|D09]]) | 📝 Đề xuất, chờ PQ-58 |
+| D13 | Ví dụ maintainability, extensibility; câu vấn đáp D12, D13 ([[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d13-fe-component-headless/01-headless-components-walkthrough#10. Chuẩn bị vấn đáp\|D13]]) | 📝 Đề xuất, chờ PQ-59 |
 
 ## 🔗 Liên kết kiến thức
 - [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/01-overview|PLAN-M1-02 Overview]]

@@ -8,7 +8,7 @@ created: 2026-11-24
 # 🟦 Team PP (việc chờ xác nhận)
 
 > [!abstract] Tóm tắt
-> Team PP còn **3 câu mở và 10 việc chờ**. D07 thêm PQ-56 (duyệt đề xuất edge, security, resilience), D09 thêm PQ-58 (duyệt kiến trúc frontend). D06 thêm PQ-52 cho giao thức nội bộ, PQ-54 cho bàn giao ERD và PQ-55 cho đối soát với PMS. Quyết định phỏng vấn Q0–Q5 nằm trong [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/04-closed-history|Đã chốt]].
+> Team PP còn **3 câu mở và 12 việc chờ**. D07 thêm PQ-56 (duyệt đề xuất edge, security, resilience), D09 thêm PQ-58 (duyệt kiến trúc frontend), D12 và D13 thêm PQ-59, PQ-60. D06 thêm PQ-52 cho giao thức nội bộ, PQ-54 cho bàn giao ERD và PQ-55 cho đối soát với PMS. Quyết định phỏng vấn Q0–Q5 nằm trong [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/04-closed-history|Đã chốt]].
 
 **Điều hướng:** ⬆ [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/00-index|Pending Questions]] · ← Prev [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/01-lecturer-questions|Hỏi thầy]] · Next → [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/03-cp-team|Team CP]]
 
@@ -29,6 +29,8 @@ created: 2026-11-24
 | PQ-55 | D18/S1-16 đưa giao thức đối soát booking commit muộn ra bàn với CP và Squad 10 | Xem §5. Dùng lại PQ-32/33/41/42 cho kênh, dữ liệu, thanh toán và phối hợp PMS | D18 / S1-16 |
 | PQ-56 | Team **duyệt đề xuất D07** E3 → E10, E12, E13 của [[design-rationales/architecture-design-rationales/07-edge-security-resilience-rationale\|Rationale 07]] | Xem §6. Không duyệt điểm nào thì sửa D07 và SDD Edge cùng đợt; E1, E2 đã chốt không bị ảnh hưởng. Reviewer: Luong Chi Bach | Cùng review S1-29 |
 | PQ-58 | Team **duyệt đề xuất D09** F1 → F10 của [[design-rationales/frontend-design-rationales/02-frontend-architecture-rationale\|Rationale FE 02]] và sơ đồ [[technical-documents/c4/03-container-frontend\|Frontend Container v1]] | Xem §7. Không duyệt điểm nào thì sửa D09, sơ đồ và D12, D13 cùng đợt. Reviewer: Luong Chi Bach | Cùng review S1-29, S1-21 (28/11) |
+| PQ-59 | Team **duyệt đề xuất** B1 → B6 (D12), H1 → H7 (D13) của [[design-rationales/frontend-design-rationales/03-booking-and-headless-components-rationale\|Rationale FE 03]] | Xem §8. Reviewer: Luong Chi Bach | Cùng review S1-29, S2-07 (01/12) |
+| PQ-60 | Minh **xác nhận API REST cho PP FE** khi làm D10 | Chưa có ở contract hay design nào. Đề xuất ở [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d12-fe-component-business/01-booking-components-walkthrough#5. API đề xuất cho frontend\|D12 §5]]. Sửa thì chỉ ảnh hưởng Booking API và Booking Mapper | D10 (26/11 22:00) |
 
 ## 2. Owner đề xuất (PQ-16, chờ xác nhận)
 
@@ -89,6 +91,17 @@ Tái dùng PQ-32 cho tên topic, correlation và lịch resend; PQ-33 cho cấu 
 | F4, F5, F6 | Đồng ý state tối thiểu, khóa refresh giữa các tab, `HttpUtil` chỉ tự thử lại `GET`? |
 | F9 | Đồng ý polling 15 s, không socket? |
 | F10 | Đồng ý URL backend đọc lúc khởi động? |
+
+## 8. PQ-59, PQ-60 - Đề xuất D12, D13
+
+| Điểm | Cần trả lời |
+|---|---|
+| B3 | Đồng ý backend trả `allowedActions` để frontend bật nút? |
+| B4 | Đồng ý kết quả chưa biết thì đọc lại, không gửi lại? |
+| B5 | Đồng ý bốn danh sách và chỉ archive khi `CONFIRMED` hoặc `CANCELLED`? |
+| H2, H3 | Đồng ý headless nhận hàm tải thay vì service? |
+| H5, H6 | Đồng ý cách xử lý trả lời muộn và giữ lựa chọn? |
+| B7 (PQ-60, Minh) | Đường dẫn, `If-Match`, `unavailableCountries`, mã `409`, `funds-retry` |
 
 ## 🔗 Liên kết kiến thức
 - [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d06-messaging-integration/01-messaging-integration-walkthrough|D06 Messaging & Integration]]

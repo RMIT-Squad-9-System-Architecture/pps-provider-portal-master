@@ -15,10 +15,12 @@ aliases: [PLAN-M1-02 D12, FE Component 1 - Business Component]
 
 ## 📚 Danh sách
 
-Chưa có note walkthrough nào; thêm note khi bắt đầu walkthrough D12.
-
 | # | Note | Nội dung |
 |---|---|---|
+| 01 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d12-fe-component-business/01-booking-components-walkthrough\|Walkthrough]] | Component, bốn danh sách, API đề xuất, duyệt và hủy từng bước, tiền, vấn đáp |
+| - | [[technical-documents/c4/06-component-booking-components.excalidraw\|Booking Components (Excalidraw)]] | Sơ đồ **chính thức** v1, nằm ở `technical-documents/c4/` (AGENTS §3a.5); đã nhúng trong walkthrough §3 |
+
+Đầu ra chính thức: [[technical-documents/c4/06-component-booking-components|C4 L3 - Booking Components]] (sơ đồ Excalidraw v1) · [[design-rationales/frontend-design-rationales/03-booking-and-headless-components-rationale|Rationale FE 03]] · [[sandbox/handoffs/handoffs-milestone-1/ho-m1-06-s1-29-edge-frontend-design/03-d12-d13-frontend-components-handoff|HO-M1-06 D12, D13]].
 
 ## 📥 Đầu vào đã chốt
 

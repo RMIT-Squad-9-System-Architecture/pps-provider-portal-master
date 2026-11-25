@@ -18,6 +18,7 @@ aliases: [PLAN-M1-02 D09, Frontend Architecture & Container Diagram]
 | # | Note | Nội dung |
 |---|---|---|
 | 01 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d09-frontend-container/01-frontend-architecture-walkthrough\|Walkthrough]] | Mức vẽ, quy tắc phụ thuộc, bốn tầng, headless, state, phiên, lỗi, màn hình, vấn đáp |
+| - | [[technical-documents/c4/03-container-frontend.excalidraw\|Frontend Container (Excalidraw)]] | Sơ đồ **chính thức** v1, nằm ở `technical-documents/c4/` (AGENTS §3a.5); đã nhúng trong walkthrough §3 |
 
 Đầu ra chính thức: [[technical-documents/c4/03-container-frontend|C4 L2 - Frontend Container]] (sơ đồ Excalidraw v1) · [[design-rationales/frontend-design-rationales/02-frontend-architecture-rationale|Rationale FE 02]] (lý do) · [[sandbox/handoffs/handoffs-milestone-1/ho-m1-06-s1-29-edge-frontend-design/02-d09-frontend-container-handoff|HO-M1-06 D09]] (bàn giao).
 

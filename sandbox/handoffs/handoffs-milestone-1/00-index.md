@@ -18,7 +18,7 @@ aliases: [Milestone 1 Handoffs]
 | HO-M1-03 | [[sandbox/handoffs/handoffs-milestone-1/ho-m1-03-d04-data-model-erd-conventions/00-index\|D04 Data Model & ERD Conventions]] | ERD per service v0.1, quy ước ERD cho CP, state machines |
 | HO-M1-04 | [[sandbox/handoffs/handoffs-milestone-1/ho-m1-04-d02-system-context-decisions/00-index\|D02 System Context Decisions]] | Quyết định D02 chốt 2026-11-24 (N1, N2, N5, N6), tài liệu đã cập nhật, việc còn mở N3, N4 |
 | HO-M1-05 | [[sandbox/handoffs/handoffs-milestone-1/ho-m1-05-d06-messaging-integration/00-index\|D06 Messaging & Integration]] | Bàn giao topology, giao thức, phục hồi, PQ-52–55 và lời nhắn soạn cho PR #3 |
-| HO-M1-06 | [[sandbox/handoffs/handoffs-milestone-1/ho-m1-06-s1-29-edge-frontend-design/00-index\|S1-29 Edge & Frontend Design]] | Bàn giao D07, D09 (sau đó D12, D13): điểm cần review, design nào dùng gì, nội dung gửi CP |
+| HO-M1-06 | [[sandbox/handoffs/handoffs-milestone-1/ho-m1-06-s1-29-edge-frontend-design/00-index\|S1-29 Edge & Frontend Design]] | Bàn giao D07, D09, D12, D13: điểm cần review, design nào dùng gì, nội dung gửi CP |
 
 ## 🔗 Liên kết kiến thức
 - [[assignment-requirements/milestone-1/00-index|Milestone 1 Requirements]]
