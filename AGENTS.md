@@ -19,6 +19,7 @@ aliases: [PPS Project Rules, PPS Agent Instructions]
 | DevOps variable registry | Chưa khai báo biến triển khai; cập nhật tại `technical-documents/devops/` trước khi cấu hình deploy |
 | Cấp độ mục tiêu | **Ultimo** cho mọi mảng (người dùng quyết định 2026-11-21) — xem §3b và [[design-rationales/architecture-design-rationales/01-ultimo-target-tier-rationale\|rationale]] |
 | Thứ tự làm việc | Tuyến tính theo §6; trạng thái từng câu ở [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/00-index\|Pending Questions]] |
+| Lưu trữ dữ liệu (D05) | 🟡 Nội dung xong 2026-11-25, đã push nhánh `feature/minh/d05-S1-26`, **chưa mở PR**; bố trí đã chốt, giao thức chờ PQ-48. Cách dùng cho design sau: §6.4 |
 | Kế hoạch deploy M2 | PLAN-M2-01 🟡 In Progress, giai đoạn GĐ0; **phương án A (thuần GCP, 3 tài khoản, 10 VM) chốt 2026-11-25**; còn 4 PQ chặn GĐ1 — xem §3f và [[sandbox/planning/plan-milestone-2/plan-m2-01-deployment-research/02-roadmap\|Roadmap]] |
 
 Chỉ cập nhật trạng thái khi có bằng chứng trong tài liệu hoặc xác nhận của người dùng. Không tự suy diễn tiến độ, quyết định đã duyệt, đóng góp thành viên hay trạng thái triển khai.
@@ -218,19 +219,23 @@ Hạn lấy từ [[meeting-minutes/sprint-1-22-11-2026/02-2026-11-24-daily-stand
 | 1 | Chốt sổ PQ của PP (S1-32) | Hải | 25/11 09:00 | - | ✅ Chốt 09:00; sau D05 (PQ-46 → PQ-50) sổ còn 1 câu mở (PQ-50), 7 việc chờ ở note 02, 4 việc ở note 03 |
 | 2 | Nhắc giảng viên về Forum D03, D04 (S1-32) | Hải | 25/11 09:00 | - | ⚪ [[sandbox/handoffs/handoffs-milestone-1/ho-m1-01-api-contract-pp-side/02-outgoing-messages-2026-11-25\|Tin soạn sẵn §4]] |
 | 3 | Xác nhận PQ-16, PQ-30, PQ-38 (phần kiểm mạng Máy 1 - Máy 2 hết cần từ PQ-44) | Bách, Minh | 25/11 | #1 | ⏳ |
-| 4 | D05, D06 (S1-26) | Minh | 25/11 21:00 | D03, D04, PQ-22, 27, 32, 43 | 🟡 D05 có walkthrough chờ review (PQ-48); D06 ⚪ |
-| 5 | D07, D09, D12, D13 (S1-29) | Hải | 25/11 21:00 | D03; D12 xem bảng dưới | ⚪ |
+| 4 | D05 (S1-26) | Minh | 25/11 21:00 | D03, D04, PQ-22, 27, 43 | 🟡 Nội dung xong, đã push `feature/minh/d05-S1-26`; chờ #4b ([[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d05-data-storage-strategy/01-data-storage-strategy-walkthrough\|Walkthrough]]) |
+| 4b | PR D05: mở PR (dán bảng "Thay đổi truy vết" của D05 §10), review, duyệt giao thức (PQ-48), báo Bách phạm vi ERD v03 (PQ-46) | Minh mở PR; Bách review; cả team duyệt | [CẦN ĐIỀN] | #4 | ⚪ |
+| 4c | D06 (S1-26) | Minh | 25/11 21:00 | D03, #4 (D05 §6), PQ-32 | ⚪ Việc kế tiếp |
+| 5 | D07, D09, D12, D13 (S1-29) | Hải | 25/11 21:00 | D03; D07 thêm #4 (D05 §8, §9); D12 xem bảng dưới | ⚪ |
 | 6 | Gửi CP đề xuất PMS (PQ-42, PQ-41) | Hải | 26/11, trước T64 | #1 | ⚪ [[sandbox/handoffs/handoffs-milestone-1/ho-m1-01-api-contract-pp-side/02-outgoing-messages-2026-11-25\|Tin soạn sẵn §3]] |
 | 7 | Review PR #3 contract (PQ-09, S1-15) | Hải | 26/11 22:00 | - | ⚪ [[sandbox/handoffs/handoffs-milestone-1/ho-m1-01-api-contract-pp-side/02-outgoing-messages-2026-11-25\|Comment soạn sẵn §2]] |
-| 8 | D15 (S1-30) | Hải | 26/11 21:00 | D09, #3; D08 xem bảng dưới | ⚪ |
-| 9 | D08, D10, D11, D14 (S1-27) | Minh | 26/11 22:00 | #4, D07; D11 xem bảng dưới | ⚪ |
-| 10 | Review data model S1-17 → S1-19, gồm PQ-43 | Bách, Minh, Hải | 27/11 22:00 | D04 | ⚪ |
-| 11 | D18 (S1-31) | Hải | 27/11 21:00 | D04, D06, #6 | ⚪ |
-| 12 | D17 (S1-28) | Minh | 27/11 22:00 | D13, D14, D15; D16 bổ sung sau | ⚪ |
-| 13 | ERD v03 (PQ-38) | Bách | Ngay sau #10 | #3, #10 | ⚪ |
+| 7b | Gửi CP ba điểm của D05 qua PR #3 (PQ-47) | [CẦN ĐIỀN] | 26/11, cùng #7 | #4 | ⚪ |
+| 8 | D15 (S1-30) | Hải | 26/11 21:00 | #4 (D05 §3, §12), D09, #3; D08 xem bảng dưới; chốt PQ-50 (backup, biến devops) | ⚪ |
+| 9 | D08, D10, D11, D14 (S1-27) | Minh | 26/11 22:00 | #4, #4c, D07; D11 xem bảng dưới | ⚪ |
+| 10 | Review data model S1-17 → S1-19, gồm PQ-43 và phần D05 thêm (PQ-46) | Bách, Minh, Hải | 27/11 22:00 | D04, #4 | ⚪ |
+| 11 | D18 (S1-31) | Hải | 27/11 21:00 | D04, #4c, #6 | ⚪ |
+| 12 | D17 (S1-28) | Minh | 27/11 22:00 | D05 §9, §11; D13, D14, D15; D16 bổ sung sau | ⚪ |
+| 13 | ERD v03 (PQ-38, gồm PQ-46) | Bách | Ngay sau #10 | #3, #4b, #10 | ⚪ |
+| 13b | SDD phần lưu trữ D05 (PQ-49) | [CẦN ĐIỀN] | Trước 01/12 | #4b | ⚪ |
 | 14 | S1-22 traceability | Minh | 28/11 | Ma trận D01 được cập nhật theo PR (PQ-30) | ⚪ |
 | 15 | D16 / S2-04 squad data model, đổi tên stub (PQ-40) | Bách + CP | 01/12 | #13, CP gửi tên bảng (28/11) | ⚪ |
-| 16 | Freeze sơ đồ · S2-14 kiểm traceability cuối | Cả team · Minh | 01/12 · 02/12 | #9, #11, #15 | ⚪ |
+| 16 | Freeze sơ đồ · S2-14 kiểm traceability cuối | Cả team · Minh | 01/12 · 02/12 | #4b, #9, #11, #13b, #15 | ⚪ |
 | 17 | Nộp M1 | Cả team | 04/12 18:00 | #16 | ⚪ |
 
 **Hạn lệch phụ thuộc, xử lý như sau:**
@@ -241,8 +246,35 @@ Hạn lấy từ [[meeting-minutes/sprint-1-22-11-2026/02-2026-11-24-daily-stand
 | D15 (26/11 21:00) | D08 | D08 hạn 22:00 cùng ngày | Dùng D03 + "Đầu vào đã chốt", rà lại sau D08 |
 | D11 (26/11) | D18 | D18 hạn 27/11 | Dùng [[design-rationales/integration-design-rationales/02-pms-shared-design-rationale\|PMS Shared Design Rationale]], rà lại sau D18 |
 | D17 (27/11) | D16 | D16 hạn 01/12 | Viết theo D14, D15 trước, bổ sung ví dụ từ D16 sau |
+| D06, D07 (25/11), D08, D10, D11, D14, D15 (26/11) | D05 được duyệt (#4b) | D05 chưa merge, giao thức chưa duyệt | Dùng phần ✅ ở §6.4 như đã chốt; phần 📝 ghi nhãn **đề xuất D05 (PQ-48)**, rà lại khi #4b xong |
 
-Xong một dòng: cập nhật sổ PQ và status-tracking trước, rồi đổi trạng thái ở bảng này. Dòng mới thêm vào đúng vị trí phụ thuộc.
+### 6.4. Dùng D05 cho các việc sau
+
+**D05 là nguồn chuẩn về lưu trữ dữ liệu.** Chỗ nào D03, D04, ERD v0.2 hay hình Excalidraw cũ khác D05 thì theo D05. Đổi nội dung D05 thì sửa [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d05-data-storage-strategy/01-data-storage-strategy-walkthrough|walkthrough]], [[design-rationales/architecture-design-rationales/06-data-storage-strategy-rationale|rationale 06]] và sổ PQ cùng đợt, không sửa rải rác ở design sau.
+
+| Phần | Trạng thái | Được làm gì |
+|---|---|---|
+| 15 PostgreSQL (`vn`, `th`, `global` riêng), 4 Redis, 1 Elasticsearch, ở Máy 6, không standby | ✅ Chốt (PQ-22, PQ-44, PQ-119) | Dùng thẳng; không mở lại, không đổi số instance |
+| Elasticsearch chỉ cho `ANY` 🎁, lùi FTS PostgreSQL; `ALL` bằng `pg_trgm`; cache theo phiên bản city; tên Latin | ✅ Chọn (Q3, Q5, Q7) | Dùng thẳng; tên Latin chờ CP (PQ-47) |
+| Giao thức ghi nhiều instance, outbox / inbox, SM-04, reconciler, cột và bảng mới (G1 → G10) | 📝 Đề xuất (PQ-48) | Dùng kèm nhãn đề xuất; không vẽ vào ERD trước #13 |
+| Port, pool, timeout, RAM, chu kỳ backup | 📝 Ước tính (PQ-50) | Không ghi thành số chính thức; đo ở GĐ2 |
+
+| Design | Đọc ở D05 | Phải làm |
+|---|---|---|
+| D06 | §6 | Consumer group theo shard, `parked_event`, DLT, event mang `country_code`, `source_version` |
+| D07 | §8, §9 | ACL Redis, Token Revocation Store lỗi, TLS Elasticsearch, `503` khi `account_global` chết, token mang `providerId` |
+| D08 | §2, §12 | **Vẽ chính thức** 15 PostgreSQL, 4 Redis, Elasticsearch bằng Excalidraw (D05 cố ý không vẽ); relay, indexer, applier là component |
+| D10, D11 | §5.3, §5.4 | Repository theo shard, ghi directory trước, `request_response` |
+| D14 | §5, §7, §9 | Vẽ chính thức các sequence (Mermaid trong D05 chỉ là nháp) |
+| D15 | §3, §9, §12 | Máy 6, giới hạn RAM / CPU, thứ tự khởi động, backup (PQ-50) |
+| D17 | §9.3, §9.4, §11 | Trade-off và câu vấn đáp |
+| ERD v03 | §12 | Cột và bảng mới (PQ-46) |
+
+**Khi D05 chưa merge:** `git fetch` rồi tách nhánh design từ `origin/feature/minh/d05-S1-26` (hoặc đọc file bằng `git show origin/feature/minh/d05-S1-26:<path>`); D05 merge xong thì lấy `main` mới về nhánh (nhánh đã push thì merge, không rebase, vì rebase phải `push --force`). Mục "📥 Đầu vào đã chốt" của index D06 → D08, D10, D11, D14, D15, D17 trỏ tới đúng phần cần đọc.
+
+**Khi #4b xong:** chuyển PQ-48 sang Đã chốt, đổi rationale 06 `proposed` → `approved`, bỏ nhãn đề xuất ở các design đã dùng, cập nhật §1, dòng #4, #4b và status-tracking.
+
+Xong một dòng: cập nhật sổ PQ và status-tracking trước, rồi đổi trạng thái ở bảng §6.3. Dòng mới thêm vào đúng vị trí phụ thuộc; chèn giữa thì dùng hậu tố `b`, `c` để không đổi số các dòng khác.
 
 ## 🔗 Liên kết kiến thức
 - [[00-index|Project Index]]
