@@ -17,6 +17,7 @@ aliases: [Handoff Ultimo Target Tier]
 | [[AGENTS\|AGENTS.md]] | Thêm dòng "Cấp độ mục tiêu" ở §1 và quy tắc §3b |
 | [[design-rationales/architecture-design-rationales/01-ultimo-target-tier-rationale\|Ultimo Target Tier Rationale]] | Bối cảnh, quyết định U1–U4, lựa chọn thay thế, rủi ro |
 | [[design-rationales/architecture-design-rationales/02-system-context-and-service-decomposition-rationale\|System Context and Service Decomposition Rationale]] | 2026-11-24: đề xuất D02 (C4 Context) + D03 (7 microservice Ultimo, Gateway, Discovery, Kafka) - chờ team duyệt |
+| [[design-rationales/architecture-design-rationales/05-deployment-hosting-rationale\|Deployment Hosting Rationale]] | 2026-11-24: đề xuất hosting và phân bổ máy M2 theo DEP-U01 → U06 (PLAN-M2-01); 2026-11-25: phương án A (GCP) đã chốt |
 
 ## Việc tiếp theo
 
@@ -31,3 +32,4 @@ aliases: [Handoff Ultimo Target Tier]
 - [[design-rationales/architecture-design-rationales/01-ultimo-target-tier-rationale|Ultimo Target Tier Rationale]]
 - [[sandbox/handoffs/handoffs-milestone-1/ho-m1-01-api-contract-pp-side/01-api-contract-pp-side-handoff|Handoff API Contract PP Side]]
 - [[design-rationales/architecture-design-rationales/02-system-context-and-service-decomposition-rationale|System Context and Service Decomposition Rationale]]
+- [[sandbox/planning/plan-milestone-2/plan-m2-01-deployment-research/00-index|PLAN-M2-01 Deployment Research]]
