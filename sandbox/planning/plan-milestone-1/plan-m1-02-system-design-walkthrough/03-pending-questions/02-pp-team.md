@@ -8,7 +8,7 @@ created: 2026-11-24
 # 🟦 Team PP (việc chờ xác nhận)
 
 > [!abstract] Tóm tắt
-> Team PP còn **3 câu mở và 12 việc chờ**. PQ-60 (API frontend) đã chốt ở D10 ngày 2026-11-26. D05 thêm PQ-62 (ngân sách CPU Máy 6, ngưỡng ES → B1), D07 thêm PQ-61 (duyệt đề xuất edge, security, resilience), D09 thêm PQ-58 (duyệt kiến trúc frontend), D12 và D13 thêm PQ-59, PQ-60. D06 thêm PQ-52 cho giao thức nội bộ, PQ-54 cho bàn giao ERD và PQ-55 cho đối soát với PMS. Quyết định phỏng vấn Q0–Q5 nằm trong [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/04-closed-history|Đã chốt]].
+> Team PP còn **2 câu mở và 13 việc chờ**. PQ-50 (backup, `lc_ctype`, tên biến) đã chốt ở D15 ngày 2026-11-26; D15 thêm PQ-63 (duyệt V6 → V12). PQ-60 (API frontend) đã chốt ở D10 ngày 2026-11-26. D05 thêm PQ-62 (ngân sách CPU Máy 6, ngưỡng ES → B1), D07 thêm PQ-61 (duyệt đề xuất edge, security, resilience), D09 thêm PQ-58 (duyệt kiến trúc frontend), D12 và D13 thêm PQ-59, PQ-60. D06 thêm PQ-52 cho giao thức nội bộ, PQ-54 cho bàn giao ERD và PQ-55 cho đối soát với PMS. Quyết định phỏng vấn Q0–Q5 nằm trong [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/04-closed-history|Đã chốt]].
 
 **Điều hướng:** ⬆ [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/00-index|Pending Questions]] · ← Prev [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/01-lecturer-questions|Hỏi thầy]] · Next → [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/03-cp-team|Team CP]]
 
@@ -23,7 +23,6 @@ created: 2026-11-24
 | PQ-46 | Báo Bách **phạm vi ERD v03 nở thêm** theo D05, làm chung PQ-38 | Account (`PENDING`, `lease_until`, `sso_subject`, `migrating_to`, `new_country`, `shard_migration.lease_owner`, `lease_until`, trạng thái `ROLLING_BACK` và partial unique index), Catalogue (`branch_directory`), Search (`name_normalized` (chữ Latin và Thái), `doc_version`, `room_directory_replica`, bỏ `description` khỏi `search_vector`, bản số s1, s4, s7, store Elasticsearch), Booking (`booking_directory.request_fingerprint`, `touched_at`, `request_response`), bảng chung `parked_event`. Danh sách đủ: [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d05-data-storage-strategy/01-data-storage-strategy-walkthrough#12. Tác động tới các design sau\|D05 §12]] | Trước khi Bách sinh v03 (27/11) |
 | PQ-48 | Team **duyệt giao thức** G1 → G11 của [[design-rationales/architecture-design-rationales/06-data-storage-strategy-rationale\|Rationale 06]] | Đang là đề xuất. Không duyệt điểm nào thì sửa D05 §5 → §8; bố trí 15 PostgreSQL không bị ảnh hưởng. Reviewer PR: Luong Chi Bach | Cùng review S1-26 |
 | PQ-49 | Viết SDD phần lưu trữ ở `technical-documents/sdd/` | Hoãn theo Q6 (ngoại lệ AGENTS §4.2), làm sau khi PQ-48 xong. Owner `[CẦN ĐIỀN]` | Trước 01/12 |
-| PQ-50 | Backup lưu **ở đâu**, **bao lâu một lần**; tên biến connection string, port, credential của 15 PostgreSQL, 4 Redis, Elasticsearch trong DevOps registry; **`lc_ctype`** nào để `pg_trgm` sinh được trigram chữ Thái | Đề xuất: bucket R2 **private riêng** (không dùng 2 bucket ảnh public-read), `pg_dump` mỗi ngày + snapshot trước demo; encoding `UTF8`, `lc_ctype` kiểm bằng `show_trgm` ở GĐ2 (D05 §7.2); tên datasource và port như [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d05-data-storage-strategy/01-data-storage-strategy-walkthrough#2. Kiểm kê kho dữ liệu\|D05 §2]]. Chốt ở D15 và GĐ2 | Trước GĐ3 |
 | PQ-52 | Team PP duyệt các đề xuất giao thức nội bộ D06 và quyền phục hồi dữ liệu | Xem §3. Kết hợp rà giao thức lưu trữ D05 ở PQ-48 và kế hoạch backup D15 ở PQ-50 | Review D06 / D15 |
 | PQ-54 | Chuyển các đề xuất mô hình dữ liệu D06 cho Bách rà | Xem §4. Gộp với PQ-38 và PQ-46 trong lần cập nhật ERD v03 sau review | Trước khi sinh ERD v03 |
 | PQ-55 | D18/S1-16 đưa giao thức đối soát booking commit muộn ra bàn với CP và Squad 10 | Xem §5. Dùng lại PQ-32/33/41/42 cho kênh, dữ liệu, thanh toán và phối hợp PMS | D18 / S1-16 |
@@ -31,6 +30,7 @@ created: 2026-11-24
 | PQ-59 | Team **duyệt đề xuất** B1 → B7 (D12), H1 → H7 (D13) của [[design-rationales/frontend-design-rationales/03-booking-and-headless-components-rationale\|Rationale FE 03]] | Xem §8. Reviewer: Luong Chi Bach | Cùng review S1-29, S2-07 (01/12) |
 | PQ-61 | Team **duyệt đề xuất D07** E3 → E10, E12, E13 của [[design-rationales/architecture-design-rationales/07-edge-security-resilience-rationale\|Rationale 07]] | Xem §6. Không duyệt điểm nào thì sửa D07 và SDD Edge cùng đợt; E1, E2 đã chốt không bị ảnh hưởng. Reviewer: Luong Chi Bach | Cùng review S1-29 |
 | PQ-62 | Team **duyệt ngân sách CPU Máy 6 và bộ ngưỡng** (G12 của [[design-rationales/architecture-design-rationales/06-data-storage-strategy-rationale\|Rationale 06]]) | Minh yêu cầu 2026-11-25 (trao đổi trực tiếp). Đề xuất: CPU 18% ở demo, 50% ở trần contract, mức cao 111% ([[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d05-data-storage-strategy/01-data-storage-strategy-walkthrough#3.2. CPU\|D05 §3.2]]); ES chậm quá ngưỡng thì chuyển hẳn sang B1, tự quay lại một lần, lần hai trong 60 phút phải do người gỡ ([[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d05-data-storage-strategy/01-data-storage-strategy-walkthrough#7.8. Ngưỡng chuyển ES → B1\|§7.8]]); ngưỡng Máy 6 ([[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d05-data-storage-strategy/01-data-storage-strategy-walkthrough#9.5. Ngưỡng vận hành Máy 6\|§9.5]]). Thêm bảng `search_engine_flag` ở Search, gộp PQ-46 nếu duyệt. Cần chốt: số ngưỡng, ai là người vận hành gỡ `MANUAL`, nơi đặt Prometheus / Grafana. Số đo ở GĐ2 | Review PR #85 (AGENTS §6.3 #4e); số đo GĐ2 |
+| PQ-63 | Team **duyệt đề xuất D15** V6 → V12 của [[design-rationales/architecture-design-rationales/09-deployment-view-rationale\|Rationale 09]] và sơ đồ [[technical-documents/c4/08-deployment-provider-portal\|C4 Deployment]] | Xem §9. V1 → V5 đã chốt, không mở lại. Phần cần CP (Edge Proxy, CA cho Kafka) đi cùng PLAN-M2-01 PQ-110. Reviewer đề xuất: Luong Chi Bach, Tran Nhat Minh (phần Máy 6) | Review S1-30 |
 
 ## 2. Owner đề xuất (PQ-16, chờ xác nhận)
 
@@ -104,6 +104,21 @@ Tái dùng PQ-32 cho tên topic, correlation và lịch resend; PQ-33 cho cấu 
 | H2, H3 | Đồng ý headless nhận hàm tải thay vì service? |
 | H5, H6 | Đồng ý cách xử lý trả lời muộn và giữ lựa chọn? |
 | B7 (PQ-59) | Phần API đã chốt ở PQ-60 (Tran Nhat Minh xác nhận ở D10, 2026-11-26, xem [[technical-documents/c4/04-component-booking-service#4. API REST cho frontend (PQ-60)\|C4 L3 Booking Service §4]]); team chỉ còn duyệt cách frontend dùng API |
+
+## 9. PQ-63 - Đề xuất D15
+
+| Điểm | Cần team trả lời |
+|---|---|
+| V4 | (thuộc PQ-62, AGENTS #4e) Đồng ý Grafana Cloud, Alloy trên mọi VM và Ops Agent trên Máy 6? RAM Máy 6 ước ~6.9–7.1 GB, vượt ngưỡng vàng D05 |
+| V6 | Đồng ý Catalogue, Rating ở Máy 1; Event Notification, PMS Integration ở Máy 2? Search hai máy theo PLAN-M2-01 PQ-117 |
+| V7 | Đồng ý Edge Proxy nginx ở Máy 4 chia 443 theo hostname? CP xác nhận ở PLAN-M2-01 PQ-110 |
+| V8 | Đồng ý Cloud NAT, Máy 1, 2, 6 không có IP công khai? Giá ở PLAN-M2-01 PQ-107 |
+| V9 | Đồng ý một file Compose mỗi máy, thứ tự bật, cập nhật Máy 2 trước? |
+| V10 | Đồng ý GitHub Container Registry + GitHub Actions (PLAN-M2-01 PQ-108)? |
+| V11 | Đồng ý quy trình khôi phục Máy 6: owner service dừng ghi, Bách chặn writer cũ bằng ACL Kafka và cắt chuyển? (gộp phần D15 của PQ-52) |
+| V12 | Đồng ý k3s giữ phân bổ này, không vẽ sơ đồ riêng (go/no-go ở PLAN-M2-01 PQ-109)? |
+
+Không duyệt điểm nào thì sửa sơ đồ (spec → sinh lại), walkthrough và Rationale 09 cùng đợt. Chi tiết: [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d15-deployment-view/01-deployment-view-walkthrough\|D15 Walkthrough]].
 
 ## 🔗 Liên kết kiến thức
 - [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d06-messaging-integration/01-messaging-integration-walkthrough|D06 Messaging & Integration]]

@@ -25,6 +25,9 @@ aliases: [C4 Architecture Documents]
 | 04 | [[technical-documents/c4/04-component-booking-service.excalidraw.svg\|04-component-booking-service.excalidraw.svg]] | Bản SVG nền sáng |
 | 06 | [[technical-documents/c4/06-component-booking-components\|C4 L3 - Booking Components]] | Frontend component 1/2 (ARCH-D03): element, traceability, spec, 7 mục discussion, checklist (Draft v1, D12, PQ-59). Số 04, 05 dành cho D10, D11; 07 cho S2-08 |
 | 06 | [[technical-documents/c4/06-component-booking-components.excalidraw\|06-component-booking-components.excalidraw]] | Sơ đồ Excalidraw Booking Components |
+| 08 | [[technical-documents/c4/08-deployment-provider-portal\|C4 Deployment - Provider Portal]] | Sơ đồ deploy chính thức cho M2 (D15, Draft v1): node, instance, traceability, spec, 7 mục discussion, checklist. V1 → V5 đã chốt, V6 → V12 chờ PQ-63. Số 05 dành cho D11, 07 cho S2-08 |
+| 08 | [[technical-documents/c4/08-deployment-provider-portal.excalidraw\|08-deployment-provider-portal.excalidraw]] | Sơ đồ Excalidraw deployment (sinh từ spec) |
+| 08 | [[technical-documents/c4/08-deployment-provider-portal.excalidraw.svg\|08-deployment-provider-portal.excalidraw.svg]] | Bản SVG nền sáng |
 
 ## 🔗 Liên kết kiến thức
 - [[knowledge/w1/03-c4-model/00-index|C4 Model Knowledge]]

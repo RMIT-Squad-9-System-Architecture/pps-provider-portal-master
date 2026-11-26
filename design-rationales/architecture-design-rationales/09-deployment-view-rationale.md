@@ -1,0 +1,125 @@
+---
+tags: [design-rationale, architecture, deployment, devops, backup, observability, milestone-1, milestone-2, pps]
+aliases: [Deployment View Rationale, Rationale D15]
+status: proposed
+created: 2026-11-26
+---
+# 🚀 Deployment View (D15) - Design Rationale
+
+> [!abstract] Tóm tắt
+> Ghi lý do của D15, sơ đồ deploy chính thức cho Milestone 2. **Đã chốt** (Tran Dinh Hai, 2026-11-26): V1 - backup vào bucket R2 private, `pg_dump` mỗi đêm, bucket lock 8 ngày, snapshot ổ đĩa trước mỗi lần demo (theo đề xuất của Tran Nhat Minh ở D05); V2 - PostgreSQL `UTF8`, `LC_COLLATE=C`, `LC_CTYPE=en_US.UTF-8`; V3 - tên biến kho dữ liệu trong DevOps registry; V5 - TLS cho mọi kết nối đi qua VM trong phần của PP (phần trên Máy 4 dùng chung với CP là PP đề xuất, chờ CP). **Đề xuất**: V4 - Grafana Cloud qua agent Alloy trên mọi VM, Máy 6 thêm Google Ops Agent cho Cloud Monitoring (nơi đặt công cụ đo thuộc PQ-62, chờ team); V6 → V12 chờ PQ-63. Ba điểm V2, V4, V5 chưa có đề xuất của Minh hay Bách nên chọn phương án an toàn nhất. Phân bổ máy và phương án A giữ nguyên như PLAN-M2-01. Mọi con số chưa đo. D15 không sửa tài liệu của người khác; việc cần họ cập nhật ở HO-M1-08 §7.
+
+**Điều hướng:** [[design-rationales/00-index|Design Rationales]] · [[design-rationales/architecture-design-rationales/00-index|Architecture Rationale Index]] · ← Prev [[design-rationales/architecture-design-rationales/08-booking-service-component-rationale|Booking Service Component]]
+
+## Mục lục
+
+| # | Mục |
+|---|---|
+| 1 | [[#1. Bối cảnh]] |
+| 2 | [[#2. Quyết định và đề xuất]] |
+| 3 | [[#3. Lựa chọn thay thế đã cân nhắc]] |
+| 4 | [[#4. Trade-off và rủi ro]] |
+| 5 | [[#5. Tác động tới quality attributes]] |
+| 6 | [[#6. Trạng thái phê duyệt]] |
+
+## 1. Bối cảnh
+
+D15 (S1-30, issue #79) vẽ sơ đồ deploy chính thức bằng Excalidraw (AGENTS §3a, §3f.7) và chuyển các việc mà D05, D06, D07, D09 để lại cho D15 thành cấu hình cụ thể. Deployment chỉ chấm ở Milestone 2 (DEP-U01 → DEP-U06). Ở Milestone 1, D15 là đầu vào cho D17 (ví dụ scalability, resilience) và cho GĐ2, GĐ3 của [[sandbox/planning/plan-milestone-2/plan-m2-01-deployment-research/00-index|PLAN-M2-01]].
+
+Những điểm sau đã chốt từ trước và D15 không mở lại:
+
+| Đã chốt | Nguồn |
+|---|---|
+| Phương án A: 10 VM trên 3 tài khoản GCP Free Trial, region asia-southeast1 | PQ-104, [[design-rationales/architecture-design-rationales/05-deployment-hosting-rationale\|Rationale 05]] |
+| Mọi kho của PP ở Máy 6: 15 PostgreSQL, 4 Redis, 1 Elasticsearch, không standby | PQ-44, PQ-119 (d), [[design-rationales/architecture-design-rationales/04-physical-shard-and-booking-standby-rationale\|Rationale 04]] |
+| Account, Booking chạy trên cả Máy 1 và Máy 2 | Tài liệu VM 25/11, PLAN-M2-01 §1 |
+| Docker Compose trước, k3s chỉ ở GĐ6 khi Compose đã ổn | PLAN-M2-01, 2026-11-25 |
+| Kafka một broker dùng chung CP; Máy 4 chung Kafka + Gateway + Discovery | D03 R13, Forum D02, CP K09, K51 |
+| E1, E2 của D07: Token Revocation Store fail-closed; token trong bộ nhớ và cookie HttpOnly | Tran Dinh Hai 2026-11-25 |
+| PMS là client của broker Kafka trên Máy 4 của từng squad | PP PM4, CP K62 (2026-11-25); Squad 10 chưa xác nhận (PQ-114) |
+
+Năm điểm D15 phải chốt (AGENTS §6.3 #8): nơi và chu kỳ backup, `lc_ctype` cho chữ Thái và tên biến DevOps (ba phần của PQ-50), nơi đặt công cụ đo (phần của PQ-62), có bật TLS nội bộ hay không (D07 §12). Ngày 2026-11-26 người dùng đặt luật cho D15: tra repo xem Minh hoặc Bách đã đề xuất chưa, có thì theo, không có thì chọn phương án an toàn nhất. Kết quả tra: Minh đề xuất backup ở PQ-50 (commit `33d7677`) và Kafka SASL/SCRAM qua TLS ở D06 §8; Bách chưa đề xuất điểm nào; nhánh `feature/minh/m2-01-deployment` chưa có commit.
+
+## 2. Quyết định và đề xuất
+
+| # | Nội dung | Vì sao | Trạng thái |
+|---|---|---|---|
+| V1 | Backup vào bucket **R2 private riêng** `pp-db-backups` (không dùng hai bucket ảnh public-read). `pg_dump` từng instance **mỗi đêm**, chạy lần lượt ngoài giờ demo, tên file theo ngày. **Bucket lock 8 ngày** chặn xóa và ghi đè, lifecycle xóa bản cũ hơn 8 ngày (còn khoảng 7 bản), cảnh báo khi bản mới nhất cũ hơn 26 giờ. Snapshot ổ đĩa Máy 6 **trước mỗi lần demo** | Theo đề xuất của Minh. Backup nằm **ngoài GCP** nên vẫn còn khi tài khoản B bị khóa, rủi ro lớn nhất trong [[sandbox/planning/plan-milestone-2/plan-m2-01-deployment-research/08-risks-and-drills\|08 Risks]]. R2 không có token "chỉ ghi" (Object Read & Write vẫn xóa được), nên chống xóa bằng bucket lock: máy bị chiếm cũng không xóa hay ghi đè được bản còn trong hạn khóa. Lifecycle xóa theo tuổi, nên phải có cảnh báo tuổi backup để job chết không làm mất hết bản cũ | ✅ Tran Dinh Hai 2026-11-26 (PQ-50) |
+| V2 | PostgreSQL `initdb` với `--encoding=UTF8 --lc-collate=C --lc-ctype=en_US.UTF-8`. GĐ2 kiểm bằng `SELECT show_trgm('โรงแรม')` | `LC_COLLATE=C` không đổi thứ tự khi glibc lên phiên bản mới, nên không làm hỏng index; D05 đã sắp xếp bằng `COLLATE "C"`. `en_US.UTF-8` có sẵn trong image `postgres` chính thức bản Debian (không dùng bản `-alpine` vì musl khác glibc), và các locale UTF-8 của glibc thường phân loại ký tự giống nhau, nên `th_TH.UTF-8` không thêm được trigram Thái nào (giả định, kiểm ở GĐ2). Không sinh trigram thì `LIKE` vẫn đúng, chỉ chậm hơn (D05 §7.2) | ✅ Tran Dinh Hai 2026-11-26 (PQ-50) |
+| V3 | Tên biến kho dữ liệu: `PP_DB_<DATASOURCE>_URL` / `_USERNAME` / `_PASSWORD`, user migration `PP_DB_<DATASOURCE>_MIGRATION_*`; Redis `PP_REDIS_<STORE>_*` (giữ `REVOCATION_REDIS_*` đã có); `PP_SEARCH_ES_*`; backup `PP_BACKUP_R2_*`; TLS `PP_INTERNAL_CA_CERT`; Kafka `PP_KAFKA_*`; đo `GRAFANA_CLOUD_*` | Một mẫu tên cho 15 datasource, đọc tên là biết kho nào; khai báo trước GĐ3 (AGENTS §4.4) | ✅ Tran Dinh Hai 2026-11-26 (PQ-50) |
+| V4 | Đo bằng **Grafana Cloud bản managed** (Prometheus, Loki, Tempo, Grafana; gói free). Mọi VM chạy agent **Grafana Alloy** nhận OpenTelemetry. Máy 6 chạy thêm **Google Ops Agent** để **Cloud Monitoring** cảnh báo CPU, RAM, đĩa theo ngưỡng D05 §9.5, độc lập với Grafana. Mỗi agent có giới hạn RAM (Alloy khoảng 200 MB, Ops Agent khoảng 150 MB, ước tính) | Không VM nào còn chỗ cho stack tự host: Máy 4 đã ~4.9 GB, Máy 3 chỉ 2 GB shared-core, 4 vCPU dư ở C dành cho việc chuyển ES hoặc nâng Máy 4 (DR-19). Hai agent có vai trò khác nhau: Alloy mang log, trace, metric của service mà D02 §5.4 đã hứa; Ops Agent là đường cảnh báo RAM, đĩa của Máy 6 còn chạy khi Alloy hoặc Grafana Cloud hỏng (không có agent thì Cloud Monitoring chỉ đo được CPU). Cái giá: RAM Máy 6 ước ~6.9–7.1 GB, vượt ngưỡng vàng 6.8 GB của D05 §9.5 | 📝 Tran Dinh Hai chọn cho D15 (2026-11-26); nơi đặt công cụ đo và ngưỡng chờ team ở PQ-62 (AGENTS #4e) |
+| V5 | **TLS cho mọi kết nối đi qua VM**, cấp bằng một CA nội bộ: Kafka `SASL_SSL` (9093), Redis TLS, Eureka HTTPS, Elasticsearch HTTPS, PostgreSQL `sslmode=verify-full`, Gateway → service HTTPS. Edge Proxy và Máy 3 dùng chứng chỉ công khai cho domain (PQ-106), cấp bằng Let's Encrypt kiểu DNS-01 qua Cloudflare vì Máy 4 chỉ mở 443 nên kiểu HTTP-01 không dùng được | Nối hai đề xuất có sẵn: SASL/SCRAM qua TLS của Minh (D06 §8) và TLS cho Redis, Eureka, Elasticsearch (D07, SDD §7). Mọi kết nối của PP đều qua mạng giữa các VM, và Gateway → Token Revocation Store đi qua peering giữa hai tài khoản. Bật cho tất cả thì không phải chứng minh từng kết nối không chở mật khẩu hay JWE | ✅ Tran Dinh Hai 2026-11-26 cho các chặng của PP · 📝 phần trên Máy 4 dùng chung với CP (Kafka `SASL_SSL` 9093, TLS của Eureka chung, CA mà CP và PMS phải tin) là PP đề xuất, chờ CP (PQ-110, PR #3) |
+| V6 | 10 instance: Máy 1 có Account, Booking, Search, Catalogue, Rating; Máy 2 có Account, Booking, Search, Event Notification, PMS Integration | Theo PLAN-M2-01 §1; Search hai máy theo contract (PQ-117) | 📝 PQ-63 (Search: PQ-117) |
+| V7 | **Edge Proxy** nginx trên Máy 4 nhận 443 và chia theo hostname cho Gateway PP, Gateway CP; trình duyệt gọi thẳng `api-pp.<domain>` (PQ-118 (a)) | Hai Gateway chung một IP không cùng nghe 443 được; D07 E2 đã chọn (a) | 📝 PQ-63, chờ CP ở PQ-110 |
+| V8 | **Cloud NAT** cho tài khoản B: Máy 1, 2, 6 không có IP công khai, chỉ đi ra ngoài; SSH quản trị qua **IAP TCP forwarding** (firewall chỉ mở cổng 22 cho `35.235.240.0/20`, quyền `roles/iap.tunnelResourceAccessor`) | Không có địa chỉ công khai thì không ai dò được DB, Redis; backup và telemetry cũng đi đường này. Máy không có IP công khai thì không SSH thẳng từ IP thành viên được; IAP miễn phí và không mở cổng nào ra internet | 📝 PQ-63, giá kiểm ở GĐ1 (PQ-107) |
+| V9 | Một file Compose cho mỗi máy (`machine-1` → `machine-6`). Mỗi container có giới hạn RAM, `cpus`, `cpu_shares` (D05 §3.2), healthcheck 30 s, `restart: always`. Thứ tự bật: Máy 6 → Máy 4 → Máy 5 → Máy 1, 2 → Gateway nhận traffic → Máy 3. Service tự thử kết nối lại. Cập nhật Máy 2 trước rồi Máy 1; vì hai phiên bản chạy cùng lúc trên một DB, migration Flyway và envelope Kafka phải tương thích ngược một phiên bản (thêm trước, xóa ở bản sau) | Máy bật tắt theo lịch nên không có thứ tự chắc chắn giữa các VM (PLAN-M2-01 §4) | 📝 PQ-63; số đo ở GĐ2 (PQ-62) |
+| V10 | Image ở GitHub Container Registry, build bằng GitHub Actions `linux/amd64`, VM dùng token chỉ đọc | Dựng lại một máy từ GitHub (drill T10) | 📝 PQ-63, PQ-108 |
+| V11 | Quy trình khôi phục Máy 6 (phần D15 của PQ-52): giữ mọi service PP dừng tới khi đối soát xong (Gateway tự trả `503` khi không còn instance, BE-U07, không cần thêm chế độ chỉ đọc); Bách (owner hạ tầng, đề xuất ở PQ-16) chặn writer cũ bằng ACL Kafka và cắt chuyển; restore vào instance mới; dựng lại directory; đối soát Booking với PayPal, CP, PMS rồi mới bật lại service | D06 Q5 để quyền dừng ghi, fence và cắt chuyển cho D15 | 📝 PQ-52, PQ-63 |
+| V12 | Kubernetes không có sơ đồ riêng: k3s giữ đúng phân bổ này bằng `nodeSelector` (`machine`, `team`) và taint, theo [[sandbox/planning/plan-milestone-2/plan-m2-01-deployment-research/06-kubernetes-bonus\|PLAN-M2-01 06]] | Một sơ đồ cho cả hai cách chạy; k3s là điểm cộng, có thể bỏ | 📝 PQ-63, go/no-go ở PQ-109 |
+
+## 3. Lựa chọn thay thế đã cân nhắc
+
+| Điểm | Phương án đã loại | Vì sao loại |
+|---|---|---|
+| V1 | Cloud Storage ở tài khoản B | Tài khoản B bị khóa là mất cả DB lẫn backup |
+| V1 | Cloud Storage ở tài khoản C | Phải cấp quyền chéo tài khoản; C đang giữ Kafka, Gateway của cả squad nên chủ C phải đồng ý |
+| V1 | Chỉ snapshot ổ đĩa | Snapshot ở cùng tài khoản B; không khôi phục riêng một DB được (trường hợp xóa nhầm ở D05 §9.2) |
+| V2 | `LC_CTYPE=C` | Không phân loại ký tự ngoài ASCII, nên chắc chắn không có trigram chữ Thái |
+| V2 | `th_TH.UTF-8` | Phải build image riêng để sinh locale, mà không thêm trigram nào so với `en_US.UTF-8` (giả định, kiểm ở GĐ2) |
+| V2 | `LC_COLLATE=en_US.UTF-8` | Thứ tự phụ thuộc phiên bản glibc; đổi image có thể làm index sai thứ tự |
+| V2 | Locale `C.UTF-8` dựng sẵn (builtin) của PostgreSQL 17 | Không phụ thuộc glibc, phân loại ký tự theo Unicode. Chưa chọn vì D05 chưa chốt phiên bản PostgreSQL; xem lại nếu dùng PostgreSQL 17 |
+| V4 | Prometheus, Loki, Tempo, Grafana trên Máy 4 | Máy 4 ~4.9 GB, thêm k3s ~6.9 GB (PLAN-M2-01 §2); không còn chỗ |
+| V4 | VM mới ở tài khoản C | Lấy mất 2 trong 4 vCPU dư, là chỗ duy nhất để chuyển ES ra khỏi Máy 6 hoặc nâng Máy 4 (DR-19) |
+| V4 | Trên Máy 3 | e2-small 2 GB shared-core, chỉ đủ cho nginx |
+| V4 | Chỉ Cloud Monitoring | Không có trace và không gom log theo `correlationId` như D02 §5.4 đã hứa |
+| V4 | Chỉ Alloy trên Máy 6, bỏ Ops Agent | Tiết kiệm khoảng 150 MB nhưng cảnh báo RAM, đĩa Máy 6 phụ thuộc Alloy và Grafana Cloud; giữ Ops Agent vì cảnh báo D05 §9.5 cần đường độc lập (Tran Dinh Hai 2026-11-26) |
+| V4 | Chỉ Ops Agent trên Máy 6, Alloy ở máy khác | Log container DB không vào Grafana; hai nơi xem số liệu |
+| V5 | Chỉ TLS cho kết nối chở mật khẩu | Gateway → service chở JWE và partner key, nên vẫn phải bật; khó chứng minh khi vấn đáp |
+| V5 | Dựa vào mã hóa mạng của GCP | Là cam kết của nhà cung cấp, không nằm trong thiết kế của nhóm và không demo được |
+| V7 | Hai Gateway dùng hai port khác 443 | Mạng RMIT có thể chặn port lạ (drill T12) |
+| V8 | IP ngoài + firewall chặn chiều vào | Máy có địa chỉ công khai, an toàn phụ thuộc hoàn toàn vào firewall đúng |
+
+## 4. Trade-off và rủi ro
+
+| Trade-off / rủi ro | Cách xử lý |
+|---|---|
+| Backup mỗi đêm thì RPO tới **24 giờ** khi hỏng đĩa Máy 6 | Snapshot trước demo; đối soát Booking với PayPal, CP, PMS theo D05 §9.2 và V11; số lần backup tăng được nếu đo thấy `pg_dump` rẻ |
+| Grafana Cloud là bên thứ ba: dữ liệu ra ngoài, gói free có giới hạn và có thể đổi | Log không chứa mật khẩu, token, email, số điện thoại; kiểm giới hạn gói ở GĐ1. Khi Alloy hoặc Grafana Cloud hỏng, Ops Agent vẫn đưa CPU, RAM, đĩa Máy 6 lên Cloud Monitoring |
+| RAM Máy 6 ~6.9–7.1 GB khi có hai agent, vượt ngưỡng vàng 6.8 GB của D05 §9.5 | Giới hạn RAM từng agent; đo ở GĐ2. D15 không sửa D05: đề nghị Minh (owner D05, PQ-62) xem lại ngân sách RAM hoặc ngưỡng (HO-M1-08 §7); nếu phải bớt thì bỏ Ops Agent trước vì CPU Máy 6 vẫn đo được không cần agent |
+| Gói free giới hạn **10.000 metric series**; 10 instance Spring Boot xuất JVM, HTTP, Hikari, Kafka metrics có thể chạm trần (ước tính tới ~1.000 series mỗi instance). Hết hạn mức thì gói free dừng nhận, không tính tiền | Lọc metric không dùng ngay trong Alloy, giữ metric cho SLO và ngưỡng D05 §9.5; đếm series thật ở GĐ2. Số liệu gói free lấy từ blog tổng hợp, kiểm lại trang giá ở GĐ1 |
+| TLS thêm việc quản lý chứng chỉ và một chút CPU | Một CA nội bộ, chứng chỉ theo máy; pool giữ kết nối nên handshake hiếm. Chi phí mã hóa dữ liệu nhỏ so với 0.03 vCPU đã dành cho agent ở D05 §3.2 (ước tính, đo ở GĐ2) |
+| Khóa CA nội bộ lộ thì giả được mọi máy | Khóa CA không nằm trên VM nào; chỉ dùng khi cấp chứng chỉ |
+| Cloud NAT tốn thêm tiền | Kiểm giá ở GĐ1 (PQ-107); nếu quá đắt lùi về IP ngoài + chặn chiều vào |
+| Job backup chết mà không ai biết thì lifecycle xóa dần bản cũ | Cảnh báo khi bản mới nhất cũ hơn 26 giờ (V1) |
+| Hai phiên bản chạy cùng lúc khi cập nhật | Migration và envelope tương thích ngược một phiên bản (V9) |
+| Máy 4, Máy 6 vẫn là điểm lỗi đơn | Không đổi so với Rationale 04, 05; drill T06 và khôi phục theo V11 |
+| `en_US.UTF-8` có thể không sinh trigram cho dấu thanh tiếng Thái | Kết quả vẫn đúng vì `LIKE` không phụ thuộc trigram; chỉ chậm hơn trong phạm vi một city (D05 §7.2) |
+
+## 5. Tác động tới quality attributes
+
+| Quality attribute | Tác động |
+|---|---|
+| Resilience | Backup ngoài GCP; Ops Agent và Cloud Monitoring cảnh báo Máy 6 độc lập với Grafana; thứ tự bật và tự kết nối lại |
+| Security | TLS mọi chặng, CA nội bộ, Cloud NAT không mở cửa vào; SSH chỉ qua IAP; backup không xóa được trong 8 ngày (bucket lock) |
+| Scalability | Không đổi số instance; ES chuyển sang C bằng đổi biến môi trường khi cần |
+| Performance | Thêm TLS và agent, ước tính không đáng kể, đo ở GĐ2 |
+| Maintainability | Một mẫu tên biến, một file Compose mỗi máy, một sơ đồ cho cả Compose và k3s |
+| Extensibility | Đổi nhà cung cấp đo hoặc nơi backup chỉ đổi biến (`GRAFANA_CLOUD_*`, `PP_BACKUP_R2_*`) |
+
+## 6. Trạng thái phê duyệt
+
+| Phần | Trạng thái |
+|---|---|
+| V1, V2, V3 | ✅ Tran Dinh Hai 2026-11-26; đóng PQ-50. Đo và kiểm ở GĐ2 |
+| V4 | 📝 Tran Dinh Hai chọn cho D15 (2026-11-26); nơi đặt công cụ đo và ngưỡng chờ team ở PQ-62 (AGENTS #4e) |
+| V5 | ✅ Tran Dinh Hai 2026-11-26 cho các chặng của PP · 📝 phần trên Máy 4 dùng chung chờ CP (PQ-110, PR #3) |
+| V6 → V12 | 📝 Đề xuất, chờ team duyệt ở PQ-63; phần cần CP hoặc Squad 10 theo PQ-110, PQ-113, PQ-114 |
+
+## 🔗 Liên kết kiến thức
+- [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d15-deployment-view/01-deployment-view-walkthrough|D15 Walkthrough]]
+- [[technical-documents/c4/08-deployment-provider-portal|C4 Deployment - Provider Portal]]
+- [[technical-documents/devops/00-index|DevOps registry]]
+- [[design-rationales/architecture-design-rationales/05-deployment-hosting-rationale|Deployment Hosting Rationale]]
+- [[design-rationales/architecture-design-rationales/06-data-storage-strategy-rationale|Data Storage Strategy Rationale]]
+- [[design-rationales/architecture-design-rationales/07-edge-security-resilience-rationale|Edge, Security & Resilience Rationale]]
+- [[sandbox/planning/plan-milestone-2/plan-m2-01-deployment-research/00-index|PLAN-M2-01 Deployment Research]]
