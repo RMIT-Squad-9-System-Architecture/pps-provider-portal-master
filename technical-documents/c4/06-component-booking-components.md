@@ -31,6 +31,7 @@ design: D12
 |---|---|
 | File | [[technical-documents/c4/06-component-booking-components.excalidraw\|06-component-booking-components.excalidraw]] |
 | Đánh số | `04`, `05` dành cho hai backend component (D10, D11); `07` cho headless (S2-08) |
+| Màu chữ và tiêu đề | Theo D08 (Luong Chi Bach chốt 2026-11-26): chữ `#111827` trên box container và hệ thống ngoài, chữ trắng trên Person; tiêu đề dạng `[<Level> Diagram] <tên>`. Lệch bảng màu chữ của [[c4-rules/03-excalidraw-c4-drawing#2. Ký hiệu element\|C4 Rules §2]] (ghi chữ trắng), chờ team sửa rule cho khớp |
 | Phạm vi | Bên trong Booking Components; container khác là hộp đóng (ARCH-D04) |
 | Convention | Component Group nét đứt cho tầng UI và tầng hook; nét đứt = gọi ngược qua template được truyền |
 
@@ -68,7 +69,7 @@ Hàng xóm: `page`, `headless_components`, `reusable_components`, `utility`, `st
 ## 4. Spec
 
 ```json
-{ "title": "Component Diagram: Booking Components (Headless)",
+{ "title": "[Component Diagram] Booking Components",
   "elements": [
     { "id": "booking_components", "kind": "container_boundary", "name": "Booking Components", "tech": "React" },
     { "id": "booking_workflow", "kind": "component", "name": "Booking Workflow", "tech": "React", "parent": "booking_components", "covers": ["PP-ROOM-M02"] },
