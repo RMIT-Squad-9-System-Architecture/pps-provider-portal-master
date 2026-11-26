@@ -11044,9 +11044,9 @@ No crossing lines ^632c1872
     {
       "id": "r_app_web",
       "type": "arrow",
-      "x": 200,
+      "x": 420,
       "y": 485,
-      "width": 545,
+      "width": 325,
       "height": 800,
       "angle": 0,
       "strokeColor": "#555555",
@@ -11077,7 +11077,7 @@ No crossing lines ^632c1872
           800
         ],
         [
-          545,
+          325,
           800
         ]
       ],
@@ -11089,7 +11089,7 @@ No crossing lines ^632c1872
         "elementId": "provider_web_app",
         "mode": "orbit",
         "fixedPoint": [
-          0.2222,
+          0.8333,
           1.0
         ]
       },
@@ -11105,7 +11105,7 @@ No crossing lines ^632c1872
     {
       "id": "2f83f42d",
       "type": "text",
-      "x": 212,
+      "x": 432,
       "y": 880,
       "width": 108.26359375,
       "height": 32.5,

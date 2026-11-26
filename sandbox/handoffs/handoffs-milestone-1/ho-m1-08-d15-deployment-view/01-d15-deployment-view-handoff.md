@@ -19,7 +19,7 @@ created: 2026-11-26
 | Sơ đồ Excalidraw + SVG, đặc tả, spec, 7 mục discussion | [[technical-documents/c4/08-deployment-provider-portal\|C4 Deployment]] |
 | Walkthrough 13 mục, kèm 4 view làm việc (vùng mạng và cổng, Máy 6, backup, thứ tự bật); cả 5 sơ đồ vẽ lại 2026-11-26 theo cách của D08, không có đường cắt nhau | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d15-deployment-view/01-deployment-view-walkthrough\|D15 Walkthrough]] |
 | Rationale V1 → V12 | [[design-rationales/architecture-design-rationales/09-deployment-view-rationale\|Rationale 09]] |
-| 13 dòng biến mới (V3) | [[technical-documents/devops/00-index\|DevOps registry]] |
+| 14 dòng biến mới, tên theo V3 (nguồn V1, V2, V4, V5) | [[technical-documents/devops/00-index\|DevOps registry]] |
 | Đóng PQ-50, mở PQ-63 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/00-index\|Sổ PQ]] |
 
 ## 2. Đã chốt (không mở lại khi review)
