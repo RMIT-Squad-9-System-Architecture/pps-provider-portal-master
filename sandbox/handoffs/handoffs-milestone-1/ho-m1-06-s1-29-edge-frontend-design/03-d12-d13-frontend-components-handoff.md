@@ -8,7 +8,7 @@ created: 2026-11-25
 # 🤝 Bàn giao D12, D13 cho review và việc kế tiếp
 
 > [!abstract] Tóm tắt
-> D12 có walkthrough và component diagram v1; D13 có walkthrough và bản vẽ làm việc. B1 → B7, H1 → H7 chờ review (PQ-59). Minh cần xác nhận API ở D10 (PQ-60) và vẽ sơ đồ headless chính thức (S2-08).
+> D12 có walkthrough và component diagram v1; D13 có walkthrough và bản vẽ làm việc. B1 → B7, H1 → H7 chờ review (PQ-59). Minh đã xác nhận API ở D10 (PQ-60, 2026-11-26); còn việc vẽ sơ đồ headless chính thức (S2-08).
 
 **Điều hướng:** ⬆ [[sandbox/handoffs/handoffs-milestone-1/ho-m1-06-s1-29-edge-frontend-design/00-index|HO-M1-06]] · ← Prev [[sandbox/handoffs/handoffs-milestone-1/ho-m1-06-s1-29-edge-frontend-design/02-d09-frontend-container-handoff|D09 Handoff]]
 
@@ -17,7 +17,7 @@ created: 2026-11-25
 | Ai | Việc | Đọc |
 |---|---|---|
 | Bách | Review B1 → B7, H1 → H7 | [[design-rationales/frontend-design-rationales/03-booking-and-headless-components-rationale#2. Đề xuất\|Rationale FE 03 §2]] |
-| Minh | Ở D10: xác nhận hoặc sửa API frontend | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d12-fe-component-business/01-booking-components-walkthrough#5. API đề xuất cho frontend\|D12 §5]] |
+| Minh | ✅ Đã xác nhận API frontend ở D10 (PQ-60, 2026-11-26) | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d12-fe-component-business/01-booking-components-walkthrough#5. API đề xuất cho frontend\|D12 §5]] |
 | Minh | S2-08: vẽ sơ đồ headless chính thức, số `07` | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d13-fe-component-headless/01-headless-components-walkthrough#2. Các component\|D13 §2]] |
 | Hải | S2-07: hoàn thiện sau review; review S2-08; S1-23c wireframe theo D12 §4, §7 | [[technical-documents/c4/06-component-booking-components\|C4 L3]] |
 
@@ -37,7 +37,7 @@ created: 2026-11-25
 | D12 | 17 element, 19 mũi tên, 0 cắt nhau, 0 chồng (script) |
 | D13 | 14 element, 14 mũi tên, 0 cắt nhau, 0 chồng (script) |
 | Headless không có mũi tên tới service, store, Gateway | Đúng (H2) |
-| API frontend | Đề xuất, chưa đối chiếu D10 |
+| API frontend | ✅ Đã đối chiếu với D10 và xác nhận ở PQ-60 ngày 2026-11-26 |
 | Code, test | Chưa có, thuộc M2 |
 
 ## 🔗 Liên kết kiến thức

@@ -89,6 +89,8 @@ created: 2026-11-24
 | Tài khoản bên ngoài | Tài khoản Cloudflare R2 cho M2; biến khai báo ở [[technical-documents/devops/00-index\|DevOps registry]] |
 | Design bị ảnh hưởng | D01 (cột service), D04 → D08, D10, D11 (đổi trọng tâm D11 sang PMS Integration nếu team đồng ý) |
 
+D08 hợp nhất hai view làm việc của D03 vào một sơ đồ C4 Container, áp dụng kho dữ liệu từ D05 và kết nối Kafka từ D06. Gateway và Discovery dùng topology của D03. Bản v2 (2026-11-26) đưa D07 vào bằng mô tả box và nhãn, không đổi topology; phần D07 ngoài E1, E2 là đề xuất (PQ-61, E11 ở PQ-53). [[technical-documents/c4/02-container-provider-portal|D08 Backend Container]]
+
 ## 🔗 Liên kết kiến thức
 - [[technical-documents/c4/01-context-provider-portal|C4 L1 - System Context]]
 - [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d02-system-context/01-system-context-walkthrough|D02 Walkthrough]]

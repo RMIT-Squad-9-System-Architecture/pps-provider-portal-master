@@ -30,6 +30,7 @@ Chưa có note walkthrough nào; thêm note khi bắt đầu walkthrough D14.
 | D07 | Luồng login + breaker, logout, refresh, hai cơ chế failover booking ([[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d07-edge-security-resilience/01-edge-security-resilience-walkthrough#8. Booking failover\|D07]]) | ✅ E1, E2 chốt 2026-11-25 · 📝 phần còn lại chờ PQ-61 |
 | D09 | Luồng mở trang, refresh, duyệt booking bắt đầu từ Page → gói → HttpUtil → Gateway ([[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d09-frontend-container/01-frontend-architecture-walkthrough#9. Màn hình, gói và API\|D09]]) | 📝 Đề xuất, chờ PQ-58 |
 | D12 | Luồng duyệt booking, `504` thì đọc lại trạng thái ([[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d12-fe-component-business/01-booking-components-walkthrough#6. Duyệt và hủy từng bước\|D12]]) | 📝 Đề xuất, chờ PQ-59 |
+| D10 | Lifeline component Booking và luồng tạo, duyệt, hủy, hoàn tiền, failover, khi hỏng ([[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d10-be-component-reservation-payment/01-booking-service-walkthrough\|D10 Walkthrough]] §1 → §7) | 🟡 D10 v1 chờ review; tên component cố định ở HO-M1-07 |
 
 ## 🔗 Liên kết kiến thức
 - [[design-rationales/geography-design-rationales/03-administrative-division-model#5. Quy tắc chọn shard|Geo Model §5]] - đầu vào S1-02: luồng tạo branch kiểm tra policy, luồng đổi cư trú chuyển shard

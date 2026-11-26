@@ -7,7 +7,7 @@ aliases: [PLAN-M1-02 D08, Backend Container Diagram]
 # D08 - Backend Container Diagram - Mục lục
 
 > [!abstract] Phạm vi
-> Gộp D03 → D07 thành đúng một backend container diagram, thể hiện multi-instance và trace được luồng tính năng.
+> Gộp D03, D05, D06 và D07 thành một sơ đồ C4 Container backend, thể hiện multi-instance và hỗ trợ truy vết luồng tính năng. Bản v2 (2026-11-26) đã đưa edge D07 vào; phần D07 khác là đề xuất chờ PQ-61, riêng E11 chờ CP (PQ-53).
 >
 > **Requirement:** ARCH-D01, ARCH-D05, ARCH-D06, M1-P02, BE-U01 → BE-U09 · **Đầu ra cuối:** `technical-documents/c4/`
 
@@ -15,20 +15,21 @@ aliases: [PLAN-M1-02 D08, Backend Container Diagram]
 
 ## 📚 Danh sách
 
-Chưa có note walkthrough nào; thêm note khi bắt đầu walkthrough D08.
-
 | # | Note | Nội dung |
 |---|---|---|
+| 01 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d08-backend-container/01-backend-container-walkthrough\|Backend Container Walkthrough]] | Căn cứ thiết kế, cách đưa D07 vào (v2) và bàn giao cho D10, D11, D14, D15 |
 
-## 📥 Đầu vào đã chốt
+## 📥 Đầu vào thiết kế
 
 | PQ / nguồn | Nội dung | Trạng thái |
 |---|---|---|
+| D03 | Bảy service nghiệp vụ, API Gateway, Discovery Service x 2 và số instance theo [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d03-service-decomposition/01-service-decomposition-walkthrough#3. Danh mục service\|D03 §3]] | 📝 D03 v0.4 chờ review S1-06 |
 | D05 | 15 PostgreSQL (cylinder theo shard + `global`), 4 Redis, **Elasticsearch là container riêng** nối Search; relay, indexer, applier, `SearchTermParser` (ICU4J) là component ([[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d05-data-storage-strategy/01-data-storage-strategy-walkthrough#2. Kiểm kê kho dữ liệu\|D05 §2]], [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d05-data-storage-strategy/01-data-storage-strategy-walkthrough#12. Tác động tới các design sau\|D05 §12]]) | ✅ Kho và số instance chốt 2026-11-25 (PQ-44, PQ-119) · 📝 giao thức chờ PQ-48 |
-| D06 | một broker, bảy service, group tách shard và đường CP/PMS ([[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d06-messaging-integration/01-messaging-integration-walkthrough#3. Topic và group PP\|D06]]) | 📝 Đề xuất, xem PQ-52 |
-| D07 | Gateway x 1, `Discovery Service` x 2 có credential, mũi tên Gateway → Token Revocation Store **chỉ đọc**, không thêm Redis cho rate limit ([[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d07-edge-security-resilience/01-edge-security-resilience-walkthrough#12. Tác động tới các design sau\|D07]]) | ✅ E1, E2 chốt 2026-11-25 · 📝 phần còn lại chờ PQ-61 |
+| D06 | Một broker dùng chung CP, Kafka nối bảy service PP, group tách shard và mang luồng CP/PMS ([[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d06-messaging-integration/01-messaging-integration-walkthrough\|D06]]) | Plan đã duyệt · 📝 Giao thức chờ PQ-52, PQ-53, PQ-55 và PMS contract |
+| D07 | Gateway x 1, `Discovery Service` x 2 có credential, mũi tên Gateway → Token Revocation Store **chỉ đọc**, không thêm Redis cho rate limit ([[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d07-edge-security-resilience/01-edge-security-resilience-walkthrough#12. Tác động tới các design sau\|D07]]) | ✅ E1, E2 chốt 2026-11-25 · 📝 phần còn lại chờ PQ-61 · Đã đưa vào D08 v2 ngày 2026-11-26 |
 
 ## 🔗 Liên kết kiến thức
+- [[technical-documents/c4/02-container-provider-portal|Đặc tả C4 Container backend]]
 - [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/01-overview|PLAN-M1-02 Overview]]
 - [[assignment-requirements/vi/01-common-requirements-vi|Common Requirements (VI)]]
 - [[c4-rules/00-index|C4 Rules]]

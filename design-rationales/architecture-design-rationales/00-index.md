@@ -20,6 +20,7 @@ aliases: [Architecture Design Rationales]
 | 05 | [[design-rationales/architecture-design-rationales/05-deployment-hosting-rationale\|Deployment Hosting Rationale]] | Hosting và phân bổ máy M2: 10 VM trên 3 tài khoản GCP (phương án A, **chốt 2026-11-25**), Compose trước k3s |
 | 06 | [[design-rationales/architecture-design-rationales/06-data-storage-strategy-rationale\|Data Storage Strategy Rationale]] | D05: bố trí 15 PostgreSQL (chốt), Elasticsearch cho `ANY`, cache theo phiên bản city, giao thức ghi nhiều instance (đề xuất, PQ-48), ngân sách CPU Máy 6 và ngưỡng ES → B1 (đề xuất, PQ-62) |
 | 07 | [[design-rationales/architecture-design-rationales/07-edge-security-resilience-rationale\|Edge, Security & Resilience Rationale]] | D07: fail-closed khi Redis thu hồi lỗi và nơi giữ token (chốt 2026-11-25); JWE có chữ ký, breaker theo instance, Eureka, rate limit, quota (đề xuất, PQ-61) |
+| 08 | [[design-rationales/architecture-design-rationales/08-booking-service-component-rationale\|Booking Service Component Rationale]] | D10: 18 component theo L1, sơ đồ gọn, giữ PP-MONEY-M03, API frontend PQ-60 (Tran Nhat Minh chốt 2026-11-26); phần lấy từ D05, D06, D07 vẫn đề xuất |
 
 ## 🔗 Liên kết kiến thức
 - [[AGENTS|Project Rules]]

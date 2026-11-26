@@ -1,14 +1,22 @@
 ---
-
 excalidraw-plugin: parsed
 excalidraw-autoexport: svg
 tags: [c4, excalidraw, context, pps]
 aliases: [Provider Portal System Context, C4 L1 Provider Portal]
-
 ---
-==⚠  Switch to EXCALIDRAW VIEW in the MORE OPTIONS menu of this document. ⚠== You can decompress Drawing data with the command palette: 'Decompress current Excalidraw file'. For more info check in plugin settings under 'Saving'
 
+# ✏️ D02 — Sơ đồ System Context
 
+> [!abstract] Tóm tắt
+> Sơ đồ C4 System Context v0.3 thể hiện phạm vi Provider Portal, các tác nhân và hệ thống bên ngoài tham gia vào RoomScanner.
+
+**Điều hướng:** ⬆ [[technical-documents/c4/00-index|C4 Architecture]] · [[technical-documents/c4/01-context-provider-portal|Đặc tả D02]]
+
+## 🔗 Liên kết kiến thức
+
+- [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d02-system-context/01-system-context-walkthrough|D02 Walkthrough]]
+
+%%
 # Excalidraw Data
 
 ## Text Elements
@@ -149,13 +157,12 @@ fee payment
 Provides PP shared
 rooms [Kafka] ^b8477f9e
 
-%%
 ## Drawing
 ```json
 {
  "type": "excalidraw",
  "version": 2,
- "source": "https://github.com/zsviczian/obsidian-excalidraw-plugin",
+ "source": "https://github.com/zsviczian/obsidian-excalidraw-plugin/releases/tag/2.29.4",
  "elements": [
   {
    "id": "3c6de1b7",
@@ -204,8 +211,8 @@ rooms [Kafka] ^b8477f9e
    "type": "text",
    "x": -251.34099729749664,
    "y": 79.93431884564271,
-   "width": 993.5999999999999,
-   "height": 22.5,
+   "width": 754.5593872070312,
+   "height": 20.7,
    "angle": 0,
    "strokeColor": "#1a1a1a",
    "backgroundColor": "transparent",
@@ -1684,10 +1691,10 @@ rooms [Kafka] ^b8477f9e
   {
    "id": "4dca4e42",
    "type": "text",
-   "x": 863.9687465743281,
-   "y": 549.3944764668057,
-   "width": 361.2,
-   "height": 17.5,
+   "x": 918.778936393664,
+   "y": 550.0944764668058,
+   "width": 251.57962036132812,
+   "height": 16.099999999999998,
    "angle": 0,
    "strokeColor": "#1a1a1a",
    "backgroundColor": "transparent",
@@ -1904,10 +1911,10 @@ rooms [Kafka] ^b8477f9e
   {
    "id": "3167c92b",
    "type": "text",
-   "x": 897.5687465743281,
-   "y": 677.0200919710826,
-   "width": 294.0,
-   "height": 35.0,
+   "x": 939.6459102706172,
+   "y": 678.4200919710826,
+   "width": 209.84567260742188,
+   "height": 32.199999999999996,
    "angle": 0,
    "strokeColor": "#1a1a1a",
    "backgroundColor": "transparent",
@@ -2466,8 +2473,8 @@ rooms [Kafka] ^b8477f9e
   {
    "id": "ed88bcf2",
    "type": "text",
-   "x": 662.3481572348305,
-   "y": 898.9,
+   "x": 592.98253530065,
+   "y": 782.3632793597808,
    "width": 100.36585998535156,
    "height": 32.199999999999996,
    "angle": 0,
@@ -2580,8 +2587,8 @@ rooms [Kafka] ^b8477f9e
   {
    "id": "d25f880e",
    "type": "text",
-   "x": 823.0048895489044,
-   "y": 898.7533173775379,
+   "x": 748.2102181323584,
+   "y": 780.250977377095,
    "width": 110.97787475585938,
    "height": 32.199999999999996,
    "angle": 0,
@@ -2694,8 +2701,8 @@ rooms [Kafka] ^b8477f9e
   {
    "id": "e556624c",
    "type": "text",
-   "x": 1193.2310324717034,
-   "y": 914.1978036561699,
+   "x": 1244.451158885021,
+   "y": 789.0992820208909,
    "width": 92.25985717773438,
    "height": 48.3,
    "angle": 0,
@@ -2737,9 +2744,9 @@ rooms [Kafka] ^b8477f9e
    "id": "r_partner_pms",
    "type": "arrow",
    "x": 1190.8128095271866,
-   "y": 1103.9737236430087,
+   "y": 1103.9737236430085,
    "width": 233.01674599080093,
-   "height": 0.355939303001378,
+   "height": 0.35593930300160537,
    "angle": 0,
    "strokeColor": "#555555",
    "backgroundColor": "transparent",
@@ -2752,8 +2759,8 @@ rooms [Kafka] ^b8477f9e
    "frameId": null,
    "roundness": null,
    "seed": 491995980,
-   "version": 262,
-   "versionNonce": 366429071,
+   "version": 263,
+   "versionNonce": 377942048,
    "isDeleted": false,
    "boundElements": [
     {
@@ -2761,7 +2768,7 @@ rooms [Kafka] ^b8477f9e
      "id": "684f5e0e"
     }
    ],
-   "updated": 1795463067581,
+   "updated": 1795599131986,
    "link": null,
    "locked": false,
    "points": [
@@ -2771,7 +2778,7 @@ rooms [Kafka] ^b8477f9e
     ],
     [
      -233.01674599080093,
-     0.355939303001378
+     0.35593930300160537
     ]
    ],
    "lastCommittedPoint": null,
@@ -2804,10 +2811,10 @@ rooms [Kafka] ^b8477f9e
   {
    "id": "684f5e0e",
    "type": "text",
-   "x": 1010.3083729954003,
-   "y": 1216.3350183678344,
-   "width": 344.4,
-   "height": 17.5,
+   "x": 997.2555550010243,
+   "y": 1088.0516932945095,
+   "width": 154.09776306152344,
+   "height": 32.199999999999996,
    "angle": 0,
    "strokeColor": "#1a1a1a",
    "backgroundColor": "transparent",
@@ -2827,7 +2834,7 @@ rooms [Kafka] ^b8477f9e
    "updated": 1795462627381,
    "link": null,
    "locked": false,
-   "text": "Shares partner rooms and bookings [Kafka]",
+   "text": "Shares partner rooms and\nbookings [Kafka]",
    "originalText": "Shares partner rooms and bookings [Kafka]",
    "fontSize": 14,
    "fontFamily": 7,
@@ -3452,8 +3459,8 @@ rooms [Kafka] ^b8477f9e
     "type": 3
    },
    "seed": 1390851129,
-   "version": 1,
-   "versionNonce": 647892280,
+   "version": 2,
+   "versionNonce": 1153401312,
    "isDeleted": false,
    "boundElements": [
     {
@@ -3465,17 +3472,23 @@ rooms [Kafka] ^b8477f9e
      "id": "r_pp_r2"
     }
    ],
-   "updated": 1764000000000,
+   "updated": 1795599131894,
    "link": null,
-   "locked": false
+   "locked": false,
+   "customData": {
+    "legacyTextWrap": true
+   },
+   "index": "b07",
+   "created": null,
+   "hasTextLink": false
   },
   {
    "id": "fb86c1cd",
    "type": "text",
-   "x": -68.79999999999998,
-   "y": 1105.0,
-   "width": 297.59999999999997,
-   "height": 80.0,
+   "x": -37.39453125,
+   "y": 1105,
+   "width": 234.7890625,
+   "height": 80,
    "angle": 0,
    "strokeColor": "#ffffff",
    "backgroundColor": "transparent",
@@ -3488,11 +3501,11 @@ rooms [Kafka] ^b8477f9e
    "frameId": null,
    "roundness": null,
    "seed": 1695753999,
-   "version": 1,
-   "versionNonce": 207388625,
+   "version": 2,
+   "versionNonce": 173673504,
    "isDeleted": false,
    "boundElements": [],
-   "updated": 1764000000000,
+   "updated": 1795599131894,
    "link": null,
    "locked": false,
    "text": "Cloudflare R2*\n[External System: S3-compatible\nobject storage]\nRoom images and provider logos",
@@ -3503,15 +3516,21 @@ rooms [Kafka] ^b8477f9e
    "verticalAlign": "middle",
    "containerId": "object_storage",
    "lineHeight": 1.25,
-   "autoResize": true
+   "autoResize": true,
+   "rawText": "Cloudflare R2*\n[External System: S3-compatible\nobject storage]\nRoom images and provider logos",
+   "hasTextLink": false,
+   "index": "b08",
+   "created": null,
+   "labelPosition": null,
+   "baseFontSize": null
   },
   {
    "id": "r_pp_r2",
    "type": "arrow",
-   "x": 478.8,
-   "y": 730,
-   "width": 238.8,
-   "height": 415,
+   "x": 477.9688548535624,
+   "y": 735.8774106362795,
+   "width": 231.9688548535624,
+   "height": 409.1302665568679,
    "angle": 0,
    "strokeColor": "#555555",
    "backgroundColor": "transparent",
@@ -3524,8 +3543,8 @@ rooms [Kafka] ^b8477f9e
    "frameId": null,
    "roundness": null,
    "seed": 311111476,
-   "version": 1,
-   "versionNonce": 404285458,
+   "version": 3,
+   "versionNonce": 799700000,
    "isDeleted": false,
    "boundElements": [
     {
@@ -3533,21 +3552,21 @@ rooms [Kafka] ^b8477f9e
      "id": "bf3b86ba"
     }
    ],
-   "updated": 1764000000000,
+   "updated": 1795599131981,
    "link": null,
    "locked": false,
    "points": [
     [
-     0.0,
+     0,
      0
     ],
     [
-     -58.80000000000001,
-     415
+     -57.96885485356239,
+     409.1225893637205
     ],
     [
-     -238.8,
-     415.0
+     -231.9688548535624,
+     409.1302665568679
     ]
    ],
    "lastCommittedPoint": null,
@@ -3555,22 +3574,34 @@ rooms [Kafka] ^b8477f9e
    "endArrowhead": "arrow",
    "elbowed": false,
    "startBinding": {
+    "mode": "orbit",
     "elementId": "provider_portal",
-    "focus": 0,
-    "gap": 4
+    "fixedPoint": [
+     0.08720777515105106,
+     0.9127922248489496
+    ]
    },
    "endBinding": {
+    "mode": "orbit",
     "elementId": "object_storage",
-    "focus": 0,
-    "gap": 4
-   }
+    "fixedPoint": [
+     0.5001,
+     0.5001
+    ]
+   },
+   "customData": {
+    "legacyTextWrap": true
+   },
+   "index": "b09",
+   "created": null,
+   "hasTextLink": false
   },
   {
    "id": "bf3b86ba",
    "type": "text",
-   "x": 348.6,
+   "x": 363.5830078125,
    "y": 1118.75,
-   "width": 142.79999999999998,
+   "width": 112.833984375,
    "height": 52.5,
    "angle": 0,
    "strokeColor": "#1a1a1a",
@@ -3584,11 +3615,11 @@ rooms [Kafka] ^b8477f9e
    "frameId": null,
    "roundness": null,
    "seed": 1570621945,
-   "version": 1,
-   "versionNonce": 249103478,
+   "version": 2,
+   "versionNonce": 662931488,
    "isDeleted": false,
    "boundElements": [],
-   "updated": 1764000000000,
+   "updated": 1795599131894,
    "link": null,
    "locked": false,
    "text": "Stores and serves\nimages [S3\nAPI/HTTPS]",
@@ -3599,15 +3630,21 @@ rooms [Kafka] ^b8477f9e
    "verticalAlign": "middle",
    "containerId": "r_pp_r2",
    "lineHeight": 1.25,
-   "autoResize": true
+   "autoResize": true,
+   "rawText": "Stores and serves\nimages [S3\nAPI/HTTPS]",
+   "hasTextLink": false,
+   "index": "b0A",
+   "created": null,
+   "labelPosition": null,
+   "baseFontSize": null
   },
   {
    "id": "r_provider_paypal",
    "type": "arrow",
-   "x": 436.79354343547925,
-   "y": 329.0179564118051,
-   "width": 636.7935434354793,
-   "height": 595.982043588195,
+   "x": 431.9856850123998,
+   "y": 329.0177291750714,
+   "width": 631.9856850123998,
+   "height": 595.98919146257,
    "angle": 0,
    "strokeColor": "#555555",
    "backgroundColor": "transparent",
@@ -3620,8 +3657,8 @@ rooms [Kafka] ^b8477f9e
    "frameId": null,
    "roundness": null,
    "seed": 922121677,
-   "version": 1,
-   "versionNonce": 161042649,
+   "version": 3,
+   "versionNonce": 1743681568,
    "isDeleted": false,
    "boundElements": [
     {
@@ -3629,25 +3666,25 @@ rooms [Kafka] ^b8477f9e
      "id": "930dd6a0"
     }
    ],
-   "updated": 1764000000000,
+   "updated": 1795599131977,
    "link": null,
    "locked": false,
    "points": [
     [
-     0.0,
-     0.0
+     0,
+     0
     ],
     [
-     -636.7935434354793,
-     0.0
+     -631.9856850123998,
+     0.0002272367336786374
     ],
     [
-     -636.7935434354793,
-     595.982043588195
+     -631.9856850123998,
+     595.9822708249287
     ],
     [
-     -516.7935434354793,
-     595.982043588195
+     -517.9856850123998,
+     595.98919146257
     ]
    ],
    "lastCommittedPoint": null,
@@ -3655,22 +3692,34 @@ rooms [Kafka] ^b8477f9e
    "endArrowhead": "arrow",
    "elbowed": false,
    "startBinding": {
+    "mode": "orbit",
     "elementId": "accommodation_provider",
-    "focus": 0,
-    "gap": 4
+    "fixedPoint": [
+     0.15,
+     0.85
+    ]
    },
    "endBinding": {
+    "mode": "orbit",
     "elementId": "payment_gateway",
-    "focus": 0,
-    "gap": 4
-   }
+    "fixedPoint": [
+     0.5001,
+     0.5001
+    ]
+   },
+   "customData": {
+    "legacyTextWrap": true
+   },
+   "index": "b0B",
+   "created": null,
+   "hasTextLink": false
   },
   {
    "id": "930dd6a0",
    "type": "text",
-   "x": -250.4,
+   "x": -246.68603515625,
    "y": 600.7589782059025,
-   "width": 100.8,
+   "width": 93.3720703125,
    "height": 52.5,
    "angle": 0,
    "strokeColor": "#1a1a1a",
@@ -3684,11 +3733,11 @@ rooms [Kafka] ^b8477f9e
    "frameId": null,
    "roundness": null,
    "seed": 369140571,
-   "version": 1,
-   "versionNonce": 1862494043,
+   "version": 2,
+   "versionNonce": 1511883808,
    "isDeleted": false,
    "boundElements": [],
-   "updated": 1764000000000,
+   "updated": 1795599131894,
    "link": null,
    "locked": false,
    "text": "Approves PMS\nfee payment\n[HTTPS]",
@@ -3699,15 +3748,21 @@ rooms [Kafka] ^b8477f9e
    "verticalAlign": "middle",
    "containerId": "r_provider_paypal",
    "lineHeight": 1.25,
-   "autoResize": true
+   "autoResize": true,
+   "rawText": "Approves PMS\nfee payment\n[HTTPS]",
+   "hasTextLink": false,
+   "index": "b0C",
+   "created": null,
+   "labelPosition": null,
+   "baseFontSize": null
   },
   {
    "id": "r_pms_partner",
    "type": "arrow",
-   "x": 951.7960635363856,
-   "y": 1030.066674926675,
-   "width": 245.01674599080093,
-   "height": 0.6635096668946971,
+   "x": 957.7960635363855,
+   "y": 1022.5905002658059,
+   "width": 233.01674599080104,
+   "height": 0.4940695819901748,
    "angle": 0,
    "strokeColor": "#555555",
    "backgroundColor": "transparent",
@@ -3720,8 +3775,8 @@ rooms [Kafka] ^b8477f9e
    "frameId": null,
    "roundness": null,
    "seed": 1796035740,
-   "version": 1,
-   "versionNonce": 300026768,
+   "version": 3,
+   "versionNonce": 1685318688,
    "isDeleted": false,
    "boundElements": [
     {
@@ -3729,17 +3784,17 @@ rooms [Kafka] ^b8477f9e
      "id": "b8477f9e"
     }
    ],
-   "updated": 1764000000000,
+   "updated": 1795599131986,
    "link": null,
    "locked": false,
    "points": [
     [
-     0.0,
-     0.0
+     0,
+     0
     ],
     [
-     245.01674599080093,
-     -0.6635096668946971
+     233.01674599080104,
+     -0.4940695819901748
     ]
    ],
    "lastCommittedPoint": null,
@@ -3747,23 +3802,35 @@ rooms [Kafka] ^b8477f9e
    "endArrowhead": "arrow",
    "elbowed": false,
    "startBinding": {
+    "mode": "orbit",
     "elementId": "shared_pms",
-    "focus": 0,
-    "gap": 4
+    "fixedPoint": [
+     0.7427475780124806,
+     0.25725242198751763
+    ]
    },
    "endBinding": {
+    "mode": "orbit",
     "elementId": "partner_squad",
-    "focus": 0,
-    "gap": 4
-   }
+    "fixedPoint": [
+     0.2557958286121239,
+     0.25579582861212335
+    ]
+   },
+   "customData": {
+    "legacyTextWrap": true
+   },
+   "index": "b0D",
+   "created": null,
+   "hasTextLink": false
   },
   {
    "id": "b8477f9e",
    "type": "text",
-   "x": 998.704436531786,
+   "x": 1012.439202156786,
    "y": 1012.2349200932276,
-   "width": 151.2,
-   "height": 35.0,
+   "width": 123.73046875,
+   "height": 35,
    "angle": 0,
    "strokeColor": "#1a1a1a",
    "backgroundColor": "transparent",
@@ -3776,11 +3843,11 @@ rooms [Kafka] ^b8477f9e
    "frameId": null,
    "roundness": null,
    "seed": 1033639717,
-   "version": 1,
-   "versionNonce": 389609434,
+   "version": 2,
+   "versionNonce": 538443808,
    "isDeleted": false,
    "boundElements": [],
-   "updated": 1764000000000,
+   "updated": 1795599131894,
    "link": null,
    "locked": false,
    "text": "Provides PP shared\nrooms [Kafka]",
@@ -3791,12 +3858,78 @@ rooms [Kafka] ^b8477f9e
    "verticalAlign": "middle",
    "containerId": "r_pms_partner",
    "lineHeight": 1.25,
-   "autoResize": true
+   "autoResize": true,
+   "rawText": "Provides PP shared\nrooms [Kafka]",
+   "hasTextLink": false,
+   "index": "b0E",
+   "created": null,
+   "labelPosition": null,
+   "baseFontSize": null
   }
  ],
  "appState": {
+  "theme": "light",
+  "viewBackgroundColor": "#ffffff",
+  "currentItemStrokeColor": "#1e1e1e",
+  "currentItemBackgroundColor": "transparent",
+  "currentItemFillStyle": "solid",
+  "currentItemStickynoteStrokeColor": "#1e1e1e",
+  "currentItemStrokeWidthKey": "medium",
+  "currentItemStrokeVariability": "constant",
+  "currentItemStrokeStyle": "solid",
+  "currentItemRoughness": 1,
+  "currentItemOpacity": 100,
+  "currentItemFontFamily": 5,
+  "currentItemFontSize": 20,
+  "currentItemTextAlign": "left",
+  "currentItemStartArrowhead": null,
+  "currentItemEndArrowhead": "arrow",
+  "currentItemArrowType": "round",
+  "currentItemFrameRole": null,
+  "scrollX": -135.8694020112661,
+  "scrollY": 66.21698764161815,
+  "zoom": {
+   "value": 0.57441
+  },
+  "currentItemRoundness": "round",
   "gridSize": null,
-  "viewBackgroundColor": "#ffffff"
+  "gridStep": 5,
+  "gridModeEnabled": false,
+  "gridColor": {
+   "Bold": "rgba(179, 179, 179, 0.5)",
+   "Regular": "rgba(204, 204, 204, 0.5)"
+  },
+  "colorTopPicks": {
+   "elementStroke": null,
+   "elementBackground": null,
+   "bucketFill": null,
+   "stickyNoteStroke": null,
+   "stickyNoteBackground": null
+  },
+  "fontTopPicks": null,
+  "currentStrokeOptions": null,
+  "frameRendering": {
+   "enabled": true,
+   "clip": true,
+   "name": true,
+   "outline": true,
+   "markerName": true,
+   "markerEnabled": true
+  },
+  "objectsSnapModeEnabled": false,
+  "activeTool": {
+   "type": "selection",
+   "customType": null,
+   "locked": false,
+   "fromSelection": false,
+   "lastActiveTool": null
+  },
+  "disableContextMenu": false,
+  "bindingPreference": "enabled",
+  "isMidpointSnappingEnabled": true,
+  "boxSelectionMode": "contain",
+  "inputDevice": "auto",
+  "showHints": true
  },
  "files": {}
 }
