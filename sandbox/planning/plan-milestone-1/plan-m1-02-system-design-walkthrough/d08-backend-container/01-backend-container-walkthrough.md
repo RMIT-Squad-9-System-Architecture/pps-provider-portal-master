@@ -7,7 +7,7 @@ aliases: [D08 Backend Container Walkthrough]
 # 🧩 D08 — Backend Container Walkthrough
 
 > [!abstract] Tóm tắt
-> D08 hợp nhất topology của D03, bố trí kho của D05, các đường tích hợp Kafka của D06 và edge của D07 thành một sơ đồ C4 Container backend. Đặc tả, sơ đồ Excalidraw và bảng truy vết nằm tại [[technical-documents/c4/02-container-provider-portal|Provider Portal — Backend Container]]. Bản v2 (2026-11-26) đã đưa D07 vào; phần D07 ngoài E1, E2 vẫn là đề xuất chờ PQ-61.
+> D08 hợp nhất topology của D03, bố trí kho của D05, các đường tích hợp Kafka của D06 và edge của D07 thành một sơ đồ C4 Container backend. Đặc tả, sơ đồ Excalidraw và bảng truy vết nằm tại [[technical-documents/c4/02-container-provider-portal|Provider Portal — Backend Container]]. Bản v2 (2026-11-26) đã đưa D07 vào; phần D07 khác vẫn là đề xuất chờ PQ-61, riêng E11 chờ CP (PQ-53).
 
 **Điều hướng:** [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d08-backend-container/00-index|🏠 D08]] · ⬆ [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/00-index|PLAN-M1-02]]
 

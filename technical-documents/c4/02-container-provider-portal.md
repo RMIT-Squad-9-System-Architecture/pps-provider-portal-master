@@ -19,7 +19,7 @@ status: in-progress
 
 Provider Web App là điểm vào ở cấp ứng dụng của sơ đồ backend. D09 sẽ mô tả thiết kế frontend. Customer Portal và Shared PMS đứng ngoài ranh giới PP. Kafka nằm trong sơ đồ vì PP sử dụng nó làm hạ tầng tích hợp. Đây là một broker dùng chung với CP. Guest và squad đối tác được mô tả trong D02, phía ngoài các đường gọi trực tiếp vào PP.
 
-Đường liền thể hiện lời gọi đồng bộ. Mũi tên đứt thể hiện phụ thuộc producer/consumer vào Kafka. Hướng dữ liệu của từng luồng được ghi ở §2. Các giao cắt không có nút nối. Mỗi PostgreSQL là một hình trụ riêng; ba kho `vn`, `th`, `global` khác vai trò và cùng thuộc service của cột đó. Các box chồng lệch 10 px đánh dấu nhiều instance của **cùng** container. Rate limit, kiểm JWE, kiểm partner key và breaker theo từng instance là chính sách bên trong API Gateway nên được ghi trong mô tả của box, không vẽ thành container riêng. Bộ đếm rate limit nằm trong bộ nhớ Gateway nên sơ đồ không có Redis thứ năm (D07 E6). Sơ đồ giữ màu nền và viền của bộ quy tắc C4. Theo yêu cầu tương phản của Obsidian Skills, nền xanh và xám dùng chữ tối `#1a1a1a`, còn nền xanh đậm của actor dùng chữ trắng.
+Đường liền thể hiện lời gọi đồng bộ. Mũi tên đứt thể hiện phụ thuộc producer/consumer vào Kafka. Hướng dữ liệu của từng luồng được ghi ở §2. Các giao cắt không có nút nối. Mỗi PostgreSQL là một hình trụ riêng; ba kho `vn`, `th`, `global` khác vai trò và cùng thuộc service của cột đó. Các box chồng lệch 10 px đánh dấu nhiều instance của **cùng** container. Rate limit, kiểm JWE, kiểm partner key và breaker theo từng instance là chính sách bên trong API Gateway nên được ghi trong mô tả của box, không vẽ thành container riêng. Bộ đếm rate limit nằm trong bộ nhớ Gateway nên sơ đồ không có Redis thứ năm (D07 E6 📝, PQ-61). Sơ đồ giữ màu nền và viền của bộ quy tắc C4. Theo yêu cầu tương phản của Obsidian Skills, nền xanh và xám dùng chữ tối `#1a1a1a`, còn nền xanh đậm của actor dùng chữ trắng.
 
 ## 2. Truy vết qua các container
 
@@ -47,7 +47,7 @@ Provider Web App là điểm vào ở cấp ứng dụng của sơ đồ backend
 | Provider Web App | Manages provider operations | Access token in memory, refresh cookie | ✅ E2 |
 | Kafka Broker | One broker shared with Customer Portal | Shared with CP; topic ACLs and quotas | 📝 D06 §8 (PQ-52) · 🤝 quota (PQ-53) |
 | Web App → Gateway | Calls portal API | Calls API + JWE | ✅ E2 |
-| Customer Portal → Gateway | Gets cities and booking status | Cities and status, partner key | Partner key theo contract (INT-M03) · 📝 secret Gateway → service E12 (PQ-61) |
+| Customer Portal → Gateway | Gets cities and booking status | Gets cities, status with key | Partner key theo contract (INT-M03) · 📝 secret Gateway → service E12 (PQ-61) |
 | Gateway → Token Revocation Store | Reads revocation status | Reads revoked:* only | ✅ D03 R7, E1 |
 | Customer Portal, Shared PMS → Kafka | `[Kafka]` | `[Kafka, SASL]` | 📝 D06 §8 (PQ-52) |
 
@@ -144,7 +144,7 @@ Mã container thống nhất với D03 và D02; mã kho PostgreSQL theo datasour
     {"id": "provider_uses_web", "from": "accommodation_provider", "to": "provider_web_app", "label": "Manages provider operations", "tech": "HTTPS", "covers": ["PP-REG-S01", "PP-ROOM-S01", "PP-BOOK-S02"]},
     {"id": "web_calls_gateway", "from": "provider_web_app", "to": "api_gateway", "label": "Calls API + JWE", "tech": "HTTPS", "covers": ["FE-L04", "BE-U05", "PP-LOGIN-M01"]},
     {"id": "gateway_discovery", "from": "api_gateway", "to": "discovery_service", "label": "Resolves service instances", "tech": "HTTP", "covers": ["BE-U06"]},
-    {"id": "cp_rest", "from": "customer_portal", "to": "api_gateway", "label": "Cities and status, partner key", "tech": "HTTPS", "covers": ["PP-API-01", "PP-API-09", "INT-M03", "BE-U04"]},
+    {"id": "cp_rest", "from": "customer_portal", "to": "api_gateway", "label": "Gets cities, status with key", "tech": "HTTPS", "covers": ["PP-API-01", "PP-API-09", "INT-M03", "BE-U04"]},
     {"id": "account_oidc", "from": "account_service", "to": "google_identity", "label": "Authenticates provider", "tech": "OIDC/HTTPS", "covers": ["PP-REG-U01", "PP-LOGIN-U01"]},
     {"id": "account_email", "from": "account_service", "to": "email_service", "label": "Sends activation email", "tech": "SMTP", "covers": ["PP-REG-S03"]},
     {"id": "account_r2", "from": "account_service", "to": "object_storage", "label": "Stores provider logos", "tech": "S3 API/HTTPS", "covers": ["PP-PROFILE-M01"]},
@@ -182,7 +182,7 @@ Readiness của service không gồm trạng thái PostgreSQL, nên `booking_vn`
 
 ### 4. Giám sát (observability: Grafana, Datadog)
 
-D06 đề xuất quan sát consumer lag, tuổi partition bị pause, outbox, DLT và retry exhaustion. Gắn cảnh báo theo luồng Booking/PMS rồi đo ngưỡng ở GĐ2. Gateway gắn `X-Request-Id` cho mọi request và trả lại trong response (D07 §3), là khóa nối log giữa Gateway và service. Trạng thái breaker, số `429` và số `503` theo mã lỗi ở SDD §9 là các tín hiệu nên theo dõi ở Gateway. SLO, nền tảng dashboard và truy vết phân tán sẽ được mô tả ở D15.
+D06 đề xuất quan sát consumer lag, tuổi partition bị pause, outbox, DLT và retry exhaustion. Gắn cảnh báo theo luồng Booking/PMS rồi đo ngưỡng ở GĐ2. Gateway gắn `X-Request-Id` cho mọi request và trả lại trong response (📝 D07 §3, SDD §3), là khóa nối log giữa Gateway và service. Trạng thái breaker, số `429` và số `503` theo mã lỗi ở SDD §9 là các tín hiệu nên theo dõi ở Gateway. SLO, nền tảng dashboard và truy vết phân tán sẽ được mô tả ở D15.
 
 ### 5. Multi-tenancy
 
@@ -192,9 +192,9 @@ Provider Portal phục vụ các tài khoản nhà cung cấp trong cùng sản 
 
 Account Service xử lý đăng nhập bằng mật khẩu và qua Google OIDC, và là nơi duy nhất phát token. Token trả cho frontend là JWE 15 phút, giữ trong bộ nhớ; refresh token 7 ngày nằm trong cookie HttpOnly (E2 ✅). Bên trong JWE là JWT ký bằng khóa riêng của Account, nên service khác giải mã được nhưng không tạo được token (E3 📝).
 
-Kiểm quyền có ba lớp. Gateway kiểm JWE hoặc partner key và tra Token Revocation Store với quyền **chỉ đọc** `revoked:*`. Security filter của từng service kiểm lại token. Tầng nghiệp vụ kiểm quyền sở hữu bản ghi. Gateway không truyền danh tính bằng header thường. Token Revocation Store không trả lời thì Gateway từ chối bằng `503` (E1 ✅); Gateway không tin một kho rỗng khi chưa thấy `revoked:ready` (E4 📝).
+Kiểm quyền có ba lớp. Gateway kiểm JWE hoặc partner key và tra Token Revocation Store với quyền **chỉ đọc** `revoked:*`. Security filter của từng service kiểm lại token. Tầng nghiệp vụ kiểm quyền sở hữu bản ghi. Gateway không truyền danh tính bằng header thường (📝 D07 §3). Token Revocation Store không trả lời thì Gateway từ chối bằng `503` (E1 ✅); Gateway không tin một kho rỗng khi chưa thấy `revoked:ready` (E4 📝).
 
-Discovery bắt buộc credential theo tên ứng dụng của từng service, nên một service bị chiếm không đăng ký được instance giả dưới tên service khác (E9 📝). Mỗi Redis có user riêng và tắt user `default`; Elasticsearch dùng một user trên `pp-rooms-*` (SDD §7). D05 giữ credential PostgreSQL riêng cho từng owner; Account và Catalogue ghi vào hai bucket R2 tách biệt. D06 đề xuất SASL/SCRAM qua TLS và principal Kafka theo service. D15 sẽ xác nhận TLS nội bộ, encryption at rest và nơi giữ secret.
+Discovery bắt buộc credential theo tên ứng dụng của từng service, nên một service bị chiếm không đăng ký được instance giả dưới tên service khác (E9 📝). Mỗi Redis chỉ cho service sở hữu dùng và tắt user `default`; riêng Token Revocation Store có `pp-account` đọc ghi và `pp-gateway` chỉ đọc. Elasticsearch dùng một user trên `pp-rooms-*` (📝 SDD §7). D05 giữ credential PostgreSQL riêng cho từng owner; Account và Catalogue ghi vào hai bucket R2 tách biệt. D06 đề xuất SASL/SCRAM qua TLS và principal Kafka theo service. D15 sẽ xác nhận TLS nội bộ, encryption at rest và nơi giữ secret.
 
 ### 7. Số instance và auto-scaling
 
@@ -210,7 +210,7 @@ Account, Search và Booking chạy 2 instance mỗi service; Catalogue, Rating, 
 | Kết nối và xuất bản | Mọi node nghiệp vụ, actor, đối tác và kho đều trong cùng đồ thị liên thông. Các mũi tên bind vào box trước của chồng. Bản SVG nền sáng có cùng topology và nhãn với bản chỉnh sửa. |
 | D07 §12 | Gateway x 1, `Discovery Service` x 2, Gateway → Token Revocation Store chỉ đọc, Search và Event Notification không có mũi tên từ Gateway, không có Redis cho rate limit. v2 giữ 39 element, 54 quan hệ; nhãn mới không dài hơn nền trắng của nhãn cũ. SVG được kiểm bằng ảnh render: chữ nằm trong box, nhãn không chồng nhau. |
 
-D10 đi sâu vào Booking và PayPal; D11 đi sâu vào PMS Integration và kết nối Booking. D14 lấy lifeline từ sơ đồ này và chi tiết các bước sau D10/D11. D15 ánh xạ instance sang máy. Khi PQ-61 được duyệt, bỏ nhãn đề xuất ở §2 và §4; nếu team đổi một quyết định E3 → E13 thì sửa mô tả box, nhãn, Excalidraw và SVG cùng đợt.
+D10 đi sâu vào Booking và PayPal; D11 đi sâu vào PMS Integration và kết nối Booking. D14 lấy lifeline từ sơ đồ này và chi tiết các bước sau D10/D11. D15 ánh xạ instance sang máy. Khi PQ-61 được duyệt, bỏ nhãn đề xuất ở tóm tắt, §1, §2, §4, chú thích cuối sơ đồ và tóm tắt của note Excalidraw; nếu team đổi một quyết định E3 → E13 thì sửa mô tả box, nhãn, Excalidraw và SVG cùng đợt.
 
 ## 🔗 Liên kết kiến thức
 

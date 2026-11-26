@@ -24,7 +24,7 @@ aliases: [PPS Project Rules, PPS Agent Instructions]
 | Edge, Security & Resilience (D07) | 🟡 Có nội dung trên `main` từ 2026-11-26 ([PR #83](https://github.com/8Knights-Squad-System-Architecture/pps-provider-portal-master/pull/83)); E1 (fail-closed), E2 (nơi giữ token) chốt 2026-11-25; E3 → E13 chờ PQ-61, quota chờ PQ-53. Cách dùng cho design sau: §6.7 |
 | Frontend Architecture (D09) | 🟡 Có nội dung và frontend container v1 trên `main` từ 2026-11-26 ([PR #83](https://github.com/8Knights-Squad-System-Architecture/pps-provider-portal-master/pull/83)); F1 → F10 chờ PQ-58; nơi giữ token theo D07 E2 (chốt). Cách dùng cho design sau: §6.8 |
 | FE Components (D12, D13) | 🟡 Có nội dung trên `main` từ 2026-11-26 ([PR #83](https://github.com/8Knights-Squad-System-Architecture/pps-provider-portal-master/pull/83)): D12 có component diagram v1, D13 có bản vẽ làm việc (sơ đồ chính thức S2-08, Minh); chờ PQ-59; API frontend chờ D10 (PQ-60). Cách dùng: §6.9 |
-| Backend Container (D08, S1-27) | 🟡 **v2** (2026-11-26) có [[technical-documents/c4/02-container-provider-portal\|sơ đồ Excalidraw, SVG và đặc tả]] từ D03/D05/D06/D07 trên nhánh `feature/minh/d08-d10`. D07 đưa vào bằng mô tả box và nhãn, không đổi container hay mũi tên; phần D07 ngoài E1, E2 ghi nhãn đề xuất (PQ-61). Chờ review. Việc kế tiếp là D10 theo §6.6 |
+| Backend Container (D08, S1-27) | 🟡 **v2** (2026-11-26) có [[technical-documents/c4/02-container-provider-portal\|sơ đồ Excalidraw, SVG và đặc tả]] từ D03/D05/D06/D07 trên nhánh `feature/minh/d08-d10`. D07 đưa vào bằng mô tả box và nhãn, không đổi container hay mũi tên; phần D07 khác ghi nhãn đề xuất: E3 → E13 trừ E11 chờ PQ-61, E11 (quota Kafka) chờ CP ở PQ-53. Chờ review. Việc kế tiếp là D10 theo §6.6 |
 | Kế hoạch deploy M2 | PLAN-M2-01 🟡 In Progress, giai đoạn GĐ0; **phương án A (thuần GCP, 3 tài khoản, 10 VM) chốt 2026-11-25**; còn 4 PQ chặn GĐ1 — xem §3f và [[sandbox/planning/plan-milestone-2/plan-m2-01-deployment-research/02-roadmap\|Roadmap]] |
 
 Chỉ cập nhật trạng thái khi có bằng chứng trong tài liệu hoặc xác nhận của người dùng. Không tự suy diễn tiến độ, quyết định đã duyệt, đóng góp thành viên hay trạng thái triển khai.
@@ -361,7 +361,7 @@ Tiếp tục trên nhánh `feature/minh/d08-d10` (tách từ D06 ở `c5194b5`, 
 
 **D07 đã vào D08 (v2, 2026-11-26).** Không đổi topology vì v1 đã khớp D07 §12. Mô tả box, nhãn và bảng đổi nhãn ở [[technical-documents/c4/02-container-provider-portal#2. Truy vết qua các container|đặc tả §2]]; breaker, rate limit, readiness, bảo mật ở đặc tả §4 mục 3, 6.
 
-**Khi #5b xong (PQ-61 duyệt):** bỏ nhãn đề xuất ở đặc tả D08 §2, §4. Điểm nào bị đổi thì sửa mô tả box và nhãn trong Excalidraw, SVG (nhãn có nền trắng giữ độ dài không vượt nhãn cũ, hoặc nới nền trắng cùng lúc), đặc tả và walkthrough cùng đợt, rồi rà D10/D11/D14 đã dùng. Khi #7d xong (quota PQ-53), cập nhật mô tả Kafka nếu cách chia đổi.
+**Khi #5b xong (PQ-61 duyệt):** bỏ nhãn đề xuất ở đặc tả D08 (tóm tắt, §2, §4), chú thích cuối sơ đồ và tóm tắt các note D08; E11 chỉ bỏ nhãn khi PQ-53 xong. Điểm nào bị đổi thì sửa mô tả box và nhãn trong Excalidraw, SVG (nhãn có nền trắng giữ độ dài không vượt nhãn cũ, hoặc nới nền trắng cùng lúc), đặc tả và walkthrough cùng đợt, rồi rà D10/D11/D14 đã dùng. Khi #7d xong (quota PQ-53), cập nhật mô tả Kafka nếu cách chia đổi.
 
 ### 6.7. Dùng D07 cho các việc sau
 

@@ -7,7 +7,7 @@ aliases: [PLAN-M1-02 D08, Backend Container Diagram]
 # D08 - Backend Container Diagram - Mục lục
 
 > [!abstract] Phạm vi
-> Gộp D03, D05, D06 và D07 thành một sơ đồ C4 Container backend, thể hiện multi-instance và hỗ trợ truy vết luồng tính năng. Bản v2 (2026-11-26) đã đưa edge D07 vào; phần D07 ngoài E1, E2 là đề xuất chờ PQ-61.
+> Gộp D03, D05, D06 và D07 thành một sơ đồ C4 Container backend, thể hiện multi-instance và hỗ trợ truy vết luồng tính năng. Bản v2 (2026-11-26) đã đưa edge D07 vào; phần D07 khác là đề xuất chờ PQ-61, riêng E11 chờ CP (PQ-53).
 >
 > **Requirement:** ARCH-D01, ARCH-D05, ARCH-D06, M1-P02, BE-U01 → BE-U09 · **Đầu ra cuối:** `technical-documents/c4/`
 

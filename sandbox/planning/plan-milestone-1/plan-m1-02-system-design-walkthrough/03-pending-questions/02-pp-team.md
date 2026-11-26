@@ -82,7 +82,7 @@ Tái dùng PQ-32 cho tên topic, correlation và lịch resend; PQ-33 cho cấu 
 | Con số | Ngưỡng, timeout trong [[technical-documents/sdd/01-edge-security-resilience\|SDD Edge]] dùng làm mặc định tới khi đo ở GĐ2? |
 | ERD | Thêm index `refresh_token (revoked_at)`, không thêm cột (gộp PQ-54) |
 
-**Design đã dùng đề xuất này:** D08 v2 (2026-11-26) ghi E3, E6, E7, E9, E12 vào mô tả box và nhãn của [[technical-documents/c4/02-container-provider-portal#2. Truy vết qua các container|sơ đồ backend container]]. Điểm nào không được duyệt thì sửa D08 (Excalidraw, SVG, đặc tả §2, §4) cùng đợt với D07.
+**Design đã dùng đề xuất này:** D08 v2 (2026-11-26) ghi E3, E6, E7, E9, E12 vào mô tả box và nhãn, và dùng E4, E8, E10 trong truy vết, thảo luận của [[technical-documents/c4/02-container-provider-portal#2. Truy vết qua các container|sơ đồ backend container]]. Điểm nào không được duyệt thì sửa D08 (Excalidraw, SVG, chú thích cuối sơ đồ, đặc tả §2, §4) cùng đợt với D07.
 
 ## 7. PQ-58 - Đề xuất D09
 
