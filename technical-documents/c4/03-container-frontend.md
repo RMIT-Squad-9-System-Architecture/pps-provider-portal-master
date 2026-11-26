@@ -31,6 +31,7 @@ design: D09
 |---|---|
 | File | [[technical-documents/c4/03-container-frontend.excalidraw\|03-container-frontend.excalidraw]]; SVG do script sinh, Obsidian xuất lại khi lưu |
 | Đánh số | `02` dành cho backend container (D08) |
+| Màu chữ và tiêu đề | Theo D08 (Luong Chi Bach chốt 2026-11-26): chữ `#111827` trên box container và hệ thống ngoài, chữ trắng trên Person; tiêu đề dạng `[<Level> Diagram] <tên>`. Lệch bảng màu chữ của [[c4-rules/03-excalidraw-c4-drawing#2. Ký hiệu element\|C4 Rules §2]] (ghi chữ trắng), chờ team sửa rule cho khớp |
 | Convention 1 | **Mỗi nhóm module React là một container**, theo slide W3 và cùng cách với CP. Lúc chạy tất cả là một SPA. Cùng ngoại lệ C4 Rules dùng cho modular monolith |
 | Convention 2 | C4 Rules đòi một container diagram chung; ARCH-D01 đòi một BE + một FE. Theo đề bài |
 | Khung | `Provider Portal [Software System]` chứa `Provider Web App [Frontend subsystem]` và API Gateway. Backend chỉ vẽ Gateway vì là thứ duy nhất FE gọi |
@@ -82,7 +83,7 @@ Gói → API → service: [[sandbox/planning/plan-milestone-1/plan-m1-02-system-
 Rút gọn theo [[c4-rules/02-c4-level-rules#4. Spec trước khi vẽ|Level Rules §4]]; `id` trùng element id trong file Excalidraw. `business_components` là khung nhóm 7 gói trên hình; quan hệ bắt đầu từ khung áp cho cả 7 gói, `booking_components` là một gói trong đó.
 
 ```json
-{ "title": "Container Diagram: Frontend (Headless)",
+{ "title": "[Container Diagram] Provider Web App",
   "elements": [
     { "id": "web_boundary", "kind": "system_boundary", "name": "Provider Web App", "parent": "pp_boundary" },
     { "id": "http_util", "kind": "container", "name": "HttpUtil", "tech": "Axios", "parent": "web_boundary", "covers": ["FE-L04", "FE-S03"] },
@@ -137,7 +138,7 @@ All module groups run in one SPA inside each browser, so no instance count appli
 - [x] L1: không áp dụng (không phải backend component)
 - [x] L2: không áp dụng ở frontend; Gateway tra Discovery ở D08
 - [x] MI: không có container nhiều instance; lý do ở §5.7
-- [x] Tên và id trùng D03, D07 (`api_gateway`, `provider_web_app` là khung)
+- [x] Tên và id trùng D03, D07, D08 (`api_gateway`, `token_revocation_store`, `provider_web_app` là khung)
 - [ ] Đối chiếu tên với D12, D13 và BE container (S2-10)
 - [ ] Review của Bách (PQ-58)
 
