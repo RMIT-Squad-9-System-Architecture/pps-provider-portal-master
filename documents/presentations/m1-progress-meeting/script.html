@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PP Meeting Script</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0B1E3F;--surface:#132B55;--line:#3B5A92;--text:#FFFFFF;--muted:#C9D6EE;--accent:#FF3355;--ok:#2ECC71;--wip:#F4C542}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;line-height:1.6;font-size:17px}
+main{max-width:920px;margin:0 auto;padding:40px 16px 80px}
+header{display:flex;align-items:center;gap:20px;margin-bottom:28px}
+.logo{background:#fff;border-radius:10px;padding:6px 10px}.logo img{height:44px;display:block}
+h1{font-size:32px;margin:0}
+.sub{color:var(--muted);font-size:15px}
+.bar{display:flex;height:12px;border-radius:6px;overflow:hidden;margin:20px 0 8px}
+.legend{display:flex;gap:20px;color:var(--muted);font-size:14px;flex-wrap:wrap}
+h2{font-size:22px;margin:48px 0 16px;color:var(--accent);letter-spacing:1px;text-transform:uppercase}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px 24px;margin:14px 0}
+.head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.head b{font-size:19px}
+.meta{color:var(--muted);font-size:14px}
+.step{display:flex;gap:12px;margin:10px 0}
+.step .n{flex:none;min-width:38px;height:26px;border-radius:13px;background:#3B5A92;font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.q{margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-size:15px;color:var(--muted)}
+.q b{color:var(--text)}
+.note{font-size:14px;color:var(--muted)}
+code{background:#1A3A70;padding:1px 6px;border-radius:6px;font-size:14px}
+@media print{body{background:#fff;color:#000}.card{background:#fff;border-color:#ccc}.meta,.q,.note,.sub{color:#444}.step .n{background:#eee}}
+</style>
+</head>
+<body><main>
+<header><div class="logo"><img src="assets/rmit-logo.png" alt="RMIT"></div>
+<div><h1>Progress Meeting Script</h1><div class="sub">Provider Portal · Milestone 1 · Week 5 · target 8 min (max 10)</div></div></header>
+
+<div class="bar"><div style="width:50%;background:#4EA1FF"></div><div style="width:50%;background:#2BC4A8"></div></div>
+<div class="legend"><span>01 Progress and teamwork, 4:20</span><span>02 Workflow and agents, 4:00</span><span>03 Only if allowed, about 3:00</span></div>
+<p class="note">Each <code>▶ n</code> is one key press on the slides. Speaker per section: [TO FILL]. Numbers come from <code>gh</code> on 26 Nov 2026 (issues, PRs) and the closed-question log; recount the morning of the meeting.</p>
+
+<div class="card"><div class="head"><b>1 · Title</b><span class="meta">0:20 · [TO FILL]</span></div>
+<div class="step"><span class="n">▶ 1</span><div>Good morning. We are the Provider Portal team, Team 17 of Squad 9.</div></div>
+
+<div class="card"><div class="head"><b>2 · Agenda</b><span class="meta">0:15</span></div>
+<div class="step"><span class="n">▶ 1 - 4</span><div>Three parts: progress and teamwork, then the workflow we use with agents, and, if you would like, the designs in progress. Then questions.</div></div></div>
+
+<h2>01 · Progress and teamwork</h2>
+
+<div class="card"><div class="head"><b>3 · Section 01</b><span class="meta">0:05</span></div>
+<div class="step"><span class="n">▶ 1</span><div>First, progress and teamwork.</div></div></div>
+
+<div class="step"><span class="n">▶ 2</span><div>In about eight minutes we will show where we are, how we manage the work, and the workflow we use to keep documentation in sync.</div></div></div>
+
+<div class="card"><div class="head"><b>4 · The team</b><span class="meta">0:30</span></div>
+<div class="step"><span class="n">▶ 1</span><div>Bach owns the data model and reviews most pull requests.</div></div>
+<div class="step"><span class="n">▶ 2</span><div>Minh owns data storage, messaging and the backend C4 diagrams.</div></div>
+<div class="step"><span class="n">▶ 3</span><div>Hai owns edge security, the frontend architecture and deployment. Each design has one owner and a different reviewer.</div></div>
+<div class="q"><b>Possible question:</b> how did you split work fairly? <b>Answer:</b> by design item on the board, balanced across the five task groups of the contribution form.</div></div>
+
+<div class="card"><div class="head"><b>5 · Roadmap</b><span class="meta">0:30</span></div>
+<div class="step"><span class="n">▶ 1</span><div>Sprints are one week. Sprint 1 started on 22 November.</div></div>
+<div class="step"><span class="n">▶ 2</span><div>Sprint 2 starts on 29 November, we freeze diagrams on 1 December and submit on 4 December.</div></div>
+<div class="step"><span class="n">▶ 3 · 4</span><div>The red bar is how far we are today: end of Sprint 1.</div></div></div>
+
+<div class="card"><div class="head"><b>6 · Design progress</b><span class="meta">0:40</span></div>
+<div class="step"><span class="n">▶ 1 · 2</span><div>We split the design into 18 items, D01 to D18. One is approved, eleven are drafted and in review, six are next.</div></div>
+<div class="step"><span class="n">▶ 3</span><div>Green is approved, yellow is drafted and waiting for team review, grey is the Sprint 2 queue.</div></div></div>
+
+<div class="card"><div class="head"><b>7 · GitHub Project</b><span class="meta">0:30</span></div>
+<div class="step"><span class="n">▶ 1</span><div>Every task is an issue on our GitHub Project board, moving from backlog to in progress, review and done.</div></div>
+<div class="step"><span class="n">▶ 2</span><div>The table view shows the owner and status of each task.</div></div>
+<div class="step"><span class="n">▶ 3 · 4</span><div>We track 78 issues so far and have opened 11 pull requests.</div></div></div>
+
+<div class="card"><div class="head"><b>8 · Weekly rhythm</b><span class="meta">0:30</span></div>
+<div class="step"><span class="n">▶ 1 · 2</span><div>Each sprint starts with planning. Meeting minutes, planning and stand-ups, are posted on the Documentation column of the board, as you can see here.</div></div>
+<div class="step"><span class="n">▶ 3 · 4</span><div>Work is closed through pull request review, and the sprint ends with a retrospective.</div></div></div>
+
+<div class="card"><div class="head"><b>9 · Git workflow</b><span class="meta">0:30</span></div>
+<div class="step"><span class="n">▶ 1 · 2</span><div>Each design is built on its own feature branch named after the owner.</div></div>
+<div class="step"><span class="n">▶ 3 · 4</span><div>It reaches main only through a pull request with review. Eight are merged so far.</div></div></div>
+
+<div class="card"><div class="head"><b>10 · Squad coordination</b><span class="meta">0:30</span></div>
+<div class="step"><span class="n">▶ 1 · 2</span><div>With the Customer Portal team, all API changes go through one contract pull request, PR #3.</div></div>
+<div class="step"><span class="n">▶ 3</span><div>Both teams connect to the shared PMS, with a separate contract per partner squad.</div></div>
+<div class="step"><span class="n">▶ 4</span><div>Messenger is where we talk day to day and discuss with the other squad.</div></div>
+<div class="step"><span class="n">▶ 5</span><div>Teams is where we hold our meetings and stand-ups.</div></div></div>
+
+<h2>02 · Workflow and agents</h2>
+
+<div class="card"><div class="head"><b>11 · Section 02</b><span class="meta">0:05</span></div>
+<div class="step"><span class="n">▶ 1</span><div>Second, how we organise the work so agents can help.</div></div></div>
+
+<div class="card"><div class="head"><b>12 · Where should our hours go?</b><span class="meta">0:30</span></div>
+<div class="step"><span class="n">▶ 1</span><div>The marks are in decisions and trade-offs.</div></div>
+<div class="step"><span class="n">▶ 2</span><div>But a lot of time goes into redrawing diagrams and keeping many documents consistent. We wanted agents to carry that part.</div></div></div>
+
+<div class="card"><div class="head"><b>13 · Everything in one master repo</b><span class="meta">0:45</span></div>
+<div class="step"><span class="n">▶ 1</span><div>Everything lives in one master repo, and at its centre is one file: AGENTS.md.</div></div>
+<div class="step"><span class="n">▶ 2</span><div>Requirements first: the assignment, lecturer clarifications and forum answers, all as Markdown the agent can read.</div></div>
+<div class="step"><span class="n">▶ 3</span><div>Then the rules for writing and drawing C4, and the design rationales.</div></div>
+<div class="step"><span class="n">▶ 4</span><div>Outputs such as diagrams and specs, and tracking: plans, open questions and meeting minutes.</div></div>
+<div class="step"><span class="n">▶ 5</span><div>Later the application repos are cloned into the codebase folder, ignored by Git, so code and the decisions behind it sit side by side.</div></div></div>
+
+<div class="card"><div class="head"><b>14 · AGENTS.md</b><span class="meta">0:30</span></div>
+<div class="step"><span class="n">▶ 1</span><div>One file, AGENTS.md, is what every agent and every member reads first.</div></div>
+<div class="step"><span class="n">▶ 2 · 3</span><div>It holds the rules, the live status, the ordered work queue, and our target: the Ultimo tier for every area.</div></div></div>
+
+<div class="card"><div class="head"><b>15 · The loop</b><span class="meta">0:40</span></div>
+<div class="step"><span class="n">▶ 1 · 2</span><div>Every task follows the same loop. Sync with main, then read the rules and open questions.</div></div>
+<div class="step"><span class="n">▶ 3 · 4</span><div>Check it is not already decided, then do the work, traced to requirement IDs.</div></div>
+<div class="step"><span class="n">▶ 5 · 6</span><div>Record every affected document in the same batch, and open a pull request for a human to review.</div></div></div>
+
+<div class="card"><div class="head"><b>16 · Generated diagrams</b><span class="meta">0:40</span></div>
+<div class="step"><span class="n">▶ 1</span><div>For diagrams we write a spec: components and links as JSON.</div></div>
+<div class="step"><span class="n">▶ 2</span><div>The agent generates the drawing and checks our C4 rules, for example controller, service, domain model and repository in every component diagram.</div></div>
+<div class="step"><span class="n">▶ 3 · 4</span><div>The output is a normal Excalidraw file we can still edit by hand. Changing a component means changing one line of spec, not redrawing the picture.</div></div>
+<div class="q"><b>Possible question:</b> did the agent design it? <b>Answer:</b> no. The owner decides the components; the agent only lays them out and checks rules.</div></div>
+
+<div class="card"><div class="head"><b>17 · Traceability</b><span class="meta">0:30</span></div>
+<div class="step"><span class="n">▶ 1 · 2</span><div>Every box traces back: requirement ID, design, rationale.</div></div>
+<div class="step"><span class="n">▶ 3</span><div>Anything not decided becomes an open question with an owner, and the status table shows it.</div></div>
+<div class="step"><span class="n">▶ 4</span><div>The agent proposes; a team member approves every decision.</div></div></div>
+
+<div class="card"><div class="head"><b>18 · So far, and next</b><span class="meta">0:35</span></div>
+<div class="step"><span class="n">▶ 1 · 2</span><div>So far: five C4 diagrams drafted, eight pull requests merged and 39 open questions closed.</div></div>
+<div class="step"><span class="n">▶ 3</span><div>Next: review D05 to D13, finish D11, D14, D15 and D18, and freeze diagrams on 1 December. We also have some current diagrams if you would like to see them.</div></div></div>
+
+<h2>03 · Design in progress (only if allowed)</h2>
+
+<div class="card"><div class="head"><b>19 · Section 03</b><span class="meta">0:10</span></div>
+<div class="step"><span class="n">▶ 1 · 2</span><div>These are working drafts; most are still waiting for team review.</div></div></div>
+
+<div class="card"><div class="head"><b>20 · System Context</b><span class="meta">0:30</span></div>
+<div class="step"><span class="n">▶ 1</span><div>Provider Portal in its environment: providers, the Customer Portal, the shared PMS, PayPal and image storage. This is the only approved diagram so far.</div></div></div>
+
+<div class="card"><div class="head"><b>21 · Booking Service data</b><span class="meta">0:40</span></div>
+<div class="step"><span class="n">▶ 1</span><div>One service, one database. The reservation table is at the centre, with escrow payment records beside it; tables owned by other services appear only as dashed references.</div></div>
+<div class="q"><b>Possible question:</b> why not one shared database? <b>Answer:</b> each microservice owns its data, so services deploy and fail independently; cross-service data moves through Kafka events.</div></div>
+
+<div class="card"><div class="head"><b>22 · Account Service data</b><span class="meta">0:30</span></div>
+<div class="step"><span class="n">▶ 1</span><div>Accounts, provider profiles and refresh tokens, stored apart from bookings.</div></div></div>
+
+<div class="card"><div class="head"><b>23 · Headless UI components</b><span class="meta">0:30</span></div>
+<div class="step"><span class="n">▶ 1</span><div>On the frontend, the headless table holds the behaviour, sorting, paging, selection, with no markup; booking screens only render it.</div></div></div>
+
+<div class="card"><div class="head"><b>24 · QnA</b><span class="meta">open</span></div>
+<div class="step"><span class="n">▶ 1 · 2</span><div>Thank you. We are happy to take questions.</div></div></div>
+
+</main></body></html>
