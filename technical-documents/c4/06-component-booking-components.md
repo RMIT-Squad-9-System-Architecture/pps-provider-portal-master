@@ -8,7 +8,7 @@ design: D12
 # 🧾 C4 L3 - Booking Components (Frontend component 1/2)
 
 > [!abstract] Tóm tắt
-> Frontend component diagram thứ nhất (ARCH-D03): phóng to container **Booking Components** của [[technical-documents/c4/03-container-frontend|Frontend Container]]. Draft v1 (2026-11-25), chờ review PQ-59; API REST chờ D10 (PQ-60). Diagram thứ hai là headless component của nó, S2-08 (#37).
+> Frontend component diagram thứ nhất (ARCH-D03): phóng to container **Booking Components** của [[technical-documents/c4/03-container-frontend|Frontend Container]]. Draft v1 (2026-11-25), chờ review PQ-59; API REST đã được D10 xác nhận (PQ-60, 2026-11-26). Diagram thứ hai là headless component của nó, S2-08 (#37).
 
 **Điều hướng:** [[technical-documents/c4/00-index|🏠 C4 Architecture]] · ← Prev [[technical-documents/c4/03-container-frontend|Frontend Container]] · [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d12-fe-component-business/01-booking-components-walkthrough|D12 Walkthrough]]
 
@@ -124,7 +124,7 @@ Components have no instances of their own. The SPA runs once per browser. Bookin
 - [x] L1: không áp dụng (không phải backend); L2: không áp dụng
 - [x] MI: Booking Service x 2 vẽ hai box chồng
 - [x] Tên hàng xóm trùng frontend container
-- [ ] Đối chiếu API với D10 (PQ-60)
+- [x] Đối chiếu API với D10 (PQ-60 đã chốt 2026-11-26, [[technical-documents/c4/04-component-booking-service#4. API REST cho frontend (PQ-60)|C4 L3 Booking Service §4]])
 - [ ] Review (PQ-59, S2-07)
 
 ## 🔗 Liên kết kiến thức

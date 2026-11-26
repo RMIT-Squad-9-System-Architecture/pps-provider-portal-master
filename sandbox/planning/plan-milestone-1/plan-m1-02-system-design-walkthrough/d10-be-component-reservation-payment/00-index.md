@@ -15,10 +15,11 @@ aliases: [PLAN-M1-02 D10, BE Component 1 - Reservation & Payment-Escrow]
 
 ## 📚 Danh sách
 
-Chưa có note walkthrough nào; thêm note khi bắt đầu walkthrough D10.
-
 | # | Note | Nội dung |
 |---|---|---|
+| 01 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d10-be-component-reservation-payment/01-booking-service-walkthrough\|Booking Service Walkthrough]] | Tám luồng: tạo, báo giá, duyệt và release escrow, hủy và hoàn tiền, ba cặp PMS, failover, khi hỏng, độ phủ requirement |
+
+Đầu ra chính thức: [[technical-documents/c4/04-component-booking-service|C4 L3 - Booking Service]] (sơ đồ, element, spec, design discussion) · [[design-rationales/architecture-design-rationales/08-booking-service-component-rationale|Rationale 08]] · [[sandbox/handoffs/handoffs-milestone-1/ho-m1-07-d10-booking-component/00-index|HO-M1-07]].
 
 ## 📥 Đầu vào đã chốt
 
@@ -27,7 +28,7 @@ Chưa có note walkthrough nào; thêm note khi bắt đầu walkthrough D10.
 | D05 | Repository theo shard, ghi `booking_directory` trước, `request_response`, relay và reconciler ([[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d05-data-storage-strategy/01-data-storage-strategy-walkthrough#5.3. Tạo booking và gửi lại\|D05 §5.3]]) | 📝 Đề xuất D05, chờ PQ-48 |
 | D06 | Booking business key, request_response, late response và failover ([[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d06-messaging-integration/01-messaging-integration-walkthrough#4. Request/response, thời gian và idempotency\|D06]]) | 📝 Đề xuất, xem PQ-52/53 |
 | D07 | Readiness không gồm DB, timeout SQL 1 s, duyệt / hủy lặp lại an toàn, `504 OUTCOME_UNKNOWN` ([[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d07-edge-security-resilience/01-edge-security-resilience-walkthrough#8. Booking failover\|D07]]) | 📝 Đề xuất, chờ PQ-61 |
-| D12 | API REST cho PP FE: đường dẫn, `allowedActions`, `If-Match`, `unavailableCountries`, mã `409` - **D10 xác nhận hoặc sửa** ([[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d12-fe-component-business/01-booking-components-walkthrough#5. API đề xuất cho frontend\|D12]]) | 📝 Đề xuất, chờ D10 (PQ-60) |
+| D12 | API REST cho PP FE: đường dẫn, `allowedActions`, `If-Match`, `unavailableCountries`, mã `409` - **D10 xác nhận hoặc sửa** ([[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d12-fe-component-business/01-booking-components-walkthrough#5. API đề xuất cho frontend\|D12]]) | ✅ Tran Nhat Minh xác nhận ở D10, 2026-11-26 (PQ-60) |
 
 ## 🔗 Liên kết kiến thức
 - [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/01-overview|PLAN-M1-02 Overview]]

@@ -20,6 +20,9 @@ aliases: [C4 Architecture Documents]
 | 02 | [[technical-documents/c4/02-container-provider-portal.excalidraw.svg\|02-container-provider-portal.excalidraw.svg]] | Bản SVG nền sáng để xem và dùng trong report |
 | 03 | [[technical-documents/c4/03-container-frontend\|C4 L2 - Frontend Container]] | Frontend container diagram duy nhất (ARCH-D01): element, traceability, spec, 7 mục discussion, checklist (Draft v1, D09, PQ-58). Số 02 dành cho backend container (D08) |
 | 03 | [[technical-documents/c4/03-container-frontend.excalidraw\|03-container-frontend.excalidraw]] | Sơ đồ Excalidraw frontend container (Headless) |
+| 04 | [[technical-documents/c4/04-component-booking-service\|C4 L3 - Booking Service]] | Backend component 1/2 (ARCH-D02): element, quan hệ + traceability, API frontend (PQ-60), spec, 7 mục design discussion, checklist (Draft v1, D10) |
+| 04 | [[technical-documents/c4/04-component-booking-service.excalidraw\|04-component-booking-service.excalidraw]] | Sơ đồ Excalidraw Booking Service (sinh từ spec, 4 tầng L1) |
+| 04 | [[technical-documents/c4/04-component-booking-service.excalidraw.svg\|04-component-booking-service.excalidraw.svg]] | Bản SVG nền sáng |
 | 06 | [[technical-documents/c4/06-component-booking-components\|C4 L3 - Booking Components]] | Frontend component 1/2 (ARCH-D03): element, traceability, spec, 7 mục discussion, checklist (Draft v1, D12, PQ-59). Số 04, 05 dành cho D10, D11; 07 cho S2-08 |
 | 06 | [[technical-documents/c4/06-component-booking-components.excalidraw\|06-component-booking-components.excalidraw]] | Sơ đồ Excalidraw Booking Components |
 

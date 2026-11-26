@@ -1,14 +1,22 @@
 ---
-
 excalidraw-plugin: parsed
 excalidraw-autoexport: svg
 tags: [c4, excalidraw, context, pps]
 aliases: [Provider Portal System Context, C4 L1 Provider Portal]
-
 ---
-==⚠  Switch to EXCALIDRAW VIEW in the MORE OPTIONS menu of this document. ⚠== You can decompress Drawing data with the command palette: 'Decompress current Excalidraw file'. For more info check in plugin settings under 'Saving'
 
+# ✏️ D02 — Sơ đồ System Context
 
+> [!abstract] Tóm tắt
+> Sơ đồ C4 System Context v0.3 thể hiện phạm vi Provider Portal, các tác nhân và hệ thống bên ngoài tham gia vào RoomScanner.
+
+**Điều hướng:** ⬆ [[technical-documents/c4/00-index|C4 Architecture]] · [[technical-documents/c4/01-context-provider-portal|Đặc tả D02]]
+
+## 🔗 Liên kết kiến thức
+
+- [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d02-system-context/01-system-context-walkthrough|D02 Walkthrough]]
+
+%%
 # Excalidraw Data
 
 ## Text Elements
@@ -149,7 +157,6 @@ fee payment
 Provides PP shared
 rooms [Kafka] ^b8477f9e
 
-%%
 ## Drawing
 ```compressed-json
 N4KAkARALgngDgUwgLgAQQQDwMYEMA2AlgCYBOuA7hADTgQBuCpAzoQPYB2KqATLZMzYBXUtiRoIACyhQ4zZAHoFAc0JRJQgEYA6bGwC2CgF7N6hbEcK4OCtptbErHALRY8RMpWdx8Q1TdIEfARcZgRmBShcZQUebR4ATm0AFho6IIR9BA4oZm4AbXAwUDBSiBJuCABmbAA2YgQARk0AdjTSyFhESqgsKHayzG5nRqrG7RaEqtqAVh4qnlrJqpna
