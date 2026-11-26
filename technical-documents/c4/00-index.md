@@ -15,7 +15,7 @@ aliases: [C4 Architecture Documents]
 |---|---|---|
 | 01 | [[technical-documents/c4/01-context-provider-portal\|C4 L1 - System Context]] | Note giải thích: element, quan hệ + traceability, spec, 7 mục design discussion, checklist (Draft v0.1, D02) |
 | 01 | [[technical-documents/c4/01-context-provider-portal.excalidraw\|01-context-provider-portal.excalidraw]] | Sơ đồ Excalidraw System Context của Provider Portal |
-| 02 | [[technical-documents/c4/02-container-provider-portal\|C4 L2 - Backend Container]] | D08 từ D03/D05/D06, đặc tả, truy vết và thảo luận thiết kế. D07 chờ đầu vào. |
+| 02 | [[technical-documents/c4/02-container-provider-portal\|C4 L2 - Backend Container]] | D08 v2 từ D03/D05/D06/D07, đặc tả, truy vết và thảo luận thiết kế. Phần D07 ngoài E1, E2 chờ PQ-61. |
 | 02 | [[technical-documents/c4/02-container-provider-portal.excalidraw\|02-container-provider-portal.excalidraw]] | Sơ đồ chỉnh sửa được trong Obsidian Excalidraw |
 | 02 | [[technical-documents/c4/02-container-provider-portal.excalidraw.svg\|02-container-provider-portal.excalidraw.svg]] | Bản SVG nền sáng để xem và dùng trong report |
 | 03 | [[technical-documents/c4/03-container-frontend\|C4 L2 - Frontend Container]] | Frontend container diagram duy nhất (ARCH-D01): element, traceability, spec, 7 mục discussion, checklist (Draft v1, D09, PQ-58). Số 02 dành cho backend container (D08) |
