@@ -14,6 +14,7 @@ aliases: [Project Documents]
 | # | Thư mục | Nội dung |
 |---|---|---|
 | 01 | [[documents/system-branding/00-index\|System Branding]] | Tài liệu nhận diện thương hiệu và media assets |
+| 02 | [[documents/presentations/00-index\|Presentations]] | Slide và script trình bày |
 
 ## 🔗 Liên kết kiến thức
 - [[technical-documents/00-index|Technical Documents]]

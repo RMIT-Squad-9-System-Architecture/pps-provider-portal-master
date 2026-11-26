@@ -15,6 +15,7 @@ aliases: [PPS Project Rules, PPS Agent Instructions]
 |---|---|
 | Milestone 1 | Active |
 | Milestone 2 | N/A |
+| Progress meeting M1 | Tuần 5, giảng viên họp từng squad để đánh giá tiến độ và quản lý teamwork; squad tự đặt **một** slot trên sheet đăng ký ([[assignment-requirements/milestone-1/02-milestone-1-progress-meeting\|thông báo]]). Slot đã đặt: [CẦN ĐIỀN] |
 | Repository ứng dụng | Chưa clone; `codebase/` đang để trống và được Git ignore |
 | DevOps variable registry | Chưa khai báo biến triển khai; cập nhật tại `technical-documents/devops/` trước khi cấu hình deploy |
 | Cấp độ mục tiêu | **Ultimo** cho mọi mảng (người dùng quyết định 2026-11-21) — xem §3b và [[design-rationales/architecture-design-rationales/01-ultimo-target-tier-rationale\|rationale]] |
@@ -34,7 +35,7 @@ Chỉ cập nhật trạng thái khi có bằng chứng trong tài liệu hoặc
 
 | Thư mục                                        | Trách nhiệm                                                                                                                                                                                                                                                                                                                                                                           |
 | ---------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `assignment-requirements/`                     | Lưu yêu cầu assignment và nguồn chính thức. Phải tuân thủ nghiêm ngặt; ưu tiên tối đa hóa điểm theo rubric tại `milestone-1/01-milestone-1-overview.md`. Không sửa nội dung PDF nguồn.                                                                                                                                                                                                |
+| `assignment-requirements/`                     | Lưu yêu cầu assignment và nguồn chính thức. Phải tuân thủ nghiêm ngặt; ưu tiên tối đa hóa điểm theo rubric tại `milestone-1/01-milestone-1-overview.md`; lịch progress meeting tuần 5 tại `milestone-1/02-milestone-1-progress-meeting.md`. Không sửa nội dung PDF nguồn.                                                                                                                                                                                                |
 | `assignment-requirements/clarifications/`     | Lưu từng lượt hỏi – đáp làm rõ yêu cầu với giảng viên (câu hỏi, câu trả lời nguyên văn, cách hiểu đã chốt, tác động). **Bắt buộc đọc trước mỗi phiên làm việc** — xem §3d.                                                                                                                                                                                                                  |
 | `assignment-requirements/forum-qna/`          | Lưu các thread thảo luận trên forum khóa học giữa giảng viên và sinh viên (kể cả câu hỏi của nhóm khác). **Câu trả lời của giảng viên được tính là requirement**, cùng mức ưu tiên với `clarifications/`. **Bắt buộc đọc trước mỗi phiên làm việc** — xem §3e.                                                                                                                                  |
 | `c4-rules/`                                    | Bộ quy tắc bắt buộc khi thiết kế, vẽ, review và giải thích sơ đồ C4 (nguồn: CTER AI Harness `domains/system-architecture.md` và `skills/c4/`, cùng quy ước riêng của dự án về Excalidraw và multi-instance). Ưu tiên cao hơn `knowledge/` và sơ đồ cũ.                                                                                                                                |
@@ -120,6 +121,7 @@ Mọi thư mục dùng để chứa tài liệu Markdown phải có `00-index.md
 4. **`sandbox/status-tracking.md` là một bảng duy nhất** chứa mọi plan và handoff. Bất cứ khi nào tạo plan/handoff, đổi trạng thái, đổi owner, hoàn thành hay hủy → cập nhật dòng tương ứng **cùng đợt** với thay đổi. Có plan nào thì phải có dòng ở đây; không xóa dòng cũ.
 5. Trạng thái chỉ dùng: ⚪ Draft · 🟡 In Progress · 🔴 Blocked · 🟢 Done · ⚫ Cancelled. Owner và tiến độ chỉ ghi khi có căn cứ/xác nhận (theo §1); chưa có thì `[CẦN ĐIỀN]`.
 6. Plan và handoff liên quan nhau thì liên kết chéo bằng mã (cột "Liên kết liên quan" và trong nội dung note).
+6b. **Plan/handoff có đầu ra nằm ngoài `sandbox/`** (slide, tài liệu, sơ đồ, file xuất) thì `00-index.md` và note chính phải có mục `## 📦 Output` link tới mục lục của đầu ra và từng file chính: wikilink cho note `.md`, link Markdown đường dẫn tương đối cho `.html`, `.pptx`, `.pdf`. Không chỉ ghi tên file dạng code. Mẫu: [[sandbox/handoffs/handoffs-milestone-1/ho-m1-08-progress-meeting-slides/00-index\|HO-M1-08]].
 7. **Pending questions tập trung một chỗ.** Mỗi plan có câu hỏi mở / quyết định chờ duyệt thì gom vào **một folder** `NN-pending-questions/` trong folder plan (ví dụ [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/00-index|PLAN-M1-02 Pending Questions]]), chia note theo nhóm người chốt, mã `PQ-NN`. Note design / walkthrough **không** giữ bảng câu hỏi riêng, chỉ để một dòng trỏ về folder này.
 8. **Sau mỗi giai đoạn trong plan hoàn thành** (ví dụ xong walkthrough một design D-NN, xong một sprint, hay nhận trả lời giảng viên / CP): rà và **cập nhật toàn bộ pending questions** cùng đợt - thêm câu hỏi mới phát sinh, đổi trạng thái, chuyển mục đã chốt sang lịch sử kèm nguồn chốt, cập nhật dashboard (số mục mở, design bị chặn) và bảng tra mã gốc. Chưa cập nhật pending questions thì giai đoạn chưa được coi là xong.
 
@@ -448,6 +450,7 @@ Xong một dòng: cập nhật sổ PQ và status-tracking trước, rồi đổ
 - [[00-index|Project Index]]
 - [[pps-provider-portal-master/obsidian-skills/obsidian-skills/00-index|Obsidian Skills]]
 - [[assignment-requirements/milestone-1/01-milestone-1-overview|Milestone 1 Overview and Rubric]]
+- [[assignment-requirements/milestone-1/02-milestone-1-progress-meeting|Milestone 1 Progress Meeting (Week 5)]]
 - [[technical-documents/devops/00-index|DevOps Documentation]]
 - [[sandbox/planning/plan-milestone-2/plan-m2-01-deployment-research/00-index|PLAN-M2-01 Deployment Research]]
 - [[c4-rules/00-index|C4 Rules]]
