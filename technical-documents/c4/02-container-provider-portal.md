@@ -180,9 +180,9 @@ Rate limit đặt ở Gateway theo IP, partner key và `providerId`, đếm bằ
 
 Readiness của service không gồm trạng thái PostgreSQL, nên `booking_vn` hỏng không làm Gateway loại cả hai instance Booking (E10 📝). Self-preservation của Eureka tắt vì cụm chỉ có 10 instance (E9 📝). Hết instance thì Gateway trả `503` ngay kèm `Retry-After` (BE-U07). Mọi ngưỡng và timeout là đề xuất, đo ở GĐ2.
 
-### 4. Giám sát (observability: Grafana, Datadog)
+### 4. Giám sát (observability)
 
-D06 đề xuất quan sát consumer lag, tuổi partition bị pause, outbox, DLT và retry exhaustion. Gắn cảnh báo theo luồng Booking/PMS rồi đo ngưỡng ở GĐ2. Gateway gắn `X-Request-Id` cho mọi request và trả lại trong response (📝 D07 §3, SDD §3), là khóa nối log giữa Gateway và service. Trạng thái breaker, số `429` và số `503` theo mã lỗi ở SDD §9 là các tín hiệu nên theo dõi ở Gateway. SLO, nền tảng dashboard và truy vết phân tán sẽ được mô tả ở D15.
+Cloud Monitoring nhận số đo VM và số đo ứng dụng xuất qua OpenTelemetry và Ops Agent. Theo D06, dashboard theo dõi Kafka consumer lag, tuổi partition bị pause, tuổi outbox và retry exhaustion. Gateway bổ sung số `429`, `503` theo mã lỗi và trạng thái circuit breaker theo D07 §3 và SDD §9. Cảnh báo DLT của Booking/PMS lấy từ log sự kiện có cấu trúc, còn cảnh báo outbox dựa trên tuổi bản ghi chưa publish lâu nhất. Ngưỡng kiểm chứng ở GĐ2. Cloud Logging nối log Gateway và service bằng `X-Request-Id`, và tra luồng Kafka bằng `correlationId`. D15 mô tả cách thu thập và nơi chạy Ops Agent theo [[design-rationales/architecture-design-rationales/09-gcp-observability-rationale|Rationale 09]].
 
 ### 5. Multi-tenancy
 

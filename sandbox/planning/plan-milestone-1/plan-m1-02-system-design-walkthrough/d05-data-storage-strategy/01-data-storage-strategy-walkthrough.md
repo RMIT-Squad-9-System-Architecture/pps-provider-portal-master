@@ -167,7 +167,7 @@ Phần này là **ước tính, đề xuất** (PQ-62); chưa đo số nào. e2-
 | 15 PostgreSQL rỗi (checkpointer, WAL writer, autovacuum) | 15 x 0.005 | 0.075 |
 | Elasticsearch rỗi | giả định | 0.04 |
 | Healthcheck 20 container, 30 s một lần | 20 / 30 x 50 ms | 0.033 |
-| Agent đo (exporter) | giả định | 0.03 |
+| Ops Agent trên VM | Giữ khoản dự trù của agent, đo lại với cấu hình GCP thực tế ở GĐ2/GĐ3 | 0.03 (giả định) |
 | Relay outbox, mỗi instance 2 lần quét/s | 30 x 0.4 ms | 0.012 |
 | 4 Redis rỗi | 4 x 0.0025 | 0.01 |
 | **Tổng** (thấp x 0.7, cao x 1.6) | | **0.30** (0.21 → 0.48) |
@@ -688,7 +688,7 @@ Dồn 15 PostgreSQL, 4 Redis và Elasticsearch vào một VM 2 vCPU thì việc 
 
 ### 9.5. Ngưỡng vận hành Máy 6
 
-Mục này là **đề xuất** (PQ-62). Ngưỡng của ES ở §7.8. "Tự động" = service tự làm theo số nó đo; "tay" = cảnh báo rồi người vận hành làm. Công cụ đo của D02 (Prometheus, Grafana) **chưa có chỗ trong ngân sách máy của PLAN-M2-01**; CPU của VM xem được trên Cloud Monitoring.
+Các ngưỡng là **đề xuất** (PQ-62). Ngưỡng của ES ở §7.8. Service tự xử lý các hàng `Tự động` theo số đo tại chỗ. Với các hàng `Tay`, Cloud Monitoring cảnh báo theo ngưỡng để người vận hành xử lý và tra log trong Cloud Logging. CPU VM có sẵn từ Compute Engine. Ops Agent trên Máy 6 bổ sung RAM và dung lượng đĩa, còn service có trách nhiệm xuất số liệu truy vấn và tuổi outbox. Đo CPU và RAM của agent khi có VM Compute Engine ở GĐ2 hoặc GĐ3 để cập nhật ngân sách §3.2. Xem [[design-rationales/architecture-design-rationales/09-gcp-observability-rationale|Rationale 09]].
 
 | Đo | Vàng | Đỏ | Khi đỏ | Cách |
 |---|---|---|---|---|

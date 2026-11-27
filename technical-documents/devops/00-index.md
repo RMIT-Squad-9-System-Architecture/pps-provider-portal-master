@@ -44,6 +44,16 @@ Trước lần deploy đầu tiên, khai báo từng biến bằng các trườn
 
 Các dòng trên đến từ thiết kế **đề xuất** [[design-rationales/architecture-design-rationales/02-system-context-and-service-decomposition-rationale|SD11]] (2026-11-24), chưa có cấu hình thực tế; chốt lại khi team duyệt D03 và tạo tài khoản R2 ở M2. Hai dòng `PP_API_BASE_URL`, `GOOGLE_CLIENT_ID` đến từ [[design-rationales/frontend-design-rationales/02-frontend-architecture-rationale|D09]] (đề xuất, PQ-58). Các dòng từ `PP_FE_ORIGIN` tới `RATE_LIMIT_*` đến từ thiết kế [[design-rationales/architecture-design-rationales/07-edge-security-resilience-rationale|D07]] (2026-11-25): **đề xuất**, trừ `ACCESS_TOKEN_TTL` và `REFRESH_TOKEN_TTL` đã chốt giá trị; chưa có cấu hình thực tế. Không thêm dòng nếu biến chưa được xác nhận từ thiết kế hoặc cấu hình thực tế.
 
+## Cấu hình giám sát GCP
+
+D15 và [[design-rationales/architecture-design-rationales/09-gcp-observability-rationale|Rationale 09]] xác định cấu hình dưới đây cho môi trường demo M2. GĐ3 xác minh quyền và luồng dữ liệu bằng project thực tế.
+
+| Cấu hình | Mục đích | Môi trường và phạm vi | Bắt buộc | Nguồn quản lý | Quy tắc giá trị | Secret? |
+|---|---|---|---|---|---|---|
+| Ops Agent `metrics_mode` | Gửi metric OTLP vào Cloud Monitoring API | GCP, VM chạy agent nhận metric ứng dụng | Có khi bật receiver OTLP | Cấu hình Ops Agent của chủ VM | `googlecloudmonitoring`. Chỉ mở receiver cho workload cần dùng trên đường nội bộ của host. | Không |
+| Ops Agent logging receivers | Thu thập log container vào Cloud Logging | GCP, VM có workload được chọn | Có cho log ứng dụng cần tra | Cấu hình Ops Agent và logging driver của chủ VM | Chọn nguồn log khi cấu hình GĐ3/GĐ4. Parse JSON để tra `X-Request-Id` hoặc `correlationId`. | Không |
+| IAM của service account gắn với VM | Cho agent ghi dữ liệu giám sát | GCP, project nhận dữ liệu của VM | Có cho tín hiệu tương ứng | Chủ project GCP | `roles/monitoring.metricWriter` cho metric, `roles/logging.logWriter` cho log. Dùng service account của VM với access scope phù hợp. | Không |
+
 ## 🔐 Quy tắc secrets
 
 - Chỉ ghi tên secret, mục đích, nguồn quản lý và cách cấp quyền; không ghi giá trị thật.
