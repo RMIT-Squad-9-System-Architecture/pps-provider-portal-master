@@ -6,7 +6,7 @@ aliases: [Progress Meeting Slides Handoff]
 # 🎤 Progress Meeting Slides Handoff
 
 > [!abstract] Tóm tắt
-> Đã làm xong `slides.html` (24 slide, bản 2 sau review 2026-11-27, xem PLAN-M1-03 §11) và `script.html` (khối A + B khoảng 8 phút) theo PLAN-M1-03, tại [[documents/presentations/m1-progress-meeting/00-index|M1 Progress Meeting]]. Câu hỏi Q1 - Q5 của plan chưa được trả lời nên dùng mặc định: slide và script tiếng Anh, chưa phân người nói, nêu chung "agent". Còn thiếu ảnh P1 - P6 và phân người nói.
+> Đã làm xong `slides.html` (34 slide, bản 2 sau review 2026-11-27, thêm D08 → D12 vào khối design và section 02 "Clarifying the brief" cùng ngày; D10, D11 lấy từ nhánh `feature/minh/d11-d14`; xem PLAN-M1-03 §11 #9 → #11) và `script.html` (section 01 → 03 khoảng 10 phút) theo PLAN-M1-03, tại [[documents/presentations/m1-progress-meeting/00-index|M1 Progress Meeting]]. Câu hỏi Q1 - Q5 của plan chưa được trả lời nên dùng mặc định: slide và script tiếng Anh, chưa phân người nói, nêu chung "agent". Còn thiếu ảnh P1 - P6 và phân người nói.
 
 **Điều hướng:** ⬆ [[sandbox/handoffs/handoffs-milestone-1/ho-m1-08-progress-meeting-slides/00-index|HO-M1-08]] · [[sandbox/planning/plan-milestone-1/plan-m1-03-progress-meeting-slides/01-progress-meeting-slides-plan|PLAN-M1-03 Plan]]
 
@@ -37,7 +37,7 @@ aliases: [Progress Meeting Slides Handoff]
 | `slides-image-layers.pptx` | Chụp từng `data-step` thành PNG trong suốt (hook `?render=` trong `slides.html`), mỗi lớp một hiệu ứng Fade | Giống HTML; chữ là ảnh |
 | `slides-native-shapes.pptx` | Dựng lại bằng shape python-pptx, nhóm theo bước, Fade | Sửa được; font Inter cần cài trên máy chiếu; ERD và Context vẫn là ảnh |
 
-Cả hai có Speaker Notes lấy từ `script.html`; đã mở bằng PowerPoint qua COM để kiểm (24 slide, 69 và 220 hiệu ứng). Sửa HTML hoặc script thì chạy lại `export/`.
+Cả hai có Speaker Notes lấy từ `script.html`; đã mở bằng PowerPoint qua COM để kiểm (24 slide, 69 và 220 hiệu ứng). Sửa HTML hoặc script thì chạy lại `export/`. **Hai PPTX hiện còn là bản 24 slide**, cần chạy lại sau khi thêm 5 slide khối design và section 02 (2026-11-27).
 
 ## 2. Số liệu và nguồn (đếm 2026-11-26, đếm lại sáng ngày họp)
 
