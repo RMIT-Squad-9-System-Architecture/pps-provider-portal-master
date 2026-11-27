@@ -102,6 +102,7 @@ Chạy song song M1 nên chỉ đọc, hỏi và quyết; không tạo tài nguy
 - [ ] 2 mock service (S1-04) đăng ký Eureka **có credential**, gọi nhau qua Kafka
 - [ ] Đặt giới hạn RAM từng container và đo thật so với [[sandbox/planning/plan-milestone-2/plan-m2-01-deployment-research/04-service-placement-and-capacity#2. Ngân sách RAM|ngân sách RAM]]
 - [ ] Đặt `cpus`, `cpu_shares` và đo CPU Máy 6 so với [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d05-data-storage-strategy/01-data-storage-strategy-walkthrough#3.2. CPU|D05 §3.2]]; hiệu chỉnh ngưỡng ES → B1 theo [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d05-data-storage-strategy/01-data-storage-strategy-walkthrough#7.8. Ngưỡng chuyển ES → B1|D05 §7.8]] (PLAN-M1-02 PQ-62)
+- [ ] Kiểm thử cách lấy p95 Search và tuổi outbox bằng workload có sẵn hoặc dữ liệu mẫu của walking skeleton. Kiểm thử trường log `X-Request-Id` / `correlationId` và chuẩn bị số đo ứng dụng cần xuất theo [[design-rationales/architecture-design-rationales/09-gcp-observability-rationale|Rationale 09]].
 
 **Ra:** lệnh khởi động một dòng, README, bảng RAM và CPU đo được.
 
@@ -111,6 +112,7 @@ Chạy song song M1 nên chỉ đọc, hỏi và quyết; không tạo tài nguy
 - [ ] Tạo VPC custom mode, 3 subnet, peering A-C và B-C (chủ cả hai phía cùng tạo), firewall từng project theo [[sandbox/planning/plan-milestone-2/plan-m2-01-deployment-research/05-network-and-security|Network & Security]]
 - [ ] IP tĩnh cho Máy 3, Máy 4; HTTPS cho frontend và Gateway; chốt đường FE → Gateway (PQ-118)
 - [ ] Kafka `advertised.listeners` và Eureka đăng ký bằng IP nội bộ của máy
+- [ ] Cài Ops Agent trên các VM PP đã chọn và kiểm tra RAM/dung lượng đĩa Máy 6 trong Cloud Monitoring, cùng log mock trong Cloud Logging. Đo CPU/RAM của agent và so với ngân sách máy. Cấu hình trên VM dùng chung theo xác nhận của chủ máy.
 - [ ] Cập nhật D15 và vẽ C4 Deployment (Excalidraw)
 
 **Ra:** request từ trình duyệt đi hết FE → Gateway → mock service → Kafka → mock service.
@@ -120,6 +122,7 @@ Chạy song song M1 nên chỉ đọc, hỏi và quyết; không tạo tài nguy
 - [ ] 7 service PP (10 instance theo D03; hai instance Search đặt theo PQ-117) đúng máy theo [[sandbox/planning/plan-milestone-2/plan-m2-01-deployment-research/04-service-placement-and-capacity|Placement]]
 - [ ] Image đẩy lên registry **private** (TW-E02, DR-16), VM pull bằng token chỉ đọc
 - [ ] Script seed data cho mọi tính năng cốt lõi (hướng dẫn nộp M2 mục 2)
+- [ ] Xác minh Cloud Monitoring nhận phân bố độ trễ Search để tính p95, Kafka consumer lag từ nguồn Kafka và tuổi outbox từ service. Xác minh tra log Booking/PMS qua `correlationId` trong Cloud Logging.
 - [ ] Runbook deploy và rollback
 
 **Ra:** luồng FE, CP và PMS chạy trên môi trường đã deploy.
@@ -128,6 +131,7 @@ Chạy song song M1 nên chỉ đọc, hỏi và quyết; không tạo tài nguy
 
 - [ ] Từ 06/01: chuyển VM sang **chạy 24/7** tới hết phỏng vấn
 - [ ] Chạy T01 → T11 trong [[sandbox/planning/plan-milestone-2/plan-m2-01-deployment-research/08-risks-and-drills#2. Drill làm bằng chứng|Drills]]
+- [ ] Dùng môi trường demo kiểm chứng cảnh báo khi Booking/PMS có sự kiện DLT hoặc outbox vượt ngưỡng đã duyệt. Ghi bằng chứng nhận cảnh báo và truy vấn đối chiếu trong Cloud Logging.
 - [ ] Ghi bằng chứng và lỗi phát hiện thành issue
 
 **Ra:** mọi drill bắt buộc đạt; nếu trượt thì quay lại GĐ4.

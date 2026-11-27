@@ -19,7 +19,7 @@ Use EXACTLY these seven sections, in this order, with these headings (viết b�
 | 1 | Chuyển dữ liệu lên cloud | Cloud data migration |
 | 2 | Chiến lược triển khai | Deployment strategy |
 | 3 | Khả năng chịu lỗi (Kafka, circuit breaker, rate limiting, replication) | Resilience |
-| 4 | Giám sát (observability: Grafana, Datadog) | Observability |
+| 4 | Giám sát (observability) | Observability |
 | 5 | Multi-tenancy | Multi-tenancy |
 | 6 | Bảo mật (security service) | Security service |
 | 7 | Số instance và auto-scaling | Instances and scaling |

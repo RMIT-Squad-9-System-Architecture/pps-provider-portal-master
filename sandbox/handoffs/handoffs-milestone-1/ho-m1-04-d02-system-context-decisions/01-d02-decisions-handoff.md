@@ -20,6 +20,7 @@ created: 2026-11-24
 | 2 | [[#2. Tài liệu đã cập nhật]] |
 | 3 | [[#3. Gửi team CP]] |
 | 4 | [[#4. Việc còn mở]] |
+| 5 | [[#5. Cập nhật phương án giám sát]] |
 
 ## 1. Quyết định đã chốt
 
@@ -59,6 +60,10 @@ created: 2026-11-24
 | 3 | Bỏ dấu `*` của Google và PayPal trên sơ đồ Excalidraw L1 (R2 và PMS forward giữ `*`), export lại SVG | [CẦN ĐIỀN] | - |
 | 4 | Cloudflare R2 (C12, SD11) chưa nằm trong N1 → vẫn chờ team review | Team PP | D05, D08 |
 | 5 | Ghi bằng chứng quyết định (biên bản họp / comment issue S1-06 #10) cho teamwork evidence; quyết định hiện chỉ ghi theo xác nhận của người dùng | [CẦN ĐIỀN] | - |
+
+## 5. Cập nhật phương án giám sát
+
+Người dùng chọn Cloud Monitoring, Cloud Logging và Ops Agent cho Provider Portal trên GCP. [[design-rationales/architecture-design-rationales/09-gcp-observability-rationale|Rationale 09]] ghi lý do và các bước kiểm chứng trong kế hoạch M2. D15 áp dụng quyết định này khi hoàn thiện Deployment View.
 
 ## 🔗 Liên kết kiến thức
 - [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d02-system-context/00-index|D02 Index]]

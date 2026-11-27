@@ -102,7 +102,11 @@ Công thức, giả định và cách đo: [[sandbox/planning/plan-milestone-1/p
 | Trần contract (search 50, booking 10, event 5 mỗi giây), ES bình thường | 28% | 50% | 111% |
 | Trần contract, `ANY` qua B1 | 28% | 51% | 121% |
 
-Tài khoản B đã dùng hết 8 vCPU nên Máy 6 không nâng tại chỗ được. Đo thấy thiếu CPU thì chuyển Elasticsearch sang máy mới ở tài khoản C, lấy 2 trong 4 vCPU dư (tranh với việc nâng Máy 4 - DR-19) và **phải hỏi người dùng**. Prometheus, Grafana của D02 chưa được xếp vào máy nào.
+Tài khoản B đã dùng hết 8 vCPU nên Máy 6 không nâng tại chỗ được. Đo thấy thiếu CPU thì chuyển Elasticsearch sang máy mới ở tài khoản C, lấy 2 trong 4 vCPU dư (tranh với việc nâng Máy 4 - DR-19) và **phải hỏi người dùng**.
+
+### 2.2. Giám sát trên GCP
+
+Cloud Monitoring và Cloud Logging là dịch vụ quản lý của GCP. Ops Agent chạy trên Máy 1, 2 và 6 của PP. Máy 3 dùng số đo VM mặc định và bổ sung agent nếu cần thu log frontend. Chủ Máy 4 và 5 phối hợp thu thập tín hiệu chung. D05 §3.2 dự trù 0.03 vCPU cho agent trên Máy 6. Bảng RAM chưa tách phần agent. Khi có VM Compute Engine ở GĐ2 hoặc GĐ3, đo riêng agent và tổng máy để thay giả định CPU và bổ sung phần RAM trước khi chốt ngưỡng. Xem [[design-rationales/architecture-design-rationales/09-gcp-observability-rationale|Rationale 09]].
 
 ## 3. Ổ đĩa
 
