@@ -32,17 +32,17 @@ code{background:#1A3A70;padding:1px 6px;border-radius:6px;font-size:14px}
 </head>
 <body><main>
 <header><div class="logo"><img src="assets/rmit-logo.png" alt="RMIT"></div>
-<div><h1>Progress Meeting Script</h1><div class="sub">Provider Portal · Milestone 1 · Week 5 · target 8 min (max 10)</div></div></header>
+<div><h1>Progress Meeting Script</h1><div class="sub">Provider Portal · Milestone 1 · Week 5 · target 10 min without section 04</div></div></header>
 
-<div class="bar"><div style="width:50%;background:#4EA1FF"></div><div style="width:50%;background:#2BC4A8"></div></div>
-<div class="legend"><span>01 Progress and teamwork, 4:20</span><span>02 Workflow and agents, 4:00</span><span>03 Only if allowed, about 3:00</span></div>
+<div class="bar"><div style="width:43%;background:#4EA1FF"></div><div style="width:17%;background:#F4C542"></div><div style="width:40%;background:#2BC4A8"></div></div>
+<div class="legend"><span>01 Progress and teamwork, 4:20</span><span>02 Clarifying the brief, 1:45</span><span>03 Workflow and agents, 4:00</span><span>04 Only if allowed, about 5:40</span></div>
 <p class="note">Each <code>▶ n</code> is one key press on the slides. Speaker per section: [TO FILL]. Numbers come from <code>gh</code> on 26 Nov 2026 (issues, PRs) and the closed-question log; recount the morning of the meeting.</p>
 
 <div class="card"><div class="head"><b>1 · Title</b><span class="meta">0:20 · [TO FILL]</span></div>
 <div class="step"><span class="n">▶ 1</span><div>Good morning. We are the Provider Portal team, Team 17 of Squad 9.</div></div>
 
 <div class="card"><div class="head"><b>2 · Agenda</b><span class="meta">0:15</span></div>
-<div class="step"><span class="n">▶ 1 - 4</span><div>Three parts: progress and teamwork, then the workflow we use with agents, and, if you would like, the designs in progress. Then questions.</div></div></div>
+<div class="step"><span class="n">▶ 1 - 5</span><div>Four parts: progress and teamwork, how we clarify the brief with you, the workflow we use with agents, and, if you would like, the designs in progress. Then questions.</div></div></div>
 
 <h2>01 · Progress and teamwork</h2>
 
@@ -85,65 +85,106 @@ code{background:#1A3A70;padding:1px 6px;border-radius:6px;font-size:14px}
 <div class="step"><span class="n">▶ 4</span><div>Messenger is where we talk day to day and discuss with the other squad.</div></div>
 <div class="step"><span class="n">▶ 5</span><div>Teams is where we hold our meetings and stand-ups.</div></div></div>
 
-<h2>02 · Workflow and agents</h2>
+<h2>02 · Clarifying the brief</h2>
 
 <div class="card"><div class="head"><b>11 · Section 02</b><span class="meta">0:05</span></div>
+<div class="step"><span class="n">▶ 1</span><div>Next, how we clarify the brief with you.</div></div></div>
+
+<div class="card"><div class="head"><b>12 · How we clarify the brief</b><span class="meta">0:30</span></div>
+<div class="step"><span class="n">▶ 1 · 2</span><div>When we spot an ambiguity in the SRS, we first check whether it has already been answered, in our notes or on the forum.</div></div>
+<div class="step"><span class="n">▶ 3</span><div>Only then do we ask, on the Canvas forum or on Teams.</div></div>
+<div class="step"><span class="n">▶ 4 · 5</span><div>We record the question and your answer word for word, write down how we read it, and update every design it touches.</div></div>
+<div class="step"><span class="n">▶ 6</span><div>Each question is one note, tracked from waiting, to answered, to applied.</div></div></div>
+
+<div class="card"><div class="head"><b>13 · Whose answer wins</b><span class="meta">0:20</span></div>
+<div class="step"><span class="n">▶ 1 - 4</span><div>When sources disagree: your answer first, then the original PDF, then our Vietnamese translation, and our own assumption last.</div></div>
+<div class="step"><span class="n">▶ 5</span><div>Your answers to other teams on the forum count as requirements for us too.</div></div></div>
+
+<div class="card"><div class="head"><b>14 · So far, and one example</b><span class="meta">0:30</span></div>
+<div class="step"><span class="n">▶ 1 · 2</span><div>So far two clarifications are recorded and applied, and we track four forum threads: two answered, two still waiting.</div></div>
+<div class="step"><span class="n">▶ 3</span><div>One example, straight from Teams: Thai names have no spaces between words, so we asked whether we could use Elasticsearch for full-text search. You replied within a minute: yes, as long as we can explain it.</div></div>
+<div class="step"><span class="n">▶ 4</span><div>It is now in our storage design and container diagram, with PostgreSQL still the source of truth.</div></div></div>
+
+<div class="card"><div class="head"><b>15 · While we wait</b><span class="meta">0:20</span></div>
+<div class="step"><span class="n">▶ 1 · 2</span><div>When an answer arrives, we apply it and cite it in every design that uses it.</div></div>
+<div class="step"><span class="n">▶ 3 · 4</span><div>While we wait, we agree an assumption, label it, and come back to it when you reply. Forum threads D03 and D04 are in that state now.</div></div>
+<div class="q"><b>Possible question:</b> what is waiting in D03 and D04? <b>Answer:</b> D03 asks which plan the PMS premium membership means and whether escrow fully replaces direct payment; D04 asks about revoking JWE tokens after SSO and whether BE-M07 and BE-M08 still apply to microservices.</div></div>
+
+<h2>03 · Workflow and agents</h2>
+
+<div class="card"><div class="head"><b>16 · Section 03</b><span class="meta">0:05</span></div>
 <div class="step"><span class="n">▶ 1</span><div>Second, how we organise the work so agents can help.</div></div></div>
 
-<div class="card"><div class="head"><b>12 · Where should our hours go?</b><span class="meta">0:30</span></div>
+<div class="card"><div class="head"><b>17 · Where should our hours go?</b><span class="meta">0:30</span></div>
 <div class="step"><span class="n">▶ 1</span><div>The marks are in decisions and trade-offs.</div></div>
 <div class="step"><span class="n">▶ 2</span><div>But a lot of time goes into redrawing diagrams and keeping many documents consistent. We wanted agents to carry that part.</div></div></div>
 
-<div class="card"><div class="head"><b>13 · Everything in one master repo</b><span class="meta">0:45</span></div>
+<div class="card"><div class="head"><b>18 · Everything in one master repo</b><span class="meta">0:45</span></div>
 <div class="step"><span class="n">▶ 1</span><div>Everything lives in one master repo, and at its centre is one file: AGENTS.md.</div></div>
 <div class="step"><span class="n">▶ 2</span><div>Requirements first: the assignment, lecturer clarifications and forum answers, all as Markdown the agent can read.</div></div>
 <div class="step"><span class="n">▶ 3</span><div>Then the rules for writing and drawing C4, and the design rationales.</div></div>
 <div class="step"><span class="n">▶ 4</span><div>Outputs such as diagrams and specs, and tracking: plans, open questions and meeting minutes.</div></div>
 <div class="step"><span class="n">▶ 5</span><div>Later the application repos are cloned into the codebase folder, ignored by Git, so code and the decisions behind it sit side by side.</div></div></div>
 
-<div class="card"><div class="head"><b>14 · AGENTS.md</b><span class="meta">0:30</span></div>
+<div class="card"><div class="head"><b>19 · AGENTS.md</b><span class="meta">0:30</span></div>
 <div class="step"><span class="n">▶ 1</span><div>One file, AGENTS.md, is what every agent and every member reads first.</div></div>
 <div class="step"><span class="n">▶ 2 · 3</span><div>It holds the rules, the live status, the ordered work queue, and our target: the Ultimo tier for every area.</div></div></div>
 
-<div class="card"><div class="head"><b>15 · The loop</b><span class="meta">0:40</span></div>
+<div class="card"><div class="head"><b>20 · The loop</b><span class="meta">0:40</span></div>
 <div class="step"><span class="n">▶ 1 · 2</span><div>Every task follows the same loop. Sync with main, then read the rules and open questions.</div></div>
 <div class="step"><span class="n">▶ 3 · 4</span><div>Check it is not already decided, then do the work, traced to requirement IDs.</div></div>
 <div class="step"><span class="n">▶ 5 · 6</span><div>Record every affected document in the same batch, and open a pull request for a human to review.</div></div></div>
 
-<div class="card"><div class="head"><b>16 · Generated diagrams</b><span class="meta">0:40</span></div>
+<div class="card"><div class="head"><b>21 · Generated diagrams</b><span class="meta">0:40</span></div>
 <div class="step"><span class="n">▶ 1</span><div>For diagrams we write a spec: components and links as JSON.</div></div>
 <div class="step"><span class="n">▶ 2</span><div>The agent generates the drawing and checks our C4 rules, for example controller, service, domain model and repository in every component diagram.</div></div>
 <div class="step"><span class="n">▶ 3 · 4</span><div>The output is a normal Excalidraw file we can still edit by hand. Changing a component means changing one line of spec, not redrawing the picture.</div></div>
 <div class="q"><b>Possible question:</b> did the agent design it? <b>Answer:</b> no. The owner decides the components; the agent only lays them out and checks rules.</div></div>
 
-<div class="card"><div class="head"><b>17 · Traceability</b><span class="meta">0:30</span></div>
+<div class="card"><div class="head"><b>22 · Traceability</b><span class="meta">0:30</span></div>
 <div class="step"><span class="n">▶ 1 · 2</span><div>Every box traces back: requirement ID, design, rationale.</div></div>
 <div class="step"><span class="n">▶ 3</span><div>Anything not decided becomes an open question with an owner, and the status table shows it.</div></div>
 <div class="step"><span class="n">▶ 4</span><div>The agent proposes; a team member approves every decision.</div></div></div>
 
-<div class="card"><div class="head"><b>18 · So far, and next</b><span class="meta">0:35</span></div>
+<div class="card"><div class="head"><b>23 · So far, and next</b><span class="meta">0:35</span></div>
 <div class="step"><span class="n">▶ 1 · 2</span><div>So far: five C4 diagrams drafted, eight pull requests merged and 39 open questions closed.</div></div>
 <div class="step"><span class="n">▶ 3</span><div>Next: review D05 to D13, finish D11, D14, D15 and D18, and freeze diagrams on 1 December. We also have some current diagrams if you would like to see them.</div></div></div>
 
-<h2>03 · Design in progress (only if allowed)</h2>
+<h2>04 · Design in progress (only if allowed)</h2>
 
-<div class="card"><div class="head"><b>19 · Section 03</b><span class="meta">0:10</span></div>
+<div class="card"><div class="head"><b>24 · Section 04</b><span class="meta">0:10</span></div>
 <div class="step"><span class="n">▶ 1 · 2</span><div>These are working drafts; most are still waiting for team review.</div></div></div>
 
-<div class="card"><div class="head"><b>20 · System Context</b><span class="meta">0:30</span></div>
+<div class="card"><div class="head"><b>25 · System Context</b><span class="meta">0:30</span></div>
 <div class="step"><span class="n">▶ 1</span><div>Provider Portal in its environment: providers, the Customer Portal, the shared PMS, PayPal and image storage. This is the only approved diagram so far.</div></div></div>
 
-<div class="card"><div class="head"><b>21 · Booking Service data</b><span class="meta">0:40</span></div>
+<div class="card"><div class="head"><b>26 · Booking Service data</b><span class="meta">0:40</span></div>
 <div class="step"><span class="n">▶ 1</span><div>One service, one database. The reservation table is at the centre, with escrow payment records beside it; tables owned by other services appear only as dashed references.</div></div>
 <div class="q"><b>Possible question:</b> why not one shared database? <b>Answer:</b> each microservice owns its data, so services deploy and fail independently; cross-service data moves through Kafka events.</div></div>
 
-<div class="card"><div class="head"><b>22 · Account Service data</b><span class="meta">0:30</span></div>
+<div class="card"><div class="head"><b>27 · Account Service data</b><span class="meta">0:30</span></div>
 <div class="step"><span class="n">▶ 1</span><div>Accounts, provider profiles and refresh tokens, stored apart from bookings.</div></div></div>
 
-<div class="card"><div class="head"><b>23 · Headless UI components</b><span class="meta">0:30</span></div>
+<div class="card"><div class="head"><b>28 · Frontend containers</b><span class="meta">0:30</span></div>
+<div class="step"><span class="n">▶ 1</span><div>The single frontend container view: pages, state, services and the business component packages, plus the headless layer underneath. Arrows only point downwards, so UI never calls a service directly.</div></div></div>
+
+<div class="card"><div class="head"><b>29 · Booking UI components</b><span class="meta">0:30</span></div>
+<div class="step"><span class="n">▶ 1</span><div>Zooming into Booking Components: the booking list and the approve or cancel screens. They read data through hooks and services, and they reuse the headless table we show next.</div></div></div>
+
+<div class="card"><div class="head"><b>30 · Headless UI components</b><span class="meta">0:30</span></div>
 <div class="step"><span class="n">▶ 1</span><div>On the frontend, the headless table holds the behaviour, sorting, paging, selection, with no markup; booking screens only render it.</div></div></div>
 
-<div class="card"><div class="head"><b>24 · QnA</b><span class="meta">open</span></div>
+<div class="card"><div class="head"><b>31 · Backend containers</b><span class="meta">0:40</span></div>
+<div class="step"><span class="n">▶ 1</span><div>Seven business services behind the API Gateway, with Discovery Service, Kafka shared with the Customer Portal, and each service owning its own databases: 15 PostgreSQL instances, 4 Redis and one Elasticsearch.</div></div>
+<div class="q"><b>Possible question:</b> why so many databases? <b>Answer:</b> every service owns its data. Account, Catalogue, Search and Booking each have a Vietnam shard, a Thailand shard and a global directory; the other three services have one database each. For the demo they all run on one database machine.</div></div>
+
+<div class="card"><div class="head"><b>32 · Booking Service components</b><span class="meta">0:40</span></div>
+<div class="step"><span class="n">▶ 1</span><div>Inside Booking Service, layered as controller, service, domain model and repository. It talks to the Customer Portal over Kafka and to PayPal Sandbox for escrow, our bonus feature. The relationships come from a JSON spec, and the four layers are grouped in dashed frames.</div></div></div>
+
+<div class="card"><div class="head"><b>33 · PMS Integration components</b><span class="meta">0:40</span></div>
+<div class="step"><span class="n">▶ 1</span><div>Our second backend component view: 17 components in the same four layers. It publishes rooms to the shared PMS over Kafka and charges the 200 USD per year PMS fee through PayPal Sandbox. The protocol with the shared PMS is still our proposal, waiting for the other squads.</div></div></div>
+
+<div class="card"><div class="head"><b>34 · QnA</b><span class="meta">open</span></div>
 <div class="step"><span class="n">▶ 1 · 2</span><div>Thank you. We are happy to take questions.</div></div></div>
 
 </main></body></html>

@@ -54,8 +54,8 @@ path.draw.shown{stroke-dashoffset:0}
 .avatar.has img{display:block}
 .member .name{font-size:34px;font-weight:800}
 .member .role{font-size:24px;color:var(--muted);margin-top:10px;line-height:1.4}
-.toc{display:flex;flex-direction:column;gap:26px;width:1300px}
-.toc .item{display:flex;align-items:center;gap:36px;padding:28px 40px}
+.toc{display:flex;flex-direction:column;gap:18px;width:1300px}
+.toc .item{display:flex;align-items:center;gap:36px;padding:20px 40px}
 .toc .num{font-size:64px;font-weight:800;color:var(--accent);width:110px}
 .toc .t{font-size:44px;font-weight:800}
 .toc .s{font-size:24px;color:var(--muted);margin-top:4px}
@@ -80,9 +80,10 @@ path.draw.shown{stroke-dashoffset:0}
   <h2>Agenda</h2>
   <div class="body"><div class="toc">
     <div class="card item" data-step="1"><div class="num">01</div><div><div class="t">Progress &amp; teamwork</div><div class="s">Roadmap · board · rhythm · Git</div></div></div>
-    <div class="card item" data-step="2"><div class="num">02</div><div><div class="t">Workflow &amp; agents</div><div class="s">Repo layout · AGENTS.md · generated diagrams</div></div></div>
-    <div class="card item" data-step="3"><div class="num">03</div><div><div class="t">Design in progress</div><div class="s">Optional · working drafts</div></div></div>
-    <div class="card item" data-step="4"><div class="num">04</div><div><div class="t">QnA</div></div></div>
+    <div class="card item" data-step="2"><div class="num">02</div><div><div class="t">Clarifying the brief</div><div class="s">Questions to the lecturer · forum · Teams</div></div></div>
+    <div class="card item" data-step="3"><div class="num">03</div><div><div class="t">Workflow &amp; agents</div><div class="s">Repo layout · AGENTS.md · generated diagrams</div></div></div>
+    <div class="card item" data-step="4"><div class="num">04</div><div><div class="t">Design in progress</div><div class="s">Optional · working drafts</div></div></div>
+    <div class="card item" data-step="5"><div class="num">05</div><div><div class="t">QnA</div></div></div>
   </div></div>
 </section>
 
@@ -223,10 +224,91 @@ path.draw.shown{stroke-dashoffset:0}
 <section class="slide section" data-sec="02">
   <div class="logo-badge"><img src="assets/rmit-logo.png" alt="RMIT"></div>
   <div class="num" data-step="1">02</div>
-  <h1 data-step="1">Workflow &amp; agents</h1>
+  <h1 data-step="1">Clarifying the brief</h1>
 </section>
 
 <section class="slide" data-sec="02">
+  <div class="logo-badge"><img src="assets/rmit-logo.png" alt="RMIT"></div>
+  <h2>How we clarify the brief</h2>
+  <div class="body">
+  <svg width="1680" height="560" viewBox="0 0 1680 560">
+    <g data-step="1"><rect x="0.0" y="120" width="270" height="170" rx="24" fill="#1F5FA8"/><text x="135.0" y="198" text-anchor="middle" font-size="40" font-weight="800">Spot</text><text x="135.0" y="246" text-anchor="middle" font-size="24">ambiguity in SRS</text></g>
+    <path class="draw" data-step="2" d="M270.0 205 H352.5" stroke="#FFFFFF" stroke-width="5" fill="none"/>
+    <g data-step="2"><rect x="352.5" y="120" width="270" height="170" rx="24" fill="#127A66"/><text x="487.5" y="198" text-anchor="middle" font-size="40" font-weight="800">Check</text><text x="487.5" y="246" text-anchor="middle" font-size="24">already answered?</text></g>
+    <path class="draw" data-step="3" d="M622.5 205 H705.0" stroke="#FFFFFF" stroke-width="5" fill="none"/>
+    <g data-step="3"><rect x="705.0" y="120" width="270" height="170" rx="24" fill="#8B6CF0"/><text x="840.0" y="198" text-anchor="middle" font-size="40" font-weight="800">Ask</text><text x="840.0" y="246" text-anchor="middle" font-size="24">forum or Teams</text></g>
+    <path class="draw" data-step="4" d="M975.0 205 H1057.5" stroke="#FFFFFF" stroke-width="5" fill="none"/>
+    <g data-step="4"><rect x="1057.5" y="120" width="270" height="170" rx="24" fill="#8A7209"/><text x="1192.5" y="198" text-anchor="middle" font-size="40" font-weight="800">Record</text><text x="1192.5" y="246" text-anchor="middle" font-size="24">verbatim + meaning</text></g>
+    <path class="draw" data-step="5" d="M1327.5 205 H1410.0" stroke="#FFFFFF" stroke-width="5" fill="none"/>
+    <g data-step="5"><rect x="1410.0" y="120" width="270" height="170" rx="24" fill="#E60028"/><text x="1545.0" y="198" text-anchor="middle" font-size="40" font-weight="800">Apply</text><text x="1545.0" y="246" text-anchor="middle" font-size="24">update designs</text></g>
+    <g data-step="6">
+      <text x="840" y="410" text-anchor="middle" font-size="26" style="fill:#C9D6EE">One note per question, tracked until applied</text>
+      <rect x="300" y="460" width="300" height="70" rx="35" fill="#6B7FA6"/><text x="450" y="505" text-anchor="middle" font-size="28" font-weight="800" style="fill:#FFFFFF">Waiting</text>
+      <path d="M600 495 H690" stroke="#C9D6EE" stroke-width="4" fill="none"/>
+      <rect x="690" y="460" width="300" height="70" rx="35" fill="#2ECC71"/><text x="840" y="505" text-anchor="middle" font-size="28" font-weight="800" style="fill:#0B1E3F">Answered</text>
+      <path d="M990 495 H1080" stroke="#C9D6EE" stroke-width="4" fill="none"/>
+      <rect x="1080" y="460" width="300" height="70" rx="35" fill="#4EA1FF"/><text x="1230" y="505" text-anchor="middle" font-size="28" font-weight="800" style="fill:#0B1E3F">Applied</text>
+    </g>
+  </svg>
+  </div>
+</section>
+
+<section class="slide" data-sec="02">
+  <div class="logo-badge"><img src="assets/rmit-logo.png" alt="RMIT"></div>
+  <h2>Whose answer wins</h2>
+  <div class="body" style="flex-direction:column;gap:56px">
+  <svg width="1500" height="530" viewBox="0 0 1500 530">
+    <g data-step="1"><rect x="50.0" y="0" width="1400" height="110" rx="20" fill="#FF3355"/><text x="100.0" y="70" font-size="40" font-weight="800">1</text><text x="750" y="68" text-anchor="middle" font-size="34" font-weight="800">Lecturer answer · forum or Teams</text></g>
+    <g data-step="2"><rect x="175.0" y="140" width="1150" height="110" rx="20" fill="#1F5FA8"/><text x="225.0" y="210" font-size="40" font-weight="800">2</text><text x="750" y="208" text-anchor="middle" font-size="34" font-weight="800">Original assignment PDF</text></g>
+    <g data-step="3"><rect x="300.0" y="280" width="900" height="110" rx="20" fill="#3B5A92"/><text x="350.0" y="350" font-size="40" font-weight="800">3</text><text x="750" y="348" text-anchor="middle" font-size="34" font-weight="800">Vietnamese translation</text></g>
+    <g data-step="4"><rect x="425.0" y="420" width="650" height="110" rx="20" fill="#6B7FA6"/><text x="475.0" y="490" font-size="40" font-weight="800">4</text><text x="750" y="488" text-anchor="middle" font-size="34" font-weight="800">Team assumption</text></g>
+  </svg>
+  <div class="row" data-step="5" style="gap:24px;font-size:32px;font-weight:800">
+    <svg width="60" height="60" viewBox="0 0 60 60"><rect x="4" y="8" width="52" height="36" rx="8" fill="none" stroke="#fff" stroke-width="5"/><path d="M16 44 v12 l14 -12" fill="#fff"/></svg>
+    <span>Forum answers to other teams count too</span>
+  </div>
+  </div>
+</section>
+
+<section class="slide" data-sec="02">
+  <div class="logo-badge"><img src="assets/rmit-logo.png" alt="RMIT"></div>
+  <h2>So far, and one example</h2>
+  <div class="body"><div class="row" style="gap:100px">
+    <div style="display:flex;flex-direction:column;gap:64px;width:440px">
+      <div data-step="1"><div class="big" style="color:var(--ok)">2</div><div class="label">lecturer clarifications applied</div></div>
+      <div data-step="2"><div class="big">4</div><div class="label">forum threads tracked<br>2 answered · 2 waiting</div></div>
+    </div>
+    <div style="width:1080px;display:flex;flex-direction:column;gap:28px">
+      <div data-step="3" class="kicker" style="margin-bottom:0">Example · CL-02 · Teams · 25 Nov</div>
+      <div class="photo" data-step="3" style="width:1080px;height:440px"><img src="assets/photos/asking-for-clarification.png" alt="Teams message asking the lecturer about Elasticsearch, and his reply" onload="this.parentNode.classList.add('has')"><span><b>Teams</b>Question and reply</span></div>
+      <div data-step="4" class="card" style="padding:28px 40px;font-size:32px;line-height:1.4;border:3px solid #F4C542"><b style="color:#F4C542;margin-right:16px">&rarr;</b>Elasticsearch index in D05 and D08; PostgreSQL stays the source of truth</div>
+    </div>
+  </div></div>
+</section>
+
+<section class="slide" data-sec="02">
+  <div class="logo-badge"><img src="assets/rmit-logo.png" alt="RMIT"></div>
+  <h2>While we wait for an answer</h2>
+  <div class="body">
+  <svg width="1600" height="640" viewBox="0 0 1600 640">
+    <g data-step="1"><rect x="40" y="200" width="380" height="160" rx="24" fill="#1F5FA8"/><text x="230" y="292" text-anchor="middle" font-size="38" font-weight="800">Question posted</text></g>
+    <path class="draw" data-step="2" d="M420 280 C640 280 660 100 900 100" stroke="#2ECC71" stroke-width="6" fill="none"/>
+    <g data-step="2"><rect x="900" y="20" width="660" height="160" rx="24" fill="#132B55" stroke="#2ECC71" stroke-width="4"/><text x="1230" y="90" text-anchor="middle" font-size="38" font-weight="800">Answered</text><text x="1230" y="138" text-anchor="middle" font-size="26" style="fill:#C9D6EE">apply it and cite the source in every design</text></g>
+    <path class="draw" data-step="3" d="M420 280 C640 280 660 460 900 460" stroke="#F4C542" stroke-width="6" fill="none"/>
+    <g data-step="3"><rect x="900" y="380" width="660" height="160" rx="24" fill="#132B55" stroke="#F4C542" stroke-width="4"/><text x="1230" y="450" text-anchor="middle" font-size="38" font-weight="800">Still waiting</text><text x="1230" y="498" text-anchor="middle" font-size="26" style="fill:#C9D6EE">agree an assumption, label it, revisit on reply</text></g>
+    <g data-step="4"><rect x="1010" y="566" width="440" height="60" rx="30" fill="#F4C542"/><text x="1230" y="606" text-anchor="middle" font-size="26" font-weight="800" style="fill:#0B1E3F">Now: Forum D03, D04</text></g>
+  </svg>
+  </div>
+</section>
+
+<!-- ===== 03 ===== -->
+<section class="slide section" data-sec="03">
+  <div class="logo-badge"><img src="assets/rmit-logo.png" alt="RMIT"></div>
+  <div class="num" data-step="1">03</div>
+  <h1 data-step="1">Workflow &amp; agents</h1>
+</section>
+
+<section class="slide" data-sec="03">
   <div class="logo-badge"><img src="assets/rmit-logo.png" alt="RMIT"></div>
   <h2>Where should our hours go?</h2>
   <div class="body"><div class="row" style="gap:80px">
@@ -241,7 +323,7 @@ path.draw.shown{stroke-dashoffset:0}
   </div></div>
 </section>
 
-<section class="slide" data-sec="02">
+<section class="slide" data-sec="03">
   <div class="logo-badge"><img src="assets/rmit-logo.png" alt="RMIT"></div>
   <h2>Everything in one master repo</h2>
   <div class="body">
@@ -249,7 +331,7 @@ path.draw.shown{stroke-dashoffset:0}
   </div>
 </section>
 
-<section class="slide" data-sec="02">
+<section class="slide" data-sec="03">
   <div class="logo-badge"><img src="assets/rmit-logo.png" alt="RMIT"></div>
   <h2>AGENTS.md: read first, every time</h2>
   <div class="body">
@@ -267,13 +349,13 @@ path.draw.shown{stroke-dashoffset:0}
   </div>
 </section>
 
-<section class="slide" data-sec="02">
+<section class="slide" data-sec="03">
   <div class="logo-badge"><img src="assets/rmit-logo.png" alt="RMIT"></div>
   <h2>The same loop for every task</h2>
   <div class="body"><svg id="loop" width="1500" height="700" viewBox="0 0 1500 700"></svg></div>
 </section>
 
-<section class="slide" data-sec="02">
+<section class="slide" data-sec="03">
   <div class="logo-badge"><img src="assets/rmit-logo.png" alt="RMIT"></div>
   <h2>Diagrams are generated, not hand-drawn</h2>
   <div class="body" style="flex-direction:column;gap:40px">
@@ -290,7 +372,7 @@ path.draw.shown{stroke-dashoffset:0}
   </div>
 </section>
 
-<section class="slide" data-sec="02">
+<section class="slide" data-sec="03">
   <div class="logo-badge"><img src="assets/rmit-logo.png" alt="RMIT"></div>
   <h2>Every box traces back to a requirement</h2>
   <div class="body" style="flex-direction:column;gap:60px">
@@ -314,7 +396,7 @@ path.draw.shown{stroke-dashoffset:0}
   </div>
 </section>
 
-<section class="slide" data-sec="02">
+<section class="slide" data-sec="03">
   <div class="logo-badge"><img src="assets/rmit-logo.png" alt="RMIT"></div>
   <h2>So far, and next</h2>
   <div class="body" style="flex-direction:column;gap:80px">
@@ -333,42 +415,72 @@ path.draw.shown{stroke-dashoffset:0}
   </div>
 </section>
 
-<!-- ===== 03 ===== -->
-<section class="slide section" data-sec="03">
+<!-- ===== 04 ===== -->
+<section class="slide section" data-sec="04">
   <div class="logo-badge"><img src="assets/rmit-logo.png" alt="RMIT"></div>
-  <div class="num" data-step="1">03</div>
+  <div class="num" data-step="1">04</div>
   <h1 data-step="1">Design in progress</h1>
   <div data-step="2" style="margin-top:36px"><span class="pill" style="background:#F4C542;color:#0B1E3F;font-size:28px">Working drafts, pending team review</span></div>
 </section>
 
-<section class="slide" data-sec="03">
+<section class="slide" data-sec="04">
   <div class="logo-badge"><img src="assets/rmit-logo.png" alt="RMIT"></div>
   <h2>System Context <span class="pill" style="background:#2ECC71;color:#0B1E3F;vertical-align:middle">v0.3 approved</span></h2>
   <div class="body"><div class="diagram" data-step="1"><img src="assets/diagrams/01-context-provider-portal.excalidraw.svg" alt="System context"></div></div>
 </section>
 
-<section class="slide" data-sec="03">
+<section class="slide" data-sec="04">
   <div class="logo-badge"><img src="assets/rmit-logo.png" alt="RMIT"></div>
   <h2>Booking Service data <span class="pill" style="background:#F4C542;color:#0B1E3F;vertical-align:middle">v0.2 draft</span></h2>
   <div class="body"><div class="diagram" data-step="1"><img src="assets/diagrams/erd-booking-v02.svg" alt="Booking service ERD"></div></div>
 </section>
 
-<section class="slide" data-sec="03">
+<section class="slide" data-sec="04">
   <div class="logo-badge"><img src="assets/rmit-logo.png" alt="RMIT"></div>
   <h2>Account Service data <span class="pill" style="background:#F4C542;color:#0B1E3F;vertical-align:middle">v0.2 draft</span></h2>
   <div class="body"><div class="diagram" data-step="1"><img src="assets/diagrams/erd-account-v02.svg" alt="Account service ERD"></div></div>
 </section>
 
-<section class="slide" data-sec="03">
+<section class="slide" data-sec="04">
+  <div class="logo-badge"><img src="assets/rmit-logo.png" alt="RMIT"></div>
+  <h2>Frontend containers <span class="pill" style="background:#F4C542;color:#0B1E3F;vertical-align:middle">v1 in review</span></h2>
+  <div class="body"><div class="diagram" data-step="1"><img src="assets/diagrams/03-container-frontend.excalidraw.svg" alt="Frontend container diagram"></div></div>
+</section>
+
+<section class="slide" data-sec="04">
+  <div class="logo-badge"><img src="assets/rmit-logo.png" alt="RMIT"></div>
+  <h2>Booking UI components <span class="pill" style="background:#F4C542;color:#0B1E3F;vertical-align:middle">v1 in review</span></h2>
+  <div class="body"><div class="diagram" data-step="1"><img src="assets/diagrams/06-component-booking-components.excalidraw.svg" alt="Booking components diagram"></div></div>
+</section>
+
+<section class="slide" data-sec="04">
   <div class="logo-badge"><img src="assets/rmit-logo.png" alt="RMIT"></div>
   <h2>Headless UI components <span class="pill" style="background:#F4C542;color:#0B1E3F;vertical-align:middle">v0.1 draft</span></h2>
   <div class="body"><div class="diagram" data-step="1"><img src="assets/diagrams/headless-components-view.svg" alt="Headless components view"></div></div>
 </section>
 
+<section class="slide" data-sec="04">
+  <div class="logo-badge"><img src="assets/rmit-logo.png" alt="RMIT"></div>
+  <h2>Backend containers <span class="pill" style="background:#F4C542;color:#0B1E3F;vertical-align:middle">v2 in review</span></h2>
+  <div class="body"><div class="diagram" data-step="1"><img src="assets/diagrams/02-container-provider-portal.excalidraw.svg" alt="Backend container diagram"></div></div>
+</section>
+
+<section class="slide" data-sec="04">
+  <div class="logo-badge"><img src="assets/rmit-logo.png" alt="RMIT"></div>
+  <h2>Booking Service components <span class="pill" style="background:#F4C542;color:#0B1E3F;vertical-align:middle">v1 in review</span></h2>
+  <div class="body"><div class="diagram" data-step="1"><img src="assets/diagrams/04-component-booking-service.excalidraw.svg" alt="Booking Service component diagram"></div></div>
+</section>
+
+<section class="slide" data-sec="04">
+  <div class="logo-badge"><img src="assets/rmit-logo.png" alt="RMIT"></div>
+  <h2>PMS Integration components <span class="pill" style="background:#F4C542;color:#0B1E3F;vertical-align:middle">v1 in review</span></h2>
+  <div class="body"><div class="diagram" data-step="1"><img src="assets/diagrams/05-component-pms-integration-service.excalidraw.svg" alt="PMS Integration Service component diagram"></div></div>
+</section>
+
 <!-- QnA -->
 <section class="slide" style="justify-content:center;align-items:center;text-align:center">
   <div data-step="1" style="background:#fff;border-radius:16px;padding:14px 22px;margin-bottom:56px"><img src="assets/rmit-logo.png" alt="RMIT University" style="height:110px;display:block"></div>
-  <div data-step="1" class="kicker">04</div>
+  <div data-step="1" class="kicker">05</div>
   <h1 data-step="1">QnA</h1>
   <div data-step="2" class="muted" style="font-size:32px;margin-top:32px">Thank you</div>
 </section>
@@ -378,7 +490,7 @@ path.draw.shown{stroke-dashoffset:0}
 
 <script>
 /* section tags */
-const SEC={'01':'Progress & teamwork','02':'Workflow & agents','03':'Design in progress'};
+const SEC={'01':'Progress & teamwork','02':'Clarifying the brief','03':'Workflow & agents','04':'Design in progress'};
 document.querySelectorAll('.slide[data-sec]:not(.section)').forEach(s=>{
   const t=document.createElement('div');t.className='sec-tag';t.innerHTML=`<b>${s.dataset.sec}</b>${SEC[s.dataset.sec]}`;s.prepend(t);
 });
