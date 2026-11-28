@@ -40,7 +40,7 @@ created: 2026-11-28
 | Forum D02 §1b ([[assignment-requirements/forum-qna/discussion-02/03-interpretation\|Interpretation]]) | Hai squad cùng xây PMS, cả 4 team góp và nối vào; PP publish phòng; được dùng mock khi squad đối tác trễ; mỗi squad giữ một bản PMS contract | ✅ Giảng viên trả lời |
 | PQ-12, PQ-13 | PMS giữ bản sao phòng, chuyển booking về PP chủ phòng; booking của squad đối tác là `PARTNER_COLLECTED` | ✅ Chốt 2026-11-24 |
 | PM1 → PM13 (PQ-31 → PQ-34, PQ-36, PQ-41) | Host, module, broker, topic, thời gian, dữ liệu, rating, gói, `cityCode`, tiền chiều ngược | ✅ PP chốt đề xuất 2026-11-25 · ✅ CP đồng ý 2026-11-25 kèm điều kiện · ⏳ Squad 10 |
-| Điều kiện của Team 18 (PMS plan 0.1 §5, §7) | User Kafka của PMS chỉ có ACL trên `pms.*` và chỉ nhận từ Máy 5; module dự phòng trong mock; CP hoàn tiền booking đối tác | 📝 Team 17 đồng ý; comment review trên `pms-master` PR #3 chưa đăng |
+| Điều kiện của Team 18 (PMS plan 0.1 §5, §7) | User Kafka của PMS chỉ có ACL trên `pms.*` và chỉ nhận từ Máy 5; module dự phòng trong mock; CP hoàn tiền booking đối tác | ✅ Team 17 đồng ý (2026-11-28) |
 | PQ-55 | Booking qua PMS khi chưa biết kết quả | ✅ CP đồng ý 2026-11-28, Tran Dinh Hai chấp nhận 4 điều kiện · ⏳ Squad 10 |
 | D18-1 → D18-4 | Hủy khi create đang chạy, rating theo provider, gia hạn trước, `PARTNER_COLLECTED` | ✅ Tran Dinh Hai 2026-11-28 |
 | D06 §7, D11 (PR #92), ERD 05, SM-14 → SM-17 | Phía trong PP: PMS Integration Service, bảng, state machine | D06 trên `main`; D11 chờ merge; ERD và SM của D04 |
@@ -154,7 +154,7 @@ sequenceDiagram
 | Tạo booking | Tra `pms_booking_id` trước; kiểm phòng `PUBLISHED`, gói còn hiệu lực, chưa qua `deadlineAt`; giữ phòng một lần; booking `PARTNER_COLLECTED`, không escrow | SM-17 T1, T2, PQ-55, PQ-13 |
 | Lễ tân quyết định | Booking phát trạng thái, PMS Integration gửi `pms.reservation.outcome` qua outbox | SM-17 T3, T4 |
 | Khách hủy | Hủy theo khóa `pmsBookingId`. Create của cùng khóa còn đang chạy thì trả `BOOKING_IN_PROGRESS` (`retryable` true), PMS gửi lại trong vòng đối soát | SM-17 T6, D18-1 |
-| Hủy trước khi có booking | Ghi khóa là đã hủy, trả `PMS_BOOKING_NOT_FOUND`; create đến muộn không tạo được gì | PQ-55 |
+| Hủy trước khi có booking | Ghi khóa là đã hủy, trả `BOOKING_NOT_FOUND`; create đến muộn không tạo được gì | PQ-55 |
 
 **Vì sao D18-1 chọn "trả lỗi rồi để PMS gửi lại":** đây là cách "semantic lock, fail and retry" của saga, đúng khi bên gửi chắc chắn thử lại. PQ-55 đã ghi vòng đối soát không bao giờ tự dừng, nên không cần thêm cột hay trạng thái vào ERD.
 
@@ -167,10 +167,10 @@ Trường hợp hiếm: PP chủ phòng đã tạo booking ngay sát hạn, như
 | 1 | Sau 7 s chưa có kết quả, PMS trả CP `OUTCOME_UNKNOWN` (envelope `OK`, không phải lỗi) kèm `orderId` và PMS booking reference; CP ngừng gửi lại |
 | 2 | PMS chỉ chuyển cho chủ phòng lần gửi còn hạn (`deadlineAt` riêng cho từng lần). Lần thứ 4 đã hết hạn mà chưa chuyển lần nào thì PMS biết chắc không có booking và báo `FAILED` |
 | 3 | Booking Relay hỏi lại chủ phòng bằng cùng `pmsBookingId` mỗi phút trong 30 phút, sau đó khoảng 10 phút một lần cho tới khi có trả lời, cho cả create và cancel |
-| 4 | Có booking → outcome `CREATED`; `PMS_BOOKING_NOT_FOUND` sau `deadlineAt` → `FAILED` |
+| 4 | Có booking → outcome `CREATED`; `BOOKING_NOT_FOUND` sau `deadlineAt` → `FAILED` |
 | 5 | Khách tự quyết chờ hay hủy; sau 30 phút CP hiện "Chủ phòng chưa phản hồi. Bạn có thể tiếp tục chờ hoặc hủy để được hoàn tiền". CP chỉ hoàn tiền khi nhận `CANCELLED` hoặc `FAILED` |
 
-Booking Relay do Team 17 làm, nên vòng đối soát này là việc của PP Squad 9. Quy tắc áp cho **cả hai chiều**: khi khách Squad 9 đặt phòng Squad 10 thì PP Squad 10 là chủ phòng và phải xử lý `deadlineAt`, `PMS_BOOKING_NOT_FOUND`, hủy theo khóa.
+Booking Relay do Team 17 làm, nên vòng đối soát này là việc của PP Squad 9. Quy tắc áp cho **cả hai chiều**: khi khách Squad 9 đặt phòng Squad 10 thì PP Squad 10 là chủ phòng và phải xử lý `deadlineAt`, `BOOKING_NOT_FOUND`, hủy theo khóa.
 
 ## 8. Tiền
 
@@ -258,7 +258,7 @@ Không ghi câu hỏi ở note này. Việc còn chờ:
 
 - **Squad 10** xác nhận PM1 → PM13, PQ-55 và bản nháp contract; chọn team làm Listing Publication và Rating Sharing; cách mở mạng giữa hai squad cho Máy 5; ai tạo topic trên mỗi broker (PMS plan 0.1 §10).
 - **Giảng viên**: cách đọc PP-PMS-S02 ở PM11.
-- **Hải duyệt** các điểm đầu bản nháp contract trước khi đưa lên `pms-master`.
+- **Bách review** các điểm đầu bản nháp contract trong PR D18.
 
 Sổ câu hỏi: [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/00-index|Pending Questions]].
 

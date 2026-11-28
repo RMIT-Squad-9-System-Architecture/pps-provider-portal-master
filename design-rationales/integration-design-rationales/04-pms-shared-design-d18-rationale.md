@@ -38,7 +38,7 @@ created: 2026-11-28
 | PQ-55a | Sau 7 s chưa có kết quả, PMS trả CP `OUTCOME_UNKNOWN` (envelope `OK`) kèm `orderId` và PMS booking reference, rồi báo kết quả cuối qua `pms.booking.outcome` | CP K81 → K85 |
 | PQ-55b | Booking Relay đối soát với PP chủ phòng bằng cùng khóa: mỗi phút trong 30 phút, rồi khoảng 10 phút một lần tới khi có trả lời, cho cả create và cancel; không có topic hỏi trạng thái | CP K81 → K85 |
 | PQ-55c | `deadlineAt` = `sentAt` của lần gửi PMS đang xử lý + 10 s, chuyển nguyên sang chủ phòng; dung sai 2 s; mọi máy đồng bộ NTP. Lần thứ 4 hết hạn mà chưa chuyển lần nào thì `FAILED` | CP K81 → K85 |
-| PQ-55d | Chủ phòng không tạo gì sau `deadlineAt`; gửi lại cùng khóa trả kết quả đã lưu hoặc `NOT_FOUND`; hủy theo khóa và ghi lại khóa đã hủy. Khách tự quyết hủy; squad thu tiền chỉ hoàn khi `CANCELLED` hoặc `FAILED` | PQ-55 |
+| PQ-55d | Chủ phòng không tạo gì sau `deadlineAt`; gửi lại cùng khóa trả kết quả đã lưu hoặc `BOOKING_NOT_FOUND`; hủy theo khóa và ghi lại khóa đã hủy. Khách tự quyết hủy; squad thu tiền chỉ hoàn khi `CANCELLED` hoặc `FAILED` | PQ-55 |
 | D18-1 | Lệnh hủy tới khi create của cùng khóa đang chạy: trả `BOOKING_IN_PROGRESS` (`retryable` true), không đổi gì; PMS gửi lại trong vòng đối soát. Báo giá không tạo bản ghi | Tran Dinh Hai |
 | D18-2 | `pms.rating.snapshot` theo `providerId`, một bản tóm tắt cho mỗi provider và squad đối tác | Tran Dinh Hai |
 | D18-3 | Gia hạn trước: trong 30 ngày cuối được mua gói năm sau, bắt đầu ngày sau khi gói cũ hết; trả tiền xong PP gửi lại listing với `subscriptionValidTo` mới | Tran Dinh Hai |
@@ -62,10 +62,10 @@ created: 2026-11-28
 |---|---|
 | Vòng đối soát không dừng làm Booking Relay gửi mãi khi chủ phòng ngừng hẳn | Sau 30 phút chỉ còn khoảng 10 phút một lần; khách được chọn hủy; đó là chi phí nhỏ so với hoàn tiền nhầm |
 | Hủy khi create đang chạy chậm khoảng 1 phút (D18-1) | Khách chỉ được hoàn tiền khi có outcome `CANCELLED`; CP vẫn hiện "đang chờ" |
-| `NOT_FOUND` chỉ đúng nếu mọi máy đồng bộ giờ | Yêu cầu NTP ghi vào contract cho cả hai squad |
+| `BOOKING_NOT_FOUND` chỉ đúng nếu mọi máy đồng bộ giờ | Yêu cầu NTP ghi vào contract cho cả hai squad |
 | Squad 10 không đồng ý một phần | Mọi điểm ghi "Proposed by Squad 9"; mock theo Forum D02 nếu Squad 10 trễ |
 | ERD 05, SM-14, SM-17 (D04) và D11 chưa đổi theo D18 | Đề nghị owner cập nhật ở HO-M1-12 §5; Bách gộp vào ERD v03 (PQ-38) |
-| Tên lỗi lệch giữa PMS plan (`NOT_FOUND`) và bản nháp contract (`PMS_BOOKING_NOT_FOUND`) | Hải chọn một tên trước khi đưa bản nháp lên `pms-master` |
+| Tên lỗi lệch giữa PMS plan (`NOT_FOUND`) và bản nháp contract | ✅ Chốt `BOOKING_NOT_FOUND` (Tran Dinh Hai 2026-11-29): đúng mẫu `<ĐỐI TƯỢNG>_NOT_FOUND` và đã có trong contract Squad 9; báo Lam sửa chữ trong PMS plan |
 | PM11 là cách nhóm đọc PP-PMS-S02 | Ghi vào contract; nên hỏi giảng viên |
 
 ## 5. Tác động tới quality attributes
@@ -84,7 +84,7 @@ created: 2026-11-28
 |---|---|
 | PQ-55 | ✅ CP đồng ý 2026-11-28 (K81 → K85, ghi vào PMS plan `c15733d`); Tran Dinh Hai chấp nhận 4 điều kiện · ⏳ Squad 10 |
 | D18-1 → D18-4 | ✅ Tran Dinh Hai 2026-11-28 · ⏳ Squad 10 (phần chạm contract) |
-| Bản nháp PMS contract phần Provider Portals | 📝 Chờ Hải duyệt các điểm đầu note rồi đưa lên `pms-master` |
+| Bản nháp PMS contract phần Provider Portals | 📝 Chờ Bách review trong PR D18 |
 
 ## 🔗 Liên kết kiến thức
 - [[design-rationales/integration-design-rationales/02-pms-shared-design-rationale|PMS Shared Design Rationale]]

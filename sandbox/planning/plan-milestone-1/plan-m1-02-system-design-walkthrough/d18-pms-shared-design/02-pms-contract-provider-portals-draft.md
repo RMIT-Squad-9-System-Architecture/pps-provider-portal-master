@@ -9,17 +9,17 @@ created: 2026-11-28
 # 📝 D18 - PMS contract, phần Provider Portals (bản nháp của Team 17)
 
 > [!abstract] Tóm tắt
-> Bản nháp phần **Provider Portals** của PMS contract hai squad (S1-16), do Team 17 (PP Squad 9) viết theo PMS plan 0.1 của CP (`pms-master` PR #3) và PMS Shared Design Rationale PM1 → PM13. Nội dung contract viết bằng tiếng Anh để chuyển nguyên sang repo `pms-master` sau khi Hải duyệt. Mọi điểm là **đề xuất của Squad 9**, thành "Agreed" khi Squad 10 xác nhận (AGENTS của `pms-master` §3). Bốn điểm còn chờ quyết định D18 (D18-1 → D18-4) được đánh dấu ngay tại chỗ. Câu trả lời PQ-55 của CP (2026-11-28, Hải chấp nhận 4 điều kiện) đã đưa vào §2 và §5.
+> Bản nháp phần **Provider Portals** của PMS contract hai squad (S1-16), do Team 17 (PP Squad 9) viết theo PMS plan 0.1 của CP (`pms-master` PR #3) và PMS Shared Design Rationale PM1 → PM13. Nội dung contract viết bằng tiếng Anh để đưa nguyên vào PMS contract sau khi Bách review trong PR D18. Mọi điểm là **đề xuất của Squad 9**, thành "Agreed" khi Squad 10 xác nhận (AGENTS của `pms-master` §3). Bốn điểm còn chờ quyết định D18 (D18-1 → D18-4) được đánh dấu ngay tại chỗ. Câu trả lời PQ-55 của CP (2026-11-28, Hải chấp nhận 4 điều kiện) đã đưa vào §2 và §5.
 
 **Điều hướng:** ⬆ [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d18-pms-shared-design/00-index|D18 Index]] · [[design-rationales/integration-design-rationales/02-pms-shared-design-rationale|PMS Shared Design Rationale]]
 
-## Điểm Hải cần duyệt trước khi chuyển sang `pms-master`
+## Điểm cần duyệt (Bách review trong PR D18)
 
 | # | Điểm | Đề xuất trong bản nháp | Ghi chú |
 |---|---|---|---|
 | 1 | Giá trị `squadCode` | `SQUAD-9`, `SQUAD-10` | Plan 0.1 chỉ nói "thêm `squadCode`", chưa có giá trị |
 | 2 | `source` của envelope thêm `PMS` | `PP`, `CP`, `PMS` | Contract Squad 9 chỉ có `CP`, `PP` |
-| 3 | Tên lỗi mới | `SUBSCRIPTION_INACTIVE`, `LISTING_NOT_PUBLISHED`, `STALE_LISTING_VERSION`, `PMS_BOOKING_NOT_FOUND` | Theo cách đặt tên của contract Squad 9. `PMS_BOOKING_NOT_FOUND` là cái tên cụ thể cho `NOT_FOUND` trong PQ-55 |
+| 3 | Tên lỗi mới | `SUBSCRIPTION_INACTIVE`, `LISTING_NOT_PUBLISHED`, `STALE_LISTING_VERSION`, `BOOKING_NOT_FOUND` | Theo mẫu `<ĐỐI TƯỢNG>_NOT_FOUND` của contract Squad 9. ✅ `BOOKING_NOT_FOUND` chốt 2026-11-29 (dùng lại mã có sẵn, ở PMS tra theo `pmsBookingId`), thay cho `BOOKING_NOT_FOUND` trong PQ-55 |
 | 4 | Quote qua PMS không có giảm giá Premium | `discount` luôn `null` | Theo PM6: PMS không mang giảm giá Premium |
 | 5 | D18-1 → D18-4 | ✅ D18-1 (§5.1, §5.3), D18-2 (§3, §6), D18-3 (§4.1, §7) chốt 2026-11-28. D18-4 (§5.2) viết theo PQ-13, PQ-43 đã chốt từ trước | Không còn điểm để trống |
 | 8 | Gia hạn được mở từ 30 ngày trước hạn | 30 ngày | Con số đề xuất trong D18-3, đổi được |
@@ -57,8 +57,8 @@ D18 không sửa state machine của D04. Đề nghị owner D04 thêm vào [[sa
 | # | Từ | Sự kiện | Guard | Đến | Hành động | Nguồn |
 |---|---|---|---|---|---|---|
 | T6b | `RECEIVED` | Cancel request từ PMS | Create của cùng `pms_booking_id` chưa có kết quả | Giữ `RECEIVED` | Trả `BOOKING_IN_PROGRESS`, `retryable` true | D18-1 |
-| T8 | `[*]` | Cancel request từ PMS | Chưa có dòng nào cho `pms_booking_id` | `CANCELLED` (`booking_id` để `NULL`) | Ghi lại khóa đã hủy, trả `PMS_BOOKING_NOT_FOUND` | PQ-55 |
-| T1 (thêm guard) | `[*]` | Create request từ PMS | Khóa đã có dòng `CANCELLED` từ T8, hoặc đã qua `deadlineAt` | `REJECTED` hoặc giữ dòng cũ | Không tạo booking; trả kết quả đã lưu hoặc `PMS_BOOKING_NOT_FOUND` | PQ-55 |
+| T8 | `[*]` | Cancel request từ PMS | Chưa có dòng nào cho `pms_booking_id` | `CANCELLED` (`booking_id` để `NULL`) | Ghi lại khóa đã hủy, trả `BOOKING_NOT_FOUND` | PQ-55 |
+| T1 (thêm guard) | `[*]` | Create request từ PMS | Khóa đã có dòng `CANCELLED` từ T8, hoặc đã qua `deadlineAt` | `REJECTED` hoặc giữ dòng cũ | Không tạo booking; trả kết quả đã lưu hoặc `BOOKING_NOT_FOUND` | PQ-55 |
 | 6 | PQ-55 | ✅ Đã đưa câu trả lời của CP vào §2, §5.2, §5.3, §5.5 | CP đồng ý 2026-11-28, Hải chấp nhận 4 điều kiện; chờ Squad 10 |
 
 ---
@@ -237,7 +237,7 @@ Errors: `QUOTE_EXPIRED`, `NOT_ENOUGH_ROOMS`, `LISTING_NOT_PUBLISHED`, `SUBSCRIPT
 
 **Rules of the owning PP (PQ-55, agreed by Team 18 on 2026-11-28):**
 - It creates nothing after `deadlineAt`, allowing 2 s of clock skew. A request that arrives later still receives the stored result of an earlier attempt with the same `pmsBookingId`.
-- A resend with the same `pmsBookingId` never creates a second booking: the owning PP answers the stored result, or the error `PMS_BOOKING_NOT_FOUND` (`retryable` false) when it never created one. After it has answered `PMS_BOOKING_NOT_FOUND` past `deadlineAt`, it never creates a booking for that `pmsBookingId`.
+- A resend with the same `pmsBookingId` never creates a second booking: the owning PP answers the stored result, or the error `BOOKING_NOT_FOUND` (`retryable` false) when it never created one. After it has answered `BOOKING_NOT_FOUND` past `deadlineAt`, it never creates a booking for that `pmsBookingId`.
 - When the result is not known within 7 s, the PMS continues as described in §5.5.
 
 #### 5.3 Cancel (`PartnerCancellationRequest` → `PartnerBooking`)
@@ -255,7 +255,7 @@ Cancellation follows the rules of the squad that collected the payment (PQ-13); 
 **Cancel while the create is still running (D18-1).** When the owning PP is still creating the booking for this key, it answers the error `BOOKING_IN_PROGRESS` with `retryable` true and changes nothing. The PMS sends the cancel again: once after 1 s inside its 7 s window, then in the reconciliation of §5.5, which never stops on its own. Once the create has finished, the cancel is handled like any other cancel.
 
 Errors:
-- `PMS_BOOKING_NOT_FOUND` (`retryable` false) when no booking exists for the key; the key is still recorded as cancelled.
+- `BOOKING_NOT_FOUND` (`retryable` false) when no booking exists for the key; the key is still recorded as cancelled.
 - `BOOKING_IN_PROGRESS` (`retryable` true) while the create for the key is still running.
 
 #### 5.4 Receptionist decision (`PartnerBookingOutcome`, one-way)
@@ -280,7 +280,7 @@ Agreed by Team 18 on 2026-11-28 with four conditions, accepted by Team 17 on the
 | 1. Answer to the requesting CP | When the owning PP has not answered a create within 7 s, the PMS answers `pms.booking.create.response` with envelope `status` `OK` and the payload state `OUTCOME_UNKNOWN`. It is not an error, so the CP stops resending. The answer and every later `pms.booking.outcome` carry the CP's `orderId` and the PMS booking reference |
 | 2. Only one attempt goes on | The PMS forwards to the owning PP only an attempt whose `deadlineAt` has not passed. Later attempts with the same `correlationId` receive the current result. An attempt that has expired when the PMS reads it is skipped without an answer. When attempt 4 has expired and no attempt was forwarded, the PMS knows no booking exists and sends `FAILED` on `pms.booking.outcome` |
 | 3. Asking the owning PP again | The Booking Relay resends the create (or the cancel) to the owning PP with the same `pmsBookingId` every minute for 30 minutes, then about every 10 minutes until the owning PP answers. It never stops on its own |
-| 4. Final result | A stored booking → `CREATED` on `pms.booking.outcome`. `PMS_BOOKING_NOT_FOUND` after `deadlineAt` → `FAILED` |
+| 4. Final result | A stored booking → `CREATED` on `pms.booking.outcome`. `BOOKING_NOT_FOUND` after `deadlineAt` → `FAILED` |
 | 5. Customer and money | The partner customer decides whether to cancel or keep waiting; the requesting CP never cancels on its own. After 30 minutes the CP may offer "wait or cancel for a refund". The requesting squad refunds only after a `CANCELLED` or `FAILED` outcome, never while the result is unknown |
 
 The requesting CP's side (`OUTCOME_UNKNOWN`, at most 4 attempts, no refund while the result is unknown) is written in the Booking part by Team 18 (T66). Both rules apply in both directions: when a Squad 10 customer books a Squad 9 room, PP Squad 9 is the owning PP and CP Squad 10 is the requesting CP.

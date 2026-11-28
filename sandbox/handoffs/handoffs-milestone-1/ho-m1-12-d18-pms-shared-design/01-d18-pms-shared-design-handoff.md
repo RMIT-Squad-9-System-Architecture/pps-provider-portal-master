@@ -37,14 +37,14 @@ created: 2026-11-28
 |---|---|---|
 | Xác nhận PM1 → PM13, PQ-55, bản nháp contract | Squad 10 | Cuộc họp hai squad (PMS plan 0.1 §10) |
 | Team nào của Squad 10 làm Listing Publication, Rating Sharing; mở mạng cho Máy 5; ai tạo topic trên mỗi broker | Squad 10, Squad 9 | PMS plan 0.1 §10 |
-| Duyệt 8 điểm đầu bản nháp contract (`squadCode`, `source`, tên lỗi, 30 ngày, …) | Hải | Gồm chọn `NOT_FOUND` (PMS plan) hay `PMS_BOOKING_NOT_FOUND` (bản nháp) |
-| Đăng review Team 17 lên `pms-master` PR #3 | Hải | File soạn sẵn trên Desktop; CP cần Team 17 xác nhận điều kiện của Team 18 |
+| Duyệt 8 điểm đầu bản nháp contract (`squadCode`, `source`, tên lỗi, 30 ngày, …) | Bách, khi review PR D18 | Tên lỗi đã chốt `BOOKING_NOT_FOUND` (2026-11-29) |
+| Review Team 17 cho PMS plan 0.1 | ✅ Đã gửi Lam 2026-11-28 | |
 | Cách đọc PP-PMS-S02 ở PM11 | Giảng viên | Nên hỏi |
 
 ## 4. Việc tiếp theo
 
-1. Hải duyệt bản nháp, rồi đưa phần Provider Portals lên `pms-master` (qua PR, để Team 18 và Squad 10 review). Mỗi squad giữ một bản (Forum D02).
-2. Kiểm commit `c15733d` của Lam trên `pms-master` PR #3 (PQ-55 trong PMS plan §5): nội dung khớp D18; chỉ khác tên `NOT_FOUND`.
+1. Bách review bản nháp trong PR D18. Sau đó đưa phần Provider Portals vào PMS contract để Team 18 và Squad 10 review. Mỗi squad giữ một bản (Forum D02).
+2. Kiểm commit `c15733d` của Lam trên `pms-master` PR #3 (PQ-55 trong PMS plan §5): nội dung khớp D18; plan ghi `NOT_FOUND`, PP đã chốt `BOOKING_NOT_FOUND` (2026-11-29), nhờ Lam sửa chữ này.
 3. Mang PQ-55 và D18-1 → D18-4 vào cuộc họp với Squad 10, nói rõ quy tắc áp cho cả hai chiều.
 4. Dựng mock Squad 10 cho phần PP (Listing Publication dự phòng) ở M2 nếu Squad 10 trễ.
 
