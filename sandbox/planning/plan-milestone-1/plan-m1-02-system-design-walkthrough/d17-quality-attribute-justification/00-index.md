@@ -9,16 +9,20 @@ aliases: [PLAN-M1-02 D17, Quality Attribute Justification]
 > [!abstract] Phạm vi
 > Hai ưu điểm và hai hạn chế cho mỗi thuộc tính maintainability, extensibility, resilience, scalability, security, performance, dẫn chứng từ D03 → D16.
 >
-> **Requirement:** M1-P03, rubric Functional Requirements · **Đầu ra cuối:** Report M1, `design-rationales/`
+> **Requirement:** M1-P03, rubric Functional Requirements · **Đầu ra cuối:** Report M1, `design-rationales/` · **Trạng thái:** 🟡 Có v1, chờ review
 
 **Điều hướng:** ⬆ [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/00-index|PLAN-M1-02]] · [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/01-overview#3. Danh sách design|Danh sách design]]
 
 ## 📚 Danh sách
 
-Chưa có note walkthrough nào; thêm note khi bắt đầu walkthrough D17.
-
 | # | Note | Nội dung |
 |---|---|---|
+| 01 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d17-quality-attribute-justification/01-quality-attributes-walkthrough\|Quality Attributes Walkthrough]] | Sáu thuộc tính, mỗi cái 2 ưu và 2 hạn chế có ví dụ và nguồn; ID bị thay thế; câu vấn đáp |
+
+## 📦 Output
+
+- [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d17-quality-attribute-justification/01-quality-attributes-walkthrough|Walkthrough D17]]
+- [[design-rationales/architecture-design-rationales/13-quality-attribute-justification-rationale|Rationale 13]] · [[sandbox/handoffs/handoffs-milestone-1/ho-m1-14-d17-quality-attributes/00-index|HO-M1-14]]
 
 ## 📥 Đầu vào đã chốt
 

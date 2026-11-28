@@ -25,6 +25,7 @@ aliases: [Milestone 1 Handoffs]
 | HO-M1-10 | [[sandbox/handoffs/handoffs-milestone-1/ho-m1-10-d14-feature-flow-traces/00-index\|D14 Feature Flow Traces]] | Sáu sequence và vết truy cho D17, số đo D15, đối chiếu S5/S6 ở D18, nguồn cho S2-08 |
 | HO-M1-11 | [[sandbox/handoffs/handoffs-milestone-1/ho-m1-11-d15-deployment-view/00-index\|D15 Deployment View]] | Bàn giao D15: V1 → V5 đã chốt, V6 → V12 team duyệt 2026-11-28 (PQ-63), nội dung gửi CP, việc của GĐ1 → GĐ3 |
 | HO-M1-13 | [[sandbox/handoffs/handoffs-milestone-1/ho-m1-13-d11-d14-follow-up/00-index\|Việc nối tiếp D11, D14]] | Việc có hạn, các bước đưa PR #92 vào `main`, kết quả review của Bách |
+| HO-M1-14 | [[sandbox/handoffs/handoffs-milestone-1/ho-m1-14-d17-quality-attributes/00-index\|D17 Quality Attributes]] | Bàn giao D17 cho S2-13a/b/c: phân phần, chỉ mục cơ chế, điểm trùng contract, câu nguồn |
 
 ## 🔗 Liên kết kiến thức
 - [[assignment-requirements/milestone-1/00-index|Milestone 1 Requirements]]

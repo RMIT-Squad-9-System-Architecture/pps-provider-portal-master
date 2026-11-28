@@ -167,7 +167,7 @@ AGENTS §3b.2 yêu cầu mỗi thành phần trace được tới ID; bảng nà
 | ARCH-D01 → D06 | Đúng 1 + 1 container, 2 + 2 component, trừu tượng nhất quán, ghi trách nhiệm/công nghệ/kênh | ✅ | D08 → D13 | Xem [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/01-overview#4. Độ phủ deliverable Milestone 1\|Overview §4]] |
 | M1-D01, M1-P01 | Data model hoàn chỉnh, hỗ trợ mọi tính năng | ✅ | D04, D16 | Cột "Entity" ở §3 là bằng chứng P01 |
 | M1-P02 | Trace luồng qua container | ✅ | D08, D14 ([[technical-documents/c4/09-sequence-feature-flows\|S1–S6 trong C4 Note 09]]) | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d14-feature-flow-traces/01-feature-flow-traces-walkthrough#7. Luồng chỉ có trong walkthrough\|WT-01 → WT-11]] bổ sung các luồng ngoài sơ đồ |
-| M1-P03 | 2 ưu + 2 nhược × 6 thuộc tính | ✅ | D17 | |
+| M1-P03 | 2 ưu + 2 nhược × 6 thuộc tính | ✅ | D17 | v1: [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d17-quality-attribute-justification/01-quality-attributes-walkthrough\|Walkthrough D17]], chờ review |
 | BE-U01 | Microservices, bounded context | ✅ | D03 | |
 | BE-U02 | Giao tiếp giữa service qua Kafka | ✅ | D06 | Ví dụ: CAT → SRH, RES ↔ PAY, RES → CAT (tồn kho) |
 | BE-U03 | DB riêng mỗi service | ✅ | D04, D05 | Forum D01 Q2 |
