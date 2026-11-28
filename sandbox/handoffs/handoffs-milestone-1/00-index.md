@@ -22,6 +22,7 @@ aliases: [Milestone 1 Handoffs]
 | HO-M1-07 | [[sandbox/handoffs/handoffs-milestone-1/ho-m1-07-d10-booking-component/00-index\|D10 Booking Service Component]] | Bàn giao D10: tên component cố định, điểm cần review, design nào dùng gì |
 | HO-M1-08 | [[sandbox/handoffs/handoffs-milestone-1/ho-m1-08-progress-meeting-slides/00-index\|Progress Meeting Slides]] | Slide HTML và script progress meeting tuần 5, ảnh còn thiếu, việc còn lại |
 | HO-M1-11 | [[sandbox/handoffs/handoffs-milestone-1/ho-m1-11-d15-deployment-view/00-index\|D15 Deployment View]] | Bàn giao D15: V1 → V5 đã chốt, V6 → V12 team duyệt 2026-11-28 (PQ-63), nội dung gửi CP, việc của GĐ1 → GĐ3 |
+| HO-M1-12 | [[sandbox/handoffs/handoffs-milestone-1/ho-m1-12-d18-pms-shared-design/00-index\|D18 PMS Shared Design]] | Bàn giao D18: PQ-55, D18-1 → D18-4 đã chốt phía Squad 9, bản nháp PMS contract, việc chờ Squad 10, đề nghị cập nhật tài liệu của Bách, Minh |
 
 ## 🔗 Liên kết kiến thức
 - [[assignment-requirements/milestone-1/00-index|Milestone 1 Requirements]]

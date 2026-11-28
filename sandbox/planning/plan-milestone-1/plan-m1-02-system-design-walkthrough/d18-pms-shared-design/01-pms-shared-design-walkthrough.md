@@ -1,0 +1,272 @@
+---
+id: PLAN-M1-02
+design: D18
+tags: [planning, milestone-1, design-walkthrough, pms, integration, pps]
+aliases: [D18 Walkthrough, PMS Shared Design Walkthrough]
+status: Draft
+created: 2026-11-28
+---
+# 🔗 D18 - PMS Shared Design - Walkthrough
+
+> [!abstract] Tóm tắt
+> D18 thiết kế **PMS dùng chung giữa Squad 9 và Squad 10** và phía Provider Portal nối vào PMS: PMS giữ gì, ai làm module nào, đi qua Kafka thế nào, phòng được publish ra sao, booking của khách squad đối tác đi qua những bước nào, tiền do ai thu, rating và gói PMS xử lý thế nào. Đầu vào là PM1 → PM13 của [[design-rationales/integration-design-rationales/02-pms-shared-design-rationale|PMS Shared Design Rationale]], được **Team 18 (CP) đồng ý ngày 2026-11-25** kèm điều kiện trong PMS plan 0.1 (`pms-master` PR #3); **Squad 10 chưa review**. Ngày 2026-11-28 chốt thêm PQ-55 (CP đồng ý, Tran Dinh Hai chấp nhận 4 điều kiện) và D18-1 → D18-4 (Tran Dinh Hai). Đầu ra cho các squad là [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d18-pms-shared-design/02-pms-contract-provider-portals-draft|bản nháp phần Provider Portals của PMS contract]]. Lý do ở [[design-rationales/integration-design-rationales/04-pms-shared-design-d18-rationale|Rationale tích hợp 04]]. D18 không sửa tài liệu của người khác; việc cần họ cập nhật ở [[sandbox/handoffs/handoffs-milestone-1/ho-m1-12-d18-pms-shared-design/01-d18-pms-shared-design-handoff#5. Đề nghị cập nhật tài liệu của người khác|HO-M1-12 §5]]. Mọi con số thời gian là đề xuất, đo lại ở M2.
+
+**Điều hướng:** ⬆ [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d18-pms-shared-design/00-index|D18 Index]] · [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/02-dependency-matrix|Dependency Matrix]] · [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d11-be-component-room-catalogue-pms/00-index|D11 PMS Integration]]
+
+## 📑 Mục lục
+
+| # | Mục |
+|---|---|
+| 1 | [[#1. Đầu vào và trạng thái quyết định]] |
+| 2 | [[#2. PMS gồm gì, ai làm, chạy ở đâu]] |
+| 3 | [[#3. Dữ liệu đi qua PMS]] |
+| 4 | [[#4. Kafka, topic và thời gian chờ]] |
+| 5 | [[#5. Publish phòng]] |
+| 6 | [[#6. Booking của khách squad đối tác]] |
+| 7 | [[#7. Khi chưa biết kết quả]] |
+| 8 | [[#8. Tiền]] |
+| 9 | [[#9. Rating đối tác]] |
+| 10 | [[#10. Gói PMS: hết hạn và gia hạn]] |
+| 11 | [[#11. Mock khi squad đối tác trễ]] |
+| 12 | [[#12. Độ phủ requirement]] |
+| 13 | [[#13. Tác động tới các design khác]] |
+| 14 | [[#14. Chuẩn bị vấn đáp]] |
+| 15 | [[#15. Câu hỏi mở]] |
+
+## 1. Đầu vào và trạng thái quyết định
+
+| Nguồn | Nội dung dùng cho D18 | Trạng thái |
+|---|---|---|
+| Forum D02 §1b ([[assignment-requirements/forum-qna/discussion-02/03-interpretation\|Interpretation]]) | Hai squad cùng xây PMS, cả 4 team góp và nối vào; PP publish phòng; được dùng mock khi squad đối tác trễ; mỗi squad giữ một bản PMS contract | ✅ Giảng viên trả lời |
+| PQ-12, PQ-13 | PMS giữ bản sao phòng, chuyển booking về PP chủ phòng; booking của squad đối tác là `PARTNER_COLLECTED` | ✅ Chốt 2026-11-24 |
+| PM1 → PM13 (PQ-31 → PQ-34, PQ-36, PQ-41) | Host, module, broker, topic, thời gian, dữ liệu, rating, gói, `cityCode`, tiền chiều ngược | ✅ PP chốt đề xuất 2026-11-25 · ✅ CP đồng ý 2026-11-25 kèm điều kiện · ⏳ Squad 10 |
+| Điều kiện của Team 18 (PMS plan 0.1 §5, §7) | User Kafka của PMS chỉ có ACL trên `pms.*` và chỉ nhận từ Máy 5; module dự phòng trong mock; CP hoàn tiền booking đối tác | 📝 Team 17 đồng ý; comment review trên `pms-master` PR #3 chưa đăng |
+| PQ-55 | Booking qua PMS khi chưa biết kết quả | ✅ CP đồng ý 2026-11-28, Tran Dinh Hai chấp nhận 4 điều kiện · ⏳ Squad 10 |
+| D18-1 → D18-4 | Hủy khi create đang chạy, rating theo provider, gia hạn trước, `PARTNER_COLLECTED` | ✅ Tran Dinh Hai 2026-11-28 |
+| D06 §7, D11 (PR #92), ERD 05, SM-14 → SM-17 | Phía trong PP: PMS Integration Service, bảng, state machine | D06 trên `main`; D11 chờ merge; ERD và SM của D04 |
+
+## 2. PMS gồm gì, ai làm, chạy ở đâu
+
+PMS là **một modular monolith với một PostgreSQL**, chạy trên **Máy 5 do Squad 9 host** (PM1, PM2, DEP-U05). Mỗi team làm một module (PM3), để đúng câu "cả 4 team góp" của Forum D02:
+
+| Module | Việc | Team làm |
+|---|---|---|
+| Listing Publication | Nhận publish, gỡ phòng; giữ bản sao phòng chia sẻ | PP Squad 10 |
+| Listing Search | Trả lời tìm kiếm trên bản sao | CP Squad 9 (Team 18) |
+| Booking Relay | Chuyển báo giá, booking, hủy tới PP chủ phòng; trả kết quả; đối soát (§7) | **PP Squad 9 (Team 17)** |
+| Rating Sharing | Hỏi CP chủ provider về rating, giữ bản mới nhất, gửi tóm tắt cho PP chủ phòng | CP Squad 10 |
+
+Ngoài module, mỗi CP làm connector (search, booking, rating), mỗi PP làm phần publish và nhận booking (PMS Integration Service, D11), mỗi squad làm mock của squad kia (§11).
+
+```mermaid
+flowchart LR
+    subgraph S9["Squad 9 (VN, TH)"]
+        CP9["Customer Portal<br/>Team 18"]
+        PP9["Provider Portal<br/>Team 17"]
+        K9[("Kafka Máy 4<br/>Squad 9")]
+    end
+    subgraph M5["Máy 5 - Squad 9 host"]
+        PMS["PMS<br/>Publication · Search ·<br/>Booking Relay · Rating"]
+        DB[("PMS PostgreSQL")]
+    end
+    subgraph S10["Squad 10 (KR, JP)"]
+        CP10["Customer Portal"]
+        PP10["Provider Portal"]
+        K10[("Kafka Máy 4<br/>Squad 10")]
+    end
+    CP9 --- K9
+    PP9 --- K9
+    K9 --- PMS
+    PMS --- DB
+    PMS --- K10
+    CP10 --- K10
+    PP10 --- K10
+    style PMS fill:#7D3C98,stroke:#4A235A,color:#ffffff
+    style DB fill:#ffffff,stroke:#4A235A,color:#1a1a1a
+    style S9 fill:#ffffff,stroke:#1F618D,color:#1a1a1a
+    style S10 fill:#ffffff,stroke:#e67e22,color:#1a1a1a
+    style M5 fill:#ffffff,stroke:#7D3C98,color:#1a1a1a
+```
+
+Mỗi portal chỉ nối broker của squad mình. PMS là client của cả hai broker và chở message qua lại (PM4). Vì vậy độ phức tạp nằm trong PMS, còn 4 team chỉ phải nối một broker.
+
+## 3. Dữ liệu đi qua PMS
+
+| Dữ liệu | PMS giữ gì | Từ đâu | Ghi chú |
+|---|---|---|---|
+| Phòng chia sẻ | Chỉ **thông tin tĩnh**: tên, loại, mô tả, thành phố, địa chỉ, ảnh public, tiện nghi, giá gốc USD, tổng số phòng, `listingVersion`, hạn gói (PM6, D18-3) | PP chủ phòng | Còn phòng hay không và giá cuối luôn hỏi PP chủ phòng lúc báo giá |
+| Khách | Không giữ. Booking chỉ chở `fullName`, `email`, `phone`, `countryCode`, số khách, ngày ở (PM7) | CP squad đặt | Không bao giờ có mật khẩu, passport, ngày sinh, thẻ, tài khoản PayPal, giảm giá Premium |
+| Booking | Bản ghi định tuyến: PMS booking reference, squad chủ phòng, squad đặt, trạng thái | PMS | Giữ một năm |
+| Rating | Tóm tắt và review mới nhất của provider có phòng chia sẻ (PM8) | CP chủ provider | PMS gửi tóm tắt cho PP chủ phòng theo provider (D18-2, §9) |
+
+`cityCode` dùng chung mẫu `^[A-Z]{2}-[A-Z]{3}$` cho cả hai squad (`VN-SGN`, `KR-SEL`), luôn kèm `name`, `countryCode`, `timeZone` (PM12). Tên phòng và mô tả có thể là chữ Thái (UTF-8, PQ-51).
+
+## 4. Kafka, topic và thời gian chờ
+
+| Hạng mục | Quy tắc | Nguồn |
+|---|---|---|
+| Kết nối | PMS có user SASL/SCRAM riêng trên mỗi broker, qua TLS (`SASL_SSL` 9093, CA của PP với broker Squad 9); ACL chỉ trên `pms.*`; broker chỉ nhận user này từ địa chỉ Máy 5 | PM4, điều kiện Team 18, CP K78 |
+| Tên topic | `pms.<domain>.<action>.request` / `.response`; message một chiều dùng một topic | PM4 |
+| Envelope | Envelope của contract squad, thêm `squadCode` (`SQUAD-9`, `SQUAD-10`), `source` thêm `PMS`; `deadlineAt` cho create và cancel | PM4, PQ-55 |
+| Tương quan | `correlationId` giữ nguyên qua hai chặng CP → PMS → PP (INT-U02) | PM4 |
+| Thời gian | CP chờ 10 s mỗi lần, gửi tối đa 4 lần (2, 4, 8 s). PMS chờ PP chủ phòng **3 s**, gửi lại 1 lần sau 1 s, tổng 7 s, để kịp mốc 10 s của CP (INT-U03) | PM5, PQ-55 |
+| Hết lượt | Quote, listing: vào `<topic>.dlt`. Create, cancel chưa biết kết quả: sang đối soát (§7) | PM5, PQ-55 |
+| Đồng hồ | Mọi máy dùng `pms.*` đồng bộ NTP; dung sai lệch giờ 2 s | PQ-55 |
+
+Danh sách 12 topic giữa PP và PMS ở [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d18-pms-shared-design/02-pms-contract-provider-portals-draft#3. Topics|bản nháp contract §3]]. Phần CP (`pms.search.*`, `pms.booking.*`, `pms.rating.summaries`, `pms.rating.reviews`) do Team 18 và CP Squad 10 viết.
+
+## 5. Publish phòng
+
+1. Provider bật chia sẻ một phòng khi gói PMS còn hiệu lực (PP-PMS-S02). PMS Integration Service ghi publication `PENDING_PUBLISH` cùng outbox trong một giao dịch (SM-16, D11 §1).
+2. PP gửi `pms.listing.publish.request` với bản ghi tĩnh đầy đủ và `listingVersion` mới.
+3. Listing Publication giữ version cao nhất, bỏ version cũ hơn (`STALE_LISTING_VERSION`), trả `pmsListingId`. PP ghi `PUBLISHED`.
+4. Mỗi lần phòng đổi, PP gửi lại toàn bộ bản ghi với version cao hơn. PMS không cần ghép từng trường.
+5. Gỡ phòng (`pms.listing.withdraw`) khi provider bỏ chia sẻ, phòng bị archive hoặc gói hết hạn. Booking đã có vẫn đi tiếp (PM11).
+
+PP-to-PMS là request của PP nên PP chờ 10 s, gửi lại sau 2, 4, 8 s theo contract squad; hết lượt thì publication `FAILED` và PMS Scheduler thử lại theo lịch (SM-16 T6).
+
+## 6. Booking của khách squad đối tác
+
+Ví dụ: khách của CP Squad 10 đặt phòng của một provider PP Squad 9.
+
+```mermaid
+sequenceDiagram
+    participant C as CP Squad 10
+    participant R as PMS Booking Relay
+    participant P as PP Squad 9 (chủ phòng)
+    C->>R: pms.booking.quote
+    R->>P: pms.reservation.quote
+    P-->>R: Quote (giá PP, không giảm Premium)
+    R-->>C: Quote
+    Note over C: Khách trả tiền trên CP Squad 10
+    C->>R: pms.booking.create (orderId, đã thu tiền)
+    R->>P: pms.reservation.create (pmsBookingId, deadlineAt)
+    P-->>R: PartnerBooking PENDING_APPROVAL
+    R-->>C: kết quả
+    Note over P: Lễ tân duyệt hoặc hủy
+    P->>R: pms.reservation.outcome
+    R->>C: pms.booking.outcome
+```
+
+| Bước | Ở PP chủ phòng | Nguồn |
+|---|---|---|
+| Báo giá | Không tạo bản ghi; PMS Integration hỏi Booking giá và tồn kho rồi trả. `discount` luôn `null` vì PMS không mang Premium | SM-17 T5, PM6, D18-1 |
+| Tạo booking | Tra `pms_booking_id` trước; kiểm phòng `PUBLISHED`, gói còn hiệu lực, chưa qua `deadlineAt`; giữ phòng một lần; booking `PARTNER_COLLECTED`, không escrow | SM-17 T1, T2, PQ-55, PQ-13 |
+| Lễ tân quyết định | Booking phát trạng thái, PMS Integration gửi `pms.reservation.outcome` qua outbox | SM-17 T3, T4 |
+| Khách hủy | Hủy theo khóa `pmsBookingId`. Create của cùng khóa còn đang chạy thì trả `BOOKING_IN_PROGRESS` (`retryable` true), PMS gửi lại trong vòng đối soát | SM-17 T6, D18-1 |
+| Hủy trước khi có booking | Ghi khóa là đã hủy, trả `PMS_BOOKING_NOT_FOUND`; create đến muộn không tạo được gì | PQ-55 |
+
+**Vì sao D18-1 chọn "trả lỗi rồi để PMS gửi lại":** đây là cách "semantic lock, fail and retry" của saga, đúng khi bên gửi chắc chắn thử lại. PQ-55 đã ghi vòng đối soát không bao giờ tự dừng, nên không cần thêm cột hay trạng thái vào ERD.
+
+## 7. Khi chưa biết kết quả
+
+Trường hợp hiếm: PP chủ phòng đã tạo booking ngay sát hạn, nhưng phản hồi không về kịp, hoặc PMS khởi động lại. Nguyên tắc: **hết giờ chờ không có nghĩa là hủy**; không ai tự nhả phòng hay tự hoàn tiền khi chưa biết booking có hay không (PQ-55).
+
+| Bước | Quy tắc |
+|---|---|
+| 1 | Sau 7 s chưa có kết quả, PMS trả CP `OUTCOME_UNKNOWN` (envelope `OK`, không phải lỗi) kèm `orderId` và PMS booking reference; CP ngừng gửi lại |
+| 2 | PMS chỉ chuyển cho chủ phòng lần gửi còn hạn (`deadlineAt` riêng cho từng lần). Lần thứ 4 đã hết hạn mà chưa chuyển lần nào thì PMS biết chắc không có booking và báo `FAILED` |
+| 3 | Booking Relay hỏi lại chủ phòng bằng cùng `pmsBookingId` mỗi phút trong 30 phút, sau đó khoảng 10 phút một lần cho tới khi có trả lời, cho cả create và cancel |
+| 4 | Có booking → outcome `CREATED`; `PMS_BOOKING_NOT_FOUND` sau `deadlineAt` → `FAILED` |
+| 5 | Khách tự quyết chờ hay hủy; sau 30 phút CP hiện "Chủ phòng chưa phản hồi. Bạn có thể tiếp tục chờ hoặc hủy để được hoàn tiền". CP chỉ hoàn tiền khi nhận `CANCELLED` hoặc `FAILED` |
+
+Booking Relay do Team 17 làm, nên vòng đối soát này là việc của PP Squad 9. Quy tắc áp cho **cả hai chiều**: khi khách Squad 9 đặt phòng Squad 10 thì PP Squad 10 là chủ phòng và phải xử lý `deadlineAt`, `PMS_BOOKING_NOT_FOUND`, hủy theo khóa.
+
+## 8. Tiền
+
+| Chiều | Ai thu | PP chủ phòng làm gì | Nguồn |
+|---|---|---|---|
+| Khách Squad 10 đặt phòng PP Squad 9 | Squad 10 thu trên portal của mình | Ghi booking `PARTNER_COLLECTED`: giữ phòng, không escrow, không gọi PayPal, không giải ngân ngày check-in, không hoàn tiền; giữ `total` để lễ tân xem | PQ-13, PQ-43, D18-4 |
+| Khách CP Squad 9 đặt phòng Squad 10 | CP Squad 9 thu vào tài khoản PayPal platform của Squad 9 | PP Squad 10 ghi booking như trên | PM13, PQ-41 |
+| Bị từ chối hoặc hủy | Squad đã thu tự hoàn tiền | Không làm gì với tiền | PM13 |
+
+Luật hủy theo squad đã thu tiền (PQ-13). Tiền không tới provider của squad chủ phòng trong hệ thống, vì PMS không chở tài khoản PayPal; hai squad tự thanh toán ngoài sandbox. Đây là giới hạn đã biết, ghi trong PMS plan 0.1 §7.
+
+## 9. Rating đối tác
+
+Rating và review mà khách squad đối tác viết cho provider của PP:
+
+1. Rating Sharing (CP Squad 10 làm) hỏi CP chủ provider tóm tắt rating và giữ bản mới nhất (PM8).
+2. PMS gửi `pms.rating.snapshot` cho PP chủ phòng, **key `providerId`**, một bản tóm tắt cho mỗi provider và squad đối tác (D18-2).
+3. PP giữ bản có `asOf` mới nhất; lễ tân xem trên trang PMS khi gói còn hiệu lực (PP-PMS-S02).
+
+**Vì sao theo provider:** SRS và contract Squad 9 định nghĩa review là của cả provider, "Room" chỉ là một tiêu chí chấm điểm, nên không có "rating của một phòng". Theo provider khớp D06 §7 (key `providerId`) và PMS plan của CP. ERD 05 đang gắn snapshot theo `publication_id` nên đổi ở v03 (Bách, HO-M1-12 §5).
+
+## 10. Gói PMS: hết hạn và gia hạn
+
+| Sự kiện | Xử lý | Nguồn |
+|---|---|---|
+| Mua gói | 200 USD/năm, PP mỗi squad tự thu qua PayPal của squad mình | PM9, PP-PMS-S01, SM-14, SM-15 |
+| Mỗi thao tác liên nền tảng | PMS kiểm `subscriptionValidTo`; PP kiểm `valid_to` phía mình | PM10 |
+| Hết hạn | Job mỗi phút gỡ phòng; chặn booking **mới**; booking đang chờ và đã duyệt đi tiếp tới khi xong | PM10, PM11 |
+| Gia hạn | Trong **30 ngày cuối** được mua gói năm sau; gói mới bắt đầu ngày sau khi gói cũ hết; thanh toán xong PP gửi lại listing với `subscriptionValidTo` mới, nên phòng không bị gỡ và `pmsListingId` giữ nguyên | D18-3 |
+| Gia hạn sau khi đã hết | Mua gói mới; phòng đã bị gỡ ở ngày hết hạn được publish lại sau khi trả tiền | SM-14 T5 |
+
+**Vì sao gia hạn trước bằng gói nối tiếp:** không có khoảng hở làm phòng biến mất khỏi nền tảng đối tác; không đổi ERD vì bảng đã cho một provider nhiều gói; đúng quy ước Q4 của D04 ("làm lại thì tạo bản ghi mới") và ghi chú "gia hạn = gói mới". SM-14 sửa theo đề nghị ở HO-M1-12 §5.
+
+PM11 ("hết hạn chỉ chặn booking mới") là cách nhóm đọc PP-PMS-S02 *"only while the premium membership is active"*; vẫn nên hỏi giảng viên.
+
+## 11. Mock khi squad đối tác trễ
+
+Giảng viên (23/11): squad đối tác trễ thì dựng **mock application** để chứng minh hệ thống gửi và nhận được dữ liệu; có mock thì vẫn được điểm tính năng.
+
+| Mock của Squad 9 | Làm gì | Ai |
+|---|---|---|
+| Portal giả của Squad 10 | Gửi và nhận đúng các cặp `pms.*` với dữ liệu cố định; mô phỏng trùng, đến muộn, timeout, outcome muộn (D06 §7) | Squad 9 |
+| Listing Publication dự phòng | Bản tối giản trong mock nếu module của PP Squad 10 chưa xong | Team 17 |
+| Rating Sharing dự phòng | Như trên cho module của CP Squad 10 | Team 18 |
+| Broker thứ hai | PMS cần hai broker; mock dựng broker giả cho phía Squad 10 | Squad 9 |
+
+## 12. Độ phủ requirement
+
+| Requirement | Cách D18 đáp ứng |
+|---|---|
+| BE-U09 | PP nói chuyện với hệ sinh thái Squad 10 qua PMS bằng Kafka (§2, §4) |
+| INT-U01 | Dùng và cung cấp dịch vụ với partner thật qua Kafka: publish phòng, nhận booking, nhận rating (§5, §6, §9) |
+| INT-U02 | Mỗi request một topic gửi, một topic nhận; `correlationId` giữ nguyên qua hai chặng (§4) |
+| INT-U03 | PMS gửi lại sau 1 s; PP gửi lại 2, 4, 8 s; đối soát cùng khóa khi chưa biết kết quả (§4, §7) |
+| PP-PMS-S01 | Gói 200 USD/năm, trạng thái và thời hạn trên trang hồ sơ; gia hạn trước (§10) |
+| PP-PMS-S02 | Chỉ publish và nhận booking khi gói còn hiệu lực; kiểm ở cả PP và PMS (§5, §6, §10) |
+| DEP-U05 | PMS và database ở Máy 5 dùng chung, Squad 9 host (§2) |
+| TW-S06 | PMS contract: phần Provider Portals do Team 17 viết, lưu ở `pms-master` và mỗi squad giữ một bản (§13) |
+| Forum D02 §1b | Cả 4 team góp một module; PP publish phòng; có mock (§2, §11) |
+
+## 13. Tác động tới các design khác
+
+| Design (owner) | Tác động | Ghi ở |
+|---|---|---|
+| D04, ERD v03 (Bách) | `partner_rating_snapshot` theo provider; SM-14 gia hạn trước; SM-17 thêm T6b, T8 và điều kiện T1 | HO-M1-12 §5 |
+| D06 §7 (Minh) | Không đổi: key rating đã là `providerId`; giao thức đối soát của PQ-55 khớp §4.7 | - |
+| D11, D14 (Minh, PR #92) | D11 §6 bỏ điểm mở về khóa rating; §7 bỏ qua provider đã trả gói nối tiếp; PQ-63 (sắp là PQ-65) chốt theo D18-2 | HO-M1-12 §5 |
+| D15 (Hải) | Không đổi: Máy 5 chạy PMS, Ops Agent do chủ tài khoản C cài (CP K79) | - |
+| PMS contract (S1-16) | Phần Provider Portals từ [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d18-pms-shared-design/02-pms-contract-provider-portals-draft\|bản nháp]]; Team 18 viết phần Booking (T66) | HO-M1-12 §4 |
+
+## 14. Chuẩn bị vấn đáp
+
+| Question | Answer |
+|---|---|
+| Why does the PMS keep a copy of the rooms instead of forwarding every search? | *"Searches are many and must be fast, so the PMS answers them from a copy of static room data. Bookings are few and must be exact, so the PMS always forwards them to the Provider Portal that owns the room, which checks availability and price."* |
+| Why is the PMS one application and not four microservices? | *"It runs on one shared machine and four teams build it. A modular monolith with one module per team keeps the ownership clear without four deployments and four databases on one VM."* |
+| What happens if the owning Provider Portal answers too late? | *"The PMS tells the customer portal that the result is unknown, keeps asking the owner with the same booking key, and reports the final result later. Nobody refunds or releases a room while the result is unknown, and a late create after the deadline can never make a booking."* |
+| Who pays whom for a partner booking? | *"The customer pays on their own platform. The owning Provider Portal only holds the room and records the booking as partner-collected. If the booking is rejected or cancelled, the squad that took the money refunds it."* |
+| Why are partner ratings per provider and not per room? | *"In both SRS, a review is about the whole provider; Room is only one of the rating subcategories. So there is no per-room rating to share."* |
+| What if Squad 10 is not ready? | *"We run a mock of Squad 10's portals and of their two PMS modules, as the lecturer allowed, so the integration can still be shown end to end."* |
+
+## 15. Câu hỏi mở
+
+Không ghi câu hỏi ở note này. Việc còn chờ:
+
+- **Squad 10** xác nhận PM1 → PM13, PQ-55 và bản nháp contract; chọn team làm Listing Publication và Rating Sharing; cách mở mạng giữa hai squad cho Máy 5; ai tạo topic trên mỗi broker (PMS plan 0.1 §10).
+- **Giảng viên**: cách đọc PP-PMS-S02 ở PM11.
+- **Hải duyệt** các điểm đầu bản nháp contract trước khi đưa lên `pms-master`.
+
+Sổ câu hỏi: [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/00-index|Pending Questions]].
+
+## 🔗 Liên kết kiến thức
+- [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d18-pms-shared-design/00-index|D18 Index]]
+- [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d18-pms-shared-design/02-pms-contract-provider-portals-draft|PMS contract - Provider Portals (bản nháp)]]
+- [[design-rationales/integration-design-rationales/04-pms-shared-design-d18-rationale|Rationale tích hợp 04 - D18]]
+- [[design-rationales/integration-design-rationales/02-pms-shared-design-rationale|PMS Shared Design Rationale]]
+- [[sandbox/handoffs/handoffs-milestone-1/ho-m1-12-d18-pms-shared-design/00-index|HO-M1-12]]
+- [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d06-messaging-integration/01-messaging-integration-walkthrough#7. PMS — giao thức phía PP đề xuất|D06 §7]]
+- [[sandbox/handoffs/handoffs-milestone-1/ho-m1-03-d04-data-model-erd-conventions/04-state-machines|State machines SM-14 → SM-17]]

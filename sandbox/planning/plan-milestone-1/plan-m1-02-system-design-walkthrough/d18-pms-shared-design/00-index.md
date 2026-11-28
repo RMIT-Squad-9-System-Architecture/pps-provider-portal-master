@@ -7,7 +7,7 @@ aliases: [PLAN-M1-02 D18, PMS Shared Design]
 # D18 - PMS Shared Design - Mục lục
 
 > [!abstract] Phạm vi
-> **Placeholder - chưa bắt đầu design.** Chuẩn bị thiết kế PMS (Property Management System dùng chung giữa hai squad) và phía PP kết nối vào PMS: PMS lưu bản sao hay chỉ forward (Q3), luồng publish phòng, luồng booking từ squad đối tác, thanh toán booking qua PMS (D04 Pending D3), và bên trong PMS Integration Service. D18 **không** phải BE component diagram thứ ba (ARCH-D02 chỉ cho đúng 2: D10, D11); kết quả của D18 là đầu vào cho D06, D11, D14, D16 và PMS contract.
+> **Đang làm (2026-11-28)**: có walkthrough, bản nháp PMS contract phần Provider Portals, Rationale tích hợp 04 và HO-M1-12. PQ-55, D18-1 → D18-4 đã chốt phía Squad 9; Squad 10 chưa review. Phạm vi ban đầu: thiết kế PMS (Property Management System dùng chung giữa hai squad) và phía PP kết nối vào PMS: PMS lưu bản sao hay chỉ forward (Q3), luồng publish phòng, luồng booking từ squad đối tác, thanh toán booking qua PMS (D04 Pending D3), và bên trong PMS Integration Service. D18 **không** phải BE component diagram thứ ba (ARCH-D02 chỉ cho đúng 2: D10, D11); kết quả của D18 là đầu vào cho D06, D11, D14, D16 và PMS contract.
 >
 > **Requirement:** BE-U09, PP-PMS-S01, PP-PMS-S02, INT-U01 → INT-U03, TW-S06, Forum D02 §1b · **Đầu ra cuối:** PMS contract (repo, mỗi squad một bản), `technical-documents/external-systems/`, rationale trong `design-rationales/integration-design-rationales/`
 
@@ -15,11 +15,12 @@ aliases: [PLAN-M1-02 D18, PMS Shared Design]
 
 ## 📚 Danh sách
 
-Walkthrough D18 (note 01) viết sau khi chốt D18-1 → D18-4. Bản nháp PMS contract phần Provider Portals có từ 2026-11-28.
+Walkthrough D18 và bản nháp PMS contract phần Provider Portals có từ 2026-11-28. Lý do ở [[design-rationales/integration-design-rationales/04-pms-shared-design-d18-rationale\|Rationale tích hợp 04]]; bàn giao ở [[sandbox/handoffs/handoffs-milestone-1/ho-m1-12-d18-pms-shared-design/00-index\|HO-M1-12]].
 
 | # | Note | Nội dung |
 |---|---|---|
-| 02 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d18-pms-shared-design/02-pms-contract-provider-portals-draft\|PMS contract - Provider Portals (bản nháp)]] | Phần Team 17 của PMS contract (S1-16): topic, payload, lỗi; D18-1 → D18-4 còn mở; đã có kết quả PQ-55 (CP đồng ý 2026-11-28); đối chiếu D11 |
+| 01 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d18-pms-shared-design/01-pms-shared-design-walkthrough\|D18 Walkthrough]] | Module và host, dữ liệu, Kafka, publish phòng, booking đối tác, khi chưa biết kết quả (PQ-55), tiền, rating (D18-2), gói và gia hạn (D18-3), mock, độ phủ requirement, vấn đáp |
+| 02 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d18-pms-shared-design/02-pms-contract-provider-portals-draft\|PMS contract - Provider Portals (bản nháp)]] | Phần Team 17 của PMS contract (S1-16): topic, payload, lỗi; D18-1 → D18-4 đã chốt 2026-11-28; đã có kết quả PQ-55 (CP đồng ý 2026-11-28); đối chiếu D11 |
 
 ## ❓ Câu hỏi cần chốt khi bắt đầu
 
