@@ -106,7 +106,7 @@ Open ports on Machine 6 ^6553fe2d
 6381-6384  Redis (TLS) - owner service;
       6381 also API Gateway, read-only
 9200  Elasticsearch (HTTPS) - Search only
-Backups leave through NAT ^ec49438b
+Backups and telemetry leave through NAT ^ec49438b
 
 Cloud NAT ^97257098
 
@@ -122,7 +122,7 @@ Internet services ^6e829373
 
 Google Identity, PayPal,
 SMTP relay, Cloudflare R2,
-GitHub registry ^bbf80bf5
+GitHub registry, Google Cloud APIs ^bbf80bf5
 
 app-pp: loads the SPA [HTTPS :443] ^61291b73
 
@@ -2155,8 +2155,8 @@ TLS on every PP link; shared Machine 4 TLS waits for CP ^acb8af80
       "updated": 1795700000000,
       "link": null,
       "locked": false,
-      "text": "5411-5425  PostgreSQL (TLS) - owner service\n6381-6384  Redis (TLS) - owner service;\n      6381 also API Gateway, read-only\n9200  Elasticsearch (HTTPS) - Search only\nBackups leave through NAT",
-      "originalText": "5411-5425  PostgreSQL (TLS) - owner service\n6381-6384  Redis (TLS) - owner service;\n      6381 also API Gateway, read-only\n9200  Elasticsearch (HTTPS) - Search only\nBackups leave through NAT",
+      "text": "5411-5425  PostgreSQL (TLS) - owner service\n6381-6384  Redis (TLS) - owner service;\n      6381 also API Gateway, read-only\n9200  Elasticsearch (HTTPS) - Search only\nBackups and telemetry leave through NAT",
+      "originalText": "5411-5425  PostgreSQL (TLS) - owner service\n6381-6384  Redis (TLS) - owner service;\n      6381 also API Gateway, read-only\n9200  Elasticsearch (HTTPS) - Search only\nBackups and telemetry leave through NAT",
       "fontSize": 13,
       "fontFamily": 2,
       "textAlign": "center",
@@ -2442,9 +2442,9 @@ TLS on every PP link; shared Machine 4 TLS waits for CP ^acb8af80
     {
       "id": "bbf80bf5",
       "type": "text",
-      "x": 2976.8084375,
+      "x": 2955.3321875,
       "y": 1125.25,
-      "width": 146.383125,
+      "width": 189.335625,
       "height": 45.0,
       "angle": 0,
       "strokeColor": "#111827",
@@ -2467,8 +2467,8 @@ TLS on every PP link; shared Machine 4 TLS waits for CP ^acb8af80
       "updated": 1795700000000,
       "link": null,
       "locked": false,
-      "text": "Google Identity, PayPal,\nSMTP relay, Cloudflare R2,\nGitHub registry",
-      "originalText": "Google Identity, PayPal,\nSMTP relay, Cloudflare R2,\nGitHub registry",
+      "text": "Google Identity, PayPal,\nSMTP relay, Cloudflare R2,\nGitHub registry, Google Cloud APIs",
+      "originalText": "Google Identity, PayPal,\nSMTP relay, Cloudflare R2,\nGitHub registry, Google Cloud APIs",
       "fontSize": 12,
       "fontFamily": 2,
       "textAlign": "center",

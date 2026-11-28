@@ -87,7 +87,7 @@ PQ-61 trước ngày 2026-11-26 mang mã PQ-56; đổi vì D05 dùng PQ-56 cho C
 |---|---|---|
 | V1, V2, V3 (PQ-50) | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/04-closed-history#1. Danh sách\|Lịch sử quyết định]] | Đã chốt |
 | V5 (TLS của PP) | [[design-rationales/architecture-design-rationales/11-deployment-view-rationale#6. Trạng thái phê duyệt\|Rationale 11 §6]] | Đã chốt; TLS trên Máy 4 dùng chung chờ CP (PQ-110) |
-| V4 (công cụ đo) | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/04-closed-history#1. Danh sách\|Lịch sử quyết định]] | ✅ Đã chốt: không có công cụ giám sát (Team Meeting 2026-11-28) |
+| V4 (công cụ đo) | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/04-closed-history#1. Danh sách\|Lịch sử quyết định]] | ✅ Đã chốt: theo Rationale 09 GCP (2026-11-28) |
 | V6 → V12 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/04-closed-history#1. Danh sách\|Lịch sử quyết định]] | ✅ Đã chốt 2026-11-28 (PQ-63) |
 
 ## 🔗 Liên kết kiến thức

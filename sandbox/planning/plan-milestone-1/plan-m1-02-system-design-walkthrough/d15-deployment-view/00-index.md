@@ -38,12 +38,19 @@ View 02 → 05 sinh bằng script giống sơ đồ chính thức, chỉ để g
 | PQ-50 | Backup R2 private `pp-db-backups`, `pg_dump` mỗi đêm, snapshot trước demo; tên biến kho (D15 V1, V3) | ✅ Tran Dinh Hai 2026-11-26 theo đề xuất của Tran Nhat Minh |
 | PQ-31 | Squad 9 host Máy 5 ([[design-rationales/integration-design-rationales/02-pms-shared-design-rationale\|Rationale PM1]]) | 🟡 PP đề xuất, chờ CP + Squad 10 |
 | PQ-62 | `cpus`, `cpu_shares`, healthcheck 30 s, cấu hình PostgreSQL ([[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d05-data-storage-strategy/01-data-storage-strategy-walkthrough#3.2. CPU\|D05 §3.2]]); ngưỡng cảnh báo Máy 6 ([[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d05-data-storage-strategy/01-data-storage-strategy-walkthrough#9.5. Ngưỡng vận hành Máy 6\|§9.5]]) | 📝 Đề xuất, chờ PQ-62; số đo ở GĐ2 |
+| Giám sát PP | Cloud Monitoring cho số liệu, dashboard và cảnh báo. Cloud Logging cho log có cấu trúc. Ops Agent trên VM thu thập theo [[design-rationales/architecture-design-rationales/09-gcp-observability-rationale\|Rationale 09]]. | ✅ Người dùng đã chọn công cụ. Phạm vi triển khai kiểm chứng theo GĐ2 → GĐ5. |
 | D06 | retention/disk, test broker failover, snapshot generation và RPO ([[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d06-messaging-integration/01-messaging-integration-walkthrough#6. Phục hồi bản sao và thứ tự publish\|D06]]) | 📝 Đề xuất, xem PQ-52 |
 | D07 | TLS nội bộ, domain cho cookie, PQ-118 theo (a), Eureka tắt self-preservation, bỏ Redis rate limit ở Máy 4 ([[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d07-edge-security-resilience/01-edge-security-resilience-walkthrough#12. Tác động tới các design sau\|D07]]) | ✅ E1, E2 chốt 2026-11-25 · ✅ TLS nội bộ của PP chốt ở D15 V5 (Tran Dinh Hai 2026-11-26); phần trên Máy 4 dùng chung chờ CP (PQ-110) · ✅ phần còn lại 2026-11-28 (PQ-61) |
 | D09 | nginx x 1 ở Máy 3, file cấu hình URL lúc chạy, CSP ([[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d09-frontend-container/01-frontend-architecture-walkthrough#11. Tác động tới các design sau\|D09]]) | ✅ Team duyệt 2026-11-28 (PQ-58) |
 
 > [!note] Đã thống nhất 2026-11-25
 > Nơi đặt DB (PLAN-M2-01 PQ-119) chốt phương án (d) - mọi DB ở Máy 6.
+
+## Giám sát trên GCP
+
+- Cài Ops Agent trên Máy 1, 2 và 6 của PP để thu thập tài nguyên VM, số liệu ứng dụng và log đã cấu hình. Máy 3 dùng số đo VM mặc định, bổ sung agent nếu cần thu log frontend. Máy 4 và 5 do chủ máy phối hợp cấu hình. Agent chạy trong hệ điều hành VM.
+- Gửi metric ứng dụng qua OTLP ở mạng nội bộ của host. Dùng Cloud Monitoring API ở chế độ `googlecloudmonitoring` và cấu hình Cloud Logging nhận log container có `X-Request-Id` hoặc `correlationId` theo loại luồng. Tham chiếu [[technical-documents/devops/00-index#Cấu hình giám sát GCP|DevOps registry]].
+
 
 ## 🔗 Liên kết kiến thức
 - [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/01-overview|PLAN-M1-02 Overview]]

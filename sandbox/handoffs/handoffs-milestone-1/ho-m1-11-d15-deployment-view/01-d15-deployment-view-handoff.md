@@ -8,7 +8,7 @@ created: 2026-11-26
 # 🚀 D15 - Bàn giao Deployment View
 
 > [!abstract] Tóm tắt
-> D15 có sơ đồ deploy chính thức, walkthrough, Rationale 11 và biến mới trong DevOps registry, trên nhánh `feature/hai/d15-S1-30` (tách từ `main` ngày 2026-11-26). Tran Dinh Hai chốt V1 → V3 và V5 (backup, locale, tên biến, TLS của PP) theo luật "theo đề xuất của Minh / Bách nếu có, không thì chọn phương án an toàn nhất". V4: D15 không thiết kế công cụ giám sát (Team Meeting 2026-11-28 (#98)); hướng dẫn cài đặt (nếu cần) là file riêng do Minh làm ở #96. V6 → V12 team duyệt 2026-11-28 (PQ-63): theo đề xuất, V6 thêm circuit breaker, V11 chỉ giữ backup ngoài GCP. Không đổi phân bổ máy hay phương án A. D15 không sửa tài liệu của người khác; việc cần họ cập nhật ở §7.
+> D15 có sơ đồ deploy chính thức, walkthrough, Rationale 11 và biến mới trong DevOps registry, trên nhánh `feature/hai/d15-S1-30` (tách từ `main` ngày 2026-11-26). Tran Dinh Hai chốt V1 → V3 và V5 (backup, locale, tên biến, TLS của PP) theo luật "theo đề xuất của Minh / Bách nếu có, không thì chọn phương án an toàn nhất". V4 (giám sát) theo Rationale 09 GCP Observability của Minh: Cloud Monitoring, Cloud Logging, Ops Agent trên Máy 1, 2, 6 (Tran Dinh Hai chốt 2026-11-28; họp 28/11 bỏ Prometheus, Grafana). V6 → V12 team duyệt 2026-11-28 (PQ-63): theo đề xuất, V6 thêm circuit breaker, V11 chỉ giữ backup ngoài GCP. Không đổi phân bổ máy hay phương án A. D15 không sửa tài liệu của người khác; việc cần họ cập nhật ở §7.
 
 **Điều hướng:** ⬆ [[sandbox/handoffs/handoffs-milestone-1/ho-m1-11-d15-deployment-view/00-index|HO-M1-11]] · [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d15-deployment-view/01-deployment-view-walkthrough|D15 Walkthrough]]
 
@@ -35,7 +35,7 @@ created: 2026-11-26
 
 | Điểm | Kết quả |
 |---|---|
-| V4 | ✅ Không còn câu hỏi: Team Meeting 2026-11-28 (#98) bỏ giám sát khỏi design; D15 không có công cụ giám sát |
+| V4 | ✅ Không còn câu hỏi: theo [[design-rationales/architecture-design-rationales/09-gcp-observability-rationale\|Rationale 09 GCP Observability]] (Tran Nhat Minh đề xuất 2026-11-27, Tran Dinh Hai chốt 2026-11-28). Ngưỡng vẫn ở PQ-62 |
 | V6 | ✅ Theo đề xuất (Search hai máy, PQ-117). Thêm circuit breaker theo instance ở Gateway cho service một instance |
 | V7 | ✅ Theo đề xuất; CP xác nhận ở PQ-110 |
 | V8 | ✅ Theo đề xuất; giá kiểm ở GĐ1 (PQ-107) |
@@ -50,12 +50,13 @@ Trả lời: Luong Chi Bach, Tran Nhat Minh (2026-11-27); Tran Dinh Hai chốt c
 
 1. Edge Proxy trên Máy 4 nhận 443, chia `api-pp` / `api-cp` theo hostname. Hỏi CP muốn proxy mở TLS cho `api-cp` (proxy giữ chứng chỉ của CP) hay chuyển thẳng theo SNI để Gateway CP tự mở TLS.
 2. Kafka dùng `SASL_SSL` ở port 9093; CP và PMS cần tin CA dùng cho broker. Hỏi CP muốn dùng CA nội bộ của PP hay một CA chung của squad.
+3. Giám sát của PP dùng Cloud Monitoring, Cloud Logging và Ops Agent trên VM của PP (Rationale 09); CP tự chọn, không ảnh hưởng PP. Máy 4, 5 dùng chung: chủ máy phối hợp cài agent.
 
 ## 5. Việc của PLAN-M2-01
 
 | Giai đoạn | Việc |
 |---|---|
-| GĐ1 | Kiểm giá Cloud NAT (PQ-107; ước tính ~$7/tháng cho 3 VM, trừ vào credit); tạo bucket `pp-db-backups` với bucket lock + lifecycle 8 ngày, thử credential tạm chỉ cho `PutObject`; bật IAP TCP forwarding cho SSH; token DNS cho Let's Encrypt (PQ-106) |
+| GĐ1 | Kiểm giá Cloud NAT (PQ-107; ước tính ~$7/tháng cho 3 VM, trừ vào credit) và phí Cloud Monitoring, Cloud Logging theo mức dùng; tạo bucket `pp-db-backups` với bucket lock + lifecycle 8 ngày, thử credential tạm chỉ cho `PutObject`; bật IAP TCP forwarding cho SSH; token DNS cho Let's Encrypt (PQ-106) |
 | GĐ2 | Đo RAM, CPU Máy 6 kèm TLS và agent; chạy `show_trgm('โรงแรม')`; thử `pg_dump` và khôi phục một DB |
 | GĐ3 | Điền giá trị không bí mật của biến V3; cấp CA nội bộ và chứng chỉ mỗi máy |
 | GĐ5 | Drill T01 → T11 và drill khôi phục `*_global` |
@@ -75,13 +76,13 @@ D15 không sửa tài liệu của Minh, Bách. Các chỗ dưới đây đang l
 
 | Tài liệu (owner) | Đề nghị |
 |---|---|
-| D05 §3.1, §9.5 (Minh, #96) | D15 không thêm agent, Máy 6 giữ ~6.6 GB. Theo Team Meeting 2026-11-28 (#98), các hàng "Tay" của §9.5 cần ghi lại cách kiểm khi không có công cụ giám sát (hiện đang ghi Cloud Monitoring cảnh báo) |
+| D05 §3.1, §9.5 (Minh) | ✅ Không còn đề nghị: D15 bỏ Alloy, chỉ dùng Ops Agent theo Rationale 09; Minh đã ghi đo RAM, CPU của agent ở GĐ2/GĐ3 (PLAN-M2-01 §2.2) |
 | D05 §2.1, §2.2, §9.2, §13 (Minh) | Trỏ tới D15: locale (V2), backup R2 private có bucket lock (V1), PQ-50 đã đóng |
 | Rationale 04, 06 (Minh) | Con số RAM Máy 6 ~6.6 GB chưa gồm agent |
-| PLAN-M2-01 05 Network (Minh) | N5, N8: Kafka 9093 `SASL_SSL` (PP đề xuất, chờ CP); N10: thêm backup R2; N11: SSH qua IAP (`35.235.240.0/20`) vì Máy 1, 2, 6 không có IP công khai |
-| PLAN-M2-01 04 Placement (Minh, #96) | `pg_dump` ra bucket R2 private; §2.2 "Giám sát trên GCP" sửa theo kết quả #96 |
+| PLAN-M2-01 05 Network (Minh) | N5, N8: Kafka 9093 `SASL_SSL` (PP đề xuất, chờ CP); N10: thêm backup R2 và đường tới API Cloud Monitoring, Cloud Logging; N11: SSH qua IAP (`35.235.240.0/20`) vì Máy 1, 2, 6 không có IP công khai |
+| PLAN-M2-01 04 Placement (Minh) | `pg_dump` ra bucket R2 private (phần Ops Agent Minh đã ghi ở §2.2) |
 | Sổ PQ PLAN-M2-01 (Minh) | PQ-50 đã đóng ở D15; PQ-63 đã chốt 2026-11-28; PQ-117 (Search hai máy) Minh đồng ý ở V6, đề nghị đóng; PQ-110 thêm câu hỏi TLS trên Máy 4 và cách mở TLS cho `api-cp` |
-| Sổ PQ PLAN-M1-02: PQ-52, PQ-62 (Minh) | PQ-52: phần D15 (dừng ghi, chặn writer cũ, cắt chuyển khi mất Máy 6) không còn, V11 chỉ giữ backup ngoài GCP (PQ-63, 2026-11-28); PQ-62: bỏ phần nơi đặt công cụ đo (V4, họp 28/11) |
+| Sổ PQ PLAN-M1-02: PQ-52, PQ-62 (Minh) | PQ-52: phần D15 (dừng ghi, chặn writer cũ, cắt chuyển khi mất Máy 6) không còn, V11 chỉ giữ backup ngoài GCP (PQ-63, 2026-11-28); PQ-62: phần nơi đặt công cụ đo đã xong (V4 theo Rationale 09) |
 | AGENTS §1 dòng D08, D10 và §6.6 (Minh) | PR #88 đã merge ngày 2026-11-26, các dòng vẫn ghi "chờ mở PR" |
 | Status tracking dòng PLAN-M2-01 (Minh) | Thêm kết quả D15 |
 | C4 02 D08 (Minh) | Nhãn kênh đổi sang HTTPS và `SASL_SSL` theo V5 khi lên v2 (S2-09) |

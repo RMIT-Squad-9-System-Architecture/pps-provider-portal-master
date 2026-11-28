@@ -46,7 +46,7 @@ Account 2, Booking 2, Search 2,
 Event Notification, PMS Integration ^43da9bc4
 
 Machine 6 - pp-data [e2-standard-2, 2 vCPU, 8 GB, Docker Compose, no standby]
-Estimates (D05 3.1, 3.2, PQ-62): RAM ~6.6 / 8 GB, below the 6.8 GB yellow line; no monitoring agent (V4) ^ef172c36
+Estimates (D05 3.1, 3.2, PQ-62): RAM ~6.6 / 8 GB before Ops Agent (agent not measured yet, phase 2-3); yellow line 6.8 GB ^ef172c36
 
 Account stores - cpus 1.0, cpu_shares 1024 ^2c6eb89c
 
@@ -142,13 +142,19 @@ pms_integration ^69f27b07
 
 [PostgreSQL :5425] ^ab66b4ac
 
-Operations job ^ba213817
+Operations job and agent ^ba213817
 
 Backup job ^2d6be535
 
 [cron + pg_dump] ^a14133dd
 
 Nightly, one database at a time, outside demo hours ^efb1dcab
+
+Google Ops Agent ^f93b0c2a
+
+[in the VM operating system, Rationale 09] ^95a6c800
+
+CPU, RAM, disk of the VM; Docker logs ^7268ecb3
 
 Container settings ^38e5aadf
 
@@ -169,6 +175,12 @@ Cloudflare R2: pp-db-backups ^b6ad1b13
 
 Bucket lock and lifecycle: 8 days ^ef642ada
 
+Cloud Monitoring & Logging ^4f54f382
+
+[GCP service, managed] ^ed411604
+
+Alerts at the D05 9.5 thresholds; logs ^6f0c6470
+
 Reads revoked:*
 only [6381 TLS] ^0e7efd74
 
@@ -179,6 +191,8 @@ JDBC, RESP,
 HTTPS [TLS] ^6d58e360
 
 Nightly pg_dump [S3 API, via Cloud NAT] ^916a48fb
+
+Metrics, logs [Google API, via Cloud NAT] ^f293fd10
 
 Legend ^b215bb09
 
@@ -770,7 +784,7 @@ Elasticsearch 256 < Search, Catalogue 512 < Booking, Account 1024 ^cbf7dbda
       "type": "text",
       "x": 574,
       "y": 1092.5,
-      "width": 708.45,
+      "width": 835.9359375,
       "height": 37.5,
       "angle": 0,
       "strokeColor": "#1a1a1a",
@@ -791,8 +805,8 @@ Elasticsearch 256 < Search, Catalogue 512 < Booking, Account 1024 ^cbf7dbda
       "updated": 1795700000000,
       "link": null,
       "locked": false,
-      "text": "Machine 6 - pp-data [e2-standard-2, 2 vCPU, 8 GB, Docker Compose, no standby]\nEstimates (D05 3.1, 3.2, PQ-62): RAM ~6.6 / 8 GB, below the 6.8 GB yellow line; no monitoring agent (V4)",
-      "originalText": "Machine 6 - pp-data [e2-standard-2, 2 vCPU, 8 GB, Docker Compose, no standby]\nEstimates (D05 3.1, 3.2, PQ-62): RAM ~6.6 / 8 GB, below the 6.8 GB yellow line; no monitoring agent (V4)",
+      "text": "Machine 6 - pp-data [e2-standard-2, 2 vCPU, 8 GB, Docker Compose, no standby]\nEstimates (D05 3.1, 3.2, PQ-62): RAM ~6.6 / 8 GB before Ops Agent (agent not measured yet, phase 2-3); yellow line 6.8 GB",
+      "originalText": "Machine 6 - pp-data [e2-standard-2, 2 vCPU, 8 GB, Docker Compose, no standby]\nEstimates (D05 3.1, 3.2, PQ-62): RAM ~6.6 / 8 GB before Ops Agent (agent not measured yet, phase 2-3); yellow line 6.8 GB",
       "fontSize": 15,
       "fontFamily": 2,
       "textAlign": "left",
@@ -6207,7 +6221,7 @@ Elasticsearch 256 < Search, Catalogue 512 < Booking, Account 1024 ^cbf7dbda
       "x": 1350,
       "y": 690,
       "width": 710,
-      "height": 140,
+      "height": 230,
       "angle": 0,
       "strokeColor": "#444444",
       "backgroundColor": "transparent",
@@ -6235,7 +6249,7 @@ Elasticsearch 256 < Search, Catalogue 512 < Booking, Account 1024 ^cbf7dbda
       "type": "text",
       "x": 1364,
       "y": 700,
-      "width": 91.42,
+      "width": 158.06,
       "height": 17.5,
       "angle": 0,
       "strokeColor": "#1a1a1a",
@@ -6256,8 +6270,8 @@ Elasticsearch 256 < Search, Catalogue 512 < Booking, Account 1024 ^cbf7dbda
       "updated": 1795700000000,
       "link": null,
       "locked": false,
-      "text": "Operations job",
-      "originalText": "Operations job",
+      "text": "Operations job and agent",
+      "originalText": "Operations job and agent",
       "fontSize": 14,
       "fontFamily": 2,
       "textAlign": "left",
@@ -6408,6 +6422,156 @@ Elasticsearch 256 < Search, Catalogue 512 < Booking, Account 1024 ^cbf7dbda
       "locked": false,
       "text": "Nightly, one database at a time, outside demo hours",
       "originalText": "Nightly, one database at a time, outside demo hours",
+      "fontSize": 12,
+      "fontFamily": 2,
+      "textAlign": "center",
+      "verticalAlign": "top",
+      "containerId": null,
+      "lineHeight": 1.25,
+      "autoResize": true
+    },
+    {
+      "id": "v2opsagent",
+      "type": "rectangle",
+      "x": 1380,
+      "y": 830,
+      "width": 650,
+      "height": 80,
+      "angle": 0,
+      "strokeColor": "#2980B9",
+      "backgroundColor": "#D6EAF8",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 0,
+      "opacity": 100,
+      "groupIds": [
+        "v2g_opsagent"
+      ],
+      "frameId": null,
+      "roundness": {
+        "type": 3
+      },
+      "seed": 2854650390,
+      "version": 1,
+      "versionNonce": 1928501974,
+      "isDeleted": false,
+      "boundElements": [
+        {
+          "type": "arrow",
+          "id": "v2r_opsagent"
+        }
+      ],
+      "updated": 1795700000000,
+      "link": null,
+      "locked": false
+    },
+    {
+      "id": "f93b0c2a",
+      "type": "text",
+      "x": 1634.71296875,
+      "y": 839.75,
+      "width": 140.5740625,
+      "height": 21.25,
+      "angle": 0,
+      "strokeColor": "#111827",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 1,
+      "strokeStyle": "solid",
+      "roughness": 0,
+      "opacity": 100,
+      "groupIds": [
+        "v2g_opsagent"
+      ],
+      "frameId": null,
+      "roundness": null,
+      "seed": 2934927159,
+      "version": 1,
+      "versionNonce": 3187759889,
+      "isDeleted": false,
+      "boundElements": [],
+      "updated": 1795700000000,
+      "link": null,
+      "locked": false,
+      "text": "Google Ops Agent",
+      "originalText": "Google Ops Agent",
+      "fontSize": 17,
+      "fontFamily": 2,
+      "textAlign": "center",
+      "verticalAlign": "top",
+      "containerId": null,
+      "lineHeight": 1.25,
+      "autoResize": true
+    },
+    {
+      "id": "95a6c800",
+      "type": "text",
+      "x": 1582.02,
+      "y": 865.0,
+      "width": 245.96,
+      "height": 16.25,
+      "angle": 0,
+      "strokeColor": "#111827",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 1,
+      "strokeStyle": "solid",
+      "roughness": 0,
+      "opacity": 100,
+      "groupIds": [
+        "v2g_opsagent"
+      ],
+      "frameId": null,
+      "roundness": null,
+      "seed": 2609970318,
+      "version": 1,
+      "versionNonce": 1398227342,
+      "isDeleted": false,
+      "boundElements": [],
+      "updated": 1795700000000,
+      "link": null,
+      "locked": false,
+      "text": "[in the VM operating system, Rationale 09]",
+      "originalText": "[in the VM operating system, Rationale 09]",
+      "fontSize": 13,
+      "fontFamily": 2,
+      "textAlign": "center",
+      "verticalAlign": "top",
+      "containerId": null,
+      "lineHeight": 1.25,
+      "autoResize": true
+    },
+    {
+      "id": "7268ecb3",
+      "type": "text",
+      "x": 1599.04,
+      "y": 885.25,
+      "width": 211.92,
+      "height": 15.0,
+      "angle": 0,
+      "strokeColor": "#111827",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 1,
+      "strokeStyle": "solid",
+      "roughness": 0,
+      "opacity": 100,
+      "groupIds": [
+        "v2g_opsagent"
+      ],
+      "frameId": null,
+      "roundness": null,
+      "seed": 3332513084,
+      "version": 1,
+      "versionNonce": 1467946825,
+      "isDeleted": false,
+      "boundElements": [],
+      "updated": 1795700000000,
+      "link": null,
+      "locked": false,
+      "text": "CPU, RAM, disk of the VM; Docker logs",
+      "originalText": "CPU, RAM, disk of the VM; Docker logs",
       "fontSize": 12,
       "fontFamily": 2,
       "textAlign": "center",
@@ -6665,6 +6829,156 @@ Elasticsearch 256 < Search, Catalogue 512 < Booking, Account 1024 ^cbf7dbda
       "locked": false,
       "text": "Bucket lock and lifecycle: 8 days",
       "originalText": "Bucket lock and lifecycle: 8 days",
+      "fontSize": 12,
+      "fontFamily": 2,
+      "textAlign": "center",
+      "verticalAlign": "top",
+      "containerId": null,
+      "lineHeight": 1.25,
+      "autoResize": true
+    },
+    {
+      "id": "v2monitoring",
+      "type": "rectangle",
+      "x": 2760,
+      "y": 830,
+      "width": 400,
+      "height": 80,
+      "angle": 0,
+      "strokeColor": "#6B6B6B",
+      "backgroundColor": "#999999",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 0,
+      "opacity": 100,
+      "groupIds": [
+        "v2g_monitoring"
+      ],
+      "frameId": null,
+      "roundness": {
+        "type": 3
+      },
+      "seed": 595958960,
+      "version": 1,
+      "versionNonce": 4117628066,
+      "isDeleted": false,
+      "boundElements": [
+        {
+          "type": "arrow",
+          "id": "v2r_opsagent"
+        }
+      ],
+      "updated": 1795700000000,
+      "link": null,
+      "locked": false
+    },
+    {
+      "id": "4f54f382",
+      "type": "text",
+      "x": 2854.685,
+      "y": 839.75,
+      "width": 210.63,
+      "height": 21.25,
+      "angle": 0,
+      "strokeColor": "#111827",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 1,
+      "strokeStyle": "solid",
+      "roughness": 0,
+      "opacity": 100,
+      "groupIds": [
+        "v2g_monitoring"
+      ],
+      "frameId": null,
+      "roundness": null,
+      "seed": 3938553708,
+      "version": 1,
+      "versionNonce": 2181292821,
+      "isDeleted": false,
+      "boundElements": [],
+      "updated": 1795700000000,
+      "link": null,
+      "locked": false,
+      "text": "Cloud Monitoring & Logging",
+      "originalText": "Cloud Monitoring & Logging",
+      "fontSize": 17,
+      "fontFamily": 2,
+      "textAlign": "center",
+      "verticalAlign": "top",
+      "containerId": null,
+      "lineHeight": 1.25,
+      "autoResize": true
+    },
+    {
+      "id": "ed411604",
+      "type": "text",
+      "x": 2888.95703125,
+      "y": 865.0,
+      "width": 142.0859375,
+      "height": 16.25,
+      "angle": 0,
+      "strokeColor": "#111827",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 1,
+      "strokeStyle": "solid",
+      "roughness": 0,
+      "opacity": 100,
+      "groupIds": [
+        "v2g_monitoring"
+      ],
+      "frameId": null,
+      "roundness": null,
+      "seed": 4000120567,
+      "version": 1,
+      "versionNonce": 3703911645,
+      "isDeleted": false,
+      "boundElements": [],
+      "updated": 1795700000000,
+      "link": null,
+      "locked": false,
+      "text": "[GCP service, managed]",
+      "originalText": "[GCP service, managed]",
+      "fontSize": 13,
+      "fontFamily": 2,
+      "textAlign": "center",
+      "verticalAlign": "top",
+      "containerId": null,
+      "lineHeight": 1.25,
+      "autoResize": true
+    },
+    {
+      "id": "6f0c6470",
+      "type": "text",
+      "x": 2861.18,
+      "y": 885.25,
+      "width": 197.64,
+      "height": 15.0,
+      "angle": 0,
+      "strokeColor": "#111827",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 1,
+      "strokeStyle": "solid",
+      "roughness": 0,
+      "opacity": 100,
+      "groupIds": [
+        "v2g_monitoring"
+      ],
+      "frameId": null,
+      "roundness": null,
+      "seed": 4170667185,
+      "version": 1,
+      "versionNonce": 3326969638,
+      "isDeleted": false,
+      "boundElements": [],
+      "updated": 1795700000000,
+      "link": null,
+      "locked": false,
+      "text": "Alerts at the D05 9.5 thresholds; logs",
+      "originalText": "Alerts at the D05 9.5 thresholds; logs",
       "fontSize": 12,
       "fontFamily": 2,
       "textAlign": "center",
@@ -7037,6 +7351,99 @@ Elasticsearch 256 < Search, Catalogue 512 < Booking, Account 1024 ^cbf7dbda
       "locked": false,
       "text": "Nightly pg_dump [S3 API, via Cloud NAT]",
       "originalText": "Nightly pg_dump [S3 API, via Cloud NAT]",
+      "fontSize": 13,
+      "fontFamily": 2,
+      "textAlign": "left",
+      "verticalAlign": "top",
+      "containerId": null,
+      "lineHeight": 1.25,
+      "autoResize": true
+    },
+    {
+      "id": "v2r_opsagent",
+      "type": "arrow",
+      "x": 2030,
+      "y": 870,
+      "width": 730,
+      "height": 0,
+      "angle": 0,
+      "strokeColor": "#555555",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 0,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "roundness": null,
+      "seed": 3151884329,
+      "version": 1,
+      "versionNonce": 977483145,
+      "isDeleted": false,
+      "boundElements": [],
+      "updated": 1795700000000,
+      "link": null,
+      "locked": false,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          730,
+          0
+        ]
+      ],
+      "lastCommittedPoint": null,
+      "startArrowhead": null,
+      "endArrowhead": "arrow",
+      "elbowed": false,
+      "startBinding": {
+        "elementId": "v2opsagent",
+        "mode": "orbit",
+        "fixedPoint": [
+          1.0,
+          0.5
+        ]
+      },
+      "endBinding": {
+        "elementId": "v2monitoring",
+        "mode": "orbit",
+        "fixedPoint": [
+          0.0,
+          0.5
+        ]
+      }
+    },
+    {
+      "id": "f293fd10",
+      "type": "text",
+      "x": 2080,
+      "y": 850,
+      "width": 242.03359375,
+      "height": 16.25,
+      "angle": 0,
+      "strokeColor": "#1a1a1a",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 1,
+      "strokeStyle": "solid",
+      "roughness": 0,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "roundness": null,
+      "seed": 3601323373,
+      "version": 1,
+      "versionNonce": 4019017666,
+      "isDeleted": false,
+      "boundElements": [],
+      "updated": 1795700000000,
+      "link": null,
+      "locked": false,
+      "text": "Metrics, logs [Google API, via Cloud NAT]",
+      "originalText": "Metrics, logs [Google API, via Cloud NAT]",
       "fontSize": 13,
       "fontFamily": 2,
       "textAlign": "left",

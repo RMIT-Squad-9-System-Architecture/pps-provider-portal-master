@@ -9,7 +9,7 @@ design: D15
 # 🚀 C4 Deployment - Provider Portal
 
 > [!abstract] Tóm tắt
-> Sơ đồ deploy chính thức của Provider Portal cho Milestone 2 (D15, Draft v1, 2026-11-26), vẽ bằng Excalidraw. Sơ đồ đặt 10 instance service lên Máy 1 và Máy 2, frontend lên Máy 3, 15 PostgreSQL + 4 Redis + Elasticsearch lên Máy 6, Kafka, Gateway, Discovery lên Máy 4 dùng chung và PMS lên Máy 5, trên ba tài khoản GCP. V1 → V3 và V5 đã chốt (Tran Dinh Hai; TLS trên Máy 4 dùng chung chờ CP); V4: không có công cụ giám sát (họp 28/11); V6 → V12 team duyệt 2026-11-28 (PQ-63). Lý do ở [[design-rationales/architecture-design-rationales/11-deployment-view-rationale|Rationale 11]].
+> Sơ đồ deploy chính thức của Provider Portal cho Milestone 2 (D15, Draft v1, 2026-11-26), vẽ bằng Excalidraw. Sơ đồ đặt 10 instance service lên Máy 1 và Máy 2, frontend lên Máy 3, 15 PostgreSQL + 4 Redis + Elasticsearch lên Máy 6, Kafka, Gateway, Discovery lên Máy 4 dùng chung và PMS lên Máy 5, trên ba tài khoản GCP. V1 → V3 và V5 đã chốt (Tran Dinh Hai; TLS trên Máy 4 dùng chung chờ CP); V4: giám sát theo Rationale 09 GCP (Cloud Monitoring, Cloud Logging, Ops Agent); V6 → V12 team duyệt 2026-11-28 (PQ-63). Lý do ở [[design-rationales/architecture-design-rationales/11-deployment-view-rationale|Rationale 11]].
 
 **Điều hướng:** [[technical-documents/c4/00-index|🏠 C4 Architecture]] · ← Prev [[technical-documents/c4/06-component-booking-components|C4 L3 Booking Components]] · [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d15-deployment-view/01-deployment-view-walkthrough|D15 Walkthrough]]
 
@@ -41,7 +41,7 @@ design: D15
 | Mũi tên cấp máy | Mũi tên nối vào **khung máy** áp dụng cho mọi container trên máy đó: Gateway → Máy 1, Máy 2 (định tuyến REST), Máy 1, 2 → khung Máy 4 (đăng ký Discovery, Kafka), Máy 1, 2 → Máy 6, Máy 1, 2, 6 → Cloud NAT. Đường đi của từng service tới đúng kho của nó đã vẽ ở [[technical-documents/c4/02-container-provider-portal\|D08]] và [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d15-deployment-view/03-machine-6-data-view.excalidraw\|View 2]] |
 | Giao cắt | **Không có đường nào cắt nhau.** Bố cục chọn cho việc đó: API Gateway nằm ngay trên khe giữa Máy 1 và Máy 2, nên ba đường xuống (Máy 1, Máy 2, Token Revocation Store) đều thẳng; Kafka sát Máy 5 và nằm dưới CP; Máy 6 xếp cột theo service, cột Account ở giữa để đón đường của Gateway |
 | Sinh file | Script kiểm trước khi ghi: không có đường cắt nhau, nhãn không chạm box, đường kẻ hay viền khung, chữ không rộng hơn box, id text đúng 8 ký tự (AGENTS §3a.6). Bản 2026-11-26 thay bản đầu bị chữ dồn sai box và đường đan vào nhau |
-| Không vẽ | Container của CP trên Máy 1 → 4, 6 của CP; đường ra internet của Máy 5 (chưa chốt, PQ-107, PQ-113); đường trình duyệt → R2 (ảnh public, xem §3) |
+| Không vẽ | Container của CP trên Máy 1 → 4, 6 của CP; đường ra internet của Máy 5 (chưa chốt, PQ-107, PQ-113); đường trình duyệt → R2 (ảnh public, xem §3); Ops Agent trên Máy 1, 2, 6 ([[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d15-deployment-view/03-machine-6-data-view.excalidraw\|View 2]]) |
 
 ## 2. Node và instance
 
@@ -56,7 +56,7 @@ design: D15
 | Trình duyệt | Máy của provider | Provider Web App (SPA chạy trong trình duyệt) | Token trong bộ nhớ, refresh cookie (D07 E2) |
 | Cloud NAT (tài khoản B) | Hạ tầng GCP | - | Đường ra internet của Máy 1, 2, 6 (PQ-107) |
 
-Bên ngoài GCP: GitHub Container Registry, Google Identity, Email Service (SMTP 587), PayPal Sandbox, Cloudflare R2 (hai bucket ảnh public-read và `pp-db-backups` private).
+Bên ngoài GCP: GitHub Container Registry, Google Identity, Email Service (SMTP 587), PayPal Sandbox, Cloudflare R2 (hai bucket ảnh public-read và `pp-db-backups` private). Trong GCP nhưng ngoài VM: Cloud Monitoring và Cloud Logging (V4).
 
 ## 3. Quan hệ và traceability
 
@@ -71,9 +71,10 @@ Bên ngoài GCP: GitHub Container Registry, Google Identity, Email Service (SMTP
 | Máy 1, 2, CP, PMS → Kafka | `SASL_SSL` 9093 | BE-U02, BE-U09, INT-U01, INT-U02 | D06 §8, CP K62, V5 (PP đề xuất, chờ CP ở PQ-110) |
 | Gateway → Token Revocation Store | Redis TLS 6381, user chỉ đọc | PP-LOGIN-M03 | D03 R7, D07 E1 |
 | Máy 1, 2 → Máy 6 | JDBC 5411 → 5425, Redis 6381 → 6384, HTTPS 9200; TLS | BE-U03, DEP-U02 | D05 §2, V5 |
-| Máy 1, 2, 6 → Cloud NAT → bên ngoài | HTTPS, SMTP 587, S3 API | PP-LOGIN-U01, PP-REG-S03, PP-MONEY-U01 🎁, PP-ROOM-S05 | PLAN-M2-01 §3, V8 |
+| Máy 1, 2, 6 → Cloud NAT → bên ngoài | HTTPS, SMTP 587, S3 API, API Google | PP-LOGIN-U01, PP-REG-S03, PP-MONEY-U01 🎁, PP-ROOM-S05 | PLAN-M2-01 §3, V8 |
 | Máy 6 → R2 `pp-db-backups` | S3 API qua HTTPS | DEP-U02 (bền dữ liệu) | D05 §9.2, V1 |
 | Mọi VM → GitHub Container Registry | HTTPS, token chỉ đọc | DEP-M02 | V10, PQ-108 |
+| Ops Agent trên Máy 1, 2, 6 → Cloud Monitoring, Cloud Logging | API của Google qua HTTPS | Quan sát (D02 §5.4), ngưỡng D05 §9.5 | V4 ([[design-rationales/architecture-design-rationales/09-gcp-observability-rationale\|Rationale 09 GCP Observability]]) |
 
 Mọi service, DB, cache, frontend đều chạy trong container Docker (DEP-M02). Mỗi team có Máy 1, 2, 3 riêng và dùng chung Máy 4, 5 (DEP-U01 → DEP-U05). Máy 6 là máy thứ sáu được DEP-U02 cho phép (PQ-103 chờ thầy xác nhận).
 
@@ -139,7 +140,8 @@ Sinh cùng sơ đồ; `parent` là node chứa element. Với mũi tên cấp m�
   {"id": "google_identity", "kind": "system", "name": "Google Identity", "tech": "external", "desc": "OIDC provider", "parent": null, "covers": ["PP-LOGIN-U01"], "external": true},
   {"id": "email_service", "kind": "system", "name": "Email Service", "tech": "external", "desc": "SMTP relay", "parent": null, "covers": ["PP-REG-S03"], "external": true},
   {"id": "payment_gateway", "kind": "system", "name": "PayPal Sandbox", "tech": "external", "desc": "Payment gateway", "parent": null, "covers": ["PP-MONEY-U01", "PP-PMS-S01"], "external": true},
-  {"id": "object_storage", "kind": "system", "name": "Cloudflare R2", "tech": "external", "desc": "pp-room-images, pp-provider-logos (public); pp-db-backups (private)", "parent": null, "covers": ["PP-ROOM-S05"], "external": true}
+  {"id": "object_storage", "kind": "system", "name": "Cloudflare R2", "tech": "external", "desc": "pp-room-images, pp-provider-logos (public); pp-db-backups (private)", "parent": null, "covers": ["PP-ROOM-S05"], "external": true},
+  {"id": "gcp_observability", "kind": "system", "name": "Cloud Monitoring & Logging", "tech": "external", "desc": "Google Cloud, managed: metrics, dashboards, alerts; logs (Rationale 09)", "parent": null, "covers": [], "external": true}
  ],
  "rels": [
   {"id": "r_nat_github_registry", "from": "cloud_nat", "to": "github_registry", "label": "Pulls images", "tech": "HTTPS", "async": false, "covers": ["DEP-M02"]},
@@ -147,6 +149,7 @@ Sinh cùng sơ đồ; `parent` là node chứa element. Với mũi tên cấp m�
   {"id": "r_nat_email_service", "from": "cloud_nat", "to": "email_service", "label": "Account: mail", "tech": "SMTP 587", "async": false, "covers": ["PP-REG-S03"]},
   {"id": "r_nat_payment_gateway", "from": "cloud_nat", "to": "payment_gateway", "label": "Booking, PMS Int.: payments", "tech": "HTTPS", "async": false, "covers": ["PP-MONEY-U01", "PP-PMS-S01"]},
   {"id": "r_nat_object_storage", "from": "cloud_nat", "to": "object_storage", "label": "Images; nightly backups", "tech": "S3 API", "async": false, "covers": ["PP-ROOM-S05"]},
+  {"id": "r_nat_gcp_observability", "from": "cloud_nat", "to": "gcp_observability", "label": "Metrics, logs", "tech": "Ops Agent, HTTPS", "async": false, "covers": []},
   {"id": "r_person_app", "from": "accommodation_provider", "to": "provider_web_app", "label": "Uses", "tech": "HTTPS", "async": false, "covers": ["PP-LOGIN-S01"]},
   {"id": "r_app_web", "from": "provider_web_app", "to": "pp_web_server", "label": "Loads SPA bundle", "tech": "HTTPS 443", "async": false, "covers": ["DEP-U03"]},
   {"id": "r_app_edge", "from": "provider_web_app", "to": "edge_proxy", "label": "Calls API + JWE", "tech": "HTTPS 443", "async": false, "covers": ["BE-U05", "DEP-U03"]},
@@ -166,7 +169,7 @@ Sinh cùng sơ đồ; `parent` là node chứa element. Với mũi tên cấp m�
   {"id": "r_m2_m6", "from": "machine_2", "to": "machine_6", "label": "Uses own stores", "tech": "JDBC, RESP, HTTPS; TLS", "async": false, "covers": ["BE-U03"]},
   {"id": "r_m1_nat", "from": "machine_1", "to": "cloud_nat", "label": "Outbound calls", "tech": "HTTPS, SMTP", "async": false, "covers": ["DEP-U01"]},
   {"id": "r_m2_nat", "from": "machine_2", "to": "cloud_nat", "label": "Outbound calls", "tech": "HTTPS, SMTP", "async": false, "covers": ["DEP-U01"]},
-  {"id": "r_m6_nat", "from": "machine_6", "to": "cloud_nat", "label": "Nightly pg_dump", "tech": "HTTPS", "async": false, "covers": ["DEP-U02"]}
+  {"id": "r_m6_nat", "from": "machine_6", "to": "cloud_nat", "label": "Nightly pg_dump, telemetry", "tech": "HTTPS", "async": false, "covers": ["DEP-U02"]}
  ]}
 ```
 
@@ -174,7 +177,7 @@ Sinh cùng sơ đồ; `parent` là node chứa element. Với mũi tên cấp m�
 
 ### 1. Cloud data migration
 
-Everything that the Provider Portal runs moves to Google Cloud in asia-southeast1: the ten service instances, the web server, and all fifteen PostgreSQL databases, four Redis stores and the Elasticsearch node on Machine 6. The browser keeps only the access token in memory and the HttpOnly refresh cookie. Room images and logos stay in Cloudflare R2, and nightly `pg_dump` files go to a separate private R2 bucket, so a locked GCP account does not take the backups with it. Both countries' data sit in the same Singapore region, which is acceptable because the requirement only asks for accommodation in two countries (Forum D02), not for data residency. Egress to R2 and PayPal goes through Cloud NAT and is small. Lock-in is limited to Compute Engine and Cloud NAT; the workload itself is plain Docker Compose.
+Everything that the Provider Portal runs moves to Google Cloud in asia-southeast1: the ten service instances, the web server, and all fifteen PostgreSQL databases, four Redis stores and the Elasticsearch node on Machine 6. The browser keeps only the access token in memory and the HttpOnly refresh cookie. Room images and logos stay in Cloudflare R2, and nightly `pg_dump` files go to a separate private R2 bucket, so a locked GCP account does not take the backups with it. Both countries' data sit in the same Singapore region, which is acceptable because the requirement only asks for accommodation in two countries (Forum D02), not for data residency. Egress to R2, PayPal and the Google Cloud Monitoring and Logging APIs goes through Cloud NAT and is small. Lock-in is limited to Compute Engine and Cloud NAT; the workload itself is plain Docker Compose.
 
 ### 2. Deployment strategy
 
@@ -186,7 +189,7 @@ Kafka has one broker on Machine 4, shared with CP; producers write to an outbox 
 
 ### 4. Observability
 
-The design has no monitoring tool: the team removed Prometheus and Grafana from the design on 2026-11-28, and the requirements and rubric do not ask for one. A separate install guide (#96) shows how to add one later without moving any container. Every HTTP request carries `X-Request-Id` and every Kafka message carries `correlationId`; both are written to the container logs, so a CP request can be followed through PP with `docker logs`. Compose health checks every 30 s restart a failed container, and the backup job reports when the newest backup is older than 26 hours. The operator checks the thresholds of D05 §9.5. The SLOs proposed in D02 (99% of searches answered within 2 s, every booking outcome delivered to CP within 30 s, no lost `rs.booking.outcome` message) are measured in the phase 2 tests.
+Monitoring follows Rationale 09 (GCP Observability, proposed by Tran Nhat Minh on 2026-11-27 and chosen for D15 on 2026-11-28); the team removed Prometheus and Grafana from the design on 2026-11-28. Google Cloud Monitoring shows VM metrics and runs the alert policies, and Cloud Logging stores the logs. Ops Agent runs inside the operating system of Machines 1, 2 and 6: services send selected application metrics to it through OpenTelemetry on the host, and it collects structured Docker logs. Machine 3 uses the built-in VM metrics, and the owners of the shared Machines 4 and 5 configure their own agent. Logs carry `X-Request-Id` and the Kafka `correlationId`, so a CP request can be followed through PP. Cloud Monitoring alerts on the CPU, memory and disk of Machine 6 at the thresholds of D05 §9.5. The memory and CPU of Ops Agent are not measured yet; they are measured in phases 2 and 3 before the thresholds are fixed. Another alert fires when the newest backup is older than 26 hours. The alerts watch the SLOs proposed in D02: 99% of searches answered within 2 s, every booking outcome delivered to CP within 30 s, and no lost `rs.booking.outcome` message (outbox age). Consumer lag, open breakers and failed PayPal calls also raise alerts.
 
 ### 5. Multi-tenancy
 

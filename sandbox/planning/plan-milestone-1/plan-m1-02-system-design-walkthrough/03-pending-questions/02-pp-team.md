@@ -111,7 +111,7 @@ Tái dùng PQ-32 cho tên topic, correlation và lịch resend; PQ-33 cho cấu 
 
 | Điểm | Kết quả (Team PP 2026-11-28 (PQ-63): Bách, Minh trả lời 2026-11-27, Tran Dinh Hai chốt các điểm được giao) |
 |---|---|
-| V4 | ✅ Đã chốt: Team Meeting 2026-11-28 (#98) bỏ giám sát khỏi design; D15 không có công cụ giám sát, hướng dẫn cài đặt (nếu cần) là file riêng do Minh làm ở #96. Không còn câu hỏi |
+| V4 | ✅ Đã chốt: theo [[design-rationales/architecture-design-rationales/09-gcp-observability-rationale\|Rationale 09 GCP Observability]] (Tran Nhat Minh đề xuất 2026-11-27, Tran Dinh Hai chốt 2026-11-28); Team Meeting 2026-11-28 bỏ Prometheus, Grafana (#96). Không còn câu hỏi |
 | V6 | ✅ Theo đề xuất; thêm circuit breaker theo instance ở Gateway cho service một instance |
 | V7 | ✅ Theo đề xuất; CP xác nhận ở PLAN-M2-01 PQ-110 |
 | V8 | ✅ Theo đề xuất; giá ở PLAN-M2-01 PQ-107 |

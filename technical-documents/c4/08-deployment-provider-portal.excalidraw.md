@@ -22,7 +22,7 @@ aliases: [Provider Portal Deployment Diagram, C4 Deployment Provider Portal]
 ## Text Elements
 [Deployment Diagram] Provider Portal ^d5d3db17
 
-RoomScanner Squad 9 | Team 17 | 2026-11-26 | D15 draft v1 | Docker Compose on 10 GCP VMs (Milestone 2) | V1-V12 decided 2026-11-28 (shared Machine 4 parts wait for CP; V4: no monitoring tool) ^e9a23cbc
+RoomScanner Squad 9 | Team 17 | 2026-11-26 | D15 draft v1 | Docker Compose on 10 GCP VMs (Milestone 2) | V1-V12 decided 2026-11-28 (shared Machine 4 parts wait for CP; V4: GCP monitoring, Rationale 09) ^e9a23cbc
 
 Provider's computer
 [Deployment Node: web browser] ^caa8da28
@@ -323,6 +323,16 @@ pp-db-backups (private) ^5e22ce27
 Images; nightly
 backups [S3 API] ^aafda20c
 
+Cloud Monitoring & Logging ^2510afeb
+
+[Software System: external] ^7455a19c
+
+Google Cloud, managed: metrics,
+dashboards, alerts; logs (Rationale 09) ^b4366ad4
+
+Metrics, logs
+[Ops Agent, HTTPS] ^13bc27f2
+
 Uses [HTTPS] ^c6d367ed
 
 Loads SPA bundle
@@ -376,7 +386,8 @@ Outbound calls [HTTPS, SMTP] ^23e280c3
 Outbound
 [HTTPS, SMTP] ^0b3206b9
 
-Backups ^57266191
+Backups,
+telemetry ^57266191
 
 Legend ^118326e0
 
@@ -454,7 +465,7 @@ No crossing lines ^632c1872
       "type": "text",
       "x": 40,
       "y": 70,
-      "width": 1439.2875,
+      "width": 1524.8825,
       "height": 20.0,
       "angle": 0,
       "strokeColor": "#1a1a1a",
@@ -475,8 +486,8 @@ No crossing lines ^632c1872
       "updated": 1795700000000,
       "link": null,
       "locked": false,
-      "text": "RoomScanner Squad 9 | Team 17 | 2026-11-26 | D15 draft v1 | Docker Compose on 10 GCP VMs (Milestone 2) | V1-V12 decided 2026-11-28 (shared Machine 4 parts wait for CP; V4: no monitoring tool)",
-      "originalText": "RoomScanner Squad 9 | Team 17 | 2026-11-26 | D15 draft v1 | Docker Compose on 10 GCP VMs (Milestone 2) | V1-V12 decided 2026-11-28 (shared Machine 4 parts wait for CP; V4: no monitoring tool)",
+      "text": "RoomScanner Squad 9 | Team 17 | 2026-11-26 | D15 draft v1 | Docker Compose on 10 GCP VMs (Milestone 2) | V1-V12 decided 2026-11-28 (shared Machine 4 parts wait for CP; V4: GCP monitoring, Rationale 09)",
+      "originalText": "RoomScanner Squad 9 | Team 17 | 2026-11-26 | D15 draft v1 | Docker Compose on 10 GCP VMs (Milestone 2) | V1-V12 decided 2026-11-28 (shared Machine 4 parts wait for CP; V4: GCP monitoring, Rationale 09)",
       "fontSize": 16,
       "fontFamily": 2,
       "textAlign": "left",
@@ -4218,6 +4229,10 @@ No crossing lines ^632c1872
         {
           "type": "arrow",
           "id": "r_nat_object_storage"
+        },
+        {
+          "type": "arrow",
+          "id": "r_nat_gcp_observability"
         },
         {
           "type": "arrow",
@@ -10691,6 +10706,249 @@ No crossing lines ^632c1872
       "autoResize": true
     },
     {
+      "id": "gcp_observability",
+      "type": "rectangle",
+      "x": 3230,
+      "y": 2050,
+      "width": 400,
+      "height": 120,
+      "angle": 0,
+      "strokeColor": "#6B6B6B",
+      "backgroundColor": "#999999",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 0,
+      "opacity": 100,
+      "groupIds": [
+        "g_gcp_observability"
+      ],
+      "frameId": null,
+      "roundness": {
+        "type": 3
+      },
+      "seed": 2954088509,
+      "version": 1,
+      "versionNonce": 1831476114,
+      "isDeleted": false,
+      "boundElements": [
+        {
+          "type": "arrow",
+          "id": "r_nat_gcp_observability"
+        }
+      ],
+      "updated": 1795700000000,
+      "link": null,
+      "locked": false
+    },
+    {
+      "id": "2510afeb",
+      "type": "text",
+      "x": 3324.685,
+      "y": 2072.25,
+      "width": 210.63,
+      "height": 21.25,
+      "angle": 0,
+      "strokeColor": "#111827",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 1,
+      "strokeStyle": "solid",
+      "roughness": 0,
+      "opacity": 100,
+      "groupIds": [
+        "g_gcp_observability"
+      ],
+      "frameId": null,
+      "roundness": null,
+      "seed": 2543929242,
+      "version": 1,
+      "versionNonce": 3985289255,
+      "isDeleted": false,
+      "boundElements": [],
+      "updated": 1795700000000,
+      "link": null,
+      "locked": false,
+      "text": "Cloud Monitoring & Logging",
+      "originalText": "Cloud Monitoring & Logging",
+      "fontSize": 17,
+      "fontFamily": 2,
+      "textAlign": "center",
+      "verticalAlign": "top",
+      "containerId": null,
+      "lineHeight": 1.25,
+      "autoResize": true
+    },
+    {
+      "id": "7455a19c",
+      "type": "text",
+      "x": 3350.245,
+      "y": 2097.5,
+      "width": 159.51,
+      "height": 16.25,
+      "angle": 0,
+      "strokeColor": "#111827",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 1,
+      "strokeStyle": "solid",
+      "roughness": 0,
+      "opacity": 100,
+      "groupIds": [
+        "g_gcp_observability"
+      ],
+      "frameId": null,
+      "roundness": null,
+      "seed": 3835345421,
+      "version": 1,
+      "versionNonce": 783279474,
+      "isDeleted": false,
+      "boundElements": [],
+      "updated": 1795700000000,
+      "link": null,
+      "locked": false,
+      "text": "[Software System: external]",
+      "originalText": "[Software System: external]",
+      "fontSize": 13,
+      "fontFamily": 2,
+      "textAlign": "center",
+      "verticalAlign": "top",
+      "containerId": null,
+      "lineHeight": 1.25,
+      "autoResize": true
+    },
+    {
+      "id": "b4366ad4",
+      "type": "text",
+      "x": 3326.56,
+      "y": 2117.75,
+      "width": 206.88,
+      "height": 30.0,
+      "angle": 0,
+      "strokeColor": "#111827",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 1,
+      "strokeStyle": "solid",
+      "roughness": 0,
+      "opacity": 100,
+      "groupIds": [
+        "g_gcp_observability"
+      ],
+      "frameId": null,
+      "roundness": null,
+      "seed": 4176967957,
+      "version": 1,
+      "versionNonce": 144608462,
+      "isDeleted": false,
+      "boundElements": [],
+      "updated": 1795700000000,
+      "link": null,
+      "locked": false,
+      "text": "Google Cloud, managed: metrics,\ndashboards, alerts; logs (Rationale 09)",
+      "originalText": "Google Cloud, managed: metrics,\ndashboards, alerts; logs (Rationale 09)",
+      "fontSize": 12,
+      "fontFamily": 2,
+      "textAlign": "center",
+      "verticalAlign": "top",
+      "containerId": null,
+      "lineHeight": 1.25,
+      "autoResize": true
+    },
+    {
+      "id": "r_nat_gcp_observability",
+      "type": "arrow",
+      "x": 2990,
+      "y": 2110,
+      "width": 240,
+      "height": 0,
+      "angle": 0,
+      "strokeColor": "#555555",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 0,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "roundness": null,
+      "seed": 1786918666,
+      "version": 1,
+      "versionNonce": 3220896104,
+      "isDeleted": false,
+      "boundElements": [],
+      "updated": 1795700000000,
+      "link": null,
+      "locked": false,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          240,
+          0
+        ]
+      ],
+      "lastCommittedPoint": null,
+      "startArrowhead": null,
+      "endArrowhead": "arrow",
+      "elbowed": false,
+      "startBinding": {
+        "elementId": "cloud_nat",
+        "mode": "orbit",
+        "fixedPoint": [
+          1.0,
+          0.8611
+        ]
+      },
+      "endBinding": {
+        "elementId": "gcp_observability",
+        "mode": "orbit",
+        "fixedPoint": [
+          0.0,
+          0.5
+        ]
+      }
+    },
+    {
+      "id": "13bc27f2",
+      "type": "text",
+      "x": 3042,
+      "y": 2073.5,
+      "width": 118.9378125,
+      "height": 32.5,
+      "angle": 0,
+      "strokeColor": "#1a1a1a",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 1,
+      "strokeStyle": "solid",
+      "roughness": 0,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "roundness": null,
+      "seed": 1238610846,
+      "version": 1,
+      "versionNonce": 3016949807,
+      "isDeleted": false,
+      "boundElements": [],
+      "updated": 1795700000000,
+      "link": null,
+      "locked": false,
+      "text": "Metrics, logs\n[Ops Agent, HTTPS]",
+      "originalText": "Metrics, logs\n[Ops Agent, HTTPS]",
+      "fontSize": 13,
+      "fontFamily": 2,
+      "textAlign": "left",
+      "verticalAlign": "top",
+      "containerId": null,
+      "lineHeight": 1.25,
+      "autoResize": true
+    },
+    {
       "id": "r_person_app",
       "type": "arrow",
       "x": 300,
@@ -12542,9 +12800,9 @@ No crossing lines ^632c1872
       "id": "57266191",
       "type": "text",
       "x": 2726,
-      "y": 1920,
-      "width": 50.05,
-      "height": 16.25,
+      "y": 1904,
+      "width": 53.69,
+      "height": 32.5,
       "angle": 0,
       "strokeColor": "#1a1a1a",
       "backgroundColor": "transparent",
@@ -12564,8 +12822,8 @@ No crossing lines ^632c1872
       "updated": 1795700000000,
       "link": null,
       "locked": false,
-      "text": "Backups",
-      "originalText": "Backups",
+      "text": "Backups,\ntelemetry",
+      "originalText": "Backups,\ntelemetry",
       "fontSize": 13,
       "fontFamily": 2,
       "textAlign": "left",
