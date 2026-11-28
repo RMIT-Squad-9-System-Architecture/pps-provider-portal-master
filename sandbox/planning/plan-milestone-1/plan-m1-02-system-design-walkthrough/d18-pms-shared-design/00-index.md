@@ -15,10 +15,11 @@ aliases: [PLAN-M1-02 D18, PMS Shared Design]
 
 ## 📚 Danh sách
 
-Chưa có note walkthrough nào; thêm note khi bắt đầu walkthrough D18 (sau khi có bản nháp PMS contract S1-16).
+Walkthrough D18 (note 01) viết sau khi chốt D18-1 → D18-4. Bản nháp PMS contract phần Provider Portals có từ 2026-11-28.
 
 | # | Note | Nội dung |
 |---|---|---|
+| 02 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d18-pms-shared-design/02-pms-contract-provider-portals-draft\|PMS contract - Provider Portals (bản nháp)]] | Phần Team 17 của PMS contract (S1-16): topic, payload, lỗi; D18-1 → D18-4 còn mở; đã có kết quả PQ-55 (CP đồng ý 2026-11-28); đối chiếu D11 |
 
 ## ❓ Câu hỏi cần chốt khi bắt đầu
 

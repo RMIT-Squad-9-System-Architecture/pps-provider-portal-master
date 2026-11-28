@@ -17,16 +17,16 @@ aliases: [PLAN-M1-02 Pending Questions, Câu hỏi chờ chốt PLAN-M1-02, Pend
 | #   | Note                                                                                                                                               | Ai làm        | Nội dung                                                                                                                                                           | Còn mở                   |
 | --- | -------------------------------------------------------------------------------------------------------------------------------------------------- | ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------ |
 | 01  | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/01-lecturer-questions\|Hỏi thầy]]                    | Thầy (PP gửi) | PQ-02, PQ-04: giả định đã ✅, đã đăng ở [[assignment-requirements/forum-qna/discussion-04/00-index\|Forum D04]], chờ thầy xác nhận. PQ-01, PQ-03 đã đóng 2026-11-25. PQ-56 (Elasticsearch cho FTS) đã đóng theo [[assignment-requirements/clarifications/02-2026-11-25-elasticsearch-fts\|CL-02]] | 2 câu, không chặn design |
-| 02  | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/02-pp-team\|Team PP]] | Team PP | Câu mở PQ-52, 55. Việc chờ PQ-16, 30, 38, 46, 48, 49, 54, 62 | 2 câu, 8 việc chờ |
+| 02  | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/02-pp-team\|Team PP]] | Team PP | Câu mở PQ-52. Việc chờ PQ-16, 30, 38, 46, 48, 49, 54, 62 | 1 câu, 8 việc chờ |
 | 03  | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/03-cp-team\|Team CP]] | Team CP | Câu mở PQ-53. Việc chờ PQ-09, 40, 47 | 1 câu, 3 việc chờ |
-| 04  | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/04-closed-history\|Đã chốt]] | - | 80 mục đã chốt, kèm nguồn và mã gốc | - |
+| 04  | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/04-closed-history\|Đã chốt]] | - | 81 mục đã chốt, kèm nguồn và mã gốc | - |
 | 05  | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/05-d04-decision-analysis\|Phân tích D04 D1 → D4]]    | -             | Phương án, ưu nhược của 4 quyết định D04 (tham khảo)                                                                                                               | -                        |
 | 06  | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/06-cp-alignment-2026-11-24\|Phản hồi CP 2026-11-24]] | -             | CP trả lời C1 → C10, P1 → P4, X1 → X11, O1 → O4 và PP xử lý từng điểm (tham khảo)                                                                                  | -                        |
 
 ```mermaid
 flowchart LR
-    L["Hỏi thầy<br/>2 câu, đã có giả định"] --> H["Đã chốt<br/>80 mục"]
-    PP["Team PP<br/>2 câu, 8 việc chờ"] --> H
+    L["Hỏi thầy<br/>2 câu, đã có giả định"] --> H["Đã chốt<br/>81 mục"]
+    PP["Team PP<br/>1 câu, 8 việc chờ"] --> H
     CP["Team CP<br/>1 câu, 3 việc chờ"] --> H
     style L fill:#fdebd0,stroke:#e67e22,color:#1a1a1a
     style PP fill:#1F618D,stroke:#154360,color:#ffffff
@@ -36,14 +36,14 @@ flowchart LR
 
 ## 1. Dashboard
 
-Còn **5 câu và 11 việc chờ**, gồm 3 câu mở của team/partner và 2 câu chờ giảng viên xác nhận giả định. Walkthrough D06 dùng các quyết định Q0–Q5 và đánh dấu đề xuất. Các mục dưới đây giới hạn phần có thể chốt của từng thiết kế.
+Còn **4 câu và 11 việc chờ**, gồm 2 câu mở của team/partner và 2 câu chờ giảng viên xác nhận giả định. Walkthrough D06 dùng các quyết định Q0–Q5 và đánh dấu đề xuất. Các mục dưới đây giới hạn phần có thể chốt của từng thiết kế.
 
 | Mục | Phần còn chờ | Design / task ảnh hưởng |
 |---|---|---|
 | PQ-52 | PP duyệt giao thức, cách phục hồi và quyền cắt chuyển. Phần D15 đã xong: V11 chỉ giữ backup ngoài GCP (PQ-63, 2026-11-28) | D05, D06, D08, D10, D11, D14, D15, D17 |
 | PQ-53 | CP xác nhận attempt, deadline, kết quả create chưa xác định và ACL trước khi sửa contract chung; phần quota CP đồng ý 2026-11-28 (K75) | D06, D07, D10, D11, S1-15 |
 | PQ-54 | Team/Bách rà trường đề xuất trước khi gộp phạm vi đã duyệt vào ERD v03 | D04, D16, PQ-38, PQ-46 |
-| PQ-55 | CP/Squad 10 xác nhận đối soát và bù trừ khi PMS create commit muộn trước khi chốt contract PMS | D11, D18, S1-16 |
+| PQ-55 | ✅ CP đồng ý 2026-11-28 (`OUTCOME_UNKNOWN`, đối soát cùng khóa, `deadlineAt` từng lần gửi, hủy theo khóa); chờ Squad 10, xem Đã chốt | D11, D18, S1-16 |
 | PQ-57 | ✅ Đã chốt 2026-11-28: CP đồng ý `LOCATIONS_UNAVAILABLE` (K74), xem Đã chốt | D07, S1-15 |
 | PQ-62 | Team PP duyệt ngân sách CPU Máy 6, ngưỡng chuyển ES → B1 (G12) và ngưỡng vận hành của D05; số đo ở GĐ2 | D05, D07, D08, D14, D15, D17, ERD v03 |
 
