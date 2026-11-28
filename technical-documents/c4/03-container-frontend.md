@@ -8,7 +8,7 @@ design: D09
 # 🖥️ C4 L2 - Frontend Container của Provider Portal
 
 > [!abstract] Tóm tắt
-> **Frontend container diagram duy nhất** của Provider Portal (ARCH-D01), vẽ bằng Excalidraw. Draft v1 (2026-11-25), chờ review PQ-58; v2 làm ở S2-10 sau D12, D13 và D08. Lý do và quy tắc: [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d09-frontend-container/01-frontend-architecture-walkthrough|D09 Walkthrough]].
+> **Frontend container diagram duy nhất** của Provider Portal (ARCH-D01), vẽ bằng Excalidraw. v1 (2026-11-25), team duyệt 2026-11-28 (PQ-58); v2 làm ở S2-10 sau D12, D13 và D08. Lý do và quy tắc: [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d09-frontend-container/01-frontend-architecture-walkthrough|D09 Walkthrough]].
 
 **Điều hướng:** [[technical-documents/c4/00-index|🏠 C4 Architecture]] · ← Prev [[technical-documents/c4/01-context-provider-portal|C4 L1 Context]] · [[design-rationales/frontend-design-rationales/02-frontend-architecture-rationale|Rationale FE 02]]
 
@@ -140,7 +140,7 @@ All module groups run in one SPA inside each browser, so no instance count appli
 - [x] MI: không có container nhiều instance; lý do ở §5.7
 - [x] Tên và id trùng D03, D07, D08 (`api_gateway`, `token_revocation_store`, `provider_web_app` là khung)
 - [ ] Đối chiếu tên với D12, D13 và BE container (S2-10)
-- [ ] Review của Bách (PQ-58)
+- [x] Review của team (PQ-58, 2026-11-28)
 
 ## 🔗 Liên kết kiến thức
 - [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d09-frontend-container/01-frontend-architecture-walkthrough|D09 Walkthrough]]

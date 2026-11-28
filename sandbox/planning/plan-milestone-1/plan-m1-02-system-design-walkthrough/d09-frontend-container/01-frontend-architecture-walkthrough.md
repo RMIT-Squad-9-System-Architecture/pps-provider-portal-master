@@ -9,7 +9,7 @@ created: 2026-11-25
 # 🖥️ D09 - Walkthrough Frontend Architecture & Container
 
 > [!abstract] Tóm tắt
-> Frontend là một **React SPA kiểu headless**: 7 gói tính năng (mỗi gói có UI, hook, service), một lớp **headless** dùng chung không biết nghiệp vụ, state toàn cục tách riêng, và **một** lối ra backend là `HttpUtil` → API Gateway. Phần ✅ là D07 E2 (nơi giữ token); **F1 → F10 là đề xuất** chờ PQ-58. Sơ đồ chính thức: [[technical-documents/c4/03-container-frontend|C4 L2 - Frontend Container]]. Lý do: [[design-rationales/frontend-design-rationales/02-frontend-architecture-rationale|Rationale FE 02]].
+> Frontend là một **React SPA kiểu headless**: 7 gói tính năng (mỗi gói có UI, hook, service), một lớp **headless** dùng chung không biết nghiệp vụ, state toàn cục tách riêng, và **một** lối ra backend là `HttpUtil` → API Gateway. Phần ✅ là D07 E2 (nơi giữ token); **F1 → F10 team duyệt 2026-11-28** (PQ-58). Sơ đồ chính thức: [[technical-documents/c4/03-container-frontend|C4 L2 - Frontend Container]]. Lý do: [[design-rationales/frontend-design-rationales/02-frontend-architecture-rationale|Rationale FE 02]].
 
 **Điều hướng:** ⬆ [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d09-frontend-container/00-index|D09 Index]] · ← Prev [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d07-edge-security-resilience/01-edge-security-resilience-walkthrough|D07 Edge & Security]] · Next → [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d12-fe-component-business/00-index|D12 FE Business Component]]
 
@@ -38,7 +38,7 @@ created: 2026-11-25
 | FE-L01 → L05, FE-U01, FE-U02; FE-M01 → M03, FE-S02, FE-S03 còn hiệu lực | Tầng, headless, package tách file, utility / config riêng, class HTTP helper | Requirement |
 | Common §5 | Frontend và backend deploy riêng; frontend dựa trên React | Requirement |
 | D03 | `provider_web_app` là React SPA, chỉ gọi Gateway | ✅ PQ-17 |
-| [[technical-documents/sdd/01-edge-security-resilience\|SDD Edge]] (D07) | E2 nơi giữ token ✅; cookie, mã lỗi, rate limit 📝 | ✅ / 📝 PQ-61 |
+| [[technical-documents/sdd/01-edge-security-resilience\|SDD Edge]] (D07) | E2 nơi giữ token ✅; cookie, mã lỗi, rate limit 📝 | ✅ (PQ-61, 2026-11-28) |
 | [[design-rationales/geography-design-rationales/03-administrative-division-model\|Geo Model]] | `CountryAddressPolicy` bản TypeScript | Đề xuất S1-02 |
 | D05 §7.1, PQ-51 | Tên chữ Latin hoặc Thái | ✅ bộ chữ · 📝 luật chi tiết PQ-48 |
 | [[design-rationales/frontend-design-rationales/01-ui-styles-rationale\|UI Styles]] | Flat Design, Bento Grid | Đề xuất |
@@ -240,7 +240,7 @@ Không có màn hình cho PP-SEARCH-* và PP-EVENT-* (chỉ Kafka, UI ở phía 
 | FE-S02, FE-S03 | Thêm dòng nếu ma trận chưa có, trỏ D09 §8 |
 | PP-LOGIN-U02, U06 | Thêm D09 §7, §8 (phía frontend) |
 
-Câu hỏi còn mở: [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/00-index|sổ PQ]] (PQ-58).
+Câu hỏi còn mở: [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/00-index|sổ PQ]] (PQ-58 đã chốt 2026-11-28).
 
 ## 11. Tác động tới các design sau
 

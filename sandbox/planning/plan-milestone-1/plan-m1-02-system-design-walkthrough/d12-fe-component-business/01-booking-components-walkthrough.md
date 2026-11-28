@@ -9,7 +9,7 @@ created: 2026-11-25
 # 🧾 D12 - Walkthrough Booking Components
 
 > [!abstract] Tóm tắt
-> Frontend component diagram số 1: gói **Booking Components**, nơi lễ tân xem danh sách quy trình, duyệt, hủy, archive booking và thử lại thao tác tiền. Bên trong có UI → hook → service, dùng headless table của D13. **B1 → B7 là đề xuất** (PQ-59). API REST giữa frontend và Booking do D12 đề xuất và **D10 đã xác nhận** (PQ-60, Tran Nhat Minh xác nhận ở D10, 2026-11-26). Sơ đồ: [[technical-documents/c4/06-component-booking-components|C4 L3 - Booking Components]].
+> Frontend component diagram số 1: gói **Booking Components**, nơi lễ tân xem danh sách quy trình, duyệt, hủy, archive booking và thử lại thao tác tiền. Bên trong có UI → hook → service, dùng headless table của D13. **B1 → B7 team duyệt 2026-11-28** (PQ-59). API REST giữa frontend và Booking do D12 đề xuất và **D10 đã xác nhận** (PQ-60, Tran Nhat Minh xác nhận ở D10, 2026-11-26). Sơ đồ: [[technical-documents/c4/06-component-booking-components|C4 L3 - Booking Components]].
 
 **Điều hướng:** ⬆ [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d12-fe-component-business/00-index|D12 Index]] · ← Prev [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d09-frontend-container/01-frontend-architecture-walkthrough|D09 Frontend]] · Next → [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d13-fe-component-headless/01-headless-components-walkthrough|D13 Headless]]
 
@@ -38,7 +38,7 @@ created: 2026-11-25
 | PQ-37, A13 | Luật lễ tân hủy từ ngày check-in; lễ tân dùng tài khoản provider | ✅ |
 | PQ-24 | Danh sách của lễ tân truy vấn cả hai shard | ✅ |
 | PQ-13, PQ-43 | Booking đối tác `PARTNER_COLLECTED` | ✅ |
-| D07, D09 | Mã lỗi, `504`, quy tắc phụ thuộc, tên container | 📝 PQ-61, PQ-58 |
+| D07, D09 | Mã lỗi, `504`, quy tắc phụ thuộc, tên container | ✅ PQ-61, PQ-58 (2026-11-28) |
 | D10 | API Booking | ✅ D10 xác nhận API của §5 (PQ-60, 2026-11-26), xem [[technical-documents/c4/04-component-booking-service#4. API REST cho frontend (PQ-60)\|C4 L3 Booking Service §4]] |
 
 ## 2. Vì sao chọn duyệt booking
@@ -103,7 +103,7 @@ Booking **không tự hết hạn** khi chờ duyệt (PP-BOOK-S02), nên màn h
 
 Thao tác ghi gửi `If-Match: <version>`. Phản hồi luôn trả trạng thái mới để màn hình không phải đoán. Trang danh sách có `unavailableCountries` cho trường hợp một shard lỗi.
 
-D10 thêm ba hành vi (📝 lấy từ D07 §8, chờ PQ-61):
+D10 thêm ba hành vi (lấy từ D07 §8, ✅ PQ-61 2026-11-28):
 
 1. Gửi lại duyệt hoặc hủy cho booking **đã ở trạng thái đích** trả trạng thái hiện tại với `200`, không tạo hiệu ứng lần hai.
 2. `409 VERSION_CONFLICT` chỉ khi `If-Match` lệch `version` **và** booking chưa ở trạng thái đích; phản hồi kèm trạng thái mới.
@@ -217,7 +217,7 @@ sequenceDiagram
 | PP-ROOM-M02, PP-MONEY-M03 | Thêm D12 §4, §7 (phía frontend) |
 | PP-BOOK-U01 | Thêm D12 §6 |
 
-Câu hỏi còn mở: [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/00-index|sổ PQ]] (PQ-59; PQ-60 đã chốt ở D10).
+Câu hỏi còn mở: [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/00-index|sổ PQ]] (PQ-59 đã chốt 2026-11-28; PQ-60 đã chốt ở D10).
 
 ## 9. Tác động tới các design sau
 

@@ -26,8 +26,8 @@ Lý do: [[design-rationales/frontend-design-rationales/03-booking-and-headless-c
 
 | PQ / nguồn | Nội dung | Trạng thái |
 |---|---|---|
-| D09 | Phóng to **Headless Components**, trọng tâm `useHeadlessTable`; không service, không nghiệp vụ ([[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d09-frontend-container/01-frontend-architecture-walkthrough#5. Headless cho FE-U01, FE-U02\|D09]]) | 📝 Đề xuất, chờ PQ-58 |
-| D12 | Loader, hành động và template mà Booking Workflow truyền ([[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d12-fe-component-business/01-booking-components-walkthrough#3. Các component\|D12]]) | 📝 Đề xuất, chờ PQ-59 |
+| D09 | Phóng to **Headless Components**, trọng tâm `useHeadlessTable`; không service, không nghiệp vụ ([[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d09-frontend-container/01-frontend-architecture-walkthrough#5. Headless cho FE-U01, FE-U02\|D09]]) | ✅ Team duyệt 2026-11-28 (PQ-58) |
+| D12 | Loader, hành động và template mà Booking Workflow truyền ([[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d12-fe-component-business/01-booking-components-walkthrough#3. Các component\|D12]]) | ✅ Team duyệt 2026-11-28 (PQ-59) |
 
 ## 🔗 Liên kết kiến thức
 - [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/01-overview|PLAN-M1-02 Overview]]

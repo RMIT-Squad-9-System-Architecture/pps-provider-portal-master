@@ -17,16 +17,17 @@ aliases: [PPS Project Rules, PPS Agent Instructions]
 | Milestone 2 | N/A |
 | Progress meeting M1 | Tuần 5, giảng viên họp từng squad để đánh giá tiến độ và quản lý teamwork; squad tự đặt **một** slot trên sheet đăng ký ([[assignment-requirements/milestone-1/02-milestone-1-progress-meeting\|thông báo]]). Slot đã đặt: [CẦN ĐIỀN] |
 | Repository ứng dụng | Chưa clone; `codebase/` đang để trống và được Git ignore |
-| DevOps variable registry | Chưa khai báo biến triển khai; cập nhật tại `technical-documents/devops/` trước khi cấu hình deploy |
+| DevOps variable registry | Có biến **đề xuất** từ thiết kế (R2, D07, D09, D15), chưa có giá trị thật; tên biến kho, backup, TLS, đo theo D15 V3. Cập nhật tại `technical-documents/devops/`, điền giá trị không bí mật ở GĐ3 |
 | Cấp độ mục tiêu | **Ultimo** cho mọi mảng (người dùng quyết định 2026-11-21) — xem §3b và [[design-rationales/architecture-design-rationales/01-ultimo-target-tier-rationale\|rationale]] |
 | Thứ tự làm việc | Tuyến tính theo §6; trạng thái từng câu ở [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/00-index\|Pending Questions]] |
 | Lưu trữ dữ liệu (D05) | 🟡 Nội dung xong 2026-11-25. Đã mở PR [S1-26 - D05 Data Storage Strategy và D06 Messaging & Integration #84](https://github.com/8Knights-Squad-System-Architecture/pps-provider-portal-master/pull/84) từ `feature/minh/d05-S1-26` vào `main`, gộp cả D05 và D06; nội dung tới `1ce58da` vào `main` ngày 2026-11-26, các đề xuất còn chờ duyệt. Bố trí đã chốt, tên nhận chữ Latin và Thái (PQ-51), giảng viên xác nhận dùng Elasticsearch cho FTS ([[assignment-requirements/clarifications/02-2026-11-25-elasticsearch-fts\|CL-02]], PQ-56). Giao thức G1 → G11 chờ PQ-48; ngân sách CPU Máy 6 và ngưỡng ES → B1 (G12) ở [PR #85](https://github.com/8Knights-Squad-System-Architecture/pps-provider-portal-master/pull/85), chờ PQ-62. Cách dùng cho design sau: §6.4 |
 | Messaging & Integration (D06) | 🟡 Có nội dung trong [PR #84](https://github.com/8Knights-Squad-System-Architecture/pps-provider-portal-master/pull/84) gộp D05 và D06, vào `main` ngày 2026-11-26. Plan đã được người dùng duyệt; giao thức chờ PQ-52, partner chờ PQ-53/55, ERD chờ PQ-54. Xem §6.5 và [[sandbox/handoffs/handoffs-milestone-1/ho-m1-05-d06-messaging-integration/00-index\|HO-M1-05]] |
-| Edge, Security & Resilience (D07) | 🟡 Có nội dung trên `main` từ 2026-11-26 ([PR #83](https://github.com/8Knights-Squad-System-Architecture/pps-provider-portal-master/pull/83)); E1 (fail-closed), E2 (nơi giữ token) chốt 2026-11-25; E3 → E13 chờ PQ-61, quota chờ PQ-53. Cách dùng cho design sau: §6.7 |
-| Frontend Architecture (D09) | 🟡 Có nội dung và frontend container v1 trên `main` từ 2026-11-26 ([PR #83](https://github.com/8Knights-Squad-System-Architecture/pps-provider-portal-master/pull/83)); F1 → F10 chờ PQ-58; nơi giữ token theo D07 E2 (chốt). Cách dùng cho design sau: §6.8 |
-| FE Components (D12, D13) | 🟡 Có nội dung trên `main` từ 2026-11-26 ([PR #83](https://github.com/8Knights-Squad-System-Architecture/pps-provider-portal-master/pull/83)): D12 có component diagram v1, D13 có bản vẽ làm việc (sơ đồ chính thức S2-08, Minh); chờ PQ-59; API frontend đã chốt ở D10 (PQ-60, 2026-11-26). Cách dùng: §6.9 |
+| Edge, Security & Resilience (D07) | 🟡 Có nội dung trên `main` từ 2026-11-26 ([PR #83](https://github.com/8Knights-Squad-System-Architecture/pps-provider-portal-master/pull/83)); E1 (fail-closed), E2 (nơi giữ token) chốt 2026-11-25; E3 → E13 team duyệt 2026-11-28 (PQ-61); CP đồng ý quota E11 (K75) và mã `503` của PP-API-01 (K74, PQ-57) ngày 2026-11-28, contract sửa ở PR #3 chờ merge. Cách dùng cho design sau: §6.7 |
+| Frontend Architecture (D09) | 🟡 Có nội dung và frontend container v1 trên `main` từ 2026-11-26 ([PR #83](https://github.com/8Knights-Squad-System-Architecture/pps-provider-portal-master/pull/83)); F1 → F10 team duyệt 2026-11-28 (PQ-58); nơi giữ token theo D07 E2 (chốt). Cách dùng cho design sau: §6.8 |
+| FE Components (D12, D13) | 🟡 Có nội dung trên `main` từ 2026-11-26 ([PR #83](https://github.com/8Knights-Squad-System-Architecture/pps-provider-portal-master/pull/83)): D12 có component diagram v1, D13 có bản vẽ làm việc (sơ đồ chính thức S2-08, Minh); team duyệt 2026-11-28 (PQ-59); API frontend đã chốt ở D10 (PQ-60, 2026-11-26). Cách dùng: §6.9 |
 | Backend Container (D08, S1-27) | 🟡 **v2** (2026-11-26) có [[technical-documents/c4/02-container-provider-portal\|sơ đồ Excalidraw, SVG và đặc tả]] từ D03/D05/D06/D07 trên nhánh `feature/minh/d08-d10-d11-d14` (trước tên `feature/minh/d08-d10`), chờ mở PR vào `main`. D07 đưa vào bằng mô tả box và nhãn, không đổi container hay mũi tên; phần D07 khác ghi nhãn đề xuất: E3 → E13 trừ E11 chờ PQ-61, E11 (quota Kafka) chờ CP ở PQ-53. Sẵn sàng review cùng D10. D11 là thiết kế kế tiếp theo §6.6 |
 | BE Component Booking (D10, S1-27) | 🟡 **v1** (2026-11-26) có [[technical-documents/c4/04-component-booking-service\|sơ đồ Excalidraw, SVG và đặc tả]], [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d10-be-component-reservation-payment/01-booking-service-walkthrough\|walkthrough]], [[design-rationales/architecture-design-rationales/08-booking-service-component-rationale\|rationale 08]], HO-M1-07 trên nhánh `feature/minh/d08-d10-d11-d14`, chờ mở PR vào `main` cùng D08. Tran Nhat Minh chốt cách tổ chức 18 component theo L1, sơ đồ gọn, giữ PP-MONEY-M03, API frontend (PQ-60). Phần D05/D06/D07 ghi nhãn đề xuất (PQ-48, PQ-52, PQ-61); CP PQ-53; PMS PQ-55. Chờ review. Việc kế tiếp là D11 theo §6.6 |
+| Deployment View (D15, S1-30) | 🟡 **v1** (2026-11-26) trên nhánh `feature/hai/d15-S1-30`, [PR #89](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/pull/89) chờ review: [[technical-documents/c4/08-deployment-provider-portal\|sơ đồ chính thức]], [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d15-deployment-view/00-index\|walkthrough + 4 view làm việc]], [[design-rationales/architecture-design-rationales/11-deployment-view-rationale\|rationale 11]], [[sandbox/handoffs/handoffs-milestone-1/ho-m1-11-d15-deployment-view/00-index\|HO-M1-11]], biến mới trong DevOps registry. V1 → V3, V5 đã chốt (Tran Dinh Hai; PQ-50 đóng; phần trên Máy 4 dùng chung CP đồng ý 2026-11-28, K76 → K80); V4 giám sát theo Rationale 09 GCP Observability của Minh (Tran Dinh Hai chốt 2026-11-28); V6 → V12 team duyệt 2026-11-28 (PQ-63). Review logic 2026-11-26 đã sửa: chống xóa backup bằng bucket lock, SSH qua IAP, luật tương thích khi cập nhật. D15 không sửa tài liệu của người khác; việc cần cập nhật ghi ở HO-M1-11 §7. Cách dùng: §6.10 |
 | Kế hoạch deploy M2 | PLAN-M2-01 🟡 In Progress, giai đoạn GĐ0; **phương án A (thuần GCP, 3 tài khoản, 10 VM) chốt 2026-11-25**; còn 4 PQ chặn GĐ1 — xem §3f và [[sandbox/planning/plan-milestone-2/plan-m2-01-deployment-research/02-roadmap\|Roadmap]] |
 
 Chỉ cập nhật trạng thái khi có bằng chứng trong tài liệu hoặc xác nhận của người dùng. Không tự suy diễn tiến độ, quyết định đã duyệt, đóng góp thành viên hay trạng thái triển khai.
@@ -105,6 +106,7 @@ Mọi thư mục dùng để chứa tài liệu Markdown phải có `00-index.md
 3. Luôn chạy mandatory checks **L1** (đủ Controller → Service → Domain Model ← Repository → database) và **L2** (`Discovery Service` cho microservices) trước khi hoàn thành.
 4. **Container nhiều instance**: vẽ đúng N box giống nhau chồng lên nhau, lệch nhẹ (phải + xuống) để thấy là nhiều instance, box trên cùng ghi `<Name> x N`; autoscale vẽ theo số tối thiểu và ghi `Instances: min..max` (chi tiết MI-1 → MI-9 trong `c4-rules/03-excalidraw-c4-drawing.md`).
 5. Lưu file `.excalidraw.md` trong `technical-documents/c4/`, kèm note giải thích (spec, traceability, design discussion 7 mục) và cập nhật index.
+6. **Sinh Excalidraw bằng script** (D08, D10, D15 đã làm) theo cách của D08: box là hình chữ nhật cộng **chữ tự do** (tên, `[Kind: tech]`, mô tả) nhóm cùng box; nhãn mũi tên là chữ tự do đặt **cạnh** đường kẻ; legend có **hình mẫu** cho từng loại element và nét liền/đứt. Id của **text element** phải đúng **8 ký tự chữ hoặc số** (plugin đọc `## Text Elements` theo mẫu `text ^xxxxxxxx`; id dài hơn hoặc có `_` làm chữ của nhiều element dồn vào một box) và text không có dòng trống. Nếu buộc phải gắn chữ vào box hay mũi tên thì Excalidraw tự xuống dòng theo bề rộng box trừ 10 px và nhãn mũi tên theo `max(0.7 x bề ngang mũi tên, 11 x cỡ chữ)`, chữ cao hơn box thì box bị kéo giãn. Chọn bố cục để **không có đường cắt nhau** (đặt hộp trung gian như Gateway ngay trên khe giữa các máy, gom kho theo cột) và kiểm nhãn không chạm box, đường kẻ, viền khung. Mở file trong Obsidian một lần trước khi commit (D15 gặp cả hai lỗi ngày 2026-11-26, đã vẽ lại).
 
 ## 3c. Quy tắc bắt buộc cho `sandbox/`: mã định danh và status tracking
 
@@ -167,6 +169,7 @@ Mọi thư mục dùng để chứa tài liệu Markdown phải có `00-index.md
 | Compose và k3s | Docker Compose trước; k3s (DEP-U06) chỉ ở GĐ6 khi Compose đã ổn, không kịp thì bỏ (nguyên tắc đã chốt; điều kiện go/no-go chờ PQ-109) |
 | Giai đoạn hiện tại | Xem [[sandbox/planning/plan-milestone-2/plan-m2-01-deployment-research/02-roadmap#1. Con trỏ hiện tại\|Roadmap §1]] (2026-11-25: **GĐ0**, chặn GĐ1 bởi PQ-105, PQ-106, PQ-110, PQ-111) |
 | Đã chốt từ trước | Ultimo (§3b); Kafka 1 broker dùng chung CP; kho ảnh R2; 5 máy là điều kiện HD (Forum D02) |
+| Sơ đồ và cấu hình deploy | ✅ D15 V1 → V3, V5 (2026-11-26): backup R2 private có bucket lock, locale, tên biến, TLS mọi chặng của PP (phần trên Máy 4 dùng chung CP đồng ý 2026-11-28, K78). ✅ V4 giám sát theo Rationale 09 GCP (Cloud Monitoring, Cloud Logging, Ops Agent trên Máy 1, 2, 6; Máy 4, 5 do chủ tài khoản C cài, CP K79); ✅ V6 → V12 team duyệt 2026-11-28, PQ-63 (circuit breaker cho service một instance, Edge Proxy chia 443 theo hostname, Cloud NAT và SSH qua IAP, Compose mỗi máy, GHCR, chỉ giữ backup ngoài GCP khi mất Máy 6, k3s). Sơ đồ chính thức: [[technical-documents/c4/08-deployment-provider-portal\|C4 Deployment]] |
 
 1. **Thứ tự đọc mỗi phiên deploy:** `02-roadmap.md` §1 (con trỏ) → giai đoạn đang làm ở §3 → `09-pending-questions/` → note chuyên đề (03 → 08) của việc đang làm → [[technical-documents/devops/00-index|DevOps registry]]. Vẫn đọc `clarifications/` và `forum-qna/` theo §3d, §3e.
 2. **Tuyến tính:** chỉ làm giai đoạn đầu tiên chưa 🟢 trong GĐ0 → GĐ7; thiếu "Điều kiện vào" thì không bắt đầu. Việc của giai đoạn sau phát hiện sớm thì ghi vào checklist giai đoạn đó. Chỉ GĐ6 (Kubernetes) được bỏ qua, theo điều kiện go/no-go và phải ghi lý do.
@@ -220,7 +223,15 @@ Mục tiêu: làm lần lượt theo phụ thuộc, không làm trùng, không g
 | Repo PMS | Chỉ ghi "Đã chốt" khi **mọi squad** xác nhận; trước đó ghi đề xuất và tên squad |
 | Canvas | Câu hỏi mới ghi `forum-qna/discussion-NN/` trạng thái ⚪ → ⏳ → ✅; chỉ ✅ là requirement |
 
-### 6.3. Hàng đợi tới hạn M1 (cập nhật 2026-11-25)
+### 6.3. Hàng đợi tới hạn M1 (cập nhật 2026-11-26)
+
+**Việc kế tiếp của từng người (2026-11-26, lấy từ bảng dưới; bảng dưới là nguồn chuẩn):**
+
+| Người | Đang làm | Kế tiếp theo thứ tự |
+|---|---|---|
+| Hải | #8 D15: sửa theo review của Bách trên PR #89, chờ merge | #6, #7 (hạn 26/11, còn ⚪) → #11 D18 (27/11 21:00) → #10 review data model |
+| Minh | #9 D11 trên `feature/minh/d11-d14`, rồi D14 | #12 D17 (27/11 22:00) → #10 → #14 S1-22 |
+| Bách | Review #5b, #5c, #5d, #8b; #4b, #4e | #10 → #13 ERD v03 → #15 D16 |
 
 Hạn lấy từ [[meeting-minutes/sprint-1-22-11-2026/02-2026-11-24-daily-stand-up|Stand-up 24/11]] và PLAN-M1-01; phụ thuộc chi tiết ở [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/02-dependency-matrix|Dependency Matrix]].
 
@@ -235,18 +246,19 @@ Hạn lấy từ [[meeting-minutes/sprint-1-22-11-2026/02-2026-11-24-daily-stand
 | 4d | Review D06: giao thức và recovery (PQ-52), chuyển ERD cho vòng review (PQ-54), thông tin partner theo #7c/PQ-55 | [CẦN ĐIỀN] | [CẦN ĐIỀN] | #4c | ⏳ [[sandbox/handoffs/handoffs-milestone-1/ho-m1-05-d06-messaging-integration/00-index\|HO-M1-05]]; đầu vào có thể dùng kèm nhãn §6.5 |
 | 4e | Review PR #85: duyệt ngân sách CPU Máy 6, ngưỡng ES → B1 (G12), ngưỡng vận hành (PQ-62); chốt số ngưỡng, người gỡ cờ `MANUAL`, bảng `search_engine_flag` (gộp PQ-46) | Minh mở PR; Bách review (chờ xác nhận); cả team duyệt | [CẦN ĐIỀN] | #4 | 🟡 Đã mở [PR #85](https://github.com/8Knights-Squad-System-Architecture/pps-provider-portal-master/pull/85) từ `feature/minh/d05-S1-26`. Đáp ứng góp ý CPU và ngưỡng của Bách ở PR #84; design sau dùng kèm nhãn §6.4 |
 | 4f | Rà D07 theo [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d05-data-storage-strategy/01-data-storage-strategy-walkthrough#3.2. CPU\|D05 §3.2]]: quota byte Kafka không chặn được 50 search/s, cần trần worker và bulkhead | Hải (chờ xác nhận) | [CẦN ĐIỀN] | #4e, #5b | ⚪ |
-| 5 | D07, D09, D12, D13 (S1-29) | Hải | 25/11 21:00 | D03; D07 thêm #4 (D05 §8, §9) và #4c (D06 §8); D12 thêm #4 (D05 §7.1), xem bảng dưới | 🟡 D07 có nội dung ([[sandbox/handoffs/handoffs-milestone-1/ho-m1-06-s1-29-edge-frontend-design/00-index\|HO-M1-06]]), chờ review PQ-61; D09 có nội dung và sơ đồ v1 ([[sandbox/handoffs/handoffs-milestone-1/ho-m1-06-s1-29-edge-frontend-design/02-d09-frontend-container-handoff\|D09 Handoff]]), chờ review PQ-58; D12, D13 có nội dung ([[sandbox/handoffs/handoffs-milestone-1/ho-m1-06-s1-29-edge-frontend-design/03-d12-d13-frontend-components-handoff\|D12, D13 Handoff]]), chờ review PQ-59 |
-| 5b | Review D07: duyệt E3 → E10, E12, E13 (PQ-61); xác nhận prompt theo DoD #78 | Bách review; cả team duyệt | [CẦN ĐIỀN] | #5 (D07), #4b | 🟡 Bách review lần 1 (2026-11-25), đã sửa theo góp ý, nội dung vào `main` ngày 2026-11-26; đồng bộ D08 qua [PR #86](https://github.com/8Knights-Squad-System-Architecture/pps-provider-portal-master/pull/86) (vào `main` 2026-11-26); chờ duyệt. [[sandbox/handoffs/handoffs-milestone-1/ho-m1-06-s1-29-edge-frontend-design/00-index\|HO-M1-06]]; design sau dùng kèm nhãn §6.7 |
-| 5c | Review D09: duyệt F1 → F10 và frontend container v1 (PQ-58); dùng luôn cho S1-21 (#25, hạn 28/11) | Bách review; cả team duyệt | [CẦN ĐIỀN] | #5 (D09) | ⏳ [[sandbox/handoffs/handoffs-milestone-1/ho-m1-06-s1-29-edge-frontend-design/02-d09-frontend-container-handoff\|D09 Handoff]]; design sau dùng kèm nhãn §6.8 |
-| 5d | Review D12, D13: duyệt B1 → B7, H1 → H7 (PQ-59); sơ đồ D12 dùng cho S2-07 (#36) | Bách review #78; Minh review S2-07; cả team duyệt | [CẦN ĐIỀN] | #5 (D12, D13) | ⏳ [[sandbox/handoffs/handoffs-milestone-1/ho-m1-06-s1-29-edge-frontend-design/03-d12-d13-frontend-components-handoff\|D12, D13 Handoff]] |
+| 5 | D07, D09, D12, D13 (S1-29) | Hải | 25/11 21:00 | D03; D07 thêm #4 (D05 §8, §9) và #4c (D06 §8); D12 thêm #4 (D05 §7.1), xem bảng dưới | 🟡 D07 có nội dung ([[sandbox/handoffs/handoffs-milestone-1/ho-m1-06-s1-29-edge-frontend-design/00-index\|HO-M1-06]]), team duyệt 2026-11-28 (PQ-61); D09 có nội dung và sơ đồ v1 ([[sandbox/handoffs/handoffs-milestone-1/ho-m1-06-s1-29-edge-frontend-design/02-d09-frontend-container-handoff\|D09 Handoff]]), team duyệt 2026-11-28 (PQ-58); D12, D13 có nội dung ([[sandbox/handoffs/handoffs-milestone-1/ho-m1-06-s1-29-edge-frontend-design/03-d12-d13-frontend-components-handoff\|D12, D13 Handoff]]), team duyệt 2026-11-28 (PQ-59) |
+| 5b | Review D07: duyệt E3 → E10, E12, E13 (PQ-61); xác nhận prompt theo DoD #78 | Bách review; cả team duyệt | [CẦN ĐIỀN] | #5 (D07), #4b | 🟡 Bách review lần 1 (2026-11-25), đã sửa theo góp ý, nội dung vào `main` ngày 2026-11-26; đồng bộ D08 qua [PR #86](https://github.com/8Knights-Squad-System-Architecture/pps-provider-portal-master/pull/86) (vào `main` 2026-11-26); ✅ team duyệt 2026-11-28 (PQ-61 đóng; E4 giữ đề xuất). [[sandbox/handoffs/handoffs-milestone-1/ho-m1-06-s1-29-edge-frontend-design/00-index\|HO-M1-06]]; design sau dùng kèm nhãn §6.7 |
+| 5c | Review D09: duyệt F1 → F10 và frontend container v1 (PQ-58); dùng luôn cho S1-21 (#25, hạn 28/11) | Bách review; cả team duyệt | [CẦN ĐIỀN] | #5 (D09) | ✅ Team duyệt 2026-11-28 (PQ-58 đóng). [[sandbox/handoffs/handoffs-milestone-1/ho-m1-06-s1-29-edge-frontend-design/02-d09-frontend-container-handoff\|D09 Handoff]]; design sau dùng kèm nhãn §6.8 |
+| 5d | Review D12, D13: duyệt B1 → B7, H1 → H7 (PQ-59); sơ đồ D12 dùng cho S2-07 (#36) | Bách review #78; Minh review S2-07; cả team duyệt | [CẦN ĐIỀN] | #5 (D12, D13) | ✅ Team duyệt 2026-11-28 (PQ-59 đóng). [[sandbox/handoffs/handoffs-milestone-1/ho-m1-06-s1-29-edge-frontend-design/03-d12-d13-frontend-components-handoff\|D12, D13 Handoff]] |
 | 5e | Xác nhận API REST cho PP FE khi làm D10 (PQ-60) | Minh | 26/11 22:00, cùng #9 | #5 (D12 §5) | ✅ Tran Nhat Minh chốt 2026-11-26 ở D10 ([[technical-documents/c4/04-component-booking-service#4. API REST cho frontend (PQ-60)\|C4 L3 §4]]) |
 | 5f | S2-08 (#37): vẽ sơ đồ headless chính thức, số `07`, từ D13 §2 | Minh; Hải review | 01/12 | #5 (D13), #5d | ⚪ |
 | 6 | Gửi CP đề xuất PMS (PQ-42, PQ-41), kèm báo tên có thể là chữ Thái (PQ-51; phần thêm chờ Hải xác nhận) | Hải | 26/11, trước T64 | #1 | ⚪ [[sandbox/handoffs/handoffs-milestone-1/ho-m1-01-api-contract-pp-side/02-outgoing-messages-2026-11-25\|Tin soạn sẵn §3]] |
 | 7 | Review PR #3 contract (PQ-09, S1-15) | Hải | 26/11 22:00 | - | ⚪ [[sandbox/handoffs/handoffs-milestone-1/ho-m1-01-api-contract-pp-side/02-outgoing-messages-2026-11-25\|Comment soạn sẵn §2]] |
 | 7b | Gửi CP ba điểm của D05 qua PR #3 (PQ-47; điểm tên chữ Thái chỉ báo, không sửa schema) | [CẦN ĐIỀN] | 26/11, cùng #7 | #4 | ⚪ |
 | 7c | Gửi CP các câu D06 qua PR #3 (PQ-53, phần PMS chuyển S1-16/PQ-55) | [CẦN ĐIỀN] | [CẦN ĐIỀN] | #4c, #7 | ⚪ Bản nháp tại [[sandbox/handoffs/handoffs-milestone-1/ho-m1-05-d06-messaging-integration/00-index\|HO-M1-05]] |
-| 7d | Gửi CP phần D07 qua PR #3: số chia quota (PQ-53), mã `503` cho PP-API-01 (PQ-57); gửi cùng lượt với #7c | [CẦN ĐIỀN] | [CẦN ĐIỀN] | #5 (D07), #7 | ⚪ Bản nháp tại [[sandbox/handoffs/handoffs-milestone-1/ho-m1-06-s1-29-edge-frontend-design/01-d07-edge-security-resilience-handoff\|HO-M1-06 §3]] |
-| 8 | D15 (S1-30) | Hải | 26/11 21:00 | #4 (D05 §3, §7.8, §9.5, §12), #4c (D06 §5–6), #5 (D07 §4, §9, §12; D09 §11), #3; D08 và #4e xem bảng dưới; chốt PQ-50 (backup, biến devops, `lc_ctype`) | ⚪ |
+| 7d | Gửi CP phần D07 qua PR #3: số chia quota (PQ-53), mã `503` cho PP-API-01 (PQ-57); gửi cùng lượt với #7c | [CẦN ĐIỀN] | [CẦN ĐIỀN] | #5 (D07), #7 | ✅ CP trả lời 2026-11-28 (K74, K75): PP-API-01 thêm `LOCATIONS_UNAVAILABLE`, quota là trần tổng; contract ở PR #3 (commit `bdbe8b7`, `c8db3a7`), PP review trước 01/12 |
+| 8 | D15 (S1-30) | Hải | 26/11 21:00 | #4 (D05 §3, §7.8, §9.5, §12), #4c (D06 §5–6), #5 (D07 §4, §9, §12; D09 §11), #3; D08 và #4e xem bảng dưới; chốt PQ-50 (backup, biến devops, `lc_ctype`) | 🟡 v1 xong 2026-11-26 trên nhánh `feature/hai/d15-S1-30`, [PR #89](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/pull/89) chờ review ([[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d15-deployment-view/00-index\|D15 Index]]: walkthrough, 4 view; [[technical-documents/c4/08-deployment-provider-portal\|C4 Deployment]]; [[sandbox/handoffs/handoffs-milestone-1/ho-m1-11-d15-deployment-view/00-index\|HO-M1-11]]). PQ-50 đóng; V6 → V12 team duyệt 2026-11-28 (#8b) |
+| 8b | Review D15: duyệt V6 → V12 (PQ-63); gửi CP Edge Proxy, CA cho Kafka `SASL_SSL` cùng PLAN-M2-01 PQ-110 | Bách, Minh trả lời; Tran Dinh Hai chốt các điểm được giao | 2026-11-28 | #8 | ✅ PQ-63 đóng 2026-11-28 (V6 thêm circuit breaker, V11 chỉ giữ backup ngoài GCP). CP trả lời phần Máy 4, 5 dùng chung 2026-11-28 (K76 → K80, [[sandbox/handoffs/handoffs-milestone-1/ho-m1-11-d15-deployment-view/00-index\|HO-M1-11 §4]]) |
 | 9 | D08, D10, D11, D14 (S1-27) | Minh | 26/11 22:00 | #4 (D14 thêm D05 §7.8), #4c, #5 (D07, §6.7; D12 §5 cho D10); D11 và #4e xem bảng dưới | 🟡 D08 v2 và D10 v1 đã rà chuẩn Obsidian, sẵn sàng đưa team review. Tiếp tục D11 từ ranh giới Booking của D10, rồi D14 khi D11 có sơ đồ và đặc tả (§6.6) |
 | 10 | Review data model S1-17 → S1-19, gồm PQ-43 và phần D05 thêm (PQ-46) | Bách, Minh, Hải | 27/11 22:00 | D04, #4 | ⚪ |
 | 11 | D18 (S1-31) | Hải | 27/11 21:00 | D04, #4 (D05 §12), #4c, #6 | ⚪ |
@@ -263,14 +275,14 @@ Hạn lấy từ [[meeting-minutes/sprint-1-22-11-2026/02-2026-11-24-daily-stand
 | Design | Cần | Nhưng | Cách làm |
 |---|---|---|---|
 | ~~D12 (25/11)~~ | D10 | Đã xử lý 2026-11-26 | D10 xác nhận D12 §5 (PQ-60 ✅); không còn lệch |
-| D15 (26/11 21:00) | D08 | D08 hạn 22:00 cùng ngày | Dùng D03 + "Đầu vào đã chốt", rà lại sau D08 |
+| ~~D15 (26/11 21:00)~~ | D08 | Đã xử lý 2026-11-26 | D08 v2 vào `main` (PR #88) trước khi tách nhánh D15; D15 dùng id của D08 |
 | D11 (26/11) | D18 | D18 hạn 27/11 | Dùng [[design-rationales/integration-design-rationales/02-pms-shared-design-rationale\|PMS Shared Design Rationale]], rà lại sau D18 |
 | D17 (27/11) | D16 | D16 hạn 01/12 | Viết theo D14, D15 trước, bổ sung ví dụ từ D16 sau |
 | D07, D12 (25/11), D08, D10, D11, D14, D15 (26/11), D18 (27/11) | D05 được duyệt (#4b) | Giao thức chưa duyệt | Dùng phần ✅ ở §6.4 như đã chốt; phần 📝 ghi nhãn **đề xuất D05 (PQ-48)**, rà lại khi #4b xong |
 | D14, D15 (26/11), D17 (27/11) | CPU và ngưỡng của D05 được duyệt (#4e) | PR #85 chưa duyệt, số chưa đo | Dùng kèm nhãn **đề xuất D05 (PQ-62)**, không ghi thành số chính thức; rà lại khi #4e xong, đo ở GĐ2 |
-| D09, D12, D13 (25/11), D08, D10, D11, D14, D15 (26/11), D17 (27/11) | D07 được duyệt (#5b) | E3 → E13 chưa duyệt | Dùng E1, E2 như đã chốt; phần khác ghi nhãn **đề xuất D07 (PQ-61)**, rà lại khi #5b xong |
-| D12, D13 (25/11), D14, D15 (26/11), D17 (27/11) | D09 được duyệt (#5c) | F1 → F10 chưa duyệt | Dùng tên container và quy tắc phụ thuộc của D09 kèm nhãn **đề xuất D09 (PQ-58)**, rà lại khi #5c xong |
-| D10, D14 (26/11), D17 (27/11), S2-08 (01/12) | D12, D13 được duyệt (#5d) | B1 → B7, H1 → H7 chưa duyệt | Dùng kèm nhãn **đề xuất D12 / D13 (PQ-59)**, rà lại khi #5d xong (#5e đã xong) |
+| ~~D09, D12, D13 (25/11), D08, D10, D11, D14, D15 (26/11), D17 (27/11)~~ | D07 | Đã xử lý 2026-11-28 | PQ-61 đã duyệt; design khác bỏ nhãn đề xuất D07 khi cập nhật |
+| ~~D12, D13 (25/11), D14, D15 (26/11), D17 (27/11)~~ | D09 | Đã xử lý 2026-11-28 | PQ-58 đã duyệt; dùng tên container của D09 như đã chốt |
+| ~~D10, D14 (26/11), D17 (27/11), S2-08 (01/12)~~ | D12, D13 | Đã xử lý 2026-11-28 | PQ-59 đã duyệt (#5e đã xong) |
 
 ### 6.4. Dùng D05 cho các việc sau
 
@@ -293,7 +305,7 @@ Hạn lấy từ [[meeting-minutes/sprint-1-22-11-2026/02-2026-11-24-daily-stand
 | D10, D11 | §5.3, §5.4 | Repository theo shard, ghi directory trước, `request_response` |
 | D12 | §7.1 | Form tên kiểm bộ chữ Latin / Thái, gợi ý ghi cả tên Latin; S1-25 (branding) chọn font có chữ Thái |
 | D14 | §5, §7, §9 | Vẽ chính thức các sequence, gồm ES chậm → B1 hẳn → quay lại (§7.8) (Mermaid trong D05 chỉ là nháp) |
-| D15 | §3, §7.2, §7.8, §9, §12 | Máy 6, giới hạn RAM / CPU (`cpus`, `cpu_shares`), ngưỡng cảnh báo, nơi đặt công cụ đo, thứ tự khởi động, encoding `UTF8` và `lc_ctype`, backup (PQ-50) |
+| D15 | §3, §7.2, §7.8, §9, §12 | Máy 6, giới hạn RAM / CPU (`cpus`, `cpu_shares`), ngưỡng cảnh báo, nơi đặt công cụ đo, thứ tự khởi động, encoding `UTF8` và `lc_ctype`, backup (PQ-50). ✅ Đã đưa vào D15 v1 (walkthrough §3, §5, §6) |
 | D17 | §3.2, §7.8, §9.3, §9.4, §11 | Trade-off và câu vấn đáp |
 | D18 | §12 | Tên phòng publish lên PMS có thể là chữ Thái (UTF-8) |
 | ERD v03 | §12 | Cột và bảng mới (PQ-46); `search_engine_flag` nếu PQ-62 duyệt |
@@ -377,8 +389,8 @@ D08 v2 và D10 v1 đã qua rà soát cấu trúc note, mục lục, wikilink và
 |---|---|---|
 | E1: Token Revocation Store lỗi thì từ chối, trả `503` | ✅ Tran Dinh Hai 2026-11-25 | Dùng thẳng, không mở lại |
 | E2: access JWE 15 phút trong bộ nhớ, refresh 7 ngày ở cookie HttpOnly; cùng domain gốc, có CORS | ✅ Tran Dinh Hai 2026-11-25 | Dùng thẳng, không mở lại |
-| E3 → E10, E12, E13 | 📝 Đề xuất (PQ-61) | Dùng kèm nhãn đề xuất |
-| E11: chia quota Kafka; mã `503` của PP-API-01 | 🤝 Chờ CP (PQ-53, PQ-57) | Không ghi thành contract |
+| E3 → E10, E12, E13 | ✅ Team PP 2026-11-28 (PQ-61); E4 giữ đề xuất (PP-LOGIN-M03, M04) | Dùng thẳng; con số là mặc định, đo ở GĐ2 |
+| E11: chia quota Kafka; mã `503` của PP-API-01 | ✅ CP đồng ý 2026-11-28 (K74, K75) | Dùng thẳng; contract sửa ở PR #3, chờ merge |
 | Ngưỡng, timeout, quota (trừ 15 phút, 7 ngày và ngưỡng có trong contract) | 📝 Ước tính chưa đo | Làm mặc định, đo ở GĐ2 |
 | Số instance, số Redis, số PostgreSQL | Không đổi so với D03, D05 | Không thêm Redis cho rate limit |
 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d07-edge-security-resilience/02-edge-security-view.excalidraw\|Edge Security View]] | Bản làm việc | Đầu vào của D08; **không nộp** thành container diagram thứ hai (ARCH-D01) |
@@ -390,13 +402,13 @@ D08 v2 và D10 v1 đã qua rà soát cấu trúc note, mục lục, wikilink và
 | D10, D11 | D07 §4.3, §7.2, §8 | Readiness không gồm DB, timeout SQL 1 s, thao tác ghi lặp lại an toàn |
 | D12, D13 | D07 §8, SDD §9 | `504 OUTCOME_UNKNOWN` thì đọc lại trạng thái, không tự gửi lại |
 | D14 | D07 §6 → §8 | Vẽ chính thức login, logout, refresh, hai cơ chế failover (Mermaid trong D07 là nháp) |
-| D15 | D07 §4, §9, §12; SDD §7, §10 | TLS nội bộ, domain cho cookie, PLAN-M2-01 PQ-118 theo (a), tắt self-preservation |
+| D15 | D07 §4, §9, §12; SDD §7, §10 | TLS nội bộ, domain cho cookie, PLAN-M2-01 PQ-118 theo (a), tắt self-preservation. ✅ Đã làm ở D15 v1 (V5, V7) |
 | D17 | D07 §9, §13; Rationale 07 §4, §5 | Trade-off và câu vấn đáp |
 | ERD v03 | PQ-61, PQ-54 | Chỉ thêm index `refresh_token (revoked_at)`, không thêm cột |
 
 **D05, D06, D07, D09, D12, D13 đã ở `main` từ 2026-11-26.** Phần D05, D06 giữ nguyên commit của Minh tới `1ce58da`. Phần S1-29 (`49312de`) bị push thẳng lên `main` do nhầm khi PR #83 còn review; Luong Chi Bach revert (`76bd654`) rồi khôi phục (`62c5d7b`). Có mặt trên `main` **không** có nghĩa là các đề xuất đã duyệt. PR #83 đóng sau khi trả lời review; phần đồng bộ với D08 (id `token_revocation_store` ở D03, D07; màu chữ và tiêu đề sơ đồ theo D08; redirect sang Google, PayPal chỉ vẽ ở D09) đi qua nhánh `feature/hai/d07-S1-29` (dựng lại từ `main` ngày 2026-11-26) và [PR #86](https://github.com/8Knights-Squad-System-Architecture/pps-provider-portal-master/pull/86), vào `main` ngày 2026-11-26 (`e6637fa`). Thay đổi vào `main` luôn qua PR, không push thẳng. D06 đổi thì rà lại D07 §8, §10. Nhánh `feature/minh/d08-d10` tách từ `c5194b5`, đã rebase lên `main` (`16ced19`) rồi merge `main` có PR #86 (`e6637fa`) ngày 2026-11-26, giữ nội dung của cả hai; sau đó đổi tên thành `feature/minh/d08-d10-d11-d14` (§6.6). Mã câu hỏi kế tiếp lấy ở sổ PQ trên `main`. Nhánh đã push thì lấy `main` mới bằng **merge**, không rebase (giống §6.4).
 
-**Khi #5b, #7d xong:** chuyển PQ-61 (trước là PQ-56), PQ-57 sang Đã chốt, đổi Rationale 07 và SDD Edge `proposed` → `approved`, bỏ nhãn đề xuất ở design đã dùng, cập nhật §1, dòng #5, #5b, #7d và status-tracking.
+**#5b đã xong (2026-11-28):** PQ-61 đã chuyển sang Đã chốt, Rationale 07 và SDD Edge `approved`. **#7d đã xong (2026-11-28):** PQ-57 đã chuyển sang Đã chốt; quota E11 CP đồng ý (K75), cách chia không đổi. Design của Minh (D08, D10, D11, D14) bỏ nhãn đề xuất D07 khi cập nhật lần tới.
 
 ### 6.8. Dùng D09 cho các việc sau
 
@@ -405,7 +417,7 @@ D08 v2 và D10 v1 đã qua rà soát cấu trúc note, mục lục, wikilink và
 | Phần | Trạng thái | Cách dùng |
 |---|---|---|
 | Nơi giữ token | ✅ D07 E2 | Dùng thẳng |
-| Tên 12 container và 7 gói Business Components | 📝 F1, F2 (PQ-58) | D12, D13, D14 dùng **đúng tên này**; đổi tên thì sửa sơ đồ trước |
+| Tên 12 container và 7 gói Business Components | ✅ Team PP 2026-11-28 (PQ-58) | D12, D13, D14 dùng **đúng tên này**; đổi tên thì sửa sơ đồ trước |
 | Headless không import service, State, gói nghiệp vụ; hai gói không import nhau | 📝 F8 | Giữ làm ràng buộc khi vẽ D12, D13 |
 | Vite, React, TypeScript, React Router, Redux Toolkit, Axios | 📝 F3 | Ghi trên sơ đồ kèm nhãn đề xuất |
 | Polling 15 s, khóa refresh giữa các tab, URL lúc chạy | 📝 F5, F9, F10 | Làm mặc định; đo, thử ở M2 |
@@ -415,12 +427,12 @@ D08 v2 và D10 v1 đã qua rà soát cấu trúc note, mục lục, wikilink và
 | D12 | D09 §3 → §5, §8 | Phóng to **Booking Components**; UI không gọi service |
 | D13 | D09 §5 | Phóng to **Headless Components**, trọng tâm `useHeadlessTable`; là headless **của** D12 (ARCH-D03) |
 | D14 | D09 §7, §9 | Luồng bắt đầu từ Page; mở trang, refresh, duyệt booking |
-| D15 | D09 §11, C4 note §5.2 | nginx x 1 ở Máy 3, `PP_API_BASE_URL`, CSP |
+| D15 | D09 §11, C4 note §5.2 | nginx x 1 ở Máy 3, `PP_API_BASE_URL`, CSP. ✅ Đã làm ở D15 v1 (Web Server ở Máy 3) |
 | D16 | D09 §11 | Frontend không có data model riêng |
 | D17 | D09 §12; Rationale FE 02 §4, §5 | Trade-off và câu vấn đáp |
 | S2-10 | C4 note §6 | Đối chiếu tên với D08, D12, D13 rồi lên v2 |
 
-**Khi #5c xong:** chuyển PQ-58 sang Đã chốt, đổi Rationale FE 02 `proposed` → `approved`, bỏ nhãn "pending team review" trên sơ đồ, cập nhật §1, dòng #5, #5c và status-tracking.
+**#5c đã xong (2026-11-28):** PQ-58 đã chuyển sang Đã chốt, Rationale FE 02 `approved`, sơ đồ bỏ nhãn "pending team review"; §1, dòng #5, #5c và status-tracking đã cập nhật.
 
 ### 6.9. Dùng D12, D13 cho các việc sau
 
@@ -429,7 +441,7 @@ D08 v2 và D10 v1 đã qua rà soát cấu trúc note, mục lục, wikilink và
 | Phần | Trạng thái | Cách dùng |
 |---|---|---|
 | Luật hủy từ ngày check-in, `PARTNER_COLLECTED`, danh sách đọc hai shard | ✅ PQ-37, PQ-13, PQ-24 | Dùng thẳng |
-| B1 → B7, H1 → H7 | 📝 PQ-59; chi tiết API của B7 đã chốt ở PQ-60 | Dùng kèm nhãn đề xuất |
+| B1 → B7, H1 → H7 | ✅ Team PP 2026-11-28 (PQ-59); chi tiết API của B7 đã chốt ở PQ-60 | Dùng thẳng |
 | API REST cho PP FE | ✅ PQ-60 (Tran Nhat Minh, 2026-11-26) | Dùng theo [[technical-documents/c4/04-component-booking-service#4. API REST cho frontend (PQ-60)\|C4 L3 Booking Service §4]]; **không** đưa vào contract với CP |
 | Số file C4: 04, 05 cho D10, D11; 06 Booking Components; 07 headless | 📝 Quy ước | Giữ để không trùng |
 
@@ -443,7 +455,30 @@ D08 v2 và D10 v1 đã qua rà soát cấu trúc note, mục lục, wikilink và
 | S2-10 | D12, D13 | Đối chiếu tên với frontend container |
 | D17 | D12 §10; D13 §5, §10 | Ví dụ maintainability, extensibility, resilience |
 
-**Khi #5d xong:** chuyển PQ-59 sang Đã chốt, đổi Rationale FE 03 `proposed` → `approved`, cập nhật §1, dòng #5, #5d, #5f và status-tracking. (#5e đã xong 2026-11-26: PQ-60 chốt, D12 §5 đã sửa theo D10.)
+**#5d đã xong (2026-11-28):** PQ-59 đã chuyển sang Đã chốt, Rationale FE 03 `approved`; §1, dòng #5, #5d và status-tracking đã cập nhật. (#5e đã xong 2026-11-26: PQ-60 chốt, D12 §5 đã sửa theo D10.)
+
+### 6.10. Dùng D15 cho các việc sau
+
+**D15 là nguồn chuẩn về việc container nào chạy ở máy nào và cấu hình deploy.** Sơ đồ chính thức: [[technical-documents/c4/08-deployment-provider-portal|C4 Deployment]] (sinh bằng script từ spec ở note §4; đổi thì sửa spec rồi sinh lại). Lý do: [[design-rationales/architecture-design-rationales/11-deployment-view-rationale|Rationale 11]]. Chi tiết: [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d15-deployment-view/01-deployment-view-walkthrough|Walkthrough]]; 4 view làm việc (mạng, Máy 6, backup, thứ tự bật) ở [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d15-deployment-view/00-index|D15 Index]], không nộp thay sơ đồ chính thức. Phân bổ máy và phương án A vẫn theo PLAN-M2-01 (§3f); lưu trữ theo D05 (§6.4), edge theo D07 (§6.7).
+
+| Phần | Trạng thái | Cách dùng |
+|---|---|---|
+| V1 backup R2 private `pp-db-backups`, `pg_dump` mỗi đêm, bucket lock và lifecycle 8 ngày, cảnh báo khi bản mới nhất quá 26 giờ, snapshot trước demo | ✅ Tran Dinh Hai 2026-11-26 (đề xuất của Minh, PQ-50) | Dùng thẳng; RPO tới 24 giờ khi hỏng đĩa |
+| V2 `UTF8`, `LC_COLLATE=C`, `LC_CTYPE=en_US.UTF-8` | ✅ Tran Dinh Hai 2026-11-26 | Dùng thẳng; GĐ2 chạy `show_trgm('โรงแรม')` và ghi kết quả |
+| V3 mẫu tên biến `PP_DB_<DATASOURCE>_*`, `PP_REDIS_<STORE>_*`, `PP_SEARCH_ES_*`, `PP_KAFKA_*`, `PP_BACKUP_R2_*` (bỏ `GRAFANA_CLOUD_*` ngày 2026-11-28) | ✅ Tran Dinh Hai 2026-11-26 | Biến mới theo đúng mẫu; khai báo ở DevOps registry trước khi dùng |
+| V4 Cloud Monitoring, Cloud Logging và Ops Agent trên Máy 1, 2, 6 theo [[design-rationales/architecture-design-rationales/09-gcp-observability-rationale\|Rationale 09]]; không có Prometheus, Grafana | ✅ Tran Dinh Hai chốt 2026-11-28 theo đề xuất của Tran Nhat Minh ở Rationale 09 (2026-11-27) · 📝 ngưỡng (PQ-62) | RAM, CPU của Ops Agent đo ở GĐ2/GĐ3; log không chứa mật khẩu, token, email, số điện thoại |
+| V5 TLS mọi kết nối giữa các VM của PP, một CA nội bộ; Kafka `SASL_SSL` 9093 và TLS Eureka chung trên Máy 4 | ✅ phần của PP (Tran Dinh Hai 2026-11-26) · ✅ phần Máy 4 dùng chung CP đồng ý 2026-11-28 (K78) | Dùng thẳng; CP để CA của PP trong truststore riêng cho Kafka, Eureka; PP báo trước khi đổi CA hoặc chứng chỉ broker |
+| V6 → V12 (phân bổ 1-instance service có circuit breaker ở Gateway, Edge Proxy, Cloud NAT, Compose, GHCR, chỉ giữ backup ngoài GCP khi mất Máy 6, k3s) | ✅ Team PP 2026-11-28 (PQ-63) | Dùng thẳng; phần trên Máy 4 dùng chung CP đồng ý 2026-11-28 (K76, K77, K80) |
+
+| Design / việc | Đọc | Phải làm |
+|---|---|---|
+| D14 | Walkthrough §2 | Luồng failover dùng đúng instance theo máy |
+| D17 | Walkthrough §2, §5, §6; Rationale 11 §4, §5 | Ví dụ scalability, resilience, security; nêu RPO 24 giờ và Máy 6, Máy 4 là điểm lỗi đơn |
+| S2-10 | C4 note §2 | Web Server nginx ở Máy 3 thuộc D15, không vẽ trong frontend container |
+| PLAN-M2-01 GĐ1 → GĐ3 | HO-M1-11 §5 | Giá Cloud NAT, phí Cloud Monitoring và Logging, bucket backup; đo RAM, CPU kèm TLS; điền biến V3 |
+| D08 / S2-09 (backend container v2) | Rationale 11 V5 | Nhãn kênh trên D08 đang là `[HTTP]` (Gateway → service, service → Discovery) và `[Kafka, SASL]`; theo V5 đổi thành HTTPS và `SASL_SSL` khi lên v2 (Minh, chờ xác nhận) |
+
+**#8b đã xong (2026-11-28):** PQ-63 đã chuyển sang Đã chốt, Rationale 11 `approved`, sơ đồ bỏ nhãn chờ duyệt (sửa spec, sinh lại); §1, dòng #8, #8b, HO-M1-11 và status-tracking đã cập nhật.
 
 Xong một dòng: cập nhật sổ PQ và status-tracking trước, rồi đổi trạng thái ở bảng §6.3. Dòng mới thêm vào đúng vị trí phụ thuộc; chèn giữa thì dùng hậu tố `b`, `c` để không đổi số các dòng khác.
 
@@ -458,6 +493,8 @@ Xong một dòng: cập nhật sổ PQ và status-tracking trước, rồi đổ
 - [[design-rationales/architecture-design-rationales/07-edge-security-resilience-rationale|Edge, Security & Resilience Rationale (D07)]]
 - [[design-rationales/frontend-design-rationales/02-frontend-architecture-rationale|Frontend Architecture Rationale (D09)]]
 - [[design-rationales/frontend-design-rationales/03-booking-and-headless-components-rationale|Booking & Headless Components Rationale (D12, D13)]]
+- [[design-rationales/architecture-design-rationales/11-deployment-view-rationale|Deployment View Rationale (D15)]]
+- [[technical-documents/c4/08-deployment-provider-portal|C4 Deployment - Provider Portal (D15)]]
 - [[communications-chanel/00-index|Communications Channel]]
 - [[assignment-requirements/clarifications/00-index|Clarifications]]
 - [[assignment-requirements/forum-qna/00-index|Forum Q&A]]

@@ -8,7 +8,7 @@ created: 2026-11-25
 # 🤝 Bàn giao D09 cho review và design kế tiếp
 
 > [!abstract] Tóm tắt
-> D09 có walkthrough, rationale FE 02 và frontend container diagram v1. Nơi giữ token theo D07 E2 đã chốt; F1 → F10 chờ review (PQ-58).
+> D09 có walkthrough, rationale FE 02 và frontend container diagram v1. Nơi giữ token theo D07 E2 đã chốt; F1 → F10 team duyệt 2026-11-28 (PQ-58), F1 vẽ theo quy ước tuần 3.
 
 **Điều hướng:** ⬆ [[sandbox/handoffs/handoffs-milestone-1/ho-m1-06-s1-29-edge-frontend-design/00-index|HO-M1-06]] · ← Prev [[sandbox/handoffs/handoffs-milestone-1/ho-m1-06-s1-29-edge-frontend-design/01-d07-edge-security-resilience-handoff|D07 Handoff]]
 

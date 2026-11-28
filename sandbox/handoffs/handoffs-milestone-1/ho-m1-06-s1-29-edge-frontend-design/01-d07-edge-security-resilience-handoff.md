@@ -8,7 +8,7 @@ created: 2026-11-25
 # 🤝 Bàn giao D07 cho review và design kế tiếp
 
 > [!abstract] Tóm tắt
-> D07 có walkthrough, rationale 07 và SDD Edge. E1, E2 đã chốt; E3 → E13 chờ review (PQ-61). Phần cần CP: quota Kafka (PQ-53) và mã lỗi PP-API-01 (PQ-57).
+> D07 có walkthrough, rationale 07 và SDD Edge. E1, E2 đã chốt; E3 → E13 team duyệt 2026-11-28 (PQ-61, §5). Phần cần CP: CP đồng ý quota Kafka (K75) và mã lỗi PP-API-01 (K74) ngày 2026-11-28; contract sửa ở PR #3, PP review trước 01/12.
 
 **Điều hướng:** ⬆ [[sandbox/handoffs/handoffs-milestone-1/ho-m1-06-s1-29-edge-frontend-design/00-index|HO-M1-06]] · [[AGENTS|Quy trình tuyến tính]]
 
@@ -48,6 +48,17 @@ created: 2026-11-25
 | Số PostgreSQL, Redis, instance | Không đổi so với D03, D05 |
 | Đo timeout, quota, failover | **Chưa đo**, thuộc GĐ2 và drill T01 → T04, T07 |
 | Prompt Bách xem trước (DoD #78) | [CẦN ĐIỀN] |
+
+## 5. Kết quả review (2026-11-28, PQ-61)
+
+| Điểm | Kết quả |
+|---|---|
+| E3, E6 → E10, E12, E13, con số mặc định, index `refresh_token (revoked_at)` | ✅ Theo đề xuất (Bách, Minh giao Tran Dinh Hai chốt; con số đo ở GĐ2; index đưa vào ERD v03 qua PQ-54) |
+| E4 | ✅ Giữ đề xuất. Bách, Minh đề nghị chỉ xóa token ở client; Tran Dinh Hai giữ E4 vì PP-LOGIN-M03, M04 (Medium) bắt thu hồi JWE bằng một Redis riêng khi logout. Frontend vẫn bỏ token khỏi bộ nhớ khi logout (E2) |
+| E5 | ✅ Theo đề xuất: xoay vòng refresh token và phát hiện dùng lại, đúng thực hành tốt của OAuth 2.0 Security BCP (RFC 9700). Cấu hình ở SDD Edge §6 |
+| E11 | ✅ CP đồng ý 2026-11-28 (K75) |
+
+Việc còn lại cho người khác: Minh bỏ nhãn "đề xuất D07 (PQ-61)" ở D08, D10, D11, D14 khi cập nhật lần tới (AGENTS §6.6).
 
 ## 🔗 Liên kết kiến thức
 - [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d07-edge-security-resilience/01-edge-security-resilience-walkthrough|D07 Walkthrough]]
