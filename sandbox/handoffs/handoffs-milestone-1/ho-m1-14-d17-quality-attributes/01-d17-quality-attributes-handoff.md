@@ -98,9 +98,9 @@ Câu trích nguyên văn từ file nguồn. Reviewer kiểm nhận định khôn
 
 | Việc | Trạng thái |
 |---|---|
-| Bách review D17 (DoD D3) | ⚪ Chưa |
+| Bách review D17 (DoD D3) | ⏳ Đã yêu cầu review ở [PR #101](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/pull/101) ngày 2026-11-29 |
 | DoD #77 "kiểm prompt với Bách trước khi làm" | ⚪ **Chưa thực hiện**; làm theo quyết định của Tran Nhat Minh ngày 2026-11-29 |
-| Commit, PR, link vào issue #77 | ⚪ Chưa |
+| Commit, PR, link vào issue #77 | ✅ [PR #101](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/pull/101) (base `feature/minh/d11-d14`, nhắc #77); đổi base sang `main` sau khi PR #92 merge |
 | Bổ sung ví dụ D16 | ⚪ Chờ D16 |
 | Câu hỏi mở mới | Không phát sinh câu mới; các phụ thuộc đã có mã trong sổ PQ |
 
