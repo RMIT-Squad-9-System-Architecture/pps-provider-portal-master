@@ -8,7 +8,7 @@ created: 2026-11-24
 # 🗃️ Đã chốt - lịch sử
 
 > [!abstract] Tóm tắt
-> Lịch sử lưu 76 mục đã chốt tính đến 2026-11-28, kèm nguồn. Cột "Mã gốc" dùng để tra từ tài liệu cũ. D06 ghi sáu quyết định phỏng vấn Q0–Q5 tại đây. Các đề xuất cần quyết định của team hoặc partner tiếp tục theo dõi trong sổ mở.
+> Lịch sử lưu 78 mục đã chốt tính đến 2026-11-28, kèm nguồn. Cột "Mã gốc" dùng để tra từ tài liệu cũ. D06 ghi sáu quyết định phỏng vấn Q0–Q5 tại đây. Các đề xuất cần quyết định của team hoặc partner tiếp tục theo dõi trong sổ mở.
 
 **Điều hướng:** ⬆ [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/00-index|Pending Questions]] · ← Prev [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/03-cp-team|Team CP]] · Next → [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/05-d04-decision-analysis|Phân tích D04]]
 
@@ -92,6 +92,8 @@ created: 2026-11-24
 | PQ-61 (trước là PQ-56) · D07 E3 → E13 | Duyệt đề xuất edge, security, resilience | **Theo đề xuất.** E4 giữ nguyên: Bách, Minh đề nghị chỉ xóa token ở client; Tran Dinh Hai giữ E4 vì PP-LOGIN-M03, M04 (Medium) bắt thu hồi JWE bằng một Redis riêng khi logout. Frontend vẫn bỏ token khỏi bộ nhớ khi logout (E2). E5 theo đề xuất: xoay vòng refresh token và phát hiện dùng lại, đúng thực hành tốt của OAuth 2.0 Security BCP (RFC 9700). Con số trong SDD Edge là mặc định, đo ở GĐ2. E11 (quota) vẫn ở PQ-53 | Bách, Minh trả lời 2026-11-27 (giao Hải tự quyết); Tran Dinh Hai chốt 2026-11-28 |
 | PQ-58 · D09 F1 → F10 | Duyệt kiến trúc frontend | **Theo đề xuất.** F1: mỗi nhóm module React là một container, theo quy ước tuần 3 | Bách, Minh trả lời 2026-11-27 (giao Hải tự quyết); Tran Dinh Hai chốt 2026-11-28 |
 | PQ-59 · D12 B1 → B7, D13 H1 → H7 | Duyệt Booking Components và Headless Components | **Theo đề xuất.** Chi tiết API của B7 đã chốt ở PQ-60 | Bách, Minh trả lời 2026-11-27 (giao Hải tự quyết); Tran Dinh Hai chốt 2026-11-28 |
+| PQ-57 · D07 | Thêm mã `503` cho PP-API-01? | **`LOCATIONS_UNAVAILABLE`, HTTP 503, `retryable = true`**, ở cả PP-API-01 và EXP-PP-01; dùng khi service giữ danh sách city không còn instance khỏe hoặc breaker mở | CP (Lam Dao Duc) K74, 2026-11-28; contract PR #3 commit `bdbe8b7` |
+| PQ-53 (phần quota) · D07 E11 | Chia quota Kafka khi PP có nhiều principal | **Mỗi service một principal; 5 MiB/s là trần tổng mọi topic của PP**, bảng chia 7 service ở SDD Edge §8; các principal của CP tổng 1 MiB/s, tính cả `cp.*`, `pms.*`. Phần semantics của PQ-53 vẫn mở | CP (Lam Dao Duc) K75, 2026-11-28; contract PR #3 commit `c8db3a7` |
 
 ## 🔗 Liên kết kiến thức
 - [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d06-messaging-integration/01-messaging-integration-walkthrough|D06 Messaging & Integration]]

@@ -7,7 +7,7 @@ created: 2026-11-25
 # 🛡️ Edge, Security & Resilience (D07) - Design Rationale
 
 > [!abstract] Tóm tắt
-> Ghi lý do của D07. **Đã chốt** (Tran Dinh Hai, 2026-11-25): E1 - Token Revocation Store lỗi thì từ chối, trả `503`; E2 - access JWE 15 phút trong bộ nhớ, refresh token 7 ngày trong cookie HttpOnly. **Team duyệt 2026-11-28** (PQ-61): E3 → E13 theo đề xuất (JWE có chữ ký, thu hồi theo phiên, refresh, rate limit, breaker theo instance, gửi lại, Eureka, readiness, quota, partner, khóa tài khoản); E11 vẫn chờ CP (PQ-53). Con số cấu hình chưa đo.
+> Ghi lý do của D07. **Đã chốt** (Tran Dinh Hai, 2026-11-25): E1 - Token Revocation Store lỗi thì từ chối, trả `503`; E2 - access JWE 15 phút trong bộ nhớ, refresh token 7 ngày trong cookie HttpOnly. **Team duyệt 2026-11-28** (PQ-61): E3 → E13 theo đề xuất (JWE có chữ ký, thu hồi theo phiên, refresh, rate limit, breaker theo instance, gửi lại, Eureka, readiness, quota, partner, khóa tài khoản). CP đồng ý quota E11 (K75) và mã `503` cho PP-API-01 (K74) ngày 2026-11-28. Con số cấu hình chưa đo.
 
 **Điều hướng:** [[design-rationales/00-index|Design Rationales]] · [[design-rationales/architecture-design-rationales/00-index|Architecture Rationale Index]] · ← Prev [[design-rationales/architecture-design-rationales/06-data-storage-strategy-rationale|Data Storage Strategy]]
 
@@ -47,7 +47,7 @@ Giải thích và sơ đồ: [[sandbox/planning/plan-milestone-1/plan-m1-02-syst
 | E8 | Gateway chỉ gửi lại thao tác ghi khi **chắc chắn chưa tới** | Không nhân đôi hiệu ứng | ✅ Team PP 2026-11-28 (PQ-61) |
 | E9 | Eureka credential theo tên ứng dụng; tắt self-preservation | Service bị chiếm không giả được service khác; cluster 10 instance | ✅ Team PP 2026-11-28 (PQ-61) |
 | E10 | Readiness không gồm DB; `503` do phụ thuộc không tính vào breaker | Một shard chết không kéo theo nước kia | ✅ Team PP 2026-11-28 (PQ-61) |
-| E11 | Chia 5 MiB/s cho 7 principal, tổng không vượt trần | Kafka tính quota riêng từng principal | 🤝 PQ-53 |
+| E11 | Chia 5 MiB/s cho 7 principal, tổng không vượt trần | Kafka tính quota riêng từng principal | ✅ CP K75 (2026-11-28) |
 | E12 | API partner: kiểm key ở Gateway, Gateway chứng minh mình với service bằng secret riêng | Service không tin header partner từ nguồn khác Gateway | ✅ Team PP 2026-11-28 (PQ-61) |
 | E13 | Khóa tài khoản **không** thu hồi phiên đang mở | Tránh biến PP-LOGIN-M02 thành công cụ đá người khác ra | ✅ Team PP 2026-11-28 (PQ-61) |
 
@@ -112,8 +112,8 @@ Giải thích và sơ đồ: [[sandbox/planning/plan-milestone-1/plan-m1-02-syst
 |---|---|
 | E1, E2 | ✅ Tran Dinh Hai 2026-11-25 |
 | E3 → E10, E12, E13 | ✅ Team PP 2026-11-28 (PQ-61): theo đề xuất; E4 giữ nguyên (PP-LOGIN-M03, M04). Con số là mặc định, đo ở GĐ2 |
-| E11 và quota chiều CP → PP | 🤝 Chờ CP (PQ-53) |
-| Mã `503` cho PP-API-01 | 🤝 Chờ CP (PQ-57) |
+| E11 và quota chiều CP → PP | ✅ CP đồng ý 2026-11-28 (K75): 5 MiB/s là trần tổng mọi topic của PP; các principal của CP tổng 1 MiB/s, tính cả `cp.*`, `pms.*` |
+| Mã `503` cho PP-API-01 | ✅ CP đồng ý 2026-11-28 (K74): `LOCATIONS_UNAVAILABLE` ở cả PP-API-01 và EXP-PP-01; contract PR #3 commit `bdbe8b7`, chờ merge |
 | Prompt được Bách xem trước (DoD #78) | [CẦN ĐIỀN] |
 
 ## 🔗 Liên kết kiến thức

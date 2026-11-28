@@ -22,7 +22,7 @@ aliases: [Provider Portal Deployment Diagram, C4 Deployment Provider Portal]
 ## Text Elements
 [Deployment Diagram] Provider Portal ^d5d3db17
 
-RoomScanner Squad 9 | Team 17 | 2026-11-26 | D15 draft v1 | Docker Compose on 10 GCP VMs (Milestone 2) | V1-V12 decided 2026-11-28 (shared Machine 4 parts wait for CP; V4: GCP monitoring, Rationale 09) ^e9a23cbc
+RoomScanner Squad 9 | Team 17 | 2026-11-26 | D15 draft v1 | Docker Compose on 10 GCP VMs (Milestone 2) | V1-V12 decided 2026-11-28 (shared Machine 4 parts agreed with CP; V4: GCP monitoring, Rationale 09) ^e9a23cbc
 
 Provider's computer
 [Deployment Node: web browser] ^caa8da28
@@ -41,7 +41,7 @@ Machine 5 - shared-pms
 
 Machine 4 - squad-infra
 [Deployment Node: e2-standard-2, Docker Compose]
-Also runs the CP gateway (Team 18), not drawn - PQ-110 ^0c51887d
+Also runs the CP gateway (Team 18), not drawn - CP K76 ^0c51887d
 
 Project B - Provider Portal (10.20.0.0/24)
 [Deployment Node: GCP project] ^360f52ea
@@ -89,14 +89,14 @@ Kafka Broker x 1 ^a2b0e1e4
 [Container: Kafka KRaft] ^cb2851bb
 
 Shared with CP; ACL, quota;
-SASL_SSL proposed (PQ-110) ^6298e931
+SASL_SSL, PP CA (CP K78) ^6298e931
 
 Edge Proxy x 1 ^8e6e5a6f
 
 [Container: nginx] ^179e10f1
 
 Public :443, splits by
-hostname (PQ-110) ^ed0b65eb
+hostname; api-cp by SNI ^ed0b65eb
 
 API Gateway x 1 ^607a9ae7
 
@@ -465,7 +465,7 @@ No crossing lines ^632c1872
       "type": "text",
       "x": 40,
       "y": 70,
-      "width": 1524.8825,
+      "width": 1556.2425,
       "height": 20.0,
       "angle": 0,
       "strokeColor": "#1a1a1a",
@@ -486,8 +486,8 @@ No crossing lines ^632c1872
       "updated": 1795700000000,
       "link": null,
       "locked": false,
-      "text": "RoomScanner Squad 9 | Team 17 | 2026-11-26 | D15 draft v1 | Docker Compose on 10 GCP VMs (Milestone 2) | V1-V12 decided 2026-11-28 (shared Machine 4 parts wait for CP; V4: GCP monitoring, Rationale 09)",
-      "originalText": "RoomScanner Squad 9 | Team 17 | 2026-11-26 | D15 draft v1 | Docker Compose on 10 GCP VMs (Milestone 2) | V1-V12 decided 2026-11-28 (shared Machine 4 parts wait for CP; V4: GCP monitoring, Rationale 09)",
+      "text": "RoomScanner Squad 9 | Team 17 | 2026-11-26 | D15 draft v1 | Docker Compose on 10 GCP VMs (Milestone 2) | V1-V12 decided 2026-11-28 (shared Machine 4 parts agreed with CP; V4: GCP monitoring, Rationale 09)",
+      "originalText": "RoomScanner Squad 9 | Team 17 | 2026-11-26 | D15 draft v1 | Docker Compose on 10 GCP VMs (Milestone 2) | V1-V12 decided 2026-11-28 (shared Machine 4 parts agreed with CP; V4: GCP monitoring, Rationale 09)",
       "fontSize": 16,
       "fontFamily": 2,
       "textAlign": "left",
@@ -872,7 +872,7 @@ No crossing lines ^632c1872
       "type": "text",
       "x": 1134,
       "y": 933.75,
-      "width": 386.503125,
+      "width": 386.51484375,
       "height": 56.25,
       "angle": 0,
       "strokeColor": "#1a1a1a",
@@ -893,8 +893,8 @@ No crossing lines ^632c1872
       "updated": 1795700000000,
       "link": null,
       "locked": false,
-      "text": "Machine 4 - squad-infra\n[Deployment Node: e2-standard-2, Docker Compose]\nAlso runs the CP gateway (Team 18), not drawn - PQ-110",
-      "originalText": "Machine 4 - squad-infra\n[Deployment Node: e2-standard-2, Docker Compose]\nAlso runs the CP gateway (Team 18), not drawn - PQ-110",
+      "text": "Machine 4 - squad-infra\n[Deployment Node: e2-standard-2, Docker Compose]\nAlso runs the CP gateway (Team 18), not drawn - CP K76",
+      "originalText": "Machine 4 - squad-infra\n[Deployment Node: e2-standard-2, Docker Compose]\nAlso runs the CP gateway (Team 18), not drawn - CP K76",
       "fontSize": 15,
       "fontFamily": 2,
       "textAlign": "left",
@@ -2043,9 +2043,9 @@ No crossing lines ^632c1872
     {
       "id": "6298e931",
       "type": "text",
-      "x": 1186.6103125,
+      "x": 1192.009375,
       "y": 717.75,
-      "width": 166.779375,
+      "width": 155.98125,
       "height": 30.0,
       "angle": 0,
       "strokeColor": "#111827",
@@ -2068,8 +2068,8 @@ No crossing lines ^632c1872
       "updated": 1795700000000,
       "link": null,
       "locked": false,
-      "text": "Shared with CP; ACL, quota;\nSASL_SSL proposed (PQ-110)",
-      "originalText": "Shared with CP; ACL, quota;\nSASL_SSL proposed (PQ-110)",
+      "text": "Shared with CP; ACL, quota;\nSASL_SSL, PP CA (CP K78)",
+      "originalText": "Shared with CP; ACL, quota;\nSASL_SSL, PP CA (CP K78)",
       "fontSize": 12,
       "fontFamily": 2,
       "textAlign": "center",
@@ -2201,9 +2201,9 @@ No crossing lines ^632c1872
     {
       "id": "ed0b65eb",
       "type": "text",
-      "x": 1505.1,
+      "x": 1494.06,
       "y": 717.75,
-      "width": 109.8,
+      "width": 131.88,
       "height": 30.0,
       "angle": 0,
       "strokeColor": "#111827",
@@ -2226,8 +2226,8 @@ No crossing lines ^632c1872
       "updated": 1795700000000,
       "link": null,
       "locked": false,
-      "text": "Public :443, splits by\nhostname (PQ-110)",
-      "originalText": "Public :443, splits by\nhostname (PQ-110)",
+      "text": "Public :443, splits by\nhostname; api-cp by SNI",
+      "originalText": "Public :443, splits by\nhostname; api-cp by SNI",
       "fontSize": 12,
       "fontFamily": 2,
       "textAlign": "center",

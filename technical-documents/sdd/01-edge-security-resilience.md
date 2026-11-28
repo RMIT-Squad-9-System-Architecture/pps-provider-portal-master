@@ -7,7 +7,7 @@ created: 2026-11-25
 # 🛡️ SDD - Edge, Security & Resilience
 
 > [!abstract] Tóm tắt
-> Bảng tra cấu hình của D07: route, filter, rate limit, token, Redis ACL, quota Kafka, breaker, mã lỗi. Thiết kế team duyệt 2026-11-28 (PQ-61). Dòng có ✅ là giá trị đã chốt; mọi số khác là **mặc định chưa đo**, đo ở GĐ2. Quota chờ CP (PQ-53), mã `503` của PP-API-01 chờ CP (PQ-57). Lý do nằm ở [[design-rationales/architecture-design-rationales/07-edge-security-resilience-rationale|Rationale 07]].
+> Bảng tra cấu hình của D07: route, filter, rate limit, token, Redis ACL, quota Kafka, breaker, mã lỗi. Thiết kế team duyệt 2026-11-28 (PQ-61). Dòng có ✅ là giá trị đã chốt; mọi số khác là **mặc định chưa đo**, đo ở GĐ2. CP đồng ý quota (K75) và mã `503` của PP-API-01 (K74) ngày 2026-11-28; contract sửa ở PR #3, chờ merge. Lý do nằm ở [[design-rationales/architecture-design-rationales/07-edge-security-resilience-rationale|Rationale 07]].
 
 **Điều hướng:** [[technical-documents/sdd/00-index|🏠 SDD]] · [[technical-documents/devops/00-index|DevOps registry]] · [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d07-edge-security-resilience/01-edge-security-resilience-walkthrough|D07 Walkthrough]]
 
@@ -132,7 +132,7 @@ Phiên local có `"idp": "LOCAL"` và không có `idp_sub`. `sid` = `refresh_tok
 | Booking Routing Cache | `pp-booking` | `booking:*`, `room:*` |
 | Elasticsearch | `pp-search` | HTTPS, chỉ index `pp-rooms-*` |
 
-User `default` của mọi Redis bị tắt. TLS cho Redis, Eureka, Elasticsearch dùng CA nội bộ; D15 V5 (Tran Dinh Hai chốt 2026-11-26) mở rộng TLS cho mọi kết nối giữa các VM của PP; Kafka `SASL_SSL` 9093 và TLS cho Eureka chung trên Máy 4 là PP đề xuất, chờ CP (PQ-110) ([[design-rationales/architecture-design-rationales/11-deployment-view-rationale|Rationale 11]]).
+User `default` của mọi Redis bị tắt. TLS cho Redis, Eureka, Elasticsearch dùng CA nội bộ; D15 V5 (Tran Dinh Hai chốt 2026-11-26) mở rộng TLS cho mọi kết nối giữa các VM của PP; Kafka `SASL_SSL` 9093 và TLS cho Eureka chung trên Máy 4 CP đồng ý 2026-11-28 (K78), CP để CA của PP trong truststore riêng ([[design-rationales/architecture-design-rationales/11-deployment-view-rationale|Rationale 11]]).
 
 | Key | TTL | Ghi bởi |
 |---|---|---|
@@ -144,13 +144,13 @@ Token Revocation Store bật AOF `appendfsync always` (lưu lượng ghi thấp)
 
 ## 8. Kafka
 
-ACL theo [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d06-messaging-integration/01-messaging-integration-walkthrough#8. ACL và phân vùng tin cậy|D06 §8]]. Quota `producer_byte_rate` đề xuất (🤝 PQ-53), đơn vị KiB/s:
+ACL theo [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d06-messaging-integration/01-messaging-integration-walkthrough#8. ACL và phân vùng tin cậy|D06 §8]]. Quota `producer_byte_rate` (✅ CP K75, 2026-11-28): 5 MiB/s là trần tổng mọi topic của PP; bảng chia dưới đây là của PP, đổi bảng không phải sửa contract miễn tổng không vượt 5 MiB/s. Đơn vị KiB/s:
 
 | `pp-search` | `pp-booking` | `pp-catalogue` | `pp-rating` | `pp-pms` | `pp-account` | `pp-event` | Tổng |
 |---|---|---|---|---|---|---|---|
 | 3072 | 1024 | 256 | 256 | 256 | 128 | 128 | 5120 |
 
-Chiều CP → PP: đề xuất CP đặt quota 1 MiB/s cho lưu lượng `rs.*` của CP. Quota theo principal tính cả topic `cp.*`, nên chỉ làm được khi CP tách principal cho `rs.*` hoặc chấp nhận tính gộp.
+Chiều CP → PP (✅ K75): CP cũng tách mỗi service một principal; các principal của CP tổng tối đa 1 MiB/s, tính cả `cp.*` và `pms.*`. Search có 3 MiB/s, khoảng 1,25 lần mức 2,5 MB/s ước tính ở trần contract, nên gần trần response search có thể chậm; đo ở GĐ2 rồi mới cân lại bảng.
 
 ## 9. Mã lỗi
 
@@ -173,11 +173,12 @@ Thân lỗi theo contract `00-conventions` §6.
 | 503 | `LOGOUT_PENDING` | Đăng xuất chưa ghi được thu hồi | Xóa token trong bộ nhớ, báo chưa hoàn tất |
 | 503 | `SSO_PROVIDER_UNAVAILABLE` | Google lỗi | Gợi ý thử lại |
 | 503 | `BOOKING_UNAVAILABLE` | Không còn Booking (mã của contract) | Thử lại sau |
+| 503 | `LOCATIONS_UNAVAILABLE` | PP-API-01, EXP-PP-01: service giữ danh sách city không còn instance khỏe hoặc breaker mở (mã của contract, ✅ K74) | CP dùng bản cache 24 giờ |
 | 503 | `SERVICE_UNAVAILABLE` | Service khác không còn instance | Chỉ vô hiệu phần đó |
 | 503 | `DATA_SHARD_UNAVAILABLE` | Một shard lỗi | Nêu rõ phần bị ảnh hưởng |
 | 504 | `OUTCOME_UNKNOWN` | Thao tác ghi hết thời gian chờ | Đọc lại trạng thái, không tự gửi lại |
 
-Route partner chỉ dùng mã có trong contract: `GET` hết thời gian chờ trả `503` với `retryable = true`. PP-API-01 chưa có mã `503` riêng trong contract (PQ-57).
+Route partner chỉ dùng mã có trong contract: `GET` hết thời gian chờ trả `503` với `retryable = true`. PP-API-01 và EXP-PP-01 trả `LOCATIONS_UNAVAILABLE` (503, `retryable = true`), CP đồng ý 2026-11-28 (K74, contract PR #3 commit `bdbe8b7`).
 
 ## 10. Breaker, health check, Discovery
 

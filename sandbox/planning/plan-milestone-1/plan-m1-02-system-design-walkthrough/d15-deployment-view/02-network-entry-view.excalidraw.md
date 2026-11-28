@@ -63,9 +63,9 @@ Open ports on Machine 4 ^25184f75
 
 443   Edge Proxy (nginx) - internet: app users and CP
 8761  Discovery x 2 (HTTPS + credential) - Machines 1, 2
-9093  Kafka (SASL_SSL, PP proposal) - Machines 1, 2, 5, CP
+9093  Kafka (SASL_SSL, PP CA) - Machines 1, 2, 5, CP
 Gateway reaches Machines 1, 2, 6 through peering B-C
-CP gateway also runs here, own users (PQ-110) ^db8e82de
+CP gateway here; api-cp by SNI (CP K76, K77) ^db8e82de
 
 Machine 5 - shared-pms [e2-medium] ^7bfca105
 
@@ -182,7 +182,7 @@ Internet reaches :80/:443 on Machine 3, :443 on Machine 4 ^1beb2ca1
 
 SSH only through IAP (35.235.240.0/20) ^598d50e9
 
-TLS on every PP link; shared Machine 4 TLS waits for CP ^acb8af80
+TLS on every PP link; shared Machine 4 TLS agreed by CP ^acb8af80
 
 ## Drawing
 ```json
@@ -1160,9 +1160,9 @@ TLS on every PP link; shared Machine 4 TLS waits for CP ^acb8af80
     {
       "id": "db8e82de",
       "type": "text",
-      "x": 886.9421875,
+      "x": 900.38,
       "y": 799.5,
-      "width": 386.115625,
+      "width": 359.24,
       "height": 87.5,
       "angle": 0,
       "strokeColor": "#111827",
@@ -1185,8 +1185,8 @@ TLS on every PP link; shared Machine 4 TLS waits for CP ^acb8af80
       "updated": 1795700000000,
       "link": null,
       "locked": false,
-      "text": "443   Edge Proxy (nginx) - internet: app users and CP\n8761  Discovery x 2 (HTTPS + credential) - Machines 1, 2\n9093  Kafka (SASL_SSL, PP proposal) - Machines 1, 2, 5, CP\nGateway reaches Machines 1, 2, 6 through peering B-C\nCP gateway also runs here, own users (PQ-110)",
-      "originalText": "443   Edge Proxy (nginx) - internet: app users and CP\n8761  Discovery x 2 (HTTPS + credential) - Machines 1, 2\n9093  Kafka (SASL_SSL, PP proposal) - Machines 1, 2, 5, CP\nGateway reaches Machines 1, 2, 6 through peering B-C\nCP gateway also runs here, own users (PQ-110)",
+      "text": "443   Edge Proxy (nginx) - internet: app users and CP\n8761  Discovery x 2 (HTTPS + credential) - Machines 1, 2\n9093  Kafka (SASL_SSL, PP CA) - Machines 1, 2, 5, CP\nGateway reaches Machines 1, 2, 6 through peering B-C\nCP gateway here; api-cp by SNI (CP K76, K77)",
+      "originalText": "443   Edge Proxy (nginx) - internet: app users and CP\n8761  Discovery x 2 (HTTPS + credential) - Machines 1, 2\n9093  Kafka (SASL_SSL, PP CA) - Machines 1, 2, 5, CP\nGateway reaches Machines 1, 2, 6 through peering B-C\nCP gateway here; api-cp by SNI (CP K76, K77)",
       "fontSize": 14,
       "fontFamily": 2,
       "textAlign": "center",
@@ -4509,7 +4509,7 @@ TLS on every PP link; shared Machine 4 TLS waits for CP ^acb8af80
       "type": "text",
       "x": 2780,
       "y": 1600,
-      "width": 334.221875,
+      "width": 343.841875,
       "height": 16.25,
       "angle": 0,
       "strokeColor": "#1a1a1a",
@@ -4530,8 +4530,8 @@ TLS on every PP link; shared Machine 4 TLS waits for CP ^acb8af80
       "updated": 1795700000000,
       "link": null,
       "locked": false,
-      "text": "TLS on every PP link; shared Machine 4 TLS waits for CP",
-      "originalText": "TLS on every PP link; shared Machine 4 TLS waits for CP",
+      "text": "TLS on every PP link; shared Machine 4 TLS agreed by CP",
+      "originalText": "TLS on every PP link; shared Machine 4 TLS agreed by CP",
       "fontSize": 13,
       "fontFamily": 2,
       "textAlign": "left",
