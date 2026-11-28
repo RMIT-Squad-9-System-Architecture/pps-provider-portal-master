@@ -58,35 +58,7 @@ PMS là **một modular monolith với một PostgreSQL**, chạy trên **Máy 5
 
 Ngoài module, mỗi CP làm connector (search, booking, rating), mỗi PP làm phần publish và nhận booking (PMS Integration Service, D11), mỗi squad làm mock của squad kia (§11).
 
-```mermaid
-flowchart LR
-    subgraph S9["Squad 9 (VN, TH)"]
-        CP9["Customer Portal<br/>Team 18"]
-        PP9["Provider Portal<br/>Team 17"]
-        K9[("Kafka Máy 4<br/>Squad 9")]
-    end
-    subgraph M5["Máy 5 - Squad 9 host"]
-        PMS["PMS<br/>Publication · Search ·<br/>Booking Relay · Rating"]
-        DB[("PMS PostgreSQL")]
-    end
-    subgraph S10["Squad 10 (KR, JP)"]
-        CP10["Customer Portal"]
-        PP10["Provider Portal"]
-        K10[("Kafka Máy 4<br/>Squad 10")]
-    end
-    CP9 --- K9
-    PP9 --- K9
-    K9 --- PMS
-    PMS --- DB
-    PMS --- K10
-    CP10 --- K10
-    PP10 --- K10
-    style PMS fill:#7D3C98,stroke:#4A235A,color:#ffffff
-    style DB fill:#ffffff,stroke:#4A235A,color:#1a1a1a
-    style S9 fill:#ffffff,stroke:#1F618D,color:#1a1a1a
-    style S10 fill:#ffffff,stroke:#e67e22,color:#1a1a1a
-    style M5 fill:#ffffff,stroke:#7D3C98,color:#1a1a1a
-```
+![[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d18-pms-shared-design/03-pms-landscape-view.excalidraw]]
 
 Mỗi portal chỉ nối broker của squad mình. PMS là client của cả hai broker và chở message qua lại (PM4). Vì vậy độ phức tạp nằm trong PMS, còn 4 team chỉ phải nối một broker.
 
@@ -129,24 +101,7 @@ PP-to-PMS là request của PP nên PP chờ 10 s, gửi lại sau 2, 4, 8 s the
 
 Ví dụ: khách của CP Squad 10 đặt phòng của một provider PP Squad 9.
 
-```mermaid
-sequenceDiagram
-    participant C as CP Squad 10
-    participant R as PMS Booking Relay
-    participant P as PP Squad 9 (chủ phòng)
-    C->>R: pms.booking.quote
-    R->>P: pms.reservation.quote
-    P-->>R: Quote (giá PP, không giảm Premium)
-    R-->>C: Quote
-    Note over C: Khách trả tiền trên CP Squad 10
-    C->>R: pms.booking.create (orderId, đã thu tiền)
-    R->>P: pms.reservation.create (pmsBookingId, deadlineAt)
-    P-->>R: PartnerBooking PENDING_APPROVAL
-    R-->>C: kết quả
-    Note over P: Lễ tân duyệt hoặc hủy
-    P->>R: pms.reservation.outcome
-    R->>C: pms.booking.outcome
-```
+![[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d18-pms-shared-design/04-partner-booking-view.excalidraw]]
 
 | Bước | Ở PP chủ phòng | Nguồn |
 |---|---|---|
