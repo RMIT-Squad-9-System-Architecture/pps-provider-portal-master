@@ -246,11 +246,11 @@ for b in $refs; do git ls-tree -r --name-only $b design-rationales sandbox/hando
 
 ### 6.3. Hàng đợi tới hạn M1 (cập nhật 2026-11-28)
 
-**Việc kế tiếp của từng người** không ghi ở đây (§6.0 quy tắc 4). Tran Nhat Minh: [[sandbox/handoffs/handoffs-milestone-1/ho-m1-12-d11-d14-follow-up/00-index|HO-M1-12]]. Tran Dinh Hai: [[sandbox/handoffs/handoffs-milestone-1/ho-m1-11-d15-deployment-view/01-d15-deployment-view-handoff#8. Việc kế tiếp của Tran Dinh Hai|HO-M1-11 §8]]. Người chưa có handoff chứa hàng đợi thì lọc cột "Ai" ở bảng dưới và xem issue trên board.
+**Việc kế tiếp của từng người** không ghi ở đây (§6.0 quy tắc 4). Tran Nhat Minh: [[sandbox/handoffs/handoffs-milestone-1/ho-m1-13-d11-d14-follow-up/00-index|HO-M1-13]]. Tran Dinh Hai: [[sandbox/handoffs/handoffs-milestone-1/ho-m1-11-d15-deployment-view/01-d15-deployment-view-handoff#8. Việc kế tiếp của Tran Dinh Hai|HO-M1-11 §8]]. Người chưa có handoff chứa hàng đợi thì lọc cột "Ai" ở bảng dưới và xem issue trên board.
 
 Hạn lấy từ [[meeting-minutes/sprint-1-22-11-2026/02-2026-11-24-daily-stand-up|Stand-up 24/11]] và PLAN-M1-01; phụ thuộc chi tiết ở [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/02-dependency-matrix|Dependency Matrix]].
 
-**Việc nối tiếp của S1-27** ghi ở [[sandbox/handoffs/handoffs-milestone-1/ho-m1-12-d11-d14-follow-up/00-index|HO-M1-12]]. Bảng dưới giữ toàn bộ việc tới hạn M1 và phụ thuộc của chúng. Dùng HO-M1-10 cho #11 (D18), #12 (D17) và #5f (S2-08) theo điều kiện từng dòng.
+**Việc nối tiếp của S1-27** ghi ở [[sandbox/handoffs/handoffs-milestone-1/ho-m1-13-d11-d14-follow-up/00-index|HO-M1-13]]. Bảng dưới giữ toàn bộ việc tới hạn M1 và phụ thuộc của chúng. Dùng HO-M1-10 cho #11 (D18), #12 (D17) và #5f (S2-08) theo điều kiện từng dòng.
 
 | # | Việc | Ai | Hạn | Cần trước | Trạng thái |
 |---|---|---|---|---|---|

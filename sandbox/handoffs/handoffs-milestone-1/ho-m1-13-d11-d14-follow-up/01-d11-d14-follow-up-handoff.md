@@ -1,16 +1,16 @@
 ---
-id: HO-M1-12
+id: HO-M1-13
 design: [D11, D14]
 tags: [handoff, milestone-1, c4, pps]
-aliases: [HO-M1-12 Follow-up, PR 92 Follow-up]
+aliases: [HO-M1-13 Follow-up, PR 92 Follow-up]
 updated: 2026-11-29
 ---
-# HO-M1-12 - Việc nối tiếp sau D11 và D14
+# HO-M1-13 - Việc nối tiếp sau D11 và D14
 
 > [!abstract] Tóm tắt
 > Làm bảng §3 trước vì có hạn 00:00 ngày 29/11, rồi §4 để đưa PR #92 vào `main`. Bước đang bị chặn thì giữ nguyên và làm bước kế tiếp đủ đầu vào. Xong một bước thì đổi cột Trạng thái cùng đợt. Quy tắc chung ở AGENTS §6.0, §6.1.
 
-**Điều hướng:** ⬆ [[sandbox/handoffs/handoffs-milestone-1/ho-m1-12-d11-d14-follow-up/00-index|HO-M1-12]] · [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/00-index|PLAN-M1-02]] · [[sandbox/status-tracking|Status Tracking]]
+**Điều hướng:** ⬆ [[sandbox/handoffs/handoffs-milestone-1/ho-m1-13-d11-d14-follow-up/00-index|HO-M1-13]] · [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/00-index|PLAN-M1-02]] · [[sandbox/status-tracking|Status Tracking]]
 
 ## 1. Mốc và PR đang chờ
 
@@ -31,7 +31,7 @@ Cập nhật 2026-11-29. Team Meeting 2026-11-28 ([issue #98](https://github.com
 | AGENTS chứa danh sách việc cá nhân | Chuyển hai bảng sang handoff này; AGENTS giữ quy tắc kiểm mã | ✅ |
 | Rủi ro: S5, S6 dựa trên contract PMS chưa chốt (PQ-42, PQ-55) | Gợi ý của Bách: nếu cần thì bàn giao cho CP (Lam) kiểm. Gắn với AGENTS §6.3 #6 | ⚪ Chưa quyết |
 | Rủi ro: S3, S4 rà lại sau khi PR #89 vào `main` | PR #89 đóng PQ-61; ngưỡng ở PQ-62 vẫn mở | ✅ Nhãn đã rà ở B4; PQ-62 vẫn mở |
-| Phát hiện ngày 2026-11-29: nhánh `feature/hai/d18-S1-31` (chưa mở PR) cũng dùng mã `HO-M1-12`, commit `6b19d10` lên `origin` trước handoff này | Theo AGENTS §6.0 quy tắc 1, một bên phải đổi sang mã kế tiếp (`HO-M1-13`). Chốt với Hải trước khi merge nhánh thứ hai | ⚪ Chưa chốt |
+| Trùng mã: nhánh `feature/hai/d18-S1-31` (D18) dùng `HO-M1-12`, commit `6b19d10` lên `origin` trước handoff này | Handoff này đổi từ `HO-M1-12` sang `HO-M1-13` theo AGENTS §6.0 quy tắc 1; D18 giữ `HO-M1-12`, không sửa nhánh của Hải | ✅ 2026-11-29 |
 
 ## 3. Việc có hạn, không phải chờ PR #89
 
