@@ -15,7 +15,7 @@ aliases: [D15 Machine 6 View]
 ## 🔗 Liên kết kiến thức
 
 - [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d15-deployment-view/01-deployment-view-walkthrough|D15 Walkthrough]]
-- [[design-rationales/architecture-design-rationales/09-deployment-view-rationale|Rationale 09]]
+- [[design-rationales/architecture-design-rationales/11-deployment-view-rationale|Rationale 11]]
 
 %%
 # Excalidraw Data
@@ -46,7 +46,7 @@ Account 2, Booking 2, Search 2,
 Event Notification, PMS Integration ^43da9bc4
 
 Machine 6 - pp-data [e2-standard-2, 2 vCPU, 8 GB, Docker Compose, no standby]
-Estimates (D05 3.1, 3.2, PQ-62): RAM ~6.6 GB + ~0.35 GB agents = ~6.9-7.1 / 8 GB, above the 6.8 GB yellow line ^ef172c36
+Estimates (D05 3.1, 3.2, PQ-62): RAM ~6.6 / 8 GB, below the 6.8 GB yellow line; no monitoring agent (V4) ^ef172c36
 
 Account stores - cpus 1.0, cpu_shares 1024 ^2c6eb89c
 
@@ -142,25 +142,13 @@ pms_integration ^69f27b07
 
 [PostgreSQL :5425] ^ab66b4ac
 
-Operations containers ^ba213817
+Operations job ^ba213817
 
 Backup job ^2d6be535
 
 [cron + pg_dump] ^a14133dd
 
 Nightly, one database at a time, outside demo hours ^efb1dcab
-
-Grafana Alloy agent ^07820a21
-
-[OpenTelemetry, limit ~200 MB] ^3b5c041e
-
-Metrics, logs and traces to Grafana Cloud ^d2c5be35
-
-Google Ops Agent ^f93b0c2a
-
-[Cloud Monitoring, limit ~150 MB] ^95a6c800
-
-CPU, RAM and disk of the VM ^7268ecb3
 
 Container settings ^38e5aadf
 
@@ -181,16 +169,6 @@ Cloudflare R2: pp-db-backups ^b6ad1b13
 
 Bucket lock and lifecycle: 8 days ^ef642ada
 
-Grafana Cloud ^6ce7b98c
-
-[external, managed, free tier] ^f9d49e6f
-
-Google Cloud Monitoring ^4f54f382
-
-[GCP service] ^ed411604
-
-Alerts at the D05 9.5 thresholds ^6f0c6470
-
 Reads revoked:*
 only [6381 TLS] ^0e7efd74
 
@@ -201,10 +179,6 @@ JDBC, RESP,
 HTTPS [TLS] ^6d58e360
 
 Nightly pg_dump [S3 API, via Cloud NAT] ^916a48fb
-
-OTLP [HTTPS, via Cloud NAT] ^3f9d5a30
-
-CPU, RAM, disk [Google API, via Cloud NAT] ^f293fd10
 
 Legend ^b215bb09
 
@@ -796,7 +770,7 @@ Elasticsearch 256 < Search, Catalogue 512 < Booking, Account 1024 ^cbf7dbda
       "type": "text",
       "x": 574,
       "y": 1092.5,
-      "width": 765.45,
+      "width": 708.45,
       "height": 37.5,
       "angle": 0,
       "strokeColor": "#1a1a1a",
@@ -817,8 +791,8 @@ Elasticsearch 256 < Search, Catalogue 512 < Booking, Account 1024 ^cbf7dbda
       "updated": 1795700000000,
       "link": null,
       "locked": false,
-      "text": "Machine 6 - pp-data [e2-standard-2, 2 vCPU, 8 GB, Docker Compose, no standby]\nEstimates (D05 3.1, 3.2, PQ-62): RAM ~6.6 GB + ~0.35 GB agents = ~6.9-7.1 / 8 GB, above the 6.8 GB yellow line",
-      "originalText": "Machine 6 - pp-data [e2-standard-2, 2 vCPU, 8 GB, Docker Compose, no standby]\nEstimates (D05 3.1, 3.2, PQ-62): RAM ~6.6 GB + ~0.35 GB agents = ~6.9-7.1 / 8 GB, above the 6.8 GB yellow line",
+      "text": "Machine 6 - pp-data [e2-standard-2, 2 vCPU, 8 GB, Docker Compose, no standby]\nEstimates (D05 3.1, 3.2, PQ-62): RAM ~6.6 / 8 GB, below the 6.8 GB yellow line; no monitoring agent (V4)",
+      "originalText": "Machine 6 - pp-data [e2-standard-2, 2 vCPU, 8 GB, Docker Compose, no standby]\nEstimates (D05 3.1, 3.2, PQ-62): RAM ~6.6 / 8 GB, below the 6.8 GB yellow line; no monitoring agent (V4)",
       "fontSize": 15,
       "fontFamily": 2,
       "textAlign": "left",
@@ -6233,7 +6207,7 @@ Elasticsearch 256 < Search, Catalogue 512 < Booking, Account 1024 ^cbf7dbda
       "x": 1350,
       "y": 690,
       "width": 710,
-      "height": 330,
+      "height": 140,
       "angle": 0,
       "strokeColor": "#444444",
       "backgroundColor": "transparent",
@@ -6261,7 +6235,7 @@ Elasticsearch 256 < Search, Catalogue 512 < Booking, Account 1024 ^cbf7dbda
       "type": "text",
       "x": 1364,
       "y": 700,
-      "width": 137.48,
+      "width": 91.42,
       "height": 17.5,
       "angle": 0,
       "strokeColor": "#1a1a1a",
@@ -6282,8 +6256,8 @@ Elasticsearch 256 < Search, Catalogue 512 < Booking, Account 1024 ^cbf7dbda
       "updated": 1795700000000,
       "link": null,
       "locked": false,
-      "text": "Operations containers",
-      "originalText": "Operations containers",
+      "text": "Operations job",
+      "originalText": "Operations job",
       "fontSize": 14,
       "fontFamily": 2,
       "textAlign": "left",
@@ -6434,306 +6408,6 @@ Elasticsearch 256 < Search, Catalogue 512 < Booking, Account 1024 ^cbf7dbda
       "locked": false,
       "text": "Nightly, one database at a time, outside demo hours",
       "originalText": "Nightly, one database at a time, outside demo hours",
-      "fontSize": 12,
-      "fontFamily": 2,
-      "textAlign": "center",
-      "verticalAlign": "top",
-      "containerId": null,
-      "lineHeight": 1.25,
-      "autoResize": true
-    },
-    {
-      "id": "v2alloy",
-      "type": "rectangle",
-      "x": 1380,
-      "y": 830,
-      "width": 650,
-      "height": 80,
-      "angle": 0,
-      "strokeColor": "#2980B9",
-      "backgroundColor": "#D6EAF8",
-      "fillStyle": "solid",
-      "strokeWidth": 2,
-      "strokeStyle": "solid",
-      "roughness": 0,
-      "opacity": 100,
-      "groupIds": [
-        "v2g_alloy"
-      ],
-      "frameId": null,
-      "roundness": {
-        "type": 3
-      },
-      "seed": 2770315394,
-      "version": 1,
-      "versionNonce": 473604559,
-      "isDeleted": false,
-      "boundElements": [
-        {
-          "type": "arrow",
-          "id": "v2r_alloy"
-        }
-      ],
-      "updated": 1795700000000,
-      "link": null,
-      "locked": false
-    },
-    {
-      "id": "07820a21",
-      "type": "text",
-      "x": 1629.52796875,
-      "y": 839.75,
-      "width": 150.9440625,
-      "height": 21.25,
-      "angle": 0,
-      "strokeColor": "#111827",
-      "backgroundColor": "transparent",
-      "fillStyle": "solid",
-      "strokeWidth": 1,
-      "strokeStyle": "solid",
-      "roughness": 0,
-      "opacity": 100,
-      "groupIds": [
-        "v2g_alloy"
-      ],
-      "frameId": null,
-      "roundness": null,
-      "seed": 3890152861,
-      "version": 1,
-      "versionNonce": 1224118167,
-      "isDeleted": false,
-      "boundElements": [],
-      "updated": 1795700000000,
-      "link": null,
-      "locked": false,
-      "text": "Grafana Alloy agent",
-      "originalText": "Grafana Alloy agent",
-      "fontSize": 17,
-      "fontFamily": 2,
-      "textAlign": "center",
-      "verticalAlign": "top",
-      "containerId": null,
-      "lineHeight": 1.25,
-      "autoResize": true
-    },
-    {
-      "id": "3b5c041e",
-      "type": "text",
-      "x": 1613.23828125,
-      "y": 865.0,
-      "width": 183.5234375,
-      "height": 16.25,
-      "angle": 0,
-      "strokeColor": "#111827",
-      "backgroundColor": "transparent",
-      "fillStyle": "solid",
-      "strokeWidth": 1,
-      "strokeStyle": "solid",
-      "roughness": 0,
-      "opacity": 100,
-      "groupIds": [
-        "v2g_alloy"
-      ],
-      "frameId": null,
-      "roundness": null,
-      "seed": 2922756306,
-      "version": 1,
-      "versionNonce": 1038815740,
-      "isDeleted": false,
-      "boundElements": [],
-      "updated": 1795700000000,
-      "link": null,
-      "locked": false,
-      "text": "[OpenTelemetry, limit ~200 MB]",
-      "originalText": "[OpenTelemetry, limit ~200 MB]",
-      "fontSize": 13,
-      "fontFamily": 2,
-      "textAlign": "center",
-      "verticalAlign": "top",
-      "containerId": null,
-      "lineHeight": 1.25,
-      "autoResize": true
-    },
-    {
-      "id": "d2c5be35",
-      "type": "text",
-      "x": 1593.88,
-      "y": 885.25,
-      "width": 222.24,
-      "height": 15.0,
-      "angle": 0,
-      "strokeColor": "#111827",
-      "backgroundColor": "transparent",
-      "fillStyle": "solid",
-      "strokeWidth": 1,
-      "strokeStyle": "solid",
-      "roughness": 0,
-      "opacity": 100,
-      "groupIds": [
-        "v2g_alloy"
-      ],
-      "frameId": null,
-      "roundness": null,
-      "seed": 2955968925,
-      "version": 1,
-      "versionNonce": 1921716634,
-      "isDeleted": false,
-      "boundElements": [],
-      "updated": 1795700000000,
-      "link": null,
-      "locked": false,
-      "text": "Metrics, logs and traces to Grafana Cloud",
-      "originalText": "Metrics, logs and traces to Grafana Cloud",
-      "fontSize": 12,
-      "fontFamily": 2,
-      "textAlign": "center",
-      "verticalAlign": "top",
-      "containerId": null,
-      "lineHeight": 1.25,
-      "autoResize": true
-    },
-    {
-      "id": "v2opsagent",
-      "type": "rectangle",
-      "x": 1380,
-      "y": 930,
-      "width": 650,
-      "height": 80,
-      "angle": 0,
-      "strokeColor": "#2980B9",
-      "backgroundColor": "#D6EAF8",
-      "fillStyle": "solid",
-      "strokeWidth": 2,
-      "strokeStyle": "solid",
-      "roughness": 0,
-      "opacity": 100,
-      "groupIds": [
-        "v2g_opsagent"
-      ],
-      "frameId": null,
-      "roundness": {
-        "type": 3
-      },
-      "seed": 2854650390,
-      "version": 1,
-      "versionNonce": 1928501974,
-      "isDeleted": false,
-      "boundElements": [
-        {
-          "type": "arrow",
-          "id": "v2r_opsagent"
-        }
-      ],
-      "updated": 1795700000000,
-      "link": null,
-      "locked": false
-    },
-    {
-      "id": "f93b0c2a",
-      "type": "text",
-      "x": 1634.71296875,
-      "y": 939.75,
-      "width": 140.5740625,
-      "height": 21.25,
-      "angle": 0,
-      "strokeColor": "#111827",
-      "backgroundColor": "transparent",
-      "fillStyle": "solid",
-      "strokeWidth": 1,
-      "strokeStyle": "solid",
-      "roughness": 0,
-      "opacity": 100,
-      "groupIds": [
-        "v2g_opsagent"
-      ],
-      "frameId": null,
-      "roundness": null,
-      "seed": 2934927159,
-      "version": 1,
-      "versionNonce": 3187759889,
-      "isDeleted": false,
-      "boundElements": [],
-      "updated": 1795700000000,
-      "link": null,
-      "locked": false,
-      "text": "Google Ops Agent",
-      "originalText": "Google Ops Agent",
-      "fontSize": 17,
-      "fontFamily": 2,
-      "textAlign": "center",
-      "verticalAlign": "top",
-      "containerId": null,
-      "lineHeight": 1.25,
-      "autoResize": true
-    },
-    {
-      "id": "95a6c800",
-      "type": "text",
-      "x": 1608.865,
-      "y": 965.0,
-      "width": 192.27,
-      "height": 16.25,
-      "angle": 0,
-      "strokeColor": "#111827",
-      "backgroundColor": "transparent",
-      "fillStyle": "solid",
-      "strokeWidth": 1,
-      "strokeStyle": "solid",
-      "roughness": 0,
-      "opacity": 100,
-      "groupIds": [
-        "v2g_opsagent"
-      ],
-      "frameId": null,
-      "roundness": null,
-      "seed": 2609970318,
-      "version": 1,
-      "versionNonce": 1398227342,
-      "isDeleted": false,
-      "boundElements": [],
-      "updated": 1795700000000,
-      "link": null,
-      "locked": false,
-      "text": "[Cloud Monitoring, limit ~150 MB]",
-      "originalText": "[Cloud Monitoring, limit ~150 MB]",
-      "fontSize": 13,
-      "fontFamily": 2,
-      "textAlign": "center",
-      "verticalAlign": "top",
-      "containerId": null,
-      "lineHeight": 1.25,
-      "autoResize": true
-    },
-    {
-      "id": "7268ecb3",
-      "type": "text",
-      "x": 1624.06,
-      "y": 985.25,
-      "width": 161.88,
-      "height": 15.0,
-      "angle": 0,
-      "strokeColor": "#111827",
-      "backgroundColor": "transparent",
-      "fillStyle": "solid",
-      "strokeWidth": 1,
-      "strokeStyle": "solid",
-      "roughness": 0,
-      "opacity": 100,
-      "groupIds": [
-        "v2g_opsagent"
-      ],
-      "frameId": null,
-      "roundness": null,
-      "seed": 3332513084,
-      "version": 1,
-      "versionNonce": 1467946825,
-      "isDeleted": false,
-      "boundElements": [],
-      "updated": 1795700000000,
-      "link": null,
-      "locked": false,
-      "text": "CPU, RAM and disk of the VM",
-      "originalText": "CPU, RAM and disk of the VM",
       "fontSize": 12,
       "fontFamily": 2,
       "textAlign": "center",
@@ -6991,268 +6665,6 @@ Elasticsearch 256 < Search, Catalogue 512 < Booking, Account 1024 ^cbf7dbda
       "locked": false,
       "text": "Bucket lock and lifecycle: 8 days",
       "originalText": "Bucket lock and lifecycle: 8 days",
-      "fontSize": 12,
-      "fontFamily": 2,
-      "textAlign": "center",
-      "verticalAlign": "top",
-      "containerId": null,
-      "lineHeight": 1.25,
-      "autoResize": true
-    },
-    {
-      "id": "v2grafana",
-      "type": "rectangle",
-      "x": 2760,
-      "y": 830,
-      "width": 400,
-      "height": 80,
-      "angle": 0,
-      "strokeColor": "#6B6B6B",
-      "backgroundColor": "#999999",
-      "fillStyle": "solid",
-      "strokeWidth": 2,
-      "strokeStyle": "solid",
-      "roughness": 0,
-      "opacity": 100,
-      "groupIds": [
-        "v2g_grafana"
-      ],
-      "frameId": null,
-      "roundness": {
-        "type": 3
-      },
-      "seed": 2124345816,
-      "version": 1,
-      "versionNonce": 4214353456,
-      "isDeleted": false,
-      "boundElements": [
-        {
-          "type": "arrow",
-          "id": "v2r_alloy"
-        }
-      ],
-      "updated": 1795700000000,
-      "link": null,
-      "locked": false
-    },
-    {
-      "id": "6ce7b98c",
-      "type": "text",
-      "x": 2904.495,
-      "y": 849.25,
-      "width": 111.01,
-      "height": 21.25,
-      "angle": 0,
-      "strokeColor": "#111827",
-      "backgroundColor": "transparent",
-      "fillStyle": "solid",
-      "strokeWidth": 1,
-      "strokeStyle": "solid",
-      "roughness": 0,
-      "opacity": 100,
-      "groupIds": [
-        "v2g_grafana"
-      ],
-      "frameId": null,
-      "roundness": null,
-      "seed": 3196842776,
-      "version": 1,
-      "versionNonce": 200173674,
-      "isDeleted": false,
-      "boundElements": [],
-      "updated": 1795700000000,
-      "link": null,
-      "locked": false,
-      "text": "Grafana Cloud",
-      "originalText": "Grafana Cloud",
-      "fontSize": 17,
-      "fontFamily": 2,
-      "textAlign": "center",
-      "verticalAlign": "top",
-      "containerId": null,
-      "lineHeight": 1.25,
-      "autoResize": true
-    },
-    {
-      "id": "f9d49e6f",
-      "type": "text",
-      "x": 2876.54,
-      "y": 874.5,
-      "width": 166.92,
-      "height": 16.25,
-      "angle": 0,
-      "strokeColor": "#111827",
-      "backgroundColor": "transparent",
-      "fillStyle": "solid",
-      "strokeWidth": 1,
-      "strokeStyle": "solid",
-      "roughness": 0,
-      "opacity": 100,
-      "groupIds": [
-        "v2g_grafana"
-      ],
-      "frameId": null,
-      "roundness": null,
-      "seed": 1258018684,
-      "version": 1,
-      "versionNonce": 3346852209,
-      "isDeleted": false,
-      "boundElements": [],
-      "updated": 1795700000000,
-      "link": null,
-      "locked": false,
-      "text": "[external, managed, free tier]",
-      "originalText": "[external, managed, free tier]",
-      "fontSize": 13,
-      "fontFamily": 2,
-      "textAlign": "center",
-      "verticalAlign": "top",
-      "containerId": null,
-      "lineHeight": 1.25,
-      "autoResize": true
-    },
-    {
-      "id": "v2monitoring",
-      "type": "rectangle",
-      "x": 2760,
-      "y": 930,
-      "width": 400,
-      "height": 80,
-      "angle": 0,
-      "strokeColor": "#6B6B6B",
-      "backgroundColor": "#999999",
-      "fillStyle": "solid",
-      "strokeWidth": 2,
-      "strokeStyle": "solid",
-      "roughness": 0,
-      "opacity": 100,
-      "groupIds": [
-        "v2g_monitoring"
-      ],
-      "frameId": null,
-      "roundness": {
-        "type": 3
-      },
-      "seed": 595958960,
-      "version": 1,
-      "versionNonce": 4117628066,
-      "isDeleted": false,
-      "boundElements": [
-        {
-          "type": "arrow",
-          "id": "v2r_opsagent"
-        }
-      ],
-      "updated": 1795700000000,
-      "link": null,
-      "locked": false
-    },
-    {
-      "id": "4f54f382",
-      "type": "text",
-      "x": 2865.65,
-      "y": 939.75,
-      "width": 188.7,
-      "height": 21.25,
-      "angle": 0,
-      "strokeColor": "#111827",
-      "backgroundColor": "transparent",
-      "fillStyle": "solid",
-      "strokeWidth": 1,
-      "strokeStyle": "solid",
-      "roughness": 0,
-      "opacity": 100,
-      "groupIds": [
-        "v2g_monitoring"
-      ],
-      "frameId": null,
-      "roundness": null,
-      "seed": 3938553708,
-      "version": 1,
-      "versionNonce": 2181292821,
-      "isDeleted": false,
-      "boundElements": [],
-      "updated": 1795700000000,
-      "link": null,
-      "locked": false,
-      "text": "Google Cloud Monitoring",
-      "originalText": "Google Cloud Monitoring",
-      "fontSize": 17,
-      "fontFamily": 2,
-      "textAlign": "center",
-      "verticalAlign": "top",
-      "containerId": null,
-      "lineHeight": 1.25,
-      "autoResize": true
-    },
-    {
-      "id": "ed411604",
-      "type": "text",
-      "x": 2919.83203125,
-      "y": 965.0,
-      "width": 80.3359375,
-      "height": 16.25,
-      "angle": 0,
-      "strokeColor": "#111827",
-      "backgroundColor": "transparent",
-      "fillStyle": "solid",
-      "strokeWidth": 1,
-      "strokeStyle": "solid",
-      "roughness": 0,
-      "opacity": 100,
-      "groupIds": [
-        "v2g_monitoring"
-      ],
-      "frameId": null,
-      "roundness": null,
-      "seed": 4000120567,
-      "version": 1,
-      "versionNonce": 3703911645,
-      "isDeleted": false,
-      "boundElements": [],
-      "updated": 1795700000000,
-      "link": null,
-      "locked": false,
-      "text": "[GCP service]",
-      "originalText": "[GCP service]",
-      "fontSize": 13,
-      "fontFamily": 2,
-      "textAlign": "center",
-      "verticalAlign": "top",
-      "containerId": null,
-      "lineHeight": 1.25,
-      "autoResize": true
-    },
-    {
-      "id": "6f0c6470",
-      "type": "text",
-      "x": 2875.58,
-      "y": 985.25,
-      "width": 168.84,
-      "height": 15.0,
-      "angle": 0,
-      "strokeColor": "#111827",
-      "backgroundColor": "transparent",
-      "fillStyle": "solid",
-      "strokeWidth": 1,
-      "strokeStyle": "solid",
-      "roughness": 0,
-      "opacity": 100,
-      "groupIds": [
-        "v2g_monitoring"
-      ],
-      "frameId": null,
-      "roundness": null,
-      "seed": 4170667185,
-      "version": 1,
-      "versionNonce": 3326969638,
-      "isDeleted": false,
-      "boundElements": [],
-      "updated": 1795700000000,
-      "link": null,
-      "locked": false,
-      "text": "Alerts at the D05 9.5 thresholds",
-      "originalText": "Alerts at the D05 9.5 thresholds",
       "fontSize": 12,
       "fontFamily": 2,
       "textAlign": "center",
@@ -7625,192 +7037,6 @@ Elasticsearch 256 < Search, Catalogue 512 < Booking, Account 1024 ^cbf7dbda
       "locked": false,
       "text": "Nightly pg_dump [S3 API, via Cloud NAT]",
       "originalText": "Nightly pg_dump [S3 API, via Cloud NAT]",
-      "fontSize": 13,
-      "fontFamily": 2,
-      "textAlign": "left",
-      "verticalAlign": "top",
-      "containerId": null,
-      "lineHeight": 1.25,
-      "autoResize": true
-    },
-    {
-      "id": "v2r_alloy",
-      "type": "arrow",
-      "x": 2030,
-      "y": 870,
-      "width": 730,
-      "height": 0,
-      "angle": 0,
-      "strokeColor": "#555555",
-      "backgroundColor": "transparent",
-      "fillStyle": "solid",
-      "strokeWidth": 2,
-      "strokeStyle": "solid",
-      "roughness": 0,
-      "opacity": 100,
-      "groupIds": [],
-      "frameId": null,
-      "roundness": null,
-      "seed": 2439540061,
-      "version": 1,
-      "versionNonce": 3247874399,
-      "isDeleted": false,
-      "boundElements": [],
-      "updated": 1795700000000,
-      "link": null,
-      "locked": false,
-      "points": [
-        [
-          0,
-          0
-        ],
-        [
-          730,
-          0
-        ]
-      ],
-      "lastCommittedPoint": null,
-      "startArrowhead": null,
-      "endArrowhead": "arrow",
-      "elbowed": false,
-      "startBinding": {
-        "elementId": "v2alloy",
-        "mode": "orbit",
-        "fixedPoint": [
-          1.0,
-          0.5
-        ]
-      },
-      "endBinding": {
-        "elementId": "v2grafana",
-        "mode": "orbit",
-        "fixedPoint": [
-          0.0,
-          0.5
-        ]
-      }
-    },
-    {
-      "id": "3f9d5a30",
-      "type": "text",
-      "x": 2080,
-      "y": 850,
-      "width": 178.86171875,
-      "height": 16.25,
-      "angle": 0,
-      "strokeColor": "#1a1a1a",
-      "backgroundColor": "transparent",
-      "fillStyle": "solid",
-      "strokeWidth": 1,
-      "strokeStyle": "solid",
-      "roughness": 0,
-      "opacity": 100,
-      "groupIds": [],
-      "frameId": null,
-      "roundness": null,
-      "seed": 3831002103,
-      "version": 1,
-      "versionNonce": 4158593564,
-      "isDeleted": false,
-      "boundElements": [],
-      "updated": 1795700000000,
-      "link": null,
-      "locked": false,
-      "text": "OTLP [HTTPS, via Cloud NAT]",
-      "originalText": "OTLP [HTTPS, via Cloud NAT]",
-      "fontSize": 13,
-      "fontFamily": 2,
-      "textAlign": "left",
-      "verticalAlign": "top",
-      "containerId": null,
-      "lineHeight": 1.25,
-      "autoResize": true
-    },
-    {
-      "id": "v2r_opsagent",
-      "type": "arrow",
-      "x": 2030,
-      "y": 970,
-      "width": 730,
-      "height": 0,
-      "angle": 0,
-      "strokeColor": "#555555",
-      "backgroundColor": "transparent",
-      "fillStyle": "solid",
-      "strokeWidth": 2,
-      "strokeStyle": "solid",
-      "roughness": 0,
-      "opacity": 100,
-      "groupIds": [],
-      "frameId": null,
-      "roundness": null,
-      "seed": 3151884329,
-      "version": 1,
-      "versionNonce": 977483145,
-      "isDeleted": false,
-      "boundElements": [],
-      "updated": 1795700000000,
-      "link": null,
-      "locked": false,
-      "points": [
-        [
-          0,
-          0
-        ],
-        [
-          730,
-          0
-        ]
-      ],
-      "lastCommittedPoint": null,
-      "startArrowhead": null,
-      "endArrowhead": "arrow",
-      "elbowed": false,
-      "startBinding": {
-        "elementId": "v2opsagent",
-        "mode": "orbit",
-        "fixedPoint": [
-          1.0,
-          0.5
-        ]
-      },
-      "endBinding": {
-        "elementId": "v2monitoring",
-        "mode": "orbit",
-        "fixedPoint": [
-          0.0,
-          0.5
-        ]
-      }
-    },
-    {
-      "id": "f293fd10",
-      "type": "text",
-      "x": 2080,
-      "y": 950,
-      "width": 262.96359375,
-      "height": 16.25,
-      "angle": 0,
-      "strokeColor": "#1a1a1a",
-      "backgroundColor": "transparent",
-      "fillStyle": "solid",
-      "strokeWidth": 1,
-      "strokeStyle": "solid",
-      "roughness": 0,
-      "opacity": 100,
-      "groupIds": [],
-      "frameId": null,
-      "roundness": null,
-      "seed": 3601323373,
-      "version": 1,
-      "versionNonce": 4019017666,
-      "isDeleted": false,
-      "boundElements": [],
-      "updated": 1795700000000,
-      "link": null,
-      "locked": false,
-      "text": "CPU, RAM, disk [Google API, via Cloud NAT]",
-      "originalText": "CPU, RAM, disk [Google API, via Cloud NAT]",
       "fontSize": 13,
       "fontFamily": 2,
       "textAlign": "left",

@@ -8,20 +8,20 @@ aliases: [D15 Startup Release View]
 # ✏️ D15 - View 4 - Thứ tự bật và cập nhật
 
 > [!abstract] Tóm tắt
-> Thứ tự bật các máy và cách cập nhật phiên bản mà không làm dừng Account, Booking (V9, V10 đề xuất). Đây là **bản làm việc** để giải thích walkthrough, không nộp thay sơ đồ chính thức [[technical-documents/c4/08-deployment-provider-portal|C4 Deployment]]. Sinh bằng script theo cách vẽ của D08; khi đổi thiết kế thì sửa walkthrough trước rồi sinh lại.
+> Thứ tự bật các máy và cách cập nhật phiên bản mà không làm dừng Account, Booking (V9, V10 đã chốt). Đây là **bản làm việc** để giải thích walkthrough, không nộp thay sơ đồ chính thức [[technical-documents/c4/08-deployment-provider-portal|C4 Deployment]]. Sinh bằng script theo cách vẽ của D08; khi đổi thiết kế thì sửa walkthrough trước rồi sinh lại.
 
 **Điều hướng:** ⬆ [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d15-deployment-view/00-index|D15 Index]] · [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d15-deployment-view/01-deployment-view-walkthrough#7. Compose, image và thứ tự bật|Walkthrough §7]]
 
 ## 🔗 Liên kết kiến thức
 
 - [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d15-deployment-view/01-deployment-view-walkthrough|D15 Walkthrough]]
-- [[design-rationales/architecture-design-rationales/09-deployment-view-rationale|Rationale 09]]
+- [[design-rationales/architecture-design-rationales/11-deployment-view-rationale|Rationale 11]]
 
 %%
 # Excalidraw Data
 
 ## Text Elements
-[Deployment View 4/4] Provider Portal - Start order and release (proposal V9, V10, PQ-63) ^b76e4c1d
+[Deployment View 4/4] Provider Portal - Start order and release (V9, V10, decided 2026-11-28) ^b76e4c1d
 
 RoomScanner Squad 9 | Team 17 | 2026-11-26 | D15 working view, not a submitted diagram | Official diagram: C4 Deployment (technical-documents/c4/08) ^fe5c45d4
 
@@ -151,7 +151,7 @@ Order ^bbdcd6ca
       "type": "text",
       "x": 40,
       "y": 18,
-      "width": 1287.03,
+      "width": 1348.115,
       "height": 40.0,
       "angle": 0,
       "strokeColor": "#1a1a1a",
@@ -172,8 +172,8 @@ Order ^bbdcd6ca
       "updated": 1795700000000,
       "link": null,
       "locked": false,
-      "text": "[Deployment View 4/4] Provider Portal - Start order and release (proposal V9, V10, PQ-63)",
-      "originalText": "[Deployment View 4/4] Provider Portal - Start order and release (proposal V9, V10, PQ-63)",
+      "text": "[Deployment View 4/4] Provider Portal - Start order and release (V9, V10, decided 2026-11-28)",
+      "originalText": "[Deployment View 4/4] Provider Portal - Start order and release (V9, V10, decided 2026-11-28)",
       "fontSize": 32,
       "fontFamily": 2,
       "textAlign": "left",

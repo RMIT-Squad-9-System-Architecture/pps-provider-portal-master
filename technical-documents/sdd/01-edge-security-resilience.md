@@ -132,7 +132,7 @@ Phiên local có `"idp": "LOCAL"` và không có `idp_sub`. `sid` = `refresh_tok
 | Booking Routing Cache | `pp-booking` | `booking:*`, `room:*` |
 | Elasticsearch | `pp-search` | HTTPS, chỉ index `pp-rooms-*` |
 
-User `default` của mọi Redis bị tắt. TLS cho Redis, Eureka, Elasticsearch dùng CA nội bộ; D15 V5 (Tran Dinh Hai chốt 2026-11-26) mở rộng TLS cho mọi kết nối giữa các VM của PP; Kafka `SASL_SSL` 9093 và TLS cho Eureka chung trên Máy 4 là PP đề xuất, chờ CP (PQ-110) ([[design-rationales/architecture-design-rationales/09-deployment-view-rationale|Rationale 09]]).
+User `default` của mọi Redis bị tắt. TLS cho Redis, Eureka, Elasticsearch dùng CA nội bộ; D15 V5 (Tran Dinh Hai chốt 2026-11-26) mở rộng TLS cho mọi kết nối giữa các VM của PP; Kafka `SASL_SSL` 9093 và TLS cho Eureka chung trên Máy 4 là PP đề xuất, chờ CP (PQ-110) ([[design-rationales/architecture-design-rationales/11-deployment-view-rationale|Rationale 11]]).
 
 | Key | TTL | Ghi bởi |
 |---|---|---|

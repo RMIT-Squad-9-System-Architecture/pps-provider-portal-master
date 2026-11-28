@@ -9,7 +9,7 @@ created: 2026-11-26
 # 🚀 D15 - Deployment View - Walkthrough
 
 > [!abstract] Tóm tắt
-> D15 đặt mọi container của Provider Portal lên 10 VM của phương án A và chốt phần cấu hình mà D05, D06, D07, D09 để lại. **Đã chốt** (Tran Dinh Hai, 2026-11-26): V1 backup R2 private mỗi đêm có bucket lock và snapshot trước demo, V2 `lc_ctype`, V3 tên biến kho, V5 TLS mọi chặng của PP (phần trên Máy 4 dùng chung chờ CP). **Đề xuất**: V4 Grafana Cloud qua Alloy trên mọi VM và Google Ops Agent trên Máy 6 (chờ team ở PQ-62), V6 → V12 (chờ PQ-63). Sơ đồ chính thức: [[technical-documents/c4/08-deployment-provider-portal|C4 Deployment]]. Lý do: [[design-rationales/architecture-design-rationales/09-deployment-view-rationale|Rationale 09]]. Mọi số RAM, CPU, thời gian là ước tính, đo ở GĐ2. Bốn view làm việc (02 → 05) tách sơ đồ chính thức thành từng câu hỏi: mạng, Máy 6, backup, thứ tự bật. D15 không sửa tài liệu của người khác; việc cần họ cập nhật ở [[sandbox/handoffs/handoffs-milestone-1/ho-m1-08-d15-deployment-view/01-d15-deployment-view-handoff#7. Đề nghị cập nhật tài liệu của người khác|HO-M1-08 §7]].
+> D15 đặt mọi container của Provider Portal lên 10 VM của phương án A và chốt phần cấu hình mà D05, D06, D07, D09 để lại. **Đã chốt** (Tran Dinh Hai, 2026-11-26): V1 backup R2 private mỗi đêm có bucket lock và snapshot trước demo, V2 `lc_ctype`, V3 tên biến kho, V5 TLS mọi chặng của PP (phần trên Máy 4 dùng chung chờ CP). **Theo team**: V4 - D15 không thiết kế công cụ giám sát (Team Meeting 2026-11-28 (#98); hướng dẫn cài đặt (nếu cần) là file riêng do Minh làm ở #96). **Team duyệt** V6 → V12 (2026-11-28, PQ-63). Sơ đồ chính thức: [[technical-documents/c4/08-deployment-provider-portal|C4 Deployment]]. Lý do: [[design-rationales/architecture-design-rationales/11-deployment-view-rationale|Rationale 11]]. Mọi số RAM, CPU, thời gian là ước tính, đo ở GĐ2. Bốn view làm việc (02 → 05) tách sơ đồ chính thức thành từng câu hỏi: mạng, Máy 6, backup, thứ tự bật. D15 không sửa tài liệu của người khác; việc cần họ cập nhật ở [[sandbox/handoffs/handoffs-milestone-1/ho-m1-11-d15-deployment-view/01-d15-deployment-view-handoff#7. Đề nghị cập nhật tài liệu của người khác|HO-M1-11 §7]].
 
 **Điều hướng:** ⬆ [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d15-deployment-view/00-index|D15 Index]] · [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/02-dependency-matrix|Dependency Matrix]] · [[sandbox/planning/plan-milestone-2/plan-m2-01-deployment-research/02-roadmap|PLAN-M2-01 Roadmap]]
 
@@ -67,7 +67,7 @@ created: 2026-11-26
 | Máy 5 | Shared PMS | DEP-U05; PP đề xuất Squad 9 host (PQ-113) |
 | Máy 6 | 15 PostgreSQL, 4 Redis, 1 Elasticsearch | PQ-119 (d) |
 
-Mỗi máy backend chạy 5 instance, khoảng 4.5 / 8 GB RAM (PLAN-M2-01 §2, ước tính). Tắt cả Máy 1 thì Account, Booking, Search còn chạy ở Máy 2, Catalogue và Rating trả `503` có kiểm soát (drill T06). Đây là V6, đề xuất chờ PQ-63; Search hai máy chờ PQ-117.
+Mỗi máy backend chạy 5 instance, khoảng 4.5 / 8 GB RAM (PLAN-M2-01 §2, ước tính). Tắt cả Máy 1 thì Account, Booking, Search còn chạy ở Máy 2, Catalogue và Rating trả `503` có kiểm soát (drill T06). Catalogue, Rating, Event Notification, PMS Integration chỉ có một instance nên Gateway bảo vệ chúng bằng circuit breaker theo instance (D07 E7, SDD §10): máy tắt thì trả `503` ngay, không chờ timeout, và tự thử lại khi máy lên; giữa các service chỉ có Kafka. Đây là V6, team duyệt 2026-11-28 (PQ-63, gồm Search hai máy).
 
 ## 3. Máy 6 - cấu hình kho dữ liệu
 
@@ -89,7 +89,7 @@ Phần này đưa D05 §2, §3, §12 vào cấu hình Compose. Số liệu vẫn
 
 Thứ tự bật trong Máy 6: PostgreSQL → Redis, Elasticsearch. Service ở Máy 1, 2 không chờ Máy 6 mà tự thử kết nối lại (§7).
 
-**Tải thêm lên Máy 6** (AGENTS §6.4, quy tắc 2): V4 thêm hai agent, Alloy (giới hạn khoảng 200 MB) và Google Ops Agent (khoảng 150 MB). Cộng vào bảng RAM của D05 §3.1 (~6.6 GB) thì Máy 6 lên khoảng **6.9–7.1 / 8 GB**, vượt ngưỡng vàng 6.8 GB của D05 §9.5 (ước tính, đo ở GĐ2). CPU của hai agent có thể vượt dòng 0.03 vCPU "agent đo" của D05 §3.2, cũng phải đo. D15 không sửa D05; đề nghị Minh xem lại ngân sách RAM hoặc ngưỡng ở PQ-62 ([[sandbox/handoffs/handoffs-milestone-1/ho-m1-08-d15-deployment-view/01-d15-deployment-view-handoff#7. Đề nghị cập nhật tài liệu của người khác|HO-M1-08 §7]]). Job backup chỉ chạy ban đêm, ngoài giờ demo. V5 thêm TLS cho kết nối DB và Redis: pool giữ kết nối lâu nên handshake hiếm, mã hóa dữ liệu với lưu lượng cỡ demo là không đáng kể (ước tính, đo ở GĐ2). V1 chạy `pg_dump` lần lượt ngoài giờ demo, đúng như D05 §3.2 đã giả định.
+**Tải thêm lên Máy 6** (AGENTS §6.4, quy tắc 2): D15 không thêm agent giám sát (V4), nên Máy 6 giữ ~6.6 / 8 GB theo bảng RAM của D05 §3.1, dưới ngưỡng vàng 6.8 GB của D05 §9.5 (ước tính, đo ở GĐ2). Job backup chỉ chạy ban đêm, ngoài giờ demo. V5 thêm TLS cho kết nối DB và Redis: pool giữ kết nối lâu nên handshake hiếm, mã hóa dữ liệu với lưu lượng cỡ demo là không đáng kể (ước tính, đo ở GĐ2). V1 chạy `pg_dump` lần lượt ngoài giờ demo, đúng như D05 §3.2 đã giả định.
 
 ## 4. Mạng, TLS và cửa vào
 
@@ -117,7 +117,7 @@ Thứ tự bật trong Máy 6: PostgreSQL → Redis, Elasticsearch. Service ở 
 
 **CA nội bộ** (V5): một CA cho squad PP, khóa CA không nằm trên VM nào. Mỗi máy một chứng chỉ ghi IP nội bộ của máy. CP và PMS chỉ cần tin CA này khi nối Kafka Máy 4; Kafka dùng chung với CP nên cách cấp chứng chỉ cho broker cần CP đồng ý (đưa vào PQ-110 cùng lượt chia Máy 4). Vì vậy TLS trên Máy 4 dùng chung (Kafka `SASL_SSL` 9093, Eureka chung) là **PP đề xuất**, chưa phải quyết định.
 
-Firewall theo ma trận N1 → N12 của [[sandbox/planning/plan-milestone-2/plan-m2-01-deployment-research/05-network-and-security#2. Ma trận luồng (góc nhìn PP)|PLAN-M2-01 §2]], D15 đề xuất đổi port Kafka từ 9092 sang **9093** vì dùng `SASL_SSL` (PP đề xuất, chờ CP ở PQ-110; ma trận trong PLAN-M2-01 do Minh cập nhật, xem HO-M1-08 §7). Trình duyệt gọi thẳng `api-pp.<domain>` (PQ-118 (a), theo D07 E2).
+Firewall theo ma trận N1 → N12 của [[sandbox/planning/plan-milestone-2/plan-m2-01-deployment-research/05-network-and-security#2. Ma trận luồng (góc nhìn PP)|PLAN-M2-01 §2]], D15 đề xuất đổi port Kafka từ 9092 sang **9093** vì dùng `SASL_SSL` (PP đề xuất, chờ CP ở PQ-110; ma trận trong PLAN-M2-01 do Minh cập nhật, xem HO-M1-11 §7). Trình duyệt gọi thẳng `api-pp.<domain>` (PQ-118 (a), theo D07 E2).
 
 ## 5. Backup và khôi phục
 
@@ -135,26 +135,20 @@ Firewall theo ma trận N1 → N12 của [[sandbox/planning/plan-milestone-2/pla
 | RPO | Tới 24 giờ khi hỏng đĩa; không mất gì khi chỉ container hoặc VM khởi động lại (volume còn) |
 | Kiểm | Mỗi tuần khôi phục thử một `*_global` vào DB phụ trên máy cá nhân, không chạy trên Máy 6 để khỏi tốn RAM (đề xuất drill của D05 §12) |
 
-**V11 - khôi phục khi mất Máy 6 (📝 PQ-52, PQ-63):**
-
-1. Owner của từng service (đề xuất ở PQ-16) giữ service PP dừng tới khi xong bước 5. Gateway tự trả `503` kèm `Retry-After` vì không còn instance (BE-U07, D07 §4.4), nên không cần thêm chế độ chỉ đọc.
-2. Bách (owner hạ tầng chung, PQ-16) thu quyền ghi Kafka của writer và relay cũ bằng ACL, để bản cũ có sống lại cũng không gửi được.
-3. Dựng Máy 6 mới, khôi phục `pg_dump` gần nhất (hoặc snapshot nếu mới hơn).
-4. Dựng lại directory từ shard (D05 §5.1, §5.3). Nếu DB nguồn đã lùi về bản cũ, dùng topic generation mới theo D06 §6 / PQ-52 trước khi cắt chuyển.
-5. Đối soát Booking với PayPal, CP, PMS cho khoảng thời gian sau bản backup. Xong mới bật lại service.
+**V11 - khi mất Máy 6 (✅ PQ-63, 2026-11-28):** M2 không có quy trình dựng lại Máy 6. Thiết kế chỉ bảo đảm luôn có một bản dữ liệu ở ngoài GCP (V1). Máy 6 hỏng thì Provider Portal dừng: API cần dữ liệu trả `503` kèm `Retry-After` (BE-U07, D07 §4.4). Máy 6 là điểm lỗi đơn đã chấp nhận ở Rationale 04.
 
 ## 6. Quan sát
 
-**V4 (📝 đề xuất; nơi đặt công cụ đo và ngưỡng chờ team ở PQ-62):**
+**V4 (✅ Team Meeting 2026-11-28 (#98)): D15 không có công cụ giám sát.** Cài thêm (nếu cần) theo file hướng dẫn riêng ở #96.
 
 | Phần | Cách làm |
 |---|---|
-| Thu thập | Service xuất metrics, log, trace bằng OpenTelemetry tới agent Grafana Alloy trên cùng VM (Máy 6: giới hạn khoảng 200 MB). Máy 6 chạy thêm Google Ops Agent (khoảng 150 MB) cho Cloud Monitoring |
-| Lưu và xem | Grafana Cloud bản managed, gói free (Prometheus, Loki, Tempo, Grafana): 10.000 metric series, 50 GB log, 50 GB trace mỗi tháng, giữ 14 ngày, 3 user; hết hạn mức thì dừng nhận, không tính tiền (theo blog tổng hợp, kiểm trang giá ở GĐ1). Alloy lọc metric không dùng để không chạm trần series |
-| Cảnh báo máy | CPU, RAM, đĩa Máy 6 cảnh báo bằng Cloud Monitoring qua Ops Agent theo ngưỡng D05 §9.5, nên vẫn chạy khi Alloy hoặc Grafana Cloud hỏng. Grafana xem chung với số liệu của service |
-| Cảnh báo backup | Bản backup mới nhất cũ hơn 26 giờ (V1) |
-| SLO (D02 §5.4) | 99% search trả trong 2 s; outcome booking tới CP trong 30 s; không mất `rs.booking.outcome` (tuổi outbox) |
-| Dữ liệu ra ngoài | Log không chứa mật khẩu, token, email, số điện thoại; khóa log bằng `X-Request-Id`, `correlationId` |
+| Tra lỗi | `X-Request-Id` (HTTP) và `correlationId` (Kafka) ghi trong log container, đọc bằng `docker logs` |
+| Sức khỏe container | Healthcheck 30 s của Compose (V9), `restart: always` |
+| Ngưỡng Máy 6 (D05 §9.5) | Người vận hành kiểm tay (Minh, PQ-62) |
+| Cảnh báo backup | Job backup tự báo khi bản mới nhất cũ hơn 26 giờ (V1) |
+| SLO (D02 §5.4) | 99% search trả trong 2 s; outcome booking tới CP trong 30 s; không mất `rs.booking.outcome` (tuổi outbox); đo khi kiểm thử ở GĐ2 |
+| Dữ liệu trong log | Log không chứa mật khẩu, token, email, số điện thoại |
 
 Ngưỡng cụ thể (CPU 70% / 85%, p95 search, tuổi outbox) vẫn là đề xuất của D05, chờ team ở PQ-62.
 
@@ -162,7 +156,7 @@ Ngưỡng cụ thể (CPU 70% / 85%, p95 search, tuổi outbox) vẫn là đề 
 
 ![[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d15-deployment-view/05-startup-release-view.excalidraw]]
 
-**V9, V10 (📝 PQ-63):**
+**V9, V10 (✅ PQ-63):**
 
 | Hạng mục | Cách làm |
 |---|---|
@@ -176,7 +170,7 @@ Ngưỡng cụ thể (CPU 70% / 85%, p95 search, tuổi outbox) vẫn là đề 
 
 ## 8. Kubernetes
 
-**V12 (📝):** không vẽ sơ đồ riêng. Nếu PQ-109 cho go ở cuối GĐ5, k3s giữ đúng phân bổ của §2: server ở Máy 4, agent ở các máy còn lại, `nodeSelector` theo `machine` và `team`, taint ở Máy 3, 4, 5, 6, Traefik tắt để Gateway là cửa vào duy nhất, Kafka là StatefulSet một broker ghim Máy 4, DB ghim Máy 6. Chi tiết và điều kiện ở [[sandbox/planning/plan-milestone-2/plan-m2-01-deployment-research/06-kubernetes-bonus|PLAN-M2-01 06]].
+**V12 (✅ PQ-63; go/no-go ở PQ-109):** không vẽ sơ đồ riêng. Nếu PQ-109 cho go ở cuối GĐ5, k3s giữ đúng phân bổ của §2: server ở Máy 4, agent ở các máy còn lại, `nodeSelector` theo `machine` và `team`, taint ở Máy 3, 4, 5, 6, Traefik tắt để Gateway là cửa vào duy nhất, Kafka là StatefulSet một broker ghim Máy 4, DB ghim Máy 6. Chi tiết và điều kiện ở [[sandbox/planning/plan-milestone-2/plan-m2-01-deployment-research/06-kubernetes-bonus|PLAN-M2-01 06]].
 
 ## 9. Drill và bằng chứng
 
@@ -211,9 +205,9 @@ D15 không thêm drill mới; các drill sau chứng minh thiết kế này:
 
 | Design / việc | Phải làm |
 |---|---|
-| D17 | Dùng §2 (ví dụ scalability, resilience khi mất Máy 1), §5 (RPO 24 giờ), §6 (SLO) và Rationale 09 §4 |
+| D17 | Dùng §2 (ví dụ scalability, resilience khi mất Máy 1), §5 (RPO 24 giờ), §6 (SLO) và Rationale 11 §4 |
 | D14 | Luồng failover vẽ theo instance đặt ở §2 |
-| PLAN-M2-01 | GĐ1 kiểm giá Cloud NAT và giới hạn gói Grafana Cloud; GĐ2 đo RAM, CPU, `show_trgm`; GĐ3 khai báo đủ biến V3 |
+| PLAN-M2-01 | GĐ1 kiểm giá Cloud NAT; GĐ2 đo RAM, CPU, `show_trgm`; GĐ3 khai báo đủ biến V3 |
 | DevOps registry | Đã thêm biến V3 (đề xuất); chốt giá trị không bí mật ở GĐ3 |
 | CP (qua PQ-110) | Edge Proxy chia 443, cách cấp chứng chỉ cho broker Kafka dùng chung, port 9093 |
 
@@ -222,20 +216,20 @@ D15 không thêm drill mới; các drill sau chứng minh thiết kế này:
 | Question | Answer |
 |---|---|
 | Why six machines when the requirement lists five? | *"DEP-U02 lets databases sit on the backend machines, but it does not forbid a separate one. With fifteen PostgreSQL instances, a sixth machine keeps the backend machines small, and losing Machine 1 does not lose any data."* |
-| What happens if Machine 6 dies? | *"The whole Provider Portal stops writing, and we say so openly. Containers restart on their own. If the disk is lost, we restore the nightly backup from a private bucket outside Google Cloud and reconcile bookings with PayPal and CP before we allow writes again."* |
+| What happens if Machine 6 dies? | *"The Provider Portal stops, and we say so openly: Machine 6 is a single point of failure we accepted. The data is not lost, because every night a backup goes to a private bucket outside Google Cloud that nobody can delete for eight days."* |
 | Why are backups outside Google Cloud? | *"Our biggest risk is a free-trial account being locked. If the backups lived in the same account, we would lose both at once."* |
 | Why encrypt traffic inside a private network? | *"The Gateway sends tokens and partner keys to the services, and the services send database passwords. One internal certificate authority covers every link, so we never have to argue which link is safe without it."* |
-| Why Grafana Cloud instead of running Prometheus yourselves? | *"No machine has room: Machine 4 is near its memory limit, and the spare CPU in the shared account is kept for moving Elasticsearch. A managed service watches the system without taking its resources, and on Machine 6 Google's Ops Agent still raises CPU, memory and disk alerts if the Grafana side fails."* |
+| Why is there no monitoring tool? | *"The requirements and the rubric do not ask for one, and no machine has spare memory: Machine 6 is already close to its limit. We trace a problem with the request ID in the container logs, Docker health checks restart a failed container, and the backup job reports a missing backup. If we need more, a separate install guide shows how to add a tool without moving any container."* |
 | How do you update without downtime? | *"We update Machine 2 first, then Machine 1. Account and Booking always keep one instance, and the gateway's breaker moves traffic to it."* |
 
 ## 13. Câu hỏi mở
 
-Không ghi câu hỏi ở note này: xem PQ-63 (duyệt V6 → V12), PQ-52 (phần khôi phục), PQ-62 (ngưỡng) trong [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/00-index|📋 Pending Questions]] và PQ-107, PQ-108, PQ-109, PQ-110, PQ-113, PQ-117 trong [[sandbox/planning/plan-milestone-2/plan-m2-01-deployment-research/09-pending-questions/00-index|sổ PLAN-M2-01]].
+Không ghi câu hỏi ở note này: xem PQ-62 (ngưỡng) trong [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/00-index|📋 Pending Questions]] và PQ-107, PQ-108, PQ-109, PQ-110, PQ-113, PQ-117 trong [[sandbox/planning/plan-milestone-2/plan-m2-01-deployment-research/09-pending-questions/00-index|sổ PLAN-M2-01]].
 
 ## 🔗 Liên kết kiến thức
 - [[technical-documents/c4/08-deployment-provider-portal|C4 Deployment - Provider Portal]]
-- [[design-rationales/architecture-design-rationales/09-deployment-view-rationale|Rationale 09]]
+- [[design-rationales/architecture-design-rationales/11-deployment-view-rationale|Rationale 11]]
 - [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d05-data-storage-strategy/01-data-storage-strategy-walkthrough|D05 Data Storage Strategy]]
 - [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d07-edge-security-resilience/01-edge-security-resilience-walkthrough|D07 Edge, Security & Resilience]]
 - [[sandbox/planning/plan-milestone-2/plan-m2-01-deployment-research/04-service-placement-and-capacity|PLAN-M2-01 Service Placement]]
-- [[sandbox/handoffs/handoffs-milestone-1/ho-m1-08-d15-deployment-view/00-index|HO-M1-08]]
+- [[sandbox/handoffs/handoffs-milestone-1/ho-m1-11-d15-deployment-view/00-index|HO-M1-11]]
