@@ -168,7 +168,7 @@ PostgreSQL, Redis và Elasticsearch của PP đặt tại Máy 6 theo PQ-119. Cl
 
 ### 2. Chiến lược triển khai
 
-Topology nguồn có bảy service backend ở Máy 1–2, Web App ở Máy 3, Gateway, Discovery và Kafka ở Máy 4. Shared PMS là hệ thống đối tác ở Máy 5. D15 áp topology vào bản deployment và xác minh cách trải Search x 2 theo PQ-117. Môi trường, pipeline CI/CD, kiểu phát hành, rollback và hạ tầng triển khai theo D15/PLAN-M2-01.
+Topology nguồn có bảy service backend ở Máy 1–2, Web App ở Máy 3, Gateway, Discovery và Kafka ở Máy 4. Shared PMS là hệ thống đối tác ở Máy 5. Search x 2 đặt trên cả Máy 1 và 2 (PQ-117, chốt 2026-11-28). D15 áp topology vào bản deployment. Môi trường, pipeline CI/CD, kiểu phát hành, rollback và hạ tầng triển khai theo D15/PLAN-M2-01.
 
 ### 3. Khả năng chịu lỗi (Kafka, circuit breaker, rate limiting, replication)
 

@@ -4,18 +4,18 @@ tags: [planning, milestone-2, deployment, capacity, microservices, pps]
 aliases: [Service Placement, Phân bổ service lên máy, Capacity Budget]
 status: Đề xuất
 created: 2026-11-24
-updated: 2026-11-26
+updated: 2026-11-28
 ---
 # 🧩 Phân bổ service lên máy và ngân sách tài nguyên
 
 > [!abstract] Tóm tắt
-> Đặt **7 service PP (10 instance)** của D03 lên Máy 1 và 2, mỗi máy 5 instance; Account, Booking chạy trên cả hai máy (đã chốt 2026-11-25), plan đề xuất thêm **Search** (PQ-117). Máy 6 chứa 15 PostgreSQL, 4 Redis và 1 Elasticsearch (PQ-119, D05). Máy 4 là điểm nghẽn: thêm k3s server thì 8 GB rất sát, nhất là khi hai team dùng Gateway/Discovery riêng. Mọi số RAM và CPU (Máy 6: 18% ở demo, 50% ở trần contract, mức cao vượt máy) là **ước tính, phải đo ở GĐ2**.
+> Đặt **7 service PP (10 instance)** của D03 lên Máy 1 và 2, mỗi máy 5 instance; Account, Booking (chốt 2026-11-25) và **Search** (chốt 2026-11-28, PQ-117) chạy trên cả hai máy. Máy 6 chứa 15 PostgreSQL, 4 Redis và 1 Elasticsearch (PQ-119, D05). Máy 4 là điểm nghẽn: thêm k3s server thì 8 GB rất sát, nhất là khi hai team dùng Gateway/Discovery riêng. Mọi số RAM và CPU (Máy 6: 18% ở demo, 50% ở trần contract, mức cao vượt máy) là **ước tính, phải đo ở GĐ2**.
 
 **Điều hướng:** [[sandbox/planning/plan-milestone-2/plan-m2-01-deployment-research/00-index|🏠 PLAN-M2-01]] · ← Prev [[sandbox/planning/plan-milestone-2/plan-m2-01-deployment-research/03-vm-options/00-index|VM Options]] · Next → [[sandbox/planning/plan-milestone-2/plan-m2-01-deployment-research/05-network-and-security|Network & Security]]
 
 ## 1. Phân bổ container PP
 
-Danh mục service và số instance lấy từ [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d03-service-decomposition/01-service-decomposition-walkthrough#3. Danh mục service|D03 §3]]. Tài liệu nguồn (chốt 25/11) đặt quy tắc: login và booking trên cả hai máy, các service còn lại chia theo bounded context và **mỗi service chỉ nằm trên một máy**. Bảng dưới theo quy tắc đó, trừ Search; chia cụ thể từng service là đề xuất của plan này.
+Danh mục service và số instance lấy từ [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d03-service-decomposition/01-service-decomposition-walkthrough#3. Danh mục service|D03 §3]]. Tài liệu nguồn (chốt 25/11) đặt quy tắc: login và booking trên cả hai máy, các service còn lại chia theo bounded context và **mỗi service chỉ nằm trên một máy**. Bảng dưới theo quy tắc đó, trừ Search (chốt 2026-11-28, PQ-117); chia cụ thể từng service là đề xuất của plan này.
 
 | Thành phần | Instance | Máy 1 | Máy 2 | Lý do |
 |---|---|---|---|---|

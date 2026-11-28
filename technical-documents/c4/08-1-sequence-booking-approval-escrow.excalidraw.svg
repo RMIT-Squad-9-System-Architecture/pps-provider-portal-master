@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2486 1355" width="2486" height="1355">
+<!-- Generated from Note 08 by .omc/d14-seq/gen_d14.js -->
+<defs><marker id="message_arrowhead" viewBox="0 0 11 10" refX="11" refY="5" markerWidth="11" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L11 5L0 10z" fill="#555555"/></marker></defs>
+<rect width="2486" height="1355" fill="#ffffff"/>
+<text id="t5345189" xml:space="preserve" font-family="Helvetica, Arial, sans-serif" font-size="33" fill="#1a1a1a" text-anchor="start"><tspan x="30" y="60">[Sequence Diagram] Provider Portal - Booking Approval and Escrow</tspan></text>
+<text id="t35340e7" xml:space="preserve" font-family="Helvetica, Arial, sans-serif" font-size="17" fill="#40556c" text-anchor="start"><tspan x="30" y="96">Updated: 2026-11-27</tspan></text>
+<polyline id="customer_portal_lifeline" points="145,210 145,1238" fill="none" stroke="#a3b3c4" stroke-width="1" stroke-dasharray="8 6"/>
+<rect id="customer_portal" x="30" y="120" width="230" height="90" rx="10" fill="#999999" stroke="#6B6B6B" stroke-width="1.5"/>
+<text id="tf7d91bd" xml:space="preserve" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#1a1a1a" text-anchor="middle"><tspan x="145" y="155.375">Customer Portal</tspan><tspan x="145" y="169.125">[External System: RoomScanner partner]</tspan><tspan x="145" y="182.875">Searches and books rooms</tspan></text>
+<polyline id="kafka_broker_lifeline" points="389,210 389,1238" fill="none" stroke="#a3b3c4" stroke-width="1" stroke-dasharray="8 6"/>
+<rect id="kafka_broker" x="274" y="120" width="230" height="90" rx="10" fill="#438DD5" stroke="#2E6295" stroke-width="1.5"/>
+<text id="t994cb12" xml:space="preserve" font-family="Helvetica, Arial, sans-serif" font-size="17" fill="#1a1a1a" text-anchor="middle"><tspan x="389" y="150.125">Kafka Broker</tspan><tspan x="389" y="171.375">[Container: Kafka KRaft]</tspan><tspan x="389" y="192.625">Routes Kafka messages</tspan></text>
+<polyline id="booking_request_listener_lifeline" points="633,210 633,1238" fill="none" stroke="#a3b3c4" stroke-width="1" stroke-dasharray="8 6"/>
+<rect id="booking_request_listener" x="518" y="120" width="230" height="90" rx="10" fill="#85BBF0" stroke="#5D82A8" stroke-width="1.5"/>
+<text id="t22a0ad0" xml:space="preserve" font-family="Helvetica, Arial, sans-serif" font-size="17" fill="#1a1a1a" text-anchor="middle"><tspan x="633" y="150.125">Booking Request Listener</tspan><tspan x="633" y="171.375">[Component: Spring Kafka]</tspan><tspan x="633" y="192.625">Receives booking requests</tspan></text>
+<polyline id="reservation_service_lifeline" points="877,210 877,1238" fill="none" stroke="#a3b3c4" stroke-width="1" stroke-dasharray="8 6"/>
+<rect id="reservation_service" x="762" y="120" width="230" height="90" rx="10" fill="#85BBF0" stroke="#5D82A8" stroke-width="1.5"/>
+<text id="t4d66382" xml:space="preserve" font-family="Helvetica, Arial, sans-serif" font-size="17" fill="#1a1a1a" text-anchor="middle"><tspan x="877" y="150.125">Reservation Service</tspan><tspan x="877" y="171.375">[Component: Spring Boot]</tspan><tspan x="877" y="192.625">Holds and confirms rooms</tspan></text>
+<polyline id="booking_vn_lifeline" points="1121,210 1121,1238" fill="none" stroke="#a3b3c4" stroke-width="1" stroke-dasharray="8 6"/>
+<rect id="booking_vn" x="1006" y="120" width="230" height="90" rx="10" fill="#438DD5" stroke="#2E6295" stroke-width="1.5"/>
+<text id="t3527429" xml:space="preserve" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#1a1a1a" text-anchor="middle"><tspan x="1121" y="151.875">booking_vn</tspan><tspan x="1121" y="170.625">[Container: PostgreSQL]</tspan><tspan x="1121" y="189.375">Vietnam bookings and escrow</tspan></text>
+<polyline id="escrow_service_lifeline" points="1365,210 1365,1238" fill="none" stroke="#a3b3c4" stroke-width="1" stroke-dasharray="8 6"/>
+<rect id="escrow_service" x="1250" y="120" width="230" height="90" rx="10" fill="#85BBF0" stroke="#5D82A8" stroke-width="1.5"/>
+<text id="t166ddff" xml:space="preserve" font-family="Helvetica, Arial, sans-serif" font-size="17" fill="#1a1a1a" text-anchor="middle"><tspan x="1365" y="150.125">Escrow Service</tspan><tspan x="1365" y="171.375">[Component: Spring Boot]</tspan><tspan x="1365" y="192.625">Schedules escrow release</tspan></text>
+<polyline id="payment_gateway_lifeline" points="1609,210 1609,1238" fill="none" stroke="#a3b3c4" stroke-width="1" stroke-dasharray="8 6"/>
+<rect id="payment_gateway" x="1494" y="120" width="230" height="90" rx="10" fill="#999999" stroke="#6B6B6B" stroke-width="1.5"/>
+<text id="t85d6cfa" xml:space="preserve" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#1a1a1a" text-anchor="middle"><tspan x="1609" y="154.5">PayPal Sandbox</tspan><tspan x="1609" y="169.5">[External System: Payment gateway]</tspan><tspan x="1609" y="184.5">Releases escrow payments</tspan></text>
+<polyline id="booking_rest_controller_lifeline" points="1853,210 1853,1238" fill="none" stroke="#a3b3c4" stroke-width="1" stroke-dasharray="8 6"/>
+<rect id="booking_rest_controller" x="1738" y="120" width="230" height="90" rx="10" fill="#85BBF0" stroke="#5D82A8" stroke-width="1.5"/>
+<text id="tee9be87" xml:space="preserve" font-family="Helvetica, Arial, sans-serif" font-size="17" fill="#1a1a1a" text-anchor="middle"><tspan x="1853" y="150.125">Booking REST Controller</tspan><tspan x="1853" y="171.375">[Component: Spring MVC]</tspan><tspan x="1853" y="192.625">Receives approval</tspan></text>
+<polyline id="api_gateway_lifeline" points="2097,210 2097,1238" fill="none" stroke="#a3b3c4" stroke-width="1" stroke-dasharray="8 6"/>
+<rect id="api_gateway" x="1982" y="120" width="230" height="90" rx="10" fill="#438DD5" stroke="#2E6295" stroke-width="1.5"/>
+<text id="tfd9f86a" xml:space="preserve" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#1a1a1a" text-anchor="middle"><tspan x="2097" y="153.625">API Gateway</tspan><tspan x="2097" y="169.875">[Container: Spring Cloud Gateway]</tspan><tspan x="2097" y="186.125">Routes and checks requests</tspan></text>
+<polyline id="provider_web_app_lifeline" points="2341,210 2341,1238" fill="none" stroke="#a3b3c4" stroke-width="1" stroke-dasharray="8 6"/>
+<rect id="provider_web_app" x="2226" y="120" width="230" height="90" rx="10" fill="#438DD5" stroke="#2E6295" stroke-width="1.5"/>
+<text id="tfabd97b" xml:space="preserve" font-family="Helvetica, Arial, sans-serif" font-size="16" fill="#1a1a1a" text-anchor="middle"><tspan x="2341" y="151">Provider Web App</tspan><tspan x="2341" y="171">[Container: React SPA]</tspan><tspan x="2341" y="191">Page → package → HttpUtil</tspan></text>
+<rect id="phase_01_band" x="30" y="228" width="2426" height="32" rx="5" fill="#eaf2fa" stroke="#c5d9ee" stroke-width="1"/>
+<text id="tf77f872" xml:space="preserve" font-family="Helvetica, Arial, sans-serif" font-size="16" fill="#40556c" text-anchor="start"><tspan x="43" y="250">Create</tspan></text>
+<rect id="phase_02_band" x="30" y="558" width="2426" height="32" rx="5" fill="#eaf2fa" stroke="#c5d9ee" stroke-width="1"/>
+<text id="t543b83a" xml:space="preserve" font-family="Helvetica, Arial, sans-serif" font-size="16" fill="#40556c" text-anchor="start"><tspan x="43" y="580">Approve</tspan></text>
+<rect id="phase_03_band" x="30" y="1081" width="2426" height="32" rx="5" fill="#eaf2fa" stroke="#c5d9ee" stroke-width="1"/>
+<text id="te301dd4" xml:space="preserve" font-family="Helvetica, Arial, sans-serif" font-size="16" fill="#40556c" text-anchor="start"><tspan x="43" y="1103">Check-in day</tspan></text>
+<rect id="conditional_frame" x="30" y="830" width="2426" height="230" rx="0" fill="none" stroke="#40556c" stroke-width="1.5" stroke-dasharray="8 6"/>
+<rect id="conditional_tab" x="30" y="830" width="143.9744" height="28" rx="0" fill="#eaf2fa" stroke="#40556c" stroke-width="1"/>
+<text id="tfb41094" xml:space="preserve" font-family="Helvetica, Arial, sans-serif" font-size="16" fill="#40556c" text-anchor="start"><tspan x="41" y="850">alt [reply in time]</tspan></text>
+<polyline id="operand_02_divider" points="30,912 2456,912" fill="none" stroke="#40556c" stroke-width="1" stroke-dasharray="8 6"/>
+<rect id="operand_02_caption_paper" x="36" y="916" width="74" height="22" rx="0" fill="#ffffff" stroke="none" stroke-width="1"/>
+<text id="t07d4b41" xml:space="preserve" font-family="Helvetica, Arial, sans-serif" font-size="16" fill="#40556c" text-anchor="start"><tspan x="41" y="933">[timeout]</tspan></text>
+<polyline id="m01" points="145,300 389,300" fill="none" stroke="#555555" stroke-width="1.8" stroke-dasharray="8 6" marker-end="url(#message_arrowhead)"/>
+<rect id="m01_label_paper" x="173" y="272" width="188" height="24" rx="0" fill="#ffffff" stroke="none" stroke-width="1"/>
+<text id="tf17beb7" xml:space="preserve" font-family="Helvetica, Arial, sans-serif" font-size="17" fill="#1a1a1a" text-anchor="middle"><tspan x="267" y="290">1. Send create request</tspan></text>
+<polyline id="m02" points="389,358 633,358" fill="none" stroke="#555555" stroke-width="1.8" stroke-dasharray="8 6" marker-end="url(#message_arrowhead)"/>
+<rect id="m02_label_paper" x="410.5" y="330" width="201" height="24" rx="0" fill="#ffffff" stroke="none" stroke-width="1"/>
+<text id="ta3ab780" xml:space="preserve" font-family="Helvetica, Arial, sans-serif" font-size="17" fill="#1a1a1a" text-anchor="middle"><tspan x="511" y="348">2. Deliver create request</tspan></text>
+<polyline id="m03" points="633,416 877,416" fill="none" stroke="#555555" stroke-width="1.8" marker-end="url(#message_arrowhead)"/>
+<rect id="m03_label_paper" x="668" y="388" width="174" height="24" rx="0" fill="#ffffff" stroke="none" stroke-width="1"/>
+<text id="t1e77865" xml:space="preserve" font-family="Helvetica, Arial, sans-serif" font-size="17" fill="#1a1a1a" text-anchor="middle"><tspan x="755" y="406">3. Create reservation</tspan></text>
+<polyline id="m04" points="877,474 1121,474" fill="none" stroke="#555555" stroke-width="1.8" marker-end="url(#message_arrowhead)"/>
+<rect id="m04_label_paper" x="893" y="446" width="212" height="24" rx="0" fill="#ffffff" stroke="none" stroke-width="1"/>
+<text id="tec910a8" xml:space="preserve" font-family="Helvetica, Arial, sans-serif" font-size="17" fill="#1a1a1a" text-anchor="middle"><tspan x="999" y="464">4. Hold nights and escrow</tspan></text>
+<polyline id="m05" points="633,532 389,532" fill="none" stroke="#555555" stroke-width="1.8" stroke-dasharray="8 6" marker-end="url(#message_arrowhead)"/>
+<rect id="m05_label_paper" x="402" y="504" width="218" height="24" rx="0" fill="#ffffff" stroke="none" stroke-width="1"/>
+<text id="t0d80333" xml:space="preserve" font-family="Helvetica, Arial, sans-serif" font-size="17" fill="#1a1a1a" text-anchor="middle"><tspan x="511" y="522">5. Publish create response</tspan></text>
+<polyline id="m06" points="2341,630 2097,630" fill="none" stroke="#555555" stroke-width="1.8" marker-end="url(#message_arrowhead)"/>
+<rect id="m06_label_paper" x="2138.5" y="602" width="161" height="24" rx="0" fill="#ffffff" stroke="none" stroke-width="1"/>
+<text id="t43528bb" xml:space="preserve" font-family="Helvetica, Arial, sans-serif" font-size="17" fill="#1a1a1a" text-anchor="middle"><tspan x="2219" y="620">6. Approve booking</tspan></text>
+<polyline id="m07" points="2097,688 1853,688" fill="none" stroke="#555555" stroke-width="1.8" marker-end="url(#message_arrowhead)"/>
+<rect id="m07_label_paper" x="1900.5" y="660" width="149" height="24" rx="0" fill="#ffffff" stroke="none" stroke-width="1"/>
+<text id="tf4f78ca" xml:space="preserve" font-family="Helvetica, Arial, sans-serif" font-size="17" fill="#1a1a1a" text-anchor="middle"><tspan x="1975" y="678">7. Route approval</tspan></text>
+<polyline id="m08" points="1853,746 877,746" fill="none" stroke="#555555" stroke-width="1.8" marker-end="url(#message_arrowhead)"/>
+<rect id="m08_label_paper" x="1273.5" y="718" width="183" height="24" rx="0" fill="#ffffff" stroke="none" stroke-width="1"/>
+<text id="t20c1204" xml:space="preserve" font-family="Helvetica, Arial, sans-serif" font-size="17" fill="#1a1a1a" text-anchor="middle"><tspan x="1365" y="736">8. Confirm reservation</tspan></text>
+<polyline id="m09" points="877,804 1121,804" fill="none" stroke="#555555" stroke-width="1.8" marker-end="url(#message_arrowhead)"/>
+<rect id="m09_label_paper" x="890" y="776" width="218" height="24" rx="0" fill="#ffffff" stroke="none" stroke-width="1"/>
+<text id="td8ba463" xml:space="preserve" font-family="Helvetica, Arial, sans-serif" font-size="17" fill="#1a1a1a" text-anchor="middle"><tspan x="999" y="794">9. Save confirmed booking</tspan></text>
+<polyline id="m10" points="2097,891 2341,891" fill="none" stroke="#555555" stroke-width="1.8" stroke-dasharray="8 6" marker-end="url(#message_arrowhead)"/>
+<rect id="m10_label_paper" x="2099" y="863" width="240" height="24" rx="0" fill="#ffffff" stroke="none" stroke-width="1"/>
+<text id="t3baf9e1" xml:space="preserve" font-family="Helvetica, Arial, sans-serif" font-size="17" fill="#1a1a1a" text-anchor="middle"><tspan x="2219" y="881">10. Return confirmed booking</tspan></text>
+<polyline id="m11" points="2097,975 2341,975" fill="none" stroke="#555555" stroke-width="1.8" stroke-dasharray="8 6" marker-end="url(#message_arrowhead)"/>
+<rect id="m11_label_paper" x="2082.5" y="947" width="273" height="24" rx="0" fill="#ffffff" stroke="none" stroke-width="1"/>
+<text id="tea1190e" xml:space="preserve" font-family="Helvetica, Arial, sans-serif" font-size="17" fill="#1a1a1a" text-anchor="middle"><tspan x="2219" y="965">11. Return 504 outcome unknown</tspan></text>
+<polyline id="m12" points="2341,1033 2097,1033" fill="none" stroke="#555555" stroke-width="1.8" marker-end="url(#message_arrowhead)"/>
+<rect id="m12_label_paper" x="2108.5" y="1005" width="221" height="24" rx="0" fill="#ffffff" stroke="none" stroke-width="1"/>
+<text id="t5db8093" xml:space="preserve" font-family="Helvetica, Arial, sans-serif" font-size="17" fill="#1a1a1a" text-anchor="middle"><tspan x="2219" y="1023">12. Re-read booking status</tspan></text>
+<polyline id="m13" points="1365,1153 1428,1153 1428,1171 1365,1171" fill="none" stroke="#555555" stroke-width="1.8" marker-end="url(#message_arrowhead)"/>
+<rect id="m13_label_paper" x="1299.5" y="1125" width="193" height="24" rx="0" fill="#ffffff" stroke="none" stroke-width="1"/>
+<text id="tbc51f1b" xml:space="preserve" font-family="Helvetica, Arial, sans-serif" font-size="17" fill="#1a1a1a" text-anchor="middle"><tspan x="1396" y="1143">13. Release at check-in</tspan></text>
+<polyline id="m14" points="1365,1211 1609,1211" fill="none" stroke="#555555" stroke-width="1.8" marker-end="url(#message_arrowhead)"/>
+<rect id="m14_label_paper" x="1369" y="1183" width="236" height="24" rx="0" fill="#ffffff" stroke="none" stroke-width="1"/>
+<text id="t44d37ff" xml:space="preserve" font-family="Helvetica, Arial, sans-serif" font-size="17" fill="#1a1a1a" text-anchor="middle"><tspan x="1487" y="1201">14. Release escrow payment</tspan></text>
+<polyline id="footer_rule" points="30,1249 2456,1249" fill="none" stroke="#d3dde7" stroke-width="1"/>
+<text id="tc5e7d13" xml:space="preserve" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#40556c" text-anchor="start"><tspan x="30" y="1276">Open proposals: PQ-48, PQ-52, PQ-58, PQ-59, PQ-61</tspan></text>
+<text id="tbd01901" xml:space="preserve" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#40556c" text-anchor="end"><tspan x="2456" y="1306">Legend: Solid = synchronous  ·  Dashed = Kafka or reply  ·  alt = conditional branch</tspan></text>
+<text id="t9acc987" xml:space="preserve" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#40556c" text-anchor="end"><tspan x="2456" y="1333">Component</tspan></text>
+<rect id="legend_component_swatch" x="2351" y="1320" width="17" height="13" rx="3" fill="#85BBF0" stroke="#5D82A8" stroke-width="1"/>
+<text id="t8af1d22" xml:space="preserve" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#40556c" text-anchor="end"><tspan x="2331" y="1333">Container</tspan></text>
+<rect id="legend_container_swatch" x="2239" y="1320" width="17" height="13" rx="3" fill="#438DD5" stroke="#2E6295" stroke-width="1"/>
+<text id="t3a00f42" xml:space="preserve" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#40556c" text-anchor="end"><tspan x="2219" y="1333">External System</tspan></text>
+<rect id="legend_system_swatch" x="2081" y="1320" width="17" height="13" rx="3" fill="#999999" stroke="#6B6B6B" stroke-width="1"/>
+</svg>

@@ -233,7 +233,7 @@ Mức cơ sở ở trần contract gồm: nền 0.30, `ALL` 0.15, `ANY` 0.325, b
 
 **Giảm CPU mà không đổi thiết kế:** healthcheck 30 s thay vì 10 s (0.033 thay vì 0.10 vCPU); `max_parallel_workers_per_gather = 0` để một truy vấn không chiếm cả hai vCPU; `jit = off`; `autovacuum_max_workers = 1` mỗi instance; `pg_dump` chạy **lần lượt** ngoài giờ demo; ES tắt monitoring, ML.
 
-**Số kết nối khác số truy vấn cùng chạy.** Pool ở §3.1 cho tối đa khoảng 106 kết nối (Account, Search, Booking 26 mỗi service vì có 2 instance theo D03, nơi đặt Search chờ PQ-117; Catalogue 13; ba service còn lại 5 mỗi service, giả định) trên 2 vCPU. Vì vậy Search đặt bulkhead **3 truy vấn tìm kiếm cùng lúc mỗi shard mỗi instance** (`ALL` + `ANY`), B1 luôn ít hơn trần này một chỗ (§7.8).
+**Số kết nối khác số truy vấn cùng chạy.** Pool ở §3.1 cho tối đa khoảng 106 kết nối (Account, Search, Booking 26 mỗi service vì có 2 instance theo D03, hai instance Search ở Máy 1 và 2, PQ-117; Catalogue 13; ba service còn lại 5 mỗi service, giả định) trên 2 vCPU. Vì vậy Search đặt bulkhead **3 truy vấn tìm kiếm cùng lúc mỗi shard mỗi instance** (`ALL` + `ANY`), B1 luôn ít hơn trần này một chỗ (§7.8).
 
 **Nếu đo thấy vượt 70% ở tải demo hoặc vượt 85% ở trần contract:** (1) các mục giảm CPU ở trên; (2) hạ bulkhead Search; (3) chuyển Elasticsearch sang máy khác. Tài khoản B đã dùng hết 8 vCPU nên **không nâng Máy 6 tại chỗ được**; chỗ dư duy nhất là 4 vCPU ở tài khoản C, tranh với việc nâng Máy 4 cho k3s ([[sandbox/planning/plan-milestone-2/plan-m2-01-deployment-research/07-source-review|DR-19]]). Bước (3) phải hỏi người dùng.
 
@@ -650,7 +650,7 @@ Danh sách city (PP-API-01) nằm trong bộ nhớ Catalogue 24 h, không thêm 
 | Token Revocation Store | Bộ đếm login có đường dự phòng | Kiểm thu hồi: lỗi thì trả `503` (D07 E1) |
 | Elasticsearch (chết, hoặc chậm quá ngưỡng §7.8) | `ALL`, `ANY` qua B1 | Phần `ANY` vượt giới hạn tải của B1 nhận `SEARCH_UNAVAILABLE` `retryable` |
 | Máy 6 | FE tĩnh, Gateway trả `503` có kiểm soát | **Toàn bộ PP**, kể cả B1. Khôi phục từ volume hoặc backup |
-| Máy 1 hoặc Máy 2 | Mọi DB; Account, Booking (và Search nếu PQ-117 chốt) còn instance ở máy kia | Service 1 instance nằm trên máy đó |
+| Máy 1 hoặc Máy 2 | Mọi DB; Account, Booking, Search (PQ-117) còn instance ở máy kia | Service 1 instance nằm trên máy đó |
 
 **Login khi `account_global` chết:** route còn trong Redis thì đăng nhập bình thường; miss thì trả **`503` "dịch vụ tạm thời không khả dụng"**, không trả "sai mật khẩu", không cộng bộ đếm khóa và **không dò** hai shard.
 

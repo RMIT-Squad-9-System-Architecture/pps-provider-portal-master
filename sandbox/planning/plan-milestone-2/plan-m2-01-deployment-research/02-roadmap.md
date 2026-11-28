@@ -4,7 +4,7 @@ tags: [planning, milestone-2, deployment, roadmap, pps]
 aliases: [PLAN-M2-01 Roadmap, Deployment Roadmap, Lộ trình deploy]
 status: In Progress
 created: 2026-11-24
-updated: 2026-11-25
+updated: 2026-11-28
 ---
 # 🗺️ PLAN-M2-01 - Lộ trình tuyến tính GĐ0 → GĐ7
 
@@ -73,7 +73,8 @@ Chạy song song M1 nên chỉ đọc, hỏi và quyết; không tạo tài nguy
 
 - [x] Chọn phương án hosting: **A** (PQ-104, 2026-11-25)
 - [x] Cập nhật trạng thái rationale (phần hosting đã duyệt, 2026-11-25)
-- [ ] Team PP review plan này; xác nhận Search chạy trên cả Máy 1 và 2 (PQ-117)
+- [ ] Team PP review plan này
+- [x] Xác nhận Search chạy trên cả Máy 1 và 2 (PQ-117, 2026-11-28)
 - [x] Hải và Minh chốt nơi đặt DB (PQ-119, DR-24): 15 PostgreSQL ở Máy 6, rationale 04 và 05 sửa cùng đợt (2026-11-25, Hải xác nhận qua Minh)
 - [ ] Ba chủ tài khoản là ba người khác nhau, đủ điều kiện Free Trial: chưa từng trả tiền Google Cloud / Maps / Firebase, chưa từng đăng ký trial (PQ-105, PQ-111, DR-23)
 - [ ] Chốt domain (PQ-106)
@@ -119,7 +120,7 @@ Chạy song song M1 nên chỉ đọc, hỏi và quyết; không tạo tài nguy
 
 ### GĐ4 - Deploy service thật + CI/CD
 
-- [ ] 7 service PP (10 instance theo D03; hai instance Search đặt theo PQ-117) đúng máy theo [[sandbox/planning/plan-milestone-2/plan-m2-01-deployment-research/04-service-placement-and-capacity|Placement]]
+- [ ] 7 service PP (10 instance theo D03; hai instance Search ở Máy 1 và 2, PQ-117) đúng máy theo [[sandbox/planning/plan-milestone-2/plan-m2-01-deployment-research/04-service-placement-and-capacity|Placement]]
 - [ ] Image đẩy lên registry **private** (TW-E02, DR-16), VM pull bằng token chỉ đọc
 - [ ] Script seed data cho mọi tính năng cốt lõi (hướng dẫn nộp M2 mục 2)
 - [ ] Xác minh Cloud Monitoring nhận phân bố độ trễ Search để tính p95, Kafka consumer lag từ nguồn Kafka và tuổi outbox từ service. Xác minh tra log Booking/PMS qua `correlationId` trong Cloud Logging.
@@ -168,6 +169,7 @@ Chạy song song M1 nên chỉ đọc, hỏi và quyết; không tạo tài nguy
 | 2026-11-25 | GĐ0 | Tài liệu nguồn chốt phương án A, bỏ phương án B: đóng PQ-104, PQ-101; rationale hosting duyệt; thêm DR-19 → DR-23, PQ-116 → PQ-118; GĐ0 ⚪ → 🟡 | Tài liệu nguồn (bản 25/11/2026), yêu cầu người dùng 2026-11-25 |
 | 2026-11-25 | GĐ0 | Pull `main` (f5382c1): PQ-22, PQ-27 chốt đặt DB ở Máy 1, 2 lệch với Máy 6 của phương án A → thêm DR-24, PQ-119; PQ-31, PQ-32 có đề xuất của PP → cập nhật PQ-113, PQ-114; rationale hosting đổi số 04 → 05 | `main` f5382c1 |
 | 2026-11-25 | GĐ0 | D05 sửa PS1, PS2: 15 PostgreSQL, không standby; **PQ-119 chốt (d)**, DR-24 xử lý; thêm Elasticsearch vào Máy 6, luồng N6 thêm 9200. Chưa tạo tài nguyên cloud nào | Tran Nhat Minh đề xuất, Tran Dinh Hai xác nhận 2026-11-25 (Minh báo lại) |
+| 2026-11-28 | GĐ0 | **PQ-117 chốt**: Search chạy trên cả Máy 1 và 2; DR-01 đã xử lý. Chưa tạo tài nguyên cloud nào | Tran Nhat Minh đồng ý 2026-11-27, team PP chốt V6 của D15 ngày 2026-11-28 |
 
 ## 🔗 Liên kết kiến thức
 - [[sandbox/planning/plan-milestone-2/plan-m2-01-deployment-research/01-overview|Overview]]

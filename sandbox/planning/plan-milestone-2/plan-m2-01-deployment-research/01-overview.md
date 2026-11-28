@@ -4,7 +4,7 @@ tags: [planning, milestone-2, deployment, devops, ultimo, pps]
 aliases: [PLAN-M2-01 Overview, Deployment Research Plan]
 status: In Progress
 created: 2026-11-24
-updated: 2026-11-25
+updated: 2026-11-28
 ---
 # 🚢 PLAN-M2-01 - Nghiên cứu deploy RoomScanner
 
@@ -76,7 +76,7 @@ updated: 2026-11-25
 | 6 | VPC custom mode, peering hình sao A-C, B-C, dải IP 10.10 / 10.20 / 10.30, IP nội bộ | ✅ Đã chốt | Tài liệu nguồn, 25/11/2026 |
 | 7 | Docker Compose trước; k3s chỉ khi Compose ổn, không kịp thì bỏ | ✅ Đã chốt | Tài liệu nguồn, 25/11/2026; điều kiện go/no-go chi tiết: PQ-109 |
 | 8 | Login (Account) và Booking chạy trên cả Máy 1 và 2 | ✅ Đã chốt | Tài liệu nguồn, 25/11/2026 |
-| 9 | Search cũng chạy trên cả Máy 1 và 2 | 📝 Đề xuất của plan (DR-01) | PQ-117 |
+| 9 | Search cũng chạy trên cả Máy 1 và 2 | ✅ Đã chốt | Team PP 2026-11-28, V6 của D15 (DR-01, PQ-117) |
 | 10 | Chủ tài khoản, domain, CP xác nhận, Gateway/Discovery trên Máy 4 | ❓ Chưa có | PQ-105 (B, C), PQ-111 (A + CP), PQ-106, PQ-110 |
 | 11 | Bên host Máy 5, Kafka liên squad, cách lùi khi mất tài khoản | ❓ Chưa có | PQ-113, PQ-114, PQ-116 |
 

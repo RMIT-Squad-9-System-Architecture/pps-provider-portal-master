@@ -52,6 +52,8 @@ Service xuất phân bố độ trễ của Search và thời gian giao kết qu
 
 Người dùng chốt công cụ trong yêu cầu cập nhật thiết kế ngày 2026-11-27. Các bước trên là tiêu chí kiểm chứng triển khai.
 
+Ngày 2026-11-28, sau Team Meeting cùng ngày (bỏ Prometheus và Grafana khỏi design), người dùng xác nhận: bỏ Prometheus và Grafana, chuyển sang Cloud Monitoring. Vì vậy design vẫn mô tả giám sát bằng Cloud Monitoring, Cloud Logging và Ops Agent. D10, D11 và D14 đã ghi theo quyết định này ở mục "4. Giám sát" của design discussion.
+
 ## 🔗 Liên kết kiến thức
 
 - [[technical-documents/c4/01-context-provider-portal#5.4. Observability|C4 Context §5.4]]

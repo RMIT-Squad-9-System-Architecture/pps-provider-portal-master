@@ -4,7 +4,7 @@ tags: [planning, milestone-2, deployment, review, pps]
 aliases: [Deployment Source Review, Đối chiếu tài liệu VM]
 status: Draft
 created: 2026-11-24
-updated: 2026-11-25
+updated: 2026-11-28
 ---
 # 🔍 Đối chiếu tài liệu nguồn với design và requirement
 
@@ -17,7 +17,7 @@ updated: 2026-11-25
 
 | ID | Mức | Tài liệu nguồn | Đối chiếu | Cách xử lý trong plan |
 |---|---|---|---|---|
-| DR-01 | 🔴 | Chỉ login và booking chạy trên cả hai máy; service còn lại mỗi service một máy (bản chốt 25/11 giữ nguyên) | Contract `02-kafka-topics.md`: mỗi request topic có ≥ 2 instance đọc; D03: **Search x 2** | Thêm Search vào cả Máy 1 và 2 (Placement §1); chờ xác nhận PQ-117 |
+| DR-01 | 🔴 | Chỉ login và booking chạy trên cả hai máy; service còn lại mỗi service một máy (bản chốt 25/11 giữ nguyên) | Contract `02-kafka-topics.md`: mỗi request topic có ≥ 2 instance đọc; D03: **Search x 2** | ✅ Thêm Search vào cả Máy 1 và 2 (Placement §1); chốt 2026-11-28 (PQ-117) |
 | DR-02 | 🟡 | 2 nhóm Redis (thu hồi JWE; cache + định tuyến) | D03 có **4 Redis**; PP-LOGIN-M04 cần Redis riêng cho thu hồi; D04 R11 thêm bộ đếm login sai | 4 Redis trên Máy 6; kho đếm rate limit chờ D07 |
 | DR-03 | 🔴 | "API Gateway, Service Discovery" dùng chung | Contract có `PP_GATEWAY_URL` và `CP_GATEWAY_URL` riêng; D03 có Gateway PP và 2 Eureka | PQ-110 |
 | DR-04 | 🔴 | "Squad đối tác chỉ truy cập máy 5" | BE-U09 bắt PMS liên squad đi qua message broker, trong khi Kafka ở Máy 4 | PQ-114; PP đề xuất PMS nối broker của từng squad ([[design-rationales/integration-design-rationales/02-pms-shared-design-rationale\|Rationale PMS]] PM4, PLAN-M1-02 PQ-32), chờ CP + Squad 10 |

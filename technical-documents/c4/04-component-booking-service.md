@@ -32,9 +32,9 @@ created: 2026-11-26
 
 Sơ đồ đọc từ trên xuống theo L1. API Gateway và Customer Portal gọi vào hàng điểm vào; điểm vào chỉ gọi Service; Service dùng Domain Model và gọi Repository; Repository ánh xạ Domain Model và đọc ghi kho dữ liệu ở hàng dưới cùng. Đường liền là lời gọi đồng bộ (HTTP, in-process, JDBC, RESP), đường đứt là trao đổi qua Kafka. Khung đứt bao ngoài là ranh giới container Booking Service, chạy 2 instance theo D08; boundary và component không vẽ box chồng (MI-8). Container ngoài ranh giới có nhiều instance thì vẽ box chồng lệch như D08: `Discovery Service x 2` là hai box (MI-1 → MI-3).
 
-Theo quyết định Q6 của D10, ngoài ranh giới chỉ vẽ những container và hệ thống mà Booking gọi trực tiếp hoặc gọi vào Booking: API Gateway, Discovery Service, Kafka Broker, `booking_vn`, `booking_th`, `booking_global`, Booking Routing Cache, PayPal Sandbox và Customer Portal. Search, Catalogue, Account và PMS Integration chỉ trao đổi với Booking qua Kafka, nên tên của chúng nằm trên nhãn mũi tên Kafka thay vì có box riêng (ARCH-D04). Mã element ngoài ranh giới giữ đúng mã của D08.
+Theo quyết định Q6 của D10, ngoài ranh giới chỉ vẽ những container và hệ thống mà Booking gọi trực tiếp hoặc gọi vào Booking: API Gateway, Discovery Service, Kafka Broker, `booking_vn`, `booking_th`, `booking_global`, Booking Routing Cache, PayPal Sandbox và Customer Portal. Search, Catalogue, Account và PMS Integration chỉ trao đổi với Booking qua Kafka. Tên các service này được ghi trong đặc tả quan hệ ở §5 (ARCH-D04). Mã element ngoài ranh giới giữ đúng mã của D08.
 
-Sơ đồ và SVG được sinh bằng script từ spec ở §5 (D10 plan v3, phương án A4). Lệch plan: mũi tên đi vuông góc qua khe giữa hàng và cột thay vì mũi tên thẳng, để không mũi tên nào cắt qua box; nhãn được đặt bằng thuật toán tránh chồng nhau. Obsidian Excalidraw xuất lại SVG khi mở và lưu file.
+Sơ đồ và SVG lấy các quan hệ từ spec ở §5. Bên trong ranh giới Booking Service, bốn khung nét đứt phân nhóm Controller, Service, Domain Model và Repository. Hai component hạ tầng có box riêng bên trong Booking Service. Các hàng được giãn theo chiều dọc và mỗi khung tầng có khoảng đệm quanh component. Mọi mũi tên dùng nét liền, với động từ ngắn đặt phía trên đoạn ngang. Chi tiết công nghệ và giao thức nằm trong §5. Obsidian Excalidraw xuất lại SVG khi mở và lưu file.
 
 ## 2. Element
 
@@ -164,7 +164,7 @@ Mọi thao tác ghi gửi `If-Match: <version>`; phản hồi luôn có `allowed
 
 ## 5. Spec
 
-Mã element ngoài ranh giới thống nhất với D08. Mỗi element và quan hệ có `covers`. Mũi tên trên sơ đồ có `customData.relId` bằng `id` của quan hệ; chữ trên mũi tên là `label [tech]`.
+Mã element ngoài ranh giới thống nhất với D08. Mỗi element và quan hệ có `covers`. Mũi tên trên sơ đồ có `customData.relId` bằng `id` của quan hệ. `label` và `tech` ghi mô tả đầy đủ và công nghệ của quan hệ.
 
 ```json
 {
@@ -1063,7 +1063,14 @@ Booking Service chạy 2 instance ở Máy 1 và Máy 2 theo D03 và PLAN-M2-01;
 
 ### 4. Observability
 
-Theo dõi consumer lag của `pp-booking-requests` và `pp-booking-{vn,th}`, số bản ghi outbox `PENDING` và tuổi bản ghi cũ nhất, số thao tác tiền `FAILED`, trạng thái breaker `paypal` và số booking reconciler phải đối soát (📝 D06 §5, D05 §9). `X-Request-Id` từ Gateway được ghi vào log của Booking để nối log. Nền tảng dashboard, SLO và ngưỡng cảnh báo do D15 chốt và đo ở GĐ2.
+Theo dõi consumer lag của `pp-booking-requests` và `pp-booking-{vn,th}`, số bản ghi outbox `PENDING` và tuổi bản ghi cũ nhất, số thao tác tiền `FAILED`, trạng thái breaker `paypal` và số booking reconciler phải đối soát (📝 D06 §5, D05 §9). `X-Request-Id` từ Gateway được ghi vào log của Booking để nối log.
+
+Công cụ giám sát là Cloud Monitoring, Cloud Logging và Ops Agent (✅ [[design-rationales/architecture-design-rationales/09-gcp-observability-rationale|Rationale 09]]):
+
+- **Số đo và dashboard.** Booking xuất số đo ứng dụng qua OpenTelemetry; Ops Agent trên Máy 1 và 2 gửi vào Cloud Monitoring. Consumer lag lấy từ phép đo offset Kafka theo group và partition.
+- **Cảnh báo và SLO.** SLO **đề xuất**, chưa đo ([[technical-documents/c4/01-context-provider-portal#5.4. Observability|C4 Context §5.4]]): giao kết quả booking cho CP trong 30 s và không mất message `rs.booking.outcome`, lấy tuổi outbox làm tín hiệu sớm. Message mới vào DLT của Booking phát log có cấu trúc để tạo cảnh báo theo log; cảnh báo outbox dựa trên tuổi bản ghi chưa publish lâu nhất. Ngưỡng đo ở GĐ2.
+- **Tra log.** Trong Cloud Logging, lọc theo `X-Request-Id` cho HTTP và `correlationId` cho Kafka.
+- **Giới hạn trace.** M2 lần theo luồng giữa các service bằng log tương quan, chưa có distributed tracing.
 
 ### 5. Multi-tenancy
 
@@ -1087,9 +1094,9 @@ Container Booking Service chạy **2 instance** cố định (D03, D08); hai ins
 | L2 | Booking Service → Discovery Service "Registers / sends heartbeat [HTTP]". Mũi tên Gateway → Discovery "Resolves service instances" là quan hệ giữa hai container, đã có ở D08 nên không vẽ lại ở đây |
 | Multi-instance | `Discovery Service x 2` hai box chồng lệch; boundary Booking Service x 2 và component không vẽ chồng (MI-8) |
 | ARCH-D02 | Component nói chuyện với nhau, với đối tác Customer Portal (Kafka, PP-API-09) và với hệ thống ngoài PayPal Sandbox |
-| ARCH-D05 | Mỗi box có tên, `[Kind: Technology]` và trách nhiệm; mỗi mũi tên có nhãn bắt đầu bằng động từ và kênh trong ngoặc vuông |
-| Kết nối | Đồ thị liên thông, mọi mũi tên bind vào element ở hai đầu; script kiểm `check_d10.js` (AC-30) đạt |
-| Trình bày | Có tiêu đề, ngày, legend; Kafka nét đứt. Kiểm hình học trên 44 mũi tên: 0 nhãn chồng nhau, 0 nhãn đè lên box hoặc đường của mũi tên khác. Đã đối chiếu ảnh render SVG nền sáng. |
+| ARCH-D05 | Mỗi box có tên, `[Kind: Technology]` và trách nhiệm. Mũi tên có nhãn động từ ngắn. Công nghệ của từng quan hệ ghi ở §5. |
+| Kết nối | Đồ thị liên thông khi tính quan hệ chứa component. Cả 44 mũi tên bind đúng hai đầu theo spec ở §5. |
+| Trình bày | Bốn khung có khoảng đệm quanh các component theo tầng trong spec. Bản Excalidraw và SVG khớp đủ 44 mũi tên nét liền và nhãn phía trên đường nối. |
 | API frontend | Đã đối chiếu với D12 §5; PQ-60 đóng (§4) |
 
 ## 🔗 Liên kết kiến thức

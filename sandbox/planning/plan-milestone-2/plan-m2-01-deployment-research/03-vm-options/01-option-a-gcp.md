@@ -4,7 +4,7 @@ tags: [planning, milestone-2, deployment, gcp, vm, pps]
 aliases: [Option A GCP, Phương án A thuần GCP]
 status: Đã chốt
 created: 2026-11-24
-updated: 2026-11-25
+updated: 2026-11-28
 ---
 # ☁️ Phương án A - thuần GCP
 
@@ -70,7 +70,7 @@ Hai máy backend của một team dùng chung Máy 6 của team đó, nên tắt
 
 - Máy 1, 2 dùng 8 GB cho an toàn; 4 GB không đủ theo [[sandbox/planning/plan-milestone-2/plan-m2-01-deployment-research/04-service-placement-and-capacity#2. Ngân sách RAM|ngân sách RAM]].
 - "Nhận kết nối từ internet: Không" chỉ nói chiều **vào**; các máy vẫn cần đi ra ngoài (PayPal, Google, SMTP, R2, pull image) - DR-06.
-- Plan đặt thêm **Search** trên cả Máy 1 và 2 của PP (DR-01, PQ-117). Phân bổ service PP cụ thể: [[sandbox/planning/plan-milestone-2/plan-m2-01-deployment-research/04-service-placement-and-capacity|Placement]].
+- **Search** cũng chạy trên cả Máy 1 và 2 của PP (chốt 2026-11-28; DR-01, PQ-117). Phân bổ service PP cụ thể: [[sandbox/planning/plan-milestone-2/plan-m2-01-deployment-research/04-service-placement-and-capacity|Placement]].
 
 ## 3. Tài khoản
 
@@ -120,7 +120,7 @@ Tổng chỉ đủ **hai lượt** 2 vCPU. Nếu cả A và B cùng phải chuy�
 | Dải IP, VPC custom mode, peering hình sao A-C, B-C, IP nội bộ | ✅ Chốt 2026-11-25 |
 | Docker Compose trước, k3s sau khi Compose ổn | ✅ Chốt 2026-11-25; điều kiện go/no-go chi tiết còn PQ-109 |
 | Login và Booking chạy trên cả hai máy | ✅ Chốt 2026-11-25 |
-| Search chạy trên cả hai máy | 📝 Plan đề xuất (PQ-117) |
+| Search chạy trên cả hai máy | ✅ Chốt 2026-11-28 (PQ-117) |
 | Tên chủ tài khoản, domain, CP xác nhận, Gateway/Discovery trên Máy 4 | ❓ PQ-105, PQ-106, PQ-111, PQ-110 |
 | Bên host Máy 5, đường Kafka liên squad | ❓ PQ-113, PQ-114 |
 

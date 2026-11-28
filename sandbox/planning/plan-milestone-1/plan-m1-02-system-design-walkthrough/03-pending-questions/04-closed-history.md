@@ -8,7 +8,7 @@ created: 2026-11-24
 # 🗃️ Đã chốt - lịch sử
 
 > [!abstract] Tóm tắt
-> Lịch sử lưu 70 mục đã chốt tính đến 2026-11-26, kèm nguồn. Cột "Mã gốc" dùng để tra từ tài liệu cũ. D06 ghi sáu quyết định phỏng vấn Q0–Q5 tại đây. Các đề xuất cần quyết định của team hoặc partner tiếp tục theo dõi trong sổ mở.
+> Lịch sử lưu 76 mục đã chốt tính đến 2026-11-27, kèm nguồn. Cột "Mã gốc" dùng để tra từ tài liệu cũ. Q0–Q5 của D06 và D14 được ghi theo từng lượt phỏng vấn. Các đề xuất cần quyết định của team hoặc partner tiếp tục theo dõi trong sổ mở.
 
 **Điều hướng:** ⬆ [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/00-index|Pending Questions]] · ← Prev [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/03-cp-team|Team CP]] · Next → [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/05-d04-decision-analysis|Phân tích D04]]
 
@@ -86,6 +86,12 @@ created: 2026-11-24
 | D07 Q2 · E2 | Thời hạn và nơi giữ token trên FE | **Access JWE 15 phút trong bộ nhớ, refresh 7 ngày trong cookie HttpOnly**, vì XSS không đọc được refresh token; FE và Gateway cùng domain gốc, có CORS. Đã loại: cả hai ở `localStorage`, cả hai ở cookie ([[design-rationales/architecture-design-rationales/07-edge-security-resilience-rationale\|Rationale 07]]) | Tran Dinh Hai 2026-11-25 |
 | PQ-56 · CL-02 · D05 Q7 | Có thể dùng Elasticsearch cho PP-SEARCH-M01? | ✅ Giảng viên cho phép và yêu cầu giải thích lựa chọn. D05 dùng chỉ mục dẫn xuất từ PostgreSQL cho `ANY` | Dr. Tri Huynh, [[assignment-requirements/clarifications/02-2026-11-25-elasticsearch-fts\|CL-02]] |
 | PQ-60 · D12 §5 · D10 Q2 | API REST cho PP FE | Giữ bộ API của D12 §5 (danh sách keyset, chi tiết, duyệt, hủy, archive, `funds-retry`, `If-Match`, `allowedActions`, `unavailableCountries`); thêm lặp lại an toàn, `409 VERSION_CONFLICT` chỉ khi lệch version và chưa đạt đích, `504 OUTCOME_UNKNOWN` (phần lấy từ D07 vẫn đề xuất, PQ-61). Đã loại: bỏ `funds-retry`; đổi sang `PATCH` trạng thái | Tran Nhat Minh xác nhận ở D10, 2026-11-26 ([[technical-documents/c4/04-component-booking-service#4. API REST cho frontend (PQ-60)\|C4 L3 Booking Service §4]]) |
+| D14 Q0 | Phạm vi D14 | Đủ bốn đầu ra: sequence và Note 08, walkthrough, rationale và handoff, cập nhật truy vết và trạng thái. | Tran Nhat Minh, phỏng vấn 2026-11-27 ([[design-rationales/architecture-design-rationales/10-feature-flow-traces-rationale\|Rationale 10]]) |
+| D14 Q1 | Số sơ đồ và luồng chính | Vẽ S1–S6, chọn S1 booking → duyệt → release escrow làm luồng chính. Các luồng khác ghi bước trong walkthrough §7. | Tran Nhat Minh, phỏng vấn 2026-11-27 ([[design-rationales/architecture-design-rationales/10-feature-flow-traces-rationale\|Rationale 10]]) |
+| D14 Q2 | Cấp của lifeline | Lifeline phẳng. Mặc định dùng container. Tách 2–4 component của service trọng tâm khi cần. FE dùng một lifeline. | Tran Nhat Minh, phỏng vấn 2026-11-27 ([[design-rationales/architecture-design-rationales/10-feature-flow-traces-rationale\|Rationale 10]]) |
+| D14 Q3 | Nhánh và số bước | Mỗi sequence có một khung `alt`, chia phase và tối đa 14 message. Nhánh còn lại theo walkthrough. | Tran Nhat Minh, phỏng vấn 2026-11-27 ([[design-rationales/architecture-design-rationales/10-feature-flow-traces-rationale\|Rationale 10]]) |
+| D14 Q4 | Tổ chức file | Một Note 08 và sáu cặp Excalidraw/SVG từ 08-1 → 08-6. Số 07 dành cho S2-08. | Tran Nhat Minh, phỏng vấn 2026-11-27 ([[design-rationales/architecture-design-rationales/10-feature-flow-traces-rationale\|Rationale 10]]) |
+| D14 Q5 | Nhãn và kiểu nét | Nhãn gồm số và cụm động từ ngắn. Gọi đồng bộ dùng nét liền, reply và Kafka dùng nét đứt. Kênh, requirement và tình trạng đề xuất nằm ở bảng message. | Tran Nhat Minh, phỏng vấn 2026-11-27 ([[design-rationales/architecture-design-rationales/10-feature-flow-traces-rationale\|Rationale 10]]) |
 
 ## 🔗 Liên kết kiến thức
 - [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d06-messaging-integration/01-messaging-integration-walkthrough|D06 Messaging & Integration]]

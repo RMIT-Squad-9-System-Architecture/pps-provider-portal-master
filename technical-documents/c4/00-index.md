@@ -23,8 +23,24 @@ aliases: [C4 Architecture Documents]
 | 04 | [[technical-documents/c4/04-component-booking-service\|C4 L3 - Booking Service]] | Backend component 1/2 (ARCH-D02): element, quan hệ + traceability, API frontend (PQ-60), spec, 7 mục design discussion, checklist (Draft v1, D10) |
 | 04 | [[technical-documents/c4/04-component-booking-service.excalidraw\|04-component-booking-service.excalidraw]] | Sơ đồ Excalidraw Booking Service (sinh từ spec, 4 tầng L1) |
 | 04 | [[technical-documents/c4/04-component-booking-service.excalidraw.svg\|04-component-booking-service.excalidraw.svg]] | Bản SVG nền sáng |
+| 05 | [[technical-documents/c4/05-component-pms-integration-service\|C4 L3 - PMS Integration Service]] | Backend component 2/2 (ARCH-D02): element, quan hệ + traceability, bảng chuyển trạng thái SM-14 → SM-17, topic/group/thời gian (PP đề xuất, PQ-42), spec, 7 mục design discussion, checklist (Draft v1, D11) |
+| 05 | [[technical-documents/c4/05-component-pms-integration-service.excalidraw\|05-component-pms-integration-service.excalidraw]] | Sơ đồ Excalidraw PMS Integration Service (sinh từ spec, 4 tầng L1, `json` thường) |
+| 05 | [[technical-documents/c4/05-component-pms-integration-service.excalidraw.svg\|05-component-pms-integration-service.excalidraw.svg]] | Bản SVG nền sáng |
 | 06 | [[technical-documents/c4/06-component-booking-components\|C4 L3 - Booking Components]] | Frontend component 1/2 (ARCH-D03): element, traceability, spec, 7 mục discussion, checklist (Draft v1, D12, PQ-59). Số 04, 05 dành cho D10, D11; 07 cho S2-08 |
 | 06 | [[technical-documents/c4/06-component-booking-components.excalidraw\|06-component-booking-components.excalidraw]] | Sơ đồ Excalidraw Booking Components |
+| 08 | [[technical-documents/c4/08-sequence-feature-flows\|C4 Sequence - Feature Flow Traces]] | D14 v1 (S1-27), sáu sequence, đặc tả JSON, truy vết từng message và checklist. S1 là luồng chính |
+| 08-1 | [[technical-documents/c4/08-1-sequence-booking-approval-escrow.excalidraw\|S1 Excalidraw]] | Booking → duyệt → release escrow 🎁 (luồng chính) |
+| 08-1 | [[technical-documents/c4/08-1-sequence-booking-approval-escrow.excalidraw.svg\|S1 SVG]] | Bản xuất của luồng booking và escrow |
+| 08-2 | [[technical-documents/c4/08-2-sequence-login-refresh-logout.excalidraw\|S2 Excalidraw]] | Login, refresh, logout và thu hồi token |
+| 08-2 | [[technical-documents/c4/08-2-sequence-login-refresh-logout.excalidraw.svg\|S2 SVG]] | Bản xuất của luồng quản lý phiên |
+| 08-3 | [[technical-documents/c4/08-3-sequence-booking-failover.excalidraw\|S3 Excalidraw]] | Hai cửa failover Booking qua Gateway và Kafka |
+| 08-3 | [[technical-documents/c4/08-3-sequence-booking-failover.excalidraw.svg\|S3 SVG]] | Bản xuất của luồng failover Booking |
+| 08-4 | [[technical-documents/c4/08-4-sequence-search-es-fallback.excalidraw\|S4 Excalidraw]] | Tìm kiếm `ANY` qua Elasticsearch và đường lùi B1 |
+| 08-4 | [[technical-documents/c4/08-4-sequence-search-es-fallback.excalidraw.svg\|S4 SVG]] | Bản xuất của luồng tìm kiếm và phục hồi |
+| 08-5 | [[technical-documents/c4/08-5-sequence-pms-create.excalidraw\|S5 Excalidraw]] | Tạo booking từ Shared PMS |
+| 08-5 | [[technical-documents/c4/08-5-sequence-pms-create.excalidraw.svg\|S5 SVG]] | Bản xuất của luồng PMS tạo booking |
+| 08-6 | [[technical-documents/c4/08-6-sequence-pms-publish.excalidraw\|S6 Excalidraw]] | Publish phòng lên Shared PMS |
+| 08-6 | [[technical-documents/c4/08-6-sequence-pms-publish.excalidraw.svg\|S6 SVG]] | Bản xuất của luồng publish phòng |
 
 ## 🔗 Liên kết kiến thức
 - [[knowledge/w1/03-c4-model/00-index|C4 Model Knowledge]]

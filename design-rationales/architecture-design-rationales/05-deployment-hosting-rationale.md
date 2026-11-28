@@ -8,7 +8,7 @@ approved: 2026-11-25
 # 🚢 Hosting và phân bổ máy Milestone 2 - Design Rationale
 
 > [!abstract] Tóm tắt
-> **Đã chốt 2026-11-25:** deploy squad lên **10 VM trên 3 tài khoản GCP Free Trial** (phương án A), Docker Compose trước, k3s là điểm cộng sau. Phương án B (AWS + GCP) không chọn. `status: approved` chỉ áp dụng cho **phần hosting**; ba điểm H3 (Search), H5 (domain) và điều kiện go/no-go của H6 còn là đề xuất, CP xác nhận còn chờ PQ-111.
+> **Đã chốt 2026-11-25:** deploy squad lên **10 VM trên 3 tài khoản GCP Free Trial** (phương án A), Docker Compose trước, k3s là điểm cộng sau. Phương án B (AWS + GCP) không chọn. `status: approved` chỉ áp dụng cho **phần hosting**; phần Search của H3 chốt 2026-11-28 (PQ-117); H5 (domain) và điều kiện go/no-go của H6 còn là đề xuất, CP xác nhận còn chờ PQ-111.
 
 **Điều hướng:** [[design-rationales/architecture-design-rationales/00-index|🏠 Architecture Rationales]] · ← Prev [[design-rationales/architecture-design-rationales/04-physical-shard-and-booking-standby-rationale|Physical Shard and Booking Standby]] · Next → [[design-rationales/architecture-design-rationales/06-data-storage-strategy-rationale|Data Storage Strategy]] · [[sandbox/planning/plan-milestone-2/plan-m2-01-deployment-research/00-index|PLAN-M2-01]]
 
@@ -27,7 +27,7 @@ approved: 2026-11-25
 |---|---|---|---|
 | H1 | Phương án A: 3 tài khoản GCP Free Trial, 10 VM, region Singapore, loại máy từng VM; không nâng lên tài khoản trả phí | Một cloud; tài khoản C dư 4 vCPU; 8 vCPU/tài khoản nằm trong giới hạn trial; không bị tính tiền thật | ✅ Chốt 2026-11-25 |
 | H2 | Máy 6 riêng cho DB/cache mỗi team | Tắt một máy backend không mất dữ liệu; DEP-U02 cho phép (tùy chọn) | ✅ Chốt cùng H1 (PQ-103 hỏi thầy, không chặn). ✅ **Mọi DB, Redis, Elasticsearch của PP trên Máy 6** (PQ-119 (d), 2026-11-25; PS1, PS2 của [[design-rationales/architecture-design-rationales/04-physical-shard-and-booking-standby-rationale\|Rationale 04]] đã sửa) |
-| H3 | Account, Booking chạy trên cả Máy 1 và 2; plan thêm **Search** | PP-LOGIN-U06, PP-BOOK-U01; Search: contract ≥ 2 instance mỗi request topic | ✅ Account, Booking · 📝 Search (PQ-117) |
+| H3 | Account, Booking, **Search** chạy trên cả Máy 1 và 2 | PP-LOGIN-U06, PP-BOOK-U01; Search: contract ≥ 2 instance mỗi request topic | ✅ Account, Booking (2026-11-25) · ✅ Search (2026-11-28, PQ-117) |
 | H4 | VPC custom mode, peering hình sao A-C, B-C, dải 10.10 / 10.20 / 10.30, IP nội bộ | A và B chỉ gặp nhau qua Kafka và Gateway | ✅ Chốt 2026-11-25 |
 | H5 | Một domain chung + HTTPS | Google SSO không nhận IP thô; R2 cần domain; cookie cùng site. Tài liệu nguồn chỉ ghi "IP tĩnh hoặc domain" | 📝 Đề xuất (PQ-106) |
 | H6 | Docker Compose trước, k3s sau | Phần bắt buộc không phụ thuộc điểm cộng | ✅ Nguyên tắc · 📝 điều kiện go/no-go (PQ-109) |
@@ -59,11 +59,11 @@ So sánh đầy đủ: [[sandbox/planning/plan-milestone-2/plan-m2-01-deployment
 
 | Hạng mục | Nội dung |
 |---|---|
-| Trạng thái | **Đã duyệt phần hosting** 2026-11-25 (H1, H2, H4, H7; H3 phần Account + Booking; H6 phần nguyên tắc) |
+| Trạng thái | **Đã duyệt phần hosting** 2026-11-25 (H1, H2, H4, H7; H3 phần Account + Booking; H6 phần nguyên tắc). Phần Search của H3 chốt 2026-11-28 (PQ-117) |
 | Nguồn duyệt | Dòng "Quyết định: chọn phương án A (thuần GCP, 3 tài khoản), chốt ngày 25/11/2026" của tài liệu nguồn; người dùng yêu cầu cập nhật plan 2026-11-25. Tài liệu không ghi tên người duyệt; CP xác nhận: PQ-111 |
 | Phạm vi | Chốt phương án **không** cho phép tự tạo tài nguyên cloud (AGENTS §3f.5) |
-| Việc còn mở | [[sandbox/planning/plan-milestone-2/plan-m2-01-deployment-research/09-pending-questions/00-index\|16 PQ]]; chặn GĐ1: PQ-105, PQ-106, PQ-110, PQ-111 |
-| Lịch sử | 2026-11-24 đề xuất A chính, B dự phòng → 2026-11-25 chốt A, bỏ B |
+| Việc còn mở | [[sandbox/planning/plan-milestone-2/plan-m2-01-deployment-research/09-pending-questions/00-index\|15 PQ]]; chặn GĐ1: PQ-105, PQ-106, PQ-110, PQ-111 |
+| Lịch sử | 2026-11-24 đề xuất A chính, B dự phòng → 2026-11-25 chốt A, bỏ B → 2026-11-28 chốt Search trên cả Máy 1 và 2 |
 
 ## 🔗 Liên kết kiến thức
 - [[sandbox/planning/plan-milestone-2/plan-m2-01-deployment-research/01-overview|PLAN-M2-01 Overview]]

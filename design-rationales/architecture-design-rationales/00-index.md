@@ -22,6 +22,8 @@ aliases: [Architecture Design Rationales]
 | 07 | [[design-rationales/architecture-design-rationales/07-edge-security-resilience-rationale\|Edge, Security & Resilience Rationale]] | D07: fail-closed khi Redis thu hồi lỗi và nơi giữ token (chốt 2026-11-25); JWE có chữ ký, breaker theo instance, Eureka, rate limit, quota (đề xuất, PQ-61) |
 | 08 | [[design-rationales/architecture-design-rationales/08-booking-service-component-rationale\|Booking Service Component Rationale]] | D10: 18 component theo L1, sơ đồ gọn, giữ PP-MONEY-M03, API frontend PQ-60 (Tran Nhat Minh chốt 2026-11-26); phần lấy từ D05, D06, D07 vẫn đề xuất |
 | 09 | [[design-rationales/architecture-design-rationales/09-gcp-observability-rationale\|GCP Observability Rationale]] | Người dùng chọn Cloud Monitoring, Cloud Logging và Ops Agent cho PPS M2. GĐ2 → GĐ5 kiểm chứng số đo và cảnh báo. |
+| 10 | [[design-rationales/architecture-design-rationales/10-feature-flow-traces-rationale\|Feature Flow Traces Rationale]] | D14: sáu sequence với S1 là luồng chính, quy ước vẽ Q0 → Q5, trade-off và nguồn của từng khác biệt với spec |
+| 12 | [[design-rationales/architecture-design-rationales/12-pms-integration-component-rationale\|PMS Integration Component Rationale]] | D11: 17 component theo L1, sơ đồ gọn, họ topic `pms.*` trên sơ đồ (Tran Nhat Minh chốt 2026-11-26); Relay Service gửi thẳng lên Kafka và mũi tên lấy từ state machine là đề xuất của plan; giao thức với Shared PMS chờ PQ-42 |
 
 ## 🔗 Liên kết kiến thức
 - [[AGENTS|Project Rules]]
