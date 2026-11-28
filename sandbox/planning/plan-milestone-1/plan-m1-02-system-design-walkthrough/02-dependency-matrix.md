@@ -161,7 +161,7 @@ Phát hiện khi rà soát ngày 2026-11-24. Đây là **đề xuất sửa**; c
 | Ký hiệu ERD + enum với CP | D04, D16 | ✅ CP nhận toàn bộ ký hiệu HO-M1-03 (K45) và cả squad dùng Excalidraw (K46), 2026-11-24 | S1-14, S1-15 |
 | Danh sách city, sub-region squad đối tác | D04, D05, D11 | ✅ CP duyệt 12 `cityCode` (K50); `country_shard_map` không cần dùng chung (PQ-10); Squad 10 ở Hàn Quốc, Nhật Bản (K44, PQ-36) | S1-02, S1-14 |
 | ~~API REST giữa PP FE và Booking chưa có~~ (đã xử lý 2026-11-26) | Không còn chặn | D10 xác nhận D12 §5 (PQ-60 ✅), thêm lặp lại an toàn, `409`, `504`; đổi thì chỉ sửa Booking API và Mapper | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d12-fe-component-business/01-booking-components-walkthrough#5. API đề xuất cho frontend\|D12 §5]] |
-| CP + Squad 10 chưa xác nhận đề xuất PMS | D18, D06, D11 | Gửi CP (PQ-42); design đi tiếp theo đề xuất, dùng mock nếu trễ | [[design-rationales/integration-design-rationales/02-pms-shared-design-rationale\|PMS Shared Design Rationale]] |
+| CP + Squad 10 chưa xác nhận đề xuất PMS | D18, D06, D11 | CP đồng ý 2026-11-25 (PMS plan 0.1, PQ-42 xong); Squad 10 chưa xác nhận, design đi tiếp theo đề xuất, dùng mock nếu trễ | [[design-rationales/integration-design-rationales/02-pms-shared-design-rationale\|PMS Shared Design Rationale]] |
 | Schema theo PQ-13, PQ-23 | D04, D05, D10 | ✅ Chốt ở PQ-43 (R15); tài liệu chữ đã sửa, hình ERD sửa ở PQ-38 | S1-19, PQ-38 |
 
 ## 🔗 Liên kết kiến thức

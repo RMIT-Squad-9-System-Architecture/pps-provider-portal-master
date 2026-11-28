@@ -125,7 +125,7 @@ Dòng của CP chỉ là gợi ý; CP viết ở T65, T66. Idempotency: `correla
 
 | Hạng mục | Trạng thái |
 |---|---|
-| PM1 → PM13 | 🟡 PP chốt đề xuất 2026-11-25; chờ CP và Squad 10 (PQ-42); tin soạn sẵn ở [[sandbox/handoffs/handoffs-milestone-1/ho-m1-01-api-contract-pp-side/02-outgoing-messages-2026-11-25\|Outgoing Messages]] |
+| PM1 → PM13 | 🟡 PP chốt đề xuất 2026-11-25; ✅ CP (Team 18) đồng ý 2026-11-25 kèm điều kiện ở PMS plan 0.1 §5, §7 (`pms-master` PR #3); ⏳ chờ Squad 10. Tin soạn sẵn cũ ở [[sandbox/handoffs/handoffs-milestone-1/ho-m1-01-api-contract-pp-side/02-outgoing-messages-2026-11-25\|Outgoing Messages]] |
 | SM-17 chưa có luồng báo giá và hủy từ PMS | D18 bổ sung |
 | Rating tính theo provider nhưng `partner_rating_snapshot` gắn theo phòng (`publication_id`) | D18 quyết định |
 | Contract 0.2.1 dòng "CP calculates, PP relays" | Sửa qua PR #3 của contract nếu CP đồng ý PM8 |
