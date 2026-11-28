@@ -9,7 +9,7 @@ created: 2026-11-25
 # 🧠 D13 - Walkthrough Headless Components
 
 > [!abstract] Tóm tắt
-> Headless component **của D12**: hành vi dùng lại, không markup, không service, không nghiệp vụ. Trọng tâm là `useHeadlessTable`, dùng cho danh sách booking và danh sách phòng. **H1 → H7 là đề xuất** (PQ-59). Sơ đồ ở đây là **bản làm việc**; sơ đồ chính thức là S2-08 (#37) do Minh vẽ.
+> Headless component **của D12**: hành vi dùng lại, không markup, không service, không nghiệp vụ. Trọng tâm là `useHeadlessTable`, dùng cho danh sách booking và danh sách phòng. **H1 → H7 team duyệt 2026-11-28** (PQ-59). Sơ đồ ở đây là **bản làm việc**; sơ đồ chính thức là S2-08 (#37) do Minh vẽ.
 
 **Điều hướng:** ⬆ [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d13-fe-component-headless/00-index|D13 Index]] · ← Prev [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d12-fe-component-business/01-booking-components-walkthrough|D12 Booking Components]] · Next → [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d14-feature-flow-traces/00-index|D14 Feature Flow Traces]]
 
@@ -34,8 +34,8 @@ created: 2026-11-25
 |---|---|---|
 | ARCH-D03 | Một component nghiệp vụ và **headless của chính nó** | Requirement |
 | FE-U01, FE-U02 | ≥ 2 phần tử UI chung + 2 component nghiệp vụ; tách hành vi khỏi render | Requirement |
-| D09 F7, F8 | Bốn headless, không import service | 📝 PQ-58 |
-| D12 | Loader, hành động trên dòng, template | 📝 PQ-59 |
+| D09 F7, F8 | Bốn headless, không import service | ✅ PQ-58 (2026-11-28) |
+| D12 | Loader, hành động trên dòng, template | ✅ PQ-59 (2026-11-28) |
 | [[knowledge/w3/03-headless-component\|W3 Headless]], [[knowledge/w3/06-interactive-c4-labs\|W3 Labs]] | Định nghĩa và quy tắc phụ thuộc | Kiến thức khóa học |
 
 **Sở hữu:** issue #78 giao Hải **design note** D13; issue #37 (S2-08) giao **Minh** vẽ sơ đồ chính thức, Hải review. Note này không thay sơ đồ đó.
@@ -169,7 +169,7 @@ Chưa có code; làm ở M2.
 | FE-U01, FE-U02 | Thêm D13 §6 |
 | ARCH-D03 (component 2) | Trỏ D13 tạm, đổi sang sơ đồ S2-08 khi có |
 
-Câu hỏi còn mở: [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/00-index|sổ PQ]] (PQ-59).
+Câu hỏi còn mở: [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/00-index|sổ PQ]] (PQ-59 đã chốt 2026-11-28).
 
 ## 9. Tác động tới các design sau
 

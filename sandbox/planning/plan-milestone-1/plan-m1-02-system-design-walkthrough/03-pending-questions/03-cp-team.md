@@ -5,10 +5,10 @@ aliases: [Pending Questions - CP Team, Việc của team CP, Chốt cùng team C
 status: Active
 created: 2026-11-24
 ---
-# 🟩 Team CP (1 câu mở, 5 việc chờ)
+# 🟩 Team CP (1 câu mở, 4 việc chờ)
 
 > [!abstract] Tóm tắt
-> D06 thêm PQ-53 để CP cùng chốt semantics Booking và cấp quyền Kafka. D07 bổ sung số chia quota vào PQ-53 và thêm PQ-57. Bốn việc trước đó tiếp tục chờ gửi, thực hiện hoặc xác nhận. Phản hồi của CP ngày 2026-11-24 ở [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/06-cp-alignment-2026-11-24|CP Alignment]].
+> D06 thêm PQ-53 để CP cùng chốt semantics Booking và cấp quyền Kafka. D07 bổ sung số chia quota vào PQ-53 và thêm PQ-57. Bốn việc trước đó tiếp tục chờ gửi, thực hiện hoặc xác nhận. Ngày 2026-11-28 CP trả lời PQ-57 (đã chốt) và phần quota của PQ-53 (K74, K75). Phản hồi của CP ngày 2026-11-24 ở [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/06-cp-alignment-2026-11-24|CP Alignment]].
 
 **Điều hướng:** ⬆ [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/00-index|Pending Questions]] · ← Prev [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/02-pp-team|Team PP]] · Next → [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/04-closed-history|Đã chốt]]
 
@@ -20,10 +20,9 @@ created: 2026-11-24
 | PQ-40 | Tên bảng thật của CP để thay bảng stub trong ERD của PP? | **Giữ tên stub hiện tại, đổi một lần** khi ghép data model cả squad | CP gửi tên bảng (T02, T09, T15, hạn 28/11) | ✅ PP chốt · ⏳ chờ CP |
 | PQ-41 | Khách của CP đặt phòng Squad 10 qua PMS thì ai thu tiền? | **Đề xuất CP thu và hoàn tiền** | CP chốt trong kế hoạch PMS (T64, 26/11) | ✅ PP đề xuất · ⏳ chờ CP |
 | PQ-47 | CP đồng ý ba điểm của D05 chạm tới contract (một điểm chỉ báo)? | **Đề xuất**, xem §2 | PP gửi qua PR #3, CP trả lời | 📝 PP đề xuất · ⏳ chờ gửi |
-| PQ-53 | CP và PP xử lý attempt hết hạn, kết quả create chưa xác định và quota giữa nhiều SASL principal thế nào? | **Đề xuất** tiếp tục dùng contract ghim cho mặt ngoài trong lúc chờ duyệt. D14 S1 và S3 truy deadline, trạng thái chưa xác định và resend; xem §2 | PP đưa vào bản nháp PR #3, CP xác nhận semantics và cấu hình | ❓ Mở |
-| PQ-57 | Thêm mã `503` cho PP-API-01? | **Đề xuất** `LOCATIONS_UNAVAILABLE`, `retryable = true`, dẫn ở bảng Khi hỏng của D14 | PP gửi qua PR #3, CP trả lời | 📝 PP đề xuất · ⏳ chờ gửi |
+| PQ-53 | CP và PP xử lý attempt hết hạn, kết quả create chưa xác định và quota giữa nhiều SASL principal thế nào? | **Đề xuất** tiếp tục dùng contract ghim cho mặt ngoài trong lúc chờ duyệt. Xem §2 | PP đưa vào bản nháp PR #3, CP xác nhận semantics. Phần quota D07 CP đồng ý 2026-11-28 (K75). D14 S1 và S3 truy deadline, trạng thái chưa xác định và resend | ❓ Mở |
 
-PQ-11 (CP chọn SSO provider nào) đã đóng: hai portal dùng OAuth client riêng nên CP chọn gì cũng không ảnh hưởng PP ([[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/04-closed-history|Đã chốt]]).
+PQ-57 (mã `503` cho PP-API-01) đã đóng 2026-11-28: CP chọn `LOCATIONS_UNAVAILABLE` (K74). PQ-11 (CP chọn SSO provider nào) đã đóng: hai portal dùng OAuth client riêng nên CP chọn gì cũng không ảnh hưởng PP ([[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/04-closed-history|Đã chốt]]).
 
 ## 2. Chi tiết từng mục
 
@@ -82,7 +81,7 @@ Nguồn: [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthroug
 | Create chưa xác định | PP có thể đã commit hold khi CP hết bốn lần gửi hoặc khởi động lại trước khi nhận response muộn. Chốt khi nào order là terminal và khi nào ghi chưa xác định, cách nhận response muộn và ai hủy/nhả hold hoặc đối soát escrow. PP-API-09 hiện tra theo `bookingId`; nếu mất create response, CP có thể chỉ có `orderId`. Xin chốt lookup theo `orderId` hoặc kênh đối soát outcome tương đương |
 | Chống trùng và lỗi terminal | Chốt scope theo operation/nguồn và business key, xử lý payload khác cùng key, giữ lỗi/kết quả terminal theo cửa sổ contract 24 giờ kể cả khi đổi correlation, và cho phép chạy lại lỗi retryable trước kết quả terminal. Đề xuất trả lại kết quả đã lưu với correlation hiện tại. Rà chênh lệch với D05 §5.3 ở PQ-48 và lỗi D05 ở PQ-47 |
 | SASL/SCRAM và quota | Đề xuất một principal mỗi service, ACL theo topic và group dùng thật. Contract đang tính 5 MiB/s theo principal. Xin CP xác nhận cơ chế giữ trần tổng PP khi có nhiều principal, giao D07 định lượng phân bổ. Nếu CP giữ một principal PP, đổi cấu hình credential và gom các grant PP cần dùng vào principal chung, giữ topic/group của service |
-| Số chia quota (D07) | Đề xuất chia 5 MiB/s: search 3072, booking 1024, catalogue / rating / pms 256, account / event 128 KiB/s ([[technical-documents/sdd/01-edge-security-resilience#8. Kafka\|SDD §8]]). Quota theo principal tính cả `pp.*`; hỏi CP giữ trần cho tổng hay chỉ phần `rs.*`. Chiều CP → PP: đề xuất 1 MiB/s cho `rs.*` nếu CP tách principal |
+| Số chia quota (D07) | Đề xuất chia 5 MiB/s: search 3072, booking 1024, catalogue / rating / pms 256, account / event 128 KiB/s ([[technical-documents/sdd/01-edge-security-resilience#8. Kafka\|SDD §8]]). Quota theo principal tính cả `pp.*`; hỏi CP giữ trần cho tổng hay chỉ phần `rs.*`. Chiều CP → PP: đề xuất 1 MiB/s cho `rs.*` nếu CP tách principal. ✅ CP chọn A 2026-11-28 (K75): mỗi service một principal; 5 MiB/s là trần tổng mọi topic của PP (`rs.*`, `pp.*`, `pms.*`); bảng chia ở SDD, đổi bảng không phải sửa contract; các principal của CP tổng 1 MiB/s, tính cả `cp.*`, `pms.*` |
 
 Nguồn: [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d06-messaging-integration/01-messaging-integration-walkthrough|D06 Messaging & Integration]]. Ảnh hưởng: D07, D10, D11 và S1-15. Các thay đổi mặt ngoài giữ trạng thái đề xuất cho đến khi hai team thống nhất qua contract.
 

@@ -9,7 +9,7 @@ created: 2026-11-25
 # 🛡️ D07 - Walkthrough Edge, Security & Resilience
 
 > [!abstract] Tóm tắt
-> Request từ ngoài đi qua **một API Gateway**, được giới hạn tốc độ, kiểm token, rồi định tuyến tới instance khỏe do Service Discovery cung cấp. Hai điểm **đã chốt** (Tran Dinh Hai, 2026-11-25): Token Revocation Store lỗi thì **từ chối và trả `503`**; frontend giữ **access JWE 15 phút trong bộ nhớ, refresh token 7 ngày trong cookie HttpOnly**. Phần còn lại là **đề xuất** E3 → E13, chờ team duyệt (PQ-61). Con số và cấu hình nằm ở [[technical-documents/sdd/01-edge-security-resilience|SDD Edge]]; note này giải thích **vì sao** và **chuyện gì xảy ra khi hỏng**.
+> Request từ ngoài đi qua **một API Gateway**, được giới hạn tốc độ, kiểm token, rồi định tuyến tới instance khỏe do Service Discovery cung cấp. Hai điểm **đã chốt** (Tran Dinh Hai, 2026-11-25): Token Revocation Store lỗi thì **từ chối và trả `503`**; frontend giữ **access JWE 15 phút trong bộ nhớ, refresh token 7 ngày trong cookie HttpOnly**. E3 → E13 **team duyệt 2026-11-28** theo đề xuất (PQ-61); CP đồng ý quota Kafka E11 (K75) và mã `503` cho PP-API-01 (K74) ngày 2026-11-28. Con số và cấu hình nằm ở [[technical-documents/sdd/01-edge-security-resilience|SDD Edge]]; note này giải thích **vì sao** và **chuyện gì xảy ra khi hỏng**.
 
 **Điều hướng:** ⬆ [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d07-edge-security-resilience/00-index|D07 Index]] · ← Prev [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d06-messaging-integration/01-messaging-integration-walkthrough|D06 Messaging]] · Next → [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d09-frontend-container/00-index|D09 Frontend Container]]
 
@@ -46,7 +46,7 @@ created: 2026-11-25
 
 **Ngoài phạm vi:** circuit breaker PayPal (D04 R13a), giao thức Kafka (D06), sơ đồ container chính thức (D08), bố trí máy (D15), runbook và đo đạc (GĐ2, D15).
 
-Nhãn dùng trong note: ✅ đã chốt · 📝 đề xuất D07 chờ PQ-61 · 🤝 cần CP đồng ý. Mã **E1 → E13** trỏ tới [[design-rationales/architecture-design-rationales/07-edge-security-resilience-rationale|Rationale 07]].
+Nhãn dùng trong note: ✅ đã chốt · 📝 đề xuất D07, team đã duyệt 2026-11-28 (PQ-61), con số đo lại ở GĐ2 · 🤝 cần CP đồng ý. Mã **E1 → E13** trỏ tới [[design-rationales/architecture-design-rationales/07-edge-security-resilience-rationale|Rationale 07]].
 
 ## 2. Bức tranh chung
 
@@ -145,7 +145,7 @@ Dùng Eureka x 2 peer trên Máy 4 (D03 R13). Gateway **chỉ** định tuyến 
 
 **Vì sao không dùng một mật khẩu chung:** một mật khẩu chung chặn được người ngoài, nhưng nếu service Rating bị chiếm thì kẻ đó đăng ký được một instance giả tên `PP-ACCOUNT` và nhận mật khẩu của mọi provider. Credential theo tên ứng dụng chặn đúng trường hợp này.
 
-Nếu CP dùng chung Eureka (PLAN-M2-01 PQ-110 còn mở), tên ứng dụng có tiền tố `PP-` / `CP-`; Gateway PP chỉ định tuyến tới `PP-*`. Thiết kế này đúng cho cả hai cách chọn.
+CP đồng ý dùng chung Eureka (K76, 2026-11-28): tên ứng dụng có tiền tố `pp-` / `cp-` (Eureka lưu tên app dạng chữ hoa nên hiện là `PP-*`, `CP-*`), mỗi team một user Eureka, team nào đổi cấu hình Eureka server thì báo team kia trước. Gateway PP chỉ định tuyến tới `PP-*`.
 
 ### 4.2. Tắt self-preservation (E9 📝)
 
@@ -469,7 +469,7 @@ Số chia là ước tính, phải đo ở GĐ2. Mất đi: service rảnh khôn
 | PP-BOOK-U01 | Trỏ D07 §8 cho cửa Gateway, D06 §3 cho cửa Kafka |
 | INT-M03 | Trỏ D07 §10 |
 
-Câu hỏi còn mở: [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/00-index|sổ PQ]] (PQ-61, PQ-57, phần quota ở PQ-53).
+Câu hỏi còn mở: [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/00-index|sổ PQ]] (PQ-61, PQ-57 và phần quota của PQ-53 đã chốt 2026-11-28).
 
 ## 12. Tác động tới các design sau
 

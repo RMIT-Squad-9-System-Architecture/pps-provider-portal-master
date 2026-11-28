@@ -14,8 +14,8 @@ aliases: [Frontend Design Rationales]
 | # | Tài liệu | Nội dung |
 |---|---|---|
 | 01 | [[design-rationales/frontend-design-rationales/01-ui-styles-rationale\|UI Styles Rationale]] | Đề xuất phong cách giao diện thống nhất cho hệ sinh thái PPS |
-| 02 | [[design-rationales/frontend-design-rationales/02-frontend-architecture-rationale\|Frontend Architecture Rationale]] | D09: headless, gói theo tính năng, state tối thiểu, một lối ra backend (đề xuất, PQ-58) |
-| 03 | [[design-rationales/frontend-design-rationales/03-booking-and-headless-components-rationale\|Booking & Headless Components Rationale]] | D12, D13: gói Booking, API (đã chốt ở D10, PQ-60), quy tắc headless (đề xuất, PQ-59) |
+| 02 | [[design-rationales/frontend-design-rationales/02-frontend-architecture-rationale\|Frontend Architecture Rationale]] | D09: headless, gói theo tính năng, state tối thiểu, một lối ra backend (team duyệt 2026-11-28, PQ-58) |
+| 03 | [[design-rationales/frontend-design-rationales/03-booking-and-headless-components-rationale\|Booking & Headless Components Rationale]] | D12, D13: gói Booking, API (đã chốt ở D10, PQ-60), quy tắc headless (team duyệt 2026-11-28, PQ-59) |
 
 ## 🔗 Liên kết kiến thức
 - [[technical-documents/00-index|Technical Documents]]

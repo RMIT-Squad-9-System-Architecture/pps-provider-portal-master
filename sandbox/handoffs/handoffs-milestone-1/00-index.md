@@ -23,6 +23,7 @@ aliases: [Milestone 1 Handoffs]
 | HO-M1-08 | [[sandbox/handoffs/handoffs-milestone-1/ho-m1-08-progress-meeting-slides/00-index\|Progress Meeting Slides]] | Slide HTML và script progress meeting tuần 5, ảnh còn thiếu, việc còn lại |
 | HO-M1-09 | [[sandbox/handoffs/handoffs-milestone-1/ho-m1-09-d11-pms-integration-component/00-index\|D11 PMS Integration Service Component]] | Bàn giao D11: tên component cố định, điểm cần review, design nào dùng gì, PQ-64, PQ-65 |
 | HO-M1-10 | [[sandbox/handoffs/handoffs-milestone-1/ho-m1-10-d14-feature-flow-traces/00-index\|D14 Feature Flow Traces]] | Sáu sequence và vết truy cho D17, số đo D15, đối chiếu S5/S6 ở D18, nguồn cho S2-08 |
+| HO-M1-11 | [[sandbox/handoffs/handoffs-milestone-1/ho-m1-11-d15-deployment-view/00-index\|D15 Deployment View]] | Bàn giao D15: V1 → V5 đã chốt, V6 → V12 team duyệt 2026-11-28 (PQ-63), nội dung gửi CP, việc của GĐ1 → GĐ3 |
 | HO-M1-12 | [[sandbox/handoffs/handoffs-milestone-1/ho-m1-12-d11-d14-follow-up/00-index\|Việc nối tiếp D11, D14]] | Việc có hạn, các bước đưa PR #92 vào `main`, kết quả review của Bách |
 
 ## 🔗 Liên kết kiến thức

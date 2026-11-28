@@ -1,13 +1,13 @@
 ---
 tags: [design-rationale, frontend, headless-component, architecture, milestone-1, pps]
 aliases: [Frontend Architecture Rationale, Rationale D09, Rationale FE 02]
-status: proposed
+status: approved
 created: 2026-11-25
 ---
 # 🖥️ Frontend Architecture (D09) - Design Rationale
 
 > [!abstract] Tóm tắt
-> Ghi lý do của D09: React SPA kiểu headless, gói theo tính năng, state toàn cục tối thiểu, một lối ra backend. Nơi giữ token theo D07 E2 (**đã chốt**); **F1 → F10 là đề xuất** chờ team duyệt ở PQ-58.
+> Ghi lý do của D09: React SPA kiểu headless, gói theo tính năng, state toàn cục tối thiểu, một lối ra backend. Nơi giữ token theo D07 E2 (**đã chốt**); **F1 → F10 team duyệt 2026-11-28** (PQ-58), F1 vẽ theo quy ước tuần 3 của môn.
 
 **Điều hướng:** [[design-rationales/00-index|Design Rationales]] · [[design-rationales/frontend-design-rationales/00-index|Frontend Rationale Index]] · ← Prev [[design-rationales/frontend-design-rationales/01-ui-styles-rationale|UI Styles]]
 
@@ -96,7 +96,7 @@ Giải thích: [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walk
 | Mục | Trạng thái |
 |---|---|
 | Nơi giữ token (D07 E2) | ✅ Tran Dinh Hai 2026-11-25 |
-| F1 → F10 | 📝 Chờ team duyệt, reviewer Luong Chi Bach (PQ-58) |
+| F1 → F10 | ✅ Team PP 2026-11-28 (PQ-58): theo đề xuất |
 | Sơ đồ v1 | 📝 Chờ review; v2 ở S2-10 sau D12, D13 |
 
 ## 🔗 Liên kết kiến thức

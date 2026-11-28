@@ -8,7 +8,7 @@ created: 2026-11-25
 # 🤝 Bàn giao D12, D13 cho review và việc kế tiếp
 
 > [!abstract] Tóm tắt
-> D12 có walkthrough và component diagram v1; D13 có walkthrough và bản vẽ làm việc. B1 → B7, H1 → H7 chờ review (PQ-59). Minh đã xác nhận API ở D10 (PQ-60, 2026-11-26); còn việc vẽ sơ đồ headless chính thức (S2-08).
+> D12 có walkthrough và component diagram v1; D13 có walkthrough và bản vẽ làm việc. B1 → B7, H1 → H7 team duyệt 2026-11-28 (PQ-59). Minh đã xác nhận API ở D10 (PQ-60, 2026-11-26); còn việc vẽ sơ đồ headless chính thức (S2-08).
 
 **Điều hướng:** ⬆ [[sandbox/handoffs/handoffs-milestone-1/ho-m1-06-s1-29-edge-frontend-design/00-index|HO-M1-06]] · ← Prev [[sandbox/handoffs/handoffs-milestone-1/ho-m1-06-s1-29-edge-frontend-design/02-d09-frontend-container-handoff|D09 Handoff]]
 

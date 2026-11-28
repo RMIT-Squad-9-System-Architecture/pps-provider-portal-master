@@ -3,7 +3,7 @@ id: HO-M1-12
 design: [D11, D14]
 tags: [handoff, milestone-1, c4, pps]
 aliases: [HO-M1-12 Follow-up, PR 92 Follow-up]
-updated: 2026-11-28
+updated: 2026-11-29
 ---
 # HO-M1-12 - Việc nối tiếp sau D11 và D14
 
@@ -14,12 +14,12 @@ updated: 2026-11-28
 
 ## 1. Mốc và PR đang chờ
 
-Cập nhật 2026-11-28 16:30 (UTC+7). Team Meeting cùng ngày ([issue #98](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/98); biên bản ở [PR #99](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/pull/99), chưa vào `main`): Batch 2, Batch 3 và D16 gia hạn tới **00:00 ngày 29/11**; bỏ Prometheus, Grafana và thay bằng hướng dẫn tích hợp ([#96](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/96)); lấy `main` về các nhánh đang mở ([#97](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/97)).
+Cập nhật 2026-11-29. Team Meeting 2026-11-28 ([issue #98](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/98); biên bản ở [PR #99](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/pull/99), chưa vào `main`): Batch 2, Batch 3 và D16 gia hạn tới **00:00 ngày 29/11**; bỏ Prometheus, Grafana và thay bằng hướng dẫn tích hợp ([#96](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/96)); lấy `main` về các nhánh đang mở ([#97](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/97)).
 
 | PR | Nhánh | Mang gì | Trạng thái lúc cập nhật |
 |---|---|---|---|
-| [#89](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/pull/89) | `feature/hai/d15-S1-30` | D15, sơ đồ C4 08, Rationale 11, HO-M1-11; đóng PQ-58, PQ-59, PQ-61 và PQ-63 (D15 V6 → V12) | Bách đã comment, Hải đã sửa (`8fc5e8e`); chưa merge |
-| [#92](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/pull/92) | `feature/minh/d11-d14` | D11, D14; đóng PLAN-M2-01 PQ-117, bỏ phần D15 của PQ-52 | Bách đã comment (mục 2); chưa merge |
+| [#89](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/pull/89) | `feature/hai/d15-S1-30` | D15, sơ đồ C4 08, Rationale 11, HO-M1-11; đóng PQ-58, PQ-59, PQ-61 và PQ-63 (D15 V6 → V12) | Đã merge ngày 2026-11-28 (`ce2f323`) |
+| [#92](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/pull/92) | `feature/minh/d11-d14` | D11, D14; đóng PLAN-M2-01 PQ-117, bỏ phần D15 của PQ-52 | Bách đã comment (mục 2); đã lấy `main` về và giải conflict; chưa merge |
 
 ## 2. Review PR #92 của Luong Chi Bach (2026-11-28)
 
@@ -27,10 +27,10 @@ Cập nhật 2026-11-28 16:30 (UTC+7). Team Meeting cùng ngày ([issue #98](htt
 |---|---|---|
 | PQ-63 trùng với PR #89 | Câu `pms.rating.snapshot` của D11 đổi thành PQ-65, mã kế tiếp PQ-66; PQ-64 giữ nguyên. Không sửa nhánh của PR #89 | ✅ |
 | Sơ đồ C4 `08` trùng với D15 | Sequence của D14 đổi sang `09`, `09-1` → `09-6`. Không dùng `07` vì đã dành cho S2-08 | ✅ |
-| Merge PR #89 trước rồi bỏ nhãn đề xuất, xuất lại SVG | Theo §4 bước B2 → B4 | ⏳ Chờ PR #89 |
+| Merge PR #89 trước rồi bỏ nhãn đề xuất, xuất lại SVG | Theo §4 bước B2 → B4 | 🟡 PR #89 đã merge, còn B4 |
 | AGENTS chứa danh sách việc cá nhân | Chuyển hai bảng sang handoff này; AGENTS giữ quy tắc kiểm mã | ✅ |
 | Rủi ro: S5, S6 dựa trên contract PMS chưa chốt (PQ-42, PQ-55) | Gợi ý của Bách: nếu cần thì bàn giao cho CP (Lam) kiểm. Gắn với AGENTS §6.3 #6 | ⚪ Chưa quyết |
-| Rủi ro: S3, S4 rà lại sau khi PR #89 vào `main` | PR #89 đóng PQ-61; ngưỡng ở PQ-62 vẫn mở | ⏳ Chờ PR #89 |
+| Rủi ro: S3, S4 rà lại sau khi PR #89 vào `main` | PR #89 đóng PQ-61; ngưỡng ở PQ-62 vẫn mở | ⚪ Làm cùng B4 |
 
 ## 3. Việc có hạn, không phải chờ PR #89
 
@@ -45,10 +45,10 @@ Cập nhật 2026-11-28 16:30 (UTC+7). Team Meeting cùng ngày ([issue #98](htt
 
 | Bước | Việc | Cần trước | Xong khi | Trạng thái |
 |---|---|---|---|---|
-| B1 | Đổi mã trùng (PQ-65, sơ đồ 09) và báo Hải: D11 đã nhường PQ-63, D14 đã nhường số 08 | - | Đã push, Hải biết | 🟡 Đã sửa; chờ push và báo Hải |
-| B2 | PR #89 vào `main` | Bách review | PR đã merge | ⏳ Chờ người khác |
-| B3 | Lấy `origin/main` vào `feature/minh/d11-d14` và giải conflict (AGENTS, sổ PQ, status-tracking, index). Dùng merge theo AGENTS §6.4, §6.6; nhánh đã rebase và squash ngày 28/11, muốn viết lại lịch sử nữa phải hỏi người dùng | B2 | PR #92 mergeable; kiểm wikilink và sổ PQ đạt | ⚪ |
-| B4 | Bỏ nhãn đề xuất D07, D09, D12/D13 (PQ-61, PQ-58, PQ-59) trong D08, D10, D11, D14, D17, HO-M1-07/09/10, C4 02, 04, 05, 09; xuất lại SVG. E11 giữ nhãn tới khi PQ-53 xong | B3 | Design của Minh không còn nhãn chờ ba mã này | ⚪ |
+| B1 | Đổi mã trùng (PQ-65, sơ đồ 09) và báo Hải: D11 đã nhường PQ-63, D14 đã nhường số 08 | - | Đã push, Hải biết | 🟡 Đã sửa và push; còn báo Hải |
+| B2 | PR #89 vào `main` | Bách review | PR đã merge | ✅ 2026-11-28 |
+| B3 | Lấy `origin/main` vào `feature/minh/d11-d14` và giải conflict (AGENTS, sổ PQ, status-tracking, index). Dùng merge theo AGENTS §6.4, §6.6; nhánh đã rebase và squash ngày 28/11, muốn viết lại lịch sử nữa phải hỏi người dùng | B2 | PR #92 mergeable; kiểm wikilink và sổ PQ đạt | ✅ 2026-11-29 (merge, không rebase) |
+| B4 | Bỏ nhãn đề xuất D07, D09, D12/D13 (PQ-61, PQ-58, PQ-59) trong D08, D10, D11, D14, D17, HO-M1-07/09/10, C4 02, 04, 05, 09; xuất lại SVG. E11 bỏ nhãn theo K75 (CP đồng ý quota 2026-11-28); phần semantics của PQ-53 giữ nhãn. PQ-57 cũng đã chốt (K74) | B3 | Design của Minh không còn nhãn chờ ba mã này | ⚪ |
 | B5 | Phần còn lại của HO-M1-11 §7 (bản mới nhất, sau B3) và rà mô tả cắt chuyển ở D05 §6.3, D06, message catalog theo V11 của D15 | B3 | Mỗi dòng §7 đã làm hoặc đã phản hồi owner | ⚪ |
 | B6 | Cập nhật mô tả PR #92 (mã PQ mới, sơ đồ 09, đợt 28/11), lấy review rồi merge, đóng [#76](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/76) | B4, B5; Bách review | PR đã merge, status-tracking và AGENTS §1 cập nhật | ⚪ |
 
