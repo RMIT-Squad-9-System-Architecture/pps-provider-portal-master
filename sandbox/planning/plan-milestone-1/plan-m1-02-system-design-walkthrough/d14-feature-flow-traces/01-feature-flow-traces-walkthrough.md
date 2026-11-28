@@ -13,7 +13,7 @@ updated: 2026-11-27
 >
 > Đặc tả v1 chờ review. ✅ là quyết định có nguồn xác nhận, 📝 là đề xuất còn chờ, 🤝 là việc cần đối tác xác nhận. [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/00-index|Sổ Pending Questions]] ghi trạng thái từng mục.
 
-**Điều hướng:** ⬆ [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d14-feature-flow-traces/00-index|D14]] · [[technical-documents/c4/08-sequence-feature-flows|C4 Note 08]] · [[sandbox/handoffs/handoffs-milestone-1/ho-m1-10-d14-feature-flow-traces/00-index|HO-M1-10]]
+**Điều hướng:** ⬆ [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d14-feature-flow-traces/00-index|D14]] · [[technical-documents/c4/09-sequence-feature-flows|C4 Note 09]] · [[sandbox/handoffs/handoffs-milestone-1/ho-m1-10-d14-feature-flow-traces/00-index|HO-M1-10]]
 
 ## 0. Đầu vào, quyết định và luồng ứng viên
 
@@ -23,15 +23,15 @@ updated: 2026-11-27
 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d05-data-storage-strategy/01-data-storage-strategy-walkthrough#12. Tác động tới các design sau\|D05 §12]] · [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d05-data-storage-strategy/01-data-storage-strategy-walkthrough#7.8. Ngưỡng chuyển ES → B1\|D05 §7.8]] | Định tuyến shard, ghi trước khi trả lời, ngưỡng ES → B1. Giao thức 📝 PQ-48, ngưỡng 📝 PQ-62. |
 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d06-messaging-integration/01-messaging-integration-walkthrough#4. Request/response, thời gian và idempotency\|D06 §4]] · [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d06-messaging-integration/01-messaging-integration-walkthrough#7. PMS — giao thức phía PP đề xuất\|D06 §7]] | Correlation, resend, ranh giới CP và Shared PMS. 📝 PQ-42, PQ-52, PQ-55 · 🤝 PQ-53. |
 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d07-edge-security-resilience/01-edge-security-resilience-walkthrough#6. Token và phiên đăng nhập\|D07 §6]] · [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d07-edge-security-resilience/01-edge-security-resilience-walkthrough#7. Login và circuit breaker\|D07 §7]] · [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d07-edge-security-resilience/01-edge-security-resilience-walkthrough#8. Booking failover\|D07 §8]] | E1 và E2 ✅, cấu hình breaker, retry, refresh và readiness 📝 PQ-61. |
-| [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d10-be-component-reservation-payment/01-booking-service-walkthrough\|D10]] · [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d11-be-component-room-catalogue-pms/01-pms-integration-walkthrough\|D11]] · [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d12-fe-component-business/01-booking-components-walkthrough#6. Duyệt và hủy từng bước\|D12 §6]] | Lifeline Booking và PMS Integration theo HO-M1-07/08. API FE ✅ PQ-60, hành vi FE 📝 PQ-59 và PMS 📝 PQ-42/55/63/64. |
+| [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d10-be-component-reservation-payment/01-booking-service-walkthrough\|D10]] · [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d11-be-component-room-catalogue-pms/01-pms-integration-walkthrough\|D11]] · [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d12-fe-component-business/01-booking-components-walkthrough#6. Duyệt và hủy từng bước\|D12 §6]] | Lifeline Booking và PMS Integration theo HO-M1-07/08. API FE ✅ PQ-60, hành vi FE 📝 PQ-59 và PMS 📝 PQ-42/55/64/65. |
 
 | Mã | Quyết định của Tran Nhat Minh ngày 2026-11-27 |
 |---|---|
-| Q0 | Bàn giao đủ sơ đồ và note 08, walkthrough, rationale và handoff, cùng cập nhật truy vết. |
+| Q0 | Bàn giao đủ sơ đồ và note 09, walkthrough, rationale và handoff, cùng cập nhật truy vết. |
 | Q1 | Sáu sequence chính thức. S1 là luồng chính. Các luồng còn lại ở §7. |
 | Q2 | Participant phẳng. Dùng container D08/D09 và 2–4 component trong service trọng tâm khi có sơ đồ component. FE là một lifeline. S2 và S3 tách instance khi cần thấy failover. |
 | Q3 | Mỗi sơ đồ chia phase và có một khung `alt`, tối đa hai operand và 14 message. |
-| Q4 | Một note 08 chứa đặc tả, sáu cặp Excalidraw/SVG từ 08-1 đến 08-6. Số 07 dành cho S2-08. |
+| Q4 | Một note 09 chứa đặc tả, sáu cặp Excalidraw/SVG từ 09-1 đến 09-6. Số 07 dành cho S2-08. |
 | Q5 | Nhãn gồm số và động từ ngắn. Nét liền chỉ lời gọi đồng bộ, nét đứt chỉ reply hoặc Kafka. Bảng message giữ kênh, requirement và trạng thái. |
 
 | Luồng ứng viên | Trình bày | Lý do |
@@ -56,7 +56,7 @@ updated: 2026-11-27
 
 ## 1. S1 - CP tạo booking, lễ tân duyệt và release escrow 🎁
 
-[[technical-documents/c4/08-1-sequence-booking-approval-escrow.excalidraw|Sơ đồ 08-1]]. Booking Request Listener nhận từ Kafka. Reservation Service và Booking REST Controller xử lý hai cửa vào cùng kho của Booking. Booking Scheduler, Shard Booking Repository và PayPal Client xuất hiện trong bước giải thích.
+[[technical-documents/c4/09-1-sequence-booking-approval-escrow.excalidraw|Sơ đồ 09-1]]. Booking Request Listener nhận từ Kafka. Reservation Service và Booking REST Controller xử lý hai cửa vào cùng kho của Booking. Booking Scheduler, Shard Booking Repository và PayPal Client xuất hiện trong bước giải thích.
 
 | Message | Diễn giải |
 |---|---|
@@ -70,7 +70,7 @@ API ✅ PQ-60 và mốc release ✅ R13. Shard, Kafka và lỗi FE theo 📝 PQ-
 
 ## 2. S2 - Login, refresh và logout
 
-[[technical-documents/c4/08-2-sequence-login-refresh-logout.excalidraw|Sơ đồ 08-2]]. Provider Web App gọi Gateway, Gateway chọn một trong hai Account instance. Account chỉ truy vấn shard đã định tuyến. Account ghi thu hồi và Gateway đọc Token Revocation Store.
+[[technical-documents/c4/09-2-sequence-login-refresh-logout.excalidraw|Sơ đồ 09-2]]. Provider Web App gọi Gateway, Gateway chọn một trong hai Account instance. Account chỉ truy vấn shard đã định tuyến. Account ghi thu hồi và Gateway đọc Token Revocation Store.
 
 | Message | Diễn giải |
 |---|---|
@@ -83,7 +83,7 @@ Nơi giữ token và fail-closed ✅ E2, E1. One-tab refresh 📝 F5 (PQ-58). Br
 
 ## 3. S3 - Hai cửa vào của Booking khi một instance dừng
 
-[[technical-documents/c4/08-3-sequence-booking-failover.excalidraw|Sơ đồ 08-3]]. Hai Booking instance cùng truy cập dữ liệu Booking. Gateway chọn đích cho cửa FE, Kafka chuyển partition trong consumer group cho cửa CP.
+[[technical-documents/c4/09-3-sequence-booking-failover.excalidraw|Sơ đồ 09-3]]. Hai Booking instance cùng truy cập dữ liệu Booking. Gateway chọn đích cho cửa FE, Kafka chuyển partition trong consumer group cho cửa CP.
 
 | Message | Diễn giải |
 |---|---|
@@ -95,7 +95,7 @@ Hai đường tự chuyển ✅ A12. Cùng DB, không có standby ✅ PQ-44. Chi
 
 ## 4. S4 - Search ANY qua Elasticsearch, lùi B1 và quay lại 🎁
 
-[[technical-documents/c4/08-4-sequence-search-es-fallback.excalidraw|Sơ đồ 08-4]]. CP gọi Search qua Kafka. Search kiểm Search Cache trước, dùng Elasticsearch cho FTS và PostgreSQL của shard theo `cityCode` để lọc, xếp hạng.
+[[technical-documents/c4/09-4-sequence-search-es-fallback.excalidraw|Sơ đồ 09-4]]. CP gọi Search qua Kafka. Search kiểm Search Cache trước, dùng Elasticsearch cho FTS và PostgreSQL của shard theo `cityCode` để lọc, xếp hạng.
 
 | Message | Diễn giải |
 |---|---|
@@ -108,7 +108,7 @@ CL-02 xác nhận công nghệ FTS. Ngưỡng, B1 và cờ vận hành là 📝 
 
 ## 5. S5 - Shared PMS tạo booking
 
-[[technical-documents/c4/08-5-sequence-pms-create.excalidraw|Sơ đồ 08-5]]. Partner Request Listener và Booking Reply Listener nối Kafka với Partner Booking Relay Service. Relay lưu tiến độ qua PMS Integration Repository và dùng Booking trên chặng Kafka nội bộ.
+[[technical-documents/c4/09-5-sequence-pms-create.excalidraw|Sơ đồ 09-5]]. Partner Request Listener và Booking Reply Listener nối Kafka với Partner Booking Relay Service. Relay lưu tiến độ qua PMS Integration Repository và dùng Booking trên chặng Kafka nội bộ.
 
 | Message | Diễn giải |
 |---|---|
@@ -121,7 +121,7 @@ Booking đối tác tự thu tiền ✅ PQ-13/43. Giao thức ngoài, ngân sác
 
 ## 6. S6 - Publish phòng lên Shared PMS
 
-[[technical-documents/c4/08-6-sequence-pms-publish.excalidraw|Sơ đồ 08-6]]. Catalogue và Shared PMS đi qua Kafka. Listing Event Listener, Publication Service, Outbox Relay và Partner Event Listener thuộc PMS Integration.
+[[technical-documents/c4/09-6-sequence-pms-publish.excalidraw|Sơ đồ 09-6]]. Catalogue và Shared PMS đi qua Kafka. Listing Event Listener, Publication Service, Outbox Relay và Partner Event Listener thuộc PMS Integration.
 
 | Message | Diễn giải |
 |---|---|
@@ -140,7 +140,7 @@ Kafka tích hợp theo BE-U09 và Forum D02. D11 dùng `pms.listing.publish` là
 | WT-02 Login cache miss | **1.** Account tra route email hoặc phone trong Account Routing Cache. **2.** Cache miss thì tra `account_directory`, chọn một shard xác thực. Nếu cache cũ chỉ tới bản đã chuyển, đọc lại directory một lần. **3.** Không có định danh thì trả lỗi đăng nhập. Directory hoặc shard không đọc được thì trả `503 AUTH_DATA_UNAVAILABLE`, không cộng bộ đếm khóa. | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d05-data-storage-strategy/01-data-storage-strategy-walkthrough#4.2. Request tới đúng shard bằng gì\|D05 §4.2]] 📝 PQ-48 · [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d07-edge-security-resilience/01-edge-security-resilience-walkthrough#7.3. Không bao giờ lẫn "sai mật khẩu" với "hệ thống lỗi"\|D07 §7.3]] 📝 PQ-61 |
 | WT-03 Đổi shard tài khoản (SM-04) | **1.** Cập nhật tại shard hiện tại nếu đích không đổi. Khi đổi shard, ghi `MIGRATING` và migration lease ở global. **2.** Đóng băng ghi account trên nguồn, sao chép toàn bộ dữ liệu trong giao dịch đích, ghi `COPIED`. **3.** Chuyển directory sang đích bằng giao dịch global, đưa về `ACTIVE` và phát outbox. **4.** Xóa cache route, xác nhận đích đầy đủ rồi mới dọn nguồn. Rollback trước bước đổi directory, sau đó tiếp tục từ bước đã commit. | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d05-data-storage-strategy/01-data-storage-strategy-walkthrough#5.2. Chuyển shard tài khoản (SM-04, PP-PROFILE-U02)\|D05 §5.2]] 📝 PQ-48 · [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d06-messaging-integration/01-messaging-integration-walkthrough#6.3. Account đổi shard\|D06 §6.3]] 📝 PQ-52 |
 | WT-04 Mất Máy 6 | **1.** FE tĩnh còn phục vụ, Gateway còn sống trả `503` cho chức năng dựa vào Máy 6. B1 cũng dừng vì PostgreSQL ở Máy 6. **2.** Khi reboot, khởi động lại container trên volume cũ để WAL phục hồi. Mất đĩa thì restore từ bản ngoài Máy 6. **3.** Đối soát directory rồi mới mở ghi, đối soát Booking/PayPal/CP/PMS và phục hồi generation của bản sao khi cần. | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d05-data-storage-strategy/01-data-storage-strategy-walkthrough#9.1. Khi một thành phần mất\|D05 §9.1]] · [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d05-data-storage-strategy/01-data-storage-strategy-walkthrough#9.2. Bốn sự cố và cách khôi phục\|D05 §9.2]] · ✅ PQ-44 · 📝 PQ-48/50/52 |
-| WT-05 Thống kê rating và rating đối tác | **1.** Lễ tân mở Rating. Rating Service gửi `rs.rating.statistics.request` theo `providerId` và nhận response tương ứng qua Kafka. **2.** Hiển thị số CP tính, gửi lại nếu lỗi theo chính sách tích hợp. **3.** Đường riêng của Shared PMS đưa `pms.rating.snapshot` tới Partner Event Listener và lưu bản tóm tắt mới để đọc ở trang PMS. Khóa theo provider hay phòng còn chờ. | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d06-messaging-integration/01-messaging-integration-walkthrough#2. Contract CP có 22 topic\|D06 §2]] · [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d06-messaging-integration/01-messaging-integration-walkthrough#4. Request/response, thời gian và idempotency\|D06 §4]] 📝 PQ-52 · [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d11-be-component-room-catalogue-pms/01-pms-integration-walkthrough#6. Rating đối tác\|D11 §6]] 📝 PQ-42/63 |
+| WT-05 Thống kê rating và rating đối tác | **1.** Lễ tân mở Rating. Rating Service gửi `rs.rating.statistics.request` theo `providerId` và nhận response tương ứng qua Kafka. **2.** Hiển thị số CP tính, gửi lại nếu lỗi theo chính sách tích hợp. **3.** Đường riêng của Shared PMS đưa `pms.rating.snapshot` tới Partner Event Listener và lưu bản tóm tắt mới để đọc ở trang PMS. Khóa theo provider hay phòng còn chờ. | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d06-messaging-integration/01-messaging-integration-walkthrough#2. Contract CP có 22 topic\|D06 §2]] · [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d06-messaging-integration/01-messaging-integration-walkthrough#4. Request/response, thời gian và idempotency\|D06 §4]] 📝 PQ-52 · [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d11-be-component-room-catalogue-pms/01-pms-integration-walkthrough#6. Rating đối tác\|D11 §6]] 📝 PQ-42/65 |
 | WT-06 Thông báo sự kiện favorite 🎁 | **1.** CP phát `rs.event.favorite`; Event lưu lịch theo `favorite_id`. **2.** Gửi ngay nếu sự kiện đang diễn ra hoặc favorite nằm trong cửa sổ hai tháng trước sự kiện. Với favorite sớm hơn, lên lịch tại mốc hai tháng. Ví dụ CP dùng mốc 11/02 cho sự kiện 12/04/2027, tương ứng 60 ngày theo SM-13. **3.** Đến hạn, hỏi Search hai provider có rating cao nhất trong thành phố, ghi gợi ý và phát `rs.event.notification` qua outbox. CP hiển thị cho khách Premium còn hiệu lực đã favorite. | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d06-messaging-integration/01-messaging-integration-walkthrough#2. Contract CP có 22 topic\|D06 §2]] · [[sandbox/handoffs/handoffs-milestone-1/ho-m1-03-d04-data-model-erd-conventions/04-state-machines#SM-13 Event favorite schedule\|SM-13 (dự thảo)]] · [[assignment-requirements/vi/02-customer-portal-srs-vi\|CP-EVENT-U03]] · [[assignment-requirements/clarifications/01-2026-11-24-bonus-feature-announcement\|CL-01]] |
 | WT-07 Mua gói PMS | **1.** FE gọi PMS Subscription Controller, kiểm quyền và gói hiện tại. **2.** Tạo gói `PENDING_PAYMENT`, tạo order PayPal để provider duyệt, rồi capture khi quay lại. **3.** Gói trở thành `ACTIVE` trong một năm, hiển thị ngày hiệu lực và đưa phòng đã bật chia sẻ vào hàng chờ publish. | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d11-be-component-room-catalogue-pms/01-pms-integration-walkthrough#1. Mua gói PMS qua PayPal\|D11 §1]] · [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d11-be-component-room-catalogue-pms/01-pms-integration-walkthrough#2. Publish, cập nhật và gỡ phòng\|D11 §2]] 📝 SM-14/15/16, PQ-61/64 |
 | WT-08 Quote PMS | **1.** Từ `pms.reservation.quote.request`, Relay kiểm gói và publication. **2.** Ghi request chờ, gửi `pp.pms.quote.request` trong deadline với cùng `correlationId`. Booking đọc giá và tồn kho tại shard. **3.** Relay nhận response nội bộ và trả kết quả với correlation đó. | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d11-be-component-room-catalogue-pms/01-pms-integration-walkthrough#3. Quote từ PMS\|D11 §3]] · [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d10-be-component-reservation-payment/01-booking-service-walkthrough#5. Ba cặp request/response với PMS Integration\|D10 §5]] 📝 PQ-42/48/52 |
@@ -192,7 +192,7 @@ Kafka tích hợp theo BE-U09 và Forum D02. D11 dùng `pms.listing.publish` là
 | INT-U02 | S1 1–5, S4 1–7, S5 1–12 và S6 5–11 truy vết kênh gửi/nhận riêng, correlation theo từng chặng. |
 | INT-U03 | S3 10–12, S5 13–14, S6 12 và WT-11 giữ quy tắc gửi lại theo từng luồng. |
 | ARCH-D01/D02/D03 | D14 dẫn tên và ranh giới về D08/D09 và component D10–D13. Bằng chứng số lượng sơ đồ nộp ở các design tương ứng. |
-| ARCH-D04/D05/D06 | Note 08 giữ participant phẳng, nhất quán tên/ID và gắn yêu cầu, công nghệ, kênh cho từng quan hệ. |
+| ARCH-D04/D05/D06 | Note 09 giữ participant phẳng, nhất quán tên/ID và gắn yêu cầu, công nghệ, kênh cho từng quan hệ. |
 
 ### Thay đổi truy vết
 
@@ -200,12 +200,12 @@ Kafka tích hợp theo BE-U09 và Forum D02. D11 dùng `pms.listing.publish` là
 |---|---|
 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d01-requirements-traceability/03-traceability-matrix\|D01 Matrix]] | Giữ D14 ở tất cả ID đã gắn. Gắn S1/S2/S3/S4 vào dòng có sơ đồ, WT-01/02/03/06 vào dòng có bảng bước. |
 | G01 | D14 có task S1-27 (#76), xác nhận PQ-28. S2/S3 và WT-02/03/06 cung cấp bằng chứng về hành vi theo thời gian và failover. Trạng thái thiết kế chờ review. |
-| M1-P02 | D08 cung cấp topology. Note 08 cung cấp sáu đường giao tiếp. §7 giữ các luồng trong phạm vi truy vết chưa vẽ. |
+| M1-P02 | D08 cung cấp topology. Note 09 cung cấp sáu đường giao tiếp. §7 giữ các luồng trong phạm vi truy vết chưa vẽ. |
 | D05 §12 và D07 §8 | D05 dẫn sang S4, S3 10–12 và WT-02/03/04/11. D07 dẫn sang S2 và S3. |
 | HO-M1-10 | D15 nhận việc đo failover và ES → B1. D17 nhận ví dụ quality attribute. D18 rà lại chặng Shared PMS của S5/S6 khi chốt contract. |
 
 ## 🔗 Liên kết kiến thức
 
-- [[technical-documents/c4/08-sequence-feature-flows|C4 Note 08: Sequence Feature Flows]] · [[technical-documents/c4/00-index|Mục lục C4]]
+- [[technical-documents/c4/09-sequence-feature-flows|C4 Note 09: Sequence Feature Flows]] · [[technical-documents/c4/00-index|Mục lục C4]]
 - [[design-rationales/architecture-design-rationales/10-feature-flow-traces-rationale|Rationale 10]] · [[sandbox/handoffs/handoffs-milestone-1/ho-m1-10-d14-feature-flow-traces/00-index|HO-M1-10]]
 - [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d01-requirements-traceability/03-traceability-matrix|Ma trận truy vết D01]] · [[assignment-requirements/vi/03-provider-portal-srs-vi|SRS Provider Portal]] · [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/00-index|Pending Questions]]

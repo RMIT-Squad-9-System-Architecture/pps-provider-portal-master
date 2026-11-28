@@ -8,7 +8,7 @@ aliases: [PLAN-M1-02 Pending Questions, Câu hỏi chờ chốt PLAN-M1-02, Pend
 > [!abstract] Phạm vi
 > Sổ tập trung câu hỏi, việc chờ và quyết định của PLAN-M1-02. Hai câu hỏi thầy có giả định đang dùng. D14 ghi lại quyết định về phạm vi và cách vẽ, đồng thời dẫn về các đề xuất đang chờ team hoặc partner duyệt.
 >
-> Mã `PQ-NN` tăng dần. **Mã kế tiếp PQ-65**, PQ-45 đã bỏ. Khi chốt, chuyển mục sang [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/04-closed-history|Đã chốt]] kèm nguồn và cập nhật tài liệu liên quan cùng đợt (AGENTS §3c.8, §4).
+> Mã `PQ-NN` tăng dần. **Mã kế tiếp PQ-66**, PQ-45 đã bỏ. PQ-63 thuộc D15 (PR #89); câu D11 từng mang mã đó nay là PQ-65. Khi chốt, chuyển mục sang [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/04-closed-history|Đã chốt]] kèm nguồn và cập nhật tài liệu liên quan cùng đợt (AGENTS §3c.8, §4).
 
 **Điều hướng:** ⬆ [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/00-index|PLAN-M1-02]] · [[sandbox/status-tracking|Status Tracking]]
 
@@ -51,8 +51,8 @@ Còn **8 câu và 17 việc chờ**, gồm 6 câu mở của team/partner và 2 
 | PQ-59 | Team PP duyệt B1 → B7 (D12), H1 → H7 (D13) | D12, D13, D14, D17, S2-07, S2-08 |
 | PQ-61 | Team PP duyệt E3 → E13 của D07 (trừ E11 ở PQ-53) | D07, D08, D09, D10, D11, D12, D14, D15, D17 |
 | PQ-62 | Team PP duyệt ngân sách CPU Máy 6, ngưỡng chuyển ES → B1 (G12) và ngưỡng vận hành của D05; số đo ở GĐ2 | D05, D07, D08, D14, D15, D17, ERD v03 |
-| PQ-63 | Team PP chọn khóa của `pms.rating.snapshot` (provider hay phòng) | D11, D14 (walkthrough), D18, ERD v03 |
 | PQ-64 | Team PP chọn nguồn dữ liệu phòng khi gói PMS kích hoạt | D11, D14 (walkthrough), ERD v03 |
+| PQ-65 | Team PP chọn khóa của `pms.rating.snapshot` (provider hay phòng) | D11, D14 (walkthrough), D18, ERD v03 |
 
 ## 2. Tra mã gốc D06
 
@@ -93,7 +93,7 @@ PQ-61 trước ngày 2026-11-26 mang mã PQ-56; đổi vì D05 dùng PQ-56 cho C
 | Mã | Mục sổ | Trạng thái |
 |---|---|---|
 | D11 Q1 → Q4 | [[design-rationales/architecture-design-rationales/12-pms-integration-component-rationale#2. Quyết định\|Rationale 12 §2]] | Đã chốt (Tran Nhat Minh, 2026-11-26) |
-| Khóa rating snapshot, nguồn listing khi kích hoạt | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/02-pp-team#9. PQ-63, PQ-64 - Câu hỏi của D11\|PQ-63, PQ-64]] | Mở với team PP |
+| Khóa rating snapshot, nguồn listing khi kích hoạt | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/02-pp-team#9. PQ-64, PQ-65 - Câu hỏi của D11\|PQ-64, PQ-65]] | Mở với team PP |
 | Giao thức với Shared PMS | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/02-pp-team\|PQ-42]], PQ-55 | PP đề xuất, chờ CP + Squad 10 |
 
 ## 7. Tra mã gốc D14
@@ -104,7 +104,7 @@ PQ-61 trước ngày 2026-11-26 mang mã PQ-56; đổi vì D05 dùng PQ-56 cho C
 | S1, S3 (booking, escrow, failover, resend) | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/02-pp-team\|Team PP]]: PQ-48/52/59/61 · [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/03-cp-team\|Team CP]]: PQ-53 | Đề xuất theo nguồn |
 | S2 (phiên đăng nhập) | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/02-pp-team\|Team PP]]: PQ-58/61 · [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/03-cp-team\|Team CP]]: PQ-57 cho nhánh PP-API-01 ở walkthrough | E1/E2 đã chốt. Các phần còn lại theo sổ mở |
 | S4 (Elasticsearch → B1) | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/02-pp-team\|Team PP]]: PQ-48/62 | CL-02 xác nhận công nghệ. Ngưỡng chuyển và quay lại vẫn là đề xuất |
-| S5, S6 và các luồng PMS ở walkthrough | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/02-pp-team\|Team PP]]: PQ-42/52/55/63/64 | Giao thức Shared PMS chờ partner. Chi tiết ở HO-M1-10 |
+| S5, S6 và các luồng PMS ở walkthrough | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/02-pp-team\|Team PP]]: PQ-42/52/55/64/65 | Giao thức Shared PMS chờ partner. Chi tiết ở HO-M1-10 |
 
 ## 🔗 Liên kết kiến thức
 - [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d06-messaging-integration/01-messaging-integration-walkthrough|D06 Messaging & Integration]]

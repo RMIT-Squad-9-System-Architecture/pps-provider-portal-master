@@ -9,7 +9,7 @@ updated: 2026-11-28
 > [!abstract] Tóm tắt
 > D14 dùng sáu sơ đồ Excalidraw, mỗi sơ đồ tập trung vào một luồng. S1 là luồng đầu cuối chính cho M1-P02. Bảng thông điệp ghi nguồn và mức duyệt cho từng bước để D17 sử dụng sơ đồ và D18 rà lại phần PMS.
 
-**Điều hướng:** ⬆ [[design-rationales/architecture-design-rationales/00-index|Architecture Design Rationales]] · [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d14-feature-flow-traces/00-index|D14]] · [[technical-documents/c4/08-sequence-feature-flows|Đặc tả 08]] · [[sandbox/handoffs/handoffs-milestone-1/ho-m1-10-d14-feature-flow-traces/00-index|HO-M1-10]]
+**Điều hướng:** ⬆ [[design-rationales/architecture-design-rationales/00-index|Architecture Design Rationales]] · [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d14-feature-flow-traces/00-index|D14]] · [[technical-documents/c4/09-sequence-feature-flows|Đặc tả 09]] · [[sandbox/handoffs/handoffs-milestone-1/ho-m1-10-d14-feature-flow-traces/00-index|HO-M1-10]]
 
 ## 1. Bối cảnh
 
@@ -23,8 +23,9 @@ Yêu cầu M1-P02 cần bằng chứng truy vết luồng trong phần trình b�
 | Q1 | Vẽ S1 booking và escrow 🎁, S2 login/refresh/logout, S3 failover booking, S4 Elasticsearch → B1, S5 PMS tạo booking, S6 publish phòng. Đưa các luồng ứng viên còn lại vào walkthrough | Một sơ đồ thiếu vết cho các tình huống phục hồi và tích hợp PMS. Vẽ mọi ứng viên làm loãng phần trình bày |
 | Q2 | Danh sách lifeline phẳng. Dùng container D08/D09, hệ thống ngoài và 2–4 component của service trọng tâm khi cần | Chỉ dùng container sẽ che trách nhiệm Listener, Service và Controller. Vẽ mọi component dài hơn giới hạn thông điệp |
 | Q3 | Một khung `alt` cho mỗi sơ đồ, tối đa hai nhánh và 14 thông điệp. S3 và S4 tập trung vào tình huống lỗi | Chỉ vẽ luồng thuận bỏ mất hành vi cần kiểm chứng. Nhiều khung điều kiện làm khó đọc khi trình chiếu |
-| Q4 | Một note 08 có sáu cặp Excalidraw/SVG `08-1` → `08-6`. Giữ số 07 cho S2-08 | Nhiều note sẽ lặp khung và phân tán vết truy. Một canvas gom sáu luồng khó đọc ở chiều rộng report |
+| Q4 | Một note 09 có sáu cặp Excalidraw/SVG `09-1` → `09-6`. Giữ số 07 cho S2-08 | Nhiều note sẽ lặp khung và phân tán vết truy. Một canvas gom sáu luồng khó đọc ở chiều rộng report |
 | Q5 | Số thứ tự và động từ ngắn trên mũi tên. Nét liền là gọi đồng bộ, nét đứt là reply hoặc Kafka. Bảng thông điệp giữ topic, requirement, nguồn và trạng thái | Ghi toàn bộ tên topic và trạng thái trên mũi tên làm sơ đồ quá dày |
+Số của Q4 đổi từ 08 sang 09 ngày 2026-11-28 theo yêu cầu người dùng, sau review PR #92 của Luong Chi Bach: `08` đã thuộc sơ đồ Deployment của D15 ([PR #89](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/pull/89)). Không dùng `07` vì đã dành cho S2-08. Đổi số bên D14 (13 file) thay vì đổi D15 để không sửa nhánh của PR #89. Tên và nội dung bên trong hình không đổi.
 
 ## 3. Cách sinh và kiểm tra sơ đồ
 
@@ -32,7 +33,7 @@ Yêu cầu M1-P02 cần bằng chứng truy vết luồng trong phần trình b�
 |---|---|---|
 | **G1** dùng generator bố cục cố định cho lifeline, phase và `alt` | G2 sửa router của D10, G3 vẽ thủ công | Thời gian đọc theo trục dọc và có thể sinh lại cả bộ từ đặc tả. Nếu luồng đổi nhiều, thứ tự lifeline và độ dài nhãn cần rà lại bằng bản render |
 | **K1, rút gọn Kafka ở S4** | K1 vẽ broker ở mọi pha, K2 giấu broker ở mọi luồng | S3 cần broker để thấy rebalance. S4 giữ Kafka trong pha request/reply đầu để dành đủ thông điệp cho breaker, cờ `SLOW` và phục hồi |
-| **J1** sáu khối JSON độc lập trong note 08, chọn theo `diagram` | J2 một object bọc `sequences` | Mỗi khối theo shape C4 và có thể kiểm riêng. Bảng diễn giải vẫn cần đồng bộ số và nội dung sau khi sửa JSON |
+| **J1** sáu khối JSON độc lập trong note 09, chọn theo `diagram` | J2 một object bọc `sequences` | Mỗi khối theo shape C4 và có thể kiểm riêng. Bảng diễn giải vẫn cần đồng bộ số và nội dung sau khi sửa JSON |
 
 Lượt rà Obsidian cập nhật AC-26(h) và quy ước xuống dòng của kế hoạch. Trình đọc Excalidraw nhận ID 8 ký tự trong `Text Elements`, nên generator sinh ID ổn định từ tên nhãn. Checker đối chiếu ID và nội dung nhãn với JSON của scene. ID lifeline tiếp tục lấy từ đặc tả C4. Git giữ LF khi checkout sáu tệp `.excalidraw.md` của D14 để trình đọc nhận đúng `Drawing` và `Text Elements` trên Windows. [Trình đọc nhãn](https://github.com/zsviczian/obsidian-excalidraw-plugin/blob/master/src/shared/ExcalidrawData.ts#L951-L961) · [Trình đọc `Drawing`](https://github.com/zsviczian/obsidian-excalidraw-plugin/blob/master/src/shared/excalidrawMarkdownParsing.ts#L17-L24)
 
@@ -74,7 +75,7 @@ Lượt rà Obsidian cập nhật AC-26(h) và quy ước xuống dòng của k�
 
 ## 🔗 Liên kết kiến thức
 
-- [[technical-documents/c4/08-sequence-feature-flows|C4 08 - Feature Flow Traces]]
+- [[technical-documents/c4/09-sequence-feature-flows|C4 09 - Feature Flow Traces]]
 - [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d14-feature-flow-traces/01-feature-flow-traces-walkthrough|D14 Walkthrough]]
 - [[sandbox/handoffs/handoffs-milestone-1/ho-m1-10-d14-feature-flow-traces/00-index|HO-M1-10]]
 - [[design-rationales/architecture-design-rationales/08-booking-service-component-rationale|Rationale D10]]

@@ -56,7 +56,7 @@ Cột "Trạng thái" cho biết căn cứ của trách nhiệm: ✅ là đã ch
 | Partner Booking Relay Service (`partner_booking_relay_service`) | Service | Relays PMS bookings to Booking; tracks correlation | `[Component: Spring Boot]` | in-process, Kafka | BE-U09, INT-U01, INT-U02, INT-U03 | ✅ PQ-13 `PARTNER_COLLECTED` · 📝 SM-17, D06 §4 (PQ-52), PQ-55 |
 | PMS Subscription (`subscription_model`) | Domain Model | SM-14 plan and SM-15 PayPal payment | `[Component: Domain Model]` | in-process | PP-PMS-S01 | 📝 SM-14, SM-15 (HO-M1-03) |
 | Shared Room Publication (`publication_model`) | Domain Model | SM-16 shared room and listing version | `[Component: Domain Model]` | in-process | PP-PMS-S02, BE-U09 | 📝 SM-16 (HO-M1-03) |
-| Partner Rating Snapshot (`rating_snapshot_model`) | Domain Model | Partner rating summary received from PMS | `[Component: Domain Model]` | in-process | BE-U09 | 📝 PM8 (PQ-42), khóa liên kết PQ-63 |
+| Partner Rating Snapshot (`rating_snapshot_model`) | Domain Model | Partner rating summary received from PMS | `[Component: Domain Model]` | in-process | BE-U09 | 📝 PM8 (PQ-42), khóa liên kết PQ-65 |
 | Forwarded Booking (`forwarded_booking_model`) | Domain Model | SM-17 PMS booking linked to Booking | `[Component: Domain Model]` | in-process | BE-U09, PP-PMS-S02 | ✅ PQ-13, PQ-43 · 📝 SM-17 |
 | PMS Integration Repository (`pms_repository`) | Repository | Maps domain to pms_integration tables | `[Component: Spring Data JDBC]` | JDBC | BE-U03 | ✅ một PostgreSQL không shard (PQ-22, PQ-44, PQ-119) |
 | Outbox Relay (`outbox_relay`) | Hạ tầng | Publishes outbox events to Kafka | `[Component: Spring Kafka]` | Kafka, JDBC | BE-U02, INT-U03 | 📝 SM-18, D05 relay (PQ-48) |
@@ -84,7 +84,7 @@ Cột "Trạng thái" cho biết căn cứ của trách nhiệm: ✅ là đã ch
 | PMS Subscription | `pms_subscription`, `pms_subscription_payment` | SM-14, SM-15; một gói `ACTIVE` mỗi provider |
 | Shared Room Publication | `shared_room_publication` | SM-16; `listing_version` bỏ event cũ hơn |
 | Forwarded Booking | `pms_forwarded_booking` | SM-17; khóa chính `pms_booking_id` làm create lặp lại an toàn |
-| Partner Rating Snapshot | `partner_rating_snapshot` | Khóa liên kết đang lệch giữa D06 và ERD 05 (PQ-63) |
+| Partner Rating Snapshot | `partner_rating_snapshot` | Khóa liên kết đang lệch giữa D06 và ERD 05 (PQ-65) |
 | (hạ tầng) | `outbox_message`, `processed_message`, `parked_event`, trường request chờ (`correlation_id`, attempt, deadline) | 📝 D05 §6, D06 §4.2, §5.2 (PQ-52); cột mới vào ERD v03 qua PQ-46, PQ-54. Không vẽ box riêng |
 
 ## 3. Quan hệ, traceability và chuyển trạng thái

@@ -135,7 +135,7 @@ Squad đối tác tự thu tiền khách của họ; PP chỉ ghi nhận booking
 
 Chiều ngược lại, rating và review mà khách CP viết cho phòng PP thì **CP trả lời PMS trực tiếp**; PP không chuyển tiếp (PM8, chờ CP đồng ý ở PQ-42).
 
-**Còn mở: khóa của rating snapshot (PQ-63).** D06 §7 đặt key `pms.rating.snapshot` theo `providerId`, còn ERD 05 §3.5 liên kết snapshot với `publication_id` (theo phòng). Hai cách cho kết quả khác nhau: theo provider thì một số cho cả nhà cung cấp; theo phòng thì mỗi phòng chia sẻ có số riêng. Đặc tả và sơ đồ giữ mô tả trung tính "Partner rating summary received from PMS" tới khi team PP và partner chốt.
+**Còn mở: khóa của rating snapshot (PQ-65).** D06 §7 đặt key `pms.rating.snapshot` theo `providerId`, còn ERD 05 §3.5 liên kết snapshot với `publication_id` (theo phòng). Hai cách cho kết quả khác nhau: theo provider thì một số cho cả nhà cung cấp; theo phòng thì mỗi phòng chia sẻ có số riêng. Đặc tả và sơ đồ giữ mô tả trung tính "Partner rating summary received from PMS" tới khi team PP và partner chốt.
 
 ## 7. Hết hạn gói
 
@@ -205,7 +205,7 @@ Phạm vi D11 theo PQ-15 là PMS Integration Service. Với các ID dưới đâ
 | PP-SEARCH-M01 🎁 | Search Service · Elasticsearch và FTS PostgreSQL | D05 §7 thiết kế FTS và đường lùi B1. D14 S4 truy vết hành vi khi Elasticsearch lỗi. | G11 ✅ D02 N6 |
 | PP-DISCOUNT-S01 | Catalogue Service · `DiscountPackage`, `RoomDiscountPolicy` | D03 §3 và D04 Catalogue cho gói giảm giá và chính sách áp dụng theo phòng. | Không phát sinh |
 
-Câu hỏi còn mở: [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/00-index|sổ PQ]] (PQ-41, PQ-42, PQ-48, PQ-52, PQ-53, PQ-55, PQ-61, PQ-63, PQ-64).
+Câu hỏi còn mở: [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/00-index|sổ PQ]] (PQ-41, PQ-42, PQ-48, PQ-52, PQ-53, PQ-55, PQ-61, PQ-64, PQ-65).
 
 ## 🔗 Liên kết kiến thức
 

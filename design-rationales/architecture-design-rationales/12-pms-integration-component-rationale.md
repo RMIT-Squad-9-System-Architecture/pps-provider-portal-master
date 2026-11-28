@@ -72,9 +72,9 @@ Ngày 2026-11-27, người dùng chốt mũi tên nét liền và nhãn động 
 | Mũi tên lấy từ state machine | Mọi chuyển trạng thái có chủ; script kiểm bắt thiếu cạnh | 38 mũi tên, vùng giữa Service và Domain Model dày | Bảng chuyển trạng thái ở đặc tả §3; nhãn đặt bằng thuật toán tránh chồng; ảnh render đã kiểm |
 | Nhãn động từ ngắn | Sơ đồ dễ đọc hơn và ít phải vẽ lại khi D18 đổi tên topic | Người xem tra kênh và topic trong đặc tả | Legend trỏ tới đặc tả để tra họ topic (PQ-42). |
 | `json` thường với xuống dòng LF | Diff đọc được và plugin nhận khối `Drawing` | File lớn hơn. ID nhãn bị lệch giữa `Text Elements` và scene có thể làm mất chữ khi lưu lại. | Git giữ LF. Tiêu đề và ngày dùng hai ID block 8 ký tự khớp giữa Markdown và scene, theo quy ước đã kiểm cho [[design-rationales/architecture-design-rationales/10-feature-flow-traces-rationale#3. Cách sinh và kiểm tra sơ đồ\|D14 §3]]. |
-| Làm D11 trước khi có PMS contract | Kịp hạn S1-27; có đầu vào cho D14, D18 | Có thể phải sửa đặc tả §4 và walkthrough sau D18 | Mọi điểm phía partner ghi nhãn PQ-42, PQ-55, PQ-63; sơ đồ ít phụ thuộc tên |
+| Làm D11 trước khi có PMS contract | Kịp hạn S1-27; có đầu vào cho D14, D18 | Có thể phải sửa đặc tả §4 và walkthrough sau D18 | Mọi điểm phía partner ghi nhãn PQ-42, PQ-55, PQ-65; sơ đồ ít phụ thuộc tên |
 
-Rủi ro mở: hai câu hỏi mới phát sinh ở D11. PQ-63: khóa của `pms.rating.snapshot` là `providerId` (D06 §7) hay `publication_id` (ERD 05 §3.5). PQ-64: khi gói vừa kích hoạt, lấy dữ liệu phòng ở đâu để publish, vì ERD 05 không có bản sao listing.
+Rủi ro mở: hai câu hỏi mới phát sinh ở D11. PQ-65: khóa của `pms.rating.snapshot` là `providerId` (D06 §7) hay `publication_id` (ERD 05 §3.5). PQ-64: khi gói vừa kích hoạt, lấy dữ liệu phòng ở đâu để publish, vì ERD 05 không có bản sao listing.
 
 ## 5. Tác động tới quality attributes
 
@@ -96,7 +96,7 @@ Rủi ro mở: hai câu hỏi mới phát sinh ở D11. PQ-63: khóa của `pms.
 | D11-7, D11-8 | 📝 Plan v3, chờ review của team |
 | Giao thức với Shared PMS (PM1 → PM13) | 🤝 PP đề xuất, chờ CP và Squad 10 (PQ-42); commit muộn PQ-55 |
 | Phần D05, D07 dùng trong D11 | 📝 PQ-48, PQ-61 |
-| PQ-63, PQ-64 | ⏳ Mở cho team PP |
+| PQ-64, PQ-65 | ⏳ Mở cho team PP |
 | Review của team cho D11 | ⏳ Chưa có |
 
 ## 🔗 Liên kết kiến thức

@@ -21,7 +21,7 @@ aliases: [PLAN-M1-02 D11, BE Component 2 - PMS Integration, D11 PMS Integration 
 |---|---|---|
 | 01 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d11-be-component-room-catalogue-pms/01-pms-integration-walkthrough\|PMS Integration Walkthrough]] | Chín mục: mua gói, publish, quote, create, cancel và outcome, rating, hết hạn, khi hỏng, độ phủ |
 
-Kết quả D11 v1 (2026-11-26): [[technical-documents/c4/05-component-pms-integration-service|C4 L3 - PMS Integration Service]] (17 component theo L1), [[design-rationales/architecture-design-rationales/12-pms-integration-component-rationale|rationale 12]], [[sandbox/handoffs/handoffs-milestone-1/ho-m1-09-d11-pms-integration-component/00-index|HO-M1-09]]. Chờ review team; mở PQ-63, PQ-64.
+Kết quả D11 v1 (2026-11-26): [[technical-documents/c4/05-component-pms-integration-service|C4 L3 - PMS Integration Service]] (17 component theo L1), [[design-rationales/architecture-design-rationales/12-pms-integration-component-rationale|rationale 12]], [[sandbox/handoffs/handoffs-milestone-1/ho-m1-09-d11-pms-integration-component/00-index|HO-M1-09]]. Chờ review team; mở PQ-64, PQ-65.
 
 ## 📥 Đầu vào đã chốt
 
@@ -40,7 +40,7 @@ Kết quả D11 v1 (2026-11-26): [[technical-documents/c4/05-component-pms-integ
 | D08 | Box PMS Integration Service (1 instance), DB `pms_integration`, Gateway route gói PMS, Discovery, Kafka, PayPal thu phí gói ([[technical-documents/c4/02-container-provider-portal#2. Truy vết qua các container\|D08 §2]]) | 🟡 Vào `main` qua PR #88, chờ review |
 | D10 | Booking Request Listener nhận ba cặp `pp.pms.*`, booking `PARTNER_COLLECTED` không escrow, `pp.booking.status-changed` từ Outbox Relay & Applier ([[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d10-be-component-reservation-payment/01-booking-service-walkthrough#5. Ba cặp request/response với PMS Integration\|D10 §5]]) | 🟡 Vào `main` qua PR #88, chờ review; tên component cố định ở [[sandbox/handoffs/handoffs-milestone-1/ho-m1-07-d10-booking-component/00-index\|HO-M1-07]] |
 
-Câu hỏi còn mở của D11 (PQ-41 chiều thu tiền của CP, PQ-42 gửi đề xuất PMS, PQ-52 giao thức Kafka D06, PQ-53 quota Kafka, PQ-55 commit muộn, PQ-63 khóa rating snapshot, PQ-64 nguồn dữ liệu phòng khi gói kích hoạt) ở [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/00-index|sổ PQ]]. Schema `pms.*` chốt ở D18 / S1-16; tới lúc đó giao thức với partner ghi **PP đề xuất** (AGENTS §6.6).
+Câu hỏi còn mở của D11 (PQ-41 chiều thu tiền của CP, PQ-42 gửi đề xuất PMS, PQ-52 giao thức Kafka D06, PQ-53 quota Kafka, PQ-55 commit muộn, PQ-65 khóa rating snapshot, PQ-64 nguồn dữ liệu phòng khi gói kích hoạt) ở [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/00-index|sổ PQ]]. Schema `pms.*` chốt ở D18 / S1-16; tới lúc đó giao thức với partner ghi **PP đề xuất** (AGENTS §6.6).
 
 ## 🔗 Liên kết kiến thức
 - [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d18-pms-shared-design/00-index|D18 PMS Shared Design]] - đầu vào: phần PMS (publish phòng, booking forward, PMS Integration Service) (P7 đã chốt ở PQ-35: vẽ trong D11)

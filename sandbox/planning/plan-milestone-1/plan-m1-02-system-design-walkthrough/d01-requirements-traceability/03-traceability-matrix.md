@@ -90,7 +90,7 @@ Cột "Phủ" hiện tất cả ⚪ (mới đề xuất) vì chưa có design n�
 | PP-REG-U01 | ✅ | IAM | `SsoIdentity` | REST + SSO provider ngoài | D02, D04, D08 | 🟡 (G02 đóng: Google) |
 | PP-REG-U02 | ✅ | IAM | `ProviderAccount.accountType`, `passwordHash` null | REST | D04, D14 ([[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d14-feature-flow-traces/01-feature-flow-traces-walkthrough#7. Luồng chỉ có trong walkthrough\|WT-01: đăng ký SSO]]) | ⚪ |
 | PP-REG-U03 | ✅ | IAM | `ProviderAccount.shardKey`, shard tài khoản | - | D04, D05, D08 | ⚠ G09 |
-| PP-LOGIN-S01 | ✅ | IAM | `ProviderAccount`, `AccountDirectory` | REST qua GW | D08, D14 ([[technical-documents/c4/08-2-sequence-login-refresh-logout.excalidraw\|S2 bước 1–4]]) | ⚪ |
+| PP-LOGIN-S01 | ✅ | IAM | `ProviderAccount`, `AccountDirectory` | REST qua GW | D08, D14 ([[technical-documents/c4/09-2-sequence-login-refresh-logout.excalidraw\|S2 bước 1–4]]) | ⚪ |
 | PP-LOGIN-M01 | ✅ | IAM | (JWE, không lưu) | REST | D07, D08 | ⚪ |
 | PP-LOGIN-M02 | ✅ | IAM | `LoginAttempt`, `AccountLock` | REST | D04, D07 | ⚪ |
 | PP-LOGIN-M03 | ✅ | IAM + GW | Redis `revoked-jwe` | REST | D07, D08 | ⚪ |
@@ -99,7 +99,7 @@ Cột "Phủ" hiện tất cả ⚪ (mới đề xuất) vì chưa có design n�
 | PP-LOGIN-U02 | ✅ | IAM | `RefreshToken` | REST | D04, D07 | ⚪ |
 | PP-LOGIN-U03 | ✅ | IAM | `AccountDirectory`, shard tài khoản | - | D05, D14 ([[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d14-feature-flow-traces/01-feature-flow-traces-walkthrough#7. Luồng chỉ có trong walkthrough\|WT-02: login cache miss]]) | ⚠ G09 |
 | PP-LOGIN-U04 | ✅ | IAM | Redis `email→shard` | Redis | D05, D08 | ⚪ |
-| PP-LOGIN-U06 | ✅ | GW (+ DSC) | - | REST | D07, D08, D14 ([[technical-documents/c4/08-2-sequence-login-refresh-logout.excalidraw\|S2 bước 2–3]]) | ⚪ |
+| PP-LOGIN-U06 | ✅ | GW (+ DSC) | - | REST | D07, D08, D14 ([[technical-documents/c4/09-2-sequence-login-refresh-logout.excalidraw\|S2 bước 2–3]]) | ⚪ |
 | PP-PROFILE-S01 | ✅ | PRF (hoặc IAM) | `ProviderProfile`, `ProviderAccount` | REST qua GW | D04, D09 | ⚠ G03 |
 | PP-PROFILE-M01 | ✅ | PRF | `ProviderProfile.logoKey` + bucket R2 `pp-provider-logos` | REST | D05, D08 | G07 có hướng xử lý: Cloudflare R2 (D03 R9, SD11) |
 | PP-PROFILE-U01 | ✅ | PRF (hoặc IAM) | shard tài khoản | - | D05 | ⚠ G03 |
@@ -123,7 +123,7 @@ Cột "Phủ" hiện tất cả ⚪ (mới đề xuất) vì chưa có design n�
 | PP-SEARCH-S03 | ✅ | SRH | `RoomListing` (read model) | Kafka (CP) | D11 | ⚪ |
 | PP-SEARCH-M01 | ✅ 🎁 | SRH | FTS index (`search_vector TSVECTOR`) | Kafka (CP) | D05, D11 | ⚪ bonus CL-01 · G11 |
 | PP-SEARCH-M02 | ✅ | SRH | (keyset cursor) | Kafka (CP) | D06 | ⚪ |
-| PP-SEARCH-U01 | ✅ | SRH | shard theo country (`vn`, `th` - S1-02) | - | D05, D14 ([[technical-documents/c4/08-4-sequence-search-es-fallback.excalidraw\|S4 bước 1–5, 10]]) | ⚪ |
+| PP-SEARCH-U01 | ✅ | SRH | shard theo country (`vn`, `th` - S1-02) | - | D05, D14 ([[technical-documents/c4/09-4-sequence-search-es-fallback.excalidraw\|S4 bước 1–5, 10]]) | ⚪ |
 | PP-SEARCH-U02 | ✅ | SRH | - | Kafka request/response + correlation | D06, D08, D11 | ⚪ |
 | PP-DISCOUNT-S01 | ✅ | CAT | `DiscountPackage`, `RoomDiscountPolicy` | REST qua GW | D04, D11 | ⚪ |
 | PP-DISCOUNT-S02 | ✅ | CAT + RES | `AppliedDiscountSnapshot` | Kafka (CP gửi membership) | D04, D10 | ⚠ G06 |
@@ -136,10 +136,10 @@ Cột "Phủ" hiện tất cả ⚪ (mới đề xuất) vì chưa có design n�
 |---|---|---|---|---|---|---|
 | PP-BOOK-S01 | ✅ | RES | `Reservation`, `ReservationGuest`, `ReservationMember` | Kafka (CP) | D04, D06, D10 | ⚪ |
 | PP-BOOK-S02 | ✅ | RES | `Reservation.status`, tồn kho `RoomListing` | Kafka (CP) + Kafka nội bộ tới CAT | D04, D10 | ⚪ |
-| PP-BOOK-U01 | ✅ | RES × ≥ 2 | - | Kafka consumer group (CP) + GW/DSC (FE) | D07, D08, D10, D14 ([[technical-documents/c4/08-3-sequence-booking-failover.excalidraw\|S3 bước 1–12]]) | ⚪ |
+| PP-BOOK-U01 | ✅ | RES × ≥ 2 | - | Kafka consumer group (CP) + GW/DSC (FE) | D07, D08, D10, D14 ([[technical-documents/c4/09-3-sequence-booking-failover.excalidraw\|S3 bước 1–12]]) | ⚪ |
 | PP-MONEY-S01 | ◐ | RES + FE | `Reservation.status`, `OutboxMessage` | Kafka (CP) | D10, D12 | ⚪ |
 | PP-MONEY-M03 | ◐ | RES + PAY | `PaymentOperation` (failureReason, refs) | Kafka (CP) | D04, D10 | ⚪ |
-| PP-MONEY-U01 | ✅ 🎁 | PAY + RES | `EscrowTransaction`, `PaymentOperation` | Kafka (CP) + Payment sandbox ngoài | D02, D04, D10, D14 ([[technical-documents/c4/08-1-sequence-booking-approval-escrow.excalidraw\|S1 bước 1–5, 9, 13–14]]) | 🟡 (G02 đóng: PayPal · G11 đóng: CP làm bonus) |
+| PP-MONEY-U01 | ✅ 🎁 | PAY + RES | `EscrowTransaction`, `PaymentOperation` | Kafka (CP) + Payment sandbox ngoài | D02, D04, D10, D14 ([[technical-documents/c4/09-1-sequence-booking-approval-escrow.excalidraw\|S1 bước 1–5, 9, 13–14]]) | 🟡 (G02 đóng: PayPal · G11 đóng: CP làm bonus) |
 | PP-RATING-S01 | ✅ | RAT + FE | `RatingStatsResult` | Kafka (PP → CP) | D06, D09 | ⚪ |
 | PP-RATING-M01 | ✅ | RAT + FE | `RatingStatsResult` | Kafka (PP → CP) | D04, D09 | ⚪ |
 | PP-RATING-U01 | ✅ | RAT | `RatingStatsRequest` | Kafka request/response | D06, D08 | ⚪ |
@@ -166,7 +166,7 @@ AGENTS §3b.2 yêu cầu mỗi thành phần trace được tới ID; bảng nà
 |---|---|---|---|---|
 | ARCH-D01 → D06 | Đúng 1 + 1 container, 2 + 2 component, trừu tượng nhất quán, ghi trách nhiệm/công nghệ/kênh | ✅ | D08 → D13 | Xem [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/01-overview#4. Độ phủ deliverable Milestone 1\|Overview §4]] |
 | M1-D01, M1-P01 | Data model hoàn chỉnh, hỗ trợ mọi tính năng | ✅ | D04, D16 | Cột "Entity" ở §3 là bằng chứng P01 |
-| M1-P02 | Trace luồng qua container | ✅ | D08, D14 ([[technical-documents/c4/08-sequence-feature-flows\|S1–S6 trong C4 Note 08]]) | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d14-feature-flow-traces/01-feature-flow-traces-walkthrough#7. Luồng chỉ có trong walkthrough\|WT-01 → WT-11]] bổ sung các luồng ngoài sơ đồ |
+| M1-P02 | Trace luồng qua container | ✅ | D08, D14 ([[technical-documents/c4/09-sequence-feature-flows\|S1–S6 trong C4 Note 09]]) | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d14-feature-flow-traces/01-feature-flow-traces-walkthrough#7. Luồng chỉ có trong walkthrough\|WT-01 → WT-11]] bổ sung các luồng ngoài sơ đồ |
 | M1-P03 | 2 ưu + 2 nhược × 6 thuộc tính | ✅ | D17 | |
 | BE-U01 | Microservices, bounded context | ✅ | D03 | |
 | BE-U02 | Giao tiếp giữa service qua Kafka | ✅ | D06 | Ví dụ: CAT → SRH, RES ↔ PAY, RES → CAT (tồn kho) |
@@ -190,7 +190,7 @@ Bằng chứng độ phủ S1-22 (chuyển lại về đây 2026-11-24 khi gọn
 
 | Mã | ID bị ảnh hưởng | Lỗ hổng | Đề xuất xử lý | Ở đâu | Cần task mới? | PQ / trạng thái |
 |---|---|---|---|---|---|---|
-| G01 | PP-EVENT-U02, PP-BOOK-U01, PP-LOGIN-U03/U06, PP-PROFILE-U02 | Cần truy vết hành vi theo thời gian và failover | [[technical-documents/c4/08-2-sequence-login-refresh-logout.excalidraw\|S2]] cho breaker theo instance, [[technical-documents/c4/08-3-sequence-booking-failover.excalidraw\|S3]] cho hai cửa failover, [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d14-feature-flow-traces/01-feature-flow-traces-walkthrough#7. Luồng chỉ có trong walkthrough\|WT-02, WT-03, WT-06]] cho login cache miss, đổi shard và lịch thông báo favorite | D14 | S1-27 (#76, PQ-28) | ✅ Đã có truy vết D14 v1 (2026-11-27). Các đề xuất ở nguồn chờ review |
+| G01 | PP-EVENT-U02, PP-BOOK-U01, PP-LOGIN-U03/U06, PP-PROFILE-U02 | Cần truy vết hành vi theo thời gian và failover | [[technical-documents/c4/09-2-sequence-login-refresh-logout.excalidraw\|S2]] cho breaker theo instance, [[technical-documents/c4/09-3-sequence-booking-failover.excalidraw\|S3]] cho hai cửa failover, [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d14-feature-flow-traces/01-feature-flow-traces-walkthrough#7. Luồng chỉ có trong walkthrough\|WT-02, WT-03, WT-06]] cho login cache miss, đổi shard và lịch thông báo favorite | D14 | S1-27 (#76, PQ-28) | ✅ Đã có truy vết D14 v1 (2026-11-27). Các đề xuất ở nguồn chờ review |
 | G02 | PP-REG-S03, PP-REG-U01, PP-LOGIN-U01, PP-MONEY-U01, PP-PMS-S01 | Chưa chốt hệ thống ngoài: email service, **SSO provider nào**, payment sandbox (Stripe hay PayPal) | ✅ **Đóng 2026-11-24** (D02 C3 → C5, N1, N2): Google SSO, Email Service [SMTP], PayPal sandbox tài khoản platform dùng chung | D02 (+ S1-14 cho payment) | Không | Đã đóng |
 | G03 | PP-PROFILE-S01, U01, U02 | PP-PROFILE-U02 đòi "di chuyển **toàn bộ bản ghi tài khoản**" khi shard key đổi → nếu IAM và PRF là hai service với hai DB thì migration thành giao dịch phân tán | Cân nhắc gộp IAM + PRF thành một "Provider Account Service" hoặc chọn shard key không nằm trong trường hồ sơ sửa được | D03 | Không - câu hỏi chính của D03 | ✅ PQ-17 (gộp Account) |
 | G04 | PP-EVENT-S02 ◐, PP-EVENT-U01 | Top 2 provider cần rating (snapshot ở SRH) + giá/đêm (CAT) → EVT phải lấy dữ liệu từ service khác | EVT hỏi SRH qua Kafka hoặc SRH cung cấp read model "top-rated by city" | D03, D06 | Không | ✅ PQ-17 (EVT hỏi SRH) |
@@ -233,7 +233,7 @@ Dùng khi review một sơ đồ: kiểm tra sơ đồ đó thể hiện đủ c
 | D10 BE component #1 | PP-BOOK-S01, S02, U01, PP-MONEY-S01 ◐, M03 ◐, U01, PP-ROOM-M02, PP-DISCOUNT-S02 |
 | D11 BE component #2 | PP-ROOM-S01 → S05, M01, PP-SEARCH-* (nếu search nằm trong CAT, nếu không thì chỉ đường tới SRH), PP-ROOM-U02, PP-DISCOUNT-S01, PP-PMS-S01, S02 |
 | D12 / D13 FE component | PP-ROOM-M02 + duyệt/hủy booking (PP-MONEY-S01) nếu chọn component "duyệt booking" như đề xuất |
-| D14 Flow traces | PP-LOGIN-S01/U06 ([[technical-documents/c4/08-2-sequence-login-refresh-logout.excalidraw\|S2]]), PP-BOOK-U01 ([[technical-documents/c4/08-3-sequence-booking-failover.excalidraw\|S3]]), PP-MONEY-U01 ([[technical-documents/c4/08-1-sequence-booking-approval-escrow.excalidraw\|S1]]), PP-SEARCH-U01 ([[technical-documents/c4/08-4-sequence-search-es-fallback.excalidraw\|S4]]), PP-REG-U02, PP-LOGIN-U01/U03, PP-PROFILE-U02, PP-EVENT-U02 ([[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d14-feature-flow-traces/01-feature-flow-traces-walkthrough#7. Luồng chỉ có trong walkthrough\|WT-01, WT-02, WT-03, WT-06]]), M1-P02 ([[technical-documents/c4/08-sequence-feature-flows\|C4 Note 08]]) |
+| D14 Flow traces | PP-LOGIN-S01/U06 ([[technical-documents/c4/09-2-sequence-login-refresh-logout.excalidraw\|S2]]), PP-BOOK-U01 ([[technical-documents/c4/09-3-sequence-booking-failover.excalidraw\|S3]]), PP-MONEY-U01 ([[technical-documents/c4/09-1-sequence-booking-approval-escrow.excalidraw\|S1]]), PP-SEARCH-U01 ([[technical-documents/c4/09-4-sequence-search-es-fallback.excalidraw\|S4]]), PP-REG-U02, PP-LOGIN-U01/U03, PP-PROFILE-U02, PP-EVENT-U02 ([[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d14-feature-flow-traces/01-feature-flow-traces-walkthrough#7. Luồng chỉ có trong walkthrough\|WT-01, WT-02, WT-03, WT-06]]), M1-P02 ([[technical-documents/c4/09-sequence-feature-flows\|C4 Note 09]]) |
 
 ## 🔗 Liên kết kiến thức
 - [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d01-requirements-traceability/00-index|D01 Index]]

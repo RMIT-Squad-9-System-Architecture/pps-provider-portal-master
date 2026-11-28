@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1998 1199" width="1998" height="1199">
-<!-- Generated from Note 08 by .omc/d14-seq/gen_d14.js -->
+<!-- Generated from Note 09 by .omc/d14-seq/gen_d14.js -->
 <defs><marker id="message_arrowhead" viewBox="0 0 11 10" refX="11" refY="5" markerWidth="11" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L11 5L0 10z" fill="#555555"/></marker></defs>
 <rect width="1998" height="1199" fill="#ffffff"/>
 <text id="t5345189" xml:space="preserve" font-family="Helvetica, Arial, sans-serif" font-size="33" fill="#1a1a1a" text-anchor="start"><tspan x="30" y="60">[Sequence Diagram] Provider Portal - Publish Rooms to Shared PMS</tspan></text>

@@ -10,7 +10,7 @@ aliases: [S6 Publish Rooms to Shared PMS, D14 S6 Sequence]
 > [!abstract] Tóm tắt
 > Sơ đồ C4 Sequence S6 của Provider Portal, sinh từ đặc tả D14 (2026-11-27). Bảng message trong Đặc tả D14 ghi nguồn, requirement, kênh và trạng thái của từng bước.
 
-**Điều hướng:** ⬆ [[technical-documents/c4/00-index|C4 Architecture]] · [[technical-documents/c4/08-sequence-feature-flows|Đặc tả D14]]
+**Điều hướng:** ⬆ [[technical-documents/c4/00-index|C4 Architecture]] · [[technical-documents/c4/09-sequence-feature-flows|Đặc tả D14]]
 
 ## 🔗 Liên kết kiến thức
 

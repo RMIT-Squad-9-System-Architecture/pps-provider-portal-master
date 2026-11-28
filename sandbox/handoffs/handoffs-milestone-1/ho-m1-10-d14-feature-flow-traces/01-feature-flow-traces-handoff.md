@@ -41,30 +41,30 @@ B1 xử lý tình huống Elasticsearch lỗi hoặc chậm trong khi PostgreSQL
 | Luồng | Việc cần đối chiếu với CP và Squad 10 | Nguồn |
 |---|---|---|
 | S5, create | Topic/schema chặng ngoài, `pmsBookingId`, nguồn thu tiền, deadline và resend. Kiểm quan hệ giữa retryable reply, phản hồi sau commit, commit muộn và cách đối soát/bù trừ. Chặng nội bộ hiện truy vết qua `pp.pms.booking-create.request`. | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d11-be-component-room-catalogue-pms/01-pms-integration-walkthrough#4. Create từ PMS\|D11 §4]], PQ-42/48/52/53/55 |
-| S6, publish | Rà static snapshot, version, khóa định tuyến, ACL và quota, topic phản hồi, cách ghi `FAILED` và thử lại. Chốt nguồn listing khi gói kích hoạt và rà khóa rating snapshot cho luồng liên quan trong walkthrough. | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d11-be-component-room-catalogue-pms/01-pms-integration-walkthrough#2. Publish, cập nhật và gỡ phòng\|D11 §2]], PQ-42/52/53/63/64 |
+| S6, publish | Rà static snapshot, version, khóa định tuyến, ACL và quota, topic phản hồi, cách ghi `FAILED` và thử lại. Chốt nguồn listing khi gói kích hoạt và rà khóa rating snapshot cho luồng liên quan trong walkthrough. | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d11-be-component-room-catalogue-pms/01-pms-integration-walkthrough#2. Publish, cập nhật và gỡ phòng\|D11 §2]], PQ-42/52/53/64/65 |
 
-Forum D02 yêu cầu PP publish phòng và hai squad kết nối. Nếu partner trễ, Forum D02 cho phép mock app để chứng minh gửi/nhận. D18 cập nhật nguồn contract và note 08 sau khi có quyết định với partner.
+Forum D02 yêu cầu PP publish phòng và hai squad kết nối. Nếu partner trễ, Forum D02 cho phép mock app để chứng minh gửi/nhận. D18 cập nhật nguồn contract và note 09 sau khi có quyết định với partner.
 
 ## 4. S2-08 và các quyết định còn chờ
 
 S2-08 dùng tên component và mũi tên gọi ngược từ [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d13-fe-component-headless/01-headless-components-walkthrough|D13]]. S1/S2 minh họa đầu vào frontend qua Page → gói → HttpUtil để đối chiếu bối cảnh. Số 07 dành cho sơ đồ headless chính thức theo D13 và [[sandbox/handoffs/handoffs-milestone-1/ho-m1-06-s1-29-edge-frontend-design/00-index|HO-M1-06]].
 
-Sổ [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/00-index|Pending Questions]] giữ PQ-42/48/52/53/55/57/58/59/61/62/63/64 và trạng thái quyết định. PQ-57 là việc xác nhận `503` cho PP-API-01 ở phía CP. S2 còn có hai hành vi riêng ở E1 ✅ là trả 401 khi token đã thu hồi và 503 khi kho thu hồi gián đoạn. PQ-58/59 liên quan tổ chức/hành vi frontend, còn PQ-60 đã chốt API frontend.
+Sổ [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/00-index|Pending Questions]] giữ PQ-42/48/52/53/55/57/58/59/61/62/64/65 và trạng thái quyết định. PQ-57 là việc xác nhận `503` cho PP-API-01 ở phía CP. S2 còn có hai hành vi riêng ở E1 ✅ là trả 401 khi token đã thu hồi và 503 khi kho thu hồi gián đoạn. PQ-58/59 liên quan tổ chức/hành vi frontend, còn PQ-60 đã chốt API frontend.
 
 ## 📦 Output
 
-- [[technical-documents/c4/00-index|C4 Architecture]] · [[technical-documents/c4/08-sequence-feature-flows|Đặc tả 08]]
+- [[technical-documents/c4/00-index|C4 Architecture]] · [[technical-documents/c4/09-sequence-feature-flows|Đặc tả 09]]
 - [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d14-feature-flow-traces/00-index|D14 Index]] · [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d14-feature-flow-traces/01-feature-flow-traces-walkthrough|D14 Walkthrough]]
 - [[design-rationales/architecture-design-rationales/00-index|Architecture Design Rationales]] · [[design-rationales/architecture-design-rationales/10-feature-flow-traces-rationale|Rationale 10]]
 
 | Luồng | Bản Excalidraw | Bản dùng cho report |
 |---|---|---|
-| S1 | [[technical-documents/c4/08-1-sequence-booking-approval-escrow.excalidraw\|08-1]] | [SVG 08-1](../../../../technical-documents/c4/08-1-sequence-booking-approval-escrow.excalidraw.svg) |
-| S2 | [[technical-documents/c4/08-2-sequence-login-refresh-logout.excalidraw\|08-2]] | [SVG 08-2](../../../../technical-documents/c4/08-2-sequence-login-refresh-logout.excalidraw.svg) |
-| S3 | [[technical-documents/c4/08-3-sequence-booking-failover.excalidraw\|08-3]] | [SVG 08-3](../../../../technical-documents/c4/08-3-sequence-booking-failover.excalidraw.svg) |
-| S4 | [[technical-documents/c4/08-4-sequence-search-es-fallback.excalidraw\|08-4]] | [SVG 08-4](../../../../technical-documents/c4/08-4-sequence-search-es-fallback.excalidraw.svg) |
-| S5 | [[technical-documents/c4/08-5-sequence-pms-create.excalidraw\|08-5]] | [SVG 08-5](../../../../technical-documents/c4/08-5-sequence-pms-create.excalidraw.svg) |
-| S6 | [[technical-documents/c4/08-6-sequence-pms-publish.excalidraw\|08-6]] | [SVG 08-6](../../../../technical-documents/c4/08-6-sequence-pms-publish.excalidraw.svg) |
+| S1 | [[technical-documents/c4/09-1-sequence-booking-approval-escrow.excalidraw\|09-1]] | [SVG 09-1](../../../../technical-documents/c4/09-1-sequence-booking-approval-escrow.excalidraw.svg) |
+| S2 | [[technical-documents/c4/09-2-sequence-login-refresh-logout.excalidraw\|09-2]] | [SVG 09-2](../../../../technical-documents/c4/09-2-sequence-login-refresh-logout.excalidraw.svg) |
+| S3 | [[technical-documents/c4/09-3-sequence-booking-failover.excalidraw\|09-3]] | [SVG 09-3](../../../../technical-documents/c4/09-3-sequence-booking-failover.excalidraw.svg) |
+| S4 | [[technical-documents/c4/09-4-sequence-search-es-fallback.excalidraw\|09-4]] | [SVG 09-4](../../../../technical-documents/c4/09-4-sequence-search-es-fallback.excalidraw.svg) |
+| S5 | [[technical-documents/c4/09-5-sequence-pms-create.excalidraw\|09-5]] | [SVG 09-5](../../../../technical-documents/c4/09-5-sequence-pms-create.excalidraw.svg) |
+| S6 | [[technical-documents/c4/09-6-sequence-pms-publish.excalidraw\|09-6]] | [SVG 09-6](../../../../technical-documents/c4/09-6-sequence-pms-publish.excalidraw.svg) |
 
 ## 🔗 Liên kết kiến thức
 

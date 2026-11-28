@@ -14,12 +14,12 @@ date: 2026-11-27
 
 | Luồng | Truy vết chính | Vì sao chọn |
 |---|---|---|
-| [[technical-documents/c4/08-sequence-feature-flows#2. S1. CP tạo booking, lễ tân duyệt và release escrow 🎁\|S1]] | M1-P02, PP-BOOK-S01/S02, PP-MONEY-U01 🎁, PP-MONEY-M03 | Luồng chính xuyên từ CP sang PP, có thao tác lễ tân và chi trả PayPal theo thời điểm. |
-| [[technical-documents/c4/08-sequence-feature-flows#3. S2. Đăng nhập, refresh và logout\|S2]] | PP-LOGIN-S01/M01/M03/M04/U02/U06, BE-U07 | Theo dõi cả quyết định giữ token và fail-closed khi Gateway không kiểm được thu hồi. |
-| [[technical-documents/c4/08-sequence-feature-flows#4. S3. Failover booking qua Gateway và Kafka\|S3]] | PP-BOOK-U01, BE-U07, INT-U01 → U03 | Chứng minh hai cửa vào chuyển instance bằng hai cơ chế, với kiểm trùng theo từng cửa. |
-| [[technical-documents/c4/08-sequence-feature-flows#5. S4. Tìm kiếm ANY qua Elasticsearch và lùi B1 🎁\|S4]] | PP-API-02, PP-SEARCH-U01/U02, PP-SEARCH-M01 🎁 | Cho thấy PostgreSQL giữ dữ liệu gốc và điều kiện chuyển qua lại giữa ES và B1. |
-| [[technical-documents/c4/08-sequence-feature-flows#6. S5. Shared PMS tạo booking qua PP\|S5]] | PP-PMS-S02, BE-U09, INT-U01 → U03 | Theo dõi kiểm gói, chống tạo trùng và ngân sách request/response qua hai chặng Kafka. |
-| [[technical-documents/c4/08-sequence-feature-flows#7. S6. Publish phòng lên Shared PMS\|S6]] | PP-PMS-S02, BE-U09, INT-U01 → U03 | Theo dõi đường publish bền vững từ thay đổi Catalogue đến xác nhận hoặc thử lại. |
+| [[technical-documents/c4/09-sequence-feature-flows#2. S1. CP tạo booking, lễ tân duyệt và release escrow 🎁\|S1]] | M1-P02, PP-BOOK-S01/S02, PP-MONEY-U01 🎁, PP-MONEY-M03 | Luồng chính xuyên từ CP sang PP, có thao tác lễ tân và chi trả PayPal theo thời điểm. |
+| [[technical-documents/c4/09-sequence-feature-flows#3. S2. Đăng nhập, refresh và logout\|S2]] | PP-LOGIN-S01/M01/M03/M04/U02/U06, BE-U07 | Theo dõi cả quyết định giữ token và fail-closed khi Gateway không kiểm được thu hồi. |
+| [[technical-documents/c4/09-sequence-feature-flows#4. S3. Failover booking qua Gateway và Kafka\|S3]] | PP-BOOK-U01, BE-U07, INT-U01 → U03 | Chứng minh hai cửa vào chuyển instance bằng hai cơ chế, với kiểm trùng theo từng cửa. |
+| [[technical-documents/c4/09-sequence-feature-flows#5. S4. Tìm kiếm ANY qua Elasticsearch và lùi B1 🎁\|S4]] | PP-API-02, PP-SEARCH-U01/U02, PP-SEARCH-M01 🎁 | Cho thấy PostgreSQL giữ dữ liệu gốc và điều kiện chuyển qua lại giữa ES và B1. |
+| [[technical-documents/c4/09-sequence-feature-flows#6. S5. Shared PMS tạo booking qua PP\|S5]] | PP-PMS-S02, BE-U09, INT-U01 → U03 | Theo dõi kiểm gói, chống tạo trùng và ngân sách request/response qua hai chặng Kafka. |
+| [[technical-documents/c4/09-sequence-feature-flows#7. S6. Publish phòng lên Shared PMS\|S6]] | PP-PMS-S02, BE-U09, INT-U01 → U03 | Theo dõi đường publish bền vững từ thay đổi Catalogue đến xác nhận hoặc thử lại. |
 
 Mỗi sơ đồ thể hiện một luồng theo thời gian (N1), với lan truyền lỗi hoặc phục hồi chính nằm trong đúng một khung `alt`. M1-P02 dùng S1 làm ví dụ xuyên suốt. Trường hợp còn lại và lý do chọn mức chi tiết ở [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d14-feature-flow-traces/01-feature-flow-traces-walkthrough#7. Luồng chỉ có trong walkthrough|walkthrough §7]]. Nhãn ✅ áp dụng cho phần quyết định nêu bên cạnh. 📝 là đề xuất hoặc đặc tả đang review. 🤝 còn cần xác nhận với partner.
 
@@ -27,9 +27,9 @@ Khi đưa S1 hoặc S6 vào report, dùng SVG trên trang ngang để giữ ch�
 
 ## 2. S1. CP tạo booking, lễ tân duyệt và release escrow 🎁
 
-![[technical-documents/c4/08-1-sequence-booking-approval-escrow.excalidraw]]
+![[technical-documents/c4/09-1-sequence-booking-approval-escrow.excalidraw]]
 
-[SVG](08-1-sequence-booking-approval-escrow.excalidraw.svg)
+[SVG](09-1-sequence-booking-approval-escrow.excalidraw.svg)
 
 Ví dụ dùng shard `vn`. Mũi tên 5 dừng ở Kafka sau khi listener publish. CP nhận trên topic response ở cùng lượt trao đổi. Khi approval đến trước ngày check-in, tiền vẫn `HELD`. Nhánh timeout dẫn tới đọc lại trạng thái bằng GET.
 
@@ -67,9 +67,9 @@ Khung `alt` — `reply in time` (10) · `timeout` (11–12).
 
 ## 3. S2. Đăng nhập, refresh và logout
 
-![[technical-documents/c4/08-2-sequence-login-refresh-logout.excalidraw]]
+![[technical-documents/c4/09-2-sequence-login-refresh-logout.excalidraw]]
 
-[SVG](08-2-sequence-login-refresh-logout.excalidraw.svg)
+[SVG](09-2-sequence-login-refresh-logout.excalidraw.svg)
 
 Sơ đồ chọn trường hợp `account-1` từ chối kết nối trước khi nhận request. Redis lỗi ở bước 12 dẫn đến `503` theo E1. Nhánh lỗi khi ghi thu hồi ở bước 10 được giải thích riêng trong bảng và walkthrough.
 
@@ -102,9 +102,9 @@ Khung `alt` — `store readable` (13) · `store down` (14).
 
 ## 4. S3. Failover booking qua Gateway và Kafka
 
-![[technical-documents/c4/08-3-sequence-booking-failover.excalidraw]]
+![[technical-documents/c4/09-3-sequence-booking-failover.excalidraw]]
 
-[SVG](08-3-sequence-booking-failover.excalidraw.svg)
+[SVG](09-3-sequence-booking-failover.excalidraw.svg)
 
 Gateway dùng danh sách instance đã cache và breaker theo instance theo D07. Hai Booking Service instance dùng cùng các shard trên Máy 6, theo PQ-44 đã chốt. D15 cần đo thời gian kết nối, rebalance và xử lý lại; các mốc dưới đây là đề xuất triển khai.
 
@@ -136,9 +136,9 @@ Khung `alt` — `CP resends same orderId` (10–12).
 
 ## 5. S4. Tìm kiếm ANY qua Elasticsearch và lùi B1 🎁
 
-![[technical-documents/c4/08-4-sequence-search-es-fallback.excalidraw]]
+![[technical-documents/c4/09-4-sequence-search-es-fallback.excalidraw]]
 
-[SVG](08-4-sequence-search-es-fallback.excalidraw.svg)
+[SVG](09-4-sequence-search-es-fallback.excalidraw.svg)
 
 Kafka chỉ xuất hiện ở lượt `ANY` đầu. Các phase tiếp theo tập trung vào quyết định của Search Service ở các lượt sau. `search_vn` đại diện shard ví dụ. Khi `SLOW` được đặt hoặc gỡ, thao tác trên cờ áp dụng cho cả `search_vn` và `search_th`.
 
@@ -172,9 +172,9 @@ Khung `alt` — `trial window passes` (11) · `opened 3 times in 10 min` (12).
 
 ## 6. S5. Shared PMS tạo booking qua PP
 
-![[technical-documents/c4/08-5-sequence-pms-create.excalidraw]]
+![[technical-documents/c4/09-5-sequence-pms-create.excalidraw]]
 
-[SVG](08-5-sequence-pms-create.excalidraw.svg)
+[SVG](09-5-sequence-pms-create.excalidraw.svg)
 
 Phương án PM4 giữ cùng `correlationId` qua hai chặng và phân biệt chiều, partner và operation khi đối chiếu. D11 xác định `PARTNER_COLLECTED` theo PQ-13/PQ-43. Họ topic `pms.*` và cách xử lý kết quả muộn còn chờ D18/PQ-42, PQ-55.
 
@@ -209,9 +209,9 @@ Khung `alt` — `reply within budget` (7–12) · `budget spent` (13–14).
 
 ## 7. S6. Publish phòng lên Shared PMS
 
-![[technical-documents/c4/08-6-sequence-pms-publish.excalidraw]]
+![[technical-documents/c4/09-6-sequence-pms-publish.excalidraw]]
 
-[SVG](08-6-sequence-pms-publish.excalidraw.svg)
+[SVG](09-6-sequence-pms-publish.excalidraw.svg)
 
 Outbox Relay ở đây thuộc PMS Integration (D11). `pms.listing.publish` là tên gốc của cặp topic publish. Topic Kafka request dùng hậu tố `.request` theo [[technical-documents/c4/05-component-pms-integration-service#4. Topic, group và thời gian chờ|đặc tả D11 §4]]. Nhánh thất bại ghi `FAILED` sau khi hết lượt, sau đó PMS Scheduler đưa về trạng thái chờ thích hợp. Nguồn listing lúc gói vừa kích hoạt còn chờ PQ-64.
 
@@ -247,11 +247,11 @@ Khung `alt` — `PMS accepts` (8–11) · `rejected or no reply` (12).
 
 Mỗi block tương ứng một cặp Excalidraw/SVG. Các phần tử phẳng theo thứ tự lifeline từ trái sang phải. Quan hệ xuất hiện theo thứ tự trên xuống, lần lượt qua từng operand của `alt`. Số trước nhãn là vị trí của message theo thứ tự này.
 
-### 08-1. Booking Approval and Escrow
+### 09-1. Booking Approval and Escrow
 
 ```json
 {
-  "diagram": "08-1",
+  "diagram": "09-1",
   "title": "[Sequence Diagram] Provider Portal - Booking Approval and Escrow",
   "slug": "sequence-booking-approval-escrow",
   "date": "2026-11-27",
@@ -606,11 +606,11 @@ Mỗi block tương ứng một cặp Excalidraw/SVG. Các phần tử phẳng t
 }
 ```
 
-### 08-2. Login, Refresh and Logout
+### 09-2. Login, Refresh and Logout
 
 ```json
 {
-  "diagram": "08-2",
+  "diagram": "09-2",
   "title": "[Sequence Diagram] Provider Portal - Login, Refresh and Logout",
   "slug": "sequence-login-refresh-logout",
   "date": "2026-11-27",
@@ -905,11 +905,11 @@ Mỗi block tương ứng một cặp Excalidraw/SVG. Các phần tử phẳng t
 }
 ```
 
-### 08-3. Booking Failover
+### 09-3. Booking Failover
 
 ```json
 {
-  "diagram": "08-3",
+  "diagram": "09-3",
   "title": "[Sequence Diagram] Provider Portal - Booking Failover",
   "slug": "sequence-booking-failover",
   "date": "2026-11-27",
@@ -1182,11 +1182,11 @@ Mỗi block tương ứng một cặp Excalidraw/SVG. Các phần tử phẳng t
 }
 ```
 
-### 08-4. Search with Elasticsearch Fallback
+### 09-4. Search with Elasticsearch Fallback
 
 ```json
 {
-  "diagram": "08-4",
+  "diagram": "09-4",
   "title": "[Sequence Diagram] Provider Portal - Search with Elasticsearch Fallback",
   "slug": "sequence-search-es-fallback",
   "date": "2026-11-27",
@@ -1488,11 +1488,11 @@ Mỗi block tương ứng một cặp Excalidraw/SVG. Các phần tử phẳng t
 }
 ```
 
-### 08-5. Shared PMS Creates a Booking
+### 09-5. Shared PMS Creates a Booking
 
 ```json
 {
-  "diagram": "08-5",
+  "diagram": "09-5",
   "title": "[Sequence Diagram] Provider Portal - Shared PMS Creates a Booking",
   "slug": "sequence-pms-create",
   "date": "2026-11-27",
@@ -1809,11 +1809,11 @@ Mỗi block tương ứng một cặp Excalidraw/SVG. Các phần tử phẳng t
 }
 ```
 
-### 08-6. Publish Rooms to Shared PMS
+### 09-6. Publish Rooms to Shared PMS
 
 ```json
 {
-  "diagram": "08-6",
+  "diagram": "09-6",
   "title": "[Sequence Diagram] Provider Portal - Publish Rooms to Shared PMS",
   "slug": "sequence-pms-publish",
   "date": "2026-11-27",
