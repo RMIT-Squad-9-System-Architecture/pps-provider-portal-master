@@ -1,13 +1,13 @@
 ---
 tags: [design-rationale, frontend, headless-component, booking, milestone-1, pps]
 aliases: [Booking and Headless Components Rationale, Rationale D12 D13, Rationale FE 03]
-status: proposed
+status: approved
 created: 2026-11-25
 ---
 # 🧩 Booking & Headless Components (D12, D13) - Design Rationale
 
 > [!abstract] Tóm tắt
-> Ghi lý do của hai frontend component: gói **Booking Components** (D12) và **Headless Components** của nó (D13). **B1 → B7 và H1 → H7 là đề xuất** (PQ-59). API REST giữa frontend và Booking đã được D10 xác nhận (PQ-60, Tran Nhat Minh, 2026-11-26).
+> Ghi lý do của hai frontend component: gói **Booking Components** (D12) và **Headless Components** của nó (D13). **B1 → B7 và H1 → H7 team duyệt 2026-11-28** (PQ-59). API REST giữa frontend và Booking đã được D10 xác nhận (PQ-60, Tran Nhat Minh, 2026-11-26).
 
 **Điều hướng:** [[design-rationales/00-index|Design Rationales]] · [[design-rationales/frontend-design-rationales/00-index|Frontend Rationale Index]] · ← Prev [[design-rationales/frontend-design-rationales/02-frontend-architecture-rationale|Frontend Architecture]]
 
@@ -92,7 +92,7 @@ created: 2026-11-25
 
 | Mục | Trạng thái |
 |---|---|
-| B1 → B7, H1 → H7 | 📝 Chờ team duyệt, reviewer Luong Chi Bach (PQ-59); chi tiết API của B7 đã chốt ở PQ-60 |
+| B1 → B7, H1 → H7 | ✅ Team PP 2026-11-28 (PQ-59): theo đề xuất; chi tiết API của B7 đã chốt ở PQ-60 |
 | B7 API frontend | ✅ Tran Nhat Minh xác nhận ở D10, 2026-11-26 (PQ-60), xem [[technical-documents/c4/04-component-booking-service#4. API REST cho frontend (PQ-60)\|C4 L3 Booking Service §4]] |
 | Sơ đồ D12 v1 | 📝 Chờ review (S2-07) |
 | Sơ đồ D13 chính thức | ⚪ S2-08, Tran Nhat Minh |

@@ -1,13 +1,13 @@
 ---
 tags: [design-rationale, architecture, api-gateway, service-discovery, security, resilience, milestone-1, pps]
 aliases: [Edge Security Resilience Rationale, Rationale D07]
-status: proposed
+status: approved
 created: 2026-11-25
 ---
 # 🛡️ Edge, Security & Resilience (D07) - Design Rationale
 
 > [!abstract] Tóm tắt
-> Ghi lý do của D07. **Đã chốt** (Tran Dinh Hai, 2026-11-25): E1 - Token Revocation Store lỗi thì từ chối, trả `503`; E2 - access JWE 15 phút trong bộ nhớ, refresh token 7 ngày trong cookie HttpOnly. **Đề xuất** chờ PQ-61: E3 → E13 (JWE có chữ ký, thu hồi theo phiên, refresh, rate limit, breaker theo instance, gửi lại, Eureka, readiness, quota, partner, khóa tài khoản). Con số cấu hình chưa đo.
+> Ghi lý do của D07. **Đã chốt** (Tran Dinh Hai, 2026-11-25): E1 - Token Revocation Store lỗi thì từ chối, trả `503`; E2 - access JWE 15 phút trong bộ nhớ, refresh token 7 ngày trong cookie HttpOnly. **Team duyệt 2026-11-28** (PQ-61): E3 → E13 theo đề xuất (JWE có chữ ký, thu hồi theo phiên, refresh, rate limit, breaker theo instance, gửi lại, Eureka, readiness, quota, partner, khóa tài khoản); E11 vẫn chờ CP (PQ-53). Con số cấu hình chưa đo.
 
 **Điều hướng:** [[design-rationales/00-index|Design Rationales]] · [[design-rationales/architecture-design-rationales/00-index|Architecture Rationale Index]] · ← Prev [[design-rationales/architecture-design-rationales/06-data-storage-strategy-rationale|Data Storage Strategy]]
 
@@ -39,17 +39,17 @@ Giải thích và sơ đồ: [[sandbox/planning/plan-milestone-1/plan-m1-02-syst
 |---|---|---|---|
 | E1 | Token Revocation Store lỗi thì **fail-closed**: request mang JWE nhận `503 AUTH_STATE_UNAVAILABLE` | PP-LOGIN-M03 bắt từ chối token đã thu hồi; không kiểm được thì không hứa được | ✅ Tran Dinh Hai 2026-11-25 |
 | E2 | Access JWE **15 phút** trong bộ nhớ FE; refresh token **7 ngày** trong cookie HttpOnly; FE và Gateway cùng domain gốc, có CORS | XSS không đọc được refresh token; PP-LOGIN-U02 | ✅ Tran Dinh Hai 2026-11-25 |
-| E3 | JWE bọc một JWT ký ES256 (sign-then-encrypt); chỉ Account giữ khóa ký | Có khóa giải mã đối xứng là tạo được token; chữ ký chặn việc đó | 📝 PQ-61 |
-| E4 | Logout **luôn thu hồi cả phiên**: ghi `revoked:{jti}` và `revoked:sid:{familyId}`; key `revoked:ready` báo store đã sẵn sàng; Account ghi lại `sid` từ DB | Một phiên có nhiều access token còn hạn; Redis rỗng không được hiểu là "chưa ai bị thu hồi" | 📝 PQ-61 |
-| E5 | Refresh xoay vòng, hạn 7 ngày tính từ lúc đăng nhập; dùng lại trong 10 s trả `409`, quá 10 s thu hồi family | Hai tab cùng refresh không được làm mất phiên, mà vẫn phát hiện token bị đánh cắp | 📝 PQ-61 |
-| E6 | Rate limit REST bằng cửa sổ trượt **trong bộ nhớ** Gateway; Kafka dùng quota broker | Một Gateway nên chính xác; giữ đúng 4 Redis đã chốt; giống cách CP hiểu BE-U04 | 📝 PQ-61 |
-| E7 | Circuit breaker **theo từng instance** | PP-LOGIN-U06 đòi tiếp tục phục vụ qua đích khỏe | 📝 PQ-61 |
-| E8 | Gateway chỉ gửi lại thao tác ghi khi **chắc chắn chưa tới** | Không nhân đôi hiệu ứng | 📝 PQ-61 |
-| E9 | Eureka credential theo tên ứng dụng; tắt self-preservation | Service bị chiếm không giả được service khác; cluster 10 instance | 📝 PQ-61 |
-| E10 | Readiness không gồm DB; `503` do phụ thuộc không tính vào breaker | Một shard chết không kéo theo nước kia | 📝 PQ-61 |
+| E3 | JWE bọc một JWT ký ES256 (sign-then-encrypt); chỉ Account giữ khóa ký | Có khóa giải mã đối xứng là tạo được token; chữ ký chặn việc đó | ✅ Team PP 2026-11-28 (PQ-61) |
+| E4 | Logout **luôn thu hồi cả phiên**: ghi `revoked:{jti}` và `revoked:sid:{familyId}`; key `revoked:ready` báo store đã sẵn sàng; Account ghi lại `sid` từ DB | Một phiên có nhiều access token còn hạn; Redis rỗng không được hiểu là "chưa ai bị thu hồi" | ✅ Team PP 2026-11-28 (PQ-61). Bách, Minh đề nghị chỉ xóa token ở client; Tran Dinh Hai giữ E4 vì PP-LOGIN-M03, M04 (Medium) bắt thu hồi JWE bằng một Redis riêng khi logout. Frontend vẫn bỏ token khỏi bộ nhớ khi logout (E2) |
+| E5 | Refresh xoay vòng, hạn 7 ngày tính từ lúc đăng nhập; dùng lại trong 10 s trả `409`, quá 10 s thu hồi family | Hai tab cùng refresh không được làm mất phiên, mà vẫn phát hiện token bị đánh cắp | ✅ Team PP 2026-11-28 (PQ-61), theo đề xuất: xoay vòng refresh token và phát hiện dùng lại, đúng thực hành tốt của OAuth 2.0 Security BCP (RFC 9700) |
+| E6 | Rate limit REST bằng cửa sổ trượt **trong bộ nhớ** Gateway; Kafka dùng quota broker | Một Gateway nên chính xác; giữ đúng 4 Redis đã chốt; giống cách CP hiểu BE-U04 | ✅ Team PP 2026-11-28 (PQ-61) |
+| E7 | Circuit breaker **theo từng instance** | PP-LOGIN-U06 đòi tiếp tục phục vụ qua đích khỏe | ✅ Team PP 2026-11-28 (PQ-61) |
+| E8 | Gateway chỉ gửi lại thao tác ghi khi **chắc chắn chưa tới** | Không nhân đôi hiệu ứng | ✅ Team PP 2026-11-28 (PQ-61) |
+| E9 | Eureka credential theo tên ứng dụng; tắt self-preservation | Service bị chiếm không giả được service khác; cluster 10 instance | ✅ Team PP 2026-11-28 (PQ-61) |
+| E10 | Readiness không gồm DB; `503` do phụ thuộc không tính vào breaker | Một shard chết không kéo theo nước kia | ✅ Team PP 2026-11-28 (PQ-61) |
 | E11 | Chia 5 MiB/s cho 7 principal, tổng không vượt trần | Kafka tính quota riêng từng principal | 🤝 PQ-53 |
-| E12 | API partner: kiểm key ở Gateway, Gateway chứng minh mình với service bằng secret riêng | Service không tin header partner từ nguồn khác Gateway | 📝 PQ-61 |
-| E13 | Khóa tài khoản **không** thu hồi phiên đang mở | Tránh biến PP-LOGIN-M02 thành công cụ đá người khác ra | 📝 PQ-61 |
+| E12 | API partner: kiểm key ở Gateway, Gateway chứng minh mình với service bằng secret riêng | Service không tin header partner từ nguồn khác Gateway | ✅ Team PP 2026-11-28 (PQ-61) |
+| E13 | Khóa tài khoản **không** thu hồi phiên đang mở | Tránh biến PP-LOGIN-M02 thành công cụ đá người khác ra | ✅ Team PP 2026-11-28 (PQ-61) |
 
 ## 3. Lựa chọn thay thế đã cân nhắc
 
@@ -111,7 +111,7 @@ Giải thích và sơ đồ: [[sandbox/planning/plan-milestone-1/plan-m1-02-syst
 | Mục | Trạng thái |
 |---|---|
 | E1, E2 | ✅ Tran Dinh Hai 2026-11-25 |
-| E3 → E10, E12, E13 | 📝 Chờ team duyệt, reviewer Luong Chi Bach (PQ-61) |
+| E3 → E10, E12, E13 | ✅ Team PP 2026-11-28 (PQ-61): theo đề xuất; E4 giữ nguyên (PP-LOGIN-M03, M04). Con số là mặc định, đo ở GĐ2 |
 | E11 và quota chiều CP → PP | 🤝 Chờ CP (PQ-53) |
 | Mã `503` cho PP-API-01 | 🤝 Chờ CP (PQ-57) |
 | Prompt được Bách xem trước (DoD #78) | [CẦN ĐIỀN] |

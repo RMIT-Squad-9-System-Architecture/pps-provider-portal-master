@@ -38,9 +38,9 @@ created: 2026-11-26
 | Phương án A, 10 VM, 3 tài khoản, mạng 10.10 / 10.20 / 10.30 | Khung node của sơ đồ | ✅ PQ-104 |
 | D05: 15 PostgreSQL + 4 Redis + ES ở Máy 6, port, RAM, `cpus`, `cpu_shares` | §3 | ✅ bố trí (PQ-44, PQ-119) · 📝 số (PQ-62) |
 | D06: Kafka, SASL/SCRAM qua TLS, retention, khôi phục bản sao | §4, §5 | 📝 PQ-52 |
-| D07: Gateway, Discovery, Token Revocation Store, E1, E2 | §4 | ✅ E1, E2 · 📝 phần khác (PQ-61) |
+| D07: Gateway, Discovery, Token Revocation Store, E1, E2 | §4 | ✅ E1 → E13 (phần khác PQ-61, 2026-11-28) |
 | D08: id container, kho theo service | Id trên sơ đồ | 🟡 v2 chờ review |
-| D09: nginx x 1 ở Máy 3, `config.json` lúc chạy, CSP | §2, §4 | 📝 PQ-58 |
+| D09: nginx x 1 ở Máy 3, `config.json` lúc chạy, CSP | §2, §4 | ✅ PQ-58 (2026-11-28) |
 | PLAN-M2-01: phân bổ service (§1), ma trận luồng N1 → N12, thứ tự bật, drill T01 → T12 | §2, §4, §7, §9 | 📝 đề xuất của plan |
 | CP K62: PMS là client của broker Kafka trên Máy 4 của từng squad | Quan hệ PMS → Kafka | CP nhận 2026-11-25; chờ Squad 10 (PQ-114) |
 

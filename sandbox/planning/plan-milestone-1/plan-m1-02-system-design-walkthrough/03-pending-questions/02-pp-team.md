@@ -8,7 +8,7 @@ created: 2026-11-24
 # 🟦 Team PP (việc chờ xác nhận)
 
 > [!abstract] Tóm tắt
-> Team PP còn **2 câu mở và 12 việc chờ**. PQ-50 (backup, `lc_ctype`, tên biến) đã chốt ở D15 ngày 2026-11-26; PQ-63 (duyệt V6 → V12 của D15) đã chốt ngày 2026-11-28. PQ-60 (API frontend) đã chốt ở D10 ngày 2026-11-26. D05 thêm PQ-62 (ngân sách CPU Máy 6, ngưỡng ES → B1), D07 thêm PQ-61 (duyệt đề xuất edge, security, resilience), D09 thêm PQ-58 (duyệt kiến trúc frontend), D12 và D13 thêm PQ-59, PQ-60. D06 thêm PQ-52 cho giao thức nội bộ, PQ-54 cho bàn giao ERD và PQ-55 cho đối soát với PMS. Quyết định phỏng vấn Q0–Q5 nằm trong [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/04-closed-history|Đã chốt]].
+> Team PP còn **2 câu mở và 9 việc chờ**. PQ-50 (backup, `lc_ctype`, tên biến) đã chốt ở D15 ngày 2026-11-26; PQ-63 (duyệt V6 → V12 của D15) đã chốt ngày 2026-11-28. PQ-60 (API frontend) đã chốt ở D10 ngày 2026-11-26. D05 thêm PQ-62 (ngân sách CPU Máy 6, ngưỡng ES → B1), PQ-61 (D07), PQ-58 (D09), PQ-59 (D12, D13) đã chốt theo đề xuất ngày 2026-11-28; PQ-60 đã chốt ở D10. D06 thêm PQ-52 cho giao thức nội bộ, PQ-54 cho bàn giao ERD và PQ-55 cho đối soát với PMS. Quyết định phỏng vấn Q0–Q5 nằm trong [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/04-closed-history|Đã chốt]].
 
 **Điều hướng:** ⬆ [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/00-index|Pending Questions]] · ← Prev [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/01-lecturer-questions|Hỏi thầy]] · Next → [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/03-cp-team|Team CP]]
 
@@ -26,9 +26,6 @@ created: 2026-11-24
 | PQ-52 | Team PP duyệt các đề xuất giao thức nội bộ D06 và quyền phục hồi dữ liệu | Xem §3. Kết hợp rà giao thức lưu trữ D05 ở PQ-48 và kế hoạch backup D15 ở PQ-50 | Review D06 / D15 |
 | PQ-54 | Chuyển các đề xuất mô hình dữ liệu D06 cho Bách rà | Xem §4. Gộp với PQ-38 và PQ-46 trong lần cập nhật ERD v03 sau review | Trước khi sinh ERD v03 |
 | PQ-55 | D18/S1-16 đưa giao thức đối soát booking commit muộn ra bàn với CP và Squad 10 | Xem §5. Dùng lại PQ-32/33/41/42 cho kênh, dữ liệu, thanh toán và phối hợp PMS | D18 / S1-16 |
-| PQ-58 | Team **duyệt đề xuất D09** F1 → F10 của [[design-rationales/frontend-design-rationales/02-frontend-architecture-rationale\|Rationale FE 02]] và sơ đồ [[technical-documents/c4/03-container-frontend\|Frontend Container v1]] | Xem §7. Không duyệt điểm nào thì sửa D09, sơ đồ và D12, D13 cùng đợt. Reviewer: Luong Chi Bach | Cùng review S1-29, S1-21 (28/11) |
-| PQ-59 | Team **duyệt đề xuất** B1 → B7 (D12), H1 → H7 (D13) của [[design-rationales/frontend-design-rationales/03-booking-and-headless-components-rationale\|Rationale FE 03]] | Xem §8. Reviewer: Luong Chi Bach | Cùng review S1-29, S2-07 (01/12) |
-| PQ-61 | Team **duyệt đề xuất D07** E3 → E10, E12, E13 của [[design-rationales/architecture-design-rationales/07-edge-security-resilience-rationale\|Rationale 07]] | Xem §6. Không duyệt điểm nào thì sửa D07 và SDD Edge cùng đợt; E1, E2 đã chốt không bị ảnh hưởng. Reviewer: Luong Chi Bach | Cùng review S1-29 |
 | PQ-62 | Team **duyệt ngân sách CPU Máy 6 và bộ ngưỡng** (G12 của [[design-rationales/architecture-design-rationales/06-data-storage-strategy-rationale\|Rationale 06]]) | Minh yêu cầu 2026-11-25 (trao đổi trực tiếp). Đề xuất: CPU 18% ở demo, 50% ở trần contract, mức cao 111% ([[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d05-data-storage-strategy/01-data-storage-strategy-walkthrough#3.2. CPU\|D05 §3.2]]); ES chậm quá ngưỡng thì chuyển hẳn sang B1, tự quay lại một lần, lần hai trong 60 phút phải do người gỡ ([[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d05-data-storage-strategy/01-data-storage-strategy-walkthrough#7.8. Ngưỡng chuyển ES → B1\|§7.8]]); ngưỡng Máy 6 ([[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d05-data-storage-strategy/01-data-storage-strategy-walkthrough#9.5. Ngưỡng vận hành Máy 6\|§9.5]]). Thêm bảng `search_engine_flag` ở Search, gộp PQ-46 nếu duyệt. Cần chốt số ngưỡng và người vận hành gỡ `MANUAL`. Phương án thu thập số liệu đã chọn ở [[design-rationales/architecture-design-rationales/09-gcp-observability-rationale\|Rationale 09]]. Số đo ở GĐ2 | Review PR #85 (AGENTS §6.3 #4e); số đo GĐ2 |
 
 ## 2. Owner đề xuất (PQ-16, chờ xác nhận)
@@ -70,6 +67,8 @@ Tái dùng PQ-32 cho tên topic, correlation và lịch resend; PQ-33 cho cấu 
 
 ## 6. PQ-61 - Đề xuất D07
 
+> ✅ Đã chốt 2026-11-28: theo đề xuất; E4 giữ nguyên vì PP-LOGIN-M03, M04; E5 theo đề xuất (RFC 9700); E11 vẫn ở PQ-53. Chi tiết ở [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/04-closed-history#1. Danh sách|Đã chốt]].
+
 | Điểm | Cần team trả lời |
 |---|---|
 | E3 | Đồng ý JWE bọc một JWT đã ký? Phương án nhẹ hơn: JWE đối xứng không chữ ký, chấp nhận mọi service giữ khóa đều tạo được token |
@@ -84,6 +83,8 @@ Tái dùng PQ-32 cho tên topic, correlation và lịch resend; PQ-33 cho cấu 
 
 ## 7. PQ-58 - Đề xuất D09
 
+> ✅ Đã chốt 2026-11-28: theo đề xuất; F1 vẽ theo quy ước tuần 3. Chi tiết ở [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/04-closed-history#1. Danh sách|Đã chốt]].
+
 | Điểm | Cần team trả lời |
 |---|---|
 | F1 | Đồng ý vẽ mỗi nhóm module React là một container theo W3? Nếu không: một hộp SPA, chi tiết chuyển hết sang component diagram |
@@ -94,6 +95,8 @@ Tái dùng PQ-32 cho tên topic, correlation và lịch resend; PQ-33 cho cấu 
 | F10 | Đồng ý URL backend đọc lúc khởi động? |
 
 ## 8. PQ-59, PQ-60 - Đề xuất D12, D13
+
+> ✅ Đã chốt 2026-11-28: theo đề xuất. Chi tiết ở [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/04-closed-history#1. Danh sách|Đã chốt]].
 
 | Điểm | Cần trả lời |
 |---|---|

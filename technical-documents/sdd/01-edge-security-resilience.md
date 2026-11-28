@@ -1,13 +1,13 @@
 ---
 tags: [sdd, technical-documents, api-gateway, security, resilience, pps]
 aliases: [SDD Edge, Edge Security Resilience SDD]
-status: proposed
+status: approved
 created: 2026-11-25
 ---
 # 🛡️ SDD - Edge, Security & Resilience
 
 > [!abstract] Tóm tắt
-> Bảng tra cấu hình của D07: route, filter, rate limit, token, Redis ACL, quota Kafka, breaker, mã lỗi. Chỉ dòng có ✅ là đã chốt; mọi số khác là **đề xuất chưa đo** (PQ-61). Lý do nằm ở [[design-rationales/architecture-design-rationales/07-edge-security-resilience-rationale|Rationale 07]].
+> Bảng tra cấu hình của D07: route, filter, rate limit, token, Redis ACL, quota Kafka, breaker, mã lỗi. Thiết kế team duyệt 2026-11-28 (PQ-61). Dòng có ✅ là giá trị đã chốt; mọi số khác là **mặc định chưa đo**, đo ở GĐ2. Quota chờ CP (PQ-53), mã `503` của PP-API-01 chờ CP (PQ-57). Lý do nằm ở [[design-rationales/architecture-design-rationales/07-edge-security-resilience-rationale|Rationale 07]].
 
 **Điều hướng:** [[technical-documents/sdd/00-index|🏠 SDD]] · [[technical-documents/devops/00-index|DevOps registry]] · [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d07-edge-security-resilience/01-edge-security-resilience-walkthrough|D07 Walkthrough]]
 

@@ -26,7 +26,7 @@ aliases: [PLAN-M1-02 D09, Frontend Architecture & Container Diagram]
 
 | PQ / nguồn | Nội dung | Trạng thái |
 |---|---|---|
-| D07 | Access JWE trong bộ nhớ, refresh bằng cookie HttpOnly, một tab refresh tại một thời điểm, xử lý từng mã lỗi, CORS ([[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d07-edge-security-resilience/01-edge-security-resilience-walkthrough#6. Token và phiên đăng nhập\|D07]]) | ✅ E1, E2 chốt 2026-11-25 · 📝 phần còn lại chờ PQ-61 |
+| D07 | Access JWE trong bộ nhớ, refresh bằng cookie HttpOnly, một tab refresh tại một thời điểm, xử lý từng mã lỗi, CORS ([[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d07-edge-security-resilience/01-edge-security-resilience-walkthrough#6. Token và phiên đăng nhập\|D07]]) | ✅ E1, E2 chốt 2026-11-25 · ✅ phần còn lại 2026-11-28 (PQ-61) |
 
 ## 🔗 Liên kết kiến thức
 - [[design-rationales/frontend-design-rationales/02-frontend-architecture-rationale|Rationale FE 02]]
