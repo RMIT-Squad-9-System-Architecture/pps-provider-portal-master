@@ -22,7 +22,7 @@ aliases: [Architecture Design Rationales]
 | 07 | [[design-rationales/architecture-design-rationales/07-edge-security-resilience-rationale\|Edge, Security & Resilience Rationale]] | D07: fail-closed khi Redis thu hồi lỗi và nơi giữ token (chốt 2026-11-25); JWE có chữ ký, breaker theo instance, Eureka, rate limit (team duyệt 2026-11-28, PQ-61); quota chờ CP (PQ-53) |
 | 08 | [[design-rationales/architecture-design-rationales/08-booking-service-component-rationale\|Booking Service Component Rationale]] | D10: 18 component theo L1, sơ đồ gọn, giữ PP-MONEY-M03, API frontend PQ-60 (Tran Nhat Minh chốt 2026-11-26); phần lấy từ D05, D06, D07 vẫn đề xuất |
 | 09 | [[design-rationales/architecture-design-rationales/09-gcp-observability-rationale\|GCP Observability Rationale]] | Người dùng chọn Cloud Monitoring, Cloud Logging và Ops Agent cho PPS M2. GĐ2 → GĐ5 kiểm chứng số đo và cảnh báo. |
-| 11 | [[design-rationales/architecture-design-rationales/11-deployment-view-rationale\|Deployment View Rationale]] | D15: backup R2 private, `lc_ctype`, tên biến kho, TLS mọi chặng (Tran Dinh Hai chốt 2026-11-26); giám sát theo Rationale 09 GCP; phân bổ, Edge Proxy, Cloud NAT, Compose, khôi phục Máy 6 (đề xuất, PQ-63) |
+| 11 | [[design-rationales/architecture-design-rationales/11-deployment-view-rationale\|Deployment View Rationale]] | D15: backup R2 private, `lc_ctype`, tên biến kho, TLS mọi chặng (Tran Dinh Hai chốt 2026-11-26); V4 giám sát theo Rationale 09 GCP (Tran Dinh Hai chốt 2026-11-28); V6 → V12 phân bổ có circuit breaker, Edge Proxy, Cloud NAT, Compose, GHCR, chỉ giữ backup ngoài GCP khi mất Máy 6, k3s (team duyệt 2026-11-28, PQ-63); phần trên Máy 4 dùng chung chờ CP (PQ-110) |
 
 ## 🔗 Liên kết kiến thức
 - [[AGENTS|Project Rules]]
