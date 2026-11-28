@@ -14,6 +14,7 @@ aliases: [Milestone 1 Requirements]
 | # | Tài liệu | Nội dung |
 |---|---|---|
 | 01 | [[assignment-requirements/milestone-1/01-milestone-1-overview\|Milestone 1 Overview and Rubric]] | Thông tin assessment, submission instructions và rubric |
+| 02 | [[assignment-requirements/milestone-1/02-milestone-1-progress-meeting\|Milestone 1 Progress Meeting]] | Thông báo họp tiến độ tuần 5 với từng squad, đăng ký slot |
 
 ## 🔗 Liên kết kiến thức
 - [[technical-documents/00-index|Technical Documents]]

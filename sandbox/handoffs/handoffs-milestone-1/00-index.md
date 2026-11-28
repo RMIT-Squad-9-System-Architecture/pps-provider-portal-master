@@ -20,6 +20,7 @@ aliases: [Milestone 1 Handoffs]
 | HO-M1-05 | [[sandbox/handoffs/handoffs-milestone-1/ho-m1-05-d06-messaging-integration/00-index\|D06 Messaging & Integration]] | Bàn giao topology, giao thức, phục hồi, PQ-52–55 và lời nhắn soạn cho PR #3 |
 | HO-M1-06 | [[sandbox/handoffs/handoffs-milestone-1/ho-m1-06-s1-29-edge-frontend-design/00-index\|S1-29 Edge & Frontend Design]] | Bàn giao D07, D09, D12, D13: điểm cần review, design nào dùng gì, nội dung gửi CP |
 | HO-M1-07 | [[sandbox/handoffs/handoffs-milestone-1/ho-m1-07-d10-booking-component/00-index\|D10 Booking Service Component]] | Bàn giao D10: tên component cố định, điểm cần review, design nào dùng gì |
+| HO-M1-08 | [[sandbox/handoffs/handoffs-milestone-1/ho-m1-08-progress-meeting-slides/00-index\|Progress Meeting Slides]] | Slide HTML và script progress meeting tuần 5, ảnh còn thiếu, việc còn lại |
 | HO-M1-11 | [[sandbox/handoffs/handoffs-milestone-1/ho-m1-11-d15-deployment-view/00-index\|D15 Deployment View]] | Bàn giao D15: V1 → V5 đã chốt, V6 → V12 team duyệt 2026-11-28 (PQ-63), nội dung gửi CP, việc của GĐ1 → GĐ3 |
 
 ## 🔗 Liên kết kiến thức

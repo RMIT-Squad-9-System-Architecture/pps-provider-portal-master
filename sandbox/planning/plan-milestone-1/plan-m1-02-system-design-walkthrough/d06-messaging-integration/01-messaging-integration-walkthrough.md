@@ -184,7 +184,7 @@ Dùng quy tắc [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-wal
 - Ops dùng role riêng đọc DLT/quarantine và kiểm nguyên nhân, phiên bản, khóa và idempotency.
 - Với compact yêu cầu publisher gốc đọc lại full state rồi phát hợp lệ (không phát lại byte cũ); với event lịch sử dùng luồng replay có kiểm soát từ producer/ops, giữ ID nghiệp vụ và so với kết quả đã xử lý.
 - Request hết hạn chuyển đối soát hoặc một request mới được chủ nghiệp vụ cho phép.
-- DLT có cảnh báo ngay cho Booking/PMS và dashboard lag, paused partition age, retry exhaustion, parked age, outbox age, quota throttle. Các ngưỡng được đo GĐ2 (D07/D15).
+- Khi có message mới vào DLT của Booking/PMS, phát log có cấu trúc để tạo cảnh báo theo log. Dashboard Cloud Monitoring dùng số đo do ứng dụng hoặc bộ thu Kafka cung cấp cho lag, tuổi partition bị pause, retry exhaustion, parked age, outbox age và quota throttle. Ghi `correlationId` để tra chuỗi xử lý qua Cloud Logging. Ngưỡng được đo ở GĐ2 (D07/D15).
 
 ### 5.6. Khi broker, partner hoặc shard gián đoạn
 
