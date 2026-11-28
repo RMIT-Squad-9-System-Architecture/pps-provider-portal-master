@@ -121,7 +121,7 @@ Tổng chỉ đủ **hai lượt** 2 vCPU. Nếu cả A và B cùng phải chuy�
 | Docker Compose trước, k3s sau khi Compose ổn | ✅ Chốt 2026-11-25; điều kiện go/no-go chi tiết còn PQ-109 |
 | Login và Booking chạy trên cả hai máy | ✅ Chốt 2026-11-25 |
 | Search chạy trên cả hai máy | ✅ Chốt 2026-11-28 (PQ-117) |
-| Tên chủ tài khoản, domain, CP xác nhận, Gateway/Discovery trên Máy 4 | ❓ PQ-105, PQ-106, PQ-111, PQ-110 |
+| Tên chủ tài khoản, domain, CP xác nhận, Gateway/Discovery trên Máy 4 | ❓ PQ-105, PQ-106, PQ-111 (PQ-110 ✅) |
 | Bên host Máy 5, đường Kafka liên squad | ❓ PQ-113, PQ-114 |
 
 > [!warning] Chốt phương án không phải cho phép tạo tài nguyên

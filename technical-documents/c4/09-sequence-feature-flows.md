@@ -44,7 +44,7 @@ Ví dụ dùng shard `vn`. Mũi tên 5 dừng ở Kafka sau khi listener publish
 | PayPal Sandbox (`payment_gateway`) | External System · Payment gateway | [[technical-documents/c4/02-container-provider-portal#3. Đặc tả sơ đồ\|D08 §3]] | Hệ thống ngoài. PayPal Client trong S1 thuộc Booking Service. |
 | Booking REST Controller (`booking_rest_controller`) | Component · Spring MVC | [[sandbox/handoffs/handoffs-milestone-1/ho-m1-07-d10-booking-component/01-d10-booking-component-handoff\|HO-M1-07 §1]] | Booking Service. Security Filter ở bước 7 thuộc Booking Service theo HO-M1-07. |
 | API Gateway (`api_gateway`) | Container · Spring Cloud Gateway | [[technical-documents/c4/02-container-provider-portal#3. Đặc tả sơ đồ\|D08 §3]] | Cửa HTTPS của FE và điểm định tuyến theo instance. |
-| Provider Web App (`provider_web_app`) | Container · React SPA | [[technical-documents/c4/02-container-provider-portal#3. Đặc tả sơ đồ\|D08 §3]] | Page → package → HttpUtil theo D09 §7/§9 (📝 PQ-58). S1 và S3 dùng trang booking theo D12 (📝 PQ-59). |
+| Provider Web App (`provider_web_app`) | Container · React SPA | [[technical-documents/c4/02-container-provider-portal#3. Đặc tả sơ đồ\|D08 §3]] | Page → package → HttpUtil theo D09 §7/§9 (✅ PQ-58). S1 và S3 dùng trang booking theo D12 (✅ PQ-59). |
 
 | # | Message | Kênh hoặc topic | Requirement | Nguồn | Trạng thái | Diễn giải |
 |---|---|---|---|---|---|---|
@@ -53,13 +53,13 @@ Ví dụ dùng shard `vn`. Mũi tên 5 dừng ở Kafka sau khi listener publish
 | 3 | Create reservation | in-process | PP-BOOK-S01, INT-U02 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d10-be-component-reservation-payment/01-booking-service-walkthrough\|D10]] §1 bước 2–4, l.59–61 | ✅ PQ-43 · 📝 PQ-48, PQ-52 | Khóa `(partner, operation, orderId)` và fingerprint. Booking Directory Repository ghi `booking_directory` ở `booking_global` trước. Cache route miss thì đọc `room_directory_replica`. |
 | 4 | Hold nights and escrow | JDBC | PP-BOOK-S01, PP-BOOK-S02, PP-MONEY-U01, INT-U02 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d10-be-component-reservation-payment/01-booking-service-walkthrough\|D10]] §1 bước 5, l.62 | 📝 PQ-48, PQ-52 | Qua Shard Booking Repository. Một giao dịch giữ đêm, tạo `PENDING_APPROVAL`, tạo `HELD` khi tiền `CAPTURED_HELD`, ghi `request_response` và outbox. |
 | 5 | Publish create response | Kafka · `rs.booking.create.response` | PP-API-08, INT-U01, INT-U02 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d10-be-component-reservation-payment/01-booking-service-walkthrough\|D10]] §1 bước 6, l.63 · [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d06-messaging-integration/01-messaging-integration-walkthrough\|D06]] §2 l.40 | 📝 PQ-52 | Publish sau DB commit, chờ Kafka ACK rồi commit offset. CP tiêu thụ response theo `correlationId`. |
-| 6 | Approve booking | HTTPS `POST /api/v1/bookings/{bookingId}/approval` | PP-BOOK-S02, BE-U05 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d10-be-component-reservation-payment/01-booking-service-walkthrough\|D10]] §3 bước 1, l.82 · [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d12-fe-component-business/01-booking-components-walkthrough\|D12]] §5–6 | ✅ PQ-60 · 📝 PQ-58 | Trang booking của lễ tân gọi qua package và HttpUtil với `If-Match`. |
-| 7 | Route approval | HTTP | PP-BOOK-S02, BE-U05, PP-LOGIN-M01 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d10-be-component-reservation-payment/01-booking-service-walkthrough\|D10]] §3 l.78, bước 1 l.82 | 📝 PQ-61 (E3) | Security Filter của Booking kiểm lại JWE trước controller. |
+| 6 | Approve booking | HTTPS `POST /api/v1/bookings/{bookingId}/approval` | PP-BOOK-S02, BE-U05 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d10-be-component-reservation-payment/01-booking-service-walkthrough\|D10]] §3 bước 1, l.82 · [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d12-fe-component-business/01-booking-components-walkthrough\|D12]] §5–6 | ✅ PQ-60, PQ-58 | Trang booking của lễ tân gọi qua package và HttpUtil với `If-Match`. |
+| 7 | Route approval | HTTPS | PP-BOOK-S02, BE-U05, PP-LOGIN-M01 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d10-be-component-reservation-payment/01-booking-service-walkthrough\|D10]] §3 l.78, bước 1 l.82 | ✅ PQ-61 (E3) | Security Filter của Booking kiểm lại JWE trước controller. |
 | 8 | Confirm reservation | in-process | PP-BOOK-S02 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d10-be-component-reservation-payment/01-booking-service-walkthrough\|D10]] §3 bước 1–2, l.82–83 | ✅ PQ-60 · 📝 SM-08 T2 | Kiểm provider sở hữu booking và trạng thái/version trước khi duyệt. |
 | 9 | Save confirmed booking | JDBC | PP-BOOK-S02, PP-MONEY-U01, PP-MONEY-M03 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d10-be-component-reservation-payment/01-booking-service-walkthrough\|D10]] §3 bước 2, l.83 | ✅ R13 · 📝 SM-08 T2 | Qua Shard Booking Repository, cập nhật `CONFIRMED`, ghi outbox `rs.booking.outcome` (`BOOKING_CONFIRMED`), giữ escrow `HELD`. |
 | 10 | Return confirmed booking | HTTPS `200` | PP-BOOK-S02 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d10-be-component-reservation-payment/01-booking-service-walkthrough\|D10]] §3 bước 3, l.84 · [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d12-fe-component-business/01-booking-components-walkthrough\|D12]] §6 l.142 | ✅ PQ-60 | Trả booking đã xác nhận. Lặp theo đúng hợp đồng approval trả trạng thái đích hiện tại. |
-| 11 | Return 504 outcome unknown | HTTPS `504 OUTCOME_UNKNOWN` | PP-BOOK-S02, BE-U07 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d10-be-component-reservation-payment/01-booking-service-walkthrough\|D10]] §3 bước 3, l.84 · [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d07-edge-security-resilience/01-edge-security-resilience-walkthrough\|D07]] §8 l.388 | 📝 PQ-61 | Có thể đã commit. Gateway không tự phát lại POST khi đã gửi mà hết thời gian chờ. |
-| 12 | Re-read booking status | HTTPS `GET /api/v1/bookings/{bookingId}` | PP-BOOK-S02 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d10-be-component-reservation-payment/01-booking-service-walkthrough\|D10]] §3 bước 3, l.84 · [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d12-fe-component-business/01-booking-components-walkthrough\|D12]] §6 l.145 và nhánh RECHECKING | 📝 PQ-59, PQ-61 | Frontend đọc trạng thái hiện tại và dùng kết quả để cập nhật màn hình. |
+| 11 | Return 504 outcome unknown | HTTPS `504 OUTCOME_UNKNOWN` | PP-BOOK-S02, BE-U07 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d10-be-component-reservation-payment/01-booking-service-walkthrough\|D10]] §3 bước 3, l.84 · [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d07-edge-security-resilience/01-edge-security-resilience-walkthrough\|D07]] §8 l.388 | ✅ PQ-61 | Có thể đã commit. Gateway không tự phát lại POST khi đã gửi mà hết thời gian chờ. |
+| 12 | Re-read booking status | HTTPS `GET /api/v1/bookings/{bookingId}` | PP-BOOK-S02 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d10-be-component-reservation-payment/01-booking-service-walkthrough\|D10]] §3 bước 3, l.84 · [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d12-fe-component-business/01-booking-components-walkthrough\|D12]] §6 l.145 và nhánh RECHECKING | ✅ PQ-59, PQ-61 | Frontend đọc trạng thái hiện tại và dùng kết quả để cập nhật màn hình. |
 | 13 | Release at check-in | in-process | PP-MONEY-U01 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d10-be-component-reservation-payment/01-booking-service-walkthrough\|D10]] §3 bước 4, l.85 | ✅ R13 · 📝 SM-09/SM-10 | Booking Scheduler kích hoạt đầu ngày theo giờ branch. Duyệt từ ngày check-in thì Reservation Service kích hoạt ngay. Trong giao dịch, escrow sang `RELEASE_PENDING` và tạo `ESCROW_RELEASE`. |
 | 14 | Release escrow payment | HTTPS | PP-MONEY-U01, PP-MONEY-M03 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d10-be-component-reservation-payment/01-booking-service-walkthrough\|D10]] §3 bước 5, l.86–88 | 📝 R13a · SM-09/SM-11 | Sau commit, PayPal Client gọi bằng `PayPal-Request-Id = idempotency_key`. Thành công ghi `RELEASED` và phát `FUNDS_UPDATED` qua outbox. |
 
@@ -75,27 +75,27 @@ Sơ đồ chọn trường hợp `account-1` từ chối kết nối trước kh
 
 | Lifeline | Loại và công nghệ | Nguồn tên và ID | Phạm vi trên sơ đồ |
 |---|---|---|---|
-| Provider Web App (`provider_web_app`) | Container · React SPA | [[technical-documents/c4/02-container-provider-portal#3. Đặc tả sơ đồ\|D08 §3]] | Page → package → HttpUtil theo D09 §7/§9 (📝 PQ-58). S1 và S3 dùng trang booking theo D12 (📝 PQ-59). |
+| Provider Web App (`provider_web_app`) | Container · React SPA | [[technical-documents/c4/02-container-provider-portal#3. Đặc tả sơ đồ\|D08 §3]] | Page → package → HttpUtil theo D09 §7/§9 (✅ PQ-58). S1 và S3 dùng trang booking theo D12 (✅ PQ-59). |
 | API Gateway (`api_gateway`) | Container · Spring Cloud Gateway | [[technical-documents/c4/02-container-provider-portal#3. Đặc tả sơ đồ\|D08 §3]] | Cửa HTTPS của FE và điểm định tuyến theo instance. |
 | Account Service (account-1) (`account_service_1`) | Container · Spring Boot | [[technical-documents/c4/02-container-provider-portal#3. Đặc tả sơ đồ\|D08 §3]] | Instance `account-1` của D08 `account_service`. |
 | Account Service (account-2) (`account_service_2`) | Container · Spring Boot | [[technical-documents/c4/02-container-provider-portal#3. Đặc tả sơ đồ\|D08 §3]] | Instance `account-2` của cùng D08 `account_service`. |
-| Token Revocation Store (`token_revocation_store`) | Container · Redis | [[technical-documents/c4/02-container-provider-portal#3. Đặc tả sơ đồ\|D08 §3]] | Gateway chỉ đọc. Account ghi dấu thu hồi (E4, 📝 PQ-61). |
+| Token Revocation Store (`token_revocation_store`) | Container · Redis | [[technical-documents/c4/02-container-provider-portal#3. Đặc tả sơ đồ\|D08 §3]] | Gateway chỉ đọc. Account ghi dấu thu hồi (E4, ✅ PQ-61). |
 
 | # | Message | Kênh hoặc topic | Requirement | Nguồn | Trạng thái | Diễn giải |
 |---|---|---|---|---|---|---|
-| 1 | Log in | HTTPS `POST /auth/login` | PP-LOGIN-S01, BE-U05 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d07-edge-security-resilience/01-edge-security-resilience-walkthrough\|D07]] §7.1 l.300–307 · [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d09-frontend-container/01-frontend-architecture-walkthrough\|D09]] §9 | 📝 PQ-58, PQ-61 | Page đăng nhập gửi thông tin qua package và HttpUtil. |
-| 2 | Forward login | HTTP | PP-LOGIN-S01, PP-LOGIN-U06, BE-U07 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d07-edge-security-resilience/01-edge-security-resilience-walkthrough\|D07]] §7.1 l.286–312 | 📝 PQ-61 (E7) | Kết nối bị từ chối. Gateway ghi nhận lỗi vào breaker của riêng `account-1`. |
-| 3 | Retry on account-2 | HTTP | PP-LOGIN-S01, PP-LOGIN-U06, BE-U07 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d07-edge-security-resilience/01-edge-security-resilience-walkthrough\|D07]] §7.1 l.312–314, §7.4 l.344–346 · [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d05-data-storage-strategy/01-data-storage-strategy-walkthrough\|D05]] §4.2, §9.1 | 📝 PQ-61 (E7/E8), PQ-48 | Gửi lại một lần vì request chưa đến instance đầu. Account tra `account_routing_cache`, đọc shard `account_vn` theo route và kiểm mật khẩu. |
+| 1 | Log in | HTTPS `POST /auth/login` | PP-LOGIN-S01, BE-U05 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d07-edge-security-resilience/01-edge-security-resilience-walkthrough\|D07]] §7.1 l.300–307 · [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d09-frontend-container/01-frontend-architecture-walkthrough\|D09]] §9 | ✅ PQ-58, PQ-61 | Page đăng nhập gửi thông tin qua package và HttpUtil. |
+| 2 | Forward login | HTTPS | PP-LOGIN-S01, PP-LOGIN-U06, BE-U07 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d07-edge-security-resilience/01-edge-security-resilience-walkthrough\|D07]] §7.1 l.286–312 | ✅ PQ-61 (E7) | Kết nối bị từ chối. Gateway ghi nhận lỗi vào breaker của riêng `account-1`. |
+| 3 | Retry on account-2 | HTTPS | PP-LOGIN-S01, PP-LOGIN-U06, BE-U07 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d07-edge-security-resilience/01-edge-security-resilience-walkthrough\|D07]] §7.1 l.312–314, §7.4 l.344–346 · [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d05-data-storage-strategy/01-data-storage-strategy-walkthrough\|D05]] §4.2, §9.1 | ✅ PQ-61 (E7/E8) · 📝 PQ-48 | Gửi lại một lần vì request chưa đến instance đầu. Account tra `account_routing_cache`, đọc shard `account_vn` theo route và kiểm mật khẩu. |
 | 4 | Return token and cookie | HTTPS `200` + Set-Cookie | PP-LOGIN-S01, PP-LOGIN-M01, PP-LOGIN-U02 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d07-edge-security-resilience/01-edge-security-resilience-walkthrough\|D07]] §7.1 l.310–314 · §6 (E2) | ✅ E2 | Account phát access JWE 15 phút. FE giữ access token trong bộ nhớ, refresh token 7 ngày trong cookie HttpOnly. |
-| 5 | Refresh session | HTTPS `POST /auth/refresh` + HttpOnly cookie | PP-LOGIN-M01, PP-LOGIN-U02 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d07-edge-security-resilience/01-edge-security-resilience-walkthrough\|D07]] §6.4 l.272–282 · [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d09-frontend-container/01-frontend-architecture-walkthrough\|D09]] §7.2 l.167–177 | 📝 PQ-58 (F5), PQ-61 (E5) | Một tab refresh tại một thời điểm. |
-| 6 | Rotate refresh token | HTTP | PP-LOGIN-M01, PP-LOGIN-U02 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d07-edge-security-resilience/01-edge-security-resilience-walkthrough\|D07]] §6.4 l.274–280 | 📝 PQ-61 (E5) | Account ghi token cũ `ROTATED` và token mới trong shard tài khoản. Hạn family vẫn tính từ lần login. |
-| 7 | Return new access token | HTTPS `200` + Set-Cookie | PP-LOGIN-M01, PP-LOGIN-U02 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d07-edge-security-resilience/01-edge-security-resilience-walkthrough\|D07]] §6.4 l.274–276 · §6 (E2) | ✅ E2 · 📝 PQ-61 (E5) | JWE mới thay JWE trong bộ nhớ, cookie HttpOnly mang refresh token mới. |
-| 8 | Log out | HTTPS `POST /auth/logout` | PP-LOGIN-M03, PP-LOGIN-M04 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d07-edge-security-resilience/01-edge-security-resilience-walkthrough\|D07]] §6.3 l.239–244 | 📝 PQ-61 (E4) | Mang JWE và cookie của phiên hiện tại. |
-| 9 | Revoke session | HTTP | PP-LOGIN-M03, PP-LOGIN-M04 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d07-edge-security-resilience/01-edge-security-resilience-walkthrough\|D07]] §6.3 l.245–246 | 📝 PQ-61 (E4) | Account ghi `revoked_at` cho cả family trong shard tài khoản. |
-| 10 | Mark token, session revoked | RESP `SET` | PP-LOGIN-M03, PP-LOGIN-M04 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d07-edge-security-resilience/01-edge-security-resilience-walkthrough\|D07]] §6.3 l.247–252, 268–270 | 📝 PQ-61 (E4) | Ghi `revoked:{jti}` và `revoked:sid:{familyId}` với TTL. Nếu ghi lỗi, logout trả `503 LOGOUT_PENDING`, xóa cookie, refresh family đã bị thu hồi và job thử ghi lại Redis. |
-| 11 | Call API, old token | HTTPS + JWE | PP-LOGIN-M03, PP-LOGIN-M04 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d07-edge-security-resilience/01-edge-security-resilience-walkthrough\|D07]] §6.3 l.254 | 📝 PQ-61 (E4) | Minh họa request mang JWE của family vừa logout khi JWE còn hạn. |
-| 12 | Check revocation keys | RESP `MGET` | PP-LOGIN-M03, PP-LOGIN-M04 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d07-edge-security-resilience/01-edge-security-resilience-walkthrough\|D07]] §6.3 l.255, 268 · §9 l.401 | ✅ E1 · 📝 PQ-61 (E4) | Gateway đọc `revoked:ready`, `revoked:{jti}`, `revoked:sid:{sid}`. Thiếu `revoked:ready` được xử lý như chưa kiểm được. |
-| 13 | Return 401 token revoked | HTTPS `401 TOKEN_REVOKED` | PP-LOGIN-M03, PP-LOGIN-M04 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d07-edge-security-resilience/01-edge-security-resilience-walkthrough\|D07]] §6.3 l.254–256 | 📝 PQ-61 (E4) | Store đọc được và có dấu thu hồi của token hoặc family. |
+| 5 | Refresh session | HTTPS `POST /auth/refresh` + HttpOnly cookie | PP-LOGIN-M01, PP-LOGIN-U02 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d07-edge-security-resilience/01-edge-security-resilience-walkthrough\|D07]] §6.4 l.272–282 · [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d09-frontend-container/01-frontend-architecture-walkthrough\|D09]] §7.2 l.167–177 | ✅ PQ-58 (F5), PQ-61 (E5) | Một tab refresh tại một thời điểm. |
+| 6 | Rotate refresh token | HTTPS | PP-LOGIN-M01, PP-LOGIN-U02 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d07-edge-security-resilience/01-edge-security-resilience-walkthrough\|D07]] §6.4 l.274–280 | ✅ PQ-61 (E5) | Account ghi token cũ `ROTATED` và token mới trong shard tài khoản. Hạn family vẫn tính từ lần login. |
+| 7 | Return new access token | HTTPS `200` + Set-Cookie | PP-LOGIN-M01, PP-LOGIN-U02 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d07-edge-security-resilience/01-edge-security-resilience-walkthrough\|D07]] §6.4 l.274–276 · §6 (E2) | ✅ E2, PQ-61 (E5) | JWE mới thay JWE trong bộ nhớ, cookie HttpOnly mang refresh token mới. |
+| 8 | Log out | HTTPS `POST /auth/logout` | PP-LOGIN-M03, PP-LOGIN-M04 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d07-edge-security-resilience/01-edge-security-resilience-walkthrough\|D07]] §6.3 l.239–244 | ✅ PQ-61 (E4) | Mang JWE và cookie của phiên hiện tại. |
+| 9 | Revoke session | HTTPS | PP-LOGIN-M03, PP-LOGIN-M04 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d07-edge-security-resilience/01-edge-security-resilience-walkthrough\|D07]] §6.3 l.245–246 | ✅ PQ-61 (E4) | Account ghi `revoked_at` cho cả family trong shard tài khoản. |
+| 10 | Mark token, session revoked | RESP `SET` | PP-LOGIN-M03, PP-LOGIN-M04 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d07-edge-security-resilience/01-edge-security-resilience-walkthrough\|D07]] §6.3 l.247–252, 268–270 | ✅ PQ-61 (E4) | Ghi `revoked:{jti}` và `revoked:sid:{familyId}` với TTL. Nếu ghi lỗi, logout trả `503 LOGOUT_PENDING`, xóa cookie, refresh family đã bị thu hồi và job thử ghi lại Redis. |
+| 11 | Call API, old token | HTTPS + JWE | PP-LOGIN-M03, PP-LOGIN-M04 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d07-edge-security-resilience/01-edge-security-resilience-walkthrough\|D07]] §6.3 l.254 | ✅ PQ-61 (E4) | Minh họa request mang JWE của family vừa logout khi JWE còn hạn. |
+| 12 | Check revocation keys | RESP `MGET` | PP-LOGIN-M03, PP-LOGIN-M04 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d07-edge-security-resilience/01-edge-security-resilience-walkthrough\|D07]] §6.3 l.255, 268 · §9 l.401 | ✅ E1, PQ-61 (E4) | Gateway đọc `revoked:ready`, `revoked:{jti}`, `revoked:sid:{sid}`. Thiếu `revoked:ready` được xử lý như chưa kiểm được. |
+| 13 | Return 401 token revoked | HTTPS `401 TOKEN_REVOKED` | PP-LOGIN-M03, PP-LOGIN-M04 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d07-edge-security-resilience/01-edge-security-resilience-walkthrough\|D07]] §6.3 l.254–256 | ✅ PQ-61 (E4) | Store đọc được và có dấu thu hồi của token hoặc family. |
 | 14 | Return 503 unavailable | HTTPS `503` | PP-LOGIN-M03, PP-LOGIN-M04 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d07-edge-security-resilience/01-edge-security-resilience-walkthrough\|D07]] §6.3 l.268 · §9 l.401 | ✅ E1 | Fail-closed với API cần đăng nhập khi không kiểm được thu hồi. |
 
 Khung `alt` — `store readable` (13) · `store down` (14).
@@ -110,7 +110,7 @@ Gateway dùng danh sách instance đã cache và breaker theo instance theo D07.
 
 | Lifeline | Loại và công nghệ | Nguồn tên và ID | Phạm vi trên sơ đồ |
 |---|---|---|---|
-| Provider Web App (`provider_web_app`) | Container · React SPA | [[technical-documents/c4/02-container-provider-portal#3. Đặc tả sơ đồ\|D08 §3]] | Page → package → HttpUtil theo D09 §7/§9 (📝 PQ-58). S1 và S3 dùng trang booking theo D12 (📝 PQ-59). |
+| Provider Web App (`provider_web_app`) | Container · React SPA | [[technical-documents/c4/02-container-provider-portal#3. Đặc tả sơ đồ\|D08 §3]] | Page → package → HttpUtil theo D09 §7/§9 (✅ PQ-58). S1 và S3 dùng trang booking theo D12 (✅ PQ-59). |
 | API Gateway (`api_gateway`) | Container · Spring Cloud Gateway | [[technical-documents/c4/02-container-provider-portal#3. Đặc tả sơ đồ\|D08 §3]] | Cửa HTTPS của FE và điểm định tuyến theo instance. |
 | Booking Service (booking-1) (`booking_service_1`) | Container · Spring Boot | [[technical-documents/c4/02-container-provider-portal#3. Đặc tả sơ đồ\|D08 §3]] | Instance `booking-1` của D08 `booking_service`. |
 | Booking Service (booking-2) (`booking_service_2`) | Container · Spring Boot | [[technical-documents/c4/02-container-provider-portal#3. Đặc tả sơ đồ\|D08 §3]] | Instance `booking-2` của cùng D08 `booking_service` và cùng group Kafka. |
@@ -119,12 +119,12 @@ Gateway dùng danh sách instance đã cache và breaker theo instance theo D07.
 
 | # | Message | Kênh hoặc topic | Requirement | Nguồn | Trạng thái | Diễn giải |
 |---|---|---|---|---|---|---|
-| 1 | Approve booking | HTTPS `POST /api/v1/bookings/{bookingId}/approval` | PP-BOOK-S02, PP-BOOK-U01 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d07-edge-security-resilience/01-edge-security-resilience-walkthrough\|D07]] §8 l.358, 375 · [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d10-be-component-reservation-payment/01-booking-service-walkthrough\|D10]] §3 l.82 | ✅ PQ-60 · 📝 PQ-58 | Lễ tân gửi `If-Match` qua Gateway. |
-| 2 | Route approval | HTTP | PP-BOOK-U01, BE-U07 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d07-edge-security-resilience/01-edge-security-resilience-walkthrough\|D07]] §8 l.359, 374–376 | 📝 PQ-61 (E7/E8) | Lần kết nối tới `booking-1` bị từ chối trước khi nhận yêu cầu. |
-| 3 | Retry on booking-2 | HTTP | PP-BOOK-U01, BE-U07 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d07-edge-security-resilience/01-edge-security-resilience-walkthrough\|D07]] §8 l.360–361, 377 · §7.4 l.346 | 📝 PQ-61 (E8) | Gửi sang instance khác một lần; ngưỡng kết nối 500 ms khi chọn VM chết là đề xuất chưa đo. |
+| 1 | Approve booking | HTTPS `POST /api/v1/bookings/{bookingId}/approval` | PP-BOOK-S02, PP-BOOK-U01 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d07-edge-security-resilience/01-edge-security-resilience-walkthrough\|D07]] §8 l.358, 375 · [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d10-be-component-reservation-payment/01-booking-service-walkthrough\|D10]] §3 l.82 | ✅ PQ-60, PQ-58 | Lễ tân gửi `If-Match` qua Gateway. |
+| 2 | Route approval | HTTPS | PP-BOOK-U01, BE-U07 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d07-edge-security-resilience/01-edge-security-resilience-walkthrough\|D07]] §8 l.359, 374–376 | ✅ PQ-61 (E7/E8) | Lần kết nối tới `booking-1` bị từ chối trước khi nhận yêu cầu. |
+| 3 | Retry on booking-2 | HTTPS | PP-BOOK-U01, BE-U07 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d07-edge-security-resilience/01-edge-security-resilience-walkthrough\|D07]] §8 l.360–361, 377 · §7.4 l.346 | ✅ PQ-61 (E8) | Gửi sang instance khác một lần; ngưỡng kết nối 500 ms khi chọn VM chết là mặc định chưa đo. |
 | 4 | Return confirmed booking | HTTPS `200 CONFIRMED` | PP-BOOK-U01, PP-BOOK-S02 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d07-edge-security-resilience/01-edge-security-resilience-walkthrough\|D07]] §8 l.362, 378 · [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d10-be-component-reservation-payment/01-booking-service-walkthrough\|D10]] §3 l.83–84 | ✅ PQ-60 · 📝 SM-08 | Kiểm trạng thái và `version`; nếu đã `CONFIRMED`, trả trạng thái đã có. |
 | 5 | Send create request | Kafka · `rs.booking.create.request` | PP-BOOK-U01, INT-U01 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d07-edge-security-resilience/01-edge-security-resilience-walkthrough\|D07]] §8 l.354–360, 379 · [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d06-messaging-integration/01-messaging-integration-walkthrough\|D06]] §2 l.39 | ✅ A12 · 📝 PQ-52 | CP dùng Kafka với business key `orderId`. |
-| 6 | Rebalance to booking-2 | Kafka group coordination (nội bộ) | PP-BOOK-U01, BE-U02 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d07-edge-security-resilience/01-edge-security-resilience-walkthrough\|D07]] §8 l.359–361, 380 · [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d06-messaging-integration/01-messaging-integration-walkthrough\|D06]] §3 l.77 | ✅ A12 · 📝 PQ-52, PQ-61 | Mất heartbeat, broker gán lại partition cho `booking-2` cùng group. `session.timeout.ms = 10000` cộng thời gian rebalance, chưa đo. |
+| 6 | Rebalance to booking-2 | Kafka group coordination (nội bộ) | PP-BOOK-U01, BE-U02 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d07-edge-security-resilience/01-edge-security-resilience-walkthrough\|D07]] §8 l.359–361, 380 · [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d06-messaging-integration/01-messaging-integration-walkthrough\|D06]] §3 l.77 | ✅ A12, PQ-61 · 📝 PQ-52 | Mất heartbeat, broker gán lại partition cho `booking-2` cùng group. `session.timeout.ms = 10000` cộng thời gian rebalance, chưa đo. |
 | 7 | Redeliver uncommitted request | Kafka · `rs.booking.create.request` | PP-BOOK-U01, INT-U02 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d07-edge-security-resilience/01-edge-security-resilience-walkthrough\|D07]] §8 l.381 · [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d06-messaging-integration/01-messaging-integration-walkthrough\|D06]] §3 l.77, §4.6 | 📝 PQ-52 | Instance còn sống đọc lại request chưa commit offset trong group `pp-booking-requests`. |
 | 8 | Publish create response | Kafka · `rs.booking.create.response` | PP-BOOK-U01, INT-U02 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d07-edge-security-resilience/01-edge-security-resilience-walkthrough\|D07]] §8 l.382 · [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d10-be-component-reservation-payment/01-booking-service-walkthrough\|D10]] §1 l.62–63 | 📝 PQ-52 | Publish response mang `correlationId` sau khi kết quả được ghi bền vững, đợi ACK rồi commit offset. |
 | 9 | Deliver create response | Kafka · `rs.booking.create.response` | PP-BOOK-U01, INT-U01, INT-U02 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d07-edge-security-resilience/01-edge-security-resilience-walkthrough\|D07]] §8 l.382–383 · [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d06-messaging-integration/01-messaging-integration-walkthrough\|D06]] §4 l.85 | 📝 PQ-52 | CP đối chiếu correlation; hệ thống giữ một booking cho business key. |
@@ -257,10 +257,7 @@ Mỗi block tương ứng một cặp Excalidraw/SVG. Các phần tử phẳng t
   "date": "2026-11-27",
   "pending": [
     "PQ-48",
-    "PQ-52",
-    "PQ-58",
-    "PQ-59",
-    "PQ-61"
+    "PQ-52"
   ],
   "elements": [
     {
@@ -498,7 +495,7 @@ Mỗi block tương ứng một cặp Excalidraw/SVG. Các phần tử phẳng t
       "from": "api_gateway",
       "to": "booking_rest_controller",
       "label": "Route approval",
-      "tech": "HTTP",
+      "tech": "HTTPS",
       "phase": "Approve",
       "covers": [
         "PP-BOOK-S02",
@@ -615,9 +612,7 @@ Mỗi block tương ứng một cặp Excalidraw/SVG. Các phần tử phẳng t
   "slug": "sequence-login-refresh-logout",
   "date": "2026-11-27",
   "pending": [
-    "PQ-48",
-    "PQ-58",
-    "PQ-61"
+    "PQ-48"
   ],
   "phaseNotes": {
     "Login": "account-1 refuses connections"
@@ -732,7 +727,7 @@ Mỗi block tương ứng một cặp Excalidraw/SVG. Các phần tử phẳng t
       "from": "api_gateway",
       "to": "account_service_1",
       "label": "Forward login",
-      "tech": "HTTP",
+      "tech": "HTTPS",
       "phase": "Login",
       "covers": [
         "PP-LOGIN-S01",
@@ -745,7 +740,7 @@ Mỗi block tương ứng một cặp Excalidraw/SVG. Các phần tử phẳng t
       "from": "api_gateway",
       "to": "account_service_2",
       "label": "Retry on account-2",
-      "tech": "HTTP",
+      "tech": "HTTPS",
       "phase": "Login",
       "covers": [
         "PP-LOGIN-S01",
@@ -783,7 +778,7 @@ Mỗi block tương ứng một cặp Excalidraw/SVG. Các phần tử phẳng t
       "from": "api_gateway",
       "to": "account_service_2",
       "label": "Rotate refresh token",
-      "tech": "HTTP",
+      "tech": "HTTPS",
       "phase": "Refresh",
       "covers": [
         "PP-LOGIN-M01",
@@ -819,7 +814,7 @@ Mỗi block tương ứng một cặp Excalidraw/SVG. Các phần tử phẳng t
       "from": "api_gateway",
       "to": "account_service_2",
       "label": "Revoke session",
-      "tech": "HTTP",
+      "tech": "HTTPS",
       "phase": "Logout",
       "covers": [
         "PP-LOGIN-M03",
@@ -917,9 +912,7 @@ Mỗi block tương ứng một cặp Excalidraw/SVG. Các phần tử phẳng t
     "PQ-48",
     "PQ-52",
     "PQ-53",
-    "PQ-55",
-    "PQ-58",
-    "PQ-61"
+    "PQ-55"
   ],
   "phaseNotes": {
     "FE door": "booking-1 stops"
@@ -1039,7 +1032,7 @@ Mỗi block tương ứng một cặp Excalidraw/SVG. Các phần tử phẳng t
       "from": "api_gateway",
       "to": "booking_service_1",
       "label": "Route approval",
-      "tech": "HTTP",
+      "tech": "HTTPS",
       "phase": "FE door",
       "covers": [
         "PP-BOOK-U01",
@@ -1051,7 +1044,7 @@ Mỗi block tương ứng một cặp Excalidraw/SVG. Các phần tử phẳng t
       "from": "api_gateway",
       "to": "booking_service_2",
       "label": "Retry on booking-2",
-      "tech": "HTTP",
+      "tech": "HTTPS",
       "phase": "FE door",
       "covers": [
         "PP-BOOK-U01",
@@ -2119,11 +2112,11 @@ D08 chia runtime nghiệp vụ lên Máy 1–2, Gateway, Discovery và Kafka lê
 
 ### 3. Khả năng chịu lỗi (Kafka, circuit breaker, rate limiting, replication)
 
-S1, S3, S4, S5 và S6 dùng Kafka để xử lý bất đồng bộ. D06 đề xuất topic, partition, group, offset sau ACK, DLT và khóa idempotency. S2/S3 minh họa breaker theo instance và giới hạn retry của Gateway (PQ-61). S4 minh họa breaker ES/B1 (PQ-62). S1 dùng khóa idempotency với PayPal và breaker đề xuất R13a. S5/S6 có ngân sách và backoff đề xuất. D07 định vị rate limit ở Gateway và quota ở Kafka (PQ-53/61). Replica tiến trình Booking chia sẻ DB trên Máy 6 theo PQ-44.
+S1, S3, S4, S5 và S6 dùng Kafka để xử lý bất đồng bộ. D06 đề xuất topic, partition, group, offset sau ACK, DLT và khóa idempotency. S2/S3 minh họa breaker theo instance và giới hạn retry của Gateway (✅ PQ-61). S4 minh họa breaker ES/B1 (PQ-62). S1 dùng khóa idempotency với PayPal và breaker đề xuất R13a. S5/S6 có ngân sách và backoff đề xuất. D07 định vị rate limit ở Gateway và quota ở Kafka (✅ PQ-61, CP K75). Replica tiến trình Booking chia sẻ DB trên Máy 6 theo PQ-44.
 
 ### 4. Giám sát (observability)
 
-D07 đề xuất nối log REST bằng `X-Request-Id`. D06 dùng `correlationId` và business key cho Kafka, theo dõi consumer lag, độ tuổi outbox, DLT và hết lượt retry.
+D07 nối log REST bằng `X-Request-Id`. D06 dùng `correlationId` và business key cho Kafka, theo dõi consumer lag, độ tuổi outbox, DLT và hết lượt retry.
 
 Công cụ giám sát là Cloud Monitoring, Cloud Logging và Ops Agent (✅ [[design-rationales/architecture-design-rationales/09-gcp-observability-rationale|Rationale 09]]):
 
@@ -2138,7 +2131,7 @@ D08 giữ ranh giới dữ liệu theo service và shard quốc gia. Các nhà c
 
 ### 6. Bảo mật (security service)
 
-Account Service xác thực và phát JWE. Gateway kiểm JWE và trạng thái thu hồi. S2 thể hiện nơi giữ token (E2) và đường fail-closed (E1). Kiểm lại ở Security Filter và thu hồi theo family thuộc PQ-61. D06 đề xuất principal riêng theo service và SASL/SCRAM qua TLS. D15 xác nhận nơi giữ secret, mã hóa dữ liệu lưu trữ và TLS nội bộ theo D08.
+Account Service xác thực và phát JWE. Gateway kiểm JWE và trạng thái thu hồi. S2 thể hiện nơi giữ token (E2) và đường fail-closed (E1). Kiểm lại ở Security Filter và thu hồi theo family đã duyệt (PQ-61). D06 đề xuất principal riêng theo service và SASL/SCRAM qua TLS. D15 xác nhận nơi giữ secret, mã hóa dữ liệu lưu trữ và TLS nội bộ theo D08.
 
 ### 7. Số instance và auto-scaling
 

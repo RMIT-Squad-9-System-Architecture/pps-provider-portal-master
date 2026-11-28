@@ -47,7 +47,7 @@ D14, D17 và D18 dùng **đúng** các tên này; đổi tên thì sửa spec �
 
 ## 4. Câu hỏi còn mở
 
-PQ-41 (CP thu tiền chiều ngược), PQ-42 (gửi đề xuất PMS), PQ-48 (giao thức ghi D05), PQ-52 (giao thức Kafka D06), PQ-53 (quota, ACL), PQ-55 (commit muộn), PQ-61 (đề xuất D07), PQ-64, PQ-65. Trạng thái ở [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/00-index|sổ PQ]].
+PQ-41 (CP thu tiền chiều ngược), PQ-42 (gửi đề xuất PMS), PQ-48 (giao thức ghi D05), PQ-52 (giao thức Kafka D06), PQ-53 (quota, ACL), PQ-55 (commit muộn), PQ-64, PQ-65. PQ-61 (D07) đã chốt 2026-11-28, quota PP đã chốt (K75). Trạng thái ở [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/00-index|sổ PQ]].
 
 ## 📦 Output
 

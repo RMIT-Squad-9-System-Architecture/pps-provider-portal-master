@@ -79,7 +79,7 @@ alt [CP resends same orderId] ^tfb41094
 
 12. Return stored result ^t5db8093
 
-Open proposals: PQ-48, PQ-52, PQ-53, PQ-55, PQ-58, PQ-61 ^tc5e7d13
+Open proposals: PQ-48, PQ-52, PQ-53, PQ-55 ^tc5e7d13
 
 Legend: Solid = synchronous  ·  Dashed = Kafka or reply  ·  alt = conditional branch ^tbd01901
 
@@ -2441,11 +2441,11 @@ Container ^t8af1d22
    "type": "text",
    "x": 30,
    "y": 1079,
-   "width": 429,
+   "width": 322,
    "height": 19,
-   "text": "Open proposals: PQ-48, PQ-52, PQ-53, PQ-55, PQ-58, PQ-61",
-   "originalText": "Open proposals: PQ-48, PQ-52, PQ-53, PQ-55, PQ-58, PQ-61",
-   "rawText": "Open proposals: PQ-48, PQ-52, PQ-53, PQ-55, PQ-58, PQ-61",
+   "text": "Open proposals: PQ-48, PQ-52, PQ-53, PQ-55",
+   "originalText": "Open proposals: PQ-48, PQ-52, PQ-53, PQ-55",
+   "rawText": "Open proposals: PQ-48, PQ-52, PQ-53, PQ-55",
    "fontSize": 15,
    "fontFamily": 2,
    "textAlign": "left",

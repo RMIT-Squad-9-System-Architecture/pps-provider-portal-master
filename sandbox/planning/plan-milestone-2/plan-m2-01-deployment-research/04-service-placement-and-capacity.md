@@ -32,7 +32,7 @@ Danh mục service và số instance lấy từ [[sandbox/planning/plan-mileston
 |---|---|
 | Máy 3 | `provider_web_app` (nginx, React SPA) |
 | Máy 6 | 15 PostgreSQL của 7 service (D05 §2), Elasticsearch 1 node 🎁; Token Revocation Store, Account Routing Cache, Search Cache, Booking Routing Cache (4 Redis - DR-02) |
-| Máy 4 (chung) | Kafka KRaft x 1, PP API Gateway x 1, Eureka x 2 (D03 R13); phần của CP theo PQ-110; reverse proxy nếu cần chia 443 |
+| Máy 4 (chung) | Kafka KRaft x 1, PP API Gateway x 1, Eureka x 2 (D03 R13); phần của CP theo PQ-110 ✅; Edge Proxy chia 443 (D15 V7) |
 | Máy 5 (chung) | PMS + DB/cache (D18) |
 | Ngoài VM | Cloudflare R2 (ảnh), Google SSO, PayPal sandbox, Email |
 
@@ -80,7 +80,7 @@ Giả định khi ước tính: mỗi JVM Spring Boot giới hạn 768 MB, OS + 
 | **6 (15 PostgreSQL + Elasticsearch 1 GB - đã chốt, PQ-119 (d))** | 15 x 0.3 + 0.4 + 1.0 + 0.7 | **~6.6 GB** | 8 GB | Đủ nhưng còn ~1.4 GB; phải đo ở GĐ2. Thêm k3s agent 0.5 GB → ~7.1 GB, sát |
 | 1, 2 nếu DB theo bản cũ của rationale 04 (5 PostgreSQL mỗi máy) | 4.5 + 5 x 0.3 | ~6.0 GB | 8 GB | Không dùng (PQ-44, PQ-119) |
 | 4 (Gateway + Eureka dùng chung) | 1.5 + 0.75 + 2 x 0.5 + 0.1 (Redis rate limit) + 0.7 | ~4.05 GB | 8 GB | Đủ; thêm k3s ~6.05 GB |
-| 4 (**đề xuất PQ-110**: Gateway riêng, Eureka chung) | 1.5 + 2 x 0.75 + 2 x 0.5 + 0.1 + 0.1 (proxy) + 0.7 | ~4.9 GB | 8 GB | Đủ; thêm k3s ~6.9 GB, sát |
+| 4 (**PQ-110 ✅**: Gateway riêng, Eureka chung) | 1.5 + 2 x 0.75 + 2 x 0.5 + 0.1 + 0.1 (proxy) + 0.7 | ~4.9 GB | 8 GB | Đủ; thêm k3s ~6.9 GB, sát |
 | 4 (hai team riêng Gateway + Eureka) | 1.5 + 2 x 0.75 + 4 x 0.5 + 0.1 + 0.1 + 0.7 | ~5.9 GB | 8 GB | Đủ; **thêm k3s ~7.9 GB, quá sát** |
 | 5 (không có Kafka riêng) | 2 x 0.75 + 0.3 + 0.1 + 0.7 | ~2.6 GB | 4 GB | Đủ |
 | 5 (có Kafka riêng) | 2.6 + 1.5 | ~4.1 GB | 4 GB | **Không đủ** - ảnh hưởng PQ-114 |
@@ -113,7 +113,7 @@ Cloud Monitoring và Cloud Logging là dịch vụ quản lý của GCP. Ops Age
 | Máy | Cần | Ghi chú |
 |---|---|---|
 | 4 | Dành dung lượng cho log Kafka | Forum D02 §4 "decent storage space for Kafka"; tài liệu nguồn chưa ghi dung lượng → đề xuất đặt retention theo giờ và giới hạn byte, chốt số ở GĐ3 (DR-17) |
-| 6 | Dữ liệu PostgreSQL + WAL, index Elasticsearch | Docker volume; snapshot ổ đĩa trước ngày demo; `pg_dump` ra nơi private **ngoài Máy 6** (PQ-50 của PLAN-M1-02). `vm.max_map_count` cho Elasticsearch |
+| 6 | Dữ liệu PostgreSQL + WAL, index Elasticsearch | Docker volume; snapshot ổ đĩa trước ngày demo; `pg_dump` mỗi đêm ra bucket R2 private `pp-db-backups` **ngoài Máy 6** (D15 V1; PQ-50 của PLAN-M1-02 đã đóng). `vm.max_map_count` cho Elasticsearch |
 | Còn lại | Image + log container | Giới hạn log driver để không đầy đĩa |
 
 ## 4. Thứ tự khởi động

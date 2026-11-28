@@ -7,7 +7,7 @@ created: 2026-11-26
 # 🔌 PMS Integration Service Component (D11) - Design Rationale
 
 > [!abstract] Tóm tắt
-> D11 là component diagram thứ hai của backend (ARCH-D02). Tran Nhat Minh chốt 17 component theo bốn tầng L1, sáu element ngoài ranh giới, walkthrough chín mục và cách ghi họ topic `pms.*` ngày 2026-11-26. Bản vẽ dùng mũi tên nét liền với động từ ngắn theo quyết định ngày 2026-11-27. Họ topic và chi tiết giao thức nằm trong đặc tả. Giao thức với Shared PMS là **PP đề xuất**, chờ CP và Squad 10 (PQ-42). Phần lấy từ D05, D06, D07 chờ PQ-48, PQ-52, PQ-61.
+> D11 là component diagram thứ hai của backend (ARCH-D02). Tran Nhat Minh chốt 17 component theo bốn tầng L1, sáu element ngoài ranh giới, walkthrough chín mục và cách ghi họ topic `pms.*` ngày 2026-11-26. Bản vẽ dùng mũi tên nét liền với động từ ngắn theo quyết định ngày 2026-11-27. Họ topic và chi tiết giao thức nằm trong đặc tả. Giao thức với Shared PMS là **PP đề xuất**, chờ CP và Squad 10 (PQ-42). Phần lấy từ D07 đã duyệt (PQ-61, 2026-11-28); phần D05, D06 chờ PQ-48, PQ-52.
 
 **Điều hướng:** [[design-rationales/00-index|Design Rationales]] · [[design-rationales/architecture-design-rationales/00-index|Architecture Rationale Index]] · ← Prev [[design-rationales/architecture-design-rationales/08-booking-service-component-rationale|Booking Service Component]]
 
@@ -95,7 +95,7 @@ Rủi ro mở: hai câu hỏi mới phát sinh ở D11. PQ-65: khóa của `pms.
 | D11-6, D11-9 | 📝 Theo D06, chờ PQ-52 |
 | D11-7, D11-8 | 📝 Plan v3, chờ review của team |
 | Giao thức với Shared PMS (PM1 → PM13) | 🤝 PP đề xuất, chờ CP và Squad 10 (PQ-42); commit muộn PQ-55 |
-| Phần D05, D07 dùng trong D11 | 📝 PQ-48, PQ-61 |
+| Phần D05, D07 dùng trong D11 | 📝 PQ-48 · ✅ PQ-61 (D07) |
 | PQ-64, PQ-65 | ⏳ Mở cho team PP |
 | Review của team cho D11 | ⏳ Chưa có |
 

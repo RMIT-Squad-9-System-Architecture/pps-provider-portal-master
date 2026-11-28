@@ -8,7 +8,7 @@ aliases: [Provider Portal Container Diagram, C4 L2 Provider Portal]
 # ✏️ D08 — Sơ đồ Backend Container
 
 > [!abstract] Tóm tắt
-> Sơ đồ C4 Container của Provider Portal từ D03, D05, D06 và D07 (bản v2, 2026-11-26). Phần D07 khác là đề xuất chờ PQ-61, riêng E11 chờ CP (PQ-53).
+> Sơ đồ C4 Container của Provider Portal từ D03, D05, D06 và D07 (bản v2, 2026-11-26). Phần D07 khác đã duyệt ngày 2026-11-28: PQ-61 (team) và quota E11 (CP, K75). Nhãn kênh theo D15 V5.
 
 **Điều hướng:** ⬆ [[technical-documents/c4/00-index|C4 Architecture]] · [[technical-documents/c4/02-container-provider-portal|Đặc tả D08]]
 
@@ -286,29 +286,29 @@ Uses [JDBC] ^0b385c91
 
 Uses [JDBC] ^8ca6e26a
 
-Routes identity and profiles [HTTP] ^97242827
+Routes identity and profiles [HTTPS] ^97242827
 
-Registers / sends heartbeat [HTTP] ^5178883f
+Registers / sends heartbeat [HTTPS] ^5178883f
 
-Routes catalogue requests [HTTP] ^150ad172
+Routes catalogue requests [HTTPS] ^150ad172
 
-Registers / sends heartbeat [HTTP] ^8888e503
+Registers / sends heartbeat [HTTPS] ^8888e503
 
-Registers / sends heartbeat [HTTP] ^6725f65a
+Registers / sends heartbeat [HTTPS] ^6725f65a
 
-Routes booking requests [HTTP] ^8c1036de
+Routes booking requests [HTTPS] ^8c1036de
 
-Registers / sends heartbeat [HTTP] ^88d3feab
+Registers / sends heartbeat [HTTPS] ^88d3feab
 
-Routes rating requests [HTTP] ^2698a42c
+Routes rating requests [HTTPS] ^2698a42c
 
-Registers / sends heartbeat [HTTP] ^20c82330
+Registers / sends heartbeat [HTTPS] ^20c82330
 
-Registers / sends heartbeat [HTTP] ^88eb57bb
+Registers / sends heartbeat [HTTPS] ^88eb57bb
 
-Routes PMS subscriptions [HTTP] ^28941a32
+Routes PMS subscriptions [HTTPS] ^28941a32
 
-Registers / sends heartbeat [HTTP] ^c98f865f
+Registers / sends heartbeat [HTTPS] ^c98f865f
 
 Publishes provider snapshots [Kafka] ^af2800bd
 
@@ -328,7 +328,7 @@ Manages provider operations [HTTPS] ^b60c7670
 
 Calls API + JWE [HTTPS] ^ef333b2e
 
-Resolves service instances [HTTP] ^fd436283
+Resolves service instances [HTTPS] ^fd436283
 
 Gets cities, status with key [HTTPS] ^ef88c622
 
@@ -348,21 +348,21 @@ Releases or refunds escrow [HTTPS] ^7f9c86ef
 
 Charges PMS subscription [HTTPS] ^462b8395
 
-Exchanges rs.* [Kafka, SASL] ^b38be1cc
+Exchanges rs.* [Kafka, SASL_SSL] ^b38be1cc
 
-Exchanges pms.* [Kafka, SASL] ^164b2cd3
+Exchanges pms.* [Kafka, SASL_SSL] ^164b2cd3
 
 Reads revoked:* only [RESP] ^ff1fd2f6
 
 [Container Diagram] Provider Portal ^f6781732
 
-RoomScanner Squad 9 | Team 17 | 2026-11-26 | D08 draft v2 (D07 applied) ^48a863ab
+RoomScanner Squad 9 | Team 17 | 2026-11-29 | D08 draft v2 (D07 applied) ^48a863ab
 
 SERVICE DATA STORES ^4a9289ea
 
 Provider Portal [Software System] ^074370a7
 
-Edge rules from D07: E1, E2 decided; E3-E10, E12, E13 proposed (PQ-61); E11 with CP (PQ-53). ^b668d4eb
+Edge rules from D07, decided: E1, E2; E3-E10, E12, E13 (PQ-61); E11 quota agreed by CP (K75). ^b668d4eb
 
 Legend ^c0dba554
 
@@ -15322,7 +15322,7 @@ Stacked boxes = number of running instances ^162cbde5
       "type": "rectangle",
       "x": 505,
       "y": 483.5,
-      "width": 235,
+      "width": 245,
       "height": 19,
       "angle": 0,
       "strokeColor": "transparent",
@@ -15355,7 +15355,7 @@ Stacked boxes = number of running instances ^162cbde5
       "type": "text",
       "x": 508,
       "y": 483.5,
-      "width": 232.6025390625,
+      "width": 242.6,
       "height": 18.75,
       "angle": 0,
       "strokeColor": "#111827",
@@ -15376,8 +15376,8 @@ Stacked boxes = number of running instances ^162cbde5
       "updated": 1795598988577,
       "link": null,
       "locked": false,
-      "text": "Routes identity and profiles [HTTP]",
-      "originalText": "Routes identity and profiles [HTTP]",
+      "text": "Routes identity and profiles [HTTPS]",
+      "originalText": "Routes identity and profiles [HTTPS]",
       "fontSize": 15,
       "fontFamily": 2,
       "textAlign": "left",
@@ -15385,7 +15385,7 @@ Stacked boxes = number of running instances ^162cbde5
       "containerId": null,
       "autoResize": true,
       "lineHeight": 1.25,
-      "rawText": "Routes identity and profiles [HTTP]",
+      "rawText": "Routes identity and profiles [HTTPS]",
       "hasTextLink": false,
       "index": "b4H",
       "created": null,
@@ -15397,7 +15397,7 @@ Stacked boxes = number of running instances ^162cbde5
       "type": "rectangle",
       "x": 676,
       "y": 1267.5,
-      "width": 239,
+      "width": 249,
       "height": 19,
       "angle": 0,
       "strokeColor": "transparent",
@@ -15430,7 +15430,7 @@ Stacked boxes = number of running instances ^162cbde5
       "type": "text",
       "x": 679,
       "y": 1267.5,
-      "width": 235.10009765625,
+      "width": 245.1,
       "height": 18.75,
       "angle": 0,
       "strokeColor": "#111827",
@@ -15451,8 +15451,8 @@ Stacked boxes = number of running instances ^162cbde5
       "updated": 1795598988577,
       "link": null,
       "locked": false,
-      "text": "Registers / sends heartbeat [HTTP]",
-      "originalText": "Registers / sends heartbeat [HTTP]",
+      "text": "Registers / sends heartbeat [HTTPS]",
+      "originalText": "Registers / sends heartbeat [HTTPS]",
       "fontSize": 15,
       "fontFamily": 2,
       "textAlign": "left",
@@ -15460,7 +15460,7 @@ Stacked boxes = number of running instances ^162cbde5
       "containerId": null,
       "autoResize": true,
       "lineHeight": 1.25,
-      "rawText": "Registers / sends heartbeat [HTTP]",
+      "rawText": "Registers / sends heartbeat [HTTPS]",
       "hasTextLink": false,
       "index": "b4J",
       "created": null,
@@ -15472,7 +15472,7 @@ Stacked boxes = number of running instances ^162cbde5
       "type": "rectangle",
       "x": 900,
       "y": 483.5,
-      "width": 234,
+      "width": 244,
       "height": 19,
       "angle": 0,
       "strokeColor": "transparent",
@@ -15505,7 +15505,7 @@ Stacked boxes = number of running instances ^162cbde5
       "type": "text",
       "x": 903,
       "y": 483.5,
-      "width": 230.1123046875,
+      "width": 240.11,
       "height": 18.75,
       "angle": 0,
       "strokeColor": "#111827",
@@ -15526,8 +15526,8 @@ Stacked boxes = number of running instances ^162cbde5
       "updated": 1795598988577,
       "link": null,
       "locked": false,
-      "text": "Routes catalogue requests [HTTP]",
-      "originalText": "Routes catalogue requests [HTTP]",
+      "text": "Routes catalogue requests [HTTPS]",
+      "originalText": "Routes catalogue requests [HTTPS]",
       "fontSize": 15,
       "fontFamily": 2,
       "textAlign": "left",
@@ -15535,7 +15535,7 @@ Stacked boxes = number of running instances ^162cbde5
       "containerId": null,
       "autoResize": true,
       "lineHeight": 1.25,
-      "rawText": "Routes catalogue requests [HTTP]",
+      "rawText": "Routes catalogue requests [HTTPS]",
       "hasTextLink": false,
       "index": "b4L",
       "created": null,
@@ -15547,7 +15547,7 @@ Stacked boxes = number of running instances ^162cbde5
       "type": "rectangle",
       "x": 1071,
       "y": 1296.5,
-      "width": 239,
+      "width": 249,
       "height": 19,
       "angle": 0,
       "strokeColor": "transparent",
@@ -15580,7 +15580,7 @@ Stacked boxes = number of running instances ^162cbde5
       "type": "text",
       "x": 1074,
       "y": 1296.5,
-      "width": 235.10009765625,
+      "width": 245.1,
       "height": 18.75,
       "angle": 0,
       "strokeColor": "#111827",
@@ -15601,8 +15601,8 @@ Stacked boxes = number of running instances ^162cbde5
       "updated": 1795598988577,
       "link": null,
       "locked": false,
-      "text": "Registers / sends heartbeat [HTTP]",
-      "originalText": "Registers / sends heartbeat [HTTP]",
+      "text": "Registers / sends heartbeat [HTTPS]",
+      "originalText": "Registers / sends heartbeat [HTTPS]",
       "fontSize": 15,
       "fontFamily": 2,
       "textAlign": "left",
@@ -15610,7 +15610,7 @@ Stacked boxes = number of running instances ^162cbde5
       "containerId": null,
       "autoResize": true,
       "lineHeight": 1.25,
-      "rawText": "Registers / sends heartbeat [HTTP]",
+      "rawText": "Registers / sends heartbeat [HTTPS]",
       "hasTextLink": false,
       "index": "b4N",
       "created": null,
@@ -15622,7 +15622,7 @@ Stacked boxes = number of running instances ^162cbde5
       "type": "rectangle",
       "x": 1466,
       "y": 1325.5,
-      "width": 239,
+      "width": 249,
       "height": 19,
       "angle": 0,
       "strokeColor": "transparent",
@@ -15655,7 +15655,7 @@ Stacked boxes = number of running instances ^162cbde5
       "type": "text",
       "x": 1469,
       "y": 1325.5,
-      "width": 235.10009765625,
+      "width": 245.1,
       "height": 18.75,
       "angle": 0,
       "strokeColor": "#111827",
@@ -15676,8 +15676,8 @@ Stacked boxes = number of running instances ^162cbde5
       "updated": 1795598988577,
       "link": null,
       "locked": false,
-      "text": "Registers / sends heartbeat [HTTP]",
-      "originalText": "Registers / sends heartbeat [HTTP]",
+      "text": "Registers / sends heartbeat [HTTPS]",
+      "originalText": "Registers / sends heartbeat [HTTPS]",
       "fontSize": 15,
       "fontFamily": 2,
       "textAlign": "left",
@@ -15685,7 +15685,7 @@ Stacked boxes = number of running instances ^162cbde5
       "containerId": null,
       "autoResize": true,
       "lineHeight": 1.25,
-      "rawText": "Registers / sends heartbeat [HTTP]",
+      "rawText": "Registers / sends heartbeat [HTTPS]",
       "hasTextLink": false,
       "index": "b4P",
       "created": null,
@@ -15697,7 +15697,7 @@ Stacked boxes = number of running instances ^162cbde5
       "type": "rectangle",
       "x": 1690,
       "y": 483.5,
-      "width": 222,
+      "width": 232,
       "height": 19,
       "angle": 0,
       "strokeColor": "transparent",
@@ -15730,7 +15730,7 @@ Stacked boxes = number of running instances ^162cbde5
       "type": "text",
       "x": 1693,
       "y": 483.5,
-      "width": 217.6025390625,
+      "width": 227.6,
       "height": 18.75,
       "angle": 0,
       "strokeColor": "#111827",
@@ -15751,8 +15751,8 @@ Stacked boxes = number of running instances ^162cbde5
       "updated": 1795598988577,
       "link": null,
       "locked": false,
-      "text": "Routes booking requests [HTTP]",
-      "originalText": "Routes booking requests [HTTP]",
+      "text": "Routes booking requests [HTTPS]",
+      "originalText": "Routes booking requests [HTTPS]",
       "fontSize": 15,
       "fontFamily": 2,
       "textAlign": "left",
@@ -15760,7 +15760,7 @@ Stacked boxes = number of running instances ^162cbde5
       "containerId": null,
       "autoResize": true,
       "lineHeight": 1.25,
-      "rawText": "Routes booking requests [HTTP]",
+      "rawText": "Routes booking requests [HTTPS]",
       "hasTextLink": false,
       "index": "b4R",
       "created": null,
@@ -15772,7 +15772,7 @@ Stacked boxes = number of running instances ^162cbde5
       "type": "rectangle",
       "x": 1861,
       "y": 1354.5,
-      "width": 239,
+      "width": 249,
       "height": 19,
       "angle": 0,
       "strokeColor": "transparent",
@@ -15805,7 +15805,7 @@ Stacked boxes = number of running instances ^162cbde5
       "type": "text",
       "x": 1864,
       "y": 1354.5,
-      "width": 235.10009765625,
+      "width": 245.1,
       "height": 18.75,
       "angle": 0,
       "strokeColor": "#111827",
@@ -15826,8 +15826,8 @@ Stacked boxes = number of running instances ^162cbde5
       "updated": 1795598988577,
       "link": null,
       "locked": false,
-      "text": "Registers / sends heartbeat [HTTP]",
-      "originalText": "Registers / sends heartbeat [HTTP]",
+      "text": "Registers / sends heartbeat [HTTPS]",
+      "originalText": "Registers / sends heartbeat [HTTPS]",
       "fontSize": 15,
       "fontFamily": 2,
       "textAlign": "left",
@@ -15835,7 +15835,7 @@ Stacked boxes = number of running instances ^162cbde5
       "containerId": null,
       "autoResize": true,
       "lineHeight": 1.25,
-      "rawText": "Registers / sends heartbeat [HTTP]",
+      "rawText": "Registers / sends heartbeat [HTTPS]",
       "hasTextLink": false,
       "index": "b4T",
       "created": null,
@@ -15847,7 +15847,7 @@ Stacked boxes = number of running instances ^162cbde5
       "type": "rectangle",
       "x": 2085,
       "y": 483.5,
-      "width": 207,
+      "width": 217,
       "height": 19,
       "angle": 0,
       "strokeColor": "transparent",
@@ -15880,7 +15880,7 @@ Stacked boxes = number of running instances ^162cbde5
       "type": "text",
       "x": 2088,
       "y": 483.5,
-      "width": 202.58056640625,
+      "width": 212.58,
       "height": 18.75,
       "angle": 0,
       "strokeColor": "#111827",
@@ -15901,8 +15901,8 @@ Stacked boxes = number of running instances ^162cbde5
       "updated": 1795598988577,
       "link": null,
       "locked": false,
-      "text": "Routes rating requests [HTTP]",
-      "originalText": "Routes rating requests [HTTP]",
+      "text": "Routes rating requests [HTTPS]",
+      "originalText": "Routes rating requests [HTTPS]",
       "fontSize": 15,
       "fontFamily": 2,
       "textAlign": "left",
@@ -15910,7 +15910,7 @@ Stacked boxes = number of running instances ^162cbde5
       "containerId": null,
       "autoResize": true,
       "lineHeight": 1.25,
-      "rawText": "Routes rating requests [HTTP]",
+      "rawText": "Routes rating requests [HTTPS]",
       "hasTextLink": false,
       "index": "b4V",
       "created": null,
@@ -15922,7 +15922,7 @@ Stacked boxes = number of running instances ^162cbde5
       "type": "rectangle",
       "x": 2256,
       "y": 1383.5,
-      "width": 239,
+      "width": 249,
       "height": 19,
       "angle": 0,
       "strokeColor": "transparent",
@@ -15955,7 +15955,7 @@ Stacked boxes = number of running instances ^162cbde5
       "type": "text",
       "x": 2259,
       "y": 1383.5,
-      "width": 235.10009765625,
+      "width": 245.1,
       "height": 18.75,
       "angle": 0,
       "strokeColor": "#111827",
@@ -15976,8 +15976,8 @@ Stacked boxes = number of running instances ^162cbde5
       "updated": 1795598988577,
       "link": null,
       "locked": false,
-      "text": "Registers / sends heartbeat [HTTP]",
-      "originalText": "Registers / sends heartbeat [HTTP]",
+      "text": "Registers / sends heartbeat [HTTPS]",
+      "originalText": "Registers / sends heartbeat [HTTPS]",
       "fontSize": 15,
       "fontFamily": 2,
       "textAlign": "left",
@@ -15985,7 +15985,7 @@ Stacked boxes = number of running instances ^162cbde5
       "containerId": null,
       "autoResize": true,
       "lineHeight": 1.25,
-      "rawText": "Registers / sends heartbeat [HTTP]",
+      "rawText": "Registers / sends heartbeat [HTTPS]",
       "hasTextLink": false,
       "index": "b4X",
       "created": null,
@@ -15997,7 +15997,7 @@ Stacked boxes = number of running instances ^162cbde5
       "type": "rectangle",
       "x": 2651,
       "y": 1412.5,
-      "width": 239,
+      "width": 249,
       "height": 19,
       "angle": 0,
       "strokeColor": "transparent",
@@ -16030,7 +16030,7 @@ Stacked boxes = number of running instances ^162cbde5
       "type": "text",
       "x": 2654,
       "y": 1412.5,
-      "width": 235.10009765625,
+      "width": 245.1,
       "height": 18.75,
       "angle": 0,
       "strokeColor": "#111827",
@@ -16051,8 +16051,8 @@ Stacked boxes = number of running instances ^162cbde5
       "updated": 1795598988577,
       "link": null,
       "locked": false,
-      "text": "Registers / sends heartbeat [HTTP]",
-      "originalText": "Registers / sends heartbeat [HTTP]",
+      "text": "Registers / sends heartbeat [HTTPS]",
+      "originalText": "Registers / sends heartbeat [HTTPS]",
       "fontSize": 15,
       "fontFamily": 2,
       "textAlign": "left",
@@ -16060,7 +16060,7 @@ Stacked boxes = number of running instances ^162cbde5
       "containerId": null,
       "autoResize": true,
       "lineHeight": 1.25,
-      "rawText": "Registers / sends heartbeat [HTTP]",
+      "rawText": "Registers / sends heartbeat [HTTPS]",
       "hasTextLink": false,
       "index": "b4Z",
       "created": null,
@@ -16072,7 +16072,7 @@ Stacked boxes = number of running instances ^162cbde5
       "type": "rectangle",
       "x": 2875,
       "y": 483.5,
-      "width": 234,
+      "width": 244,
       "height": 19,
       "angle": 0,
       "strokeColor": "transparent",
@@ -16105,7 +16105,7 @@ Stacked boxes = number of running instances ^162cbde5
       "type": "text",
       "x": 2878,
       "y": 483.5,
-      "width": 227.57080078125,
+      "width": 237.57,
       "height": 18.75,
       "angle": 0,
       "strokeColor": "#111827",
@@ -16126,8 +16126,8 @@ Stacked boxes = number of running instances ^162cbde5
       "updated": 1795598988577,
       "link": null,
       "locked": false,
-      "text": "Routes PMS subscriptions [HTTP]",
-      "originalText": "Routes PMS subscriptions [HTTP]",
+      "text": "Routes PMS subscriptions [HTTPS]",
+      "originalText": "Routes PMS subscriptions [HTTPS]",
       "fontSize": 15,
       "fontFamily": 2,
       "textAlign": "left",
@@ -16135,7 +16135,7 @@ Stacked boxes = number of running instances ^162cbde5
       "containerId": null,
       "autoResize": true,
       "lineHeight": 1.25,
-      "rawText": "Routes PMS subscriptions [HTTP]",
+      "rawText": "Routes PMS subscriptions [HTTPS]",
       "hasTextLink": false,
       "index": "b4b",
       "created": null,
@@ -16147,7 +16147,7 @@ Stacked boxes = number of running instances ^162cbde5
       "type": "rectangle",
       "x": 3016,
       "y": 1441.5,
-      "width": 239,
+      "width": 249,
       "height": 19,
       "angle": 0,
       "strokeColor": "transparent",
@@ -16180,7 +16180,7 @@ Stacked boxes = number of running instances ^162cbde5
       "type": "text",
       "x": 3016.89990234375,
       "y": 1441.5,
-      "width": 235.10009765625,
+      "width": 245.1,
       "height": 18.75,
       "angle": 0,
       "strokeColor": "#111827",
@@ -16201,8 +16201,8 @@ Stacked boxes = number of running instances ^162cbde5
       "updated": 1795598988577,
       "link": null,
       "locked": false,
-      "text": "Registers / sends heartbeat [HTTP]",
-      "originalText": "Registers / sends heartbeat [HTTP]",
+      "text": "Registers / sends heartbeat [HTTPS]",
+      "originalText": "Registers / sends heartbeat [HTTPS]",
       "fontSize": 15,
       "fontFamily": 2,
       "textAlign": "right",
@@ -16210,7 +16210,7 @@ Stacked boxes = number of running instances ^162cbde5
       "containerId": null,
       "autoResize": true,
       "lineHeight": 1.25,
-      "rawText": "Registers / sends heartbeat [HTTP]",
+      "rawText": "Registers / sends heartbeat [HTTPS]",
       "hasTextLink": false,
       "index": "b4d",
       "created": null,
@@ -16897,7 +16897,7 @@ Stacked boxes = number of running instances ^162cbde5
       "type": "rectangle",
       "x": 3441,
       "y": 1191.5,
-      "width": 240,
+      "width": 250,
       "height": 19,
       "angle": 0,
       "strokeColor": "transparent",
@@ -16930,7 +16930,7 @@ Stacked boxes = number of running instances ^162cbde5
       "type": "text",
       "x": 3444,
       "y": 1191.5,
-      "width": 232.5732421875,
+      "width": 242.57,
       "height": 18.75,
       "angle": 0,
       "strokeColor": "#111827",
@@ -16951,8 +16951,8 @@ Stacked boxes = number of running instances ^162cbde5
       "updated": 1795598988577,
       "link": null,
       "locked": false,
-      "text": "Resolves service instances [HTTP]",
-      "originalText": "Resolves service instances [HTTP]",
+      "text": "Resolves service instances [HTTPS]",
+      "originalText": "Resolves service instances [HTTPS]",
       "fontSize": 15,
       "fontFamily": 2,
       "textAlign": "left",
@@ -16960,7 +16960,7 @@ Stacked boxes = number of running instances ^162cbde5
       "containerId": null,
       "autoResize": true,
       "lineHeight": 1.25,
-      "rawText": "Resolves service instances [HTTP]",
+      "rawText": "Resolves service instances [HTTPS]",
       "hasTextLink": false,
       "index": "b4x",
       "created": null,
@@ -17645,9 +17645,9 @@ Stacked boxes = number of running instances ^162cbde5
     {
       "id": "paper_cp_kafka_label",
       "type": "rectangle",
-      "x": 3336,
+      "x": 3317.65,
       "y": 1539.5,
-      "width": 232,
+      "width": 268.7,
       "height": 19,
       "angle": 0,
       "strokeColor": "transparent",
@@ -17678,9 +17678,9 @@ Stacked boxes = number of running instances ^162cbde5
     {
       "id": "b38be1cc",
       "type": "text",
-      "x": 3352.782470703125,
+      "x": 3334.43,
       "y": 1539.5,
-      "width": 198.43505859375,
+      "width": 235.14,
       "height": 18.75,
       "angle": 0,
       "strokeColor": "#111827",
@@ -17701,8 +17701,8 @@ Stacked boxes = number of running instances ^162cbde5
       "updated": 1795659172465,
       "link": null,
       "locked": false,
-      "text": "Exchanges rs.* [Kafka, SASL]",
-      "originalText": "Exchanges rs.* [Kafka, SASL]",
+      "text": "Exchanges rs.* [Kafka, SASL_SSL]",
+      "originalText": "Exchanges rs.* [Kafka, SASL_SSL]",
       "fontSize": 15,
       "fontFamily": 2,
       "textAlign": "center",
@@ -17710,7 +17710,7 @@ Stacked boxes = number of running instances ^162cbde5
       "containerId": null,
       "autoResize": true,
       "lineHeight": 1.25,
-      "rawText": "Exchanges rs.* [Kafka, SASL]",
+      "rawText": "Exchanges rs.* [Kafka, SASL_SSL]",
       "hasTextLink": false,
       "index": "b5H",
       "created": null,
@@ -17720,9 +17720,9 @@ Stacked boxes = number of running instances ^162cbde5
     {
       "id": "paper_pms_kafka_label",
       "type": "rectangle",
-      "x": 3316,
+      "x": 3297.65,
       "y": 1594.5,
-      "width": 248,
+      "width": 284.7,
       "height": 19,
       "angle": 0,
       "strokeColor": "transparent",
@@ -17753,9 +17753,9 @@ Stacked boxes = number of running instances ^162cbde5
     {
       "id": "164b2cd3",
       "type": "text",
-      "x": 3332.861328125,
+      "x": 3314.51,
       "y": 1594.5,
-      "width": 214.27734375,
+      "width": 250.98,
       "height": 18.75,
       "angle": 0,
       "strokeColor": "#111827",
@@ -17776,8 +17776,8 @@ Stacked boxes = number of running instances ^162cbde5
       "updated": 1795659172465,
       "link": null,
       "locked": false,
-      "text": "Exchanges pms.* [Kafka, SASL]",
-      "originalText": "Exchanges pms.* [Kafka, SASL]",
+      "text": "Exchanges pms.* [Kafka, SASL_SSL]",
+      "originalText": "Exchanges pms.* [Kafka, SASL_SSL]",
       "fontSize": 15,
       "fontFamily": 2,
       "textAlign": "center",
@@ -17785,7 +17785,7 @@ Stacked boxes = number of running instances ^162cbde5
       "containerId": null,
       "autoResize": true,
       "lineHeight": 1.25,
-      "rawText": "Exchanges pms.* [Kafka, SASL]",
+      "rawText": "Exchanges pms.* [Kafka, SASL_SSL]",
       "hasTextLink": false,
       "index": "b5J",
       "created": null,
@@ -17914,7 +17914,7 @@ Stacked boxes = number of running instances ^162cbde5
       "type": "text",
       "x": 40,
       "y": 64,
-      "width": 635.48876953125,
+      "width": 635.49,
       "height": 23.75,
       "angle": 0,
       "strokeColor": "#111827",
@@ -17935,8 +17935,8 @@ Stacked boxes = number of running instances ^162cbde5
       "updated": 1795659172465,
       "link": null,
       "locked": false,
-      "text": "RoomScanner Squad 9 | Team 17 | 2026-11-26 | D08 draft v2 (D07 applied)",
-      "originalText": "RoomScanner Squad 9 | Team 17 | 2026-11-26 | D08 draft v2 (D07 applied)",
+      "text": "RoomScanner Squad 9 | Team 17 | 2026-11-29 | D08 draft v2 (D07 applied)",
+      "originalText": "RoomScanner Squad 9 | Team 17 | 2026-11-29 | D08 draft v2 (D07 applied)",
       "fontSize": 19,
       "fontFamily": 2,
       "textAlign": "left",
@@ -17944,7 +17944,7 @@ Stacked boxes = number of running instances ^162cbde5
       "containerId": null,
       "autoResize": true,
       "lineHeight": 1.25,
-      "rawText": "RoomScanner Squad 9 | Team 17 | 2026-11-26 | D08 draft v2 (D07 applied)",
+      "rawText": "RoomScanner Squad 9 | Team 17 | 2026-11-29 | D08 draft v2 (D07 applied)",
       "hasTextLink": false,
       "index": "b5N",
       "created": null,
@@ -18040,7 +18040,7 @@ Stacked boxes = number of running instances ^162cbde5
       "type": "text",
       "x": 455,
       "y": 1786.5,
-      "width": 738.61181640625,
+      "width": 738.61,
       "height": 21.25,
       "angle": 0,
       "strokeColor": "#111827",
@@ -18061,8 +18061,8 @@ Stacked boxes = number of running instances ^162cbde5
       "updated": 1795660212429,
       "link": null,
       "locked": false,
-      "text": "Edge rules from D07: E1, E2 decided; E3-E10, E12, E13 proposed (PQ-61); E11 with CP (PQ-53).",
-      "originalText": "Edge rules from D07: E1, E2 decided; E3-E10, E12, E13 proposed (PQ-61); E11 with CP (PQ-53).",
+      "text": "Edge rules from D07, decided: E1, E2; E3-E10, E12, E13 (PQ-61); E11 quota agreed by CP (K75).",
+      "originalText": "Edge rules from D07, decided: E1, E2; E3-E10, E12, E13 (PQ-61); E11 quota agreed by CP (K75).",
       "fontSize": 17,
       "fontFamily": 2,
       "textAlign": "left",
@@ -18070,7 +18070,7 @@ Stacked boxes = number of running instances ^162cbde5
       "containerId": null,
       "autoResize": true,
       "lineHeight": 1.25,
-      "rawText": "Edge rules from D07: E1, E2 decided; E3-E10, E12, E13 proposed (PQ-61); E11 with CP (PQ-53).",
+      "rawText": "Edge rules from D07, decided: E1, E2; E3-E10, E12, E13 (PQ-61); E11 quota agreed by CP (K75).",
       "hasTextLink": false,
       "index": "b5Q",
       "created": null,

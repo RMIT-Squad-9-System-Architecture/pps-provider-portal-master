@@ -8,7 +8,7 @@ created: 2026-11-26
 # 🔌 C4 L3 - PMS Integration Service (Backend component 2/2)
 
 > [!abstract] Tóm tắt
-> Component diagram của **PMS Integration Service** (D11), backend component diagram thứ hai của ARCH-D02. Sơ đồ có 17 component theo bốn tầng L1: hàng điểm vào (Controller), Service, Domain Model, Repository, cộng hai component hạ tầng. Service nói chuyện với đối tác **Shared PMS** qua Kafka và với hệ thống ngoài **PayPal Sandbox** để thu phí gói PMS 200 USD/năm. Bản v1 ngày 2026-11-26. Cách chia component, sơ đồ gọn và cách ghi topic `pms.*` đã được Tran Nhat Minh chốt (Q1 → Q4). Giao thức với Shared PMS là **PP đề xuất**, chờ CP và Squad 10 (PQ-42). Phần lấy từ D05, D06, D07 chờ PQ-48, PQ-52, PQ-61; quota Kafka chờ CP (PQ-53); đối soát commit muộn chờ PQ-55.
+> Component diagram của **PMS Integration Service** (D11), backend component diagram thứ hai của ARCH-D02. Sơ đồ có 17 component theo bốn tầng L1: hàng điểm vào (Controller), Service, Domain Model, Repository, cộng hai component hạ tầng. Service nói chuyện với đối tác **Shared PMS** qua Kafka và với hệ thống ngoài **PayPal Sandbox** để thu phí gói PMS 200 USD/năm. Bản v1 ngày 2026-11-26. Cách chia component, sơ đồ gọn và cách ghi topic `pms.*` đã được Tran Nhat Minh chốt (Q1 → Q4). Giao thức với Shared PMS là **PP đề xuất**, chờ CP và Squad 10 (PQ-42). Phần lấy từ D07 đã duyệt (PQ-61, 2026-11-28); phần D05, D06 chờ PQ-48, PQ-52; quota Kafka của PP đã chốt với CP (K75); đối soát commit muộn chờ PQ-55.
 
 **Điều hướng:** ⬆ [[technical-documents/c4/00-index|C4 Architecture]] · [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d11-be-component-room-catalogue-pms/01-pms-integration-walkthrough|D11 Walkthrough]] · ← [[technical-documents/c4/04-component-booking-service|D10 Booking Service]]
 
@@ -44,7 +44,7 @@ Cột "Trạng thái" cho biết căn cứ của trách nhiệm: ✅ là đã ch
 
 | Element | Tầng | Trách nhiệm | `[Kind: Technology]` | Kênh | Requirement | Trạng thái |
 |---|---|---|---|---|---|---|
-| Security Filter (`security_filter`) | Điểm vào (Controller) | Re-checks JWE on PMS plan requests | `[Component: Spring Security]` | HTTP (từ Gateway) | PP-LOGIN-M01, BE-S03 | 📝 D07 E3 (PQ-61) |
+| Security Filter (`security_filter`) | Điểm vào (Controller) | Re-checks JWE on PMS plan requests | `[Component: Spring Security]` | HTTPS (từ Gateway) | PP-LOGIN-M01, BE-S03 | ✅ D07 E3 (PQ-61) |
 | PMS Subscription Controller (`pms_subscription_controller`) | Điểm vào (Controller) | Serves plan purchase, status, shared rooms, partner ratings | `[Component: Spring MVC]` | REST | PP-PMS-S01, PP-PMS-S02 | ✅ PP-PMS-S01 (lưu và hiển thị trạng thái gói) · 📝 SM-14, SM-15 |
 | PMS Scheduler (`pms_scheduler`) | Điểm vào (Controller) | Expires plans, cancels stale orders, retries, reconciles | `[Component: Spring Scheduling]` | Lịch nội bộ | PP-PMS-S02, INT-U03 | 📝 PM10, SM-15 T4, SM-16 T6, PQ-55 |
 | Listing Event Listener (`listing_event_listener`) | Điểm vào (Controller) | Consumes listing changes for shared rooms | `[Component: Spring Kafka]` | Kafka | BE-U02, BE-U09 | 📝 D06 §3 (PQ-52) |
@@ -61,12 +61,12 @@ Cột "Trạng thái" cho biết căn cứ của trách nhiệm: ✅ là đã ch
 | PMS Integration Repository (`pms_repository`) | Repository | Maps domain to pms_integration tables | `[Component: Spring Data JDBC]` | JDBC | BE-U03 | ✅ một PostgreSQL không shard (PQ-22, PQ-44, PQ-119) |
 | Outbox Relay (`outbox_relay`) | Hạ tầng | Publishes outbox events to Kafka | `[Component: Spring Kafka]` | Kafka, JDBC | BE-U02, INT-U03 | 📝 SM-18, D05 relay (PQ-48) |
 | PayPal Client (`paypal_client`) | Hạ tầng | Calls PayPal Orders with breaker and idempotency key | `[Component: Resilience4j + HTTP]` | HTTPS | PP-PMS-S01 | 📝 mẫu R13a |
-| API Gateway (`api_gateway`) | Ngoài ranh giới | Routes /pms requests to PMS Integration | `[Container: Spring Cloud Gateway]` | HTTP | BE-U05 | 📝 D07 (PQ-61) |
-| Discovery Service x 2 (`discovery_service`) | Ngoài ranh giới | One credential per service | `[Container: Eureka]` | HTTP | BE-U06 | 📝 D07 E9 (PQ-61) |
-| Kafka Broker (`kafka_broker`) | Ngoài ranh giới | Shared with CP; topic ACLs and quotas | `[Container: Kafka KRaft]` | Kafka | BE-U02, BE-U09, INT-U01 | ✅ D03 · 🤝 quota PQ-53 |
+| API Gateway (`api_gateway`) | Ngoài ranh giới | Routes /pms requests to PMS Integration | `[Container: Spring Cloud Gateway]` | HTTPS | BE-U05 | ✅ D07 (PQ-61) |
+| Discovery Service x 2 (`discovery_service`) | Ngoài ranh giới | One credential per service | `[Container: Eureka]` | HTTPS | BE-U06 | ✅ D07 E9 (PQ-61) |
+| Kafka Broker (`kafka_broker`) | Ngoài ranh giới | Shared with CP; topic ACLs and quotas | `[Container: Kafka KRaft]` | Kafka | BE-U02, BE-U09, INT-U01 | ✅ D03 · ✅ quota (CP K75) |
 | pms_integration (`pms_integration`) | Ngoài ranh giới | Plans, publications, forwarded bookings, ratings | `[Container: PostgreSQL]` | JDBC | BE-U03, PP-PMS-S01 | ✅ PQ-44, PQ-119 |
 | PayPal Sandbox (`payment_gateway`) | Ngoài ranh giới | Charges the 200 USD yearly PMS plan | `[External System: Payment gateway]` | HTTPS | PP-PMS-S01, ARCH-D02 | ✅ PP-PMS-S01 (thu phí gói) · 📝 PM9 (PQ-42) |
-| Shared PMS (`shared_pms`) | Ngoài ranh giới | Shares rooms and bookings across squads | `[External System: Cross-squad partner]` | Kafka, SASL | BE-U09, PP-PMS-S02, ARCH-D02 | ✅ Forum D02 §1b (PP publish phòng lên PMS) · 🤝 giao thức PQ-42 |
+| Shared PMS (`shared_pms`) | Ngoài ranh giới | Shares rooms and bookings across squads | `[External System: Cross-squad partner]` | Kafka, SASL_SSL | BE-U09, PP-PMS-S02, ARCH-D02 | ✅ Forum D02 §1b (PP publish phòng lên PMS) · 🤝 giao thức PQ-42 |
 
 **Bốn việc của PMS Scheduler.** Scheduler chỉ kích hoạt, logic nằm ở Service:
 
@@ -91,7 +91,7 @@ Cột "Trạng thái" cho biết căn cứ của trách nhiệm: ✅ là đã ch
 
 | Quan hệ (`id`) | Từ → Tới | Nhãn | Kênh | Requirement |
 |---|---|---|---|---|
-| `gateway_filter` | API Gateway → Security Filter | Routes /pms requests | HTTP | BE-U05, PP-PMS-S01 |
+| `gateway_filter` | API Gateway → Security Filter | Routes /pms requests | HTTPS | BE-U05, PP-PMS-S01 |
 | `filter_controller` | Security Filter → PMS Subscription Controller | Delegates verified provider calls | in-process | PP-LOGIN-M01, BE-S03 |
 | `controller_subscription` | PMS Subscription Controller → Subscription Service | Calls plan purchase and capture | in-process | PP-PMS-S01 |
 | `controller_publication` | PMS Subscription Controller → Publication Service | Reads shared rooms and ratings | in-process | PP-PMS-S02 |
@@ -127,8 +127,8 @@ Cột "Trạng thái" cho biết căn cứ của trách nhiệm: ✅ là đã ch
 | `kafka_partner_events` | Kafka Broker ⇢ Partner Event Listener | Delivers pms.listing.* results, pms.rating.snapshot | Kafka | BE-U09, INT-U02 |
 | `kafka_partner_requests` | Kafka Broker ⇢ Partner Request Listener | Delivers pms.reservation.* requests | Kafka | INT-U01, BE-U09 |
 | `kafka_replies` | Kafka Broker ⇢ Booking Reply Listener | Delivers pp.pms.*.response, pp.booking.status-changed | Kafka | INT-U02 |
-| `pms_kafka` | Shared PMS ⇢ Kafka Broker | Exchanges pms.listing.*, pms.reservation.*, pms.rating.snapshot | Kafka, SASL | BE-U09, PP-PMS-S02, ARCH-D02 |
-| `boundary_discovery` | PMS Integration Service → Discovery Service x 2 | Registers / sends heartbeat | HTTP | BE-U06 |
+| `pms_kafka` | Shared PMS ⇢ Kafka Broker | Exchanges pms.listing.*, pms.reservation.*, pms.rating.snapshot | Kafka, SASL_SSL | BE-U09, PP-PMS-S02, ARCH-D02 |
+| `boundary_discovery` | PMS Integration Service → Discovery Service x 2 | Registers / sends heartbeat | HTTPS | BE-U06 |
 
 **Ai gửi lên Kafka.** Partner Booking Relay Service là component duy nhất **gửi thẳng**: request `pp.pms.*.request` sau khi ghi request chờ vào DB (D06 §4.2), và reply `pms.reservation.*` sau khi commit kết quả (D06 §4.6). Cách này giống D10, nơi Booking Request Listener tự gửi phản hồi (`listener_responses`). Subscription Service và Publication Service không gửi thẳng: chúng ghi `outbox_message` trong cùng giao dịch qua PMS Integration Repository, rồi Outbox Relay phát `pms.listing.*` và `pms.reservation.outcome` (SM-18). Đây là đề xuất theo D06, chờ PQ-52.
 
@@ -494,7 +494,7 @@ Mã element ngoài ranh giới thống nhất với D08. Mỗi element và quan 
    "from": "api_gateway",
    "to": "security_filter",
    "label": "Routes /pms requests",
-   "tech": "HTTP",
+   "tech": "HTTPS",
    "async": false,
    "covers": [
     "BE-U05",
@@ -904,7 +904,7 @@ Mã element ngoài ranh giới thống nhất với D08. Mỗi element và quan 
    "from": "shared_pms",
    "to": "kafka_broker",
    "label": "Exchanges pms.listing.*, pms.reservation.*, pms.rating.snapshot",
-   "tech": "Kafka, SASL",
+   "tech": "Kafka, SASL_SSL",
    "async": true,
    "covers": [
     "BE-U09",
@@ -917,7 +917,7 @@ Mã element ngoài ranh giới thống nhất với D08. Mỗi element và quan 
    "from": "pms_integration_service",
    "to": "discovery_service",
    "label": "Registers / sends heartbeat",
-   "tech": "HTTP",
+   "tech": "HTTPS",
    "async": false,
    "covers": [
     "BE-U06"
@@ -943,9 +943,9 @@ PMS Integration Service chạy 1 instance; PLAN-M2-01 đặt nó ở Máy 1, tá
 
 **Circuit breaker.** PayPal Client bọc lời gọi PayPal bằng Resilience4j theo cùng mẫu R13a của Booking. Khi breaker mở, lời gọi bị từ chối ngay và trạng thái không đổi: order nằm ở `CREATED` hoặc `APPROVED` (chỉ lỗi capture thật từ PayPal mới đưa payment sang `FAILED`), provider thấy trạng thái chờ và thử lại sau; job quá 3 giờ dọn order treo. Lời gọi tới Booking và Shared PMS đi qua Kafka nên không có breaker HTTP; thay vào đó là thời gian chờ và gửi lại ở §4.
 
-**Rate limiting.** Đường REST `/pms` đi qua API Gateway, rate limit theo IP và `providerId` (📝 D07 §5, PQ-61). Đường Kafka từ Shared PMS dùng quota byte theo principal của PMS (🤝 PQ-53).
+**Rate limiting.** Đường REST `/pms` đi qua API Gateway, rate limit theo IP và `providerId` (✅ D07 §5, PQ-61). Đường Kafka từ Shared PMS dùng quota byte theo principal của PMS (🤝 PQ-53).
 
-**Replication.** Service có 1 instance và PostgreSQL không có standby (✅ PQ-44). Mất instance thì PMS ngừng nhận quote và create mới từ PP; message nằm lại trên Kafka và được xử lý khi instance lên lại, trong giới hạn thời gian chờ của PMS. Readiness không gồm DB (📝 D07 §7, PQ-61).
+**Replication.** Service có 1 instance và PostgreSQL không có standby (✅ PQ-44). Mất instance thì PMS ngừng nhận quote và create mới từ PP; message nằm lại trên Kafka và được xử lý khi instance lên lại, trong giới hạn thời gian chờ của PMS. Readiness không gồm DB (✅ D07 §7, PQ-61).
 
 ### 4. Observability
 
@@ -964,7 +964,7 @@ Not needed: Provider Portal phục vụ các provider trong cùng một sản ph
 
 ### 6. Security service
 
-Đối tác của ARCH-D02 trong sơ đồ này là **Shared PMS** (D08 `shared_pms`, "Cross-squad partner"), không phải Customer Portal. Danh tính provider do Account Service phát dưới dạng JWE (✅ D07 E2 về nơi giữ token). Gateway kiểm token; Security Filter của PMS Integration **kiểm lại** JWE và role trước khi cho mua gói hay xem phòng chia sẻ (📝 D07 E3, PQ-61). Shared PMS không gọi REST vào PP; nó chỉ nói chuyện qua Kafka bằng principal SASL riêng, với ACL chỉ trên `pms.*` (📝 D06 §8; 🤝 PQ-53). Secret PayPal là biến môi trường, khai báo ở DevOps registry trước GĐ3.
+Đối tác của ARCH-D02 trong sơ đồ này là **Shared PMS** (D08 `shared_pms`, "Cross-squad partner"), không phải Customer Portal. Danh tính provider do Account Service phát dưới dạng JWE (✅ D07 E2 về nơi giữ token). Gateway kiểm token; Security Filter của PMS Integration **kiểm lại** JWE và role trước khi cho mua gói hay xem phòng chia sẻ (✅ D07 E3, PQ-61). Shared PMS không gọi REST vào PP; nó chỉ nói chuyện qua Kafka bằng principal SASL riêng, với ACL chỉ trên `pms.*` (📝 D06 §8; 🤝 PQ-53). Secret PayPal là biến môi trường, khai báo ở DevOps registry trước GĐ3.
 
 ### 7. Instances and scaling
 
@@ -978,7 +978,7 @@ Container PMS Integration Service chạy **1 instance** cố định (D03, D08).
 | L1 | Mọi điểm vào (trừ Security Filter) gọi ít nhất một Service; Security Filter chỉ chuyển cho PMS Subscription Controller; mọi Service dùng Domain Model và gọi Repository; Repository ánh xạ bốn Domain Model và đọc ghi `pms_integration`; không điểm vào nào gọi thẳng Repository hay Domain Model; Domain Model không gọi ra ngoài |
 | Lệch L1 chấp nhận | Outbox Relay là poller chủ động, đọc outbox thẳng qua Repository rồi phát lên Kafka, theo mẫu relay của D05 và D10. PayPal Client chỉ được Subscription Service gọi |
 | Mũi tên bắt buộc | `subscription_publication`, `publication_plan_check`, `relay_plan_check`, `relay_publication_check` có mặt; mỗi chuyển trạng thái SM-14 → SM-17 có component chịu trách nhiệm (§3) |
-| L2 | PMS Integration Service → Discovery Service "Registers / sends heartbeat [HTTP]". Gateway → Discovery "Resolves service instances" là quan hệ giữa hai container, đã có ở D08 |
+| L2 | PMS Integration Service → Discovery Service "Registers / sends heartbeat [HTTPS]". Gateway → Discovery "Resolves service instances" là quan hệ giữa hai container, đã có ở D08 |
 | Multi-instance | `Discovery Service x 2` hai box chồng lệch; boundary và component không vẽ chồng (MI-8) |
 | ARCH-D02 | Component nói chuyện với nhau, với đối tác Shared PMS (Kafka) và với hệ thống ngoài PayPal Sandbox |
 | ARCH-D05 | Mỗi box có tên, `[Kind: Technology]` và trách nhiệm dưới 12 từ. Mũi tên có nhãn động từ ngắn. Công nghệ của từng quan hệ ghi ở §5. |

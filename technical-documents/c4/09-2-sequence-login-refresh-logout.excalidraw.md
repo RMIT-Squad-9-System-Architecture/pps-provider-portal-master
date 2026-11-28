@@ -85,7 +85,7 @@ alt [store readable] ^tfb41094
 
 14. Return 503 unavailable ^t44d37ff
 
-Open proposals: PQ-48, PQ-58, PQ-61 ^tc5e7d13
+Open proposals: PQ-48 ^tc5e7d13
 
 Legend: Solid = synchronous  ·  Dashed = Kafka or reply  ·  alt = conditional branch ^tbd01901
 
@@ -2776,11 +2776,11 @@ Container ^t8af1d22
    "type": "text",
    "x": 30,
    "y": 1301,
-   "width": 269,
+   "width": 161,
    "height": 19,
-   "text": "Open proposals: PQ-48, PQ-58, PQ-61",
-   "originalText": "Open proposals: PQ-48, PQ-58, PQ-61",
-   "rawText": "Open proposals: PQ-48, PQ-58, PQ-61",
+   "text": "Open proposals: PQ-48",
+   "originalText": "Open proposals: PQ-48",
+   "rawText": "Open proposals: PQ-48",
    "fontSize": 15,
    "fontFamily": 2,
    "textAlign": "left",

@@ -38,7 +38,7 @@ created: 2026-11-26
 | D06 Q2 | Ba cặp request/response nội bộ quote, booking-create, booking-cancel | ✅ |
 | PM1 → PM13 ([[design-rationales/integration-design-rationales/02-pms-shared-design-rationale\|PMS rationale]]) | Topic, thời gian chờ, dữ liệu, rating, gói, hết hạn | 🟡 PP chốt đề xuất, chờ CP + Squad 10 (PQ-42) |
 | SM-14 → SM-17 ([[sandbox/handoffs/handoffs-milestone-1/ho-m1-03-d04-data-model-erd-conventions/04-state-machines#SM-14 PMS subscription\|HO-M1-03]]) | Trạng thái gói, thanh toán, publication, booking chuyển tới | 📝 Đề xuất D04 |
-| D05, D06, D07 | Kho dữ liệu, giao thức Kafka, edge | ✅ kho (PQ-44, PQ-119) · 📝 PQ-48, PQ-52, PQ-61 |
+| D05, D06, D07 | Kho dữ liệu, giao thức Kafka, edge | ✅ kho (PQ-44, PQ-119) · 📝 PQ-48, PQ-52 · ✅ edge PQ-61 |
 | D10 §5 | Phía Booking của ba cặp `pp.pms.*` | 🟡 Vào `main` qua PR #88, chờ review |
 
 Quyết định của Tran Nhat Minh ngày 2026-11-26 (spec deep interview, plan consensus v3, [[design-rationales/architecture-design-rationales/12-pms-integration-component-rationale|rationale 12]]):
@@ -56,7 +56,7 @@ Quyết định của Tran Nhat Minh ngày 2026-11-26 (spec deep interview, plan
 
 | Bước | Việc | Nguồn |
 |---|---|---|
-| 1 | Provider bấm mua gói. Security Filter kiểm lại JWE và role; Controller gọi Subscription Service | 📝 D07 E3 (PQ-61) |
+| 1 | Provider bấm mua gói. Security Filter kiểm lại JWE và role; Controller gọi Subscription Service | ✅ D07 E3 (PQ-61) |
 | 2 | Subscription Service kiểm provider chưa có gói `ACTIVE`, tạo `pms_subscription` `PENDING_PAYMENT` với 200.00 USD (SM-14 T1) | ✅ PP-PMS-S01 · 📝 SM-14 |
 | 3 | PayPal Client tạo order PayPal với khóa idempotency; lưu `paypal_order_id` (duy nhất) và payment `CREATED` (SM-15 T1). Frontend chuyển provider sang trang duyệt của PayPal | 📝 SM-15 · redirect vẽ ở D09 |
 | 4 | Provider duyệt; frontend quay về và gọi Controller; payment `APPROVED` (SM-15 T2), rồi PayPal Client capture; payment `CAPTURED` (SM-15 T3) | 📝 SM-15 |
@@ -161,7 +161,7 @@ PM11 là cách hiểu của nhóm, có thể bị đọc chặt hơn từ "only 
 | Shared PMS không trả lời | Publish/withdraw chờ 10 s, backoff 2/4/8 s, rồi `FAILED` và thử lại theo lịch; outcome đã được Kafka ack dù PMS chưa đọc | Publication `FAILED`, outbox đã gửi | 📝 D06 §4.1, §5.6 |
 | PayPal lỗi hoặc breaker mở | Breaker mở: lời gọi bị từ chối ngay, trạng thái không đổi, provider thử lại sau; order treo quá 3 giờ bị dọn. Lỗi capture thật từ PayPal thì payment `FAILED` | Gói `PENDING_PAYMENT`; payment `CREATED`/`APPROVED` (breaker mở) hoặc `FAILED` (capture lỗi) | 📝 mẫu R13a, SM-15 T4, T5 |
 | Booking không phản hồi | Hết 2 s thì trả PMS lỗi retryable nếu còn đường trả; lần PMS gửi lại dùng cùng khóa; job đối soát gửi lại khi cần | Forwarded booking `RECEIVED`, request chờ còn mở | 📝 D06 §4.1, §4.7, PQ-55 |
-| `pms_integration` chết | Không nhận thao tác mới: REST trả lỗi phụ thuộc, listener tạm dừng và không commit offset; readiness không gồm DB nên Gateway không loại instance | Message nằm lại trên Kafka | 📝 D07 §7 (PQ-61), D05 |
+| `pms_integration` chết | Không nhận thao tác mới: REST trả lỗi phụ thuộc, listener tạm dừng và không commit offset; readiness không gồm DB nên Gateway không loại instance | Message nằm lại trên Kafka | ✅ D07 §7 (PQ-61) · D05 |
 | Restart giữa chừng | Request chờ được đọc lại từ DB và gửi lại cùng khóa; create lặp lại bị chặn bởi `pms_booking_id`; event chưa xử lý đọc lại từ offset; event đến sớm nằm trong `parked_event` | Không mất trạng thái đã commit | 📝 D06 §4.2, §5.2 |
 
 ## 9. Độ phủ requirement và thay đổi truy vết
@@ -205,7 +205,7 @@ Phạm vi D11 theo PQ-15 là PMS Integration Service. Với các ID dưới đâ
 | PP-SEARCH-M01 🎁 | Search Service · Elasticsearch và FTS PostgreSQL | D05 §7 thiết kế FTS và đường lùi B1. D14 S4 truy vết hành vi khi Elasticsearch lỗi. | G11 ✅ D02 N6 |
 | PP-DISCOUNT-S01 | Catalogue Service · `DiscountPackage`, `RoomDiscountPolicy` | D03 §3 và D04 Catalogue cho gói giảm giá và chính sách áp dụng theo phòng. | Không phát sinh |
 
-Câu hỏi còn mở: [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/00-index|sổ PQ]] (PQ-41, PQ-42, PQ-48, PQ-52, PQ-53, PQ-55, PQ-61, PQ-64, PQ-65).
+Câu hỏi còn mở: [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/00-index|sổ PQ]] (PQ-41, PQ-42, PQ-48, PQ-52, PQ-53, PQ-55, PQ-64, PQ-65).
 
 ## 🔗 Liên kết kiến thức
 

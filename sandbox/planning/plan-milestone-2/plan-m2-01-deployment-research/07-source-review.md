@@ -19,7 +19,7 @@ updated: 2026-11-28
 |---|---|---|---|---|
 | DR-01 | 🔴 | Chỉ login và booking chạy trên cả hai máy; service còn lại mỗi service một máy (bản chốt 25/11 giữ nguyên) | Contract `02-kafka-topics.md`: mỗi request topic có ≥ 2 instance đọc; D03: **Search x 2** | ✅ Thêm Search vào cả Máy 1 và 2 (Placement §1); chốt 2026-11-28 (PQ-117) |
 | DR-02 | 🟡 | 2 nhóm Redis (thu hồi JWE; cache + định tuyến) | D03 có **4 Redis**; PP-LOGIN-M04 cần Redis riêng cho thu hồi; D04 R11 thêm bộ đếm login sai | 4 Redis trên Máy 6; kho đếm rate limit chờ D07 |
-| DR-03 | 🔴 | "API Gateway, Service Discovery" dùng chung | Contract có `PP_GATEWAY_URL` và `CP_GATEWAY_URL` riêng; D03 có Gateway PP và 2 Eureka | PQ-110 |
+| DR-03 | 🔴 | "API Gateway, Service Discovery" dùng chung | Contract có `PP_GATEWAY_URL` và `CP_GATEWAY_URL` riêng; D03 có Gateway PP và 2 Eureka | PQ-110 ✅ |
 | DR-04 | 🔴 | "Squad đối tác chỉ truy cập máy 5" | BE-U09 bắt PMS liên squad đi qua message broker, trong khi Kafka ở Máy 4 | PQ-114; PP đề xuất PMS nối broker của từng squad ([[design-rationales/integration-design-rationales/02-pms-shared-design-rationale\|Rationale PMS]] PM4, PLAN-M1-02 PQ-32), chờ CP + Squad 10 |
 | DR-05 | 🔴 | Máy 5 ở tài khoản C của squad | DEP-U05 bắt dùng chung với squad đối tác; lúc rà 24/11 chưa squad nào nhận host (`pms-master` điểm 8) | PQ-113; PP đề xuất Squad 9 host (PM1, PLAN-M1-02 PQ-31, 2026-11-25), chờ CP + Squad 10 |
 | DR-06 | 🟡 | Máy 1, 2, 6 "không mở ra internet" | Vẫn cần chiều **ra** cho PayPal, Google, R2, SMTP, pull image | Network §3, PQ-107 |

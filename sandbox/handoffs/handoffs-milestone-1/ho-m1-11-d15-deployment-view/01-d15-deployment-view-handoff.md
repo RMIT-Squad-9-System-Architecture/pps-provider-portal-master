@@ -8,7 +8,7 @@ created: 2026-11-26
 # 🚀 D15 - Bàn giao Deployment View
 
 > [!abstract] Tóm tắt
-> D15 có sơ đồ deploy chính thức, walkthrough, Rationale 11 và biến mới trong DevOps registry, trên nhánh `feature/hai/d15-S1-30` (tách từ `main` ngày 2026-11-26). Tran Dinh Hai chốt V1 → V3 và V5 (backup, locale, tên biến, TLS của PP) theo luật "theo đề xuất của Minh / Bách nếu có, không thì chọn phương án an toàn nhất". V4 (giám sát) theo Rationale 09 GCP Observability của Minh: Cloud Monitoring, Cloud Logging, Ops Agent trên Máy 1, 2, 6 (Tran Dinh Hai chốt 2026-11-28; họp 28/11 bỏ Prometheus, Grafana). V6 → V12 team duyệt 2026-11-28 (PQ-63): theo đề xuất, V6 thêm circuit breaker, V11 chỉ giữ backup ngoài GCP. CP trả lời phần Máy 4, 5 dùng chung ngày 2026-11-28 (K76 → K80, §4). Không đổi phân bổ máy hay phương án A. D15 không sửa tài liệu của người khác; việc cần họ cập nhật ở §7.
+> D15 có sơ đồ deploy chính thức, walkthrough, Rationale 11 và biến mới trong DevOps registry, vào `main` ngày 2026-11-28 qua PR #89 (`ce2f323`). Tran Dinh Hai chốt V1 → V3 và V5 (backup, locale, tên biến, TLS của PP) theo luật "theo đề xuất của Minh / Bách nếu có, không thì chọn phương án an toàn nhất". V4 (giám sát) theo Rationale 09 GCP Observability của Minh: Cloud Monitoring, Cloud Logging, Ops Agent trên Máy 1, 2, 6 (Tran Dinh Hai chốt 2026-11-28; họp 28/11 bỏ Prometheus, Grafana). V6 → V12 team duyệt 2026-11-28 (PQ-63): theo đề xuất, V6 thêm circuit breaker, V11 chỉ giữ backup ngoài GCP. CP trả lời phần Máy 4, 5 dùng chung ngày 2026-11-28 (K76 → K80, §4). Không đổi phân bổ máy hay phương án A. D15 không sửa tài liệu của người khác; việc cần họ cập nhật ở §7.
 
 **Điều hướng:** ⬆ [[sandbox/handoffs/handoffs-milestone-1/ho-m1-11-d15-deployment-view/00-index|HO-M1-11]] · [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d15-deployment-view/01-deployment-view-walkthrough|D15 Walkthrough]]
 
@@ -79,6 +79,8 @@ Lam Dao Duc trả lời ngày 2026-11-28, ghi ở K74 → K80 trong Decisions Lo
 
 D15 không sửa tài liệu của Minh, Bách. Các chỗ dưới đây đang lệch với D15; đề nghị owner cập nhật hoặc phản hồi:
 
+**Phản hồi của Tran Nhat Minh (2026-11-29, PR #92):** đã làm các dòng thuộc Minh: D05 §2, §9 trỏ D15 (V1, V2); Rationale 04, 06 ghi RAM chưa gồm agent; PLAN-M2-01 Network (N3 → N11) và Placement; sổ PQ-110 đóng theo K76, K77 (PQ-50, 63, 117 đã đóng trước); PQ-62 ghi phần công cụ đo đã xong; status-tracking PLAN-M2-01; nhãn kênh D08 đổi theo V5. Rà cắt chuyển theo V11 ở D05 §6.3, D06 §6.5 và message catalog. Dòng AGENTS D08, D10 đã đúng từ trước.
+
 | Tài liệu (owner) | Đề nghị |
 |---|---|
 | D05 §3.1, §9.5 (Minh) | ✅ Không còn đề nghị: D15 bỏ Alloy, chỉ dùng Ops Agent theo Rationale 09; Minh đã ghi đo RAM, CPU của agent ở GĐ2/GĐ3 (PLAN-M2-01 §2.2) |
@@ -91,6 +93,17 @@ D15 không sửa tài liệu của Minh, Bách. Các chỗ dưới đây đang l
 | AGENTS §1 dòng D08, D10 và §6.6 (Minh) | PR #88 đã merge ngày 2026-11-26, các dòng vẫn ghi "chờ mở PR" |
 | Status tracking dòng PLAN-M2-01 (Minh) | Thêm kết quả D15 |
 | C4 02 D08 (Minh) | Nhãn kênh đổi sang HTTPS và `SASL_SSL` theo V5 khi lên v2 (S2-09) |
+
+## 8. Việc kế tiếp của Tran Dinh Hai
+
+Chuyển từ AGENTS §6.3 ngày 2026-11-29 theo §6.0 quy tắc 4. Bảng AGENTS §6.3 là nguồn trạng thái của từng việc; mục này chỉ ghi thứ tự, Hải cập nhật khi đổi.
+
+| Thứ tự | Việc (số ở AGENTS §6.3) | Trạng thái ghi trên `main` |
+|---|---|---|
+| 1 | #6 gửi CP đề xuất PMS · #7 review PR #3 contract | ⚪ |
+| 2 | #11 D18 (S1-31) | ⚪ trên `main`; có nhánh `feature/hai/d18-S1-31` chưa mở PR (2026-11-29) |
+| 3 | #10 review data model | ⚪ |
+| - | #4f rà D07 theo D05 §3.2 | ⚪, người làm chờ xác nhận |
 
 ## 🔗 Liên kết kiến thức
 - [[sandbox/handoffs/handoffs-milestone-1/ho-m1-06-s1-29-edge-frontend-design/00-index|HO-M1-06]]

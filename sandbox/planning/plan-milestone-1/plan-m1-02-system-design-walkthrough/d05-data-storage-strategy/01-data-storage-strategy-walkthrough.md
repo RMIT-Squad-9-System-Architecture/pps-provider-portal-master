@@ -53,7 +53,7 @@ Năm nguyên tắc: (1) PostgreSQL là dữ liệu gốc, Redis, Elasticsearch v
 
 ## 2. Kiểm kê kho dữ liệu
 
-Tên datasource, port là **đề xuất**, khai báo chính thức ở [[technical-documents/devops/00-index|DevOps registry]] trước GĐ3 (PQ-50). Không ghi giá trị credential ở đây.
+Tên datasource, port là **đề xuất**, khai báo chính thức ở [[technical-documents/devops/00-index|DevOps registry]] trước GĐ3 (PQ-50 đã đóng; tên biến kho theo D15 V3). Không ghi giá trị credential ở đây.
 
 ### 2.1. PostgreSQL (15 instance)
 
@@ -75,7 +75,7 @@ Tên datasource, port là **đề xuất**, khai báo chính thức ở [[techni
 | 14 | Event Notification | `event_notification` | Không shard | 5424 |
 | 15 | PMS Integration | `pms_integration` | Không shard | 5425 |
 
-Mỗi instance có `outbox_message`, `processed_message` riêng (§6), một user ứng dụng chỉ có quyền trên DB đó và một user migration (Flyway). Service khác không có credential (BE-U03). Giao thức JDBC. Mọi instance dùng encoding `UTF8` (tên có chữ Thái, §7.1); `lc_ctype` khai báo ở D15 (PQ-50).
+Mỗi instance có `outbox_message`, `processed_message` riêng (§6), một user ứng dụng chỉ có quyền trên DB đó và một user migration (Flyway). Service khác không có credential (BE-U03). Giao thức JDBC. Mọi instance dùng encoding `UTF8` (tên có chữ Thái, §7.1); locale chốt ở D15 V2: `UTF8`, `LC_COLLATE=C`, `LC_CTYPE=en_US.UTF-8` (PQ-50 đã đóng).
 
 ### 2.2. Redis, Elasticsearch, object storage, backup
 
@@ -87,7 +87,7 @@ Mỗi instance có `outbox_message`, `processed_message` riêng (§6), một use
 | Redis **Booking Routing Cache** | Booking | `booking:{id}:shard`, `room:{id}:shard` | RESP · 6384 | 1 user |
 | **Elasticsearch** 1 node 🎁 | Search | Index `pp-rooms-vn`, `pp-rooms-th`; chỉ dữ liệu dẫn xuất | HTTPS · 9200 | 1 user chỉ quyền trên `pp-rooms-*` |
 | R2 `pp-room-images`, `pp-provider-logos` | Catalogue, Account | Ảnh (public-read, D03 R9) | S3 API | Mỗi service một access key |
-| **Nơi backup** (private, ngoài Máy 6) | Vận hành | `pg_dump`, bản sao volume; **không** dùng 2 bucket ảnh vì chúng public-read | S3 API hoặc SSH (PQ-50) | Key riêng, chỉ ghi |
+| **Nơi backup** (private, ngoài Máy 6) | Vận hành | `pg_dump`, bản sao volume; **không** dùng 2 bucket ảnh vì chúng public-read | S3 API (D15 V1: bucket R2 private `pp-db-backups`) | Key riêng cho một bucket; bucket lock chống xóa, ghi đè |
 
 Tổng: 15 PostgreSQL + 4 Redis + 1 Elasticsearch + 2 bucket ảnh + 1 nơi backup.
 
@@ -400,7 +400,7 @@ Consumer ghi vào nhiều shard xem §6.2.
 
 - Năm topic full-state dùng `compact`: `pp.account.provider-changed`, `pp.catalogue.branch-changed`, `pp.catalogue.listing-changed`, `pp.booking.inventory-changed`, `pp.rating.summary-updated`. Snapshot mang phiên bản nguồn, thể hiện xóa/ngừng hiệu lực bằng trạng thái. `pp.booking.status-changed` là sự kiện nghiệp vụ giữ theo thời gian (`delete`).
 - DB đọc mất nhưng nguồn và log còn lành: dừng group bị ảnh hưởng, dựng projection và kho dẫn xuất trống hoặc chứng minh đủ tập key, phát lại từ đầu đến watermark. Dùng `source_version` theo key và inbox mới cho lần dựng. Chạy ở chế độ chỉ cập nhật projection và dữ liệu dẫn xuất. Đối soát key, số lượng, phiên bản và trạng thái disable trước cắt chuyển.
-- DB nguồn rollback hoặc mất Kafka: dừng ghi/relay trong phạm vi ảnh hưởng, fence writer và routing cũ, đối soát nguồn với hiệu ứng bên ngoài và phần dữ liệu ngoài RPO. Phát snapshot nguồn vào generation mới có định danh ngoài miền backup hoặc cô lập topic/group bằng ACL. Dựng staging, gồm Redis/Elasticsearch nếu phụ thuộc, bắt kịp watermark, kiểm key mồ côi và phiên bản rồi mới cắt chuyển, giữ đường quay lại. Phiên bản Account phải tăng xuyên shard. Lịch sử request/outcome và hiệu ứng Booking/PayPal/CP/PMS cần đối soát riêng. D15 chi tiết hóa runbook với PQ-50.
+- DB nguồn rollback hoặc mất Kafka: dừng ghi/relay trong phạm vi ảnh hưởng, fence writer và routing cũ, đối soát nguồn với hiệu ứng bên ngoài và phần dữ liệu ngoài RPO. Phát snapshot nguồn vào generation mới có định danh ngoài miền backup hoặc cô lập topic/group bằng ACL. Dựng staging, gồm Redis/Elasticsearch nếu phụ thuộc, bắt kịp watermark, kiểm key mồ côi và phiên bản rồi mới cắt chuyển, giữ đường quay lại. Phiên bản Account phải tăng xuyên shard. Lịch sử request/outcome và hiệu ứng Booking/PayPal/CP/PMS cần đối soát riêng. **Phạm vi M2:** khi mất Máy 6 thì không chạy các bước này, vì M2 không có quy trình dựng lại Máy 6 (D15 V11, PQ-63, 2026-11-28); đoạn này còn là mô tả thiết kế theo đề xuất PQ-52.
 
 ## 7. Tìm kiếm
 
@@ -649,7 +649,7 @@ Danh sách city (PP-API-01) nằm trong bộ nhớ Catalogue 24 h, không thêm 
 | Redis định tuyến, Search Cache | Mọi thứ, chậm hơn | - |
 | Token Revocation Store | Bộ đếm login có đường dự phòng | Kiểm thu hồi: lỗi thì trả `503` (D07 E1) |
 | Elasticsearch (chết, hoặc chậm quá ngưỡng §7.8) | `ALL`, `ANY` qua B1 | Phần `ANY` vượt giới hạn tải của B1 nhận `SEARCH_UNAVAILABLE` `retryable` |
-| Máy 6 | FE tĩnh, Gateway trả `503` có kiểm soát | **Toàn bộ PP**, kể cả B1. Khôi phục từ volume hoặc backup |
+| Máy 6 | FE tĩnh, Gateway trả `503` có kiểm soát | **Toàn bộ PP**, kể cả B1. Khôi phục từ volume; mất đĩa thì xem D15 V11 (§9.2) |
 | Máy 1 hoặc Máy 2 | Mọi DB; Account, Booking, Search (PQ-117) còn instance ở máy kia | Service 1 instance nằm trên máy đó |
 
 **Login khi `account_global` chết:** route còn trong Redis thì đăng nhập bình thường; miss thì trả **`503` "dịch vụ tạm thời không khả dụng"**, không trả "sai mật khẩu", không cộng bộ đếm khóa và **không dò** hai shard.
@@ -660,10 +660,10 @@ Danh sách city (PP-API-01) nằm trong bộ nhớ Catalogue 24 h, không thêm 
 |---|---|---|---|
 | Container PostgreSQL chết | Healthcheck `pg_isready` | Docker `restart: always`, WAL tự phục hồi | Không (giao dịch đã commit) |
 | Máy 6 khởi động lại | Healthcheck của service | Container tự lên, volume còn nguyên; service có `depends_on` và thử kết nối lại | Không |
-| Hỏng / mất đĩa Máy 6 | VM không lên | Tạo VM mới, restore backup, dựng lại directory từ shard (§5.1, §5.3), giữ các bản ghi để đối soát. Vì DB nguồn có thể rollback, áp dụng đề xuất generation mới ở §6.3 (PQ-52) trước cutover và đối soát Booking/PayPal/CP/PMS | RPO theo lần backup còn dùng được (chu kỳ chốt ở PQ-50) |
+| Hỏng / mất đĩa Máy 6 | VM không lên | M2 **không có quy trình dựng lại Máy 6** (D15 V11, PQ-63, 2026-11-28): Provider Portal dừng, API cần dữ liệu trả `503` kèm `Retry-After`; bản backup ở bucket R2 ngoài GCP được giữ lại | Dữ liệu còn tới bản `pg_dump` đêm gần nhất (D15 V1) |
 | Xóa nhầm dữ liệu | Người dùng báo | Khôi phục `pg_dump` vào DB phụ, chép lại dòng cần | như trên |
 
-Backup: `pg_dump` từng instance lưu **ngoài Máy 6** ở nơi private, cộng snapshot ổ đĩa trước demo. Chưa chốt chu kỳ và nơi lưu (PQ-50). Giữ `login_attempt` 90 ngày vẫn là đề xuất của D04 R11.
+Backup: `pg_dump` từng instance lưu **ngoài Máy 6** ở nơi private, cộng snapshot ổ đĩa trước demo. Chốt ở D15 V1 (PQ-50 đã đóng): bucket R2 private `pp-db-backups`, `pg_dump` mỗi đêm, bucket lock và lifecycle 8 ngày. Giữ `login_attempt` 90 ngày vẫn là đề xuất của D04 R11.
 
 **Giới hạn chờ của CP.** Một request Kafka chờ 10 s mỗi lần, tối đa 4 lần với backoff 2, 4, 8 s: tổng danh nghĩa 54 s khi cả bốn lần đều timeout, xấp xỉ 14 s khi các phản hồi retryable đến ngay. DB phục hồi trước một lần gửi còn lại thì request có cơ hội chạy lại. Chính sách CP khi hết lượt mà kết quả chưa xác định chờ PQ-53.
 
@@ -782,7 +782,7 @@ M1-P03 đòi 2 ưu và 2 hạn chế cho mỗi trong sáu thuộc tính (bảng 
 
 ## 13. Câu hỏi mở
 
-Không ghi câu hỏi ở note này: xem PQ-46 → PQ-50 và PQ-62 (PQ-51 về tên tiếng Thái đã chốt) trong [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/00-index|📋 Pending Questions]].
+Không ghi câu hỏi ở note này: xem PQ-46, PQ-48, PQ-49 và PQ-62 (PQ-50 đóng ở D15, PQ-51 về tên tiếng Thái đã chốt) trong [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/00-index|📋 Pending Questions]].
 
 ## 🔗 Liên kết kiến thức
 - [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d06-messaging-integration/01-messaging-integration-walkthrough|D06]] — giao thức messaging và khôi phục bản sao (PQ-52)

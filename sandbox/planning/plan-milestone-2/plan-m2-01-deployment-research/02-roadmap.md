@@ -9,7 +9,7 @@ updated: 2026-11-28
 # 🗺️ PLAN-M2-01 - Lộ trình tuyến tính GĐ0 → GĐ7
 
 > [!abstract] Tóm tắt
-> Deploy chia thành **8 giai đoạn nối tiếp**, mỗi giai đoạn có điều kiện vào, việc làm và bằng chứng ra. Chỉ làm giai đoạn đầu tiên chưa 🟢; giai đoạn sau không bắt đầu khi giai đoạn trước chưa đủ bằng chứng. Riêng GĐ6 (Kubernetes) được phép bỏ qua theo điều kiện go/no-go. **Hiện tại: GĐ0 (🟡)** - phương án A đã chốt 2026-11-25, còn 4 PQ chặn GĐ1.
+> Deploy chia thành **8 giai đoạn nối tiếp**, mỗi giai đoạn có điều kiện vào, việc làm và bằng chứng ra. Chỉ làm giai đoạn đầu tiên chưa 🟢; giai đoạn sau không bắt đầu khi giai đoạn trước chưa đủ bằng chứng. Riêng GĐ6 (Kubernetes) được phép bỏ qua theo điều kiện go/no-go. **Hiện tại: GĐ0 (🟡)** - phương án A đã chốt 2026-11-25, còn 3 PQ chặn GĐ1.
 
 **Điều hướng:** [[sandbox/planning/plan-milestone-2/plan-m2-01-deployment-research/00-index|🏠 PLAN-M2-01]] · ← Prev [[sandbox/planning/plan-milestone-2/plan-m2-01-deployment-research/01-overview|Overview]] · Next → [[sandbox/planning/plan-milestone-2/plan-m2-01-deployment-research/03-vm-options/00-index|VM Options]]
 
@@ -28,10 +28,10 @@ updated: 2026-11-28
 | Hạng mục | Giá trị |
 |---|---|
 | Giai đoạn đang làm | **GĐ0 - Chốt đầu vào** (🟡 In Progress) |
-| Đã xong trong GĐ0 | Phương án A chốt 2026-11-25 (PQ-104 đóng); PQ-101 đóng vì chỉ liên quan phương án B; nơi đặt DB chốt 2026-11-25 (PQ-119 (d): mọi DB ở Máy 6) |
-| Việc tiếp theo | 1) Chốt 3 chủ tài khoản đủ điều kiện Free Trial (PQ-105, PQ-111) · 2) CP xác nhận phương án A và cách dùng chung Máy 4 (PQ-110, PQ-111) · 3) Chốt domain (PQ-106) · 4) Chốt bên host Máy 5 (PQ-113, PQ-114) |
-| Đang chặn | Bốn PQ chặn GĐ1: chủ tài khoản B, C (PQ-105), domain (PQ-106), Gateway/Discovery trên Máy 4 (PQ-110), CP đồng ý + chủ tài khoản A (PQ-111) |
-| Cập nhật | 2026-11-25 |
+| Đã xong trong GĐ0 | Phương án A chốt 2026-11-25 (PQ-104 đóng); PQ-101 đóng vì chỉ liên quan phương án B; nơi đặt DB chốt 2026-11-25 (PQ-119 (d): mọi DB ở Máy 6); PQ-117 chốt 2026-11-28; cách dùng chung Máy 4 chốt 2026-11-28 (PQ-110 đóng, CP K76, K77) |
+| Việc tiếp theo | 1) Chốt 3 chủ tài khoản đủ điều kiện Free Trial (PQ-105, PQ-111) · 2) CP xác nhận phương án A (PQ-111) · 3) Chốt domain (PQ-106) · 4) Chốt bên host Máy 5 (PQ-113, PQ-114) |
+| Đang chặn | Ba PQ chặn GĐ1: chủ tài khoản B, C (PQ-105), domain (PQ-106), CP đồng ý + chủ tài khoản A (PQ-111) |
+| Cập nhật | 2026-11-29 |
 
 ## 2. Bảng giai đoạn
 
@@ -78,11 +78,11 @@ Chạy song song M1 nên chỉ đọc, hỏi và quyết; không tạo tài nguy
 - [x] Hải và Minh chốt nơi đặt DB (PQ-119, DR-24): 15 PostgreSQL ở Máy 6, rationale 04 và 05 sửa cùng đợt (2026-11-25, Hải xác nhận qua Minh)
 - [ ] Ba chủ tài khoản là ba người khác nhau, đủ điều kiện Free Trial: chưa từng trả tiền Google Cloud / Maps / Firebase, chưa từng đăng ký trial (PQ-105, PQ-111, DR-23)
 - [ ] Chốt domain (PQ-106)
-- [ ] CP xác nhận phương án A, dải IP, Gateway/Discovery chung hay riêng (PQ-110 → PQ-112)
+- [ ] CP xác nhận phương án A, dải IP, số service của CP (PQ-111, PQ-112); Gateway/Discovery đã chốt (PQ-110, 2026-11-29)
 - [ ] Chốt bên host Máy 5 và đường Kafka cho PMS (PQ-113 → PQ-115); chưa chốt được thì dùng giả định ở note câu hỏi và ghi lại
 - [ ] Xử lý các điểm DR mức 🔴 trong [[sandbox/planning/plan-milestone-2/plan-m2-01-deployment-research/07-source-review|Source Review]]
 
-**Ra:** PQ-104 (✅), PQ-105, PQ-106, PQ-110, PQ-111 đã đóng.
+**Ra:** PQ-104 (✅), PQ-105, PQ-106, PQ-110 (✅), PQ-111 đã đóng.
 
 ### GĐ1 - Tài khoản, quota, domain
 
@@ -170,6 +170,7 @@ Chạy song song M1 nên chỉ đọc, hỏi và quyết; không tạo tài nguy
 | 2026-11-25 | GĐ0 | Pull `main` (f5382c1): PQ-22, PQ-27 chốt đặt DB ở Máy 1, 2 lệch với Máy 6 của phương án A → thêm DR-24, PQ-119; PQ-31, PQ-32 có đề xuất của PP → cập nhật PQ-113, PQ-114; rationale hosting đổi số 04 → 05 | `main` f5382c1 |
 | 2026-11-25 | GĐ0 | D05 sửa PS1, PS2: 15 PostgreSQL, không standby; **PQ-119 chốt (d)**, DR-24 xử lý; thêm Elasticsearch vào Máy 6, luồng N6 thêm 9200. Chưa tạo tài nguyên cloud nào | Tran Nhat Minh đề xuất, Tran Dinh Hai xác nhận 2026-11-25 (Minh báo lại) |
 | 2026-11-28 | GĐ0 | **PQ-117 chốt**: Search chạy trên cả Máy 1 và 2; DR-01 đã xử lý. Chưa tạo tài nguyên cloud nào | Tran Nhat Minh đồng ý 2026-11-27, team PP chốt V6 của D15 ngày 2026-11-28 |
+| 2026-11-29 | GĐ0 | **PQ-110 đóng**: Gateway riêng, Eureka chung 2 peer, Edge Proxy chia theo hostname; ma trận mạng N3 → N11 cập nhật theo D15. Chưa tạo tài nguyên cloud nào | CP K76, K77 (2026-11-28), HO-M1-11 §4; D15 vào `main` (PR #89) |
 
 ## 🔗 Liên kết kiến thức
 - [[sandbox/planning/plan-milestone-2/plan-m2-01-deployment-research/01-overview|Overview]]

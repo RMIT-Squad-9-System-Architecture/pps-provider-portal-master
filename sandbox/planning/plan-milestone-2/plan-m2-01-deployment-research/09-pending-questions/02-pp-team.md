@@ -21,7 +21,7 @@ updated: 2026-11-28
 | PQ-108 | Registry image và CI/CD: GHCR private + GitHub Actions? | Có; VM dùng token chỉ đọc | GĐ4 |
 | PQ-109 | Kubernetes: đồng ý điều kiện go/no-go ở note 06 không? | Đồng ý, quyết cuối GĐ5 (nguyên tắc "Compose ổn trước, không kịp thì bỏ" đã chốt 2026-11-25) | GĐ6 |
 | PQ-116 | Khi A không khả thi (không đủ 3 người đủ điều kiện) hoặc một tài khoản bị khóa sát demo thì lùi về đâu? C chỉ dư 4 vCPU, không chứa nổi 8 vCPU của A hay B (DR-20) | Người thứ tư đủ điều kiện sẵn sàng đăng ký tài khoản thay thế khi cần; cứu hộ cuối là chạy Compose trên laptop nối Tailscale. Không mở lại B | GĐ5 (T10) |
-| PQ-118 | FE gọi Gateway: (a) trình duyệt gọi thẳng HTTPS public hay (b) nginx Máy 3 proxy qua peering? (DR-21) | (a); chốt cùng D07 và cách chia 443 của PQ-110. **D07 dùng (a)** theo quyết định E2 2026-11-25 ([[design-rationales/architecture-design-rationales/07-edge-security-resilience-rationale\|Rationale 07]]); còn chờ cách chia 443 (PQ-110) | GĐ3 |
+| PQ-118 | FE gọi Gateway: (a) trình duyệt gọi thẳng HTTPS public hay (b) nginx Máy 3 proxy qua peering? (DR-21) | (a); chốt cùng D07 và cách chia 443 của PQ-110. **D07 dùng (a)** theo quyết định E2 2026-11-25 ([[design-rationales/architecture-design-rationales/07-edge-security-resilience-rationale\|Rationale 07]]); cách chia 443 đã chốt (PQ-110 đóng, CP K76, K77) | GĐ3 |
 
 ## 🔗 Liên kết kiến thức
 - [[sandbox/planning/plan-milestone-2/plan-m2-01-deployment-research/03-vm-options/03-comparison-and-cost|Comparison & Cost]]

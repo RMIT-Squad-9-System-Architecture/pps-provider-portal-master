@@ -74,7 +74,7 @@ Chi tiết thiết kế: [[sandbox/planning/plan-milestone-1/plan-m1-02-system-d
 
 ### 3.1. Dựng lại bản sao theo D06
 
-Khi DB đọc mất và nguồn/log lành, replay từ đầu đến watermark trên projection trống hoặc đã chứng minh đủ tập key, với inbox phù hợp và kiểm phiên bản. Khi nguồn rollback hoặc mất Kafka, đề xuất fence writer/routing cũ, đối soát dữ liệu ngoài RPO, phát snapshot nguồn vào topic generation mới, dựng staging và kiểm key, phiên bản cùng watermark trước cutover. Dùng trạng thái đối tượng để biểu diễn xóa. Luồng trạng thái booking PMS là sự kiện giữ theo thời gian. Hiệu ứng bên ngoài và lịch sử request/outcome được đối soát riêng. PQ-52 giữ phần giao thức này ở trạng thái đề xuất. RPO và runbook triển khai thuộc PQ-50/D15.
+Khi DB đọc mất và nguồn/log lành, replay từ đầu đến watermark trên projection trống hoặc đã chứng minh đủ tập key, với inbox phù hợp và kiểm phiên bản. Khi nguồn rollback hoặc mất Kafka, đề xuất fence writer/routing cũ, đối soát dữ liệu ngoài RPO, phát snapshot nguồn vào topic generation mới, dựng staging và kiểm key, phiên bản cùng watermark trước cutover. Phạm vi M2: khi mất Máy 6 thì không dựng lại (D15 V11, PQ-63, 2026-11-28). Dùng trạng thái đối tượng để biểu diễn xóa. Luồng trạng thái booking PMS là sự kiện giữ theo thời gian. Hiệu ứng bên ngoài và lịch sử request/outcome được đối soát riêng. PQ-52 giữ phần giao thức này ở trạng thái đề xuất. RPO và runbook triển khai thuộc PQ-50/D15.
 
 ### 3.2. G12 - Ngưỡng chuyển ES → B1 và ngân sách CPU (đề xuất 2026-11-26, PQ-62)
 
@@ -125,7 +125,7 @@ Nguồn: Tran Nhat Minh yêu cầu (trao đổi trực tiếp, 2026-11-25) tính
 | Máy 6 là điểm lỗi đơn của toàn PP | Volume + backup ngoài máy + snapshot; nói thẳng khi vấn đáp; PQ-50 chốt chu kỳ backup |
 | `global` của một service chết thì hai nước không tạo mới được | Redis che phần đọc; instance nhỏ, khởi động nhanh |
 | `vn`, `th` chung VM nên **mất luận điểm "tách máy thật"** của PS1 bản đầu | Chuyển shard chỉ đổi connection string; ghi đúng sự thật ở D17 |
-| 20 container trên 2 vCPU (hai luồng của một core) | Ước tính ~6.6 / 8 GB; CPU 0.35 vCPU ở demo, 1.0 ở trần contract, **mức cao vượt máy** (D05 §3.2). **Phải đo ở GĐ2**; giới hạn RAM / CPU, pool nhỏ, bulkhead Search. Máy 6 không nâng tại chỗ được vì tài khoản B hết 8 vCPU |
+| 20 container trên 2 vCPU (hai luồng của một core) | Ước tính ~6.6 / 8 GB, chưa gồm Ops Agent; CPU 0.35 vCPU ở demo, 1.0 ở trần contract, **mức cao vượt máy** (D05 §3.2). **Phải đo ở GĐ2**; giới hạn RAM / CPU, pool nhỏ, bulkhead Search. Máy 6 không nâng tại chỗ được vì tài khoản B hết 8 vCPU |
 | ES cùng Máy 6 nên gần như không giảm tổng CPU (13 so với 14 ms ở mức cơ sở) | Nói thẳng khi vấn đáp; ES chuyển sang máy khác chỉ đổi cấu hình. Đo thấy B1 nhanh bằng ES thì báo người dùng xem lại Q7 |
 | Ngưỡng ES → B1 đặt trước khi có số đo | Mọi ngưỡng là cấu hình, hiệu chỉnh ở GĐ2 (D05 §7.8) |
 | Giao thức nhiều bước dễ sai | Từng điểm lỗi ghi ở D05 §5; test crash giữa các bước ở M2 |

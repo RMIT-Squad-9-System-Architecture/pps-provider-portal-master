@@ -66,7 +66,7 @@
 <rect id="m12_label_paper" x="902.5" y="979" width="193" height="24" rx="0" fill="#ffffff" stroke="none" stroke-width="1"/>
 <text id="t5db8093" xml:space="preserve" font-family="Helvetica, Arial, sans-serif" font-size="17" fill="#1a1a1a" text-anchor="middle"><tspan x="999" y="997">12. Return stored result</tspan></text>
 <polyline id="footer_rule" points="30,1067 1480,1067" fill="none" stroke="#d3dde7" stroke-width="1"/>
-<text id="tc5e7d13" xml:space="preserve" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#40556c" text-anchor="start"><tspan x="30" y="1094">Open proposals: PQ-48, PQ-52, PQ-53, PQ-55, PQ-58, PQ-61</tspan></text>
+<text id="tc5e7d13" xml:space="preserve" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#40556c" text-anchor="start"><tspan x="30" y="1094">Open proposals: PQ-48, PQ-52, PQ-53, PQ-55</tspan></text>
 <text id="tbd01901" xml:space="preserve" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#40556c" text-anchor="end"><tspan x="1480" y="1124">Legend: Solid = synchronous  ·  Dashed = Kafka or reply  ·  alt = conditional branch</tspan></text>
 <text id="t3a00f42" xml:space="preserve" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#40556c" text-anchor="end"><tspan x="1480" y="1151">External System</tspan></text>
 <rect id="legend_system_swatch" x="1342" y="1138" width="17" height="13" rx="3" fill="#999999" stroke="#6B6B6B" stroke-width="1"/>

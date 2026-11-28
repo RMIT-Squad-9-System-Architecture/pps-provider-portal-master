@@ -48,7 +48,7 @@ Lượt rà Obsidian cập nhật AC-26(h) và quy ước xuống dòng của k�
 | N5 | S4 bắt đầu từ CP qua `rs.search.providers.request` theo D06 §2 dòng 33 và PP-API-02. Consumer group ở D06 §3 dòng 77. |
 | N6 | Theo D10 §3, lễ tân duyệt trước ngày check-in thì escrow giữ `HELD`. Booking Scheduler kích hoạt release đầu ngày check-in theo giờ branch. Nếu duyệt từ ngày check-in, Reservation Service kích hoạt release ngay. S1 dùng self-message để thể hiện lần kích hoạt này trong ngân sách 14 message, nên Escrow Service và PayPal tạo một nhóm riêng trên sơ đồ (ngoại lệ U6). Bảng S1 ghi các component kích hoạt, Shard Booking Repository và PayPal Client. |
 | N7 | S5 dùng `pp.pms.booking-create.request` cho chặng nội bộ PMS Integration → Booking theo D10 §5 và catalog Kafka. Tên rút gọn `pp.pms.create.request` trong spec AC-09 là lỗi tên topic. Chặng partner `pms.reservation.create.request` vẫn là PP đề xuất theo PQ-42. |
-| N8 | Lifeline `provider_web_app` ánh xạ Page → gói → HttpUtil theo D09 §7, §9. Cách tổ chức frontend vẫn chờ PQ-58. |
+| N8 | Lifeline `provider_web_app` ánh xạ Page → gói → HttpUtil theo D09 §7, §9. Cách tổ chức frontend đã duyệt (PQ-58, 2026-11-28). |
 | N9 | Mọi participant có `external: false` trong JSON theo quy tắc Sequence. Head của Customer Portal, Shared PMS và PayPal vẫn ghi loại `External System` để đọc đúng vai trò ở C4. |
 | N10 | Mỗi luồng D05 đã nêu và mỗi ID gắn D14 trong traceability có địa chỉ S1–S6 hoặc walkthrough §7. Liên kết được ghi lại trong index D14 và ma trận D01. |
 
@@ -60,7 +60,7 @@ Lượt rà Obsidian cập nhật AC-26(h) và quy ước xuống dòng của k�
 | Extensibility | Có thể cập nhật từng sơ đồ khi một PQ chốt. Có thể bổ sung luồng ứng viên dưới dạng bảng mà không mở rộng sơ đồ đang dùng. | Luồng nhiều nhánh phải đưa nhánh phụ ra walkthrough. Thay đổi topology phải sửa thiết kế nguồn trước khi đưa vào D14. |
 | Resilience | S3 làm rõ hai cơ chế tiếp quản. S4 phân biệt breaker theo instance và cờ `SLOW` trên hai shard. | Một broker vẫn là điểm lỗi đơn. Mất Máy 6 làm cả ES lẫn B1 không phục vụ được. |
 | Scalability | Các lifeline instance giải thích cách Booking và Account tận dụng hai instance. Đường Kafka dùng cùng nhóm consumer để chuyển partition khi một consumer mất heartbeat. | Số liệu rebalance và khả năng chịu tải cần đo ở D15/GĐ2. Bố trí Máy 6 khiến ES và PostgreSQL cạnh tranh tài nguyên. |
-| Security | S2 cho thấy chủ đích fail-closed khi kho thu hồi lỗi. Vai trò access token trong bộ nhớ và refresh cookie HttpOnly được thể hiện riêng. | Chi tiết thu hồi family và xử lý logout pending vẫn chờ PQ-61. Quyền Kafka theo partner còn chờ PQ-53. |
+| Security | S2 cho thấy chủ đích fail-closed khi kho thu hồi lỗi. Vai trò access token trong bộ nhớ và refresh cookie HttpOnly được thể hiện riêng. | Chi tiết thu hồi family và xử lý logout pending đã duyệt (PQ-61, 2026-11-28). Quyền Kafka theo partner còn chờ PQ-53. |
 | Performance | S4 cho thấy cache theo trang trước khi query ES. Đường lùi B1 cho phép tiếp tục tìm kiếm khi ES lỗi hoặc chậm. | B1 vẫn dùng tài nguyên Máy 6 và cần giới hạn tải. Ngưỡng breaker, `SLOW` và điều kiện phục hồi chưa có số đo và chờ PQ-62. |
 
 ## 6. Trạng thái phê duyệt

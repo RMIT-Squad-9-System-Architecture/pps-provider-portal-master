@@ -77,7 +77,7 @@ updated: 2026-11-28
 | 7 | Docker Compose trước; k3s chỉ khi Compose ổn, không kịp thì bỏ | ✅ Đã chốt | Tài liệu nguồn, 25/11/2026; điều kiện go/no-go chi tiết: PQ-109 |
 | 8 | Login (Account) và Booking chạy trên cả Máy 1 và 2 | ✅ Đã chốt | Tài liệu nguồn, 25/11/2026 |
 | 9 | Search cũng chạy trên cả Máy 1 và 2 | ✅ Đã chốt | Team PP 2026-11-28, V6 của D15 (DR-01, PQ-117) |
-| 10 | Chủ tài khoản, domain, CP xác nhận, Gateway/Discovery trên Máy 4 | ❓ Chưa có | PQ-105 (B, C), PQ-111 (A + CP), PQ-106, PQ-110 |
+| 10 | Chủ tài khoản, domain, CP xác nhận, Gateway/Discovery trên Máy 4 | ❓ Chưa có | PQ-105 (B, C), PQ-111 (A + CP), PQ-106; Máy 4 chốt (PQ-110 ✅) |
 | 11 | Bên host Máy 5, Kafka liên squad, cách lùi khi mất tài khoản | ❓ Chưa có | PQ-113, PQ-114, PQ-116 |
 
 Tài liệu nguồn không ghi tên người duyệt; plan ghi nhận quyết định theo yêu cầu người dùng 2026-11-25. Phần CP đồng ý vẫn chờ PQ-111.

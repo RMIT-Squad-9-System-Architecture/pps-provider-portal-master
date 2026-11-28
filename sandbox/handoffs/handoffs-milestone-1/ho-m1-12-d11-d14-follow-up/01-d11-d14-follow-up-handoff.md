@@ -27,10 +27,11 @@ Cập nhật 2026-11-29. Team Meeting 2026-11-28 ([issue #98](https://github.com
 |---|---|---|
 | PQ-63 trùng với PR #89 | Câu `pms.rating.snapshot` của D11 đổi thành PQ-65, mã kế tiếp PQ-66; PQ-64 giữ nguyên. Không sửa nhánh của PR #89 | ✅ |
 | Sơ đồ C4 `08` trùng với D15 | Sequence của D14 đổi sang `09`, `09-1` → `09-6`. Không dùng `07` vì đã dành cho S2-08 | ✅ |
-| Merge PR #89 trước rồi bỏ nhãn đề xuất, xuất lại SVG | Theo §4 bước B2 → B4 | 🟡 PR #89 đã merge, còn B4 |
+| Merge PR #89 trước rồi bỏ nhãn đề xuất, xuất lại SVG | Theo §4 bước B2 → B4 | ✅ 2026-11-29 |
 | AGENTS chứa danh sách việc cá nhân | Chuyển hai bảng sang handoff này; AGENTS giữ quy tắc kiểm mã | ✅ |
 | Rủi ro: S5, S6 dựa trên contract PMS chưa chốt (PQ-42, PQ-55) | Gợi ý của Bách: nếu cần thì bàn giao cho CP (Lam) kiểm. Gắn với AGENTS §6.3 #6 | ⚪ Chưa quyết |
-| Rủi ro: S3, S4 rà lại sau khi PR #89 vào `main` | PR #89 đóng PQ-61; ngưỡng ở PQ-62 vẫn mở | ⚪ Làm cùng B4 |
+| Rủi ro: S3, S4 rà lại sau khi PR #89 vào `main` | PR #89 đóng PQ-61; ngưỡng ở PQ-62 vẫn mở | ✅ Nhãn đã rà ở B4; PQ-62 vẫn mở |
+| Phát hiện ngày 2026-11-29: nhánh `feature/hai/d18-S1-31` (chưa mở PR) cũng dùng mã `HO-M1-12`, commit `6b19d10` lên `origin` trước handoff này | Theo AGENTS §6.0 quy tắc 1, một bên phải đổi sang mã kế tiếp (`HO-M1-13`). Chốt với Hải trước khi merge nhánh thứ hai | ⚪ Chưa chốt |
 
 ## 3. Việc có hạn, không phải chờ PR #89
 
@@ -40,6 +41,7 @@ Cập nhật 2026-11-29. Team Meeting 2026-11-28 ([issue #98](https://github.com
 | A2 | D16: kiểm cần gì từ CP và squad của Vinh (biên bản 28/11, việc #3). [#33](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/33) ghi owner Bách, hạn 01/12 | AGENTS §6.3 #15 | Danh sách đầu vào còn thiếu ghi vào index D16 hoặc sổ PQ | ⚪ Hạn 29/11 00:00 |
 | A3 | S1-22 traceability (AGENTS §6.3 #14) | Ma trận D01 cập nhật theo PR (PQ-30) | Ma trận khớp D11, D14, D17 | ⚪ Hạn gốc 28/11, họp 28/11 không nhắc |
 | A4 | S1-34 ([#96](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/96)): nhánh mới từ `main`, viết hướng dẫn tích hợp Prometheus + Grafana. Trên `main` hai tên này chỉ còn ở Rationale 09 (lựa chọn đã loại) | - | DoD của #96: hướng dẫn xong, Bách review, vào `main` | ⚪ Chưa có hạn |
+| A5 | Review data model (AGENTS §6.3 #10) | D04, D05 | Có bằng chứng review của Bách, Minh, Hải | ⚪ Hạn gốc 27/11 |
 
 ## 4. Đưa PR #92 vào `main`
 
@@ -48,8 +50,8 @@ Cập nhật 2026-11-29. Team Meeting 2026-11-28 ([issue #98](https://github.com
 | B1 | Đổi mã trùng (PQ-65, sơ đồ 09) và báo Hải: D11 đã nhường PQ-63, D14 đã nhường số 08 | - | Đã push, Hải biết | 🟡 Đã sửa và push; còn báo Hải |
 | B2 | PR #89 vào `main` | Bách review | PR đã merge | ✅ 2026-11-28 |
 | B3 | Lấy `origin/main` vào `feature/minh/d11-d14` và giải conflict (AGENTS, sổ PQ, status-tracking, index). Dùng merge theo AGENTS §6.4, §6.6; nhánh đã rebase và squash ngày 28/11, muốn viết lại lịch sử nữa phải hỏi người dùng | B2 | PR #92 mergeable; kiểm wikilink và sổ PQ đạt | ✅ 2026-11-29 (merge, không rebase) |
-| B4 | Bỏ nhãn đề xuất D07, D09, D12/D13 (PQ-61, PQ-58, PQ-59) trong D08, D10, D11, D14, D17, HO-M1-07/09/10, C4 02, 04, 05, 09; xuất lại SVG. E11 bỏ nhãn theo K75 (CP đồng ý quota 2026-11-28); phần semantics của PQ-53 giữ nhãn. PQ-57 cũng đã chốt (K74) | B3 | Design của Minh không còn nhãn chờ ba mã này | ⚪ |
-| B5 | Phần còn lại của HO-M1-11 §7 (bản mới nhất, sau B3) và rà mô tả cắt chuyển ở D05 §6.3, D06, message catalog theo V11 của D15 | B3 | Mỗi dòng §7 đã làm hoặc đã phản hồi owner | ⚪ |
+| B4 | Bỏ nhãn đề xuất D07, D09, D12/D13 (PQ-61, PQ-58, PQ-59) trong D08, D10, D11, D14, D17, HO-M1-07/09/10, C4 02, 04, 05, 09; xuất lại SVG. E11 bỏ nhãn theo K75 (CP đồng ý quota 2026-11-28); phần semantics của PQ-53 giữ nhãn. PQ-57 cũng đã chốt (K74) | B3 | Design của Minh không còn nhãn chờ ba mã này | ✅ 2026-11-29; D17 mới có index; sơ đồ 04, 05 không có nhãn cần đổi |
+| B5 | Phần còn lại của HO-M1-11 §7 (bản mới nhất, sau B3) và rà mô tả cắt chuyển ở D05 §6.3, D06, message catalog theo V11 của D15 | B3 | Mỗi dòng §7 đã làm hoặc đã phản hồi owner | ✅ 2026-11-29, phản hồi ghi ở HO-M1-11 §7 |
 | B6 | Cập nhật mô tả PR #92 (mã PQ mới, sơ đồ 09, đợt 28/11), lấy review rồi merge, đóng [#76](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/76) | B4, B5; Bách review | PR đã merge, status-tracking và AGENTS §1 cập nhật | ⚪ |
 
 ## 🔗 Liên kết kiến thức

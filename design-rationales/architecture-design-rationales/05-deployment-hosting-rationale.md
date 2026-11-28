@@ -62,7 +62,7 @@ So sánh đầy đủ: [[sandbox/planning/plan-milestone-2/plan-m2-01-deployment
 | Trạng thái | **Đã duyệt phần hosting** 2026-11-25 (H1, H2, H4, H7; H3 phần Account + Booking; H6 phần nguyên tắc). Phần Search của H3 chốt 2026-11-28 (PQ-117) |
 | Nguồn duyệt | Dòng "Quyết định: chọn phương án A (thuần GCP, 3 tài khoản), chốt ngày 25/11/2026" của tài liệu nguồn; người dùng yêu cầu cập nhật plan 2026-11-25. Tài liệu không ghi tên người duyệt; CP xác nhận: PQ-111 |
 | Phạm vi | Chốt phương án **không** cho phép tự tạo tài nguyên cloud (AGENTS §3f.5) |
-| Việc còn mở | [[sandbox/planning/plan-milestone-2/plan-m2-01-deployment-research/09-pending-questions/00-index\|15 PQ]]; chặn GĐ1: PQ-105, PQ-106, PQ-110, PQ-111 |
+| Việc còn mở | [[sandbox/planning/plan-milestone-2/plan-m2-01-deployment-research/09-pending-questions/00-index\|14 PQ]]; chặn GĐ1: PQ-105, PQ-106, PQ-111 (PQ-110 đóng 2026-11-29) |
 | Lịch sử | 2026-11-24 đề xuất A chính, B dự phòng → 2026-11-25 chốt A, bỏ B → 2026-11-28 chốt Search trên cả Máy 1 và 2 |
 
 ## 🔗 Liên kết kiến thức

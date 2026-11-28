@@ -103,7 +103,7 @@ alt [reply in time] ^tfb41094
 
 14. Release escrow payment ^t44d37ff
 
-Open proposals: PQ-48, PQ-52, PQ-58, PQ-59, PQ-61 ^tc5e7d13
+Open proposals: PQ-48, PQ-52 ^tc5e7d13
 
 Legend: Solid = synchronous  ·  Dashed = Kafka or reply  ·  alt = conditional branch ^tbd01901
 
@@ -3314,11 +3314,11 @@ External System ^t3a00f42
    "type": "text",
    "x": 30,
    "y": 1261,
-   "width": 376,
+   "width": 215,
    "height": 19,
-   "text": "Open proposals: PQ-48, PQ-52, PQ-58, PQ-59, PQ-61",
-   "originalText": "Open proposals: PQ-48, PQ-52, PQ-58, PQ-59, PQ-61",
-   "rawText": "Open proposals: PQ-48, PQ-52, PQ-58, PQ-59, PQ-61",
+   "text": "Open proposals: PQ-48, PQ-52",
+   "originalText": "Open proposals: PQ-48, PQ-52",
+   "rawText": "Open proposals: PQ-48, PQ-52",
    "fontSize": 15,
    "fontFamily": 2,
    "textAlign": "left",
