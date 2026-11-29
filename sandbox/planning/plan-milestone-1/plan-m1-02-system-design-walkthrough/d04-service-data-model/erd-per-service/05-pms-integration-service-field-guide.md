@@ -88,7 +88,7 @@ flowchart TB
 | Hạng mục | Nội dung |
 |---|---|
 | Vị trí | single database |
-| Mục đích | Gói PMS **200 USD/năm** của provider. Còn hạn mới được thao tác liên nền tảng (publish phòng, nhận booking squad đối tác). Khác Premium của khách. |
+| Mục đích | Gói PMS **200 USD/năm** của provider. Còn hạn mới được thao tác liên nền tảng (publish phòng, nhận booking squad đối tác). Khác Premium của khách. Được mua trước gói nối tiếp trong 30 ngày cuối; mỗi provider có tối đa một gói nối tiếp chưa tới ngày hiệu lực (D18-3). |
 | Requirement | PP-PMS-S01, PP-PMS-S02, A04 |
 | State machine | [[sandbox/handoffs/handoffs-milestone-1/ho-m1-03-d04-data-model-erd-conventions/04-state-machines#SM-14 PMS subscription\|SM-14]] |
 
@@ -213,7 +213,7 @@ Nghĩa là 9 cột bắt buộc có giá trị khi `status` khác `CANCELLED` ho
 
 | # | Cha | Con | Bản số (cha : con) | Nét | Cột nối | Ý nghĩa |
 |---|---|---|---|---|---|---|
-| m1 | `provider_account` (stub) | `pms_subscription` | 1 : 0..N | Nét đứt (`RF`) | `provider_id` | Provider có nhiều gói theo thời gian (gia hạn = gói mới) |
+| m1 | `provider_account` (stub) | `pms_subscription` | 1 : 0..N | Nét đứt (`RF`) | `provider_id` | Provider có nhiều gói theo thời gian (gia hạn = gói mới); tối đa một gói nối tiếp chưa tới ngày hiệu lực (D18-3) |
 | m2 | `pms_subscription` | `pms_subscription_payment` | 1 : 0..N | Nét liền (FK) | `subscription_id` | Mỗi gói có các lần thanh toán |
 | m3 | `pms_subscription` | `shared_room_publication` | 1 : 0..N | Nét liền (FK) | `subscription_id` | Gói cho phép publish nhiều phòng |
 | m4 | `room_listing` (stub) | `shared_room_publication` | 1 : 0..1 | Nét đứt (`RF`) | `room_id` | Mỗi phòng tối đa một publication |

@@ -279,11 +279,15 @@ Không lưu thành cột riêng; Booking tính khi tạo `BookingOutcome` (`Fund
 
 | # | Từ | Sự kiện | Guard | Đến | Hành động | Kích hoạt |
 |---|---|---|---|---|---|---|
-| T1 | `[*]` | Provider bấm mua gói | Không có gói `ACTIVE` khác | `PENDING_PAYMENT` | `annual_fee = 200.00 USD` | [[#SM-15 PMS subscription payment\|SM-15]] T1 |
-| T2 | `PENDING_PAYMENT` | [[#SM-15 PMS subscription payment\|SM-15]] `CAPTURED` | - | `ACTIVE` | `valid_from = hôm nay`, `valid_to = +1 năm` | [[#SM-16 Shared room publication\|SM-16]] T1 cho phòng `shared_to_pms` |
+| T1 | `[*]` | Provider bấm mua gói | Không có gói `ACTIVE` khác; **hoặc** gói đang hiệu lực còn 30 ngày hoặc ít hơn và chưa có gói nối tiếp (D18-3) | `PENDING_PAYMENT` | `annual_fee = 200.00 USD` | [[#SM-15 PMS subscription payment\|SM-15]] T1 |
+| T2 | `PENDING_PAYMENT` | [[#SM-15 PMS subscription payment\|SM-15]] `CAPTURED` | - | `ACTIVE` | Mua khi không còn gói đang hiệu lực: `valid_from = hôm nay`, `valid_to = +1 năm`. Gói nối tiếp (còn gói đang hiệu lực): `valid_from = valid_to` cũ + 1 ngày, `valid_to = +1 năm` (D18-3) | [[#SM-16 Shared room publication\|SM-16]] T1 cho phòng `shared_to_pms`. Gói nối tiếp: [[#SM-16 Shared room publication\|SM-16]] T3 gửi lại mọi phòng đang chia sẻ với `subscriptionValidTo` mới; phòng đã `WITHDRAWN` thì đi T1 |
 | T3 | `PENDING_PAYMENT` | Payment `CANCELLED` / `FAILED` | - | `CANCELLED` | - | - |
-| T4 | `ACTIVE` | Job **mỗi phút** (PQ-34, trước là hằng ngày); mọi thao tác liên nền tảng cũng tự kiểm `valid_to`, không chờ job | `valid_to < hôm nay` | `EXPIRED` | - | [[#SM-16 Shared room publication\|SM-16]] T4 cho mọi phòng; [[#SM-17 PMS forwarded booking\|SM-17]] từ chối booking **mới**; booking đã nhận xử lý tiếp tới khi xong (PQ-34) |
+| T4 | `ACTIVE` | Job **mỗi phút** (PQ-34, trước là hằng ngày); mọi thao tác liên nền tảng cũng tự kiểm `valid_to`, không chờ job | `valid_to < hôm nay` | `EXPIRED` | - | Provider **không** có gói nối tiếp: [[#SM-16 Shared room publication\|SM-16]] T4 cho mọi phòng; [[#SM-17 PMS forwarded booking\|SM-17]] từ chối booking **mới**. Có gói nối tiếp: giữ phòng, vẫn nhận booking mới (D18-3). Cả hai trường hợp: booking đã nhận xử lý tiếp tới khi xong (PQ-34) |
 | T5 | `EXPIRED` | Gia hạn | - | (bản ghi mới) | Theo Q4: tạo subscription mới → T1 | - |
+
+**Gói đang hiệu lực** là gói `ACTIVE` có hôm nay nằm trong `valid_from` → `valid_to`. **Gói nối tiếp** là gói đã trả tiền (`ACTIVE`) có `valid_from` sau hôm nay. Điều kiện "gói `ACTIVE`" ở SM-16 và SM-17 hiểu là gói đang hiệu lực. T5 dùng khi gói đã hết hạn rồi mới mua lại.
+
+T1, T2, T4, hai định nghĩa trên và SM-16 T3 sửa ngày 2026-11-29 theo D18-3; Luong Chi Bach (owner D04) nhờ Tran Dinh Hai sửa ngày 2026-11-29; chờ Bach review PR.
 
 Trang hồ sơ FE đọc `status`, `valid_from`, `valid_to` qua `/pms` (PP-PMS-S01).
 
@@ -307,7 +311,7 @@ Trang hồ sơ FE đọc `status`, `valid_from`, `valid_to` qua `/pms` (PP-PMS-S
 |---|---|---|---|---|---|---|
 | T1 | `[*]`, `WITHDRAWN` | listing-changed `shared_to_pms = true` hoặc [[#SM-14 PMS subscription\|SM-14]] T2 | Gói `ACTIVE` | `PENDING_PUBLISH` | `listing_snapshot` (không kèm rating, PQ-33 - chờ CP đồng ý); outbox `pms.listing.publish.request` (PQ-32, đề xuất) | [[#SM-18 Outbox message\|SM-18]] T1 |
 | T2 | `PENDING_PUBLISH` | PMS xác nhận | - | `PUBLISHED` | Lưu `pms_listing_id`, `published_at` | - |
-| T3 | `PUBLISHED` | listing-changed (giá, số lượng...) | Gói `ACTIVE`; `listing_version` mới hơn | `PENDING_PUBLISH` | Gửi bản cập nhật | - |
+| T3 | `PUBLISHED` | listing-changed (giá, số lượng...), hoặc [[#SM-14 PMS subscription\|SM-14]] T2 của gói nối tiếp | Gói đang hiệu lực; `listing_version` mới hơn | `PENDING_PUBLISH` | Gửi bản cập nhật; khi do gói nối tiếp thì bản gửi mang `subscriptionValidTo` mới (D18-3) | - |
 | T4 | `PUBLISHED`, `PENDING_PUBLISH` | Gói `EXPIRED`, phòng archive, hoặc bỏ cờ chia sẻ | - | `PENDING_WITHDRAW` | Outbox lệnh gỡ khỏi PMS (trong 1 lần chạy scheduler, 1 phút) | - |
 | T5 | `PENDING_WITHDRAW` | PMS xác nhận | - | `WITHDRAWN` | `withdrawn_at` | - |
 | T6 | `PENDING_*` | PMS từ chối / hết lần thử | - | `FAILED` | Cảnh báo; job thử lại đưa về `PENDING_*` | - |
