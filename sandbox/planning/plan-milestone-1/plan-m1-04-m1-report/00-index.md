@@ -15,7 +15,7 @@ aliases: [PLAN-M1-04, M1 Report Plan]
 | # | Note | Nội dung |
 |---|---|---|
 | 01 | [[sandbox/planning/plan-milestone-1/plan-m1-04-m1-report/01-overview\|Overview]] | Mục tiêu, phạm vi, lịch theo Sprint 2, đầu vào còn thiếu, cách làm |
-| 02 | [[sandbox/planning/plan-milestone-1/plan-m1-04-m1-report/02-source-sync-rules\|🔒 Source Sync Rules]] | **R1 → R12**: chỉ lấy nội dung từ PLAN-M1-02, upstream trước, chỉ từ `main`, mốc đồng bộ, cổng xuất bản |
+| 02 | [[sandbox/planning/plan-milestone-1/plan-m1-04-m1-report/02-source-sync-rules\|🔒 Source Sync Rules]] | **R1 → R13**: chỉ lấy nội dung từ PLAN-M1-02, upstream trước, chỉ từ `main`, mốc đồng bộ, cổng xuất bản, văn phong dễ hiểu |
 | 03 | [[sandbox/planning/plan-milestone-1/plan-m1-04-m1-report/03-chapter-source-map\|Chapter Source Map]] | Bảng chương ↔ note nguồn ↔ người viết ↔ trạng thái, sổ hình F01 → F16 |
 | 04 | [[sandbox/planning/plan-milestone-1/plan-m1-04-m1-report/04-build-and-export\|Build & Export]] | Cấu trúc bộ LaTeX, build, xuất hình, lệnh kiểm lệch nguồn, checklist nộp |
 | 05 | [[sandbox/planning/plan-milestone-1/plan-m1-04-m1-report/05-pending-questions/00-index\|📁 Pending Questions]] | PQ-201 → PQ-205 |

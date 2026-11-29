@@ -58,6 +58,7 @@ Nguồn có ngày hoặc commit mới hơn mốc của chương thì đổi chư
 - [ ] Không còn hình "FIGURE PENDING": mọi file được gọi đều có trong `figures/`, kiểm bằng `grep -ho "reportfigure{[^}]*}" chapters/*.tex | sed 's/reportfigure{//;s/}//' | while read f; do [ -f "figures/$f" ] || echo "THIẾU $f"; done`
 - [ ] Mọi chương trong bảng ở trạng thái 🟢, mốc đồng bộ mới hơn commit cuối của nguồn (§3)
 - [ ] Mọi hình có đoạn "Explanatory note"; mọi bảng có caption
+- [ ] Văn phong theo R13: mỗi mục mở bằng câu dễ hiểu, không còn chi tiết low level ngoài ba trường hợp được phép (Source Sync Rules §3)
 - [ ] Hình squad data model giống hệt bản của CP (Forum D06), report ghi deadline tích hợp
 - [ ] Rubric checklist trỏ đúng số mục
 - [ ] Cross-review S2-20a, S2-20b xong

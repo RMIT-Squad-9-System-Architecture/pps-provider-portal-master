@@ -189,13 +189,14 @@ Mọi thư mục dùng để chứa tài liệu Markdown phải có `00-index.md
 
 ## 3g. Quy tắc bắt buộc: report M1 đồng bộ từ PLAN-M1-02
 
-**Strictly follow — không có ngoại lệ.** Report M1 viết theo [[sandbox/planning/plan-milestone-1/plan-m1-04-m1-report/00-index|PLAN-M1-04]] trong bộ LaTeX `documents/reports/m1-report/`. Chi tiết R1 → R12 ở [[sandbox/planning/plan-milestone-1/plan-m1-04-m1-report/02-source-sync-rules|Source Sync Rules]].
+**Strictly follow — không có ngoại lệ.** Report M1 viết theo [[sandbox/planning/plan-milestone-1/plan-m1-04-m1-report/00-index|PLAN-M1-04]] trong bộ LaTeX `documents/reports/m1-report/`. Chi tiết R1 → R13 ở [[sandbox/planning/plan-milestone-1/plan-m1-04-m1-report/02-source-sync-rules|Source Sync Rules]].
 
 1. **Một nguồn:** nội dung kỹ thuật của report (chương 1 → 9, abstract, contract ở appendix) chỉ lấy từ [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/00-index|PLAN-M1-02]] (note walkthrough D01 → D18 và sổ PQ). Mỗi khối trong `.tex` có comment `% SRC:` trỏ về note nguồn; mỗi hình có mã `F-nn` trong sổ hình. Chương 10 (teamwork) là ngoại lệ, lấy từ board, biên bản, `communications-chanel/`.
 2. **Upstream trước:** thiếu hoặc sai thì sửa walkthrough hoặc mở PQ trong PLAN-M1-02 trước, rồi mới sửa report. Không viết vào report điều walkthrough chưa có.
 3. **Chỉ quyết định đã chốt** mới viết như quyết định; PQ mở viết là *proposed*; walkthrough chưa có thì giữ `\blocked{}`. Chỉ đồng bộ từ `main`.
 4. **Hình** xuất từ file Excalidraw chính thức theo sổ hình, không vẽ lại cho report.
 5. **Mốc đồng bộ:** viết xong chương thì ghi ngày + commit nguồn vào bảng chương; nguồn có commit mới hơn thì chương thành 🟠 và phải đồng bộ lại. Chỉ xuất PDF nộp khi không còn `\tofill`, `\blocked`, hình chờ, và mọi chương 🟢.
+6. **Văn phong dễ hiểu, low level chỉ khi thật cần:** xuyên suốt report viết cho người đọc hiểu ngay (hệ thống làm gì, vì sao chọn vậy, đổi lại mất gì); giải thích thuật ngữ ở lần dùng đầu; không dùng mã nội bộ (PQ-NN, E11, V6...) trong câu văn. Chỉ đi vào chi tiết low level (field, topic, cấu hình, từng bước) khi nó là lý do của một quyết định, khi rubric/requirement bắt buộc thấy, hoặc khi giải thích edge case; ngoài ra để ở Appendix hay dẫn về tài liệu trong repo. Walkthrough là nguồn ý (mục 1), không phải mức độ chi tiết cần chép. Chi tiết: R13 và §3 của [[sandbox/planning/plan-milestone-1/plan-m1-04-m1-report/02-source-sync-rules|Source Sync Rules]].
 
 ## 4. Quy trình cập nhật và lưu vết
 

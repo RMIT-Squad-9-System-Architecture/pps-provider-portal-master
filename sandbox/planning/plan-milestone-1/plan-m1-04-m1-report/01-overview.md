@@ -46,7 +46,7 @@ Theo [[sandbox/planning/plan-milestone-1/plan-m1-01-sprint-1-2-task-breakdown/03
 ## 4. Cách làm
 
 1. Trước mỗi phiên viết: đọc AGENTS, `clarifications/`, `forum-qna/` (§3d, §3e), rồi [[sandbox/planning/plan-milestone-1/plan-m1-04-m1-report/03-chapter-source-map|bảng chương]].
-2. Chọn một chương có nguồn đủ, viết theo [[sandbox/planning/plan-milestone-1/plan-m1-04-m1-report/02-source-sync-rules|quy tắc đồng bộ]] R1 → R11.
+2. Chọn một chương có nguồn đủ, viết theo [[sandbox/planning/plan-milestone-1/plan-m1-04-m1-report/02-source-sync-rules|quy tắc đồng bộ]] R1 → R11 và văn phong R13 (dễ hiểu trước, low level chỉ khi thật cần).
 3. Ghi mốc đồng bộ, đổi trạng thái chương, cập nhật [[sandbox/status-tracking|Status Tracking]] khi plan đổi trạng thái.
 4. Xuất PDF theo [[sandbox/planning/plan-milestone-1/plan-m1-04-m1-report/04-build-and-export|Build & Export]] khi qua cổng R12.
 

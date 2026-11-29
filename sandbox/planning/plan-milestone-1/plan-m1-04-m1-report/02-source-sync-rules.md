@@ -6,7 +6,7 @@ aliases: [PLAN-M1-04 Source Sync Rules, Quy tắc đồng bộ report M1]
 # 🔒 PLAN-M1-04 - Quy tắc đồng bộ nguồn cho report M1
 
 > [!abstract] Tóm tắt
-> **Strictly follow, không có ngoại lệ.** Nội dung kỹ thuật của report M1 (chương 1 → 9, abstract, appendix phần contract) **chỉ được lấy từ** [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/00-index|PLAN-M1-02 System Design Walkthrough]] (D01 → D18 và sổ câu hỏi `03-pending-questions/`). Report không bao giờ đi trước walkthrough: thiếu hoặc sai thì sửa walkthrough trước, report sau. Quy tắc này được dẫn lại ở AGENTS.md §3g.
+> **Strictly follow, không có ngoại lệ.** Nội dung kỹ thuật của report M1 (chương 1 → 9, abstract, appendix phần contract) **chỉ được lấy từ** [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/00-index|PLAN-M1-02 System Design Walkthrough]] (D01 → D18 và sổ câu hỏi `03-pending-questions/`). Report không bao giờ đi trước walkthrough: thiếu hoặc sai thì sửa walkthrough trước, report sau. Văn phong (R13): xuyên suốt report viết dễ hiểu cho người đọc, chỉ đi vào low level khi thật cần. Quy tắc này được dẫn lại ở AGENTS.md §3g.
 
 **Điều hướng:** [[sandbox/planning/plan-milestone-1/plan-m1-04-m1-report/00-index|🏠 PLAN-M1-04]] · ← Prev [[sandbox/planning/plan-milestone-1/plan-m1-04-m1-report/01-overview|Overview]] · Next → [[sandbox/planning/plan-milestone-1/plan-m1-04-m1-report/03-chapter-source-map|Chapter Source Map]]
 
@@ -38,8 +38,29 @@ aliases: [PLAN-M1-04 Source Sync Rules, Quy tắc đồng bộ report M1]
 | R10 | **Không bịa.** Tên thành viên, mã sinh viên, ngày, đóng góp chỉ ghi khi có xác nhận; còn lại giữ `\tofill{}` | Xem PQ-201, PQ-202 |
 | R11 | **Format cố định.** Không sửa `preamble.tex` (lề, font, caption, header). Mọi hình đi kèm đoạn "Explanatory note", mọi bảng dùng booktabs có caption | So với `templates/05-milestone-1-report-template/00-index.md` |
 | R12 | **Cổng xuất bản.** Chỉ xuất PDF nộp bài khi: 0 `\tofill`, 0 `\blocked`, 0 "FIGURE PENDING", mọi chương 🟢 và mốc đồng bộ mới hơn commit cuối của nguồn | Checklist ở Build & Export §4 |
+| R13 | **Dễ hiểu trước, low level chỉ khi thật cần.** Xuyên suốt report viết cho người đọc hiểu được ngay: nói hệ thống làm gì và vì sao. Chi tiết low level chỉ đưa vào khi nó là lý do của một quyết định hoặc rubric đòi | Xem §3; rà ở cross-review S2-20 |
 
-## 3. Quy trình một lượt đồng bộ
+## 3. Văn phong (R13)
+
+Walkthrough PLAN-M1-02 viết rất chi tiết cho người làm design. Report lấy **ý** từ đó (R1) nhưng **không chép nguyên độ sâu**: chọn ý chính, viết lại cho người đọc lần đầu thấy hệ thống.
+
+| Nên | Không nên |
+|---|---|
+| Mở mỗi mục bằng 1 - 2 câu: phần này giải quyết vấn đề gì, cho ai | Mở đầu bằng tên bảng, cột, topic Kafka hay mã cấu hình |
+| Giải thích quyết định bằng lợi ích và trade-off (ví dụ: "mỗi service có database riêng để lỗi một phần không kéo sập cả hệ thống") | Liệt kê field, kiểu dữ liệu, tên index, giá trị TTL, số partition |
+| Giải thích thuật ngữ ở lần dùng đầu (escrow, circuit breaker, shard, headless component) | Dùng viết tắt nội bộ của nhóm (PQ-NN, D05 G12, E11, V6) trong câu văn |
+| Mỗi hình: Explanatory note kể luồng chính bằng lời, theo thứ tự người đọc nhìn | Đọc lại từng mũi tên, từng nhãn trên hình |
+| Giữ requirement ID (PP-*, BE-U*, M1-P*) để chứng minh độ phủ, gom ở cuối câu hoặc trong bảng | Rải ID dày đặc làm câu khó đọc |
+
+**Khi nào được đi vào low level:**
+
+1. Chi tiết đó là **lý do** của một quyết định kiến trúc (ví dụ: dùng Redis riêng cho thu hồi JWE vì phải kiểm ở mọi request).
+2. Rubric hoặc requirement **bắt buộc thấy** chi tiết đó (ví dụ: tầng Controller → Service → Domain Model ← Repository trong component diagram, ví dụ JSON của contract theo TW-U04).
+3. Giải thích **edge case** mà rubric mức Excellent chấm (ví dụ: failover khi Booking Service chính chết, PayPal lỗi giữa chừng).
+
+Ngoài ba trường hợp trên, chi tiết để ở Appendix hoặc dẫn người đọc về tài liệu trong repo. Tên service, component và mã quyết định vẫn giữ đúng như walkthrough (R8) khi cần nhắc tới.
+
+## 4. Quy trình một lượt đồng bộ
 
 ```mermaid
 flowchart LR
