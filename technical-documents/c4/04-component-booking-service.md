@@ -36,6 +36,8 @@ Theo quyết định Q6 của D10, ngoài ranh giới chỉ vẽ những contain
 
 Sơ đồ và SVG lấy các quan hệ từ spec ở §5. Bên trong ranh giới Booking Service, bốn khung nét đứt phân nhóm Controller, Service, Domain Model và Repository. Hai component hạ tầng có box riêng bên trong Booking Service. Các hàng được giãn theo chiều dọc và mỗi khung tầng có khoảng đệm quanh component. Mọi mũi tên dùng nét liền, với động từ ngắn đặt phía trên đoạn ngang. Chi tiết công nghệ và giao thức nằm trong §5. Obsidian Excalidraw xuất lại SVG khi mở và lưu file.
 
+Màu (người dùng chọn 2026-11-29): mọi chữ trong box có nền màu là trắng, đậm (font Lilita One); chữ ngoài box giữ màu tối. Component có nền `#1F618D`, viền `#154360`, theo cặp nền đậm - chữ trắng của [[obsidian-skills/obsidian-skills/03-mermaid-guidelines|Mermaid Guidelines]]. Cách này lệch [[c4-rules/03-excalidraw-c4-drawing#2. Ký hiệu element|C4 Rules §2]] (nền `#85BBF0`, chữ `#1a1a1a`). Spec ở §5 không chứa màu, nên sinh lại sơ đồ thì giữ các màu này.
+
 ## 2. Element
 
 Cột "Trạng thái" cho biết căn cứ của trách nhiệm đó: ✅ là đã chốt, 📝 là đề xuất kèm mã PQ. State machine SM-07 → SM-11, SM-18 ở HO-M1-03 vẫn là đề xuất chờ team review, nên chỉ ghi ✅ cho phần có nguồn đã chốt (R13 qua Q-D04-3, PQ-13, PQ-37, PQ-43, PQ-44, PQ-119, PQ-60, Q-03).

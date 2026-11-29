@@ -11,6 +11,8 @@ aliases: [D08 Backend Container Walkthrough]
 
 **Điều hướng:** [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d08-backend-container/00-index|🏠 D08]] · ⬆ [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/00-index|PLAN-M1-02]]
 
+**Sơ đồ:** [[technical-documents/c4/02-container-provider-portal.excalidraw|C4 L2 - Backend Container (Excalidraw)]]
+
 ## 1. Căn cứ và phạm vi
 
 | Nguồn | D08 sử dụng | Trạng thái |
