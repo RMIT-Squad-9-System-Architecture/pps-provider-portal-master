@@ -47,7 +47,7 @@ Lựa chọn dưới đây thỏa ARCH-D02 (component bên trong giao tiếp v�
 
 ## 3. Backlog
 
-Chuyển Sprint (2026-11-30): S2-04 → S2-13c gắn với design PLAN-M1-02 nên thuộc **Sprint 1** trên board, xem [[sandbox/planning/plan-milestone-1/plan-m1-01-sprint-1-2-task-breakdown/02-sprint-1-backlog#3.6. Task sơ đồ chuyển từ Sprint 2 (2026-11-30)|Sprint 1 Backlog §3.6]]. Sprint 2 giữ S2-01 → S2-03 và từ S2-14 trở đi.
+Chuyển Sprint (2026-11-30): S2-04 → S2-13c gắn với design PLAN-M1-02 nên được tính là việc của Sprint 1 (Sprint 1 Backlog §3.6); vì chưa xong khi Sprint 1 kết thúc, chúng carry-over về Sprint 2 cùng các task S1 chưa Done, xem §3.5.
 
 ### 3.1. Chốt thiết kế
 
@@ -109,6 +109,23 @@ Chuyển Sprint (2026-11-30): S2-04 → S2-13c gắn với design PLAN-M1-02 nê
 | S2-30 | Buổi retrospective cả squad với giảng viên | Cả team (1.5 h/người) | - | TBA | 4.5 h | TW-S05 |
 | S2-31 | Peer review A4, chấm 1-5 từng thành viên kèm giải thích | Cả team (1 h/người) | - | 06/12 18:00 | 3 h | TW-S08 |
 | S2-32 | Ước lượng khối lượng M2 theo Ultimo (HO-M1-02 #4) | Luong Chi Bach | Tran Nhat Minh | 05/12 22:00 | 2 h | HO-M1-02, AGENTS §3b |
+
+### 3.5. Task carry-over và task mới (2026-11-30)
+
+Nguồn: [[pps-provider-portal-master/meeting-minutes/sprint-1-22-11-2026/05-2026-11-30-sprint-retrospective|Sprint 1 Retro 30/11]] và [[pps-provider-portal-master/meeting-minutes/sprint-2-30-11-2026/01-2026-11-30-sprint-planning|Sprint 2 Planning 30/11]].
+
+| Nhóm | Task |
+|---|---|
+| Carry-over từ Sprint 1 (giữ Status, owner, DoD) | S1-03 (#7), S1-05 (#9), S1-08 (#12), S1-10 (#14), S1-14 → S1-22 (#18 → #26), S1-23a → S1-23c (#27 → #29), S1-24 (#71), S1-25 (#72), S1-27 (#76), S1-28 (#77), S1-30 (#79), S1-31 (#80), S1-32 (#81), S1-33 (#94), S1-35 (#97), S2-04 → S2-11 (#33 → #40), S2-12a → S2-13c (#42 → #47) |
+
+| ID | Task | Assignee | Reviewer | Deadline | Effort | Requirement |
+|---|---|---|---|---|---|---|
+| S2-34 | Re-format System Context diagram: title lệch, transition Shared PMS ↔ Partner Squad RoomScanner và các transition khác chưa in đậm | [CẦN ĐIỀN] | Luong Chi Bach | [CẦN ĐIỀN] | [CẦN ĐIỀN] | ARCH-D01, M1-P02 |
+| S2-35 | Thiết kế luồng upload, lưu trữ, chia sẻ tham chiếu ảnh/logo (có diagram Excalidraw); ghi lại và kiểm tra luồng hiện tại, không chọn lại kiến trúc upload | Luong Chi Bach | [CẦN ĐIỀN] | 01/12 23:59 | [CẦN ĐIỀN] | PP-PROFILE-M01, PP-ROOM-S05, PP-SEARCH-S03 |
+| S2-36 | Report onboarding: hướng dẫn làm report trong repo, plan report + link ở `documents/reports/`, rebase report, cài LaTeX | Luong Chi Bach | [CẦN ĐIỀN] | [CẦN ĐIỀN] | [CẦN ĐIỀN] | PLAN-M1-04 |
+| S2-37 | Design PMS Client + kiểm tra ảnh hưởng tới design task khác, đổi theo nếu có | [CẦN ĐIỀN] | Luong Chi Bach | [CẦN ĐIỀN] | [CẦN ĐIỀN] | BE-U09, PP-PMS-S01, PP-PMS-S02, INT-U01 → INT-U03 |
+
+Phân công khác từ Sprint 2 Planning: S2-04 (D16) chờ CP, giục Lam (Forum D06: ghi deadline tích hợp và CP block trong stand-up); S2-11 (PMS integration) do Tran Dinh Hai phụ trách cùng team Vinh, Tran Nhat Minh hỗ trợ.
 
 ## 4. Phụ thuộc và đường găng
 
@@ -269,6 +286,10 @@ Mỗi task tick **DoD chung D1-D5** ([[sandbox/planning/plan-milestone-1/plan-m1
 | S2-30 | [#68](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/68) | Squad retrospective session with the lecturer (whole team, 1.5 h each) |
 | S2-31 | [#69](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/69) | Peer review (max 1 A4 page, rate each member 1-5 with reasons) |
 | S2-32 | [#70](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/70) | Estimate M2 workload for Ultimo (HO-M1-02 #4) |
+| S2-34 | [#110](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/110) | Re-format the System Context diagram (titles, bold transitions) |
+| S2-35 | [#111](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/111) | Design image flow: logo and room image upload, storage and references |
+| S2-36 | [#112](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/112) | Report onboarding: repo workflow guide, report plan, LaTeX install |
+| S2-37 | [#113](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/113) | Design the PMS Client and check impact on other designs |
 
 ## 🔗 Liên kết kiến thức
 - [[sandbox/planning/plan-milestone-1/plan-m1-01-sprint-1-2-task-breakdown/01-overview|PLAN-M1-01 Overview]]

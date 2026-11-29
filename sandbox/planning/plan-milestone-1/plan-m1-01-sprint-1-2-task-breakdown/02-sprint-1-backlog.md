@@ -155,6 +155,10 @@ Người dùng chốt 2026-11-30: mọi design D01 → D18 của [[sandbox/plann
 | S2-13b | [#46](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/46) | D17 |
 | S2-13c | [#47](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/47) | D17 |
 
+### 3.7. Kết thúc Sprint 1: chuyển việc chưa xong (2026-11-30)
+
+Theo [[pps-provider-portal-master/meeting-minutes/sprint-1-22-11-2026/05-2026-11-30-sprint-retrospective|Sprint 1 Retro 30/11]]: mọi task Sprint 1 chưa **Done** (kể cả S2-04 → S2-13c ở §3.6) đổi field Sprint sang **Sprint 2** trên board, giữ nguyên Status, owner và DoD. Danh sách task carry-over ghi ở [[sandbox/planning/plan-milestone-1/plan-m1-01-sprint-1-2-task-breakdown/03-sprint-2-backlog#3.5. Task carry-over và task mới (2026-11-30)|Sprint 2 Backlog §3.5]]. S1-12, S1-13 Done theo buổi họp gộp 30/11.
+
 ## 4. Phụ thuộc giữa các task
 
 ```mermaid

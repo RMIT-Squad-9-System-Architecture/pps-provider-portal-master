@@ -15,7 +15,8 @@ Biên bản được chia theo folder từng sprint `sprint-N-DD-MM-YYYY/` (ngà
 
 | # | Sprint | Nội dung |
 |---|---|---|
-| 1 | [[pps-provider-portal-master/meeting-minutes/sprint-1-22-11-2026/00-index\|Sprint 1 — 22/11/2026]] | Sprint Planning 2026-11-22 (lịch họp, brief repo, ambiguity, hosting/VPS, Kubernetes); Daily Stand-up 2026-11-24 (deploy strategy M2, PP tự design PMS, chia design D05 → D18); Lecturer Progress Meeting 2026-11-27 (nhận xét của thầy về teamwork và trình bày); Team Meeting 2026-11-28 (lùi deadline, bỏ Prometheus + Grafana) |
+| 1 | [[pps-provider-portal-master/meeting-minutes/sprint-1-22-11-2026/00-index\|Sprint 1 — 22/11/2026]] | Sprint Planning 2026-11-22 (lịch họp, brief repo, ambiguity, hosting/VPS, Kubernetes); Daily Stand-up 2026-11-24 (deploy strategy M2, PP tự design PMS, chia design D05 → D18); Lecturer Progress Meeting 2026-11-27 (nhận xét của thầy về teamwork và trình bày); Team Meeting 2026-11-28 (lùi deadline, bỏ Prometheus + Grafana); Sprint 1 Retrospective 2026-11-30 (audit design Sprint 1) |
+| 2 | [[pps-provider-portal-master/meeting-minutes/sprint-2-30-11-2026/00-index\|Sprint 2 — 30/11/2026]] | Sprint Planning 2026-11-30 (luồng ảnh/logo, report + LaTeX, D16 chờ CP, PMS integration, PMS Client) |
 
 ## 🔗 Liên kết kiến thức
 - [[group-contract/00-index|Group Contract]]
