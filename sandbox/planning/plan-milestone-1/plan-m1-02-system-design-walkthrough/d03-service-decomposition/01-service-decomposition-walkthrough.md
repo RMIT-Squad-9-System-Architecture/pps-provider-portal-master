@@ -246,7 +246,7 @@ Danh mục tóm tắt topic nội bộ theo [[sandbox/planning/plan-milestone-1/
 | `pp.pms.booking-create.request` / `.response` | PMS Integration / Booking | Booking / PMS Integration | `pmsBookingId` | Tạo, trả `bookingId` và kết quả giữ phòng |
 | `pp.pms.booking-cancel.request` / `.response` | PMS Integration / Booking | Booking / PMS Integration | `pmsBookingId` | Hủy booking |
 
-PMS Integration nghe thêm provider và branch từ 2026-11-30 (D18-7; Tran Dinh Hai sửa, chờ Tran Nhat Minh review). Nhãn trên View 2 (`reads listings`) chưa cập nhật, sửa cùng PR hình C4 05.
+PMS Integration nghe thêm provider và branch từ 2026-11-30 (D18-7; Tran Dinh Hai sửa, chờ Tran Nhat Minh review). Nhãn trên View 2 sửa cùng ngày (`reads listing data`).
 
 Đề xuất PQ-52 dùng group `pp-<service>-<shard>` cho projection ghi shard và một group chung mỗi service cho request/response. Group Booking có hai instance và định tuyến tới shard đích. CP chờ 10 s mỗi lần gửi, tổng danh nghĩa 54 s với backoff 2/4/8 s. Chặng PMS đề xuất 3 + 1 + 3 = 7 s trong ngân sách ngoài 10 s, chặng PP nội bộ tối đa 2 s mỗi lần và bị giới hạn bởi deadline còn lại. Top providers đề xuất 10 s mỗi lần.
 

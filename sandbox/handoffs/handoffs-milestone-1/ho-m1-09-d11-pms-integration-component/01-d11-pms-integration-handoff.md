@@ -8,7 +8,7 @@ created: 2026-11-26
 # 🤝 Bàn giao D11 cho review và cho D14, D17, D18
 
 > [!abstract] Tóm tắt
-> D11 có component diagram PMS Integration Service v1, note đặc tả và walkthrough chín mục. Tran Nhat Minh đã chốt 17 component theo L1, sơ đồ gọn và walkthrough chín mục (Q1 → Q4). Sơ đồ hiện dùng mũi tên nét liền với nhãn động từ ngắn. Kênh giao tiếp và các họ topic `pms.*` có trong đặc tả §3 và §4. Giao thức với Shared PMS là PP đề xuất, chờ CP và Squad 10 (PQ-42). D11 mở thêm PQ-64 (nguồn dữ liệu phòng khi gói kích hoạt) và PQ-65 (khóa rating snapshot, đã đóng 2026-11-29 theo D18-2). Lý do: [[design-rationales/architecture-design-rationales/12-pms-integration-component-rationale|Rationale 12]]. PQ-64 đóng theo D18-7 ngày 2026-11-29.
+> D11 có component diagram PMS Integration Service v1, note đặc tả và walkthrough chín mục. Tran Nhat Minh đã chốt 17 component theo L1, sơ đồ gọn và walkthrough chín mục (Q1 → Q4). Sơ đồ hiện dùng mũi tên nét liền với nhãn động từ ngắn. Kênh giao tiếp và các họ topic `pms.*` có trong đặc tả §3 và §4. Giao thức với Shared PMS là PP đề xuất, chờ CP và Squad 10 (PQ-42). D11 mở thêm PQ-64 (nguồn dữ liệu phòng khi gói kích hoạt) và PQ-65 (khóa rating snapshot, đã đóng 2026-11-29 theo D18-2). Lý do: [[design-rationales/architecture-design-rationales/12-pms-integration-component-rationale|Rationale 12]]. PQ-64 đóng theo D18-7 ngày 2026-11-29. Ngày 2026-11-30 thêm Listing Source Replica, thành 18 component (D11-10).
 
 **Điều hướng:** ⬆ [[sandbox/handoffs/handoffs-milestone-1/ho-m1-09-d11-pms-integration-component/00-index|HO-M1-09]]
 
@@ -20,7 +20,7 @@ D14, D17 và D18 dùng **đúng** các tên này; đổi tên thì sửa spec �
 |---|---|
 | Điểm vào (Controller) | Security Filter · PMS Subscription Controller · Listing Event Listener · Partner Event Listener · Partner Request Listener · Booking Reply Listener · PMS Scheduler |
 | Service | Subscription Service · Publication Service · Partner Booking Relay Service |
-| Domain Model | PMS Subscription · Shared Room Publication · Forwarded Booking · Partner Rating Snapshot |
+| Domain Model | PMS Subscription · Shared Room Publication · Forwarded Booking · Partner Rating Snapshot · Listing Source Replica (D11-10) |
 | Repository | PMS Integration Repository |
 | Hạ tầng | Outbox Relay · PayPal Client |
 
@@ -28,7 +28,7 @@ D14, D17 và D18 dùng **đúng** các tên này; đổi tên thì sửa spec �
 
 | Ai | Việc | Đọc |
 |---|---|---|
-| Team PP (review) | Review D11: 17 component, Relay Service gửi thẳng lên Kafka, mũi tên lấy từ state machine, lệch L1 có chủ đích của Outbox Relay | [[design-rationales/architecture-design-rationales/12-pms-integration-component-rationale#4. Trade-off và rủi ro\|Rationale 12 §4]] |
+| Team PP (review) | Review D11: 18 component (D11-10), Relay Service gửi thẳng lên Kafka, mũi tên lấy từ state machine, lệch L1 có chủ đích của Outbox Relay | [[design-rationales/architecture-design-rationales/12-pms-integration-component-rationale#4. Trade-off và rủi ro\|Rationale 12 §4]] |
 | Team PP | ✅ PQ-64 (nguồn dữ liệu phòng khi gói kích hoạt) đóng theo D18-7 ngày 2026-11-29. PQ-65 đã đóng theo D18-2 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/02-pp-team\|Sổ PQ Team PP]] |
 | Hải (theo AGENTS §6.3 #6) | Gửi CP đề xuất PMS (PQ-42). Nên thêm vào tin soạn sẵn: thời gian chờ 3 s và gửi lại một lần (PM5), kết quả chưa biết (PQ-55, CP đã trả lời 2026-11-28), cách module Listing Publication của Squad 10 xác nhận publish | [[sandbox/handoffs/handoffs-milestone-1/ho-m1-01-api-contract-pp-side/02-outgoing-messages-2026-11-25\|Outgoing Messages §3]] |
 | Minh | D14 v1 đã có S5 (Shared PMS tạo booking) và S6 (publish phòng). Mua gói, quote, cancel/outcome, hết hạn và rating đối tác có bảng bước trong walkthrough. | [[technical-documents/c4/09-sequence-feature-flows#6. S5. Shared PMS tạo booking qua PP\|D14 S5]] · [[technical-documents/c4/09-sequence-feature-flows#7. S6. Publish phòng lên Shared PMS\|D14 S6]] · [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d14-feature-flow-traces/01-feature-flow-traces-walkthrough#7. Luồng chỉ có trong walkthrough\|D14 §7, WT-05 và WT-07 → WT-10]] |

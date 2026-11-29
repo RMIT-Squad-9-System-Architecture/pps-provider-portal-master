@@ -89,7 +89,7 @@ PQ-61 trước ngày 2026-11-26 mang mã PQ-56; đổi vì D05 dùng PQ-56 cho C
 | Mã | Mục sổ | Trạng thái |
 |---|---|---|
 | D11 Q1 → Q4 | [[design-rationales/architecture-design-rationales/12-pms-integration-component-rationale#2. Quyết định\|Rationale 12 §2]] | Đã chốt (Tran Nhat Minh, 2026-11-26) |
-| Khóa rating snapshot, nguồn listing khi kích hoạt | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/02-pp-team#9. PQ-64, PQ-65 - Câu hỏi của D11\|PQ-64, PQ-65]] | PQ-65 ✅ D18-2; PQ-64 mở với team PP |
+| Khóa rating snapshot, nguồn listing khi kích hoạt | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/02-pp-team#9. PQ-64, PQ-65 - Câu hỏi của D11\|PQ-64, PQ-65]] | PQ-65 ✅ D18-2; PQ-64 ✅ D18-7 |
 | Giao thức với Shared PMS | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/02-pp-team\|PQ-42]], PQ-55 | PP đề xuất, chờ CP + Squad 10 |
 
 ## 7. Tra mã gốc D14

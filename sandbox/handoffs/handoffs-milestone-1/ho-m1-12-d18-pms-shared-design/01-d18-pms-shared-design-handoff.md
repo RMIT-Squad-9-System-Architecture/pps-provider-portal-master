@@ -113,7 +113,7 @@ Giảng viên đã trả lời PQ-01, PQ-03, khớp cách hiểu của nhóm ([[
 
 ## 8. Đề nghị cho message nội bộ và design của Minh (D18-7, D18-8, 2026-11-29)
 
-Kiểm luồng ngày 2026-11-29 cho thấy message nội bộ trong catalog Kafka chở thiếu trường mà contract PMS cần (đặt phòng không chạy được trọn đường). D06 §6 của catalog đã ghi các trường đủ sẽ xác nhận ở D18. Đây là đề nghị, D18 chưa sửa tài liệu của Minh. Bảng truy từng trường: [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d18-pms-shared-design/05-pms-field-trace|Truy vết trường]]. Ngày 2026-11-30 Tran Dinh Hai sửa hộ các dòng có ✅; các dòng còn lại chưa làm. Sơ đồ D03 View 2 (nhãn `reads listings`) cũng cần sửa, làm cùng hình C4 05 và D14.
+Kiểm luồng ngày 2026-11-29 cho thấy message nội bộ trong catalog Kafka chở thiếu trường mà contract PMS cần (đặt phòng không chạy được trọn đường). D06 §6 của catalog đã ghi các trường đủ sẽ xác nhận ở D18. Đây là đề nghị, D18 chưa sửa tài liệu của Minh. Bảng truy từng trường: [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d18-pms-shared-design/05-pms-field-trace|Truy vết trường]]. Ngày 2026-11-30 Tran Dinh Hai sửa hộ các dòng có ✅; các dòng còn lại chưa làm. Sơ đồ C4 05, D14 S6 và nhãn D03 View 2 sửa cùng ngày.
 
 | Message / tài liệu | Cần thêm hoặc đổi |
 |---|---|
@@ -128,8 +128,8 @@ Kiểm luồng ngày 2026-11-29 cho thấy message nội bộ trong catalog Kafk
 | D06 §3, §8 và catalog | ✅ 2026-11-30 (chờ Minh review). Cập nhật bên nghe và ACL của `pp-pms` |
 | D03 §bảng event | ✅ 2026-11-30 (chờ Minh review). Thêm PMS Integration vào bên nghe provider và branch |
 | D05 | ✅ 2026-11-30 (chờ Minh review). Ba bảng mới ở PMS Integration DB; tính lại CPU Máy 6 §3.2 (AGENTS §6.4) |
-| D11 §1, §2, đặc tả và hình C4 05, Rationale 12, HO-M1-09 | 🟡 Phần chữ sửa 2026-11-30 (chờ Minh review); **hình C4 05** và phần chữ mô tả box, mũi tên ở PR sau. Listener cho provider và branch, ba domain model bản sao, luồng gửi lại; bỏ PQ-64 còn mở |
-| D14 S6 | 🟡 Walkthrough D14 sửa 2026-11-30 (chờ Minh review); **hình S6** và note C4 09 ở PR sau. Nguồn của dữ liệu đăng phòng |
+| D11 §1, §2, đặc tả và hình C4 05, Rationale 12, HO-M1-09 | ✅ Chữ và hình C4 05 sửa 2026-11-30, thêm Listing Source Replica (D11-10; chờ Minh review). Listener cho provider và branch, ba domain model bản sao, luồng gửi lại; bỏ PQ-64 còn mở |
+| D14 S6 | ✅ Walkthrough D14, hình S6 và note C4 09 sửa 2026-11-30 (chờ Minh review). Nguồn của dữ liệu đăng phòng |
 | D08 đặc tả | ✅ 2026-11-30 (chờ Minh review). PMS Integration nhận thêm provider và branch qua Kafka |
 
 ## 🔗 Liên kết kiến thức

@@ -358,7 +358,7 @@ The Booking Relay keeps, in the routing record of each partner booking, the owni
 | Chống trùng booking | `pms_booking_id` là khóa chính, `bookingId = UUIDv5(pmsBookingId)` | Khóa `pmsBookingId` | ✅ Khớp |
 | `PARTNER_COLLECTED`, không escrow | Có | Có | ✅ Khớp; nghĩa chi tiết ở D18-4 |
 | Khóa của `pms.rating.snapshot` | `providerId` (PQ-65, đóng 2026-11-29 theo D18-2) | Theo provider (D18-2) | ✅ Khớp |
-| Nguồn dữ liệu phòng khi gói vừa kích hoạt | Ghi còn mở (**PQ-64**) | D18-7: giữ 3 bản sao | ⚠ PQ-64 đóng 2026-11-29; D11 cần cập nhật |
+| Nguồn dữ liệu phòng khi gói vừa kích hoạt | Lúc PR #92 ghi còn mở (**PQ-64**) | D18-7: giữ 3 bản sao | ✅ PQ-64 đóng 2026-11-29; D11 sửa 2026-11-30, chờ Minh review |
 | Kiểm gói | `valid_to` + `ACTIVE` ở mỗi thao tác | `subscriptionValidTo` gửi kèm listing | ✅ Bổ sung cho nhau: PP kiểm ở phía mình, PMS kiểm ở phía PMS (PM10) |
 
 ## 🔗 Liên kết kiến thức
