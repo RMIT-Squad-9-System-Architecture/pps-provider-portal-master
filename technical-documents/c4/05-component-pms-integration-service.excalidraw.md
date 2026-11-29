@@ -57,7 +57,7 @@ Listing Event Listener ^sL438Igs
 
 [Component: Spring Kafka] ^tu9i9Ql5
 
-Consumes listing changes for shared rooms ^bloDe3Pz
+Consumes room, branch and provider changes ^bloDe3Pz
 
 Partner Event Listener ^HYYgE5ay
 
@@ -165,7 +165,7 @@ pms_integration ^1pceRRYV
 
 [Container: PostgreSQL] ^nPeOTRZU
 
-Plans, publications,
+Plans, publications, source copies,
 forwarded bookings, ratings ^DDeUh88P
 
 PayPal Sandbox ^JCZR6wzZ
@@ -271,7 +271,17 @@ Stacked boxes = number of running instances. See the specification for topic fam
 
 [Component Diagram] Provider Portal - PMS Integration Service ^t81c0eb9
 
-RoomScanner Squad 9 | Team 17 | 2026-11-27 | D11 v1 ^t377a763
+RoomScanner Squad 9 | Team 17 | 2026-11-30 | D11 v2 ^t377a763
+
+Listing Source Replica ^LsrcName
+
+[Component: Domain Model] ^LsrcKind
+
+Copies of providers, branches and rooms ^LsrcDesc
+
+Uses ^LsrcUsLb
+
+Maps ^LsrcMpLb
 
 ## Drawing
 ```json
@@ -335,7 +345,7 @@ RoomScanner Squad 9 | Team 17 | 2026-11-27 | D11 v1 ^t377a763
 			"frameId": null,
 			"roundness": null,
 			"seed": 58173283,
-			"version": 1,
+			"version": 2,
 			"versionNonce": 58173283,
 			"isDeleted": false,
 			"boundElements": [],
@@ -346,11 +356,11 @@ RoomScanner Squad 9 | Team 17 | 2026-11-27 | D11 v1 ^t377a763
 			"type": "text",
 			"x": 46.48197413470098,
 			"y": 145.9683119067857,
-			"width": 486.9375,
+			"width": 471.4375,
 			"height": 23.75,
-			"text": "RoomScanner Squad 9 | Team 17 | 2026-11-27 | D11 v1",
-			"originalText": "RoomScanner Squad 9 | Team 17 | 2026-11-27 | D11 v1",
-			"rawText": "RoomScanner Squad 9 | Team 17 | 2026-11-27 | D11 v1",
+			"text": "RoomScanner Squad 9 | Team 17 | 2026-11-30 | D11 v2",
+			"originalText": "RoomScanner Squad 9 | Team 17 | 2026-11-30 | D11 v2",
+			"rawText": "RoomScanner Squad 9 | Team 17 | 2026-11-30 | D11 v2",
 			"fontSize": 19,
 			"fontFamily": 2,
 			"textAlign": "left",
@@ -391,7 +401,7 @@ RoomScanner Squad 9 | Team 17 | 2026-11-27 | D11 v1 ^t377a763
 			"type": "rectangle",
 			"x": 180,
 			"y": 566,
-			"width": 2890,
+			"width": 3450,
 			"height": 797,
 			"created": null,
 			"hasTextLink": false,
@@ -424,7 +434,7 @@ RoomScanner Squad 9 | Team 17 | 2026-11-27 | D11 v1 ^t377a763
 			"type": "rectangle",
 			"x": 582.4405,
 			"y": 1820,
-			"width": 2097.5595,
+			"width": 2657.5595,
 			"height": 264,
 			"created": null,
 			"hasTextLink": false,
@@ -457,7 +467,7 @@ RoomScanner Squad 9 | Team 17 | 2026-11-27 | D11 v1 ^t377a763
 			"type": "rectangle",
 			"x": 582.4405,
 			"y": 2677,
-			"width": 2097.5595,
+			"width": 2657.5595,
 			"height": 264,
 			"created": null,
 			"hasTextLink": false,
@@ -528,7 +538,7 @@ RoomScanner Squad 9 | Team 17 | 2026-11-27 | D11 v1 ^t377a763
 			"type": "rectangle",
 			"x": 140,
 			"y": 434,
-			"width": 2970,
+			"width": 3530,
 			"height": 3334,
 			"customData": {
 				"legacyTextWrap": true
@@ -576,7 +586,8 @@ RoomScanner Squad 9 | Team 17 | 2026-11-27 | D11 v1 ^t377a763
 			"created": null,
 			"hasTextLink": false,
 			"labelPosition": null,
-			"baseFontSize": null
+			"baseFontSize": null,
+			"link": null
 		},
 		{
 			"angle": 0,
@@ -1441,7 +1452,7 @@ RoomScanner Squad 9 | Team 17 | 2026-11-27 | D11 v1 ^t377a763
 			"frameId": null,
 			"roundness": null,
 			"seed": 2024,
-			"version": 78,
+			"version": 79,
 			"versionNonce": 1116544403,
 			"isDeleted": false,
 			"boundElements": [],
@@ -1450,13 +1461,13 @@ RoomScanner Squad 9 | Team 17 | 2026-11-27 | D11 v1 ^t377a763
 			"locked": false,
 			"id": "bloDe3Pz",
 			"type": "text",
-			"x": 1369.3610064540026,
+			"x": 1360.0128619227526,
 			"y": 1261.25,
-			"width": 273.1298828125,
+			"width": 291.826171875,
 			"height": 17.5,
-			"text": "Consumes listing changes for shared rooms",
-			"originalText": "Consumes listing changes for shared rooms",
-			"rawText": "Consumes listing changes for shared rooms",
+			"text": "Consumes room, branch and provider changes",
+			"originalText": "Consumes room, branch and provider changes",
+			"rawText": "Consumes room, branch and provider changes",
 			"fontSize": 14,
 			"fontFamily": 2,
 			"textAlign": "center",
@@ -1506,7 +1517,7 @@ RoomScanner Squad 9 | Team 17 | 2026-11-27 | D11 v1 ^t377a763
 			"locked": false,
 			"id": "partner_event_listener",
 			"type": "rectangle",
-			"x": 1920,
+			"x": 2480,
 			"y": 1183,
 			"width": 330,
 			"height": 120,
@@ -1541,7 +1552,7 @@ RoomScanner Squad 9 | Team 17 | 2026-11-27 | D11 v1 ^t377a763
 			"locked": false,
 			"id": "HYYgE5ay",
 			"type": "text",
-			"x": 1980.528076171875,
+			"x": 2540.528076171875,
 			"y": 1198.5,
 			"width": 208.94384765625,
 			"height": 26.25,
@@ -1585,7 +1596,7 @@ RoomScanner Squad 9 | Team 17 | 2026-11-27 | D11 v1 ^t377a763
 			"locked": false,
 			"id": "X9gIcsbb",
 			"type": "text",
-			"x": 1994.94873046875,
+			"x": 2554.94873046875,
 			"y": 1228.5,
 			"width": 180.1025390625,
 			"height": 18.75,
@@ -1629,7 +1640,7 @@ RoomScanner Squad 9 | Team 17 | 2026-11-27 | D11 v1 ^t377a763
 			"locked": false,
 			"id": "2NbG841A",
 			"type": "text",
-			"x": 1997.44873046875,
+			"x": 2557.44873046875,
 			"y": 1252.5,
 			"width": 175.1025390625,
 			"height": 35,
@@ -1685,7 +1696,7 @@ RoomScanner Squad 9 | Team 17 | 2026-11-27 | D11 v1 ^t377a763
 			"locked": false,
 			"id": "partner_request_listener",
 			"type": "rectangle",
-			"x": 2310,
+			"x": 2870,
 			"y": 1183,
 			"width": 330,
 			"height": 120,
@@ -1720,7 +1731,7 @@ RoomScanner Squad 9 | Team 17 | 2026-11-27 | D11 v1 ^t377a763
 			"locked": false,
 			"id": "mL4JmmzZ",
 			"type": "text",
-			"x": 2358.26953125,
+			"x": 2918.26953125,
 			"y": 1198.5,
 			"width": 233.4609375,
 			"height": 26.25,
@@ -1764,7 +1775,7 @@ RoomScanner Squad 9 | Team 17 | 2026-11-27 | D11 v1 ^t377a763
 			"locked": false,
 			"id": "Da9rPXAC",
 			"type": "text",
-			"x": 2384.94873046875,
+			"x": 2944.94873046875,
 			"y": 1228.5,
 			"width": 180.1025390625,
 			"height": 18.75,
@@ -1808,7 +1819,7 @@ RoomScanner Squad 9 | Team 17 | 2026-11-27 | D11 v1 ^t377a763
 			"locked": false,
 			"id": "OuMOTTSZ",
 			"type": "text",
-			"x": 2390.94873046875,
+			"x": 2950.94873046875,
 			"y": 1252.5,
 			"width": 168.1025390625,
 			"height": 35,
@@ -1864,7 +1875,7 @@ RoomScanner Squad 9 | Team 17 | 2026-11-27 | D11 v1 ^t377a763
 			"locked": false,
 			"id": "booking_reply_listener",
 			"type": "rectangle",
-			"x": 2700,
+			"x": 3260,
 			"y": 1183,
 			"width": 330,
 			"height": 120,
@@ -1899,7 +1910,7 @@ RoomScanner Squad 9 | Team 17 | 2026-11-27 | D11 v1 ^t377a763
 			"locked": false,
 			"id": "dRbUWxFJ",
 			"type": "text",
-			"x": 2757.021240234375,
+			"x": 3317.021240234375,
 			"y": 1198.5,
 			"width": 215.95751953125,
 			"height": 26.25,
@@ -1943,7 +1954,7 @@ RoomScanner Squad 9 | Team 17 | 2026-11-27 | D11 v1 ^t377a763
 			"locked": false,
 			"id": "uOApu6eb",
 			"type": "text",
-			"x": 2774.94873046875,
+			"x": 3334.94873046875,
 			"y": 1228.5,
 			"width": 180.1025390625,
 			"height": 18.75,
@@ -1987,7 +1998,7 @@ RoomScanner Squad 9 | Team 17 | 2026-11-27 | D11 v1 ^t377a763
 			"locked": false,
 			"id": "WDIaHdvZ",
 			"type": "text",
-			"x": 2781.73486328125,
+			"x": 3341.73486328125,
 			"y": 1252.5,
 			"width": 166.5302734375,
 			"height": 35,
@@ -2469,7 +2480,7 @@ RoomScanner Squad 9 | Team 17 | 2026-11-27 | D11 v1 ^t377a763
 			"locked": false,
 			"id": "partner_booking_relay_service",
 			"type": "rectangle",
-			"x": 2310,
+			"x": 2870,
 			"y": 1904,
 			"width": 330,
 			"height": 120,
@@ -2504,7 +2515,7 @@ RoomScanner Squad 9 | Team 17 | 2026-11-27 | D11 v1 ^t377a763
 			"locked": false,
 			"id": "X27kRB4F",
 			"type": "text",
-			"x": 2332.014404296875,
+			"x": 2892.014404296875,
 			"y": 1919.5,
 			"width": 285.97119140625,
 			"height": 26.25,
@@ -2548,7 +2559,7 @@ RoomScanner Squad 9 | Team 17 | 2026-11-27 | D11 v1 ^t377a763
 			"locked": false,
 			"id": "agb6viVg",
 			"type": "text",
-			"x": 2388.69873046875,
+			"x": 2948.69873046875,
 			"y": 1949.5,
 			"width": 172.6025390625,
 			"height": 18.75,
@@ -2592,7 +2603,7 @@ RoomScanner Squad 9 | Team 17 | 2026-11-27 | D11 v1 ^t377a763
 			"locked": false,
 			"id": "kqjom0wO",
 			"type": "text",
-			"x": 2392.517578125,
+			"x": 2952.517578125,
 			"y": 1973.5,
 			"width": 164.96484375,
 			"height": 35,
@@ -3018,7 +3029,7 @@ RoomScanner Squad 9 | Team 17 | 2026-11-27 | D11 v1 ^t377a763
 			"locked": false,
 			"id": "rating_snapshot_model",
 			"type": "rectangle",
-			"x": 1920,
+			"x": 2480,
 			"y": 2761,
 			"width": 330,
 			"height": 120,
@@ -3053,7 +3064,7 @@ RoomScanner Squad 9 | Team 17 | 2026-11-27 | D11 v1 ^t377a763
 			"locked": false,
 			"id": "bBaklb3r",
 			"type": "text",
-			"x": 1970.0126953125,
+			"x": 2530.0126953125,
 			"y": 2785.25,
 			"width": 229.974609375,
 			"height": 26.25,
@@ -3097,7 +3108,7 @@ RoomScanner Squad 9 | Team 17 | 2026-11-27 | D11 v1 ^t377a763
 			"locked": false,
 			"id": "ez5PC3Kw",
 			"type": "text",
-			"x": 1989.5361328125,
+			"x": 2549.5361328125,
 			"y": 2815.25,
 			"width": 190.927734375,
 			"height": 18.75,
@@ -3141,7 +3152,7 @@ RoomScanner Squad 9 | Team 17 | 2026-11-27 | D11 v1 ^t377a763
 			"locked": false,
 			"id": "t8PGmu4W",
 			"type": "text",
-			"x": 1950.40380859375,
+			"x": 2510.40380859375,
 			"y": 2839.25,
 			"width": 269.1923828125,
 			"height": 17.5,
@@ -3197,7 +3208,7 @@ RoomScanner Squad 9 | Team 17 | 2026-11-27 | D11 v1 ^t377a763
 			"locked": false,
 			"id": "forwarded_booking_model",
 			"type": "rectangle",
-			"x": 2310,
+			"x": 2870,
 			"y": 2761,
 			"width": 330,
 			"height": 120,
@@ -3232,7 +3243,7 @@ RoomScanner Squad 9 | Team 17 | 2026-11-27 | D11 v1 ^t377a763
 			"locked": false,
 			"id": "sn3Fpug1",
 			"type": "text",
-			"x": 2383.950439453125,
+			"x": 2943.950439453125,
 			"y": 2785.25,
 			"width": 182.09912109375,
 			"height": 26.25,
@@ -3276,7 +3287,7 @@ RoomScanner Squad 9 | Team 17 | 2026-11-27 | D11 v1 ^t377a763
 			"locked": false,
 			"id": "DmAwd3NY",
 			"type": "text",
-			"x": 2379.5361328125,
+			"x": 2939.5361328125,
 			"y": 2815.25,
 			"width": 190.927734375,
 			"height": 18.75,
@@ -3320,7 +3331,7 @@ RoomScanner Squad 9 | Team 17 | 2026-11-27 | D11 v1 ^t377a763
 			"locked": false,
 			"id": "LwGKw6jR",
 			"type": "text",
-			"x": 2355.54541015625,
+			"x": 2915.54541015625,
 			"y": 2839.25,
 			"width": 238.9091796875,
 			"height": 17.5,
@@ -3583,7 +3594,7 @@ RoomScanner Squad 9 | Team 17 | 2026-11-27 | D11 v1 ^t377a763
 			"locked": false,
 			"id": "outbox_relay",
 			"type": "rectangle",
-			"x": 2310,
+			"x": 2870,
 			"y": 3450,
 			"width": 330,
 			"height": 120,
@@ -3618,7 +3629,7 @@ RoomScanner Squad 9 | Team 17 | 2026-11-27 | D11 v1 ^t377a763
 			"locked": false,
 			"id": "Ory2VOw9",
 			"type": "text",
-			"x": 2411.384765625,
+			"x": 2971.384765625,
 			"y": 3474.25,
 			"width": 127.23046875,
 			"height": 26.25,
@@ -3662,7 +3673,7 @@ RoomScanner Squad 9 | Team 17 | 2026-11-27 | D11 v1 ^t377a763
 			"locked": false,
 			"id": "o3tAU11H",
 			"type": "text",
-			"x": 2384.94873046875,
+			"x": 2944.94873046875,
 			"y": 3504.25,
 			"width": 180.1025390625,
 			"height": 18.75,
@@ -3706,7 +3717,7 @@ RoomScanner Squad 9 | Team 17 | 2026-11-27 | D11 v1 ^t377a763
 			"locked": false,
 			"id": "RFH88I2N",
 			"type": "text",
-			"x": 2371.490234375,
+			"x": 2931.490234375,
 			"y": 3528.25,
 			"width": 207.01953125,
 			"height": 17.5,
@@ -4112,7 +4123,7 @@ RoomScanner Squad 9 | Team 17 | 2026-11-27 | D11 v1 ^t377a763
 			"locked": false,
 			"id": "discovery_service__stack1",
 			"type": "rectangle",
-			"x": 2320,
+			"x": 2880,
 			"y": 200,
 			"width": 330,
 			"height": 120,
@@ -4147,7 +4158,7 @@ RoomScanner Squad 9 | Team 17 | 2026-11-27 | D11 v1 ^t377a763
 			"locked": false,
 			"id": "discovery_service",
 			"type": "rectangle",
-			"x": 2310,
+			"x": 2870,
 			"y": 190,
 			"width": 330,
 			"height": 120,
@@ -4182,7 +4193,7 @@ RoomScanner Squad 9 | Team 17 | 2026-11-27 | D11 v1 ^t377a763
 			"locked": false,
 			"id": "YdJZRhwl",
 			"type": "text",
-			"x": 2374.055419921875,
+			"x": 2934.055419921875,
 			"y": 202,
 			"width": 201.88916015625,
 			"height": 26.25,
@@ -4226,7 +4237,7 @@ RoomScanner Squad 9 | Team 17 | 2026-11-27 | D11 v1 ^t377a763
 			"locked": false,
 			"id": "m5JnElMO",
 			"type": "text",
-			"x": 2410.382080078125,
+			"x": 2970.382080078125,
 			"y": 232,
 			"width": 129.23583984375,
 			"height": 18.75,
@@ -4270,7 +4281,7 @@ RoomScanner Squad 9 | Team 17 | 2026-11-27 | D11 v1 ^t377a763
 			"locked": false,
 			"id": "HGZAtcsj",
 			"type": "text",
-			"x": 2393.29345703125,
+			"x": 2953.29345703125,
 			"y": 256,
 			"width": 163.4130859375,
 			"height": 17.5,
@@ -4346,7 +4357,7 @@ RoomScanner Squad 9 | Team 17 | 2026-11-27 | D11 v1 ^t377a763
 			"locked": false,
 			"id": "kafka_broker",
 			"type": "rectangle",
-			"x": 3470,
+			"x": 4030,
 			"y": 1123.5755,
 			"width": 300,
 			"height": 746,
@@ -4381,7 +4392,7 @@ RoomScanner Squad 9 | Team 17 | 2026-11-27 | D11 v1 ^t377a763
 			"locked": false,
 			"id": "s1ABh1ck",
 			"type": "text",
-			"x": 3559.30712890625,
+			"x": 4119.30712890625,
 			"y": 1456.5755,
 			"width": 121.3857421875,
 			"height": 26.25,
@@ -4425,7 +4436,7 @@ RoomScanner Squad 9 | Team 17 | 2026-11-27 | D11 v1 ^t377a763
 			"locked": false,
 			"id": "n9PRTwEZ",
 			"type": "text",
-			"x": 3539.1259765625,
+			"x": 4099.1259765625,
 			"y": 1486.5755,
 			"width": 161.748046875,
 			"height": 18.75,
@@ -4469,7 +4480,7 @@ RoomScanner Squad 9 | Team 17 | 2026-11-27 | D11 v1 ^t377a763
 			"locked": false,
 			"id": "hvz8pz3h",
 			"type": "text",
-			"x": 3497.0419921875,
+			"x": 4057.0419921875,
 			"y": 1510.5755,
 			"width": 245.916015625,
 			"height": 17.5,
@@ -4792,7 +4803,7 @@ RoomScanner Squad 9 | Team 17 | 2026-11-27 | D11 v1 ^t377a763
 			"frameId": null,
 			"roundness": null,
 			"seed": 2097,
-			"version": 82,
+			"version": 83,
 			"versionNonce": 1474663507,
 			"isDeleted": false,
 			"boundElements": [],
@@ -4801,13 +4812,13 @@ RoomScanner Squad 9 | Team 17 | 2026-11-27 | D11 v1 ^t377a763
 			"locked": false,
 			"id": "DDeUh88P",
 			"type": "text",
-			"x": 1425.926209119774,
+			"x": 1404.526306776024,
 			"y": 4010.4058996083695,
-			"width": 171.9853515625,
+			"width": 214.78515625,
 			"height": 35,
-			"text": "Plans, publications,\nforwarded bookings, ratings",
-			"originalText": "Plans, publications,\nforwarded bookings, ratings",
-			"rawText": "Plans, publications,\nforwarded bookings, ratings",
+			"text": "Plans, publications, source copies,\nforwarded bookings, ratings",
+			"originalText": "Plans, publications, source copies,\nforwarded bookings, ratings",
+			"rawText": "Plans, publications, source copies,\nforwarded bookings, ratings",
 			"fontSize": 14,
 			"fontFamily": 2,
 			"textAlign": "center",
@@ -5028,7 +5039,7 @@ RoomScanner Squad 9 | Team 17 | 2026-11-27 | D11 v1 ^t377a763
 			"locked": false,
 			"id": "shared_pms",
 			"type": "rectangle",
-			"x": 4371.950667199663,
+			"x": 4931.950667199663,
 			"y": 1433.8683882492705,
 			"width": 360,
 			"height": 120,
@@ -5063,7 +5074,7 @@ RoomScanner Squad 9 | Team 17 | 2026-11-27 | D11 v1 ^t377a763
 			"locked": false,
 			"id": "rcIGJnpL",
 			"type": "text",
-			"x": 4492.421614465288,
+			"x": 5052.421614465288,
 			"y": 1445.8683882492705,
 			"width": 119.05810546875,
 			"height": 26.25,
@@ -5107,7 +5118,7 @@ RoomScanner Squad 9 | Team 17 | 2026-11-27 | D11 v1 ^t377a763
 			"locked": false,
 			"id": "FQjJt4c3",
 			"type": "text",
-			"x": 4420.649397668413,
+			"x": 4980.649397668413,
 			"y": 1475.8683882492705,
 			"width": 262.6025390625,
 			"height": 18.75,
@@ -5151,7 +5162,7 @@ RoomScanner Squad 9 | Team 17 | 2026-11-27 | D11 v1 ^t377a763
 			"locked": false,
 			"id": "7I42kWyH",
 			"type": "text",
-			"x": 4417.709944543413,
+			"x": 4977.709944543413,
 			"y": 1499.8683882492705,
 			"width": 268.4814453125,
 			"height": 17.5,
@@ -5193,7 +5204,7 @@ RoomScanner Squad 9 | Team 17 | 2026-11-27 | D11 v1 ^t377a763
 			"locked": false,
 			"id": "Ev6BftaT",
 			"type": "text",
-			"x": 4069.853594590063,
+			"x": 4629.853594590063,
 			"y": 1466.3683882492703,
 			"width": 89.0595703125,
 			"height": 22.5,
@@ -5235,7 +5246,7 @@ RoomScanner Squad 9 | Team 17 | 2026-11-27 | D11 v1 ^t377a763
 			"locked": false,
 			"id": "904btR3c",
 			"type": "text",
-			"x": 2781.5026694911344,
+			"x": 3341.5026694911344,
 			"y": 834.2866603174732,
 			"width": 65.0126953125,
 			"height": 22.5,
@@ -5277,7 +5288,7 @@ RoomScanner Squad 9 | Team 17 | 2026-11-27 | D11 v1 ^t377a763
 			"locked": false,
 			"id": "VDDgf9i7",
 			"type": "text",
-			"x": 3144.031483568913,
+			"x": 3704.031483568913,
 			"y": 3477.0937032862175,
 			"width": 78.046875,
 			"height": 22.5,
@@ -5319,7 +5330,7 @@ RoomScanner Squad 9 | Team 17 | 2026-11-27 | D11 v1 ^t377a763
 			"locked": false,
 			"id": "iwoHnxBF",
 			"type": "text",
-			"x": 3051.806856482119,
+			"x": 3611.806856482119,
 			"y": 2011.3618483938085,
 			"width": 51.0380859375,
 			"height": 22.5,
@@ -5361,7 +5372,7 @@ RoomScanner Squad 9 | Team 17 | 2026-11-27 | D11 v1 ^t377a763
 			"locked": false,
 			"id": "VmqNQbzw",
 			"type": "text",
-			"x": 3225.233034694956,
+			"x": 3785.233034694956,
 			"y": 1214.8484106251801,
 			"width": 65.0126953125,
 			"height": 22.5,
@@ -5403,7 +5414,7 @@ RoomScanner Squad 9 | Team 17 | 2026-11-27 | D11 v1 ^t377a763
 			"locked": false,
 			"id": "QGOIRCTD",
 			"type": "text",
-			"x": 2888.1324071934673,
+			"x": 3448.1324071934673,
 			"y": 964.1900715752038,
 			"width": 65.0126953125,
 			"height": 22.5,
@@ -5529,7 +5540,7 @@ RoomScanner Squad 9 | Team 17 | 2026-11-27 | D11 v1 ^t377a763
 			"locked": false,
 			"id": "M7ioMzkf",
 			"type": "text",
-			"x": 2869.4940704797464,
+			"x": 3429.4940704797464,
 			"y": 1717.9410404773141,
 			"width": 59.02734375,
 			"height": 22.5,
@@ -5571,7 +5582,7 @@ RoomScanner Squad 9 | Team 17 | 2026-11-27 | D11 v1 ^t377a763
 			"locked": false,
 			"id": "a95IBcf4",
 			"type": "text",
-			"x": 2827.011112854135,
+			"x": 3387.011112854135,
 			"y": 2699.4290143012886,
 			"width": 114.0380859375,
 			"height": 22.5,
@@ -5613,7 +5624,7 @@ RoomScanner Squad 9 | Team 17 | 2026-11-27 | D11 v1 ^t377a763
 			"locked": false,
 			"id": "Ro64NEnB",
 			"type": "text",
-			"x": 2953.1048349352986,
+			"x": 3513.1048349352986,
 			"y": 1056.1232359363175,
 			"width": 65.0126953125,
 			"height": 22.5,
@@ -5697,7 +5708,7 @@ RoomScanner Squad 9 | Team 17 | 2026-11-27 | D11 v1 ^t377a763
 			"locked": false,
 			"id": "zCULsnzX",
 			"type": "text",
-			"x": 2095.7583462960083,
+			"x": 2655.7583462960083,
 			"y": 1689.2670334185527,
 			"width": 59.0361328125,
 			"height": 22.5,
@@ -5907,7 +5918,7 @@ RoomScanner Squad 9 | Team 17 | 2026-11-27 | D11 v1 ^t377a763
 			"locked": false,
 			"id": "Sif8dbOc",
 			"type": "text",
-			"x": 1946.5473022500166,
+			"x": 2506.5473022500164,
 			"y": 2267.6764232432342,
 			"width": 60.0205078125,
 			"height": 22.5,
@@ -5993,8 +6004,8 @@ RoomScanner Squad 9 | Team 17 | 2026-11-27 | D11 v1 ^t377a763
 			"type": "text",
 			"x": 1102.5475124901714,
 			"y": 1893.2650851240096,
-			"width": 73.68277058211372,
-			"height": 25.37026128987372,
+			"width": 73.66014099121094,
+			"height": 25.370261289873724,
 			"text": "Triggers",
 			"originalText": "Triggers",
 			"rawText": "Triggers",
@@ -6201,7 +6212,7 @@ RoomScanner Squad 9 | Team 17 | 2026-11-27 | D11 v1 ^t377a763
 			"locked": false,
 			"id": "D6ULLYLr",
 			"type": "text",
-			"x": 2505.392094158326,
+			"x": 3065.392094158326,
 			"y": 373.11585121287965,
 			"width": 76.025390625,
 			"height": 22.5,
@@ -6285,7 +6296,7 @@ RoomScanner Squad 9 | Team 17 | 2026-11-27 | D11 v1 ^t377a763
 			"locked": false,
 			"id": "kML2gsdH",
 			"type": "text",
-			"x": 2484.6604969594337,
+			"x": 3044.6604969594337,
 			"y": 1641.2418846372702,
 			"width": 59.02734375,
 			"height": 22.5,
@@ -6327,7 +6338,7 @@ RoomScanner Squad 9 | Team 17 | 2026-11-27 | D11 v1 ^t377a763
 			"locked": false,
 			"id": "SZxy97S0",
 			"type": "text",
-			"x": 2015.7282359288195,
+			"x": 2575.7282359288192,
 			"y": 3640.4860819270807,
 			"width": 52.03125,
 			"height": 22.5,
@@ -6537,7 +6548,7 @@ RoomScanner Squad 9 | Team 17 | 2026-11-27 | D11 v1 ^t377a763
 			"locked": false,
 			"id": "7zWntDPM",
 			"type": "text",
-			"x": 2099.4304613974923,
+			"x": 2659.4304613974923,
 			"y": 2500.393290492916,
 			"width": 41.009765625,
 			"height": 22.5,
@@ -6579,7 +6590,7 @@ RoomScanner Squad 9 | Team 17 | 2026-11-27 | D11 v1 ^t377a763
 			"locked": false,
 			"id": "jcmot413",
 			"type": "text",
-			"x": 2422.8961760297802,
+			"x": 2982.8961760297802,
 			"y": 2448.8532096408107,
 			"width": 41.009765625,
 			"height": 22.5,
@@ -6705,7 +6716,7 @@ RoomScanner Squad 9 | Team 17 | 2026-11-27 | D11 v1 ^t377a763
 			"locked": false,
 			"id": "hYeX1sTa",
 			"type": "text",
-			"x": 1858.8046926405434,
+			"x": 2418.804692640543,
 			"y": 3476.9109311818847,
 			"width": 44.015625,
 			"height": 22.5,
@@ -6747,7 +6758,7 @@ RoomScanner Squad 9 | Team 17 | 2026-11-27 | D11 v1 ^t377a763
 			"locked": false,
 			"id": "HbjNNCcT",
 			"type": "text",
-			"x": 2264.6288743464866,
+			"x": 2824.6288743464866,
 			"y": 3141.8605578835145,
 			"width": 44.015625,
 			"height": 22.5,
@@ -6792,7 +6803,7 @@ RoomScanner Squad 9 | Team 17 | 2026-11-27 | D11 v1 ^t377a763
 			"locked": false,
 			"id": "legend",
 			"type": "rectangle",
-			"x": 3590,
+			"x": 4150,
 			"y": 3894,
 			"width": 620,
 			"height": 200,
@@ -6822,7 +6833,7 @@ RoomScanner Squad 9 | Team 17 | 2026-11-27 | D11 v1 ^t377a763
 			"locked": false,
 			"id": "MYasuVca",
 			"type": "text",
-			"x": 3606,
+			"x": 4166,
 			"y": 3904,
 			"width": 66.73828125,
 			"height": 25,
@@ -6867,7 +6878,7 @@ RoomScanner Squad 9 | Team 17 | 2026-11-27 | D11 v1 ^t377a763
 			"locked": false,
 			"id": "legend_sw_0",
 			"type": "rectangle",
-			"x": 3606,
+			"x": 4166,
 			"y": 3944,
 			"width": 26,
 			"height": 18,
@@ -6897,7 +6908,7 @@ RoomScanner Squad 9 | Team 17 | 2026-11-27 | D11 v1 ^t377a763
 			"locked": false,
 			"id": "91wCCIOn",
 			"type": "text",
-			"x": 3640,
+			"x": 4200,
 			"y": 3944,
 			"width": 77.548828125,
 			"height": 18.75,
@@ -6942,7 +6953,7 @@ RoomScanner Squad 9 | Team 17 | 2026-11-27 | D11 v1 ^t377a763
 			"locked": false,
 			"id": "legend_sw_1",
 			"type": "rectangle",
-			"x": 3806,
+			"x": 4366,
 			"y": 3944,
 			"width": 26,
 			"height": 18,
@@ -6972,7 +6983,7 @@ RoomScanner Squad 9 | Team 17 | 2026-11-27 | D11 v1 ^t377a763
 			"locked": false,
 			"id": "1WzToxoC",
 			"type": "text",
-			"x": 3840,
+			"x": 4400,
 			"y": 3944,
 			"width": 65.0390625,
 			"height": 18.75,
@@ -7017,7 +7028,7 @@ RoomScanner Squad 9 | Team 17 | 2026-11-27 | D11 v1 ^t377a763
 			"locked": false,
 			"id": "legend_sw_2",
 			"type": "rectangle",
-			"x": 4006,
+			"x": 4566,
 			"y": 3944,
 			"width": 26,
 			"height": 18,
@@ -7047,7 +7058,7 @@ RoomScanner Squad 9 | Team 17 | 2026-11-27 | D11 v1 ^t377a763
 			"locked": false,
 			"id": "C2iAeIKf",
 			"type": "text",
-			"x": 4040,
+			"x": 4600,
 			"y": 3944,
 			"width": 106.69921875,
 			"height": 18.75,
@@ -7089,7 +7100,7 @@ RoomScanner Squad 9 | Team 17 | 2026-11-27 | D11 v1 ^t377a763
 			"locked": false,
 			"id": "legend_sync",
 			"type": "arrow",
-			"x": 3606,
+			"x": 4166,
 			"y": 3994,
 			"width": 60,
 			"height": 0,
@@ -7138,7 +7149,7 @@ RoomScanner Squad 9 | Team 17 | 2026-11-27 | D11 v1 ^t377a763
 			"locked": false,
 			"id": "VW7rOUXH",
 			"type": "text",
-			"x": 3680,
+			"x": 4240,
 			"y": 3985,
 			"width": 82.55126953125,
 			"height": 18.75,
@@ -7180,7 +7191,7 @@ RoomScanner Squad 9 | Team 17 | 2026-11-27 | D11 v1 ^t377a763
 			"locked": false,
 			"id": "aPgHTlls",
 			"type": "text",
-			"x": 3606,
+			"x": 4166,
 			"y": 4046,
 			"width": 546.25390625,
 			"height": 32.5,
@@ -7225,7 +7236,7 @@ RoomScanner Squad 9 | Team 17 | 2026-11-27 | D11 v1 ^t377a763
 			"version": 115,
 			"versionNonce": 380497299,
 			"isDeleted": false,
-			"boundElements": null,
+			"boundElements": [],
 			"updated": 1795749498883,
 			"created": 1795749497380,
 			"link": null,
@@ -7258,12 +7269,13 @@ RoomScanner Squad 9 | Team 17 | 2026-11-27 | D11 v1 ^t377a763
 			},
 			"startArrowhead": null,
 			"endArrowhead": "arrow",
-			"elbowed": false
+			"elbowed": false,
+			"hasTextLink": false
 		},
 		{
 			"id": "3rtjeaAB",
 			"type": "arrow",
-			"x": 2485.945177939256,
+			"x": 3045.945177939256,
 			"y": 428,
 			"width": 0.8615013870748953,
 			"height": 102,
@@ -7285,7 +7297,7 @@ RoomScanner Squad 9 | Team 17 | 2026-11-27 | D11 v1 ^t377a763
 			"version": 257,
 			"versionNonce": 1148371741,
 			"isDeleted": false,
-			"boundElements": null,
+			"boundElements": [],
 			"updated": 1795749737799,
 			"created": 1795749518971,
 			"link": null,
@@ -7318,14 +7330,15 @@ RoomScanner Squad 9 | Team 17 | 2026-11-27 | D11 v1 ^t377a763
 			},
 			"startArrowhead": null,
 			"endArrowhead": "arrow",
-			"elbowed": false
+			"elbowed": false,
+			"hasTextLink": false
 		},
 		{
 			"id": "Nc4sv3ay",
 			"type": "arrow",
-			"x": 4365.950667199663,
+			"x": 4925.950667199663,
 			"y": 1493.907995612149,
-			"width": 589.9506671996637,
+			"width": 589.9506671996633,
 			"height": 2.714497024972161,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
@@ -7345,7 +7358,7 @@ RoomScanner Squad 9 | Team 17 | 2026-11-27 | D11 v1 ^t377a763
 			"version": 129,
 			"versionNonce": 802749555,
 			"isDeleted": false,
-			"boundElements": null,
+			"boundElements": [],
 			"updated": 1795749542945,
 			"created": 1795749538363,
 			"link": null,
@@ -7356,7 +7369,7 @@ RoomScanner Squad 9 | Team 17 | 2026-11-27 | D11 v1 ^t377a763
 					0
 				],
 				[
-					-589.9506671996637,
+					-589.9506671996633,
 					2.714497024972161
 				]
 			],
@@ -7378,14 +7391,15 @@ RoomScanner Squad 9 | Team 17 | 2026-11-27 | D11 v1 ^t377a763
 			},
 			"startArrowhead": null,
 			"endArrowhead": "arrow",
-			"elbowed": false
+			"elbowed": false,
+			"hasTextLink": false
 		},
 		{
 			"id": "cX94WXMf",
 			"type": "arrow",
-			"x": 2646,
+			"x": 3206,
 			"y": 2003.7822666014479,
-			"width": 906.8983311837969,
+			"width": 906.8983311837965,
 			"height": 128.20676660144795,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
@@ -7403,7 +7417,7 @@ RoomScanner Squad 9 | Team 17 | 2026-11-27 | D11 v1 ^t377a763
 			"version": 472,
 			"versionNonce": 283182963,
 			"isDeleted": false,
-			"boundElements": null,
+			"boundElements": [],
 			"updated": 1795750977073,
 			"created": 1795749597705,
 			"link": null,
@@ -7414,11 +7428,11 @@ RoomScanner Squad 9 | Team 17 | 2026-11-27 | D11 v1 ^t377a763
 					0
 				],
 				[
-					906.8983311837969,
+					906.8983311837965,
 					0
 				],
 				[
-					906.8983311837969,
+					906.8983311837965,
 					-128.20676660144795
 				]
 			],
@@ -7443,7 +7457,8 @@ RoomScanner Squad 9 | Team 17 | 2026-11-27 | D11 v1 ^t377a763
 			"elbowed": true,
 			"fixedSegments": null,
 			"startIsSpecial": null,
-			"endIsSpecial": null
+			"endIsSpecial": null,
+			"hasTextLink": false
 		},
 		{
 			"id": "H2qHAkf5",
@@ -7468,7 +7483,7 @@ RoomScanner Squad 9 | Team 17 | 2026-11-27 | D11 v1 ^t377a763
 			"version": 83,
 			"versionNonce": 252097245,
 			"isDeleted": false,
-			"boundElements": null,
+			"boundElements": [],
 			"updated": 1795749618116,
 			"created": 1795749616826,
 			"link": null,
@@ -7504,14 +7519,15 @@ RoomScanner Squad 9 | Team 17 | 2026-11-27 | D11 v1 ^t377a763
 			"elbowed": true,
 			"fixedSegments": null,
 			"startIsSpecial": null,
-			"endIsSpecial": null
+			"endIsSpecial": null,
+			"hasTextLink": false
 		},
 		{
 			"id": "AencC2ng",
 			"type": "arrow",
-			"x": 2646,
+			"x": 3206,
 			"y": 3503.696820719876,
-			"width": 974.0300000000002,
+			"width": 974.0300000000007,
 			"height": 1628.1213207198762,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
@@ -7529,7 +7545,7 @@ RoomScanner Squad 9 | Team 17 | 2026-11-27 | D11 v1 ^t377a763
 			"version": 154,
 			"versionNonce": 1845617469,
 			"isDeleted": false,
-			"boundElements": null,
+			"boundElements": [],
 			"updated": 1795749632132,
 			"created": 1795749630338,
 			"link": null,
@@ -7540,11 +7556,11 @@ RoomScanner Squad 9 | Team 17 | 2026-11-27 | D11 v1 ^t377a763
 					0
 				],
 				[
-					974.0300000000002,
+					974.0300000000007,
 					0
 				],
 				[
-					974.0300000000002,
+					974.0300000000007,
 					-1628.1213207198762
 				]
 			],
@@ -7569,7 +7585,8 @@ RoomScanner Squad 9 | Team 17 | 2026-11-27 | D11 v1 ^t377a763
 			"elbowed": true,
 			"fixedSegments": null,
 			"startIsSpecial": null,
-			"endIsSpecial": null
+			"endIsSpecial": null,
+			"hasTextLink": false
 		},
 		{
 			"id": "LFQyh031",
@@ -7594,7 +7611,7 @@ RoomScanner Squad 9 | Team 17 | 2026-11-27 | D11 v1 ^t377a763
 			"version": 65,
 			"versionNonce": 703188211,
 			"isDeleted": false,
-			"boundElements": null,
+			"boundElements": [],
 			"updated": 1795749656839,
 			"created": 1795749655058,
 			"link": null,
@@ -7630,7 +7647,8 @@ RoomScanner Squad 9 | Team 17 | 2026-11-27 | D11 v1 ^t377a763
 			"elbowed": true,
 			"fixedSegments": null,
 			"startIsSpecial": null,
-			"endIsSpecial": null
+			"endIsSpecial": null,
+			"hasTextLink": false
 		},
 		{
 			"id": "6hZqveCs",
@@ -7655,7 +7673,7 @@ RoomScanner Squad 9 | Team 17 | 2026-11-27 | D11 v1 ^t377a763
 			"version": 67,
 			"versionNonce": 285564819,
 			"isDeleted": false,
-			"boundElements": null,
+			"boundElements": [],
 			"updated": 1795749670164,
 			"created": 1795749667516,
 			"link": null,
@@ -7691,12 +7709,13 @@ RoomScanner Squad 9 | Team 17 | 2026-11-27 | D11 v1 ^t377a763
 			"elbowed": true,
 			"fixedSegments": null,
 			"startIsSpecial": null,
-			"endIsSpecial": null
+			"endIsSpecial": null,
+			"hasTextLink": false
 		},
 		{
 			"id": "7nj1Qzdp",
 			"type": "arrow",
-			"x": 3464,
+			"x": 4024,
 			"y": 1243.3948451915087,
 			"width": 428,
 			"height": 0.38284519150874985,
@@ -7716,7 +7735,7 @@ RoomScanner Squad 9 | Team 17 | 2026-11-27 | D11 v1 ^t377a763
 			"version": 95,
 			"versionNonce": 274662109,
 			"isDeleted": false,
-			"boundElements": null,
+			"boundElements": [],
 			"updated": 1795749703852,
 			"created": 1795749699388,
 			"link": null,
@@ -7752,12 +7771,13 @@ RoomScanner Squad 9 | Team 17 | 2026-11-27 | D11 v1 ^t377a763
 			"elbowed": true,
 			"fixedSegments": null,
 			"startIsSpecial": null,
-			"endIsSpecial": null
+			"endIsSpecial": null,
+			"hasTextLink": false
 		},
 		{
 			"id": "TQZ7apzo",
 			"type": "arrow",
-			"x": 3565.9913629348357,
+			"x": 4125.991362934836,
 			"y": 1117.5755,
 			"width": 1090.9583629348358,
 			"height": 95.42450000000008,
@@ -7777,7 +7797,7 @@ RoomScanner Squad 9 | Team 17 | 2026-11-27 | D11 v1 ^t377a763
 			"version": 127,
 			"versionNonce": 1742583325,
 			"isDeleted": false,
-			"boundElements": null,
+			"boundElements": [],
 			"updated": 1795749727242,
 			"created": 1795749715031,
 			"link": null,
@@ -7821,14 +7841,15 @@ RoomScanner Squad 9 | Team 17 | 2026-11-27 | D11 v1 ^t377a763
 			"elbowed": true,
 			"fixedSegments": null,
 			"startIsSpecial": null,
-			"endIsSpecial": null
+			"endIsSpecial": null,
+			"hasTextLink": false
 		},
 		{
 			"id": "RLTiOh3B",
 			"type": "arrow",
-			"x": 3620.03,
+			"x": 4180.030000000001,
 			"y": 1117.5755,
-			"width": 1534.9970000000003,
+			"width": 1534.9970000000008,
 			"height": 182.00423062574896,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
@@ -7846,7 +7867,7 @@ RoomScanner Squad 9 | Team 17 | 2026-11-27 | D11 v1 ^t377a763
 			"version": 122,
 			"versionNonce": 1989062589,
 			"isDeleted": false,
-			"boundElements": null,
+			"boundElements": [],
 			"updated": 1795750977076,
 			"created": 1795749731654,
 			"link": null,
@@ -7861,11 +7882,11 @@ RoomScanner Squad 9 | Team 17 | 2026-11-27 | D11 v1 ^t377a763
 					-122.57973062574888
 				],
 				[
-					-1534.9970000000003,
+					-1534.9970000000008,
 					-122.57973062574888
 				],
 				[
-					-1534.9970000000003,
+					-1534.9970000000008,
 					59.42450000000008
 				]
 			],
@@ -7902,14 +7923,15 @@ RoomScanner Squad 9 | Team 17 | 2026-11-27 | D11 v1 ^t377a763
 				}
 			],
 			"startIsSpecial": false,
-			"endIsSpecial": false
+			"endIsSpecial": false,
+			"hasTextLink": false
 		},
 		{
 			"id": "SIGFtSGv",
 			"type": "arrow",
-			"x": 3703.7548347090915,
+			"x": 4263.7548347090915,
 			"y": 1117.5755,
-			"width": 2197.786886848839,
+			"width": 2757.786886848839,
 			"height": 311.5164715059128,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
@@ -7927,7 +7949,7 @@ RoomScanner Squad 9 | Team 17 | 2026-11-27 | D11 v1 ^t377a763
 			"version": 221,
 			"versionNonce": 939241501,
 			"isDeleted": false,
-			"boundElements": null,
+			"boundElements": [],
 			"updated": 1795750977076,
 			"created": 1795749749383,
 			"link": null,
@@ -7942,11 +7964,11 @@ RoomScanner Squad 9 | Team 17 | 2026-11-27 | D11 v1 ^t377a763
 					-252.09197150591274
 				],
 				[
-					-2197.786886848839,
+					-2757.786886848839,
 					-252.09197150591274
 				],
 				[
-					-2197.786886848839,
+					-2757.786886848839,
 					59.42450000000008
 				]
 			],
@@ -7983,12 +8005,13 @@ RoomScanner Squad 9 | Team 17 | 2026-11-27 | D11 v1 ^t377a763
 				}
 			],
 			"startIsSpecial": false,
-			"endIsSpecial": false
+			"endIsSpecial": false,
+			"hasTextLink": false
 		},
 		{
 			"id": "BQr1mxFd",
 			"type": "arrow",
-			"x": 2865.033,
+			"x": 3425.033,
 			"y": 1309,
 			"width": 219.0329999999999,
 			"height": 623.8203130196935,
@@ -8008,7 +8031,7 @@ RoomScanner Squad 9 | Team 17 | 2026-11-27 | D11 v1 ^t377a763
 			"version": 156,
 			"versionNonce": 1829056083,
 			"isDeleted": false,
-			"boundElements": null,
+			"boundElements": [],
 			"updated": 1795751462638,
 			"created": 1795749783192,
 			"link": null,
@@ -8048,12 +8071,13 @@ RoomScanner Squad 9 | Team 17 | 2026-11-27 | D11 v1 ^t377a763
 			"elbowed": true,
 			"fixedSegments": null,
 			"startIsSpecial": null,
-			"endIsSpecial": null
+			"endIsSpecial": null,
+			"hasTextLink": false
 		},
 		{
 			"id": "JoWz4h5P",
 			"type": "arrow",
-			"x": 2475.033,
+			"x": 3035.033,
 			"y": 1309,
 			"width": 0,
 			"height": 589,
@@ -8073,7 +8097,7 @@ RoomScanner Squad 9 | Team 17 | 2026-11-27 | D11 v1 ^t377a763
 			"version": 92,
 			"versionNonce": 1624613139,
 			"isDeleted": false,
-			"boundElements": null,
+			"boundElements": [],
 			"updated": 1795750977073,
 			"created": 1795749791743,
 			"link": null,
@@ -8109,14 +8133,15 @@ RoomScanner Squad 9 | Team 17 | 2026-11-27 | D11 v1 ^t377a763
 			"elbowed": true,
 			"fixedSegments": null,
 			"startIsSpecial": null,
-			"endIsSpecial": null
+			"endIsSpecial": null,
+			"hasTextLink": false
 		},
 		{
 			"id": "ZIOUVGnr",
 			"type": "arrow",
-			"x": 2085.033,
+			"x": 2645.033,
 			"y": 1309,
-			"width": 363.22910014551894,
+			"width": 923.2291001455189,
 			"height": 620.3355717207892,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
@@ -8134,7 +8159,7 @@ RoomScanner Squad 9 | Team 17 | 2026-11-27 | D11 v1 ^t377a763
 			"version": 117,
 			"versionNonce": 1239218707,
 			"isDeleted": false,
-			"boundElements": null,
+			"boundElements": [],
 			"updated": 1795751715206,
 			"created": 1795749806199,
 			"link": null,
@@ -8149,7 +8174,7 @@ RoomScanner Squad 9 | Team 17 | 2026-11-27 | D11 v1 ^t377a763
 					620.3355717207892
 				],
 				[
-					-363.22910014551894,
+					-923.2291001455189,
 					620.3355717207892
 				]
 			],
@@ -8174,7 +8199,8 @@ RoomScanner Squad 9 | Team 17 | 2026-11-27 | D11 v1 ^t377a763
 			"elbowed": true,
 			"fixedSegments": null,
 			"startIsSpecial": null,
-			"endIsSpecial": null
+			"endIsSpecial": null,
+			"hasTextLink": false
 		},
 		{
 			"id": "EN3l79Zk",
@@ -8199,7 +8225,7 @@ RoomScanner Squad 9 | Team 17 | 2026-11-27 | D11 v1 ^t377a763
 			"version": 215,
 			"versionNonce": 1073824467,
 			"isDeleted": false,
-			"boundElements": null,
+			"boundElements": [],
 			"updated": 1795751067025,
 			"created": 1795749848651,
 			"link": null,
@@ -8255,7 +8281,8 @@ RoomScanner Squad 9 | Team 17 | 2026-11-27 | D11 v1 ^t377a763
 				}
 			],
 			"startIsSpecial": false,
-			"endIsSpecial": false
+			"endIsSpecial": false,
+			"hasTextLink": false
 		},
 		{
 			"id": "s4JtZ8sW",
@@ -8280,7 +8307,7 @@ RoomScanner Squad 9 | Team 17 | 2026-11-27 | D11 v1 ^t377a763
 			"version": 51,
 			"versionNonce": 117063603,
 			"isDeleted": false,
-			"boundElements": null,
+			"boundElements": [],
 			"updated": 1795751715206,
 			"created": 1795749929770,
 			"link": null,
@@ -8316,7 +8343,8 @@ RoomScanner Squad 9 | Team 17 | 2026-11-27 | D11 v1 ^t377a763
 			"elbowed": true,
 			"fixedSegments": null,
 			"startIsSpecial": null,
-			"endIsSpecial": null
+			"endIsSpecial": null,
+			"hasTextLink": false
 		},
 		{
 			"id": "wg11m0VH",
@@ -8341,7 +8369,7 @@ RoomScanner Squad 9 | Team 17 | 2026-11-27 | D11 v1 ^t377a763
 			"version": 130,
 			"versionNonce": 1738395987,
 			"isDeleted": false,
-			"boundElements": null,
+			"boundElements": [],
 			"updated": 1795751715206,
 			"created": 1795749971266,
 			"link": null,
@@ -8377,7 +8405,8 @@ RoomScanner Squad 9 | Team 17 | 2026-11-27 | D11 v1 ^t377a763
 			"elbowed": true,
 			"fixedSegments": null,
 			"startIsSpecial": null,
-			"endIsSpecial": null
+			"endIsSpecial": null,
+			"hasTextLink": false
 		},
 		{
 			"id": "5QWGqqox",
@@ -8402,7 +8431,7 @@ RoomScanner Squad 9 | Team 17 | 2026-11-27 | D11 v1 ^t377a763
 			"version": 90,
 			"versionNonce": 1025388275,
 			"isDeleted": false,
-			"boundElements": null,
+			"boundElements": [],
 			"updated": 1795751715206,
 			"created": 1795749991780,
 			"link": null,
@@ -8446,7 +8475,8 @@ RoomScanner Squad 9 | Team 17 | 2026-11-27 | D11 v1 ^t377a763
 			"elbowed": true,
 			"fixedSegments": null,
 			"startIsSpecial": null,
-			"endIsSpecial": null
+			"endIsSpecial": null,
+			"hasTextLink": false
 		},
 		{
 			"id": "2Nb5m18P",
@@ -8471,7 +8501,7 @@ RoomScanner Squad 9 | Team 17 | 2026-11-27 | D11 v1 ^t377a763
 			"version": 244,
 			"versionNonce": 1778505875,
 			"isDeleted": false,
-			"boundElements": null,
+			"boundElements": [],
 			"updated": 1795751715206,
 			"created": 1795750458229,
 			"link": null,
@@ -8531,7 +8561,8 @@ RoomScanner Squad 9 | Team 17 | 2026-11-27 | D11 v1 ^t377a763
 				}
 			],
 			"startIsSpecial": false,
-			"endIsSpecial": false
+			"endIsSpecial": false,
+			"hasTextLink": false
 		},
 		{
 			"id": "g2uSpV5K",
@@ -8556,7 +8587,7 @@ RoomScanner Squad 9 | Team 17 | 2026-11-27 | D11 v1 ^t377a763
 			"version": 88,
 			"versionNonce": 1836529373,
 			"isDeleted": false,
-			"boundElements": null,
+			"boundElements": [],
 			"updated": 1795750893654,
 			"created": 1795750892210,
 			"link": null,
@@ -8592,14 +8623,15 @@ RoomScanner Squad 9 | Team 17 | 2026-11-27 | D11 v1 ^t377a763
 			"elbowed": true,
 			"fixedSegments": null,
 			"startIsSpecial": null,
-			"endIsSpecial": null
+			"endIsSpecial": null,
+			"hasTextLink": false
 		},
 		{
 			"id": "WUxdiuGi",
 			"type": "arrow",
 			"x": 911.9627913593706,
 			"y": 1309,
-			"width": 1467.9832110329291,
+			"width": 2027.9832110329291,
 			"height": 589,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
@@ -8617,7 +8649,7 @@ RoomScanner Squad 9 | Team 17 | 2026-11-27 | D11 v1 ^t377a763
 			"version": 615,
 			"versionNonce": 997307069,
 			"isDeleted": false,
-			"boundElements": null,
+			"boundElements": [],
 			"updated": 1795751428341,
 			"created": 1795750957791,
 			"link": null,
@@ -8632,11 +8664,11 @@ RoomScanner Squad 9 | Team 17 | 2026-11-27 | D11 v1 ^t377a763
 					229.76430367421244
 				],
 				[
-					1467.9832110329291,
+					2027.9832110329291,
 					229.76430367421244
 				],
 				[
-					1467.9832110329291,
+					2027.9832110329291,
 					589
 				]
 			],
@@ -8673,7 +8705,8 @@ RoomScanner Squad 9 | Team 17 | 2026-11-27 | D11 v1 ^t377a763
 				}
 			],
 			"startIsSpecial": false,
-			"endIsSpecial": false
+			"endIsSpecial": false,
+			"hasTextLink": false
 		},
 		{
 			"id": "PaEJpoNl",
@@ -8698,7 +8731,7 @@ RoomScanner Squad 9 | Team 17 | 2026-11-27 | D11 v1 ^t377a763
 			"version": 518,
 			"versionNonce": 1970885683,
 			"isDeleted": false,
-			"boundElements": null,
+			"boundElements": [],
 			"updated": 1795751071753,
 			"created": 1795751002608,
 			"link": null,
@@ -8734,7 +8767,8 @@ RoomScanner Squad 9 | Team 17 | 2026-11-27 | D11 v1 ^t377a763
 			"elbowed": true,
 			"fixedSegments": null,
 			"startIsSpecial": null,
-			"endIsSpecial": null
+			"endIsSpecial": null,
+			"hasTextLink": false
 		},
 		{
 			"id": "Ss0MvmkA",
@@ -8759,7 +8793,7 @@ RoomScanner Squad 9 | Team 17 | 2026-11-27 | D11 v1 ^t377a763
 			"version": 282,
 			"versionNonce": 756793075,
 			"isDeleted": false,
-			"boundElements": null,
+			"boundElements": [],
 			"updated": 1795751506331,
 			"created": 1795751042442,
 			"link": null,
@@ -8815,7 +8849,8 @@ RoomScanner Squad 9 | Team 17 | 2026-11-27 | D11 v1 ^t377a763
 				}
 			],
 			"startIsSpecial": false,
-			"endIsSpecial": false
+			"endIsSpecial": false,
+			"hasTextLink": false
 		},
 		{
 			"id": "5OTCcVfP",
@@ -8840,7 +8875,7 @@ RoomScanner Squad 9 | Team 17 | 2026-11-27 | D11 v1 ^t377a763
 			"version": 256,
 			"versionNonce": 1006587443,
 			"isDeleted": false,
-			"boundElements": null,
+			"boundElements": [],
 			"updated": 1795751715206,
 			"created": 1795751080486,
 			"link": null,
@@ -8896,14 +8931,15 @@ RoomScanner Squad 9 | Team 17 | 2026-11-27 | D11 v1 ^t377a763
 				}
 			],
 			"startIsSpecial": false,
-			"endIsSpecial": false
+			"endIsSpecial": false,
+			"hasTextLink": false
 		},
 		{
 			"id": "sO44bcIx",
 			"type": "arrow",
-			"x": 2370.1614790552785,
+			"x": 2930.1614790552785,
 			"y": 2030,
-			"width": 1413.8156965153503,
+			"width": 1973.8156965153503,
 			"height": 724.9999999999995,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
@@ -8921,7 +8957,7 @@ RoomScanner Squad 9 | Team 17 | 2026-11-27 | D11 v1 ^t377a763
 			"version": 95,
 			"versionNonce": 739057437,
 			"isDeleted": false,
-			"boundElements": null,
+			"boundElements": [],
 			"updated": 1795751109301,
 			"created": 1795751105851,
 			"link": null,
@@ -8936,11 +8972,11 @@ RoomScanner Squad 9 | Team 17 | 2026-11-27 | D11 v1 ^t377a763
 					362.5
 				],
 				[
-					-1413.8156965153503,
+					-1973.8156965153503,
 					362.5
 				],
 				[
-					-1413.8156965153503,
+					-1973.8156965153503,
 					724.9999999999995
 				]
 			],
@@ -8965,7 +9001,8 @@ RoomScanner Squad 9 | Team 17 | 2026-11-27 | D11 v1 ^t377a763
 			"elbowed": true,
 			"fixedSegments": null,
 			"startIsSpecial": null,
-			"endIsSpecial": null
+			"endIsSpecial": null,
+			"hasTextLink": false
 		},
 		{
 			"id": "4nmN3StH",
@@ -8990,7 +9027,7 @@ RoomScanner Squad 9 | Team 17 | 2026-11-27 | D11 v1 ^t377a763
 			"version": 271,
 			"versionNonce": 1931056275,
 			"isDeleted": false,
-			"boundElements": null,
+			"boundElements": [],
 			"updated": 1795751578679,
 			"created": 1795751144033,
 			"link": null,
@@ -9061,7 +9098,8 @@ RoomScanner Squad 9 | Team 17 | 2026-11-27 | D11 v1 ^t377a763
 				}
 			],
 			"startIsSpecial": false,
-			"endIsSpecial": false
+			"endIsSpecial": false,
+			"hasTextLink": false
 		},
 		{
 			"id": "knggXz96",
@@ -9086,7 +9124,7 @@ RoomScanner Squad 9 | Team 17 | 2026-11-27 | D11 v1 ^t377a763
 			"version": 274,
 			"versionNonce": 1119849011,
 			"isDeleted": false,
-			"boundElements": null,
+			"boundElements": [],
 			"updated": 1795751578679,
 			"created": 1795751186927,
 			"link": null,
@@ -9142,7 +9180,8 @@ RoomScanner Squad 9 | Team 17 | 2026-11-27 | D11 v1 ^t377a763
 				}
 			],
 			"startIsSpecial": false,
-			"endIsSpecial": false
+			"endIsSpecial": false,
+			"hasTextLink": false
 		},
 		{
 			"id": "VjL5pOuu",
@@ -9167,7 +9206,7 @@ RoomScanner Squad 9 | Team 17 | 2026-11-27 | D11 v1 ^t377a763
 			"version": 81,
 			"versionNonce": 100470739,
 			"isDeleted": false,
-			"boundElements": null,
+			"boundElements": [],
 			"updated": 1795751715206,
 			"created": 1795751209728,
 			"link": null,
@@ -9203,15 +9242,16 @@ RoomScanner Squad 9 | Team 17 | 2026-11-27 | D11 v1 ^t377a763
 			"elbowed": true,
 			"fixedSegments": null,
 			"startIsSpecial": null,
-			"endIsSpecial": null
+			"endIsSpecial": null,
+			"hasTextLink": false
 		},
 		{
 			"id": "7X6Fcb8S",
 			"type": "arrow",
-			"x": 1721.803899854481,
-			"y": 1995.445543954478,
-			"width": 363.22910014551894,
-			"height": 759.5544560455221,
+			"x": 1722,
+			"y": 1964,
+			"width": 923,
+			"height": 791,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
 			"backgroundColor": "transparent",
@@ -9228,7 +9268,7 @@ RoomScanner Squad 9 | Team 17 | 2026-11-27 | D11 v1 ^t377a763
 			"version": 106,
 			"versionNonce": 2047974771,
 			"isDeleted": false,
-			"boundElements": null,
+			"boundElements": [],
 			"updated": 1795751715206,
 			"created": 1795751228354,
 			"link": null,
@@ -9239,12 +9279,12 @@ RoomScanner Squad 9 | Team 17 | 2026-11-27 | D11 v1 ^t377a763
 					0
 				],
 				[
-					363.22910014551894,
+					923,
 					0
 				],
 				[
-					363.22910014551894,
-					759.5544560455221
+					923,
+					791
 				]
 			],
 			"startBinding": {
@@ -9268,14 +9308,15 @@ RoomScanner Squad 9 | Team 17 | 2026-11-27 | D11 v1 ^t377a763
 			"elbowed": true,
 			"fixedSegments": null,
 			"startIsSpecial": null,
-			"endIsSpecial": null
+			"endIsSpecial": null,
+			"hasTextLink": false
 		},
 		{
 			"id": "Ha7hnwmG",
 			"type": "arrow",
-			"x": 2431.2583957156303,
+			"x": 2991.2583957156303,
 			"y": 2030,
-			"width": 808.5202451955286,
+			"width": 1368.5202451955286,
 			"height": 725,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
@@ -9293,7 +9334,7 @@ RoomScanner Squad 9 | Team 17 | 2026-11-27 | D11 v1 ^t377a763
 			"version": 655,
 			"versionNonce": 260461341,
 			"isDeleted": false,
-			"boundElements": null,
+			"boundElements": [],
 			"updated": 1795751428341,
 			"created": 1795751256173,
 			"link": null,
@@ -9308,11 +9349,11 @@ RoomScanner Squad 9 | Team 17 | 2026-11-27 | D11 v1 ^t377a763
 					264.37849148842906
 				],
 				[
-					-808.5202451955286,
+					-1368.5202451955286,
 					264.37849148842906
 				],
 				[
-					-808.5202451955286,
+					-1368.5202451955286,
 					725
 				]
 			],
@@ -9349,14 +9390,15 @@ RoomScanner Squad 9 | Team 17 | 2026-11-27 | D11 v1 ^t377a763
 				}
 			],
 			"startIsSpecial": false,
-			"endIsSpecial": false
+			"endIsSpecial": false,
+			"hasTextLink": false
 		},
 		{
 			"id": "Gbfu0PD6",
 			"type": "arrow",
-			"x": 2475.033,
+			"x": 3035.033,
 			"y": 3576,
-			"width": 869.174732602879,
+			"width": 1429.174732602879,
 			"height": 91.73332684191473,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
@@ -9374,7 +9416,7 @@ RoomScanner Squad 9 | Team 17 | 2026-11-27 | D11 v1 ^t377a763
 			"version": 165,
 			"versionNonce": 1096141779,
 			"isDeleted": false,
-			"boundElements": null,
+			"boundElements": [],
 			"updated": 1795751578679,
 			"created": 1795751320534,
 			"link": null,
@@ -9389,11 +9431,11 @@ RoomScanner Squad 9 | Team 17 | 2026-11-27 | D11 v1 ^t377a763
 					91.73332684191473
 				],
 				[
-					-869.174732602879,
+					-1429.174732602879,
 					91.73332684191473
 				],
 				[
-					-869.174732602879,
+					-1429.174732602879,
 					0
 				]
 			],
@@ -9430,14 +9472,15 @@ RoomScanner Squad 9 | Team 17 | 2026-11-27 | D11 v1 ^t377a763
 				}
 			],
 			"startIsSpecial": false,
-			"endIsSpecial": false
+			"endIsSpecial": false,
+			"hasTextLink": false
 		},
 		{
 			"id": "pDhFdrMl",
 			"type": "arrow",
 			"x": 1721,
 			"y": 3510.012,
-			"width": 364.0329999999999,
+			"width": 924.0329999999999,
 			"height": 623.0120000000002,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
@@ -9455,7 +9498,7 @@ RoomScanner Squad 9 | Team 17 | 2026-11-27 | D11 v1 ^t377a763
 			"version": 88,
 			"versionNonce": 820543709,
 			"isDeleted": false,
-			"boundElements": null,
+			"boundElements": [],
 			"updated": 1795751335034,
 			"created": 1795751333921,
 			"link": null,
@@ -9466,11 +9509,11 @@ RoomScanner Squad 9 | Team 17 | 2026-11-27 | D11 v1 ^t377a763
 					0
 				],
 				[
-					364.0329999999999,
+					924.0329999999999,
 					0
 				],
 				[
-					364.0329999999999,
+					924.0329999999999,
 					-623.0120000000002
 				]
 			],
@@ -9495,14 +9538,15 @@ RoomScanner Squad 9 | Team 17 | 2026-11-27 | D11 v1 ^t377a763
 			"elbowed": true,
 			"fixedSegments": null,
 			"startIsSpecial": null,
-			"endIsSpecial": null
+			"endIsSpecial": null,
+			"hasTextLink": false
 		},
 		{
 			"id": "1uoVzhNV",
 			"type": "arrow",
 			"x": 1677.5316326163595,
 			"y": 3444,
-			"width": 797.5013673836404,
+			"width": 1357.5013673836404,
 			"height": 557,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
@@ -9520,7 +9564,7 @@ RoomScanner Squad 9 | Team 17 | 2026-11-27 | D11 v1 ^t377a763
 			"version": 109,
 			"versionNonce": 1123211635,
 			"isDeleted": false,
-			"boundElements": null,
+			"boundElements": [],
 			"updated": 1795751578679,
 			"created": 1795751344924,
 			"link": null,
@@ -9535,11 +9579,11 @@ RoomScanner Squad 9 | Team 17 | 2026-11-27 | D11 v1 ^t377a763
 					-274.5124265192544
 				],
 				[
-					797.5013673836404,
+					1357.5013673836404,
 					-274.5124265192544
 				],
 				[
-					797.5013673836404,
+					1357.5013673836404,
 					-557
 				]
 			],
@@ -9576,7 +9620,8 @@ RoomScanner Squad 9 | Team 17 | 2026-11-27 | D11 v1 ^t377a763
 				}
 			],
 			"startIsSpecial": false,
-			"endIsSpecial": false
+			"endIsSpecial": false,
+			"hasTextLink": false
 		},
 		{
 			"id": "MJ8dMQ07",
@@ -9601,7 +9646,7 @@ RoomScanner Squad 9 | Team 17 | 2026-11-27 | D11 v1 ^t377a763
 			"version": 39,
 			"versionNonce": 1797355677,
 			"isDeleted": false,
-			"boundElements": null,
+			"boundElements": [],
 			"updated": 1795751364536,
 			"created": 1795751363614,
 			"link": null,
@@ -9637,12 +9682,13 @@ RoomScanner Squad 9 | Team 17 | 2026-11-27 | D11 v1 ^t377a763
 			"elbowed": true,
 			"fixedSegments": null,
 			"startIsSpecial": null,
-			"endIsSpecial": null
+			"endIsSpecial": null,
+			"hasTextLink": false
 		},
 		{
 			"id": "7zvcyE1I",
 			"type": "arrow",
-			"x": 2475.033,
+			"x": 3035.033,
 			"y": 2030,
 			"width": 0,
 			"height": 725,
@@ -9662,7 +9708,7 @@ RoomScanner Squad 9 | Team 17 | 2026-11-27 | D11 v1 ^t377a763
 			"version": 109,
 			"versionNonce": 636711123,
 			"isDeleted": false,
-			"boundElements": null,
+			"boundElements": [],
 			"updated": 1795751432867,
 			"created": 1795751431212,
 			"link": null,
@@ -9698,14 +9744,15 @@ RoomScanner Squad 9 | Team 17 | 2026-11-27 | D11 v1 ^t377a763
 			"elbowed": true,
 			"fixedSegments": null,
 			"startIsSpecial": null,
-			"endIsSpecial": null
+			"endIsSpecial": null,
+			"hasTextLink": false
 		},
 		{
 			"id": "H34YQrtj",
 			"type": "arrow",
-			"x": 2646,
+			"x": 3206,
 			"y": 1964.012,
-			"width": 1219.9592049073206,
+			"width": 1779.9592049073206,
 			"height": 1479.988,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
@@ -9723,7 +9770,7 @@ RoomScanner Squad 9 | Team 17 | 2026-11-27 | D11 v1 ^t377a763
 			"version": 402,
 			"versionNonce": 1423782675,
 			"isDeleted": false,
-			"boundElements": null,
+			"boundElements": [],
 			"updated": 1795751578679,
 			"created": 1795751446916,
 			"link": null,
@@ -9742,11 +9789,11 @@ RoomScanner Squad 9 | Team 17 | 2026-11-27 | D11 v1 ^t377a763
 					1345.0101625960194
 				],
 				[
-					-1048.8648298133292,
+					-1608.8648298133292,
 					1345.0101625960194
 				],
 				[
-					-1048.8648298133292,
+					-1608.8648298133292,
 					1479.988
 				]
 			],
@@ -9794,7 +9841,8 @@ RoomScanner Squad 9 | Team 17 | 2026-11-27 | D11 v1 ^t377a763
 				}
 			],
 			"startIsSpecial": false,
-			"endIsSpecial": false
+			"endIsSpecial": false,
+			"hasTextLink": false
 		},
 		{
 			"id": "7hwhxYq1",
@@ -9819,7 +9867,7 @@ RoomScanner Squad 9 | Team 17 | 2026-11-27 | D11 v1 ^t377a763
 			"version": 622,
 			"versionNonce": 1132689171,
 			"isDeleted": false,
-			"boundElements": null,
+			"boundElements": [],
 			"updated": 1795751715206,
 			"created": 1795751554110,
 			"link": null,
@@ -9920,7 +9968,323 @@ RoomScanner Squad 9 | Team 17 | 2026-11-27 | D11 v1 ^t377a763
 				}
 			],
 			"startIsSpecial": false,
-			"endIsSpecial": false
+			"endIsSpecial": false,
+			"hasTextLink": false
+		},
+		{
+			"angle": 0,
+			"strokeColor": "#5D82A8",
+			"backgroundColor": "#85BBF0",
+			"fillStyle": "solid",
+			"strokeWidth": 2,
+			"strokeStyle": "solid",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [
+				"listing_source_model_group"
+			],
+			"frameId": null,
+			"roundness": {
+				"type": 3,
+				"value": 12
+			},
+			"seed": 90101,
+			"version": 1,
+			"versionNonce": 630707,
+			"isDeleted": false,
+			"boundElements": [
+				{
+					"id": "7X6Fcb8S",
+					"type": "arrow"
+				},
+				{
+					"id": "pDhFdrMl",
+					"type": "arrow"
+				}
+			],
+			"updated": 1795751335034,
+			"link": null,
+			"locked": false,
+			"id": "listing_source_model",
+			"type": "rectangle",
+			"x": 1888,
+			"y": 2761,
+			"width": 420,
+			"height": 120,
+			"customData": {
+				"legacyTextWrap": true
+			},
+			"index": "b3T",
+			"created": null,
+			"hasTextLink": false
+		},
+		{
+			"angle": 0,
+			"strokeColor": "#1a1a1a",
+			"backgroundColor": "transparent",
+			"fillStyle": "solid",
+			"strokeWidth": 1,
+			"strokeStyle": "solid",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [
+				"listing_source_model_group"
+			],
+			"frameId": null,
+			"roundness": null,
+			"seed": 90102,
+			"version": 1,
+			"versionNonce": 630714,
+			"isDeleted": false,
+			"boundElements": [],
+			"updated": 1795685510941,
+			"link": null,
+			"locked": false,
+			"id": "LsrcName",
+			"type": "text",
+			"x": 1993.528076171875,
+			"y": 2785.25,
+			"width": 208.94384765625,
+			"height": 26.25,
+			"text": "Listing Source Replica",
+			"originalText": "Listing Source Replica",
+			"rawText": "Listing Source Replica",
+			"fontSize": 21,
+			"fontFamily": 2,
+			"textAlign": "center",
+			"verticalAlign": "top",
+			"containerId": null,
+			"autoResize": true,
+			"lineHeight": 1.25,
+			"index": "b3U",
+			"created": null,
+			"hasTextLink": false,
+			"labelPosition": null,
+			"baseFontSize": null
+		},
+		{
+			"angle": 0,
+			"strokeColor": "#1a1a1a",
+			"backgroundColor": "transparent",
+			"fillStyle": "solid",
+			"strokeWidth": 1,
+			"strokeStyle": "solid",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [
+				"listing_source_model_group"
+			],
+			"frameId": null,
+			"roundness": null,
+			"seed": 90103,
+			"version": 1,
+			"versionNonce": 630721,
+			"isDeleted": false,
+			"boundElements": [],
+			"updated": 1795685510941,
+			"link": null,
+			"locked": false,
+			"id": "LsrcKind",
+			"type": "text",
+			"x": 2002.5361328125,
+			"y": 2815.25,
+			"width": 190.927734375,
+			"height": 18.75,
+			"text": "[Component: Domain Model]",
+			"originalText": "[Component: Domain Model]",
+			"rawText": "[Component: Domain Model]",
+			"fontSize": 15,
+			"fontFamily": 2,
+			"textAlign": "center",
+			"verticalAlign": "top",
+			"containerId": null,
+			"autoResize": true,
+			"lineHeight": 1.25,
+			"index": "b3V",
+			"created": null,
+			"hasTextLink": false,
+			"labelPosition": null,
+			"baseFontSize": null
+		},
+		{
+			"angle": 0,
+			"strokeColor": "#1a1a1a",
+			"backgroundColor": "transparent",
+			"fillStyle": "solid",
+			"strokeWidth": 1,
+			"strokeStyle": "solid",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [
+				"listing_source_model_group"
+			],
+			"frameId": null,
+			"roundness": null,
+			"seed": 90104,
+			"version": 1,
+			"versionNonce": 630728,
+			"isDeleted": false,
+			"boundElements": [],
+			"updated": 1795685510941,
+			"link": null,
+			"locked": false,
+			"id": "LsrcDesc",
+			"type": "text",
+			"x": 1969.990234375,
+			"y": 2839.25,
+			"width": 256.01953125,
+			"height": 17.5,
+			"text": "Copies of providers, branches and rooms",
+			"originalText": "Copies of providers, branches and rooms",
+			"rawText": "Copies of providers, branches and rooms",
+			"fontSize": 14,
+			"fontFamily": 2,
+			"textAlign": "center",
+			"verticalAlign": "top",
+			"containerId": null,
+			"autoResize": true,
+			"lineHeight": 1.25,
+			"index": "b3W",
+			"created": null,
+			"hasTextLink": false,
+			"labelPosition": null,
+			"baseFontSize": null
+		},
+		{
+			"id": "LsrcUses",
+			"type": "arrow",
+			"x": 1722,
+			"y": 1996,
+			"width": 376,
+			"height": 759,
+			"angle": 0,
+			"strokeColor": "#1e1e1e",
+			"backgroundColor": "transparent",
+			"fillStyle": "solid",
+			"strokeWidth": 2,
+			"strokeStyle": "solid",
+			"roughness": 1,
+			"opacity": 100,
+			"groupIds": [],
+			"frameId": null,
+			"index": "b3X",
+			"roundness": null,
+			"seed": 90105,
+			"version": 1,
+			"versionNonce": 630735,
+			"isDeleted": false,
+			"boundElements": [],
+			"updated": 1795751715206,
+			"created": 1795751228354,
+			"link": null,
+			"locked": false,
+			"points": [
+				[
+					0,
+					0
+				],
+				[
+					376,
+					0
+				],
+				[
+					376,
+					759
+				]
+			],
+			"startBinding": {
+				"elementId": "publication_service",
+				"mode": "orbit",
+				"fixedPoint": [
+					1.0142857142857142,
+					0.7620461996206491
+				]
+			},
+			"endBinding": {
+				"elementId": "rating_snapshot_model",
+				"mode": "orbit",
+				"fixedPoint": [
+					0.5001,
+					-0.05
+				]
+			},
+			"startArrowhead": null,
+			"endArrowhead": "arrow",
+			"elbowed": true,
+			"fixedSegments": null,
+			"startIsSpecial": null,
+			"endIsSpecial": null,
+			"hasTextLink": false
+		},
+		{
+			"id": "LsrcMaps",
+			"type": "arrow",
+			"x": 1640,
+			"y": 3444,
+			"width": 458,
+			"height": 557,
+			"angle": 0,
+			"strokeColor": "#1e1e1e",
+			"backgroundColor": "transparent",
+			"fillStyle": "solid",
+			"strokeWidth": 2,
+			"strokeStyle": "solid",
+			"roughness": 1,
+			"opacity": 100,
+			"groupIds": [],
+			"frameId": null,
+			"index": "b3Y",
+			"roundness": null,
+			"seed": 90106,
+			"version": 1,
+			"versionNonce": 630742,
+			"isDeleted": false,
+			"boundElements": [],
+			"updated": 1795751335034,
+			"created": 1795751333921,
+			"link": null,
+			"locked": false,
+			"points": [
+				[
+					0,
+					0
+				],
+				[
+					0,
+					-424
+				],
+				[
+					458,
+					-424
+				],
+				[
+					458,
+					-557
+				]
+			],
+			"startBinding": {
+				"elementId": "pms_repository",
+				"mode": "orbit",
+				"fixedPoint": [
+					1.0142857142857142,
+					0.5001
+				]
+			},
+			"endBinding": {
+				"elementId": "rating_snapshot_model",
+				"mode": "orbit",
+				"fixedPoint": [
+					0.5001,
+					1.05
+				]
+			},
+			"startArrowhead": null,
+			"endArrowhead": "arrow",
+			"elbowed": true,
+			"fixedSegments": null,
+			"startIsSpecial": null,
+			"endIsSpecial": null,
+			"hasTextLink": false
 		},
 		{
 			"angle": 0,
@@ -9934,31 +10298,31 @@ RoomScanner Squad 9 | Team 17 | 2026-11-27 | D11 v1 ^t377a763
 			"groupIds": [],
 			"frameId": null,
 			"roundness": null,
-			"seed": 2001,
-			"version": 3,
-			"versionNonce": 1594975709,
-			"isDeleted": true,
+			"seed": 90107,
+			"version": 1,
+			"versionNonce": 630749,
+			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1795749489186,
+			"updated": 1795751281276,
 			"link": null,
 			"locked": false,
-			"id": "PhQY4Y1p",
+			"id": "LsrcUsLb",
 			"type": "text",
-			"x": 40,
-			"y": 84,
-			"width": 1011.75927734375,
-			"height": 71.25,
-			"text": "[Component Diagram] Provider Portal - PMS Integration Service ^title\n\nRoomScanner Squad 9 | Team 17 | 2026-11-26 | D11 v1 | L1 layers: entry/Controller, Service, Domain Model, Repository",
-			"originalText": "[Component Diagram] Provider Portal - PMS Integration Service ^title\n\nRoomScanner Squad 9 | Team 17 | 2026-11-26 | D11 v1 | L1 layers: entry/Controller, Service, Domain Model, Repository",
-			"rawText": "[Component Diagram] Provider Portal - PMS Integration Service ^title\n\nRoomScanner Squad 9 | Team 17 | 2026-11-26 | D11 v1 | L1 layers: entry/Controller, Service, Domain Model, Repository",
-			"fontSize": 19,
+			"x": 2112,
+			"y": 2500,
+			"width": 41.009765625,
+			"height": 22.5,
+			"text": "Uses",
+			"originalText": "Uses",
+			"rawText": "Uses",
+			"fontSize": 18,
 			"fontFamily": 2,
 			"textAlign": "left",
 			"verticalAlign": "top",
 			"containerId": null,
 			"autoResize": true,
 			"lineHeight": 1.25,
-			"index": "a1",
+			"index": "b3Z",
 			"created": null,
 			"hasTextLink": false,
 			"labelPosition": null,
@@ -9966,3185 +10330,45 @@ RoomScanner Squad 9 | Team 17 | 2026-11-27 | D11 v1 ^t377a763
 		},
 		{
 			"angle": 0,
-			"strokeColor": "#555555",
+			"strokeColor": "#1a1a1a",
 			"backgroundColor": "transparent",
 			"fillStyle": "solid",
-			"strokeWidth": 2,
+			"strokeWidth": 1,
 			"strokeStyle": "solid",
 			"roughness": 0,
 			"opacity": 100,
 			"groupIds": [],
 			"frameId": null,
 			"roundness": null,
-			"seed": 2106,
-			"version": 4,
-			"versionNonce": 1127335187,
-			"isDeleted": true,
+			"seed": 90108,
+			"version": 1,
+			"versionNonce": 630756,
+			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1795749494736,
+			"updated": 1795751366168,
 			"link": null,
 			"locked": false,
-			"id": "gateway_filter",
-			"type": "arrow",
-			"x": 385,
-			"y": 310,
-			"width": 75,
-			"height": 340,
-			"points": [
-				[
-					0,
-					0
-				],
-				[
-					0,
-					50
-				],
-				[
-					-75,
-					50
-				],
-				[
-					-75,
-					74
-				],
-				[
-					0,
-					74
-				],
-				[
-					0,
-					340
-				]
-			],
-			"lastCommittedPoint": null,
-			"startBinding": {
-				"elementId": "api_gateway",
-				"mode": "orbit",
-				"fixedPoint": [
-					0.5001,
-					1
-				]
-			},
-			"endBinding": {
-				"elementId": "security_filter",
-				"mode": "orbit",
-				"fixedPoint": [
-					0.5001,
-					0
-				]
-			},
-			"startArrowhead": null,
-			"endArrowhead": "triangle",
-			"elbowed": false,
-			"customData": {
-				"relId": "gateway_filter"
-			},
-			"index": "b0i",
+			"id": "LsrcMpLb",
+			"type": "text",
+			"x": 1830,
+			"y": 2992,
+			"width": 44.015625,
+			"height": 22.5,
+			"text": "Maps",
+			"originalText": "Maps",
+			"rawText": "Maps",
+			"fontSize": 18,
+			"fontFamily": 2,
+			"textAlign": "left",
+			"verticalAlign": "top",
+			"containerId": null,
+			"autoResize": true,
+			"lineHeight": 1.25,
+			"index": "b3a",
 			"created": null,
-			"hasTextLink": false
-		},
-		{
-			"angle": 0,
-			"strokeColor": "#555555",
-			"backgroundColor": "transparent",
-			"fillStyle": "solid",
-			"strokeWidth": 2,
-			"strokeStyle": "solid",
-			"roughness": 0,
-			"opacity": 100,
-			"groupIds": [],
-			"frameId": null,
-			"roundness": null,
-			"seed": 2107,
-			"version": 328,
-			"versionNonce": 1769632509,
-			"isDeleted": true,
-			"boundElements": [],
-			"updated": 1795749614927,
-			"link": null,
-			"locked": false,
-			"id": "filter_controller",
-			"type": "arrow",
-			"x": 385,
-			"y": 770,
-			"width": 99,
-			"height": 413,
-			"points": [
-				[
-					0,
-					0
-				],
-				[
-					0,
-					274
-				],
-				[
-					-99,
-					274
-				],
-				[
-					-99,
-					298
-				],
-				[
-					0,
-					298
-				],
-				[
-					0,
-					413
-				]
-			],
-			"lastCommittedPoint": null,
-			"startBinding": {
-				"elementId": "security_filter",
-				"mode": "orbit",
-				"fixedPoint": [
-					0.5001,
-					1
-				]
-			},
-			"endBinding": {
-				"elementId": "pms_subscription_controller",
-				"mode": "orbit",
-				"fixedPoint": [
-					0.5001,
-					0
-				]
-			},
-			"startArrowhead": null,
-			"endArrowhead": "triangle",
-			"elbowed": false,
-			"customData": {
-				"relId": "filter_controller"
-			},
-			"index": "b0j",
-			"created": null,
-			"hasTextLink": false
-		},
-		{
-			"angle": 0,
-			"strokeColor": "#555555",
-			"backgroundColor": "transparent",
-			"fillStyle": "solid",
-			"strokeWidth": 2,
-			"strokeStyle": "solid",
-			"roughness": 0,
-			"opacity": 100,
-			"groupIds": [],
-			"frameId": null,
-			"roundness": null,
-			"seed": 2108,
-			"version": 328,
-			"versionNonce": 374052317,
-			"isDeleted": true,
-			"boundElements": [],
-			"updated": 1795749843370,
-			"link": null,
-			"locked": false,
-			"id": "controller_subscription",
-			"type": "arrow",
-			"x": 330,
-			"y": 1303,
-			"width": 416.627,
-			"height": 601,
-			"points": [
-				[
-					0,
-					0
-				],
-				[
-					0,
-					45.8161
-				],
-				[
-					416.627,
-					45.8161
-				],
-				[
-					416.627,
-					601
-				]
-			],
-			"lastCommittedPoint": null,
-			"startBinding": {
-				"elementId": "pms_subscription_controller",
-				"mode": "orbit",
-				"fixedPoint": [
-					0.3333333333333333,
-					1
-				]
-			},
-			"endBinding": {
-				"elementId": "subscription_service",
-				"mode": "orbit",
-				"fixedPoint": [
-					0.33333333333333315,
-					0
-				]
-			},
-			"startArrowhead": null,
-			"endArrowhead": "triangle",
-			"elbowed": false,
-			"customData": {
-				"relId": "controller_subscription"
-			},
-			"index": "b0k",
-			"created": null,
-			"hasTextLink": false
-		},
-		{
-			"angle": 0,
-			"strokeColor": "#555555",
-			"backgroundColor": "transparent",
-			"fillStyle": "solid",
-			"strokeWidth": 2,
-			"strokeStyle": "solid",
-			"roughness": 0,
-			"opacity": 100,
-			"groupIds": [],
-			"frameId": null,
-			"roundness": null,
-			"seed": 2109,
-			"version": 328,
-			"versionNonce": 291838589,
-			"isDeleted": true,
-			"boundElements": [],
-			"updated": 1795749990178,
-			"link": null,
-			"locked": false,
-			"id": "controller_publication",
-			"type": "arrow",
-			"x": 440,
-			"y": 1303,
-			"width": 939,
-			"height": 601,
-			"points": [
-				[
-					0,
-					0
-				],
-				[
-					0,
-					102.4126
-				],
-				[
-					939,
-					102.4126
-				],
-				[
-					939,
-					601
-				]
-			],
-			"lastCommittedPoint": null,
-			"startBinding": {
-				"elementId": "pms_subscription_controller",
-				"mode": "orbit",
-				"fixedPoint": [
-					0.6666666666666666,
-					1
-				]
-			},
-			"endBinding": {
-				"elementId": "publication_service",
-				"mode": "orbit",
-				"fixedPoint": [
-					0.2,
-					0
-				]
-			},
-			"startArrowhead": null,
-			"endArrowhead": "triangle",
-			"elbowed": false,
-			"customData": {
-				"relId": "controller_publication"
-			},
-			"index": "b0l",
-			"created": null,
-			"hasTextLink": false
-		},
-		{
-			"angle": 0,
-			"strokeColor": "#555555",
-			"backgroundColor": "transparent",
-			"fillStyle": "solid",
-			"strokeWidth": 2,
-			"strokeStyle": "solid",
-			"roughness": 0,
-			"opacity": 100,
-			"groupIds": [],
-			"frameId": null,
-			"roundness": null,
-			"seed": 2110,
-			"version": 4,
-			"versionNonce": 40356125,
-			"isDeleted": true,
-			"boundElements": [],
-			"updated": 1795750890753,
-			"link": null,
-			"locked": false,
-			"id": "scheduler_subscription",
-			"type": "arrow",
-			"x": 715.5804,
-			"y": 1303,
-			"width": 239.2331,
-			"height": 601,
-			"points": [
-				[
-					0,
-					0
-				],
-				[
-					0,
-					159.009
-				],
-				[
-					155.2331,
-					159.009
-				],
-				[
-					155.2331,
-					365
-				],
-				[
-					239.2331,
-					365
-				],
-				[
-					239.2331,
-					389
-				],
-				[
-					155.2331,
-					389
-				],
-				[
-					155.2331,
-					601
-				]
-			],
-			"lastCommittedPoint": null,
-			"startBinding": {
-				"elementId": "pms_scheduler",
-				"mode": "orbit",
-				"fixedPoint": [
-					0.25000006710337547,
-					1
-				]
-			},
-			"endBinding": {
-				"elementId": "subscription_service",
-				"mode": "orbit",
-				"fixedPoint": [
-					0.6666666666666665,
-					0
-				]
-			},
-			"startArrowhead": null,
-			"endArrowhead": "triangle",
-			"elbowed": false,
-			"customData": {
-				"relId": "scheduler_subscription"
-			},
-			"index": "b0m",
-			"created": null,
-			"hasTextLink": false
-		},
-		{
-			"angle": 0,
-			"strokeColor": "#555555",
-			"backgroundColor": "transparent",
-			"fillStyle": "solid",
-			"strokeWidth": 2,
-			"strokeStyle": "solid",
-			"roughness": 0,
-			"opacity": 100,
-			"groupIds": [],
-			"frameId": null,
-			"roundness": null,
-			"seed": 2111,
-			"version": 4,
-			"versionNonce": 1005330867,
-			"isDeleted": true,
-			"boundElements": [],
-			"updated": 1795750456787,
-			"link": null,
-			"locked": false,
-			"id": "scheduler_publication",
-			"type": "arrow",
-			"x": 808.7203,
-			"y": 1303,
-			"width": 654.2797,
-			"height": 601,
-			"points": [
-				[
-					0,
-					0
-				],
-				[
-					0,
-					215.6054
-				],
-				[
-					654.2797,
-					215.6054
-				],
-				[
-					654.2797,
-					601
-				]
-			],
-			"lastCommittedPoint": null,
-			"startBinding": {
-				"elementId": "pms_scheduler",
-				"mode": "orbit",
-				"fixedPoint": [
-					0.5001,
-					1
-				]
-			},
-			"endBinding": {
-				"elementId": "publication_service",
-				"mode": "orbit",
-				"fixedPoint": [
-					0.4,
-					0
-				]
-			},
-			"startArrowhead": null,
-			"endArrowhead": "triangle",
-			"elbowed": false,
-			"customData": {
-				"relId": "scheduler_publication"
-			},
-			"index": "b0n",
-			"created": null,
-			"hasTextLink": false
-		},
-		{
-			"angle": 0,
-			"strokeColor": "#555555",
-			"backgroundColor": "transparent",
-			"fillStyle": "solid",
-			"strokeWidth": 2,
-			"strokeStyle": "solid",
-			"roughness": 0,
-			"opacity": 100,
-			"groupIds": [],
-			"frameId": null,
-			"roundness": null,
-			"seed": 2112,
-			"version": 4,
-			"versionNonce": 576270739,
-			"isDeleted": true,
-			"boundElements": [],
-			"updated": 1795750954042,
-			"link": null,
-			"locked": false,
-			"id": "scheduler_relay",
-			"type": "arrow",
-			"x": 901.8600999999999,
-			"y": 1308.9999999999998,
-			"width": 1490.6399000000001,
-			"height": 589.0000000000002,
-			"points": [
-				[
-					0,
-					0
-				],
-				[
-					1.1368683772161603e-13,
-					266.2018000000002
-				],
-				[
-					1490.6399000000001,
-					266.2018000000002
-				],
-				[
-					1490.6399000000001,
-					589.0000000000002
-				]
-			],
-			"lastCommittedPoint": null,
-			"startBinding": {
-				"elementId": "pms_scheduler",
-				"mode": "orbit",
-				"fixedPoint": [
-					0.7499999328966245,
-					1
-				]
-			},
-			"endBinding": {
-				"elementId": "partner_booking_relay_service",
-				"mode": "orbit",
-				"fixedPoint": [
-					0.25,
-					0
-				]
-			},
-			"startArrowhead": null,
-			"endArrowhead": "triangle",
-			"elbowed": false,
-			"customData": {
-				"relId": "scheduler_relay"
-			},
-			"index": "b0o",
-			"created": null,
-			"hasTextLink": false
-		},
-		{
-			"angle": 0,
-			"strokeColor": "#555555",
-			"backgroundColor": "transparent",
-			"fillStyle": "solid",
-			"strokeWidth": 2,
-			"strokeStyle": "solid",
-			"roughness": 0,
-			"opacity": 100,
-			"groupIds": [],
-			"frameId": null,
-			"roundness": null,
-			"seed": 2113,
-			"version": 5,
-			"versionNonce": 842889715,
-			"isDeleted": true,
-			"boundElements": [],
-			"updated": 1795749928101,
-			"link": null,
-			"locked": false,
-			"id": "listing_publication",
-			"type": "arrow",
-			"x": 1505.925555983161,
-			"y": 1309,
-			"width": 77,
-			"height": 588.9999999999998,
-			"points": [
-				[
-					0,
-					0
-				],
-				[
-					-0.9255559831610753,
-					131
-				],
-				[
-					76.07444401683892,
-					131
-				],
-				[
-					76.07444401683892,
-					155
-				],
-				[
-					-0.9255559831610753,
-					155
-				],
-				[
-					-0.9255559831610753,
-					322.7982
-				],
-				[
-					41.074444016838925,
-					322.7982
-				],
-				[
-					41.07444401683915,
-					588.9999999999998
-				]
-			],
-			"lastCommittedPoint": null,
-			"startBinding": {
-				"elementId": "listing_event_listener",
-				"mode": "orbit",
-				"fixedPoint": [
-					0.5001,
-					1
-				]
-			},
-			"endBinding": {
-				"elementId": "publication_service",
-				"mode": "orbit",
-				"fixedPoint": [
-					0.6,
-					0
-				]
-			},
-			"startArrowhead": null,
-			"endArrowhead": "triangle",
-			"elbowed": false,
-			"customData": {
-				"relId": "listing_publication"
-			},
-			"index": "b0p",
-			"created": null,
-			"hasTextLink": false
-		},
-		{
-			"angle": 0,
-			"strokeColor": "#555555",
-			"backgroundColor": "transparent",
-			"fillStyle": "solid",
-			"strokeWidth": 2,
-			"strokeStyle": "solid",
-			"roughness": 0,
-			"opacity": 100,
-			"groupIds": [],
-			"frameId": null,
-			"roundness": null,
-			"seed": 2114,
-			"version": 4,
-			"versionNonce": 1552519795,
-			"isDeleted": true,
-			"boundElements": [],
-			"updated": 1795749804635,
-			"link": null,
-			"locked": false,
-			"id": "partner_event_publication",
-			"type": "arrow",
-			"x": 2085,
-			"y": 1303,
-			"width": 454,
-			"height": 601,
-			"points": [
-				[
-					0,
-					0
-				],
-				[
-					0,
-					385.3946
-				],
-				[
-					-454,
-					385.3946
-				],
-				[
-					-454,
-					601
-				]
-			],
-			"lastCommittedPoint": null,
-			"startBinding": {
-				"elementId": "partner_event_listener",
-				"mode": "orbit",
-				"fixedPoint": [
-					0.5001,
-					1
-				]
-			},
-			"endBinding": {
-				"elementId": "publication_service",
-				"mode": "orbit",
-				"fixedPoint": [
-					0.8,
-					0
-				]
-			},
-			"startArrowhead": null,
-			"endArrowhead": "triangle",
-			"elbowed": false,
-			"customData": {
-				"relId": "partner_event_publication"
-			},
-			"index": "b0q",
-			"created": null,
-			"hasTextLink": false
-		},
-		{
-			"angle": 0,
-			"strokeColor": "#555555",
-			"backgroundColor": "transparent",
-			"fillStyle": "solid",
-			"strokeWidth": 2,
-			"strokeStyle": "solid",
-			"roughness": 0,
-			"opacity": 100,
-			"groupIds": [],
-			"frameId": null,
-			"roundness": null,
-			"seed": 2115,
-			"version": 4,
-			"versionNonce": 555673235,
-			"isDeleted": true,
-			"boundElements": [],
-			"updated": 1795749790359,
-			"link": null,
-			"locked": false,
-			"id": "request_relay",
-			"type": "arrow",
-			"x": 2475.032052631579,
-			"y": 1309,
-			"width": 77,
-			"height": 589,
-			"points": [
-				[
-					0,
-					0
-				],
-				[
-					-0.03205263157906302,
-					203
-				],
-				[
-					76.96794736842094,
-					203
-				],
-				[
-					76.96794736842094,
-					227
-				],
-				[
-					-0.03205263157906302,
-					227
-				],
-				[
-					0.0004093249426659895,
-					589
-				]
-			],
-			"lastCommittedPoint": null,
-			"startBinding": {
-				"elementId": "partner_request_listener",
-				"mode": "orbit",
-				"fixedPoint": [
-					0.5001,
-					1
-				]
-			},
-			"endBinding": {
-				"elementId": "partner_booking_relay_service",
-				"mode": "orbit",
-				"fixedPoint": [
-					0.5001,
-					0
-				]
-			},
-			"startArrowhead": null,
-			"endArrowhead": "triangle",
-			"elbowed": false,
-			"customData": {
-				"relId": "request_relay"
-			},
-			"index": "b0r",
-			"created": null,
-			"hasTextLink": false
-		},
-		{
-			"angle": 0,
-			"strokeColor": "#555555",
-			"backgroundColor": "transparent",
-			"fillStyle": "solid",
-			"strokeWidth": 2,
-			"strokeStyle": "solid",
-			"roughness": 0,
-			"opacity": 100,
-			"groupIds": [],
-			"frameId": null,
-			"roundness": null,
-			"seed": 2116,
-			"version": 4,
-			"versionNonce": 442589139,
-			"isDeleted": true,
-			"boundElements": [],
-			"updated": 1795749781282,
-			"link": null,
-			"locked": false,
-			"id": "reply_relay",
-			"type": "arrow",
-			"x": 2865.032602878051,
-			"y": 1309,
-			"width": 307.53260287805097,
-			"height": 589,
-			"points": [
-				[
-					0,
-					0
-				],
-				[
-					-0.032602878050965955,
-					492.5874
-				],
-				[
-					-307.53260287805097,
-					492.5874
-				],
-				[
-					-307.53260287805097,
-					589
-				]
-			],
-			"lastCommittedPoint": null,
-			"startBinding": {
-				"elementId": "booking_reply_listener",
-				"mode": "orbit",
-				"fixedPoint": [
-					0.5001,
-					1
-				]
-			},
-			"endBinding": {
-				"elementId": "partner_booking_relay_service",
-				"mode": "orbit",
-				"fixedPoint": [
-					0.75,
-					0
-				]
-			},
-			"startArrowhead": null,
-			"endArrowhead": "triangle",
-			"elbowed": false,
-			"customData": {
-				"relId": "reply_relay"
-			},
-			"index": "b0s",
-			"created": null,
-			"hasTextLink": false
-		},
-		{
-			"angle": 0,
-			"strokeColor": "#555555",
-			"backgroundColor": "transparent",
-			"fillStyle": "solid",
-			"strokeWidth": 2,
-			"strokeStyle": "solid",
-			"roughness": 0,
-			"opacity": 100,
-			"groupIds": [],
-			"frameId": null,
-			"roundness": null,
-			"seed": 2117,
-			"version": 4,
-			"versionNonce": 494457085,
-			"isDeleted": true,
-			"boundElements": [],
-			"updated": 1795749969668,
-			"link": null,
-			"locked": false,
-			"id": "subscription_publication",
-			"type": "arrow",
-			"x": 845.9762,
-			"y": 2024,
-			"width": 519.0238,
-			"height": 43.8077,
-			"points": [
-				[
-					0,
-					0
-				],
-				[
-					0,
-					43.8077
-				],
-				[
-					519.0238,
-					43.8077
-				],
-				[
-					519.0238,
-					0
-				]
-			],
-			"lastCommittedPoint": null,
-			"startBinding": {
-				"elementId": "subscription_service",
-				"mode": "orbit",
-				"fixedPoint": [
-					0.5999999999999999,
-					1
-				]
-			},
-			"endBinding": {
-				"elementId": "publication_service",
-				"mode": "orbit",
-				"fixedPoint": [
-					0.16666666666666666,
-					1
-				]
-			},
-			"startArrowhead": null,
-			"endArrowhead": "triangle",
-			"elbowed": false,
-			"customData": {
-				"relId": "subscription_publication"
-			},
-			"index": "b0t",
-			"created": null,
-			"hasTextLink": false
-		},
-		{
-			"angle": 0,
-			"strokeColor": "#555555",
-			"backgroundColor": "transparent",
-			"fillStyle": "solid",
-			"strokeWidth": 2,
-			"strokeStyle": "solid",
-			"roughness": 0,
-			"opacity": 100,
-			"groupIds": [],
-			"frameId": null,
-			"roundness": null,
-			"seed": 2118,
-			"version": 5,
-			"versionNonce": 1077618675,
-			"isDeleted": true,
-			"boundElements": [],
-			"updated": 1795751000357,
-			"link": null,
-			"locked": false,
-			"id": "subscription_uses",
-			"type": "arrow",
-			"x": 696.9524000000001,
-			"y": 2030.0000000000002,
-			"width": 77.62800000000004,
-			"height": 724.9999999999993,
-			"points": [
-				[
-					0,
-					0
-				],
-				[
-					-1.1368683772161603e-13,
-					33.99999999999977
-				],
-				[
-					-59.000000000000114,
-					33.99999999999977
-				],
-				[
-					-59.000000000000114,
-					57.99999999999977
-				],
-				[
-					-1.1368683772161603e-13,
-					57.99999999999977
-				],
-				[
-					-1.1368683772161603e-13,
-					91.92309999999978
-				],
-				[
-					18.627999999999886,
-					91.92309999999978
-				],
-				[
-					18.62799999999993,
-					724.9999999999993
-				]
-			],
-			"lastCommittedPoint": null,
-			"startBinding": {
-				"elementId": "subscription_service",
-				"mode": "orbit",
-				"fixedPoint": [
-					0.19999999999999993,
-					1
-				]
-			},
-			"endBinding": {
-				"elementId": "subscription_model",
-				"mode": "orbit",
-				"fixedPoint": [
-					0.25000006710337547,
-					0
-				]
-			},
-			"startArrowhead": null,
-			"endArrowhead": "triangle",
-			"elbowed": false,
-			"customData": {
-				"relId": "subscription_uses"
-			},
-			"index": "b0u",
-			"created": null,
-			"hasTextLink": false
-		},
-		{
-			"angle": 0,
-			"strokeColor": "#555555",
-			"backgroundColor": "transparent",
-			"fillStyle": "solid",
-			"strokeWidth": 2,
-			"strokeStyle": "solid",
-			"roughness": 0,
-			"opacity": 100,
-			"groupIds": [],
-			"frameId": null,
-			"roundness": null,
-			"seed": 2119,
-			"version": 5,
-			"versionNonce": 865207539,
-			"isDeleted": true,
-			"boundElements": [],
-			"updated": 1795751208068,
-			"link": null,
-			"locked": false,
-			"id": "publication_uses",
-			"type": "arrow",
-			"x": 1505.0403425250838,
-			"y": 2030,
-			"width": 70.04034252508382,
-			"height": 725,
-			"points": [
-				[
-					0,
-					0
-				],
-				[
-					-0.04034252508381542,
-					146.0385
-				],
-				[
-					-70.04034252508382,
-					146.0385
-				],
-				[
-					-70.04034252508382,
-					725
-				]
-			],
-			"lastCommittedPoint": null,
-			"startBinding": {
-				"elementId": "publication_service",
-				"mode": "orbit",
-				"fixedPoint": [
-					0.5001,
-					1
-				]
-			},
-			"endBinding": {
-				"elementId": "publication_model",
-				"mode": "orbit",
-				"fixedPoint": [
-					0.3333333333333333,
-					0
-				]
-			},
-			"startArrowhead": null,
-			"endArrowhead": "triangle",
-			"elbowed": false,
-			"customData": {
-				"relId": "publication_uses"
-			},
-			"index": "b0v",
-			"created": null,
-			"hasTextLink": false
-		},
-		{
-			"angle": 0,
-			"strokeColor": "#555555",
-			"backgroundColor": "transparent",
-			"fillStyle": "solid",
-			"strokeWidth": 2,
-			"strokeStyle": "solid",
-			"roughness": 0,
-			"opacity": 100,
-			"groupIds": [],
-			"frameId": null,
-			"roundness": null,
-			"seed": 2120,
-			"version": 5,
-			"versionNonce": 1153430045,
-			"isDeleted": true,
-			"boundElements": [],
-			"updated": 1795751226897,
-			"link": null,
-			"locked": false,
-			"id": "publication_rating",
-			"type": "arrow",
-			"x": 1645,
-			"y": 2030.0000000000002,
-			"width": 440.03262701061067,
-			"height": 724.9999999999998,
-			"points": [
-				[
-					0,
-					0
-				],
-				[
-					0,
-					200.15379999999976
-				],
-				[
-					440,
-					200.15379999999976
-				],
-				[
-					440.03262701061067,
-					724.9999999999998
-				]
-			],
-			"lastCommittedPoint": null,
-			"startBinding": {
-				"elementId": "publication_service",
-				"mode": "orbit",
-				"fixedPoint": [
-					0.8333333333333334,
-					1
-				]
-			},
-			"endBinding": {
-				"elementId": "rating_snapshot_model",
-				"mode": "orbit",
-				"fixedPoint": [
-					0.5001,
-					0
-				]
-			},
-			"startArrowhead": null,
-			"endArrowhead": "triangle",
-			"elbowed": false,
-			"customData": {
-				"relId": "publication_rating"
-			},
-			"index": "b0w",
-			"created": null,
-			"hasTextLink": false
-		},
-		{
-			"angle": 0,
-			"strokeColor": "#555555",
-			"backgroundColor": "transparent",
-			"fillStyle": "solid",
-			"strokeWidth": 2,
-			"strokeStyle": "solid",
-			"roughness": 0,
-			"opacity": 100,
-			"groupIds": [],
-			"frameId": null,
-			"roundness": null,
-			"seed": 2121,
-			"version": 75,
-			"versionNonce": 1375355197,
-			"isDeleted": true,
-			"boundElements": [],
-			"updated": 1795751078646,
-			"link": null,
-			"locked": false,
-			"id": "publication_plan_check",
-			"type": "arrow",
-			"x": 1414.9999999999998,
-			"y": 2030,
-			"width": 606.2797,
-			"height": 725,
-			"points": [
-				[
-					0,
-					0
-				],
-				[
-					2.2737367544323206e-13,
-					254.2692
-				],
-				[
-					-606.2796999999998,
-					254.2692
-				],
-				[
-					-568.3374300637906,
-					725
-				]
-			],
-			"lastCommittedPoint": null,
-			"startBinding": {
-				"elementId": "publication_service",
-				"mode": "orbit",
-				"fixedPoint": [
-					0.2857142857142857,
-					1
-				]
-			},
-			"endBinding": {
-				"elementId": "subscription_model",
-				"mode": "orbit",
-				"fixedPoint": [
-					0.6131829067169534,
-					0.38681709328304803
-				]
-			},
-			"startArrowhead": null,
-			"endArrowhead": "triangle",
-			"elbowed": false,
-			"customData": {
-				"relId": "publication_plan_check"
-			},
-			"index": "b0x",
-			"created": null,
-			"hasTextLink": false
-		},
-		{
-			"angle": 0,
-			"strokeColor": "#555555",
-			"backgroundColor": "transparent",
-			"fillStyle": "solid",
-			"strokeWidth": 2,
-			"strokeStyle": "solid",
-			"roughness": 0,
-			"opacity": 100,
-			"groupIds": [],
-			"frameId": null,
-			"roundness": null,
-			"seed": 2122,
-			"version": 27,
-			"versionNonce": 935676019,
-			"isDeleted": true,
-			"boundElements": [],
-			"updated": 1795751429745,
-			"link": null,
-			"locked": false,
-			"id": "relay_uses",
-			"type": "arrow",
-			"x": 2574,
-			"y": 2030,
-			"width": 99,
-			"height": 725,
-			"points": [
-				[
-					0,
-					0
-				],
-				[
-					0,
-					308.3846
-				],
-				[
-					-99,
-					308.3846
-				],
-				[
-					-98.96746851108674,
-					725
-				]
-			],
-			"lastCommittedPoint": null,
-			"startBinding": {
-				"elementId": "partner_booking_relay_service",
-				"mode": "orbit",
-				"fixedPoint": [
-					0.8,
-					1
-				]
-			},
-			"endBinding": {
-				"elementId": "forwarded_booking_model",
-				"mode": "orbit",
-				"fixedPoint": [
-					0.5001,
-					0
-				]
-			},
-			"startArrowhead": null,
-			"endArrowhead": "triangle",
-			"elbowed": false,
-			"customData": {
-				"relId": "relay_uses"
-			},
-			"index": "b0y",
-			"created": null,
-			"hasTextLink": false
-		},
-		{
-			"angle": 0,
-			"strokeColor": "#555555",
-			"backgroundColor": "transparent",
-			"fillStyle": "solid",
-			"strokeWidth": 2,
-			"strokeStyle": "solid",
-			"roughness": 0,
-			"opacity": 100,
-			"groupIds": [],
-			"frameId": null,
-			"roundness": null,
-			"seed": 2123,
-			"version": 99,
-			"versionNonce": 187906845,
-			"isDeleted": true,
-			"boundElements": [],
-			"updated": 1795751098062,
-			"link": null,
-			"locked": false,
-			"id": "relay_plan_check",
-			"type": "arrow",
-			"x": 2376,
-			"y": 2030,
-			"width": 1474.1399,
-			"height": 725,
-			"points": [
-				[
-					0,
-					0
-				],
-				[
-					0,
-					362.5
-				],
-				[
-					-1474.1399,
-					362.5
-				],
-				[
-					-1428.4313412205174,
-					725
-				]
-			],
-			"lastCommittedPoint": null,
-			"startBinding": {
-				"elementId": "partner_booking_relay_service",
-				"mode": "orbit",
-				"fixedPoint": [
-					0.2,
-					1
-				]
-			},
-			"endBinding": {
-				"elementId": "subscription_model",
-				"mode": "orbit",
-				"fixedPoint": [
-					0.8796081600438568,
-					0.12039183995614924
-				]
-			},
-			"startArrowhead": null,
-			"endArrowhead": "triangle",
-			"elbowed": false,
-			"customData": {
-				"relId": "relay_plan_check"
-			},
-			"index": "b0z",
-			"created": null,
-			"hasTextLink": false
-		},
-		{
-			"angle": 0,
-			"strokeColor": "#555555",
-			"backgroundColor": "transparent",
-			"fillStyle": "solid",
-			"strokeWidth": 2,
-			"strokeStyle": "solid",
-			"roughness": 0,
-			"opacity": 100,
-			"groupIds": [],
-			"frameId": null,
-			"roundness": null,
-			"seed": 2124,
-			"version": 25,
-			"versionNonce": 591452435,
-			"isDeleted": true,
-			"boundElements": [],
-			"updated": 1795751247021,
-			"link": null,
-			"locked": false,
-			"id": "relay_publication_check",
-			"type": "arrow",
-			"x": 2442.0000000000005,
-			"y": 2030,
-			"width": 867.0000000000007,
-			"height": 725,
-			"points": [
-				[
-					0,
-					0
-				],
-				[
-					-4.547473508864641e-13,
-					416.6154
-				],
-				[
-					-867.0000000000005,
-					416.6154
-				],
-				[
-					-867.0000000000007,
-					725
-				]
-			],
-			"lastCommittedPoint": null,
-			"startBinding": {
-				"elementId": "partner_booking_relay_service",
-				"mode": "orbit",
-				"fixedPoint": [
-					0.4,
-					1
-				]
-			},
-			"endBinding": {
-				"elementId": "publication_model",
-				"mode": "orbit",
-				"fixedPoint": [
-					0.6666666666666666,
-					0
-				]
-			},
-			"startArrowhead": null,
-			"endArrowhead": "triangle",
-			"elbowed": false,
-			"customData": {
-				"relId": "relay_publication_check"
-			},
-			"index": "b10",
-			"created": null,
-			"hasTextLink": false
-		},
-		{
-			"angle": 0,
-			"strokeColor": "#555555",
-			"backgroundColor": "transparent",
-			"fillStyle": "solid",
-			"strokeWidth": 2,
-			"strokeStyle": "solid",
-			"roughness": 0,
-			"opacity": 100,
-			"groupIds": [],
-			"frameId": null,
-			"roundness": null,
-			"seed": 2125,
-			"version": 5,
-			"versionNonce": 1365120797,
-			"isDeleted": true,
-			"boundElements": [],
-			"updated": 1795751162949,
-			"link": null,
-			"locked": false,
-			"id": "subscription_repo",
-			"type": "arrow",
-			"x": 920.4881,
-			"y": 2030,
-			"width": 427.0119,
-			"height": 1414,
-			"points": [
-				[
-					0,
-					0
-				],
-				[
-					0,
-					470.7308
-				],
-				[
-					144.5119,
-					470.7308
-				],
-				[
-					144.5119,
-					898.8861
-				],
-				[
-					427.0119,
-					898.8861
-				],
-				[
-					427.01189999999997,
-					1414
-				]
-			],
-			"lastCommittedPoint": null,
-			"startBinding": {
-				"elementId": "subscription_service",
-				"mode": "orbit",
-				"fixedPoint": [
-					0.8,
-					1
-				]
-			},
-			"endBinding": {
-				"elementId": "pms_repository",
-				"mode": "orbit",
-				"fixedPoint": [
-					0.125,
-					0
-				]
-			},
-			"startArrowhead": null,
-			"endArrowhead": "triangle",
-			"elbowed": false,
-			"customData": {
-				"relId": "subscription_repo"
-			},
-			"index": "b11",
-			"created": null,
-			"hasTextLink": false
-		},
-		{
-			"angle": 0,
-			"strokeColor": "#555555",
-			"backgroundColor": "transparent",
-			"fillStyle": "solid",
-			"strokeWidth": 2,
-			"strokeStyle": "solid",
-			"roughness": 0,
-			"opacity": 100,
-			"groupIds": [],
-			"frameId": null,
-			"roundness": null,
-			"seed": 2126,
-			"version": 5,
-			"versionNonce": 1969863421,
-			"isDeleted": true,
-			"boundElements": [],
-			"updated": 1795751551631,
-			"link": null,
-			"locked": false,
-			"id": "publication_repo",
-			"type": "arrow",
-			"x": 1595,
-			"y": 2030,
-			"width": 310.33330000000024,
-			"height": 1413.9999999999995,
-			"points": [
-				[
-					0,
-					0
-				],
-				[
-					0,
-					524.8462
-				],
-				[
-					167.8333,
-					524.8462
-				],
-				[
-					167.8333,
-					958.0396
-				],
-				[
-					-142.5,
-					958.0396
-				],
-				[
-					-142.50000000000023,
-					1413.9999999999995
-				]
-			],
-			"lastCommittedPoint": null,
-			"startBinding": {
-				"elementId": "publication_service",
-				"mode": "orbit",
-				"fixedPoint": [
-					0.7142857142857143,
-					1
-				]
-			},
-			"endBinding": {
-				"elementId": "pms_repository",
-				"mode": "orbit",
-				"fixedPoint": [
-					0.375,
-					0
-				]
-			},
-			"startArrowhead": null,
-			"endArrowhead": "triangle",
-			"elbowed": false,
-			"customData": {
-				"relId": "publication_repo"
-			},
-			"index": "b12",
-			"created": null,
-			"hasTextLink": false
-		},
-		{
-			"angle": 0,
-			"strokeColor": "#555555",
-			"backgroundColor": "transparent",
-			"fillStyle": "solid",
-			"strokeWidth": 2,
-			"strokeStyle": "solid",
-			"roughness": 0,
-			"opacity": 100,
-			"groupIds": [],
-			"frameId": null,
-			"roundness": null,
-			"seed": 2127,
-			"version": 25,
-			"versionNonce": 473799859,
-			"isDeleted": true,
-			"boundElements": [],
-			"updated": 1795751445171,
-			"link": null,
-			"locked": false,
-			"id": "relay_repo",
-			"type": "arrow",
-			"x": 2508,
-			"y": 2030.0000000000002,
-			"width": 898,
-			"height": 1413.9999999999993,
-			"points": [
-				[
-					0,
-					0
-				],
-				[
-					0,
-					578.9614999999998
-				],
-				[
-					-707.5833,
-					578.9614999999998
-				],
-				[
-					-707.5833,
-					1017.1930999999997
-				],
-				[
-					-898,
-					1017.1930999999997
-				],
-				[
-					-898,
-					1413.9999999999993
-				]
-			],
-			"lastCommittedPoint": null,
-			"startBinding": {
-				"elementId": "partner_booking_relay_service",
-				"mode": "orbit",
-				"fixedPoint": [
-					0.6,
-					1
-				]
-			},
-			"endBinding": {
-				"elementId": "pms_repository",
-				"mode": "orbit",
-				"fixedPoint": [
-					0.75,
-					0
-				]
-			},
-			"startArrowhead": null,
-			"endArrowhead": "triangle",
-			"elbowed": false,
-			"customData": {
-				"relId": "relay_repo"
-			},
-			"index": "b13",
-			"created": null,
-			"hasTextLink": false
-		},
-		{
-			"angle": 0,
-			"strokeColor": "#555555",
-			"backgroundColor": "transparent",
-			"fillStyle": "solid",
-			"strokeWidth": 2,
-			"strokeStyle": "solid",
-			"roughness": 0,
-			"opacity": 100,
-			"groupIds": [],
-			"frameId": null,
-			"roundness": null,
-			"seed": 2128,
-			"version": 52,
-			"versionNonce": 1177847795,
-			"isDeleted": true,
-			"boundElements": [],
-			"updated": 1795751141166,
-			"link": null,
-			"locked": false,
-			"id": "repo_map_subscription",
-			"type": "arrow",
-			"x": 1400,
-			"y": 3444,
-			"width": 591.2797,
-			"height": 557,
-			"points": [
-				[
-					0,
-					0
-				],
-				[
-					0,
-					-337.6535
-				],
-				[
-					-591.2797,
-					-337.6535
-				],
-				[
-					-591.2434846830918,
-					-557
-				]
-			],
-			"lastCommittedPoint": null,
-			"startBinding": {
-				"elementId": "pms_repository",
-				"mode": "orbit",
-				"fixedPoint": [
-					0.25,
-					0
-				]
-			},
-			"endBinding": {
-				"elementId": "subscription_model",
-				"mode": "orbit",
-				"fixedPoint": [
-					0.5001,
-					1
-				]
-			},
-			"startArrowhead": null,
-			"endArrowhead": "triangle",
-			"elbowed": false,
-			"customData": {
-				"relId": "repo_map_subscription"
-			},
-			"index": "b14",
-			"created": null,
-			"hasTextLink": false
-		},
-		{
-			"angle": 0,
-			"strokeColor": "#555555",
-			"backgroundColor": "transparent",
-			"fillStyle": "solid",
-			"strokeWidth": 2,
-			"strokeStyle": "solid",
-			"roughness": 0,
-			"opacity": 100,
-			"groupIds": [],
-			"frameId": null,
-			"roundness": null,
-			"seed": 2129,
-			"version": 4,
-			"versionNonce": 579307837,
-			"isDeleted": true,
-			"boundElements": [],
-			"updated": 1795751362133,
-			"link": null,
-			"locked": false,
-			"id": "repo_map_publication",
-			"type": "arrow",
-			"x": 1505.0414814814815,
-			"y": 3444,
-			"width": 62,
-			"height": 557,
-			"points": [
-				[
-					0,
-					0
-				],
-				[
-					-0.04148148148146902,
-					-480
-				],
-				[
-					61.95851851851853,
-					-480
-				],
-				[
-					61.95851851851853,
-					-504
-				],
-				[
-					-0.04148148148146902,
-					-504
-				],
-				[
-					-0.0037526679220718506,
-					-557
-				]
-			],
-			"lastCommittedPoint": null,
-			"startBinding": {
-				"elementId": "pms_repository",
-				"mode": "orbit",
-				"fixedPoint": [
-					0.5001,
-					0
-				]
-			},
-			"endBinding": {
-				"elementId": "publication_model",
-				"mode": "orbit",
-				"fixedPoint": [
-					0.5001,
-					1
-				]
-			},
-			"startArrowhead": null,
-			"endArrowhead": "triangle",
-			"elbowed": false,
-			"customData": {
-				"relId": "repo_map_publication"
-			},
-			"index": "b15",
-			"created": null,
-			"hasTextLink": false
-		},
-		{
-			"angle": 0,
-			"strokeColor": "#555555",
-			"backgroundColor": "transparent",
-			"fillStyle": "solid",
-			"strokeWidth": 2,
-			"strokeStyle": "solid",
-			"roughness": 0,
-			"opacity": 100,
-			"groupIds": [],
-			"frameId": null,
-			"roundness": null,
-			"seed": 2130,
-			"version": 4,
-			"versionNonce": 1238471453,
-			"isDeleted": true,
-			"boundElements": [],
-			"updated": 1795751332314,
-			"link": null,
-			"locked": false,
-			"id": "repo_map_rating",
-			"type": "arrow",
-			"x": 1557.5000000000002,
-			"y": 3444.0000000000005,
-			"width": 527.5324238382555,
-			"height": 557.0000000000005,
-			"points": [
-				[
-					0,
-					0
-				],
-				[
-					-2.2737367544323206e-13,
-					-219.34650000000045
-				],
-				[
-					527.4999999999998,
-					-219.34650000000045
-				],
-				[
-					527.5324238382552,
-					-557.0000000000005
-				]
-			],
-			"lastCommittedPoint": null,
-			"startBinding": {
-				"elementId": "pms_repository",
-				"mode": "orbit",
-				"fixedPoint": [
-					0.625,
-					0
-				]
-			},
-			"endBinding": {
-				"elementId": "rating_snapshot_model",
-				"mode": "orbit",
-				"fixedPoint": [
-					0.5001,
-					1
-				]
-			},
-			"startArrowhead": null,
-			"endArrowhead": "triangle",
-			"elbowed": false,
-			"customData": {
-				"relId": "repo_map_rating"
-			},
-			"index": "b16",
-			"created": null,
-			"hasTextLink": false
-		},
-		{
-			"angle": 0,
-			"strokeColor": "#555555",
-			"backgroundColor": "transparent",
-			"fillStyle": "solid",
-			"strokeWidth": 2,
-			"strokeStyle": "solid",
-			"roughness": 0,
-			"opacity": 100,
-			"groupIds": [],
-			"frameId": null,
-			"roundness": null,
-			"seed": 2131,
-			"version": 4,
-			"versionNonce": 1589096189,
-			"isDeleted": true,
-			"boundElements": [],
-			"updated": 1795751343131,
-			"link": null,
-			"locked": false,
-			"id": "repo_map_forwarded",
-			"type": "arrow",
-			"x": 1662.5,
-			"y": 3444,
-			"width": 812.5325084493334,
-			"height": 557,
-			"points": [
-				[
-					0,
-					0
-				],
-				[
-					0,
-					-160.1931
-				],
-				[
-					812.5,
-					-160.1931
-				],
-				[
-					812.5325084493334,
-					-557
-				]
-			],
-			"lastCommittedPoint": null,
-			"startBinding": {
-				"elementId": "pms_repository",
-				"mode": "orbit",
-				"fixedPoint": [
-					0.875,
-					0
-				]
-			},
-			"endBinding": {
-				"elementId": "forwarded_booking_model",
-				"mode": "orbit",
-				"fixedPoint": [
-					0.5001,
-					1
-				]
-			},
-			"startArrowhead": null,
-			"endArrowhead": "triangle",
-			"elbowed": false,
-			"customData": {
-				"relId": "repo_map_forwarded"
-			},
-			"index": "b17",
-			"created": null,
-			"hasTextLink": false
-		},
-		{
-			"angle": 0,
-			"strokeColor": "#555555",
-			"backgroundColor": "transparent",
-			"fillStyle": "solid",
-			"strokeWidth": 2,
-			"strokeStyle": "solid",
-			"roughness": 0,
-			"opacity": 100,
-			"groupIds": [],
-			"frameId": null,
-			"roundness": null,
-			"seed": 2132,
-			"version": 3,
-			"versionNonce": 600567827,
-			"isDeleted": true,
-			"boundElements": [],
-			"updated": 1795749653631,
-			"link": null,
-			"locked": false,
-			"id": "repo_db",
-			"type": "arrow",
-			"x": 1505,
-			"y": 3570,
-			"width": 132,
-			"height": 360,
-			"points": [
-				[
-					0,
-					0
-				],
-				[
-					0,
-					42
-				],
-				[
-					-132,
-					42
-				],
-				[
-					-132,
-					66
-				],
-				[
-					0,
-					66
-				],
-				[
-					0,
-					360
-				]
-			],
-			"lastCommittedPoint": null,
-			"startBinding": {
-				"elementId": "pms_repository",
-				"mode": "orbit",
-				"fixedPoint": [
-					0.5001,
-					1
-				]
-			},
-			"endBinding": {
-				"elementId": "pms_integration",
-				"mode": "orbit",
-				"fixedPoint": [
-					0.5001,
-					0
-				]
-			},
-			"startArrowhead": null,
-			"endArrowhead": "triangle",
-			"elbowed": false,
-			"customData": {
-				"relId": "repo_db"
-			},
-			"index": "b18",
-			"created": null,
-			"hasTextLink": false
-		},
-		{
-			"angle": 0,
-			"strokeColor": "#555555",
-			"backgroundColor": "transparent",
-			"fillStyle": "solid",
-			"strokeWidth": 2,
-			"strokeStyle": "solid",
-			"roughness": 0,
-			"opacity": 100,
-			"groupIds": [],
-			"frameId": null,
-			"roundness": null,
-			"seed": 2133,
-			"version": 4,
-			"versionNonce": 1478386845,
-			"isDeleted": true,
-			"boundElements": [],
-			"updated": 1795751036307,
-			"link": null,
-			"locked": false,
-			"id": "subscription_paypal",
-			"type": "arrow",
-			"x": 771.4643,
-			"y": 2024,
-			"width": 348.5357,
-			"height": 1426,
-			"points": [
-				[
-					0,
-					0
-				],
-				[
-					0,
-					639.0769
-				],
-				[
-					348.5357,
-					639.0769
-				],
-				[
-					348.5357,
-					1318.9604
-				],
-				[
-					37.256,
-					1318.9604
-				],
-				[
-					37.256,
-					1426
-				]
-			],
-			"lastCommittedPoint": null,
-			"startBinding": {
-				"elementId": "subscription_service",
-				"mode": "orbit",
-				"fixedPoint": [
-					0.39999999999999986,
-					1
-				]
-			},
-			"endBinding": {
-				"elementId": "paypal_client",
-				"mode": "orbit",
-				"fixedPoint": [
-					0.5001,
-					0
-				]
-			},
-			"startArrowhead": null,
-			"endArrowhead": "triangle",
-			"elbowed": false,
-			"customData": {
-				"relId": "subscription_paypal"
-			},
-			"index": "b19",
-			"created": null,
-			"hasTextLink": false
-		},
-		{
-			"angle": 0,
-			"strokeColor": "#555555",
-			"backgroundColor": "transparent",
-			"fillStyle": "solid",
-			"strokeWidth": 2,
-			"strokeStyle": "solid",
-			"roughness": 0,
-			"opacity": 100,
-			"groupIds": [],
-			"frameId": null,
-			"roundness": null,
-			"seed": 2134,
-			"version": 3,
-			"versionNonce": 1447460723,
-			"isDeleted": true,
-			"boundElements": [],
-			"updated": 1795749665811,
-			"link": null,
-			"locked": false,
-			"id": "paypal_call",
-			"type": "arrow",
-			"x": 808.7203,
-			"y": 3570,
-			"width": 165,
-			"height": 360,
-			"points": [
-				[
-					0,
-					0
-				],
-				[
-					0,
-					42
-				],
-				[
-					165,
-					42
-				],
-				[
-					165,
-					66
-				],
-				[
-					0,
-					66
-				],
-				[
-					0,
-					360
-				]
-			],
-			"lastCommittedPoint": null,
-			"startBinding": {
-				"elementId": "paypal_client",
-				"mode": "orbit",
-				"fixedPoint": [
-					0.5001,
-					1
-				]
-			},
-			"endBinding": {
-				"elementId": "payment_gateway",
-				"mode": "orbit",
-				"fixedPoint": [
-					0.5001,
-					0
-				]
-			},
-			"startArrowhead": null,
-			"endArrowhead": "triangle",
-			"elbowed": false,
-			"customData": {
-				"relId": "paypal_call"
-			},
-			"index": "b1A",
-			"created": null,
-			"hasTextLink": false
-		},
-		{
-			"angle": 0,
-			"strokeColor": "#555555",
-			"backgroundColor": "transparent",
-			"fillStyle": "solid",
-			"strokeWidth": 2,
-			"strokeStyle": "solid",
-			"roughness": 0,
-			"opacity": 100,
-			"groupIds": [],
-			"frameId": null,
-			"roundness": null,
-			"seed": 2135,
-			"version": 3,
-			"versionNonce": 1555382515,
-			"isDeleted": true,
-			"boundElements": [],
-			"updated": 1795749556662,
-			"link": null,
-			"locked": false,
-			"id": "relay_send",
-			"type": "arrow",
-			"x": 2640,
-			"y": 1964,
-			"width": 830,
-			"height": 174.4245,
-			"points": [
-				[
-					0,
-					0
-				],
-				[
-					415,
-					0
-				],
-				[
-					415,
-					-174.4245
-				],
-				[
-					830,
-					-174.4245
-				]
-			],
-			"lastCommittedPoint": null,
-			"startBinding": {
-				"elementId": "partner_booking_relay_service",
-				"mode": "orbit",
-				"fixedPoint": [
-					1,
-					0.5001
-				]
-			},
-			"endBinding": {
-				"elementId": "kafka_broker",
-				"mode": "orbit",
-				"fixedPoint": [
-					0,
-					0.8927613941018767
-				]
-			},
-			"startArrowhead": null,
-			"endArrowhead": "triangle",
-			"elbowed": false,
-			"customData": {
-				"relId": "relay_send"
-			},
-			"index": "b1B",
-			"created": null,
-			"hasTextLink": false
-		},
-		{
-			"angle": 0,
-			"strokeColor": "#555555",
-			"backgroundColor": "transparent",
-			"fillStyle": "solid",
-			"strokeWidth": 2,
-			"strokeStyle": "solid",
-			"roughness": 0,
-			"opacity": 100,
-			"groupIds": [],
-			"frameId": null,
-			"roundness": null,
-			"seed": 2136,
-			"version": 3,
-			"versionNonce": 1193163869,
-			"isDeleted": true,
-			"boundElements": [],
-			"updated": 1795749640936,
-			"link": null,
-			"locked": false,
-			"id": "outbox_read",
-			"type": "arrow",
-			"x": 2310,
-			"y": 3530,
-			"width": 595,
-			"height": 0,
-			"points": [
-				[
-					0,
-					0
-				],
-				[
-					-595,
-					0
-				]
-			],
-			"lastCommittedPoint": null,
-			"startBinding": {
-				"elementId": "outbox_relay",
-				"mode": "orbit",
-				"fixedPoint": [
-					0,
-					0.6666666666666666
-				]
-			},
-			"endBinding": {
-				"elementId": "pms_repository",
-				"mode": "orbit",
-				"fixedPoint": [
-					1,
-					0.6666666666666666
-				]
-			},
-			"startArrowhead": null,
-			"endArrowhead": "triangle",
-			"elbowed": false,
-			"customData": {
-				"relId": "outbox_read"
-			},
-			"index": "b1C",
-			"created": null,
-			"hasTextLink": false
-		},
-		{
-			"angle": 0,
-			"strokeColor": "#555555",
-			"backgroundColor": "transparent",
-			"fillStyle": "solid",
-			"strokeWidth": 2,
-			"strokeStyle": "solid",
-			"roughness": 0,
-			"opacity": 100,
-			"groupIds": [],
-			"frameId": null,
-			"roundness": null,
-			"seed": 2137,
-			"version": 4,
-			"versionNonce": 216260797,
-			"isDeleted": true,
-			"boundElements": [],
-			"updated": 1795749628671,
-			"link": null,
-			"locked": false,
-			"id": "outbox_kafka",
-			"type": "arrow",
-			"x": 2646,
-			"y": 3510.0119265306125,
-			"width": 974.0298902723043,
-			"height": 1634.4364265306128,
-			"points": [
-				[
-					0,
-					0
-				],
-				[
-					974,
-					-0.011926530612527131
-				],
-				[
-					974.0298902723043,
-					-1634.4364265306128
-				]
-			],
-			"lastCommittedPoint": null,
-			"startBinding": {
-				"elementId": "outbox_relay",
-				"mode": "orbit",
-				"fixedPoint": [
-					1,
-					0.5001
-				]
-			},
-			"endBinding": {
-				"elementId": "kafka_broker",
-				"mode": "orbit",
-				"fixedPoint": [
-					0.5001,
-					1
-				]
-			},
-			"startArrowhead": null,
-			"endArrowhead": "triangle",
-			"elbowed": false,
-			"customData": {
-				"relId": "outbox_kafka"
-			},
-			"index": "b1D",
-			"created": null,
-			"hasTextLink": false
-		},
-		{
-			"angle": 0,
-			"strokeColor": "#555555",
-			"backgroundColor": "transparent",
-			"fillStyle": "solid",
-			"strokeWidth": 2,
-			"strokeStyle": "solid",
-			"roughness": 0,
-			"opacity": 100,
-			"groupIds": [],
-			"frameId": null,
-			"roundness": null,
-			"seed": 2138,
-			"version": 5,
-			"versionNonce": 1725184435,
-			"isDeleted": true,
-			"boundElements": [],
-			"updated": 1795749747489,
-			"link": null,
-			"locked": false,
-			"id": "kafka_listing",
-			"type": "arrow",
-			"x": 3674.9999999999995,
-			"y": 1117.5755,
-			"width": 2170,
-			"height": 356.4892000000001,
-			"points": [
-				[
-					0,
-					0
-				],
-				[
-					4.547473508864641e-13,
-					-297.0647
-				],
-				[
-					-2169.9999999999995,
-					-297.0647
-				],
-				[
-					-2169.958695193125,
-					59.42450000000008
-				]
-			],
-			"lastCommittedPoint": null,
-			"startBinding": {
-				"elementId": "kafka_broker",
-				"mode": "orbit",
-				"fixedPoint": [
-					0.6833333333333333,
-					0
-				]
-			},
-			"endBinding": {
-				"elementId": "listing_event_listener",
-				"mode": "orbit",
-				"fixedPoint": [
-					0.5001,
-					0
-				]
-			},
-			"startArrowhead": null,
-			"endArrowhead": "triangle",
-			"elbowed": false,
-			"customData": {
-				"relId": "kafka_listing"
-			},
-			"index": "b1E",
-			"created": null,
-			"hasTextLink": false
-		},
-		{
-			"angle": 0,
-			"strokeColor": "#555555",
-			"backgroundColor": "transparent",
-			"fillStyle": "solid",
-			"strokeWidth": 2,
-			"strokeStyle": "solid",
-			"roughness": 0,
-			"opacity": 100,
-			"groupIds": [],
-			"frameId": null,
-			"roundness": null,
-			"seed": 2139,
-			"version": 4,
-			"versionNonce": 545734557,
-			"isDeleted": true,
-			"boundElements": [],
-			"updated": 1795749730120,
-			"link": null,
-			"locked": false,
-			"id": "kafka_partner_events",
-			"type": "arrow",
-			"x": 3620.029252084814,
-			"y": 1117.5755,
-			"width": 1535.0292520848138,
-			"height": 294.09350000000006,
-			"points": [
-				[
-					0,
-					0
-				],
-				[
-					-0.02925208481383379,
-					-234.669
-				],
-				[
-					-1535.0292520848138,
-					-234.669
-				],
-				[
-					-1534.9969118791778,
-					59.42450000000008
-				]
-			],
-			"lastCommittedPoint": null,
-			"startBinding": {
-				"elementId": "kafka_broker",
-				"mode": "orbit",
-				"fixedPoint": [
-					0.5001,
-					0
-				]
-			},
-			"endBinding": {
-				"elementId": "partner_event_listener",
-				"mode": "orbit",
-				"fixedPoint": [
-					0.5001,
-					0
-				]
-			},
-			"startArrowhead": null,
-			"endArrowhead": "triangle",
-			"elbowed": false,
-			"customData": {
-				"relId": "kafka_partner_events"
-			},
-			"index": "b1F",
-			"created": null,
-			"hasTextLink": false
-		},
-		{
-			"angle": 0,
-			"strokeColor": "#555555",
-			"backgroundColor": "transparent",
-			"fillStyle": "solid",
-			"strokeWidth": 2,
-			"strokeStyle": "solid",
-			"roughness": 0,
-			"opacity": 100,
-			"groupIds": [],
-			"frameId": null,
-			"roundness": null,
-			"seed": 2140,
-			"version": 4,
-			"versionNonce": 1992458845,
-			"isDeleted": true,
-			"boundElements": [],
-			"updated": 1795749712264,
-			"link": null,
-			"locked": false,
-			"id": "kafka_partner_requests",
-			"type": "arrow",
-			"x": 3565,
-			"y": 1117.5755000000001,
-			"width": 1090,
-			"height": 231.6978000000001,
-			"points": [
-				[
-					0,
-					0
-				],
-				[
-					0,
-					-172.27330000000023
-				],
-				[
-					-1090,
-					-172.27330000000023
-				],
-				[
-					-1089.9678329904618,
-					59.42449999999985
-				]
-			],
-			"lastCommittedPoint": null,
-			"startBinding": {
-				"elementId": "kafka_broker",
-				"mode": "orbit",
-				"fixedPoint": [
-					0.31666666666666665,
-					0
-				]
-			},
-			"endBinding": {
-				"elementId": "partner_request_listener",
-				"mode": "orbit",
-				"fixedPoint": [
-					0.5001,
-					0
-				]
-			},
-			"startArrowhead": null,
-			"endArrowhead": "triangle",
-			"elbowed": false,
-			"customData": {
-				"relId": "kafka_partner_requests"
-			},
-			"index": "b1G",
-			"created": null,
-			"hasTextLink": false
-		},
-		{
-			"angle": 0,
-			"strokeColor": "#555555",
-			"backgroundColor": "transparent",
-			"fillStyle": "solid",
-			"strokeWidth": 2,
-			"strokeStyle": "solid",
-			"roughness": 0,
-			"opacity": 100,
-			"groupIds": [],
-			"frameId": null,
-			"roundness": null,
-			"seed": 2141,
-			"version": 4,
-			"versionNonce": 105006227,
-			"isDeleted": true,
-			"boundElements": [],
-			"updated": 1795749697370,
-			"link": null,
-			"locked": false,
-			"id": "kafka_replies",
-			"type": "arrow",
-			"x": 3510.000078154123,
-			"y": 1119.4582638166478,
-			"width": 645.000078154123,
-			"height": 169.30220000000008,
-			"points": [
-				[
-					0,
-					0
-				],
-				[
-					-7.815412300260505e-05,
-					-111.76046381664787
-				],
-				[
-					-645.000078154123,
-					-111.76046381664787
-				],
-				[
-					-644.9682076322474,
-					57.541736183352214
-				]
-			],
-			"lastCommittedPoint": null,
-			"startBinding": {
-				"elementId": "kafka_broker",
-				"mode": "orbit",
-				"fixedPoint": [
-					0.13333333333333333,
-					0
-				]
-			},
-			"endBinding": {
-				"elementId": "booking_reply_listener",
-				"mode": "orbit",
-				"fixedPoint": [
-					0.5001,
-					0
-				]
-			},
-			"startArrowhead": null,
-			"endArrowhead": "triangle",
-			"elbowed": false,
-			"customData": {
-				"relId": "kafka_replies"
-			},
-			"index": "b1H",
-			"created": null,
-			"hasTextLink": false
-		},
-		{
-			"angle": 0,
-			"strokeColor": "#555555",
-			"backgroundColor": "transparent",
-			"fillStyle": "solid",
-			"strokeWidth": 2,
-			"strokeStyle": "solid",
-			"roughness": 0,
-			"opacity": 100,
-			"groupIds": [],
-			"frameId": null,
-			"roundness": null,
-			"seed": 2142,
-			"version": 3,
-			"versionNonce": 704882803,
-			"isDeleted": true,
-			"boundElements": [],
-			"updated": 1795749533876,
-			"link": null,
-			"locked": false,
-			"id": "pms_kafka",
-			"type": "arrow",
-			"x": 4354,
-			"y": 1183.5755,
-			"width": 584,
-			"height": 0,
-			"points": [
-				[
-					0,
-					0
-				],
-				[
-					-584,
-					0
-				]
-			],
-			"lastCommittedPoint": null,
-			"startBinding": {
-				"elementId": "shared_pms",
-				"mode": "orbit",
-				"fixedPoint": [
-					0,
-					0.5001
-				]
-			},
-			"endBinding": {
-				"elementId": "kafka_broker",
-				"mode": "orbit",
-				"fixedPoint": [
-					1,
-					0.08042895442359249
-				]
-			},
-			"startArrowhead": null,
-			"endArrowhead": "triangle",
-			"elbowed": false,
-			"customData": {
-				"relId": "pms_kafka"
-			},
-			"index": "b1I",
-			"created": null,
-			"hasTextLink": false
-		},
-		{
-			"angle": 0,
-			"strokeColor": "#555555",
-			"backgroundColor": "transparent",
-			"fillStyle": "solid",
-			"strokeWidth": 2,
-			"strokeStyle": "solid",
-			"roughness": 0,
-			"opacity": 100,
-			"groupIds": [],
-			"frameId": null,
-			"roundness": null,
-			"seed": 2143,
-			"version": 3,
-			"versionNonce": 2111527251,
-			"isDeleted": true,
-			"boundElements": [],
-			"updated": 1795749517130,
-			"link": null,
-			"locked": false,
-			"id": "boundary_discovery",
-			"type": "arrow",
-			"x": 2475,
-			"y": 434,
-			"width": 94,
-			"height": 124,
-			"points": [
-				[
-					0,
-					0
-				],
-				[
-					0,
-					-50
-				],
-				[
-					94,
-					-50
-				],
-				[
-					94,
-					-74
-				],
-				[
-					0,
-					-74
-				],
-				[
-					0,
-					-124
-				]
-			],
-			"lastCommittedPoint": null,
-			"startBinding": {
-				"elementId": "pms_integration_service",
-				"mode": "orbit",
-				"fixedPoint": [
-					0.7861952861952862,
-					0
-				]
-			},
-			"endBinding": {
-				"elementId": "discovery_service",
-				"mode": "orbit",
-				"fixedPoint": [
-					0.5001,
-					1
-				]
-			},
-			"startArrowhead": null,
-			"endArrowhead": "triangle",
-			"elbowed": false,
-			"customData": {
-				"relId": "boundary_discovery"
-			},
-			"index": "b1J",
-			"created": null,
-			"hasTextLink": false
-		},
-		{
-			"id": "e7pQChEt",
-			"type": "arrow",
-			"x": 2743.9167530900477,
-			"y": 338.74957931317897,
-			"width": 215.34081587724813,
-			"height": 82.76442371246719,
-			"angle": 0,
-			"strokeColor": "#1e1e1e",
-			"backgroundColor": "transparent",
-			"fillStyle": "solid",
-			"strokeWidth": 2,
-			"strokeStyle": "solid",
-			"roughness": 1,
-			"opacity": 100,
-			"groupIds": [],
-			"frameId": null,
-			"index": "b2m",
-			"roundness": {
-				"type": 2
-			},
-			"seed": 1296035453,
-			"version": 285,
-			"versionNonce": 2134023325,
-			"isDeleted": true,
-			"boundElements": null,
-			"updated": 1795749515761,
-			"created": 1795749506735,
-			"link": null,
-			"locked": false,
-			"points": [
-				[
-					0,
-					0
-				],
-				[
-					-41.382211856233425,
-					0
-				],
-				[
-					137.17441570436267,
-					16.09308238853521
-				],
-				[
-					-33.71888606377843,
-					13.027709975390508
-				],
-				[
-					-78.16640017288546,
-					-66.67134132393198
-				],
-				[
-					-8.429756596080097,
-					-58.24165488812298
-				]
-			],
-			"startBinding": null,
-			"endBinding": null,
-			"startArrowhead": null,
-			"endArrowhead": "arrow",
-			"elbowed": false
-		},
-		{
-			"id": "f5HHGxOo",
-			"type": "arrow",
-			"x": 2646,
-			"y": 1966.8155340346964,
-			"width": 669.92080838927,
-			"height": 307.8414156129172,
-			"angle": 0,
-			"strokeColor": "#1e1e1e",
-			"backgroundColor": "transparent",
-			"fillStyle": "solid",
-			"strokeWidth": 2,
-			"strokeStyle": "solid",
-			"roughness": 1,
-			"opacity": 100,
-			"groupIds": [],
-			"frameId": null,
-			"index": "b2p",
-			"roundness": {
-				"type": 2
-			},
-			"seed": 1786372147,
-			"version": 556,
-			"versionNonce": 1007170621,
-			"isDeleted": true,
-			"boundElements": null,
-			"updated": 1795749571367,
-			"created": 1795749558887,
-			"link": null,
-			"locked": false,
-			"points": [
-				[
-					0,
-					0
-				],
-				[
-					607.5012730380063,
-					283.85841584725245
-				],
-				[
-					669.92080838927,
-					22.831586808337306
-				],
-				[
-					617.4318130588917,
-					-23.982999765664772
-				]
-			],
-			"startBinding": {
-				"elementId": "partner_booking_relay_service",
-				"mode": "orbit",
-				"fixedPoint": [
-					1,
-					0.5001
-				]
-			},
-			"endBinding": null,
-			"startArrowhead": null,
-			"endArrowhead": "arrow",
-			"elbowed": false
-		},
-		{
-			"id": "cnUdxwtp",
-			"type": "arrow",
-			"x": 2646,
-			"y": 1960.6334802409638,
-			"width": 818,
-			"height": 460.60486048192774,
-			"angle": 0,
-			"strokeColor": "#1e1e1e",
-			"backgroundColor": "transparent",
-			"fillStyle": "solid",
-			"strokeWidth": 2,
-			"strokeStyle": "solid",
-			"roughness": 1,
-			"opacity": 100,
-			"groupIds": [],
-			"frameId": null,
-			"index": "b2q",
-			"roundness": {
-				"type": 2
-			},
-			"seed": 1634680755,
-			"version": 632,
-			"versionNonce": 750873597,
-			"isDeleted": true,
-			"boundElements": null,
-			"updated": 1795749586500,
-			"created": 1795749573811,
-			"link": null,
-			"locked": false,
-			"points": [
-				[
-					0,
-					0
-				],
-				[
-					818,
-					-460.60486048192774
-				]
-			],
-			"startBinding": {
-				"elementId": "partner_booking_relay_service",
-				"mode": "orbit",
-				"fixedPoint": [
-					1,
-					0.5001
-				]
-			},
-			"endBinding": {
-				"elementId": "kafka_broker",
-				"mode": "orbit",
-				"fixedPoint": [
-					0,
-					0.5001
-				]
-			},
-			"startArrowhead": null,
-			"endArrowhead": "arrow",
-			"elbowed": false
-		},
-		{
-			"id": "v0p6txdl",
-			"type": "arrow",
-			"x": 2304,
-			"y": 3510.012,
-			"width": 583,
-			"height": 0,
-			"angle": 0,
-			"strokeColor": "#1e1e1e",
-			"backgroundColor": "transparent",
-			"fillStyle": "solid",
-			"strokeWidth": 2,
-			"strokeStyle": "solid",
-			"roughness": 1,
-			"opacity": 100,
-			"groupIds": [],
-			"frameId": null,
-			"index": "b2u",
-			"roundness": null,
-			"seed": 1089898781,
-			"version": 32,
-			"versionNonce": 824105245,
-			"isDeleted": true,
-			"boundElements": null,
-			"updated": 1795751318532,
-			"created": 1795749642577,
-			"link": null,
-			"locked": false,
-			"points": [
-				[
-					0,
-					0
-				],
-				[
-					-583,
-					0
-				]
-			],
-			"startBinding": {
-				"elementId": "outbox_relay",
-				"mode": "orbit",
-				"fixedPoint": [
-					-0.01818181818181818,
-					0.5001
-				]
-			},
-			"endBinding": {
-				"elementId": "pms_repository",
-				"mode": "orbit",
-				"fixedPoint": [
-					1.0142857142857142,
-					0.5001
-				]
-			},
-			"startArrowhead": null,
-			"endArrowhead": "arrow",
-			"elbowed": true,
-			"fixedSegments": null,
-			"startIsSpecial": null,
-			"endIsSpecial": null
-		},
-		{
-			"id": "WvL3cROP",
-			"type": "arrow",
-			"x": 1776.7845067812361,
-			"y": 3773.9999999999995,
-			"width": 208.9990326689765,
-			"height": 42,
-			"angle": 0,
-			"strokeColor": "#1e1e1e",
-			"backgroundColor": "transparent",
-			"fillStyle": "solid",
-			"strokeWidth": 2,
-			"strokeStyle": "solid",
-			"roughness": 1,
-			"opacity": 100,
-			"groupIds": [],
-			"frameId": null,
-			"index": "b2v",
-			"roundness": null,
-			"seed": 197031581,
-			"version": 60,
-			"versionNonce": 959382813,
-			"isDeleted": true,
-			"boundElements": null,
-			"updated": 1795749651883,
-			"created": 1795749649892,
-			"link": null,
-			"locked": false,
-			"points": [
-				[
-					0,
-					0
-				],
-				[
-					0,
-					42
-				],
-				[
-					-208.9990326689765,
-					42
-				],
-				[
-					-208.9990326689765,
-					0
-				]
-			],
-			"startBinding": {
-				"elementId": "pms_integration_service",
-				"mode": "orbit",
-				"fixedPoint": [
-					0.5511058945391367,
-					1.0017996400719855
-				]
-			},
-			"endBinding": {
-				"elementId": "pms_integration_service",
-				"mode": "orbit",
-				"fixedPoint": [
-					0.4807358498694477,
-					1.0017996400719855
-				]
-			},
-			"startArrowhead": null,
-			"endArrowhead": "arrow",
-			"elbowed": true,
-			"fixedSegments": null,
-			"startIsSpecial": null,
-			"endIsSpecial": null
-		},
-		{
-			"id": "XT0qtNHD",
-			"type": "arrow",
-			"x": 3330.2358342334564,
-			"y": 1047.238577765445,
-			"width": 39.80455829047514,
-			"height": 103.49197910299472,
-			"angle": 0,
-			"strokeColor": "#1e1e1e",
-			"backgroundColor": "transparent",
-			"fillStyle": "solid",
-			"strokeWidth": 2,
-			"strokeStyle": "solid",
-			"roughness": 1,
-			"opacity": 100,
-			"groupIds": [],
-			"frameId": null,
-			"index": "b2z",
-			"roundness": null,
-			"seed": 609595421,
-			"version": 36,
-			"versionNonce": 1415507635,
-			"isDeleted": true,
-			"boundElements": null,
-			"updated": 1795749711300,
-			"created": 1795749708915,
-			"link": null,
-			"locked": false,
-			"points": [
-				[
-					0,
-					0
-				],
-				[
-					0,
-					-51.74598955149736
-				],
-				[
-					-39.80455829047514,
-					-51.74598955149736
-				],
-				[
-					-39.80455829047514,
-					-103.49197910299472
-				]
-			],
-			"startBinding": null,
-			"endBinding": null,
-			"startArrowhead": null,
-			"endArrowhead": "arrow",
-			"elbowed": true,
-			"fixedSegments": null,
-			"startIsSpecial": null,
-			"endIsSpecial": null
+			"hasTextLink": false,
+			"labelPosition": null,
+			"baseFontSize": null
 		}
 	],
 	"appState": {
@@ -13166,10 +10390,10 @@ RoomScanner Squad 9 | Team 17 | 2026-11-27 | D11 v1 ^t377a763
 		"currentItemEndArrowhead": "arrow",
 		"currentItemArrowType": "elbow",
 		"currentItemFrameRole": null,
-		"scrollX": 754.9018073560692,
-		"scrollY": -243.08359630871075,
+		"scrollX": 123.06747710889451,
+		"scrollY": -91.38375303618216,
 		"zoom": {
-			"value": 0.229316
+			"value": 0.22213
 		},
 		"currentItemRoundness": "round",
 		"gridSize": 20,
@@ -13198,7 +10422,7 @@ RoomScanner Squad 9 | Team 17 | 2026-11-27 | D11 v1 ^t377a763
 		},
 		"objectsSnapModeEnabled": false,
 		"activeTool": {
-			"type": "selection",
+			"type": "hand",
 			"customType": null,
 			"locked": false,
 			"fromSelection": false,

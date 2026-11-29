@@ -9,7 +9,7 @@ created: 2026-11-26
 # 🔌 D11 - Walkthrough PMS Integration Service
 
 > [!abstract] Tóm tắt
-> D11 phóng to **PMS Integration Service** thành component diagram theo bốn tầng L1: hàng điểm vào (Security Filter, PMS Subscription Controller, bốn Kafka listener, PMS Scheduler), ba Service, bốn Domain Model, một Repository và hai component hạ tầng (Outbox Relay, PayPal Client). Note này đi qua chín mục: mua gói, publish phòng, ba luồng quote/create/cancel từ PMS, rating đối tác, hết hạn gói, khi hỏng và độ phủ requirement. Sơ đồ, element và spec ở [[technical-documents/c4/05-component-pms-integration-service|C4 L3 - PMS Integration Service]]. Giao thức với Shared PMS là **PP đề xuất**, chờ CP và Squad 10 (PQ-42).
+> D11 phóng to **PMS Integration Service** thành component diagram theo bốn tầng L1: hàng điểm vào (Security Filter, PMS Subscription Controller, bốn Kafka listener, PMS Scheduler), ba Service, năm Domain Model, một Repository và hai component hạ tầng (Outbox Relay, PayPal Client). Note này đi qua chín mục: mua gói, publish phòng, ba luồng quote/create/cancel từ PMS, rating đối tác, hết hạn gói, khi hỏng và độ phủ requirement. Sơ đồ, element và spec ở [[technical-documents/c4/05-component-pms-integration-service|C4 L3 - PMS Integration Service]]. Giao thức với Shared PMS là **PP đề xuất**, chờ CP và Squad 10 (PQ-42).
 
 **Điều hướng:** ⬆ [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d11-be-component-room-catalogue-pms/00-index|D11 Index]] · ← Prev [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d10-be-component-reservation-payment/01-booking-service-walkthrough|D10 Booking Service]] · Next → [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d14-feature-flow-traces/00-index|D14 Feature Flow Traces]]
 
@@ -46,7 +46,7 @@ Quyết định của Tran Nhat Minh ngày 2026-11-26 (spec deep interview, plan
 
 | # | Quyết định |
 |---|---|
-| Q1 | 17 component theo L1; request chờ và correlation nằm trong Partner Booking Relay Service |
+| Q1 | 17 component theo L1 (18 từ D11-10, 2026-11-30); request chờ và correlation nằm trong Partner Booking Relay Service |
 | Q2 | Sáu element ngoài ranh giới. Luồng với Booking và Catalogue đi qua box Kafka Broker. Tên service và kênh giao tiếp nằm ở đặc tả §3 và §4. |
 | Q3 | Walkthrough chín mục này |
 | Q4 | Sơ đồ dùng mũi tên nét liền và nhãn động từ ngắn. Đặc tả §3 ghi kênh giao tiếp, §4 ghi các họ và tên topic, gồm `pms.listing.*`, `pms.reservation.*` và `pms.rating.snapshot`. |
@@ -68,11 +68,11 @@ Quyết định của Tran Nhat Minh ngày 2026-11-26 (spec deep interview, plan
 
 ## 2. Publish, cập nhật và gỡ phòng
 
-**Component tham gia:** Kafka Broker ⇢ Listing Event Listener → Publication Service → Shared Room Publication, PMS Subscription, PMS Integration Repository; Outbox Relay ⇢ Kafka Broker ⇢ Shared PMS; Shared PMS ⇢ Kafka Broker ⇢ Partner Event Listener → Publication Service.
+**Component tham gia:** Kafka Broker ⇢ Listing Event Listener → Publication Service → Shared Room Publication, Listing Source Replica, PMS Subscription, PMS Integration Repository; Outbox Relay ⇢ Kafka Broker ⇢ Shared PMS; Shared PMS ⇢ Kafka Broker ⇢ Partner Event Listener → Publication Service.
 
 | Bước | Việc | Nguồn |
 |---|---|---|
-| 1 | Ba nguồn dữ liệu (D18-7): Catalogue phát `pp.catalogue.listing-changed` và `pp.catalogue.branch-changed`, Account phát `pp.account.provider-changed`. PMS Integration nhận cả ba ở group `pp-pms-main`, cập nhật `listing_replica`, `branch_replica`, `provider_replica` theo `source_version` và không lưu `payee`. Listing Event Listener nhận topic phòng; component nhận hai topic còn lại chốt khi sửa hình C4 05 | ✅ D18-7 · 📝 D06 §3 (PQ-52) |
+| 1 | Ba nguồn dữ liệu (D18-7): Catalogue phát `pp.catalogue.listing-changed` và `pp.catalogue.branch-changed`, Account phát `pp.account.provider-changed`. PMS Integration nhận cả ba ở group `pp-pms-main`, cập nhật `listing_replica`, `branch_replica`, `provider_replica` theo `source_version` và không lưu `payee`. Listing Event Listener nhận cả ba; ba bản sao thuộc domain model Listing Source Replica (D11-10) | ✅ D18-7 · 📝 D06 §3 (PQ-52) |
 | 2 | Publication Service kiểm provider có gói đang hiệu lực (`publication_plan_check`, PP-PMS-S02) và event nguồn mới hơn bản đã xử lý. Mỗi lần gửi tăng `listing_version`, nên gửi lại do gói nối tiếp không cần phòng thay đổi | ✅ D18-3 · 📝 SM-16 T1, T3 |
 | 3 | Trong **một giao dịch**, ghi publication `PENDING_PUBLISH`, `listing_snapshot` ghép từ ba bản sao, chỉ gồm thông tin tĩnh công khai (PM6; trường theo contract PP §4.1), và outbox để gửi request publish. Thiếu bản sao provider hoặc branch thì chưa gửi; khi event còn thiếu tới thì đăng (SM-16 T1) | ✅ D18-7 · 📝 PM6 (PQ-42), SM-18 |
 | 4 | Outbox Relay phát `pms.listing.publish.request` lên Kafka. Shared PMS trả `pms.listing.publish.response`. Partner Event Listener (group `pp-pms-partner-responses`) chuyển kết quả cho Publication Service, cập nhật `PUBLISHED` và lưu `pms_listing_id` (SM-16 T2). Chỉ phản hồi của request mới nhất được áp dụng. Dữ liệu đổi khi chưa có phản hồi thì gửi bản mới với `listing_version` cao hơn (SM-16 T3b) | 📝 D06 §7, đặc tả §4 (PQ-42) |
@@ -81,7 +81,7 @@ Quyết định của Tran Nhat Minh ngày 2026-11-26 (spec deep interview, plan
 
 **Nguồn dữ liệu phòng (D18-7, đóng PQ-64).** PMS Integration giữ sẵn mọi provider, mọi branch và các phòng đã bật chia sẻ, nên khi gói kích hoạt không phải đọc lại topic. Đã loại: đọc lại topic compact khi gói kích hoạt; Catalogue chép dữ liệu provider vào event phòng. Ba bảng ở [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d04-service-data-model/erd-per-service/05-pms-integration-service-field-guide|Field Guide 05]] §3.6 → §3.8.
 
-§1 bước 5, §2 → §5, §8 và §9 sửa ngày 2026-11-30 theo D18-7 → D18-13 (Tran Dinh Hai sửa, chờ Tran Nhat Minh review). Hình C4 05 chưa vẽ hai nguồn dữ liệu mới và ba bản sao.
+§1 bước 5, §2 → §5, §8 và §9 sửa ngày 2026-11-30 theo D18-7 → D18-13 (Tran Dinh Hai sửa, chờ Tran Nhat Minh review). Hình C4 05 cập nhật cùng ngày (D11-10).
 
 ## 3. Quote từ PMS
 

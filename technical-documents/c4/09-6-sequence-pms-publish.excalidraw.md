@@ -23,7 +23,7 @@ aliases: [S6 Publish Rooms to Shared PMS, D14 S6 Sequence]
 ## Text Elements
 [Sequence Diagram] Provider Portal - Publish Rooms to Shared PMS ^t5345189
 
-Updated: 2026-11-27 ^t35340e7
+Updated: 2026-11-30 ^t35340e7
 
 Catalogue Service
 [Container: Spring Boot]
@@ -35,7 +35,7 @@ Routes Kafka messages ^t994cb12
 
 Listing Event Listener
 [Component: Spring Kafka]
-Reads room listing changes ^t4312631
+Reads listing source changes ^t4312631
 
 Publication Service
 [Component: Spring Boot]
@@ -89,7 +89,7 @@ alt [PMS accepts] ^tfb41094
 
 12. Mark failed for retry ^t5db8093
 
-Open proposals: PQ-42, PQ-48, PQ-52, PQ-64 ^tc5e7d13
+Open proposals: PQ-42, PQ-48, PQ-52 ^tc5e7d13
 
 Legend: Solid = synchronous  ·  Dashed = Kafka or reply  ·  alt = conditional branch ^tbd01901
 
@@ -169,9 +169,9 @@ Container ^t8af1d22
    "y": 79,
    "width": 166,
    "height": 22,
-   "text": "Updated: 2026-11-27",
-   "originalText": "Updated: 2026-11-27",
-   "rawText": "Updated: 2026-11-27",
+   "text": "Updated: 2026-11-30",
+   "originalText": "Updated: 2026-11-30",
+   "rawText": "Updated: 2026-11-30",
    "fontSize": 17,
    "fontFamily": 2,
    "textAlign": "left",
@@ -514,9 +514,9 @@ Container ^t8af1d22
    "y": 135,
    "width": 204,
    "height": 60,
-   "text": "Listing Event Listener\n[Component: Spring Kafka]\nReads room listing changes",
-   "originalText": "Listing Event Listener\n[Component: Spring Kafka]\nReads room listing changes",
-   "rawText": "Listing Event Listener\n[Component: Spring Kafka]\nReads room listing changes",
+   "text": "Listing Event Listener\n[Component: Spring Kafka]\nReads listing source changes",
+   "originalText": "Listing Event Listener\n[Component: Spring Kafka]\nReads listing source changes",
+   "rawText": "Listing Event Listener\n[Component: Spring Kafka]\nReads listing source changes",
    "fontSize": 16,
    "fontFamily": 2,
    "textAlign": "center",
@@ -2783,9 +2783,9 @@ Container ^t8af1d22
    "y": 1105,
    "width": 323,
    "height": 19,
-   "text": "Open proposals: PQ-42, PQ-48, PQ-52, PQ-64",
-   "originalText": "Open proposals: PQ-42, PQ-48, PQ-52, PQ-64",
-   "rawText": "Open proposals: PQ-42, PQ-48, PQ-52, PQ-64",
+   "text": "Open proposals: PQ-42, PQ-48, PQ-52",
+   "originalText": "Open proposals: PQ-42, PQ-48, PQ-52",
+   "rawText": "Open proposals: PQ-42, PQ-48, PQ-52",
    "fontSize": 15,
    "fontFamily": 2,
    "textAlign": "left",
