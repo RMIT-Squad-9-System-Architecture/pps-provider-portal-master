@@ -11,7 +11,17 @@
 \label{sec:backend}
 \subsection{C4 Container Diagram}
 % FIG F04: technical-documents/c4/02-container-provider-portal.excalidraw.md
-\reportfigure{c4-02-container-backend.png}{\textwidth}{C4 Container diagram of the Provider Portal.}{fig:container}
+% Wide diagram (about 2:1): upright, widened into the side margins (8 mm from the
+% paper edge) so the labels stay readable. Same caption and label as \reportfigure.
+\begin{figure}[H]
+\centering
+\IfFileExists{figures/c4-02-container-backend.png}%
+  {\makebox[\textwidth][c]{\includegraphics[width=\dimexpr\paperwidth-16mm\relax,keepaspectratio]{figures/c4-02-container-backend.png}}}%
+  {\fbox{\parbox[c][4cm][c]{0.9\textwidth}{\centering\small
+    \textbf{[FIGURE PENDING]}\\[1mm]\texttt{figures/c4-02-container-backend.png}}}}%
+\caption{C4 Container diagram of the Provider Portal.}
+\label{fig:container}
+\end{figure}
 % SRC: D08 01-backend-container-walkthrough
 \noindent\textbf{Explanatory note.} \tofill{Trace representative feature flows across layers, services and stores (M1-P02).}
 
