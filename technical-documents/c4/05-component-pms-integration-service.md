@@ -56,7 +56,7 @@ Cột "Trạng thái" cho biết căn cứ của trách nhiệm: ✅ là đã ch
 | Partner Booking Relay Service (`partner_booking_relay_service`) | Service | Relays PMS bookings to Booking; tracks correlation | `[Component: Spring Boot]` | in-process, Kafka | BE-U09, INT-U01, INT-U02, INT-U03 | ✅ PQ-13 `PARTNER_COLLECTED` · 📝 SM-17, D06 §4 (PQ-52), PQ-55 |
 | PMS Subscription (`subscription_model`) | Domain Model | SM-14 plan and SM-15 PayPal payment | `[Component: Domain Model]` | in-process | PP-PMS-S01 | 📝 SM-14, SM-15 (HO-M1-03) |
 | Shared Room Publication (`publication_model`) | Domain Model | SM-16 shared room and listing version | `[Component: Domain Model]` | in-process | PP-PMS-S02, BE-U09 | 📝 SM-16 (HO-M1-03) |
-| Partner Rating Snapshot (`rating_snapshot_model`) | Domain Model | Partner rating summary received from PMS | `[Component: Domain Model]` | in-process | BE-U09 | 📝 PM8 (PQ-42), khóa liên kết PQ-65 |
+| Partner Rating Snapshot (`rating_snapshot_model`) | Domain Model | Partner rating summary received from PMS | `[Component: Domain Model]` | in-process | BE-U09 | 📝 PM8 (PQ-42) · ✅ khóa theo provider (D18-2) |
 | Forwarded Booking (`forwarded_booking_model`) | Domain Model | SM-17 PMS booking linked to Booking | `[Component: Domain Model]` | in-process | BE-U09, PP-PMS-S02 | ✅ PQ-13, PQ-43 · 📝 SM-17 |
 | PMS Integration Repository (`pms_repository`) | Repository | Maps domain to pms_integration tables | `[Component: Spring Data JDBC]` | JDBC | BE-U03 | ✅ một PostgreSQL không shard (PQ-22, PQ-44, PQ-119) |
 | Outbox Relay (`outbox_relay`) | Hạ tầng | Publishes outbox events to Kafka | `[Component: Spring Kafka]` | Kafka, JDBC | BE-U02, INT-U03 | 📝 SM-18, D05 relay (PQ-48) |
@@ -75,7 +75,7 @@ Cột "Trạng thái" cho biết căn cứ của trách nhiệm: ✅ là đã ch
 | Hết hạn gói | Mỗi phút | Subscription Service: `ACTIVE` → `EXPIRED` khi `valid_to` đã qua, rồi Publication Service gỡ phòng | 📝 PM10, SM-14 T4 → SM-16 T4 |
 | Order PayPal quá hạn | Mỗi phút (đề xuất) | Subscription Service: order `CREATED`/`APPROVED` quá 3 giờ → `CANCELLED` | 📝 SM-15 T4 |
 | Thử lại publish | Theo lịch backoff | Publication Service: publication chờ quá hạn hoặc `FAILED` → gửi lại hoặc giữ cảnh báo | 📝 D06 §4.1, SM-16 T6 |
-| Đối soát commit muộn | Theo lịch | Partner Booking Relay Service: request tới Booking chưa có kết quả → gửi lại cùng khóa; outcome chưa tới PMS → đối soát | 📝 D06 §4.6, §4.7, PQ-55 |
+| Đối soát commit muộn | Theo lịch | Partner Booking Relay Service: request tới Booking chưa có kết quả → gửi lại cùng khóa; outcome đi qua outbox; PMS hỏi lại cùng khóa thì trả kết quả đã lưu (walkthrough §5) | 📝 D06 §4.6, §4.7, PQ-55 |
 
 **Bảng gán bảng dữ liệu vào Domain Model.** Bốn box Domain Model phủ đủ năm bảng của [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d04-service-data-model/erd-per-service/05-pms-integration-service-field-guide|ERD 05]]:
 
@@ -84,8 +84,8 @@ Cột "Trạng thái" cho biết căn cứ của trách nhiệm: ✅ là đã ch
 | PMS Subscription | `pms_subscription`, `pms_subscription_payment` | SM-14, SM-15; một gói `ACTIVE` mỗi provider |
 | Shared Room Publication | `shared_room_publication` | SM-16; `listing_version` bỏ event cũ hơn |
 | Forwarded Booking | `pms_forwarded_booking` | SM-17; khóa chính `pms_booking_id` làm create lặp lại an toàn |
-| Partner Rating Snapshot | `partner_rating_snapshot` | Khóa liên kết đang lệch giữa D06 và ERD 05 (PQ-65) |
-| (hạ tầng) | `outbox_message`, `processed_message`, `parked_event`, trường request chờ (`correlation_id`, attempt, deadline) | 📝 D05 §6, D06 §4.2, §5.2 (PQ-52); cột mới vào ERD v03 qua PQ-46, PQ-54. Không vẽ box riêng |
+| Partner Rating Snapshot | `partner_rating_snapshot` | Một dòng cho mỗi `provider_id` và `partner_squad_code`, giữ `as_of` mới nhất (D18-2, ERD v0.2.1) |
+| (hạ tầng) | `outbox_message`, `processed_message`, `parked_event`, trường request chờ (`correlation_id`, attempt, deadline) | 📝 D05 §6, D06 §4.2, §5.2 (PQ-52); cột mới vẽ thêm vào ERD qua PQ-46, PQ-54. Không vẽ box riêng |
 
 ## 3. Quan hệ, traceability và chuyển trạng thái
 
@@ -161,6 +161,8 @@ Cột "Trạng thái" cho biết căn cứ của trách nhiệm: ✅ là đã ch
 | SM-17 | T5 quote | Partner Request Listener, rồi Booking Reply Listener | Partner Booking Relay Service | Shared Room Publication, PMS Subscription | Giữ trạng thái; gửi `pp.pms.quote.request` |
 | SM-17 | T6 cancel từ PMS | Partner Request Listener, rồi Booking Reply Listener | Partner Booking Relay Service | Forwarded Booking | Gửi `pp.pms.booking-cancel.request`; booking đã nhận vẫn hủy được sau khi gói hết hạn (PM11) |
 | SM-17 | T7 hết thời gian hoặc phản hồi muộn | PMS Scheduler, Booking Reply Listener | Partner Booking Relay Service | Forwarded Booking | Gửi lại cùng khóa; đối soát theo PQ-55 |
+| SM-17 | T6b cancel khi create đang chạy → giữ `RECEIVED` (đề xuất D18, chưa vào state machine) | Partner Request Listener | Partner Booking Relay Service | Forwarded Booking | Trả `BOOKING_IN_PROGRESS`, `retryable` true (D18-1) |
+| SM-17 | T8 cancel khi chưa có dòng → `CANCELLED` (đề xuất D18, chưa vào state machine) | Partner Request Listener | Partner Booking Relay Service | Forwarded Booking | Ghi khóa đã hủy, trả `BOOKING_NOT_FOUND`; create đến muộn không tạo gì (PQ-55) |
 
 ## 4. Topic, group và thời gian chờ
 

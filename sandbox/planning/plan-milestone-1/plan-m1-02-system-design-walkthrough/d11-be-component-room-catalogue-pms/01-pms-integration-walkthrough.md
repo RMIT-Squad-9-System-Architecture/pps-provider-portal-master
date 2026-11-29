@@ -102,7 +102,7 @@ Quyết định của Tran Nhat Minh ngày 2026-11-26 (spec deep interview, plan
 |---|---|---|
 | 1 | Shared PMS gửi `pms.reservation.create.request` có định danh booking của PMS | 📝 D06 §7 (PQ-42) |
 | 2 | Relay Service **tra `pms_booking_id` trước** khi chuyển tiếp: đã có thì trả lại kết quả đã lưu với `correlationId` hiện tại, không tạo lần hai | 📝 khóa chính ERD 05 (Draft) · 📝 D06 §4.6 |
-| 3 | Kiểm phòng `PUBLISHED`, gói `ACTIVE` và `valid_to` chưa qua (SM-17 T1, PM10). Sai thì `REJECTED` và trả lỗi (SM-17 T1b) | 📝 SM-17 |
+| 3 | Kiểm phòng `PUBLISHED`, gói `ACTIVE` và `valid_to` chưa qua (SM-17 T1, PM10). Create mới còn phải chưa qua `deadlineAt` và khóa chưa bị hủy (§5). Sai thì `REJECTED` và trả lỗi (SM-17 T1b) | 📝 SM-17 · 📝 PQ-55 |
 | 4 | Ghi `pms_forwarded_booking` `RECEIVED` với `guest_snapshot` tối thiểu (PM7), cùng request chờ, rồi gửi `pp.pms.booking-create.request`. Booking dùng `bookingId = UUIDv5(pmsBookingId)` nên gửi lại cùng khóa an toàn | 📝 PM7, D05 §5.3 (PQ-48) |
 | 5 | Booking giữ phòng một lần, tạo booking `PARTNER_COLLECTED`, **không** tạo escrow; trả `pp.pms.booking-create.response` | ✅ PQ-13, PQ-43 · D10 §5 |
 | 6 | Booking Reply Listener chuyển kết quả: `FORWARDED`, lưu `booking_id` (SM-17 T2), hoặc `REJECTED` (SM-17 T2b). Relay Service trả PMS **sau khi commit**; không chờ lễ tân duyệt | 📝 D06 §4.6 |
@@ -121,7 +121,19 @@ Squad đối tác tự thu tiền khách của họ; PP chỉ ghi nhận booking
 | 4 | Relay Service ghi outbox `pms.reservation.outcome`; Outbox Relay phát cho PMS | 📝 SM-18 |
 | 5 | Event trạng thái đến **trước** khi có liên kết `booking_id` (create response chưa xử lý xong) thì vào `parked_event`, xử lý lại khi liên kết được ghi | 📝 D06 §5.2 (PQ-52) |
 
-**Commit muộn (PQ-55, PP đề xuất).** Nếu Booking commit create gần deadline nhưng PMS đã hết lượt gửi lại hoặc khởi động lại trước khi nhận phản hồi, booking có thể tồn tại ở PP mà PMS không biết. PMS Scheduler kích hoạt đối soát: Relay Service gửi lại cùng khóa để lấy kết quả đã lưu, và outcome vẫn đi qua outbox. Trạng thái hiển thị khi chưa biết kết quả, đường tra cứu, ai nhả giữ chỗ và ai xử lý tiền chờ CP và Squad 10 thống nhất ở D18 / S1-16. Chạm timeout **không** có nghĩa là hủy; PP không tự nhả phòng (D06 §4.7).
+**Chưa biết kết quả (PQ-55).** Booking có thể đã commit ở PP mà phản hồi không về tới PMS. Squad 9 đã thống nhất cách xử lý: CP đồng ý ngày 2026-11-28 ([CP K81 → K85](https://github.com/RMIT-Squad-9-System-Architecture/cps-customer-portal-master/blob/main/design-rationales/01-decisions-log.md)), phía PP ghi ở D18 ([PR #100](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/pull/100), chưa vào `main`). Squad 10 chưa xác nhận, nên đây vẫn là **đề xuất**. Hết giờ chờ **không** có nghĩa là hủy; không ai tự nhả phòng hay tự hoàn tiền.
+
+Vòng đối soát với chủ phòng do module Booking Relay **trong PMS** chạy, không phải Partner Booking Relay Service của PP. Khi PP là chủ phòng:
+
+| Tình huống | PP xử lý | Nguồn |
+|---|---|---|
+| PMS chưa có kết quả create | Booking Relay gửi lại cùng `pmsBookingId` mỗi phút trong 30 phút, sau đó khoảng 10 phút một lần. PP trả kết quả đã lưu, không tạo lần hai | 📝 PQ-55 (K82, K83) |
+| Create tới khi đã qua `deadlineAt` | Không tạo booking (dung sai lệch đồng hồ 2 s). Khóa đã có kết quả thì vẫn trả kết quả đó | 📝 PQ-55 (K85) |
+| Hỏi lại khóa chưa từng tạo | Trả `BOOKING_NOT_FOUND`. Đã trả sau `deadlineAt` thì không bao giờ tạo booking cho khóa đó | 📝 PQ-55 (K83); tên mã lỗi theo D18 |
+| Cancel tới khi chưa có booking | Ghi khóa là đã hủy (`CANCELLED`, `booking_id` `NULL`), trả `BOOKING_NOT_FOUND`; create đến muộn không tạo gì | 📝 PQ-55 (K84); SM-17 T8 đề xuất ở D18 |
+| Cancel tới khi create đang chạy | Trả `BOOKING_IN_PROGRESS` (`retryable` true), không đổi gì; PMS gửi lại sau | 📝 D18-1; SM-17 T6b đề xuất ở D18 |
+
+Chặng nội bộ PMS Integration → Booking giữ nguyên: request `pp.pms.*` chưa có phản hồi thì PMS Scheduler cho Relay Service gửi lại cùng khóa, outcome vẫn đi qua outbox (📝 D06 §4.6, §4.7, PQ-52).
 
 ## 6. Rating đối tác
 
@@ -129,13 +141,13 @@ Squad đối tác tự thu tiền khách của họ; PP chỉ ghi nhận booking
 
 | Bước | Việc | Nguồn |
 |---|---|---|
-| 1 | Shared PMS gửi `pms.rating.snapshot` (tóm tắt rating mà khách squad đối tác viết cho phòng PP đã chia sẻ); Partner Event Listener nhận ở group `pp-pms-partner-events` | 📝 PM8, D06 §7 (PQ-42) |
-| 2 | Publication Service ghi `partner_rating_snapshot` (`overall_average`, `review_count`, `as_of`), thay bản cũ hơn | 📝 ERD 05 §3.5 |
+| 1 | Shared PMS gửi `pms.rating.snapshot` (tóm tắt rating mà khách squad đối tác viết cho provider có phòng chia sẻ), key `providerId`; Partner Event Listener nhận ở group `pp-pms-partner-events` | 📝 PM8, D06 §7 (PQ-42) · ✅ D18-2 |
+| 2 | Publication Service ghi `partner_rating_snapshot` (`overall_average`, `review_count`, `as_of`): một dòng cho mỗi `provider_id` và `partner_squad_code`, giữ bản có `as_of` mới nhất | ✅ D18-2 · 📝 ERD 05 §3.5 (v0.2.1) |
 | 3 | Lễ tân xem rating đối tác trên trang PMS qua `/pms` | 📝 SM-14 (trang hồ sơ) |
 
 Chiều ngược lại, rating và review mà khách CP viết cho phòng PP thì **CP trả lời PMS trực tiếp**; PP không chuyển tiếp (PM8, chờ CP đồng ý ở PQ-42).
 
-**Còn mở: khóa của rating snapshot (PQ-65).** D06 §7 đặt key `pms.rating.snapshot` theo `providerId`, còn ERD 05 §3.5 liên kết snapshot với `publication_id` (theo phòng). Hai cách cho kết quả khác nhau: theo provider thì một số cho cả nhà cung cấp; theo phòng thì mỗi phòng chia sẻ có số riêng. Đặc tả và sơ đồ giữ mô tả trung tính "Partner rating summary received from PMS" tới khi team PP và partner chốt.
+**Khóa của rating snapshot (D18-2, Tran Dinh Hai 2026-11-28; đóng PQ-65).** Rating tính theo provider, khớp key `providerId` ở D06 §7. SRS và contract Squad 9 coi review là của cả provider, "Room" chỉ là một tiêu chí chấm điểm, nên không có rating riêng của một phòng. ERD 05 đã theo cách này từ v0.2.1 ([PR #102](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/pull/102)). Sơ đồ C4 giữ nguyên mô tả "Partner rating summary received from PMS". Giao thức ngoài vẫn chờ Squad 10 (PQ-42).
 
 ## 7. Hết hạn gói
 
@@ -190,7 +202,7 @@ Các dòng dưới đây dùng để cập nhật [[sandbox/planning/plan-milest
 | BE-U09 | PMS Integration Service · Kafka Broker · Shared PMS | D11 §2 → §6 và đặc tả §4. Kafka là kênh tích hợp. Topic và payload phía Shared PMS là PP đề xuất (PQ-42). | Không phát sinh |
 | INT-U01 | PMS Integration Service · Partner Request Listener, Partner Booking Relay Service | D11 §3 → §5 cho quote, create và cancel qua Kafka. Giao thức ngoài là PP đề xuất (PQ-42). | Không phát sinh |
 | INT-U02 | PMS Integration Service · Partner Booking Relay Service, Booking Reply Listener | D11 §3, §4 và đặc tả §4 cho kênh request/response riêng và `correlationId` qua hai chặng. Giao thức ngoài là PP đề xuất (PQ-42). | Không phát sinh |
-| INT-U03 | PMS Integration Service · PMS Scheduler, Partner Booking Relay Service, Publication Service | D11 §2, §5, §8 và đặc tả §4 cho gửi lại request thất bại. Giao thức ngoài là PP đề xuất (PQ-42), commit muộn chờ PQ-55. | Không phát sinh |
+| INT-U03 | PMS Integration Service · PMS Scheduler, Partner Booking Relay Service, Publication Service | D11 §2, §5, §8 và đặc tả §4 cho gửi lại request thất bại. Giao thức ngoài là PP đề xuất (PQ-42), xử lý kết quả chưa biết theo §5 (PQ-55, chờ Squad 10). | Không phát sinh |
 | ARCH-D02 (backend 2/2) | PMS Integration Service · component nội bộ, Shared PMS và PayPal Sandbox | [[technical-documents/c4/05-component-pms-integration-service\|C4 L3]] ghi quan hệ nội bộ và quan hệ với hệ thống ngoài. | Không phát sinh |
 
 #### Mapping cần bỏ tham chiếu D11
@@ -205,7 +217,7 @@ Phạm vi D11 theo PQ-15 là PMS Integration Service. Với các ID dưới đâ
 | PP-SEARCH-M01 🎁 | Search Service · Elasticsearch và FTS PostgreSQL | D05 §7 thiết kế FTS và đường lùi B1. D14 S4 truy vết hành vi khi Elasticsearch lỗi. | G11 ✅ D02 N6 |
 | PP-DISCOUNT-S01 | Catalogue Service · `DiscountPackage`, `RoomDiscountPolicy` | D03 §3 và D04 Catalogue cho gói giảm giá và chính sách áp dụng theo phòng. | Không phát sinh |
 
-Câu hỏi còn mở: [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/00-index|sổ PQ]] (PQ-41, PQ-42, PQ-48, PQ-52, PQ-53, PQ-55, PQ-64, PQ-65).
+Câu hỏi còn mở: [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/00-index|sổ PQ]] (PQ-41, PQ-42, PQ-48, PQ-52, PQ-53, PQ-55, PQ-64).
 
 ## 🔗 Liên kết kiến thức
 

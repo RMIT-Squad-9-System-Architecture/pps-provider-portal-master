@@ -176,7 +176,7 @@ Khung `alt` — `trial window passes` (11) · `opened 3 times in 10 min` (12).
 
 [SVG](09-5-sequence-pms-create.excalidraw.svg)
 
-Phương án PM4 giữ cùng `correlationId` qua hai chặng và phân biệt chiều, partner và operation khi đối chiếu. D11 xác định `PARTNER_COLLECTED` theo PQ-13/PQ-43. Họ topic `pms.*` và cách xử lý kết quả muộn còn chờ D18/PQ-42, PQ-55.
+Phương án PM4 giữ cùng `correlationId` qua hai chặng và phân biệt chiều, partner và operation khi đối chiếu. D11 xác định `PARTNER_COLLECTED` theo PQ-13/PQ-43. Họ topic `pms.*` còn chờ D18/PQ-42. Cách xử lý kết quả chưa biết theo PQ-55: CP đồng ý 2026-11-28 (K81 → K85), chờ Squad 10; xem walkthrough D14 và D11 §5.
 
 | Lifeline | Loại và công nghệ | Nguồn tên và ID | Phạm vi trên sơ đồ |
 |---|---|---|---|

@@ -40,8 +40,8 @@ B1 xử lý tình huống Elasticsearch lỗi hoặc chậm trong khi PostgreSQL
 
 | Luồng | Việc cần đối chiếu với CP và Squad 10 | Nguồn |
 |---|---|---|
-| S5, create | Topic/schema chặng ngoài, `pmsBookingId`, nguồn thu tiền, deadline và resend. Kiểm quan hệ giữa retryable reply, phản hồi sau commit, commit muộn và cách đối soát/bù trừ. Chặng nội bộ hiện truy vết qua `pp.pms.booking-create.request`. | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d11-be-component-room-catalogue-pms/01-pms-integration-walkthrough#4. Create từ PMS\|D11 §4]], PQ-42/48/52/53/55 |
-| S6, publish | Rà static snapshot, version, khóa định tuyến, ACL và quota, topic phản hồi, cách ghi `FAILED` và thử lại. Chốt nguồn listing khi gói kích hoạt và rà khóa rating snapshot cho luồng liên quan trong walkthrough. | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d11-be-component-room-catalogue-pms/01-pms-integration-walkthrough#2. Publish, cập nhật và gỡ phòng\|D11 §2]], PQ-42/52/53/64/65 |
+| S5, create | Topic/schema chặng ngoài, `pmsBookingId`, nguồn thu tiền, deadline và resend. Kiểm quan hệ giữa retryable reply, phản hồi sau commit, commit muộn và cách đối soát/bù trừ (PQ-55: CP đồng ý 2026-11-28, chờ Squad 10; D11 §5). Chặng nội bộ hiện truy vết qua `pp.pms.booking-create.request`. | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d11-be-component-room-catalogue-pms/01-pms-integration-walkthrough#4. Create từ PMS\|D11 §4]], PQ-42/48/52/53/55 |
+| S6, publish | Rà static snapshot, version, khóa định tuyến, ACL và quota, topic phản hồi, cách ghi `FAILED` và thử lại. Chốt nguồn listing khi gói kích hoạt Khóa rating snapshot đã chốt theo provider (D18-2). | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d11-be-component-room-catalogue-pms/01-pms-integration-walkthrough#2. Publish, cập nhật và gỡ phòng\|D11 §2]], PQ-42/52/53/64/65 |
 
 Forum D02 yêu cầu PP publish phòng và hai squad kết nối. Nếu partner trễ, Forum D02 cho phép mock app để chứng minh gửi/nhận. D18 cập nhật nguồn contract và note 09 sau khi có quyết định với partner.
 

@@ -72,9 +72,11 @@ Ngày 2026-11-27, người dùng chốt mũi tên nét liền và nhãn động 
 | Mũi tên lấy từ state machine | Mọi chuyển trạng thái có chủ; script kiểm bắt thiếu cạnh | 38 mũi tên, vùng giữa Service và Domain Model dày | Bảng chuyển trạng thái ở đặc tả §3; nhãn đặt bằng thuật toán tránh chồng; ảnh render đã kiểm |
 | Nhãn động từ ngắn | Sơ đồ dễ đọc hơn và ít phải vẽ lại khi D18 đổi tên topic | Người xem tra kênh và topic trong đặc tả | Legend trỏ tới đặc tả để tra họ topic (PQ-42). |
 | `json` thường với xuống dòng LF | Diff đọc được và plugin nhận khối `Drawing` | File lớn hơn. ID nhãn bị lệch giữa `Text Elements` và scene có thể làm mất chữ khi lưu lại. | Git giữ LF. Tiêu đề và ngày dùng hai ID block 8 ký tự khớp giữa Markdown và scene, theo quy ước đã kiểm cho [[design-rationales/architecture-design-rationales/10-feature-flow-traces-rationale#3. Cách sinh và kiểm tra sơ đồ\|D14 §3]]. |
-| Làm D11 trước khi có PMS contract | Kịp hạn S1-27; có đầu vào cho D14, D18 | Có thể phải sửa đặc tả §4 và walkthrough sau D18 | Mọi điểm phía partner ghi nhãn PQ-42, PQ-55, PQ-65; sơ đồ ít phụ thuộc tên |
+| Làm D11 trước khi có PMS contract | Kịp hạn S1-27; có đầu vào cho D14, D18 | Có thể phải sửa đặc tả §4 và walkthrough sau D18 | Mọi điểm phía partner ghi nhãn PQ-42, PQ-55 (PQ-65 đã đóng theo D18-2); sơ đồ ít phụ thuộc tên |
 
 Rủi ro mở: hai câu hỏi mới phát sinh ở D11. PQ-65: khóa của `pms.rating.snapshot` là `providerId` (D06 §7) hay `publication_id` (ERD 05 §3.5). PQ-64: khi gói vừa kích hoạt, lấy dữ liệu phòng ở đâu để publish, vì ERD 05 không có bản sao listing.
+
+**Cập nhật 2026-11-29.** PQ-65 đóng theo D18-2: rating theo `providerId`, ERD v0.2.1 đã theo. PQ-55 được CP đồng ý ngày 2026-11-28 (K81 → K85) và vẫn chờ Squad 10; walkthrough D11 §4, §5 và đặc tả §3 đã cập nhật. Sơ đồ C4 05 không đổi.
 
 ## 5. Tác động tới quality attributes
 
@@ -94,9 +96,10 @@ Rủi ro mở: hai câu hỏi mới phát sinh ở D11. PQ-65: khóa của `pms.
 | D11-1 → D11-5 | ✅ Tran Nhat Minh chốt 2026-11-26 |
 | D11-6, D11-9 | 📝 Theo D06, chờ PQ-52 |
 | D11-7, D11-8 | 📝 Plan v3, chờ review của team |
-| Giao thức với Shared PMS (PM1 → PM13) | 🤝 PP đề xuất, chờ CP và Squad 10 (PQ-42); commit muộn PQ-55 |
+| Giao thức với Shared PMS (PM1 → PM13) | 🤝 PP đề xuất, chờ CP và Squad 10 (PQ-42); kết quả chưa biết PQ-55 (CP đồng ý, chờ Squad 10) |
 | Phần D05, D07 dùng trong D11 | 📝 PQ-48 · ✅ PQ-61 (D07) |
-| PQ-64, PQ-65 | ⏳ Mở cho team PP |
+| PQ-64 | ⏳ Mở cho team PP |
+| PQ-65 | ✅ Đóng theo D18-2 (Tran Dinh Hai 2026-11-28) |
 | Review của team cho D11 | ⏳ Chưa có |
 
 ## 🔗 Liên kết kiến thức

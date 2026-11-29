@@ -54,6 +54,10 @@ Cập nhật 2026-11-29. Team Meeting 2026-11-28 ([issue #98](https://github.com
 | B5 | Phần còn lại của HO-M1-11 §7 (bản mới nhất, sau B3) và rà mô tả cắt chuyển ở D05 §6.3, D06, message catalog theo V11 của D15 | B3 | Mỗi dòng §7 đã làm hoặc đã phản hồi owner | ✅ 2026-11-29, phản hồi ghi ở HO-M1-11 §7 |
 | B6 | Cập nhật mô tả PR #92 (mã PQ mới, sơ đồ 09, đợt 28/11), lấy review rồi merge, đóng [#76](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/76) | B4, B5; Bách review | PR đã merge, status-tracking và AGENTS §1 cập nhật | 🟡 2026-11-29: mô tả PR đã cập nhật, đã nhờ Bách review lại; chờ approve rồi mới merge và đóng #76 |
 
+## Cập nhật 2026-11-29: PQ-55 và khóa rating
+
+Merge `main` (ERD v0.2.1, #102, #103) vào nhánh. D11 và D14 cập nhật theo câu trả lời của CP cho PQ-55 ([CP K81 → K85](https://github.com/RMIT-Squad-9-System-Architecture/cps-customer-portal-master/blob/main/design-rationales/01-decisions-log.md), chờ Squad 10) và D18-2 (đóng PQ-65). Chưa làm: D18-3 (gói nối tiếp, D11 §7) theo đề nghị trong handoff D18 ([PR #100](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/pull/100)), và nhãn PQ-55 ở D10.
+
 ## 🔗 Liên kết kiến thức
 - [[sandbox/handoffs/handoffs-milestone-1/ho-m1-09-d11-pms-integration-component/00-index|HO-M1-09]] · [[sandbox/handoffs/handoffs-milestone-1/ho-m1-10-d14-feature-flow-traces/00-index|HO-M1-10]]
 - [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/00-index|Pending Questions]]
