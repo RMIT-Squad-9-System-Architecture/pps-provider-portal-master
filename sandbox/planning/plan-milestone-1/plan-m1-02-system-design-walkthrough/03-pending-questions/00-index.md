@@ -18,7 +18,7 @@ aliases: [PLAN-M1-02 Pending Questions, Câu hỏi chờ chốt PLAN-M1-02, Pend
 | --- | -------------------------------------------------------------------------------------------------------------------------------------------------- | ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------ |
 | 01  | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/01-lecturer-questions\|Hỏi thầy]]                    | Thầy (PP gửi) | PQ-02, PQ-04: giả định đã ✅, đã đăng ở [[assignment-requirements/forum-qna/discussion-04/00-index\|Forum D04]], chờ thầy xác nhận. PQ-01, PQ-03 đã đóng 2026-11-25. PQ-56 (Elasticsearch cho FTS) đã đóng theo [[assignment-requirements/clarifications/02-2026-11-25-elasticsearch-fts\|CL-02]] | 2 câu, không chặn design |
 | 02  | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/02-pp-team\|Team PP]] | Team PP | Câu mở PQ-52, 55. Việc chờ PQ-16, 30, 38, 42, 46, 48, 49, 54, 62 | 2 câu, 9 việc chờ |
-| 03  | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/03-cp-team\|Team CP]] | Team CP | Câu mở PQ-53. Việc chờ PQ-09, 40, 41, 47 | 1 câu, 4 việc chờ |
+| 03  | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/03-cp-team\|Team CP]] | Team CP | Câu mở PQ-53. Việc chờ PQ-09, 41, 47 (PQ-40 ✅ 2026-11-29) | 1 câu, 3 việc chờ |
 | 04  | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/04-closed-history\|Đã chốt]] | - | 78 mục đã chốt, kèm nguồn và mã gốc | - |
 | 05  | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/05-d04-decision-analysis\|Phân tích D04 D1 → D4]]    | -             | Phương án, ưu nhược của 4 quyết định D04 (tham khảo)                                                                                                               | -                        |
 | 06  | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/06-cp-alignment-2026-11-24\|Phản hồi CP 2026-11-24]] | -             | CP trả lời C1 → C10, P1 → P4, X1 → X11, O1 → O4 và PP xử lý từng điểm (tham khảo)                                                                                  | -                        |
@@ -36,7 +36,7 @@ flowchart LR
 
 ## 1. Dashboard
 
-Còn **5 câu và 13 việc chờ**, gồm 3 câu mở của team/partner và 2 câu chờ giảng viên xác nhận giả định. Walkthrough D06 dùng các quyết định Q0–Q5 và đánh dấu đề xuất. Các mục dưới đây giới hạn phần có thể chốt của từng thiết kế.
+Còn **5 câu và 12 việc chờ**, gồm 3 câu mở của team/partner và 2 câu chờ giảng viên xác nhận giả định. Walkthrough D06 dùng các quyết định Q0–Q5 và đánh dấu đề xuất. Các mục dưới đây giới hạn phần có thể chốt của từng thiết kế.
 
 | Mục | Phần còn chờ | Design / task ảnh hưởng |
 |---|---|---|

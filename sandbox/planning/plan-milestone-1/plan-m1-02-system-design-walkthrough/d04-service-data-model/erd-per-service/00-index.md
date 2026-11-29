@@ -75,15 +75,15 @@ Mỗi dòng dưới đây là **một** khung trong view; bảng xám liệt kê
 | 05 PMS Integration | Booking Service → `reservation` | Phải |
 | 06 Booking | Catalogue Service → `room_listing` | Trên |
 | 06 Booking | Account Service → `provider_account` | Trên |
-| 06 Booking | Customer Portal → `order`, `customer` | Dưới |
+| 06 Booking | Customer Portal → `customer_order`, `customer_account` | Dưới |
 | 06 Booking | PMS Integration Service → `pms_forwarded_booking` | Dưới |
 | 07 Rating | Account Service → `provider_account` | Trái |
 | 07 Rating | Customer Portal → `review` | Dưới |
 | 08 Event Notification | Customer Portal → `event_favorite` | Trái |
 | 08 Event Notification | Account Service → `provider_account` | Phải |
 
-> [!note] Booking - `customer`
-> Để `order` và `customer` chung một khung Customer Portal, `customer` chuyển từ bên phải xuống dưới; nét đứt `customer` → `reservation_guest.customer_id` chạy theo hành lang ngay ngoài cạnh phải boundary rồi vào bảng từ bên phải.
+> [!note] Booking - `customer_account`
+> Để `customer_order` và `customer_account` chung một khung Customer Portal, `customer_account` chuyển từ bên phải xuống dưới; nét đứt `customer_account` → `reservation_guest.customer_id` chạy theo hành lang ngay ngoài cạnh phải boundary rồi vào bảng từ bên phải.
 
 ## 🔍 Kiểm tra đã chạy
 
@@ -100,6 +100,8 @@ Mỗi dòng dưới đây là **một** khung trong view; bảng xám liệt kê
 | Bản tổng | 394 | 1106 | 0 | 1 |
 
 - v0.2.1 (2026-11-29): `room_directory_replica` nối từ stub `room_listing` có sẵn (b17), `partner_rating_snapshot` nối từ stub `provider_account` có sẵn (m7, vòng ra mép trái); không thêm khung hay stub nào, số đường cắt giữ nguyên.
+- S2-04 (2026-11-29), theo tên bảng CP gửi ở [CP issue #6](https://github.com/8Knights-Squad-System-Architecture/cps-customer-portal-master/issues/6): stub `order` → `customer_order`, `customer` → `customer_account` (khóa giữ nguyên); `partner_squad_code` → `VARCHAR(10)`; cột `pms_booking_id`, `partner_squad_code` gắn nhãn "proposed, waiting for Squad 10"; bản tổng lưu dạng `json` thường (không `compressed-json`) để CP copy element và đọc diff. "ERD v03" CP đang chờ là bộ v0.2.1 này.
+- Sửa lỗi hiển thị (2026-11-29, ở hình tổng và cả 8 file riêng): bản merge ở PR #102 có sọc nền đè mất dòng `currency` (`pms_forwarded_booking`) và `updated_at` (`room_directory_replica`); sọc nền được tính lại theo từng dòng chữ và nằm dưới chữ. Các file riêng còn bị lệch sọc sẵn từ v0.2 (sọc cách theo dòng cao 17,5 px, chữ cao 16,1 px), nay cũng đã canh lại; không đổi bảng, cột hay quan hệ.
 - Mỗi service được tham chiếu đúng một khung; khung cách boundary ít nhất 20 px và không chồng nhau; không đường nào cắt khung của service khác, chữ tiêu đề service hay chữ tên khung.
 - Mọi id text đúng 8 ký tự, tách đúng bằng regex `\s\^(.{8})[
 ]+` của plugin, nội dung khớp `originalText`; không emoji; id element không trùng.
