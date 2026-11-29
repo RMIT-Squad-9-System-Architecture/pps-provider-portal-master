@@ -38,6 +38,7 @@ created: 2026-11-28
 | D18-10 | Giữ `BOOKING_NOT_FOUND` | Tran Dinh Hai 2026-11-29 |
 | D18-11 | Booking Relay xóa thông tin khách khi có kết quả cuối | Tran Dinh Hai 2026-11-29 |
 | D18-12 | Bản ghi thanh toán, `NOT_DUE` khi bị từ chối hoặc bị hủy | Tran Dinh Hai 2026-11-29 |
+| D18-13 | Mỗi lượt tạo booking kết thúc bằng đúng một `CREATE_RESOLVED` (đồng ý K88 của CP); cần trả lời trên `pms-master` PR #6 | Tran Dinh Hai 2026-11-30 |
 
 ## 3. Còn chờ
 

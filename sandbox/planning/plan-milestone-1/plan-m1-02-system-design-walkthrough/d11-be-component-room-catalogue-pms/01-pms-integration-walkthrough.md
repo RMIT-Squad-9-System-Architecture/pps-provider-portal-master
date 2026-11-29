@@ -72,7 +72,7 @@ Quyết định của Tran Nhat Minh ngày 2026-11-26 (spec deep interview, plan
 | Bước | Việc | Nguồn |
 |---|---|---|
 | 1 | Catalogue phát `pp.catalogue.listing-changed` (compact theo phòng, có `sharedToPms`, `status`, version); Listing Event Listener nhận ở group `pp-pms-main` | 📝 D06 §3 (PQ-52) |
-| 2 | Publication Service kiểm gói của provider còn hạn (`publication_plan_check`, PP-PMS-S02) và version mới hơn `listing_version` đã gửi | 📝 SM-16 T1, T3 |
+| 2 | Publication Service kiểm provider có gói đang hiệu lực (`publication_plan_check`, PP-PMS-S02) và event nguồn mới hơn bản đã xử lý. Mỗi lần gửi tăng `listing_version`, nên gửi lại do gói nối tiếp không cần phòng thay đổi (sửa 2026-11-30, Tran Dinh Hai, chờ Tran Nhat Minh review) | ✅ D18-3 · 📝 SM-16 T1, T3 |
 | 3 | Trong **một giao dịch**, ghi publication `PENDING_PUBLISH`, `listing_snapshot` chỉ gồm thông tin tĩnh (PM6) và outbox để gửi request publish. | 📝 PM6 (PQ-42), SM-18 |
 | 4 | Outbox Relay phát `pms.listing.publish.request` lên Kafka. Shared PMS trả `pms.listing.publish.response`. Partner Event Listener (group `pp-pms-partner-responses`) chuyển kết quả cho Publication Service, cập nhật `PUBLISHED` và lưu `pms_listing_id` (SM-16 T2) | 📝 D06 §7, đặc tả §4 (PQ-42) |
 | 5 | Khi phòng bị archive, provider bỏ chia sẻ hoặc gói hết hạn (§7), đưa publication sang `PENDING_WITHDRAW` và ghi outbox để gửi `pms.listing.withdraw.request` (SM-16 T4). PMS xác nhận thì ghi `WITHDRAWN` (SM-16 T5). | 📝 SM-16, PQ-42 |

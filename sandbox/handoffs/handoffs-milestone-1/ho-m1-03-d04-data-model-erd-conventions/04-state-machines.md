@@ -289,7 +289,7 @@ Không lưu thành cột riêng; Booking tính khi tạo `BookingOutcome` (`Fund
 
 **Gói đang hiệu lực** là gói `ACTIVE` có hôm nay nằm trong `valid_from` → `valid_to`. **Gói nối tiếp** là gói đã trả tiền (`ACTIVE`) có `valid_from` sau hôm nay. Điều kiện "gói `ACTIVE`" ở SM-16 và SM-17 hiểu là gói đang hiệu lực. T5 dùng khi gói đã hết hạn rồi mới mua lại.
 
-T1, T2, T4, hai định nghĩa trên và SM-16 T3 sửa ngày 2026-11-29 theo D18-3; Luong Chi Bach (owner D04) nhờ Tran Dinh Hai sửa ngày 2026-11-29; chờ Bach review PR.
+T1, T2, T4, hai định nghĩa trên và SM-16 T3 sửa ngày 2026-11-29 theo D18-3 (SM-16 T4 bổ sung ngày 2026-11-30, vì PR #105 sót dòng này); Luong Chi Bach (owner D04) nhờ Tran Dinh Hai sửa ngày 2026-11-29; chờ Bach review PR.
 
 Trang hồ sơ FE đọc `status`, `valid_from`, `valid_to` qua `/pms` (PP-PMS-S01).
 
@@ -314,7 +314,7 @@ Trang hồ sơ FE đọc `status`, `valid_from`, `valid_to` qua `/pms` (PP-PMS-S
 | T1 | `[*]`, `WITHDRAWN` | listing-changed `shared_to_pms = true` hoặc [[#SM-14 PMS subscription\|SM-14]] T2 | Gói `ACTIVE` | `PENDING_PUBLISH` | `listing_snapshot` (không kèm rating, PQ-33 - chờ CP đồng ý); outbox `pms.listing.publish.request` (PQ-32, đề xuất) | [[#SM-18 Outbox message\|SM-18]] T1 |
 | T2 | `PENDING_PUBLISH` | PMS xác nhận | - | `PUBLISHED` | Lưu `pms_listing_id`, `published_at` | - |
 | T3 | `PUBLISHED` | listing-changed (giá, số lượng...); provider-changed hoặc branch-changed của phòng đang chia sẻ (D18-7); hoặc [[#SM-14 PMS subscription\|SM-14]] T2 của gói nối tiếp | Gói đang hiệu lực; event nguồn phải mới hơn `source_version` của bản sao tương ứng (listing, provider, branch). Gói nối tiếp không cần event nguồn | `PENDING_PUBLISH` | Tăng `listing_version` rồi gửi bản cập nhật, để Shared PMS nhận cả khi phòng không đổi; khi do gói nối tiếp thì bản gửi mang `subscriptionValidTo` mới (D18-3) | - |
-| T4 | `PUBLISHED`, `PENDING_PUBLISH` | Gói `EXPIRED`, phòng archive, bỏ cờ chia sẻ, branch `ARCHIVED`, hoặc provider `DISABLED` / `DELETED` | - | `PENDING_WITHDRAW` | Outbox lệnh gỡ khỏi PMS (trong 1 lần chạy scheduler, 1 phút) | - |
+| T4 | `PUBLISHED`, `PENDING_PUBLISH` | Gói `EXPIRED` khi provider không có gói nối tiếp (D18-3), phòng archive, bỏ cờ chia sẻ, branch `ARCHIVED`, hoặc provider `DISABLED` / `DELETED` | - | `PENDING_WITHDRAW` | Outbox lệnh gỡ khỏi PMS (trong 1 lần chạy scheduler, 1 phút) | - |
 | T5 | `PENDING_WITHDRAW` | PMS xác nhận | - | `WITHDRAWN` | `withdrawn_at` | - |
 | T6 | `PENDING_*` | PMS từ chối / hết lần thử | - | `FAILED` | Cảnh báo; job thử lại đưa về `PENDING_*` | - |
 

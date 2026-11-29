@@ -76,7 +76,7 @@ Cột **Đường đi**: ✅ message trong catalog đã chở đủ · 🔁 Book
 |---|---|
 | Squad 10: Nhóm 20 đồng ý chở đủ trường đăng phòng (`pms-master` PR #5, 2026-11-29); Nhóm 19 chưa trả lời | Squad 10 |
 | CP đổi `NOT_FOUND` thành `BOOKING_NOT_FOUND`, sửa điều kiện `NOT_DUE`, thêm câu xóa thông tin khách vào kế hoạch PMS | Team 18 |
-| CP thêm K88 (`CREATE_RESOLVED`, `FAILED` gồm cả từ chối); PP chưa đối chiếu K88 với Booking Relay | Team 17 |
+| K88: đã đối chiếu với `pms-master` PR #6 (`8cdac34`) ngày 2026-11-30, Team 17 đồng ý (D18-13, contract §5.5 bước 6); còn chờ trả lời trên PR #6 | Team 17 |
 | Phần Provider Portals trên `pms-master` còn thiếu: chép đủ kiểu dữ liệu dùng chung và ví dụ JSON cho từng message (TW-U04) | Team 17 |
 
 ## 🔗 Liên kết kiến thức

@@ -45,6 +45,7 @@ created: 2026-11-28
 | D18-1 → D18-4 | Hủy khi create đang chạy, rating theo provider, gia hạn trước, `PARTNER_COLLECTED` | ✅ Tran Dinh Hai 2026-11-28 |
 | D18-5, D18-6 | Outcome khi hủy nhận `BOOKING_NOT_FOUND`, cảnh báo từ log cho khóa treo | ✅ Tran Dinh Hai 2026-11-29 (review của Bách ở PR #100) · ⏳ CP xác nhận D18-5 |
 | D18-7 → D18-12 | Nguồn dữ liệu đăng phòng (PQ-64), lưu báo giá đối tác, hủy sau khi trả phòng, tên mã lỗi, xóa thông tin khách ở PMS, bản ghi thanh toán | ✅ Tran Dinh Hai 2026-11-29 · ⏳ CP, Squad 10 |
+| D18-13 | Mỗi lượt tạo booking kết thúc bằng đúng một `CREATE_RESOLVED` (K88 của CP) | ✅ Tran Dinh Hai 2026-11-30 · ⏳ Squad 10 |
 | D06 §7, D11, D14 (PR #92), ERD 05, SM-14 → SM-17 | Phía trong PP: PMS Integration Service, bảng, state machine | D06 trên `main`; D11, D14 vào `main` 2026-11-29 (PR #92); ERD và SM của D04 |
 
 ## 2. PMS gồm gì, ai làm, chạy ở đâu
