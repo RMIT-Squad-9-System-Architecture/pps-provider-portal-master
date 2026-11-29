@@ -14,7 +14,7 @@ github-board-uploaded: true
 # 📝 Sprint 2 Planning - 2026-11-30
 
 > [!abstract] Tóm tắt
-> Phần planning của buổi họp gộp 30/11 (Sprint 1 Retro + Sprint 2 Planning). Bách nhận task thiết kế luồng upload, lưu trữ và chia sẻ tham chiếu ảnh/logo (hạn 01/12 23:59) và phần report (hướng dẫn làm report trong repo, rebase, cài LaTeX). Squad data model D16 chờ CP (giục Lam); PMS integration do anh Hải phụ trách cùng team Vinh, anh Minh hỗ trợ khi xong sớm; thêm task design PMS Client và kiểm tra ảnh hưởng tới các design khác. Phần audit Sprint 1 ghi ở [[pps-provider-portal-master/meeting-minutes/sprint-1-22-11-2026/05-2026-11-30-sprint-retrospective|Sprint 1 Retrospective - 2026-11-30]].
+> Phần planning của buổi họp gộp 30/11 (Sprint 1 Retro + Sprint 2 Planning). Bách nhận task thiết kế luồng upload, lưu trữ và chia sẻ tham chiếu ảnh/logo (hạn 01/12 23:59) và phần report (hướng dẫn làm report trong repo, rebase, cài LaTeX). Squad data model D16 chờ CP, anh Minh giục Lam (hạn 02/12 12:00); PMS integration do anh Hải phụ trách cùng team Vinh, anh Minh hỗ trợ khi xong sớm. Phần audit Sprint 1 ghi ở [[pps-provider-portal-master/meeting-minutes/sprint-1-22-11-2026/05-2026-11-30-sprint-retrospective|Sprint 1 Retrospective - 2026-11-30]].
 
 **Điều hướng:** [[pps-provider-portal-master/meeting-minutes/sprint-2-30-11-2026/00-index|🏃 Sprint 2]] · [[pps-provider-portal-master/meeting-minutes/00-index|🏠 Meeting Minutes]] · ← Prev [[pps-provider-portal-master/meeting-minutes/sprint-1-22-11-2026/05-2026-11-30-sprint-retrospective|Sprint 1 Retrospective - 2026-11-30]]
 
@@ -35,7 +35,6 @@ github-board-uploaded: true
 2. Report (PART 2)
 3. Shared data model, đối ngoại D16 với CP (PART 3)
 4. PMS integrations (PART 4)
-5. Design Client của PMS (PART 5)
 
 ## 3. Stand-up: Did / Do / Blocks
 
@@ -105,17 +104,14 @@ Hướng dẫn mọi người cài Latex.
 
 **PART 4: PMS INTEGRATIONS (anh Hải phụ trách team Vinh sync vào) (Anh Hải phụ trách) (Anh Minh xong sớm thì nhảy vào hỗ trợ anh Hải)**
 
-**PART 5: Design Client của PMS + Check xem nó có ảnh hưởng gì đến các Design task khác. Nếu có thì cứ đổi theo.**
-
 ## 5. Quyết định
 
 | # | Quyết định | Người đề xuất | Trạng thái | Rationale liên quan |
 |---|---|---|---|---|
 | 1 | Bổ sung task thiết kế luồng ảnh/logo (output có diagram Excalidraw); ghi lại và kiểm tra luồng hiện tại (R2, object key, không truyền binary), không chọn lại kiến trúc upload; đổi pre-signed URL hoặc đổi service xử lý ảnh thì phải có rationale + Pending Question | N/A | Đã chốt | Viết cùng task S2-35 |
 | 2 | Bách phụ trách report: hướng dẫn làm report trong repo, plan report riêng và link đặt ở `documents/reports/`, mọi người rebase report, hướng dẫn cài LaTeX | N/A | Đã chốt | [[sandbox/planning/plan-milestone-1/plan-m1-04-m1-report/00-index\|PLAN-M1-04]] |
-| 3 | Squad data model D16: đối ngoại với CP, giục Lam | N/A | Đã chốt | Forum D06 (bản CP và PP phải giống hệt) |
+| 3 | Squad data model D16: đối ngoại với CP, anh Minh giục Lam (hạn 02/12 12:00) | N/A | Đã chốt | Forum D06 (bản CP và PP phải giống hệt) |
 | 4 | PMS integrations: anh Hải phụ trách, team Vinh sync vào; anh Minh xong sớm thì hỗ trợ anh Hải | N/A | Đã chốt | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d18-pms-shared-design/00-index\|D18]] |
-| 5 | Design PMS Client, kiểm tra ảnh hưởng tới các design task khác; có ảnh hưởng thì đổi theo | N/A | Đã chốt | - |
 
 ## 6. Action items
 
@@ -123,9 +119,8 @@ Hướng dẫn mọi người cài Latex.
 |---|---|---|---|---|---|
 | 1 | Thiết kế luồng upload, lưu trữ, chia sẻ tham chiếu ảnh/logo (PP-PROFILE-M01, PP-ROOM-S05, PP-SEARCH-S03), có diagram Excalidraw | Luong Chi Bach | 2026-12-01, 23:59 | [CẦN ĐIỀN] | [#111](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/111) (S2-35) |
 | 2 | Hướng dẫn làm report trong repo, plan report + link ở `documents/reports/`, cho mọi người rebase report, hướng dẫn cài LaTeX | Luong Chi Bach | [CẦN ĐIỀN] | [CẦN ĐIỀN] | [#112](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/112) (S2-36) |
-| 3 | Shared data model D16 với CP: giục Lam | [CẦN ĐIỀN] | [CẦN ĐIỀN] | [CẦN ĐIỀN] | [#33](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/33) (S2-04) |
+| 3 | Shared data model D16 với CP: giục Lam | Tran Nhat Minh | 2026-12-02, 12:00 | [CẦN ĐIỀN] | [#33](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/33) (S2-04) |
 | 4 | PMS integrations, sync với team Vinh | Tran Dinh Hai (hỗ trợ: Tran Nhat Minh) | [CẦN ĐIỀN] | [CẦN ĐIỀN] | [#40](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/40) (S2-11), [#80](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/80) (S1-31) |
-| 5 | Design PMS Client + kiểm tra ảnh hưởng tới design task khác, đổi theo nếu có | [CẦN ĐIỀN] | [CẦN ĐIỀN] | [CẦN ĐIỀN] | [#113](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/113) (S2-37) |
 
 ## 7. Blockers cần escalate
 
@@ -135,8 +130,8 @@ Hướng dẫn mọi người cài Latex.
 ## 8. Hậu kiểm
 
 - [x] Upload biên bản lên GitHub Project Board trong vòng 24 giờ (TW-S04), đổi `github-board-uploaded: true` - [#114](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/114) (cột Documentation)
-- [x] Tạo/cập nhật GitHub task cho mọi action item (assignee, deadline, effort) - S2-34 → S2-37 (#110 → #113); còn thiếu owner/deadline ở các ô `[CẦN ĐIỀN]`
-- [ ] Ghi rationale vào `design-rationales/` nếu có quyết định kỹ thuật - làm cùng S2-35, S2-37
+- [x] Tạo/cập nhật GitHub task cho mọi action item (assignee, deadline, effort) - S2-35, S2-36 (#111, #112), cập nhật #33, #40; còn thiếu deadline/effort ở các ô `[CẦN ĐIỀN]`
+- [ ] Ghi rationale vào `design-rationales/` nếu có quyết định kỹ thuật - làm cùng S2-35
 - [x] Thêm biên bản vào [[pps-provider-portal-master/meeting-minutes/sprint-2-30-11-2026/00-index|Sprint 2 index]] và [[pps-provider-portal-master/meeting-minutes/00-index|Meeting Minutes index]]
 
 ## 🔗 Liên kết kiến thức

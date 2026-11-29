@@ -120,14 +120,12 @@ Nguồn: [[pps-provider-portal-master/meeting-minutes/sprint-1-22-11-2026/05-202
 
 | ID | Task | Assignee | Reviewer | Deadline | Effort | Requirement |
 |---|---|---|---|---|---|---|
-| S2-34 | Re-format System Context diagram: title lệch, transition Shared PMS ↔ Partner Squad RoomScanner và các transition khác chưa in đậm | [CẦN ĐIỀN] | Luong Chi Bach | [CẦN ĐIỀN] | [CẦN ĐIỀN] | ARCH-D01, M1-P02 |
 | S2-35 | Thiết kế luồng upload, lưu trữ, chia sẻ tham chiếu ảnh/logo (có diagram Excalidraw); ghi lại và kiểm tra luồng hiện tại, không chọn lại kiến trúc upload | Luong Chi Bach | [CẦN ĐIỀN] | 01/12 23:59 | [CẦN ĐIỀN] | PP-PROFILE-M01, PP-ROOM-S05, PP-SEARCH-S03 |
 | S2-36 | Report onboarding: hướng dẫn làm report trong repo, plan report + link ở `documents/reports/`, rebase report, cài LaTeX | Luong Chi Bach | [CẦN ĐIỀN] | [CẦN ĐIỀN] | [CẦN ĐIỀN] | PLAN-M1-04 |
-| S2-37 | Design PMS Client + kiểm tra ảnh hưởng tới design task khác, đổi theo nếu có | [CẦN ĐIỀN] | Luong Chi Bach | [CẦN ĐIỀN] | [CẦN ĐIỀN] | BE-U09, PP-PMS-S01, PP-PMS-S02, INT-U01 → INT-U03 |
 
 Dọn board 2026-11-30 (người dùng duyệt): đóng Done S1-17 → S1-21 (#21 → #25), S1-10 (#14); đóng duplicate rồi archive S2-05, S2-06, S2-07, S2-09 (#34, #35, #36, #38), S2-12a → S2-13c (#42 → #47) vì trùng batch S1-27 (#76), S1-28 (#77), S1-29 (#78); đóng not planned rồi archive S2-01 → S2-03 (#30 → #32, D04 đã gộp ERD v0.2.1), S1-16 (#20, gộp vào S2-11 #40), S1-25 (#72), S1-35 (#97), #1. Giữ mở S2-08 (#37) và S2-10 (#39) vì #78 đã đóng mà sơ đồ chính thức D13 và FE container v2 chưa xong. Trace event announcement (từ S2-12c) chuyển về #76.
 
-Phân công khác từ Sprint 2 Planning: S2-04 (D16) chờ CP, giục Lam (Forum D06: ghi deadline tích hợp và CP block trong stand-up); S2-11 (PMS integration) do Tran Dinh Hai phụ trách cùng team Vinh, Tran Nhat Minh hỗ trợ.
+Phân công khác từ Sprint 2 Planning: S2-04 (D16) chờ CP, Tran Nhat Minh giục Lam (hạn 02/12 12:00) (Forum D06: ghi deadline tích hợp và CP block trong stand-up); S2-11 (PMS integration) do Tran Dinh Hai phụ trách cùng team Vinh, Tran Nhat Minh hỗ trợ.
 
 ## 4. Phụ thuộc và đường găng
 
@@ -288,10 +286,8 @@ Mỗi task tick **DoD chung D1-D5** ([[sandbox/planning/plan-milestone-1/plan-m1
 | S2-30 | [#68](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/68) | Squad retrospective session with the lecturer (whole team, 1.5 h each) |
 | S2-31 | [#69](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/69) | Peer review (max 1 A4 page, rate each member 1-5 with reasons) |
 | S2-32 | [#70](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/70) | Estimate M2 workload for Ultimo (HO-M1-02 #4) |
-| S2-34 | [#110](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/110) | Re-format the System Context diagram (titles, bold transitions) |
 | S2-35 | [#111](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/111) | Design image flow: logo and room image upload, storage and references |
 | S2-36 | [#112](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/112) | Report onboarding: repo workflow guide, report plan, LaTeX install |
-| S2-37 | [#113](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/113) | Design the PMS Client and check impact on other designs |
 
 ## 🔗 Liên kết kiến thức
 - [[sandbox/planning/plan-milestone-1/plan-m1-01-sprint-1-2-task-breakdown/01-overview|PLAN-M1-01 Overview]]

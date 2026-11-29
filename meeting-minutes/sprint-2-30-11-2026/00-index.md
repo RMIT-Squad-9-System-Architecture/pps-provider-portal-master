@@ -16,7 +16,7 @@ milestone: Milestone-1
 
 | # | Tài liệu | Nội dung |
 |---|---|---|
-| 1 | [[pps-provider-portal-master/meeting-minutes/sprint-2-30-11-2026/01-2026-11-30-sprint-planning\|Sprint Planning — 2026-11-30]] | Họp gộp với Sprint 1 Retro: task luồng ảnh/logo (Bách, hạn 01/12 23:59), report + LaTeX, D16 chờ CP (giục Lam), PMS integration (Hải, Minh hỗ trợ), design PMS Client |
+| 1 | [[pps-provider-portal-master/meeting-minutes/sprint-2-30-11-2026/01-2026-11-30-sprint-planning\|Sprint Planning — 2026-11-30]] | Họp gộp với Sprint 1 Retro: task luồng ảnh/logo (Bách, hạn 01/12 23:59), report + LaTeX, D16 chờ CP (Minh giục Lam, hạn 02/12 12:00), PMS integration (Hải, Minh hỗ trợ) |
 
 ## 🔗 Liên kết kiến thức
 - [[pps-provider-portal-master/meeting-minutes/00-index|Meeting Minutes]]
