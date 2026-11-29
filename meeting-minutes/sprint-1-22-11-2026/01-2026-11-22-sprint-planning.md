@@ -65,12 +65,12 @@ Ghi raw theo nội dung ghi nhận trong buổi họp:
 
 | # | Việc cần làm | Người phụ trách | Deadline | Effort | Task |
 |---|---|---|---|---|---|
-| 1 | Check xem chọn nước nào có phân chia hành chính tương đồng nhau để chọn cho hệ thống | Tran Nhat Minh | 2026-11-24, 22:00 | 3 h | [#6](https://github.com/8Knights-Squad-System-Architecture/pps-provider-portal-master/issues/6) |
-| 2 | Tìm VPS Provider để sau này deploy. Gợi ý Oracle Cloud (chi tiết trong Task) | Tran Nhat Minh | 2026-11-25, 23:00 | 3 h | [#7](https://github.com/8Knights-Squad-System-Architecture/pps-provider-portal-master/issues/7) |
-| 3a | Code nhanh 2 service mock để luyện thử Kubernetes, transfer codebase cho Bách | Tran Nhat Minh | 2026-11-23, 23:00 | 4 h | [#8](https://github.com/8Knights-Squad-System-Architecture/pps-provider-portal-master/issues/8) |
-| 3b | Tìm hiểu Kubernetes, report findings | Luong Chi Bach | Trước buổi Sprint Retro + Planning tiếp theo | 6 h | [#9](https://github.com/8Knights-Squad-System-Architecture/pps-provider-portal-master/issues/9) |
-| 4 | Draft bản Design + Data Modeling etc. đầu tiên (toàn bộ design) | Luong Chi Bach | 2026-11-25, 22:00 | 8 h | [#10](https://github.com/8Knights-Squad-System-Architecture/pps-provider-portal-master/issues/10) |
-| 5 | Draft mail các vấn đề cần gửi thầy (ambiguity requirement, tài trợ VPS, …) | Tran Dinh Hai | 2026-11-22, 22:00 | 2 h | [#5](https://github.com/8Knights-Squad-System-Architecture/pps-provider-portal-master/issues/5) |
+| 1 | Check xem chọn nước nào có phân chia hành chính tương đồng nhau để chọn cho hệ thống | Tran Nhat Minh | 2026-11-24, 22:00 | 3 h | [#6](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/6) |
+| 2 | Tìm VPS Provider để sau này deploy. Gợi ý Oracle Cloud (chi tiết trong Task) | Tran Nhat Minh | 2026-11-25, 23:00 | 3 h | [#7](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/7) |
+| 3a | Code nhanh 2 service mock để luyện thử Kubernetes, transfer codebase cho Bách | Tran Nhat Minh | 2026-11-23, 23:00 | 4 h | [#8](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/8) |
+| 3b | Tìm hiểu Kubernetes, report findings | Luong Chi Bach | Trước buổi Sprint Retro + Planning tiếp theo | 6 h | [#9](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/9) |
+| 4 | Draft bản Design + Data Modeling etc. đầu tiên (toàn bộ design) | Luong Chi Bach | 2026-11-25, 22:00 | 8 h | [#10](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/10) |
+| 5 | Draft mail các vấn đề cần gửi thầy (ambiguity requirement, tài trợ VPS, …) | Tran Dinh Hai | 2026-11-22, 22:00 | 2 h | [#5](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/5) |
 
 ## 7. Blockers cần escalate
 
@@ -94,6 +94,7 @@ Phần này ghi bổ sung sau buổi họp, không sửa nội dung raw ở các
 | Action #1 | "≥ 2 quốc gia" = nơi chỗ ở tọa lạc | Forum D02 §1a |
 | Hậu kiểm 1 | Task phải giao qua GitHub Project (link issue); task Sprint 1 là issue #5-#29 | Forum D02 §3c; [[sandbox/planning/plan-milestone-1/plan-m1-01-sprint-1-2-task-breakdown/00-index\|PLAN-M1-01]] |
 | Nơi lưu biên bản | Stand-up → cột Documentation; Retrospective → cột "Retrospective Meeting" | Forum D02 §3d |
+| Link task | Đổi link issue từ org cũ `8Knights-Squad-System-Architecture` sang `RMIT-Squad-9-System-Architecture` (org đổi tên; số issue giữ nguyên) - cập nhật 2026-11-30 | GitHub Project board |
 
 ## 🔗 Liên kết kiến thức
 - [[pps-provider-portal-master/meeting-minutes/sprint-1-22-11-2026/00-index|Sprint 1 - Meeting Minutes]]

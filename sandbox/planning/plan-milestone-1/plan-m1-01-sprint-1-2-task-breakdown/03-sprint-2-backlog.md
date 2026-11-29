@@ -47,6 +47,8 @@ Lựa chọn dưới đây thỏa ARCH-D02 (component bên trong giao tiếp v�
 
 ## 3. Backlog
 
+Chuyển Sprint (2026-11-30): S2-04 → S2-13c gắn với design PLAN-M1-02 nên thuộc **Sprint 1** trên board, xem [[sandbox/planning/plan-milestone-1/plan-m1-01-sprint-1-2-task-breakdown/02-sprint-1-backlog#3.6. Task sơ đồ chuyển từ Sprint 2 (2026-11-30)|Sprint 1 Backlog §3.6]]. Sprint 2 giữ S2-01 → S2-03 và từ S2-14 trở đi.
+
 ### 3.1. Chốt thiết kế
 
 | ID | Task | Assignee | Reviewer | Deadline | Effort | Requirement |
@@ -222,51 +224,51 @@ Mỗi task tick **DoD chung D1-D5** ([[sandbox/planning/plan-milestone-1/plan-m1
 
 ## 6. Issue trên GitHub Project
 
-Đã log lên [Provider-Portal-Board](https://github.com/orgs/8Knights-Squad-System-Architecture/projects/1) ngày 2026-11-23: issue trong repo `pps-provider-portal-master`, milestone "Milestone 1", Status **Product Backlog**, field Sprint / Deadline / Effort (h) / Task Reviewer đã điền. Tiêu đề và nội dung issue viết tiếng Anh; DoD chung D1-D5 + DoD riêng nằm trong body.
+Đã log lên [Provider-Portal-Board](https://github.com/orgs/RMIT-Squad-9-System-Architecture/projects/1) ngày 2026-11-23: issue trong repo `pps-provider-portal-master`, milestone "Milestone 1", Status **Product Backlog**, field Sprint / Deadline / Effort (h) / Task Reviewer đã điền. Tiêu đề và nội dung issue viết tiếng Anh; DoD chung D1-D5 + DoD riêng nằm trong body.
 
 | ID | Issue | Tiêu đề trên board |
 |---|---|---|
-| S2-01 | [#30](https://github.com/8Knights-Squad-System-Architecture/pps-provider-portal-master/issues/30) | Data model v2 - cluster A |
-| S2-02 | [#31](https://github.com/8Knights-Squad-System-Architecture/pps-provider-portal-master/issues/31) | Data model v2 - cluster B |
-| S2-03 | [#32](https://github.com/8Knights-Squad-System-Architecture/pps-provider-portal-master/issues/32) | Data model v2 - cluster C |
-| S2-04 | [#33](https://github.com/8Knights-Squad-System-Architecture/pps-provider-portal-master/issues/33) | Squad data model merged CP + PP |
-| S2-05 | [#34](https://github.com/8Knights-Squad-System-Architecture/pps-provider-portal-master/issues/34) | BE component diagram #1 - Reservation & Payment/Escrow Service |
-| S2-06 | [#35](https://github.com/8Knights-Squad-System-Architecture/pps-provider-portal-master/issues/35) | BE component diagram #2 - Room Catalogue Service (incl. publishing to PMS) |
-| S2-07 | [#36](https://github.com/8Knights-Squad-System-Architecture/pps-provider-portal-master/issues/36) | FE component diagram #1 - business component (booking approval) |
-| S2-08 | [#37](https://github.com/8Knights-Squad-System-Architecture/pps-provider-portal-master/issues/37) | FE component diagram #2 - headless component of #1 |
-| S2-09 | [#38](https://github.com/8Knights-Squad-System-Architecture/pps-provider-portal-master/issues/38) | Backend container diagram v2 |
-| S2-10 | [#39](https://github.com/8Knights-Squad-System-Architecture/pps-provider-portal-master/issues/39) | Frontend container diagram v2 |
-| S2-11 | [#40](https://github.com/8Knights-Squad-System-Architecture/pps-provider-portal-master/issues/40) | Finalise PMS contract with the partner squad |
-| S2-33 | [#41](https://github.com/8Knights-Squad-System-Architecture/pps-provider-portal-master/issues/41) | Wireframes v2 - unify style across the three wireframe parts |
-| S2-12a | [#42](https://github.com/8Knights-Squad-System-Architecture/pps-provider-portal-master/issues/42) | Feature trace: create room → store → publish to PMS |
-| S2-12b | [#43](https://github.com/8Knights-Squad-System-Architecture/pps-provider-portal-master/issues/43) | Feature trace: CP booking → PP approval → escrow → result |
-| S2-12c | [#44](https://github.com/8Knights-Squad-System-Architecture/pps-provider-portal-master/issues/44) | Feature trace: CP search → PP results; PP event announcement |
-| S2-13a | [#45](https://github.com/8Knights-Squad-System-Architecture/pps-provider-portal-master/issues/45) | Quality attributes: Maintainability + Extensibility |
-| S2-13b | [#46](https://github.com/8Knights-Squad-System-Architecture/pps-provider-portal-master/issues/46) | Quality attributes: Resilience + Scalability |
-| S2-13c | [#47](https://github.com/8Knights-Squad-System-Architecture/pps-provider-portal-master/issues/47) | Quality attributes: Security + Performance |
-| S2-14 | [#48](https://github.com/8Knights-Squad-System-Architecture/pps-provider-portal-master/issues/48) | Final traceability check: all Ultimo + valid lower-level IDs covered |
-| S2-15 | [#49](https://github.com/8Knights-Squad-System-Architecture/pps-provider-portal-master/issues/49) | Set up the M1 report (copy LaTeX skeleton, XeLaTeX build, chapter files) |
-| S2-16 | [#50](https://github.com/8Knights-Squad-System-Architecture/pps-provider-portal-master/issues/50) | Report chapter: Introduction, system overview, Backend architecture |
-| S2-17 | [#51](https://github.com/8Knights-Squad-System-Architecture/pps-provider-portal-master/issues/51) | Report chapter: Data model (team + squad, entities, relationships, feature coverage) |
-| S2-18 | [#52](https://github.com/8Knights-Squad-System-Architecture/pps-provider-portal-master/issues/52) | Report chapter: Frontend architecture, UX/UI, Teamwork process |
-| S2-19 | [#53](https://github.com/8Knights-Squad-System-Architecture/pps-provider-portal-master/issues/53) | Report: Pre-submission checklist (rubric), Appendix, References, caption pass |
-| S2-20a | [#54](https://github.com/8Knights-Squad-System-Architecture/pps-provider-portal-master/issues/54) | Cross-review report chapter FE/UX/Teamwork (S2-18) |
-| S2-20b | [#55](https://github.com/8Knights-Squad-System-Architecture/pps-provider-portal-master/issues/55) | Cross-review report chapter Intro/Backend (S2-16) |
-| S2-20c | [#56](https://github.com/8Knights-Squad-System-Architecture/pps-provider-portal-master/issues/56) | Cross-review report chapter Data model (S2-17) |
-| S2-21 | [#57](https://github.com/8Knights-Squad-System-Architecture/pps-provider-portal-master/issues/57) | Contribution Declaration (TeamworkContribution.xlsx) with GitHub evidence |
-| S2-22 | [#58](https://github.com/8Knights-Squad-System-Architecture/pps-provider-portal-master/issues/58) | Teamwork evidence pack + DoD audit (invalid Done < 10%) |
-| S2-23 | [#59](https://github.com/8Knights-Squad-System-Architecture/pps-provider-portal-master/issues/59) | Stand-up 3 minutes (01/12) |
-| S2-24 | [#60](https://github.com/8Knights-Squad-System-Architecture/pps-provider-portal-master/issues/60) | Stand-up 4 minutes (03/12) |
-| S2-25 | [#61](https://github.com/8Knights-Squad-System-Architecture/pps-provider-portal-master/issues/61) | Interview material: slides (if used) + quick file-navigation map |
-| S2-26a | [#62](https://github.com/8Knights-Squad-System-Architecture/pps-provider-portal-master/issues/62) | Q&A bank: BE architecture, data model cluster A, squad model, maintainability/extensibility |
-| S2-26b | [#63](https://github.com/8Knights-Squad-System-Architecture/pps-provider-portal-master/issues/63) | Q&A bank: Reservation/escrow, PMS, data model cluster B, resilience/scalability, headless |
-| S2-26c | [#64](https://github.com/8Knights-Squad-System-Architecture/pps-provider-portal-master/issues/64) | Q&A bank: FE architecture, UX, data model cluster C, security/performance |
-| S2-27 | [#65](https://github.com/8Knights-Squad-System-Architecture/pps-provider-portal-master/issues/65) | Mock interview with cross-questions (whole team, 1.5 h each) |
-| S2-28 | [#66](https://github.com/8Knights-Squad-System-Architecture/pps-provider-portal-master/issues/66) | Submission: make repos public (not before 18:00 03/12), squad zip on GitHub, Canvas with CP |
-| S2-29 | [#67](https://github.com/8Knights-Squad-System-Architecture/pps-provider-portal-master/issues/67) | Sprint 2 Review & Retrospective + minutes |
-| S2-30 | [#68](https://github.com/8Knights-Squad-System-Architecture/pps-provider-portal-master/issues/68) | Squad retrospective session with the lecturer (whole team, 1.5 h each) |
-| S2-31 | [#69](https://github.com/8Knights-Squad-System-Architecture/pps-provider-portal-master/issues/69) | Peer review (max 1 A4 page, rate each member 1-5 with reasons) |
-| S2-32 | [#70](https://github.com/8Knights-Squad-System-Architecture/pps-provider-portal-master/issues/70) | Estimate M2 workload for Ultimo (HO-M1-02 #4) |
+| S2-01 | [#30](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/30) | Data model v2 - cluster A |
+| S2-02 | [#31](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/31) | Data model v2 - cluster B |
+| S2-03 | [#32](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/32) | Data model v2 - cluster C |
+| S2-04 | [#33](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/33) | Squad data model merged CP + PP |
+| S2-05 | [#34](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/34) | BE component diagram #1 - Reservation & Payment/Escrow Service |
+| S2-06 | [#35](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/35) | BE component diagram #2 - Room Catalogue Service (incl. publishing to PMS) |
+| S2-07 | [#36](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/36) | FE component diagram #1 - business component (booking approval) |
+| S2-08 | [#37](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/37) | FE component diagram #2 - headless component of #1 |
+| S2-09 | [#38](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/38) | Backend container diagram v2 |
+| S2-10 | [#39](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/39) | Frontend container diagram v2 |
+| S2-11 | [#40](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/40) | Finalise PMS contract with the partner squad |
+| S2-33 | [#41](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/41) | Wireframes v2 - unify style across the three wireframe parts |
+| S2-12a | [#42](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/42) | Feature trace: create room → store → publish to PMS |
+| S2-12b | [#43](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/43) | Feature trace: CP booking → PP approval → escrow → result |
+| S2-12c | [#44](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/44) | Feature trace: CP search → PP results; PP event announcement |
+| S2-13a | [#45](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/45) | Quality attributes: Maintainability + Extensibility |
+| S2-13b | [#46](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/46) | Quality attributes: Resilience + Scalability |
+| S2-13c | [#47](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/47) | Quality attributes: Security + Performance |
+| S2-14 | [#48](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/48) | Final traceability check: all Ultimo + valid lower-level IDs covered |
+| S2-15 | [#49](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/49) | Set up the M1 report (copy LaTeX skeleton, XeLaTeX build, chapter files) |
+| S2-16 | [#50](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/50) | Report chapter: Introduction, system overview, Backend architecture |
+| S2-17 | [#51](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/51) | Report chapter: Data model (team + squad, entities, relationships, feature coverage) |
+| S2-18 | [#52](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/52) | Report chapter: Frontend architecture, UX/UI, Teamwork process |
+| S2-19 | [#53](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/53) | Report: Pre-submission checklist (rubric), Appendix, References, caption pass |
+| S2-20a | [#54](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/54) | Cross-review report chapter FE/UX/Teamwork (S2-18) |
+| S2-20b | [#55](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/55) | Cross-review report chapter Intro/Backend (S2-16) |
+| S2-20c | [#56](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/56) | Cross-review report chapter Data model (S2-17) |
+| S2-21 | [#57](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/57) | Contribution Declaration (TeamworkContribution.xlsx) with GitHub evidence |
+| S2-22 | [#58](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/58) | Teamwork evidence pack + DoD audit (invalid Done < 10%) |
+| S2-23 | [#59](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/59) | Stand-up 3 minutes (01/12) |
+| S2-24 | [#60](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/60) | Stand-up 4 minutes (03/12) |
+| S2-25 | [#61](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/61) | Interview material: slides (if used) + quick file-navigation map |
+| S2-26a | [#62](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/62) | Q&A bank: BE architecture, data model cluster A, squad model, maintainability/extensibility |
+| S2-26b | [#63](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/63) | Q&A bank: Reservation/escrow, PMS, data model cluster B, resilience/scalability, headless |
+| S2-26c | [#64](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/64) | Q&A bank: FE architecture, UX, data model cluster C, security/performance |
+| S2-27 | [#65](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/65) | Mock interview with cross-questions (whole team, 1.5 h each) |
+| S2-28 | [#66](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/66) | Submission: make repos public (not before 18:00 03/12), squad zip on GitHub, Canvas with CP |
+| S2-29 | [#67](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/67) | Sprint 2 Review & Retrospective + minutes |
+| S2-30 | [#68](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/68) | Squad retrospective session with the lecturer (whole team, 1.5 h each) |
+| S2-31 | [#69](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/69) | Peer review (max 1 A4 page, rate each member 1-5 with reasons) |
+| S2-32 | [#70](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/70) | Estimate M2 workload for Ultimo (HO-M1-02 #4) |
 
 ## 🔗 Liên kết kiến thức
 - [[sandbox/planning/plan-milestone-1/plan-m1-01-sprint-1-2-task-breakdown/01-overview|PLAN-M1-01 Overview]]

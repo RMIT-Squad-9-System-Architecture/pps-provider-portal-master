@@ -19,7 +19,7 @@ sprint-end: 2026-11-28
 |---|---|
 | 1 | [[#1. Sprint goal]] |
 | 2 | [[#2. Cụm data model và service đề xuất]] |
-| 3 | [[#3. Backlog]] (§3.0 đối chiếu biên bản Sprint Planning; §3.5 design task từ Stand-up 24/11) |
+| 3 | [[#3. Backlog]] (§3.0 đối chiếu biên bản Sprint Planning; §3.5 design task từ Stand-up 24/11; §3.6 task sơ đồ chuyển từ Sprint 2) |
 | 4 | [[#4. Phụ thuộc giữa các task]] |
 | 5 | [[#5. DoD riêng từng task]] |
 | 6 | [[#6. Issue trên GitHub Project]] |
@@ -134,6 +134,27 @@ Quy ước làm design task (Stand-up 24/11): branch `feature/<tên>/d01-d02 <m�
 
 > Tiền tố ID theo [[assignment-requirements/vi/03-provider-portal-srs-vi|PP SRS]]: `PP-REG`, `PP-LOGIN`, `PP-PROFILE`, `PP-ROOM`, `PP-SEARCH`, `PP-BOOK`, `PP-MONEY`, `PP-RATING`, `PP-DISCOUNT`, `PP-PMS`, `PP-EVENT`. Khi tạo issue, liệt kê ID cụ thể (ví dụ `PP-LOGIN-U04`).
 
+### 3.6. Task sơ đồ chuyển từ Sprint 2 (2026-11-30)
+
+Người dùng chốt 2026-11-30: mọi design D01 → D18 của [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/01-overview#3. Danh sách design|PLAN-M1-02 §3]] thuộc Sprint 1. Các issue sơ đồ gắn với design dưới đây đổi field Sprint sang **Sprint 1** trên board; nội dung, owner, reviewer và DoD giữ như [[sandbox/planning/plan-milestone-1/plan-m1-01-sprint-1-2-task-breakdown/03-sprint-2-backlog#3.1. Chốt thiết kế|Sprint 2 Backlog §3.1, §3.2]].
+
+| ID | Issue | Design |
+|---|---|---|
+| S2-04 | [#33](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/33) | D16 |
+| S2-05 | [#34](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/34) | D10 |
+| S2-06 | [#35](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/35) | D11 |
+| S2-07 | [#36](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/36) | D12 |
+| S2-08 | [#37](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/37) | D13 |
+| S2-09 | [#38](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/38) | D08 |
+| S2-10 | [#39](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/39) | D09 |
+| S2-11 | [#40](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/40) | D18 |
+| S2-12a | [#42](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/42) | D14 |
+| S2-12b | [#43](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/43) | D14 |
+| S2-12c | [#44](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/44) | D14 |
+| S2-13a | [#45](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/45) | D17 |
+| S2-13b | [#46](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/46) | D17 |
+| S2-13c | [#47](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/47) | D17 |
+
 ## 4. Phụ thuộc giữa các task
 
 ```mermaid
@@ -209,7 +230,7 @@ Mỗi task tick **DoD chung D1-D5** ([[sandbox/planning/plan-milestone-1/plan-m1
 
 ### S1-09, S1-10 - Biên bản stand-up
 - [ ] Tạo từ template; có did/do/blocks cho **từng** thành viên (S1-09: đã tạo, còn `[CẦN ĐIỀN]` giờ họp, chủ trì, Did của Hải)
-- [ ] Đăng lên cột Documentation trong 24 h; `github-board-uploaded: true` (S1-09: [#82](https://github.com/8Knights-Squad-System-Architecture/pps-provider-portal-master/issues/82))
+- [ ] Đăng lên cột Documentation trong 24 h; `github-board-uploaded: true` (S1-09: [#82](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/82))
 - [ ] Đã thêm vào index sprint
 - [ ] S1-09: đẩy biên bản + record cho Hải, Minh
 
@@ -293,44 +314,44 @@ Mỗi task tick **DoD chung D1-D5** ([[sandbox/planning/plan-milestone-1/plan-m1
 
 ## 6. Issue trên GitHub Project
 
-Đã log lên [Provider-Portal-Board](https://github.com/orgs/8Knights-Squad-System-Architecture/projects/1) ngày 2026-11-23: issue trong repo `pps-provider-portal-master`, milestone "Milestone 1", Status **Sprint Backlog**, field Sprint / Deadline / Effort (h) / Task Reviewer đã điền. Tiêu đề và nội dung issue viết tiếng Anh; DoD chung D1-D5 + DoD riêng nằm trong body. S1-26 → S1-32 log ngày 2026-11-24 (issue #75 → #81, Sprint Backlog, reviewer Luong Chi Bach), Effort (h) để trống chờ owner ước lượng.
+Đã log lên [Provider-Portal-Board](https://github.com/orgs/RMIT-Squad-9-System-Architecture/projects/1) ngày 2026-11-23: issue trong repo `pps-provider-portal-master`, milestone "Milestone 1", Status **Sprint Backlog**, field Sprint / Deadline / Effort (h) / Task Reviewer đã điền. Tiêu đề và nội dung issue viết tiếng Anh; DoD chung D1-D5 + DoD riêng nằm trong body. S1-26 → S1-32 log ngày 2026-11-24 (issue #75 → #81, Sprint Backlog, reviewer Luong Chi Bach), Effort (h) để trống chờ owner ước lượng.
 
 | ID | Issue | Tiêu đề trên board |
 |---|---|---|
-| S1-01 | [#5](https://github.com/8Knights-Squad-System-Architecture/pps-provider-portal-master/issues/5) | Draft email of open questions to the lecturer |
-| S1-02 | [#6](https://github.com/8Knights-Squad-System-Architecture/pps-provider-portal-master/issues/6) | Choose >= 2 countries in one sub-region with similar administrative divisions |
-| S1-03 | [#7](https://github.com/8Knights-Squad-System-Architecture/pps-provider-portal-master/issues/7) | Research hosting options for M2 (free-tier, laptop + ngrok, Docker image) |
-| S1-04 | [#8](https://github.com/8Knights-Squad-System-Architecture/pps-provider-portal-master/issues/8) | Code 2 mock services for Kubernetes practice and hand over |
-| S1-05 | [#9](https://github.com/8Knights-Squad-System-Architecture/pps-provider-portal-master/issues/9) | Study Kubernetes and report findings |
-| S1-06 | [#10](https://github.com/8Knights-Squad-System-Architecture/pps-provider-portal-master/issues/10) | Draft first design: service decomposition, DB per service, Kafka topic outline |
-| S1-07 | [#11](https://github.com/8Knights-Squad-System-Architecture/pps-provider-portal-master/issues/11) | Set up GitHub Project: Retrospective Meeting column, DoD issue template, move all tasks from Teams |
-| S1-08 | [#12](https://github.com/8Knights-Squad-System-Architecture/pps-provider-portal-master/issues/12) | Project Charter: Markdown draft → approval → .docx |
-| S1-09 | [#13](https://github.com/8Knights-Squad-System-Architecture/pps-provider-portal-master/issues/13) | Stand-up 1 minutes (24/11) - đổi owner sang Bach, hạn 25/11, In-Progress (2026-11-24); biên bản đăng tại [#82](https://github.com/8Knights-Squad-System-Architecture/pps-provider-portal-master/issues/82) |
-| S1-10 | [#14](https://github.com/8Knights-Squad-System-Architecture/pps-provider-portal-master/issues/14) | Stand-up 2 minutes (27/11) |
-| S1-11 | [#15](https://github.com/8Knights-Squad-System-Architecture/pps-provider-portal-master/issues/15) | Record lecturer clarifications (CL-NN) and update affected docs |
-| S1-12 | [#16](https://github.com/8Knights-Squad-System-Architecture/pps-provider-portal-master/issues/16) | Facilitate Sprint 1 Review & Retrospective + Sprint 2 Planning |
-| S1-13 | [#17](https://github.com/8Knights-Squad-System-Architecture/pps-provider-portal-master/issues/17) | Sprint 1 Retro + Sprint 2 Planning minutes |
-| S1-14 | [#18](https://github.com/8Knights-Squad-System-Architecture/pps-provider-portal-master/issues/18) | Agree with CP: shared ERD notation, cross-service reference convention, city list, payment gateway |
-| S1-15 | [#19](https://github.com/8Knights-Squad-System-Architecture/pps-provider-portal-master/issues/19) | API contract follow-up: log CP review R-01..R-12, update README version |
-| S1-16 | [#20](https://github.com/8Knights-Squad-System-Architecture/pps-provider-portal-master/issues/20) | Draft PMS contract with the partner squad |
-| S1-17 | [#21](https://github.com/8Knights-Squad-System-Architecture/pps-provider-portal-master/issues/21) | Data model v1 - cluster A (Identity & Provider: SRS 2.1-2.3) |
-| S1-18 | [#22](https://github.com/8Knights-Squad-System-Architecture/pps-provider-portal-master/issues/22) | Data model v1 - cluster B (Catalogue & PMS: SRS 2.4, 2.5, 2.8, 2.9) |
-| S1-19 | [#23](https://github.com/8Knights-Squad-System-Architecture/pps-provider-portal-master/issues/23) | Data model v1 - cluster C (Booking & Engagement: SRS 2.6, 2.7, 2.10) |
-| S1-20 | [#24](https://github.com/8Knights-Squad-System-Architecture/pps-provider-portal-master/issues/24) | Backend container diagram v1 (Excalidraw) |
-| S1-21 | [#25](https://github.com/8Knights-Squad-System-Architecture/pps-provider-portal-master/issues/25) | Frontend container diagram v1 + FE architecture rationale (headless, UI/hook/service/state) |
-| S1-22 | [#26](https://github.com/8Knights-Squad-System-Architecture/pps-provider-portal-master/issues/26) | Traceability matrix: every PP-* ID → service → entity → diagram |
-| S1-23a | [#27](https://github.com/8Knights-Squad-System-Architecture/pps-provider-portal-master/issues/27) | Wireframes v1 - registration, login, provider profile (SRS 2.1-2.3) |
-| S1-23b | [#28](https://github.com/8Knights-Squad-System-Architecture/pps-provider-portal-master/issues/28) | Wireframes v1 - PMS package, event announcements (SRS 2.9, 2.10) |
-| S1-23c | [#29](https://github.com/8Knights-Squad-System-Architecture/pps-provider-portal-master/issues/29) | Wireframes v1 - room management, booking approval, discounts (SRS 2.4, 2.6, 2.8) |
-| S1-24 | [#71](https://github.com/8Knights-Squad-System-Architecture/pps-provider-portal-master/issues/71) | Send SRS clarification message to the lecturer (PMS subscription, escrow) |
-| S1-25 | [#72](https://github.com/8Knights-Squad-System-Architecture/pps-provider-portal-master/issues/72) | Design squad-wide branding kit for RoomScanner (CP + PP) |
-| S1-26 | [#75](https://github.com/8Knights-Squad-System-Architecture/pps-provider-portal-master/issues/75) | Design Batch 1 - D05, D06 (Data storage strategy; Messaging & integration (Kafka)) |
-| S1-27 | [#76](https://github.com/8Knights-Squad-System-Architecture/pps-provider-portal-master/issues/76) | Design Batch 2 - D08, D10, D11, D14 |
-| S1-28 | [#77](https://github.com/8Knights-Squad-System-Architecture/pps-provider-portal-master/issues/77) | Design Batch 3 - D17 (Quality attribute justification) |
-| S1-29 | [#78](https://github.com/8Knights-Squad-System-Architecture/pps-provider-portal-master/issues/78) | Design Batch 1 - D07, D09, D12, D13 |
-| S1-30 | [#79](https://github.com/8Knights-Squad-System-Architecture/pps-provider-portal-master/issues/79) | Design Batch 2 - D15 (Deployment view (M2 preparation)) |
-| S1-31 | [#80](https://github.com/8Knights-Squad-System-Architecture/pps-provider-portal-master/issues/80) | Design Batch 3 - D18 (PMS shared design) |
-| S1-32 | [#81](https://github.com/8Knights-Squad-System-Architecture/pps-provider-portal-master/issues/81) | Clear pending questions 01-04 of PLAN-M1-02 and push to main |
+| S1-01 | [#5](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/5) | Draft email of open questions to the lecturer |
+| S1-02 | [#6](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/6) | Choose >= 2 countries in one sub-region with similar administrative divisions |
+| S1-03 | [#7](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/7) | Research hosting options for M2 (free-tier, laptop + ngrok, Docker image) |
+| S1-04 | [#8](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/8) | Code 2 mock services for Kubernetes practice and hand over |
+| S1-05 | [#9](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/9) | Study Kubernetes and report findings |
+| S1-06 | [#10](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/10) | Draft first design: service decomposition, DB per service, Kafka topic outline |
+| S1-07 | [#11](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/11) | Set up GitHub Project: Retrospective Meeting column, DoD issue template, move all tasks from Teams |
+| S1-08 | [#12](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/12) | Project Charter: Markdown draft → approval → .docx |
+| S1-09 | [#13](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/13) | Stand-up 1 minutes (24/11) - đổi owner sang Bach, hạn 25/11, In-Progress (2026-11-24); biên bản đăng tại [#82](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/82) |
+| S1-10 | [#14](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/14) | Stand-up 2 minutes (27/11) |
+| S1-11 | [#15](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/15) | Record lecturer clarifications (CL-NN) and update affected docs |
+| S1-12 | [#16](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/16) | Facilitate Sprint 1 Review & Retrospective + Sprint 2 Planning |
+| S1-13 | [#17](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/17) | Sprint 1 Retro + Sprint 2 Planning minutes |
+| S1-14 | [#18](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/18) | Agree with CP: shared ERD notation, cross-service reference convention, city list, payment gateway |
+| S1-15 | [#19](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/19) | API contract follow-up: log CP review R-01..R-12, update README version |
+| S1-16 | [#20](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/20) | Draft PMS contract with the partner squad |
+| S1-17 | [#21](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/21) | Data model v1 - cluster A (Identity & Provider: SRS 2.1-2.3) |
+| S1-18 | [#22](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/22) | Data model v1 - cluster B (Catalogue & PMS: SRS 2.4, 2.5, 2.8, 2.9) |
+| S1-19 | [#23](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/23) | Data model v1 - cluster C (Booking & Engagement: SRS 2.6, 2.7, 2.10) |
+| S1-20 | [#24](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/24) | Backend container diagram v1 (Excalidraw) |
+| S1-21 | [#25](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/25) | Frontend container diagram v1 + FE architecture rationale (headless, UI/hook/service/state) |
+| S1-22 | [#26](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/26) | Traceability matrix: every PP-* ID → service → entity → diagram |
+| S1-23a | [#27](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/27) | Wireframes v1 - registration, login, provider profile (SRS 2.1-2.3) |
+| S1-23b | [#28](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/28) | Wireframes v1 - PMS package, event announcements (SRS 2.9, 2.10) |
+| S1-23c | [#29](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/29) | Wireframes v1 - room management, booking approval, discounts (SRS 2.4, 2.6, 2.8) |
+| S1-24 | [#71](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/71) | Send SRS clarification message to the lecturer (PMS subscription, escrow) |
+| S1-25 | [#72](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/72) | Design squad-wide branding kit for RoomScanner (CP + PP) |
+| S1-26 | [#75](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/75) | Design Batch 1 - D05, D06 (Data storage strategy; Messaging & integration (Kafka)) |
+| S1-27 | [#76](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/76) | Design Batch 2 - D08, D10, D11, D14 |
+| S1-28 | [#77](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/77) | Design Batch 3 - D17 (Quality attribute justification) |
+| S1-29 | [#78](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/78) | Design Batch 1 - D07, D09, D12, D13 |
+| S1-30 | [#79](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/79) | Design Batch 2 - D15 (Deployment view (M2 preparation)) |
+| S1-31 | [#80](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/80) | Design Batch 3 - D18 (PMS shared design) |
+| S1-32 | [#81](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/81) | Clear pending questions 01-04 of PLAN-M1-02 and push to main |
 
 ## 🔗 Liên kết kiến thức
 - [[sandbox/planning/plan-milestone-1/plan-m1-01-sprint-1-2-task-breakdown/01-overview|PLAN-M1-01 Overview]]
