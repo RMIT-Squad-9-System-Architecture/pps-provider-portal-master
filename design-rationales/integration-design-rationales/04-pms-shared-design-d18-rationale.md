@@ -82,7 +82,7 @@ created: 2026-11-28
 | Hủy khi create đang chạy chậm khoảng 1 phút (D18-1) | Khách chỉ được hoàn tiền khi có outcome `CANCELLED`; CP vẫn hiện "đang chờ" |
 | `BOOKING_NOT_FOUND` chỉ đúng nếu mọi máy đồng bộ giờ | Yêu cầu NTP ghi vào contract cho cả hai squad |
 | Cảnh báo khóa treo (D18-6) cần alert policy trên project C, nơi chủ tài khoản C quản lý Máy 5 (CP K79); ngưỡng 30 phút chưa đo | Nhờ chủ tài khoản C và CP qua HO-M1-12 §3; thử bằng drill tắt mock chủ phòng ở GĐ5 (HO-M1-11 §5) |
-| Ba bản sao (D18-7) làm PMS Integration lệch khi event tới chậm; provider đổi hồ sơ thì phải gửi lại mọi phòng đang chia sẻ | `source_version` bỏ event cũ; thiếu bản sao provider hoặc branch thì chưa gửi (SM-16). Tải thêm trên Máy 6 ước tính khoảng 0,1% ở trần contract, **chưa đo**; D05 cần tính lại |
+| Ba bản sao (D18-7) làm PMS Integration lệch khi event tới chậm; provider đổi hồ sơ thì phải gửi lại mọi phòng đang chia sẻ | `source_version` bỏ event cũ; thiếu bản sao provider hoặc branch thì chưa gửi (SM-16). Tải thêm trên Máy 6 ước tính khoảng 0,1% ở trần contract, **chưa đo**; đã ghi ở D05 §3.2 ngày 2026-11-30 |
 | Squad 10 không đồng ý một phần | Mọi điểm ghi "Proposed by Squad 9"; mock theo Forum D02 nếu Squad 10 trễ |
 | D18-13 buộc Booking Relay gửi thêm một outcome cho mỗi lượt tạo, kể cả lượt thành công | Lưu trạng thái đã gửi trong bản ghi định tuyến và gửi lại tới khi được broker xác nhận; bên đặt bỏ outcome trùng theo `outcomeId` và chỉ áp dụng cái đến trước giữa câu trả lời và outcome. Đây là việc thêm cho module Booking Relay, **chưa làm thử** |
 | ERD 05, SM-14, SM-17 (D04) và D11 chưa đổi theo D18 | Đề nghị owner cập nhật ở HO-M1-12 §5. Phần ERD 05 và field guide 05 đã làm ở PR #102 (ERD v0.2.1, 2026-11-29); SM-14, SM-17 và D11 còn chờ owner |
