@@ -311,7 +311,7 @@ Trang hồ sơ FE đọc `status`, `valid_from`, `valid_to` qua `/pms` (PP-PMS-S
 |---|---|---|---|---|---|---|
 | T1 | `[*]`, `WITHDRAWN` | listing-changed `shared_to_pms = true` hoặc [[#SM-14 PMS subscription\|SM-14]] T2 | Gói `ACTIVE` | `PENDING_PUBLISH` | `listing_snapshot` (không kèm rating, PQ-33 - chờ CP đồng ý); outbox `pms.listing.publish.request` (PQ-32, đề xuất) | [[#SM-18 Outbox message\|SM-18]] T1 |
 | T2 | `PENDING_PUBLISH` | PMS xác nhận | - | `PUBLISHED` | Lưu `pms_listing_id`, `published_at` | - |
-| T3 | `PUBLISHED` | listing-changed (giá, số lượng...), hoặc [[#SM-14 PMS subscription\|SM-14]] T2 của gói nối tiếp | Gói đang hiệu lực; `listing_version` mới hơn | `PENDING_PUBLISH` | Gửi bản cập nhật; khi do gói nối tiếp thì bản gửi mang `subscriptionValidTo` mới (D18-3) | - |
+| T3 | `PUBLISHED` | listing-changed (giá, số lượng...), hoặc [[#SM-14 PMS subscription\|SM-14]] T2 của gói nối tiếp | Gói đang hiệu lực; với listing-changed, event phải mới hơn bản đã gửi. Gói nối tiếp không cần phòng thay đổi | `PENDING_PUBLISH` | Gửi bản cập nhật; khi do gói nối tiếp thì bản gửi mang `subscriptionValidTo` mới và `listingVersion` cao hơn để Shared PMS nhận (D18-3) | - |
 | T4 | `PUBLISHED`, `PENDING_PUBLISH` | Gói `EXPIRED`, phòng archive, hoặc bỏ cờ chia sẻ | - | `PENDING_WITHDRAW` | Outbox lệnh gỡ khỏi PMS (trong 1 lần chạy scheduler, 1 phút) | - |
 | T5 | `PENDING_WITHDRAW` | PMS xác nhận | - | `WITHDRAWN` | `withdrawn_at` | - |
 | T6 | `PENDING_*` | PMS từ chối / hết lần thử | - | `FAILED` | Cảnh báo; job thử lại đưa về `PENDING_*` | - |
