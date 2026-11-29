@@ -6,7 +6,7 @@ aliases: [HO-M1-03, HO-M1-03 D04 Data Model and ERD Conventions]
 # HO-M1-03 — D04 Data Model, ERD Conventions & State Machines
 
 > [!abstract] Phạm vi
-> Folder handoff `HO-M1-03`: bàn giao ERD per service của Provider Portal (D04 v0.1), quy ước ERD để team CP vẽ giống, và state machine của mọi cột trạng thái. Liên quan `PLAN-M1-02` (D04) và `HO-M1-01` (API contract). Trạng thái theo dõi tại [[sandbox/status-tracking|Status Tracking]].
+> Folder handoff `HO-M1-03`: bàn giao ERD per service của Provider Portal (D04 v0.1, hình hiện tại v0.2.1 từ 2026-11-29), quy ước ERD để team CP vẽ giống, và state machine của mọi cột trạng thái. Liên quan `PLAN-M1-02` (D04) và `HO-M1-01` (API contract). Trạng thái theo dõi tại [[sandbox/status-tracking|Status Tracking]].
 
 **Điều hướng:** ⬆ [[sandbox/handoffs/handoffs-milestone-1/00-index|Milestone 1 Handoffs]] · [[sandbox/status-tracking|Status Tracking]]
 

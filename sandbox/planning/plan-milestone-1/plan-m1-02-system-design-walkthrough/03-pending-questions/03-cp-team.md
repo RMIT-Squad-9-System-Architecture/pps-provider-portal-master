@@ -50,8 +50,8 @@ Comment soạn sẵn: [[sandbox/handoffs/handoffs-milestone-1/ho-m1-01-api-contr
 | Hạng mục | Nội dung |
 |---|---|
 | Bối cảnh | ERD của PP vẽ bảng của CP thành **stub** (bảng xám chỉ có khóa): `customer`, `order`, `review`, `event_favorite`. Hai team thống nhất stub phải mang tên bảng thật; mới có `review` đã khớp |
-| Quyết định | Giữ tên hiện tại trong ERD v03 (PQ-38); đổi **một lần** ở D16 / S2-04 khi ghép data model cả squad |
-| Vì sao | CP chỉ có tên bảng sau 28/11. Chờ thì trễ ERD v03; đổi nhiều lần thì phải sinh lại hình nhiều lần |
+| Quyết định | Giữ tên hiện tại trong ERD (PQ-38, v0.2.1); đổi **một lần** ở D16 / S2-04 khi ghép data model cả squad |
+| Vì sao | CP chỉ có tên bảng sau 28/11. Chờ thì trễ ERD; đổi nhiều lần thì phải sinh lại hình nhiều lần |
 | Lưu ý gửi CP | Tránh đặt tên bảng là `order` vì trùng từ khóa SQL |
 
 ### PQ-41 - Khách CP đặt phòng Squad 10

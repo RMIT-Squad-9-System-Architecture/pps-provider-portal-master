@@ -53,7 +53,7 @@ created: 2026-11-25
 
 | Điểm | Kết quả |
 |---|---|
-| E3, E6 → E10, E12, E13, con số mặc định, index `refresh_token (revoked_at)` | ✅ Theo đề xuất (Bách, Minh giao Tran Dinh Hai chốt; con số đo ở GĐ2; index đưa vào ERD v03 qua PQ-54) |
+| E3, E6 → E10, E12, E13, con số mặc định, index `refresh_token (revoked_at)` | ✅ Theo đề xuất (Bách, Minh giao Tran Dinh Hai chốt; con số đo ở GĐ2; index ghi ở field guide Account, hình ERD v0.2.1 không vẽ index) |
 | E4 | ✅ Giữ đề xuất. Bách, Minh đề nghị chỉ xóa token ở client; Tran Dinh Hai giữ E4 vì PP-LOGIN-M03, M04 (Medium) bắt thu hồi JWE bằng một Redis riêng khi logout. Frontend vẫn bỏ token khỏi bộ nhớ khi logout (E2) |
 | E5 | ✅ Theo đề xuất: xoay vòng refresh token và phát hiện dùng lại, đúng thực hành tốt của OAuth 2.0 Security BCP (RFC 9700). Cấu hình ở SDD Edge §6 |
 | E11 | ✅ CP đồng ý 2026-11-28 (K75) |
