@@ -127,7 +127,7 @@ Dòng của CP chỉ là gợi ý; CP viết ở T65, T66. Idempotency: `correla
 |---|---|
 | PM1 → PM13 | 🟡 PP chốt đề xuất 2026-11-25; ✅ CP (Team 18) đồng ý 2026-11-25 kèm điều kiện ở PMS plan 0.1 §5, §7 (`pms-master` PR #3); ⏳ chờ Squad 10. Tin soạn sẵn cũ ở [[sandbox/handoffs/handoffs-milestone-1/ho-m1-01-api-contract-pp-side/02-outgoing-messages-2026-11-25\|Outgoing Messages]] |
 | SM-17 chưa có luồng báo giá và hủy từ PMS | D18 bổ sung |
-| Rating tính theo provider nhưng `partner_rating_snapshot` gắn theo phòng (`publication_id`) | ✅ D18-2 (Tran Dinh Hai 2026-11-28): theo provider, key `providerId`; ERD 05 đổi ở v03 (Bách), xem [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d18-pms-shared-design/02-pms-contract-provider-portals-draft\|bản nháp PMS contract]] |
+| Rating tính theo provider nhưng `partner_rating_snapshot` gắn theo phòng (`publication_id`) | ✅ D18-2 (Tran Dinh Hai 2026-11-28): theo provider, key `providerId`; ERD 05 đã đổi ở ERD v0.2.1 (PR #102, 2026-11-29), xem [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d18-pms-shared-design/02-pms-contract-provider-portals-draft\|bản nháp PMS contract]] |
 | Contract 0.2.1 dòng "CP calculates, PP relays" | Sửa qua PR #3 của contract nếu CP đồng ý PM8 |
 | Squad 10 ở Hàn Quốc và Nhật Bản | Theo CP K44; nhánh ghi trong repo PMS chưa merge |
 | `PARTNER_COLLECTED` trong PMS contract | ✅ D18-4 (2026-11-28): đã viết vào bản nháp phần Provider Portals của PMS contract §5.2, theo PQ-13, PQ-43 |

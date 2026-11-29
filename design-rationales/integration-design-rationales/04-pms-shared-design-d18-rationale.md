@@ -52,7 +52,7 @@ created: 2026-11-28
 | PQ-55, tra cứu | Thêm cặp `pms.booking.status.*` · dùng lại lệnh create để hỏi | PMS ngừng chạy thì không ai trả lời, PMS chạy thì đã tự đẩy outcome · dễ hiểu nhầm |
 | PQ-55, thất bại | Sau 30 phút tự báo `FAILED` · CP hoàn tiền ngay khi hết 10 s | Có thể hoàn tiền cho booking đã có · khách có booking mà không trả tiền |
 | PQ-55, dừng đối soát | Dừng sau 30 phút | Chủ phòng chạy lại ở phút 40 thì đơn kẹt mãi, lệnh hủy cũng kẹt (điều kiện của CP) |
-| D18-1 | Ghi `cancel_requested_at` rồi tự hủy khi create xong · chờ create xong trong cùng request | Thêm cột và bước chuyển, sửa ERD v03 · dễ vượt mốc 3 s của PMS |
+| D18-1 | Ghi `cancel_requested_at` rồi tự hủy khi create xong · chờ create xong trong cùng request | Thêm cột và bước chuyển, sửa ERD · dễ vượt mốc 3 s của PMS |
 | D18-2 | Theo phòng · cả hai | Không có rating theo phòng trong SRS (review là của provider, Room chỉ là tiêu chí); phải chép số hoặc Squad 10 tự tính · phức tạp nhất |
 | D18-3 | Kéo dài chính gói đang có · giữ như cũ | Trái ghi chú "gia hạn = gói mới" của D04 · phòng bị gỡ rồi đăng lại, booking mới bị chặn trong khoảng hở |
 
@@ -64,7 +64,7 @@ created: 2026-11-28
 | Hủy khi create đang chạy chậm khoảng 1 phút (D18-1) | Khách chỉ được hoàn tiền khi có outcome `CANCELLED`; CP vẫn hiện "đang chờ" |
 | `BOOKING_NOT_FOUND` chỉ đúng nếu mọi máy đồng bộ giờ | Yêu cầu NTP ghi vào contract cho cả hai squad |
 | Squad 10 không đồng ý một phần | Mọi điểm ghi "Proposed by Squad 9"; mock theo Forum D02 nếu Squad 10 trễ |
-| ERD 05, SM-14, SM-17 (D04) và D11 chưa đổi theo D18 | Đề nghị owner cập nhật ở HO-M1-12 §5; Bách gộp vào ERD v03 (PQ-38) |
+| ERD 05, SM-14, SM-17 (D04) và D11 chưa đổi theo D18 | Đề nghị owner cập nhật ở HO-M1-12 §5. Phần ERD 05 và field guide 05 đã làm ở PR #102 (ERD v0.2.1, 2026-11-29); SM-14, SM-17 và D11 còn chờ owner |
 | Tên lỗi lệch giữa PMS plan (`NOT_FOUND`) và bản nháp contract | ✅ Chốt `BOOKING_NOT_FOUND` (Tran Dinh Hai 2026-11-29): đúng mẫu `<ĐỐI TƯỢNG>_NOT_FOUND` và đã có trong contract Squad 9; báo Lam sửa chữ trong PMS plan |
 | PM11 là cách nhóm đọc PP-PMS-S02 | Ghi vào contract; nên hỏi giảng viên |
 

@@ -54,9 +54,9 @@ D18 không sửa tài liệu của Minh, Bách. Các chỗ dưới đây đang l
 
 | Tài liệu (owner) | Đề nghị | Theo |
 |---|---|---|
-| Field guide 05 §3.5 `partner_rating_snapshot` (Bách) | Bỏ `FK publication_id`, thêm `RF provider_id`; một dòng cho mỗi `provider_id` và `partner_squad_code`, giữ bản `as_of` mới nhất | D18-2 |
-| Field guide 05 §2 (Mermaid), §4 quan hệ m7 (Bách) | m7 thành `provider_account` (stub) → `partner_rating_snapshot`, 1 : 0..N, nét đứt (`RF`) | D18-2 |
-| ERD 05 và ERD tổng v02, Excalidraw (Bách) | Vẽ lại m7 khi sinh ERD v03 (PQ-38) | D18-2 |
+| Field guide 05 §3.5 `partner_rating_snapshot` (Bách) | ✅ Đã làm ở PR #102 (ERD v0.2.1, 2026-11-29). Bỏ `FK publication_id`, thêm `RF provider_id`; một dòng cho mỗi `provider_id` và `partner_squad_code`, giữ bản `as_of` mới nhất | D18-2 |
+| Field guide 05 §2 (Mermaid), §4 quan hệ m7 (Bách) | ✅ Đã làm ở PR #102 (ERD v0.2.1, 2026-11-29). m7 thành `provider_account` (stub) → `partner_rating_snapshot`, 1 : 0..N, nét đứt (`RF`) | D18-2 |
+| ERD 05 và ERD tổng, Excalidraw (Bách) | ✅ Đã vẽ lại m7 từ stub `provider_account` ở ERD v0.2.1 (PR #102, 2026-11-29); không làm bản v03 riêng | D18-2 |
 | Field guide 05 §3.1, m1 (Bách) | Không đổi bảng; ghi một provider có tối đa một gói nối tiếp chưa tới ngày hiệu lực | D18-3 |
 | SM-14 (Bách) | T1 cho mua gói khi gói hiện tại còn 30 ngày hoặc ít hơn và chưa có gói nối tiếp; T2 gói nối tiếp `valid_from` = `valid_to` cũ + 1 ngày; định nghĩa "đang hiệu lực" = `ACTIVE` và hôm nay trong `valid_from` → `valid_to`; T4 không gỡ phòng khi có gói nối tiếp đã trả tiền | D18-3 |
 | SM-17 (Bách) | T6b: `RECEIVED` + cancel → giữ, trả `BOOKING_IN_PROGRESS`. T8: `[*]` + cancel → `CANCELLED` (`booking_id` `NULL`), ghi khóa đã hủy. T1: không tạo khi khóa đã hủy hoặc đã qua `deadlineAt` | D18-1, PQ-55 |
@@ -71,7 +71,7 @@ D18 không sửa tài liệu của Minh, Bách. Các chỗ dưới đây đang l
 |---|---|
 | D11 (Minh) | Topic và payload ở bản nháp contract; PQ-55, D18-1 → D18-3 |
 | D14 (Minh) | Luồng booking đối tác và đối soát (walkthrough §6, §7) |
-| D04, ERD v03 (Bách) | §5 ở trên |
+| D04, ERD v0.2.1 (Bách) | §5 ở trên |
 | D17 (Minh) | Trade-off ở Rationale tích hợp 04 §4 và câu vấn đáp ở walkthrough §14 |
 
 ## 🔗 Liên kết kiến thức

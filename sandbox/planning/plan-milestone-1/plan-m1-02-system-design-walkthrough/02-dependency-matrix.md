@@ -162,7 +162,7 @@ Phát hiện khi rà soát ngày 2026-11-24. Đây là **đề xuất sửa**; c
 | Danh sách city, sub-region squad đối tác | D04, D05, D11 | ✅ CP duyệt 12 `cityCode` (K50); `country_shard_map` không cần dùng chung (PQ-10); Squad 10 ở Hàn Quốc, Nhật Bản (K44, PQ-36) | S1-02, S1-14 |
 | ~~API REST giữa PP FE và Booking chưa có~~ (đã xử lý 2026-11-26) | Không còn chặn | D10 xác nhận D12 §5 (PQ-60 ✅), thêm lặp lại an toàn, `409`, `504`; đổi thì chỉ sửa Booking API và Mapper | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d12-fe-component-business/01-booking-components-walkthrough#5. API đề xuất cho frontend\|D12 §5]] |
 | CP + Squad 10 chưa xác nhận đề xuất PMS | D18, D06, D11 | CP đồng ý 2026-11-25 (PMS plan 0.1, PQ-42 xong); Squad 10 chưa xác nhận, design đi tiếp theo đề xuất, dùng mock nếu trễ | [[design-rationales/integration-design-rationales/02-pms-shared-design-rationale\|PMS Shared Design Rationale]] |
-| Schema theo PQ-13, PQ-23 | D04, D05, D10 | ✅ Chốt ở PQ-43 (R15); tài liệu chữ đã sửa, hình ERD v0.2.1 (Tran Dinh Hai vẽ 2026-11-29, nhánh `feature/hai/d04-erd-fixes-S1-19`, chờ Bách review) | S1-19, PQ-38 |
+| Schema theo PQ-13, PQ-23 | D04, D05, D10 | ✅ Chốt ở PQ-43 (R15); tài liệu chữ đã sửa, hình ERD v0.2.1 (Tran Dinh Hai vẽ 2026-11-29, Bách approve, merge ở PR #102 ngày 2026-11-29) | S1-19, PQ-38 |
 
 ## 🔗 Liên kết kiến thức
 - [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/00-index|PLAN-M1-02 Index]]

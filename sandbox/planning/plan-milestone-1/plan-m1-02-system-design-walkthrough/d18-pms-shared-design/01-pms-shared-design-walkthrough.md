@@ -145,7 +145,7 @@ Rating và review mà khách squad đối tác viết cho provider của PP:
 2. PMS gửi `pms.rating.snapshot` cho PP chủ phòng, **key `providerId`**, một bản tóm tắt cho mỗi provider và squad đối tác (D18-2).
 3. PP giữ bản có `asOf` mới nhất; lễ tân xem trên trang PMS khi gói còn hiệu lực (PP-PMS-S02).
 
-**Vì sao theo provider:** SRS và contract Squad 9 định nghĩa review là của cả provider, "Room" chỉ là một tiêu chí chấm điểm, nên không có "rating của một phòng". Theo provider khớp D06 §7 (key `providerId`) và PMS plan của CP. ERD 05 đang gắn snapshot theo `publication_id` nên đổi ở v03 (Bách, HO-M1-12 §5).
+**Vì sao theo provider:** SRS và contract Squad 9 định nghĩa review là của cả provider, "Room" chỉ là một tiêu chí chấm điểm, nên không có "rating của một phòng". Theo provider khớp D06 §7 (key `providerId`) và PMS plan của CP. ERD 05 đã đổi snapshot sang `provider_id` ở ERD v0.2.1 (PR #102, 2026-11-29).
 
 ## 10. Gói PMS: hết hạn và gia hạn
 
@@ -190,7 +190,7 @@ Giảng viên (23/11): squad đối tác trễ thì dựng **mock application** 
 
 | Design (owner) | Tác động | Ghi ở |
 |---|---|---|
-| D04, ERD v03 (Bách) | `partner_rating_snapshot` theo provider; SM-14 gia hạn trước; SM-17 thêm T6b, T8 và điều kiện T1 | HO-M1-12 §5 |
+| D04 (Bách) | `partner_rating_snapshot` theo provider (✅ đã vẽ ở ERD v0.2.1, PR #102); SM-14 gia hạn trước; SM-17 thêm T6b, T8 và điều kiện T1 | HO-M1-12 §5 |
 | D06 §7 (Minh) | Không đổi: key rating đã là `providerId`; giao thức đối soát của PQ-55 khớp §4.7 | - |
 | D11, D14 (Minh, PR #92) | D11 §6 bỏ điểm mở về khóa rating; §7 bỏ qua provider đã trả gói nối tiếp; PQ-63 (sắp là PQ-65) chốt theo D18-2 | HO-M1-12 §5 |
 | D15 (Hải) | Không đổi: Máy 5 chạy PMS, Ops Agent do chủ tài khoản C cài (CP K79) | - |
