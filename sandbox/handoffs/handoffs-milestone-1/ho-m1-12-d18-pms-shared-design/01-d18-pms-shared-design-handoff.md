@@ -32,6 +32,12 @@ created: 2026-11-28
 | D18-4 | `PARTNER_COLLECTED` viết vào contract theo PQ-13, PQ-43 | Đã chốt từ trước |
 | D18-5 | Hủy khi chưa biết kết quả nhận `BOOKING_NOT_FOUND` → outcome `CANCELLED` cho CP (`bookingId` `null`); chờ CP xác nhận | Tran Dinh Hai 2026-11-29, theo câu hỏi của Bách |
 | D18-6 | Vòng đối soát ghi log mỗi lần hỏi lại; cảnh báo từ log khi một khóa chờ quá 30 phút | Tran Dinh Hai 2026-11-29, theo đề nghị của Bách |
+| D18-7 | PMS Integration giữ ba bản sao provider, branch, phòng đã bật chia sẻ (đóng PQ-64) | Tran Dinh Hai 2026-11-29 (Bach giao ERD, data model) |
+| D18-8 | Báo giá đối tác lưu chung `booking_quote` | Tran Dinh Hai 2026-11-29 |
+| D18-9 | Từ chối hủy khi đã qua `checkOut` (`BOOKING_ENDED`) | Tran Dinh Hai 2026-11-29 |
+| D18-10 | Giữ `BOOKING_NOT_FOUND` | Tran Dinh Hai 2026-11-29 |
+| D18-11 | Booking Relay xóa thông tin khách khi có kết quả cuối | Tran Dinh Hai 2026-11-29 |
+| D18-12 | Bản ghi thanh toán, `NOT_DUE` khi bị từ chối hoặc bị hủy | Tran Dinh Hai 2026-11-29 |
 
 ## 3. Còn chờ
 
@@ -103,6 +109,27 @@ Giảng viên đã trả lời PQ-01, PQ-03, khớp cách hiểu của nhóm ([[
 | D11 walkthrough, dòng nhắc Forum D03 Q1 "giảng viên chưa trả lời" (Tran Nhat Minh) | Ghi giảng viên đã xác nhận; booking đã nhận vẫn theo cách hiểu PM11 |
 | Report M1, chương 02 Assumptions (Luong Chi Bach) | PQ-01, PQ-03 viết như requirement đã làm rõ; ghi escrow là bonus ở Milestone 1 |
 | `assignment-requirements/` (cả team) | Repo còn PP SRS v1.0 và Common Requirements v1.0; giảng viên đã đăng bản sửa đổi (PP SRS v1.2, Common v1.1), `pms-master` đã thay ở PR #4 |
+
+## 8. Đề nghị cho message nội bộ và design của Minh (D18-7, D18-8, 2026-11-29)
+
+Kiểm luồng ngày 2026-11-29 cho thấy message nội bộ trong catalog Kafka chở thiếu trường mà contract PMS cần (đặt phòng không chạy được trọn đường). D06 §6 của catalog đã ghi các trường đủ sẽ xác nhận ở D18. Đây là đề nghị, D18 chưa sửa tài liệu của Minh. Bảng truy từng trường: [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d18-pms-shared-design/05-pms-field-trace|Truy vết trường]].
+
+| Message / tài liệu | Cần thêm hoặc đổi |
+|---|---|
+| `pp.account.provider-changed` | Thêm group `pp-pms-main` (PMS Integration). PMS Integration không lưu `payee`; cân nhắc BE-M05 vì event có chở trường này |
+| `pp.catalogue.branch-changed` | Thêm group `pp-pms-main`; thêm `cityName` vào payload; ví dụ `cityCode` `VNSGN` sửa thành `VN-SGN` |
+| `pp.pms.quote.request` | Bỏ `adults`, `children` khỏi bắt buộc: request báo giá của hai squad không có |
+| `pp.pms.quote.response` | Thêm `checkIn`, `checkOut`, `nights`, `quantity`, `pricePerNight`, `subtotal`; Booking lưu báo giá `source = PMS_PARTNER` |
+| `pp.pms.booking-create.request` | Thêm `checkIn`, `checkOut`, `quantity`, `adults`, `children`, `guest.fullName`, `guest.email`, `guest.phone`, `guest.countryCode` (thay `displayName`), `payment.amount`, `payment.capturedAt`, `requestingSquadCode` |
+| `pp.pms.booking-create.response` | Thêm `roomId`, `checkIn`, `checkOut`, `quantity`, `adults`, `children`, `total`, `cancelledBy`, `cancellationReason`, `createdAt`, `updatedAt`; mã lỗi theo contract §5.2 |
+| `pp.pms.booking-cancel.request` / `.response` | Request thêm `cancelledBy`, `reason`; response như create response, mã lỗi gồm `BOOKING_ENDED` |
+| `pp.booking.status-changed` | Thêm `cancelledBy`, `reason` |
+| D06 §3, §8 và catalog | Cập nhật bên nghe và ACL của `pp-pms` |
+| D03 §bảng event | Thêm PMS Integration vào bên nghe provider và branch |
+| D05 | Ba bảng mới ở PMS Integration DB; tính lại CPU Máy 6 §3.2 (AGENTS §6.4) |
+| D11 §1, §2, đặc tả và hình C4 05, Rationale 12, HO-M1-09 | Listener cho provider và branch, ba domain model bản sao, luồng gửi lại; bỏ PQ-64 còn mở |
+| D14 S6 | Nguồn của dữ liệu đăng phòng |
+| D08 đặc tả | PMS Integration nhận thêm provider và branch qua Kafka |
 
 ## 🔗 Liên kết kiến thức
 - [[sandbox/handoffs/handoffs-milestone-1/ho-m1-12-d18-pms-shared-design/00-index|HO-M1-12]]

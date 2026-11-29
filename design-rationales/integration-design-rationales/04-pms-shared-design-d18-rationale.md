@@ -45,6 +45,12 @@ created: 2026-11-28
 | D18-4 | `PARTNER_COLLECTED` trong PMS contract: squad đặt đã thu tiền; PP chủ phòng giữ phòng, không đụng tới tiền, giữ `total` để xem; luật hủy theo squad thu tiền; hai squad tự thanh toán ngoài sandbox | PQ-13, PQ-43 |
 | D18-5 | Lệnh hủy khi chưa biết kết quả nhận `BOOKING_NOT_FOUND` (chưa có booking, khóa đã ghi là đã hủy): PMS báo CP outcome **`CANCELLED`**, `cancelledBy` `CUSTOMER`, `bookingId` `null`; CP hoàn tiền như mọi lần hủy. Là đề xuất của PP, CP xác nhận vì `pms.booking.outcome` thuộc phần Booking của Team 18 | Bách review PR #100 (2026-11-29) |
 | D18-6 | Vòng đối soát không tự dừng: Booking Relay ghi log mỗi lần hỏi lại (khóa, số lần hỏi, thời gian đã chờ; không ghi dữ liệu khách) và **cảnh báo từ log** khi thời gian chờ quá 30 phút, theo cách cảnh báo từ log của [[design-rationales/architecture-design-rationales/09-gcp-observability-rationale\|Rationale 09]] | Bách review PR #100 (2026-11-29) |
+| D18-7 | PMS Integration giữ ba bản sao: mọi provider, mọi branch, và phòng đã bật chia sẻ (đóng PQ-64) | Tran Dinh Hai 2026-11-29 |
+| D18-8 | Báo giá đối tác lưu chung `booking_quote`; booking qua PMS có `quote_id` | Tran Dinh Hai 2026-11-29 |
+| D18-9 | Chủ phòng từ chối hủy khi đã qua `checkOut` (`BOOKING_ENDED`) | Tran Dinh Hai 2026-11-29 |
+| D18-10 | Giữ `BOOKING_NOT_FOUND` ở chặng PMS ↔ chủ phòng | Tran Dinh Hai 2026-11-29 |
+| D18-11 | Booking Relay chỉ giữ thông tin khách khi còn có thể gửi lại; có kết quả cuối thì xóa | Tran Dinh Hai 2026-11-29 |
+| D18-12 | Đồng ý bản ghi thanh toán của CP; `NOT_DUE` khi bị từ chối hoặc bị hủy | Tran Dinh Hai 2026-11-29 |
 
 ## 3. Lựa chọn thay thế đã cân nhắc
 
@@ -59,6 +65,12 @@ created: 2026-11-28
 | D18-3 | Kéo dài chính gói đang có · giữ như cũ | Trái ghi chú "gia hạn = gói mới" của D04 · phòng bị gỡ rồi đăng lại, booking mới bị chặn trong khoảng hở |
 | D18-5 | Báo `FAILED` | PMS plan chỉ cho `FAILED` ở hai trường hợp của create nên CP phải sửa định nghĩa; khách tự hủy mà thấy "thất bại" |
 | D18-6 | Chỉ ghi log · metric và cảnh báo 30 phút · cảnh báo từ 10 phút | Khóa treo âm thầm, phải tự đọc log · thêm metric và code export ở M2 trong khi log đã đủ dữ liệu · trong 30 phút đầu hỏi lại mỗi phút là bình thường nên dễ báo nhầm |
+| D18-7 | Đọc lại topic compact khi gói kích hoạt · Catalogue chép dữ liệu provider, branch vào event phòng | Phải quét cả topic mỗi lần kích hoạt và khi provider đổi hồ sơ · Catalogue không sở hữu hồ sơ provider, đổi event Search và Booking đang dùng, PQ-64 vẫn mở |
+| D18-8 | Bảng `partner_quote` riêng · tính lại giá khi đặt | Gần trùng bảng cũ, luật hết hạn viết hai lần · trái contract phải dùng giá đã lưu, giá lệch số khách đã trả |
+| D18-9 | Nhận mọi lệnh hủy · chặn từ ngày nhận phòng | An toàn tiền phụ thuộc hoàn toàn squad đối tác · áp luật Squad 9 lên khách Squad 10, trái PQ-13 |
+| D18-10 | `NOT_FOUND` · `BOOKING_NOT_CREATED` | Quá chung, phải mở lại quyết định · cả hai bên phải sửa, thêm tên mới |
+| D18-11 | Giữ thêm 30 ngày · không xóa | Giữ dữ liệu cá nhân khi không còn cần · trái BE-M05 và kế hoạch PMS |
+| D18-12 | Chỉ lưu số liệu, không trạng thái · không ghi gì | Mỗi bên tính một kiểu · không có số liệu chung để đối soát |
 
 ## 4. Trade-off và rủi ro
 
@@ -68,6 +80,7 @@ created: 2026-11-28
 | Hủy khi create đang chạy chậm khoảng 1 phút (D18-1) | Khách chỉ được hoàn tiền khi có outcome `CANCELLED`; CP vẫn hiện "đang chờ" |
 | `BOOKING_NOT_FOUND` chỉ đúng nếu mọi máy đồng bộ giờ | Yêu cầu NTP ghi vào contract cho cả hai squad |
 | Cảnh báo khóa treo (D18-6) cần alert policy trên project C, nơi chủ tài khoản C quản lý Máy 5 (CP K79); ngưỡng 30 phút chưa đo | Nhờ chủ tài khoản C và CP qua HO-M1-12 §3; thử bằng drill tắt mock chủ phòng ở GĐ5 (HO-M1-11 §5) |
+| Ba bản sao (D18-7) làm PMS Integration lệch khi event tới chậm; provider đổi hồ sơ thì phải gửi lại mọi phòng đang chia sẻ | `source_version` bỏ event cũ; thiếu bản sao provider hoặc branch thì chưa gửi (SM-16). Tải thêm trên Máy 6 ước tính khoảng 0,1% ở trần contract, **chưa đo**; D05 cần tính lại |
 | Squad 10 không đồng ý một phần | Mọi điểm ghi "Proposed by Squad 9"; mock theo Forum D02 nếu Squad 10 trễ |
 | ERD 05, SM-14, SM-17 (D04) và D11 chưa đổi theo D18 | Đề nghị owner cập nhật ở HO-M1-12 §5. Phần ERD 05 và field guide 05 đã làm ở PR #102 (ERD v0.2.1, 2026-11-29); SM-14, SM-17 và D11 còn chờ owner |
 | Tên lỗi lệch giữa PMS plan (`NOT_FOUND`) và bản nháp contract | ✅ Chốt `BOOKING_NOT_FOUND` (Tran Dinh Hai 2026-11-29): đúng mẫu `<ĐỐI TƯỢNG>_NOT_FOUND` và đã có trong contract Squad 9; báo Lam sửa chữ trong PMS plan |
@@ -90,6 +103,7 @@ created: 2026-11-28
 | PQ-55 | ✅ CP đồng ý 2026-11-28 (K81 → K85, ghi vào PMS plan `c15733d`); Tran Dinh Hai chấp nhận 4 điều kiện · ⏳ Squad 10 |
 | D18-1 → D18-4 | ✅ Tran Dinh Hai 2026-11-28 · ⏳ Squad 10 (phần chạm contract) |
 | D18-5, D18-6 | ✅ Tran Dinh Hai 2026-11-29 theo review của Bách · ⏳ CP xác nhận D18-5 · ⏳ Squad 10 |
+| D18-7 → D18-12 | ✅ Tran Dinh Hai 2026-11-29 · ⏳ Luong Chi Bach review ERD · ⏳ CP, Squad 10 (phần chạm contract) |
 | Bản nháp PMS contract phần Provider Portals | 🟡 Bách review lần 1 ngày 2026-11-29 (PR #100), đã sửa theo review |
 
 ## 🔗 Liên kết kiến thức
