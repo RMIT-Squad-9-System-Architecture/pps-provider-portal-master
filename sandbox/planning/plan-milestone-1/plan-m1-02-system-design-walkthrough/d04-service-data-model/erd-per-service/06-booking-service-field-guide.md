@@ -74,8 +74,8 @@ flowchart TB
         n_stub_pa["provider_account"]
     end
     subgraph EXT2["Customer Portal - ref only"]
-        n_stub_or["order"]
-        n_stub_cu["customer"]
+        n_stub_or["customer_order"]
+        n_stub_cu["customer_account"]
     end
     subgraph EXT3["PMS Integration Service - ref only"]
         n_stub_pf["pms_forwarded_booking"]
@@ -213,7 +213,7 @@ flowchart TB
 | RF,UK | `order_id` | `UUID NULL` | Order bên CP; `UK` giúp nhận lại cùng request không tạo hai booking; `NULL` khi nguồn PMS | `RF` tới CP, idempotent |
 | SK | `country_code` | `CHAR(2)` | Shard key (quốc gia của branch) | `SK`, BE-M07 |
 | - | `source` | `ENUM(CUSTOMER_PORTAL, PMS_PARTNER)` | Booking đến từ CP hay squad đối tác qua PMS | PP-PMS-S02 |
-| RF,UK | `pms_booking_id` | `VARCHAR(64) NULL` | ID booking bên PMS; `UK`; `NULL` khi nguồn CP | `RF` tới PMS Integration |
+| RF,UK | `pms_booking_id` | `VARCHAR(64) NULL` | ID booking bên PMS; `UK`; `NULL` khi nguồn CP; **proposed, waiting for Squad 10** | `RF` tới PMS Integration |
 | - | `check_in` | `DATE` | Ngày nhận phòng | - |
 | - | `check_out` | `DATE` | Ngày trả phòng | - |
 | - | `quantity` | `SMALLINT` | Số phòng giữ | PP-BOOK-S02 |
@@ -361,13 +361,13 @@ Phòng vừa tạo mà event chưa tới thì trả lỗi thử lại được; 
 | b7 | `room_replica` | `booking_quote` | 1 : 0..N | Nét liền (FK) | `room_id` | Phòng có nhiều quote |
 | b8 | `booking_quote` | `reservation` | 0..1 : 0..1 | Nét liền (FK) | `quote_id` | Booking từ CP dùng một quote; quote dùng tối đa một lần |
 | b9 | `reservation` | `booking_directory` | 1 : 1 | Nét đứt (`RF`) | `booking_id` | Mỗi booking có đúng một dòng tra cứu global |
-| b10 | `order` (stub) | `reservation` | 1 : 0..1 | Nét đứt (`RF`) | `order_id` | Mỗi order của CP tạo tối đa một booking |
+| b10 | `customer_order` (stub) | `reservation` | 1 : 0..1 | Nét đứt (`RF`) | `order_id` | Mỗi order của CP tạo tối đa một booking |
 | b11 | `pms_forwarded_booking` (stub) | `reservation` | 1 : 0..1 | Nét đứt (`RF`) | `pms_booking_id` | Mỗi booking PMS chuyển tới tạo tối đa một booking |
 | b12 | `reservation` | `reservation_guest` | 1 : 1 | Nét liền (FK) | `booking_id` | Mỗi booking có đúng một bản ghi khách |
 | b13 | `reservation` | `workflow_archive` | 1 : 0..1 | Nét liền (FK) | `booking_id` | Booking có thể được archive quy trình |
 | b14 | `reservation` | `escrow_transaction` | 1 : 0..1 | Nét liền (FK) | `booking_id` | Booking escrow có một khoản giữ tiền |
 | b15 | `escrow_transaction` | `payment_operation` | 1 : 0..N | Nét liền (FK) | `escrow_id` | Mỗi escrow có các lần gọi release/refund |
-| b16 | `customer` (stub) | `reservation_guest` | 1 : 0..N | Nét đứt (`RF`) | `customer_id` | Một khách CP có nhiều booking |
+| b16 | `customer_account` (stub) | `reservation_guest` | 1 : 0..N | Nét đứt (`RF`) | `customer_id` | Một khách CP có nhiều booking |
 | b17 | `room_listing` (stub) | `room_directory_replica` | 1 : 0..1 | Nét đứt (`RF`) | `room_id` | Mỗi phòng tối đa một dòng tra shard (PQ-43, hình ERD v0.2.1; nối từ stub `room_listing` có sẵn, bảng nằm giữa `room_replica` và `provider_replica`) |
 
 ## 5. Stub và store ngoài database
@@ -378,9 +378,9 @@ Stub là bảng xám "ref only": chỉ một dòng khóa của bảng thuộc se
 |---|---|---|---|
 | `room_listing` | Catalogue Service | `room_id` | `room_id` ở `room_replica`, `room_directory_replica` |
 | `provider_account` | Account Service | `provider_id` | `provider_id` ở `provider_replica` |
-| `order` | Customer Portal | `order_id` | `order_id` ở `reservation` |
+| `customer_order` | Customer Portal | `order_id` | `order_id` ở `reservation` |
 | `pms_forwarded_booking` | PMS Integration Service | `pms_booking_id` | `pms_booking_id` ở `reservation` |
-| `customer` | Customer Portal | `customer_id` | `customer_id` ở `reservation_guest` |
+| `customer_account` | Customer Portal | `customer_id` | `customer_id` ở `reservation_guest` |
 
 | Store | Nội dung | Requirement |
 |---|---|---|
