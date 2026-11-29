@@ -147,6 +147,7 @@ Firewall theo ma trận N1 → N12 của [[sandbox/planning/plan-milestone-2/pla
 | Lưu và xem | Cloud Monitoring (số đo, dashboard, cảnh báo) và Cloud Logging (tra log theo `X-Request-Id`, `correlationId`), dịch vụ quản lý của GCP nên không chiếm VM nào. Số đo ứng dụng và log có thể tính phí theo mức dùng, kiểm ở GĐ1 |
 | Cảnh báo máy | CPU (có sẵn, không cần agent), RAM, đĩa Máy 6 (qua Ops Agent) cảnh báo bằng Cloud Monitoring theo ngưỡng D05 §9.5 |
 | Cảnh báo backup | Bản backup mới nhất cũ hơn 26 giờ (V1) |
+| Cảnh báo đối soát PMS | Cảnh báo từ log trên project C: Booking Relay ở Máy 5 có khóa chờ kết quả quá 30 phút (D18-6). Chủ tài khoản C tạo policy (CP K79) |
 | SLO (D02 §5.4) | 99% search trả trong 2 s; outcome booking tới CP trong 30 s; không mất `rs.booking.outcome` (tuổi outbox) |
 | Dữ liệu ra ngoài | Log không chứa mật khẩu, token, email, số điện thoại; khóa log bằng `X-Request-Id`, `correlationId` |
 

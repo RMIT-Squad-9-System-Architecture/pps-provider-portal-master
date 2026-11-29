@@ -7,7 +7,7 @@ aliases: [PLAN-M1-02 D18, PMS Shared Design]
 # D18 - PMS Shared Design - Mục lục
 
 > [!abstract] Phạm vi
-> **Placeholder - chưa bắt đầu design.** Chuẩn bị thiết kế PMS (Property Management System dùng chung giữa hai squad) và phía PP kết nối vào PMS: PMS lưu bản sao hay chỉ forward (Q3), luồng publish phòng, luồng booking từ squad đối tác, thanh toán booking qua PMS (D04 Pending D3), và bên trong PMS Integration Service. D18 **không** phải BE component diagram thứ ba (ARCH-D02 chỉ cho đúng 2: D10, D11); kết quả của D18 là đầu vào cho D06, D11, D14, D16 và PMS contract.
+> **Đang làm (2026-11-28)**: có walkthrough, bản nháp PMS contract phần Provider Portals, Rationale tích hợp 04 và HO-M1-12. PQ-55, D18-1 → D18-4 đã chốt phía Squad 9; Squad 10 chưa review. Phạm vi ban đầu: thiết kế PMS (Property Management System dùng chung giữa hai squad) và phía PP kết nối vào PMS: PMS lưu bản sao hay chỉ forward (Q3), luồng publish phòng, luồng booking từ squad đối tác, thanh toán booking qua PMS (D04 Pending D3), và bên trong PMS Integration Service. D18 **không** phải BE component diagram thứ ba (ARCH-D02 chỉ cho đúng 2: D10, D11); kết quả của D18 là đầu vào cho D06, D11, D14, D16 và PMS contract.
 >
 > **Requirement:** BE-U09, PP-PMS-S01, PP-PMS-S02, INT-U01 → INT-U03, TW-S06, Forum D02 §1b · **Đầu ra cuối:** PMS contract (repo, mỗi squad một bản), `technical-documents/external-systems/`, rationale trong `design-rationales/integration-design-rationales/`
 
@@ -15,10 +15,14 @@ aliases: [PLAN-M1-02 D18, PMS Shared Design]
 
 ## 📚 Danh sách
 
-Chưa có note walkthrough nào; thêm note khi bắt đầu walkthrough D18 (sau khi có bản nháp PMS contract S1-16).
+Walkthrough D18 và bản nháp PMS contract phần Provider Portals có từ 2026-11-28. Lý do ở [[design-rationales/integration-design-rationales/04-pms-shared-design-d18-rationale\|Rationale tích hợp 04]]; bàn giao ở [[sandbox/handoffs/handoffs-milestone-1/ho-m1-12-d18-pms-shared-design/00-index\|HO-M1-12]].
 
 | # | Note | Nội dung |
 |---|---|---|
+| 01 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d18-pms-shared-design/01-pms-shared-design-walkthrough\|D18 Walkthrough]] | Module và host, dữ liệu, Kafka, publish phòng, booking đối tác, khi chưa biết kết quả (PQ-55), tiền, rating (D18-2), gói và gia hạn (D18-3), mock, độ phủ requirement, vấn đáp |
+| 02 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d18-pms-shared-design/02-pms-contract-provider-portals-draft\|PMS contract - Provider Portals (bản nháp)]] | Phần Team 17 của PMS contract (S1-16): topic, payload, lỗi; D18-1 → D18-4 đã chốt 2026-11-28, D18-5, D18-6 ngày 2026-11-29 (review của Bách); đã có kết quả PQ-55 (CP đồng ý 2026-11-28); đối chiếu D11 |
+| 03 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d18-pms-shared-design/03-pms-landscape-view.excalidraw\|View 1 - PMS gồm gì, ai làm]] | Bản làm việc (Excalidraw): hai squad, hai broker Kafka, PMS trên Máy 5, module của từng team (walkthrough §2) |
+| 04 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d18-pms-shared-design/04-partner-booking-view.excalidraw\|View 2 - Booking đối tác]] | Bản làm việc (Excalidraw): thứ tự message khi khách Squad 10 đặt phòng Squad 9 qua PMS (walkthrough §6) |
 
 ## ❓ Câu hỏi cần chốt khi bắt đầu
 
@@ -28,11 +32,11 @@ Chưa có note walkthrough nào; thêm note khi bắt đầu walkthrough D18 (sa
 
 | PQ | Nội dung | Trạng thái |
 |---|---|---|
-| PQ-31 | Host Máy 5, modular monolith, 4 module cho 4 team | 🟡 PP đề xuất, chờ CP + Squad 10 |
-| PQ-32 | Broker từng squad, topic `pms.*`, gửi lại 3 s + 1 lần | 🟡 PP đề xuất, chờ CP + Squad 10 |
-| PQ-33 | Dữ liệu phòng tĩnh, khách tối thiểu, CP trả lời rating | 🟡 PP đề xuất, chờ CP + Squad 10 |
-| PQ-34 | PP mỗi squad thu tiền; hết hạn chỉ chặn booking mới | 🟡 PP đề xuất, chờ CP + Squad 10 |
-| PQ-36 | Squad 10: Hàn Quốc, Nhật Bản; `cityCode` chung + đủ thông tin | 🟡 PP đề xuất, chờ CP + Squad 10 |
+| PQ-31 | Host Máy 5, modular monolith, 4 module cho 4 team | ✅ CP đồng ý 2026-11-25 (PMS plan 0.1) · ⏳ chờ Squad 10 |
+| PQ-32 | Broker từng squad, topic `pms.*`, gửi lại 3 s + 1 lần | ✅ CP đồng ý 2026-11-25 (PMS plan 0.1) · ⏳ chờ Squad 10 |
+| PQ-33 | Dữ liệu phòng tĩnh, khách tối thiểu, CP trả lời rating | ✅ CP đồng ý 2026-11-25 (PMS plan 0.1) · ⏳ chờ Squad 10 |
+| PQ-34 | PP mỗi squad thu tiền; hết hạn chỉ chặn booking mới | ✅ CP đồng ý 2026-11-25 (PMS plan 0.1) · ⏳ chờ Squad 10 |
+| PQ-36 | Squad 10: Hàn Quốc, Nhật Bản; `cityCode` chung + đủ thông tin | ✅ CP đồng ý 2026-11-25 (PMS plan 0.1) · ⏳ chờ Squad 10 |
 | PQ-51, D05 | Tên provider, branch, phòng publish lên PMS có thể là chữ Thái (UTF-8) ([[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d05-data-storage-strategy/01-data-storage-strategy-walkthrough#12. Tác động tới các design sau\|D05 §12]]) | ✅ Phía PP chốt 2026-11-25; báo CP và Squad 10 khi gửi PQ-42 (chờ Hải xác nhận) |
 | D06 | chốt schema ngoài, deadline, late commit, đối soát và mock ([[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d06-messaging-integration/01-messaging-integration-walkthrough#7. PMS — giao thức phía PP đề xuất\|D06]]) | 📝 Đề xuất, xem PQ-32/33/41/42/55 |
 

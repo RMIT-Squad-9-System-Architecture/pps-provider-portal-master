@@ -106,7 +106,7 @@ CP chưa sửa file nào. Cột "Đối chiếu" so với working tree 0.2.1 c�
 | [[technical-documents/c4/01-context-provider-portal\|C4 L1]], [[technical-documents/devops/00-index\|DevOps registry]] | URL ảnh công khai, biến R2 mới |
 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/02-dependency-matrix\|Dependency Matrix]] | Dòng D04 |
 
-Đã sửa 2026-11-29: ghi chú "presigned GET URL" trên các file ERD Excalidraw đổi thành URL công khai ở hình ERD v0.2.1 (Tran Dinh Hai vẽ 2026-11-29, nhánh `feature/hai/d04-erd-fixes-S1-19`, chờ Bách review). Chưa sửa: repo contract (theo P4, chờ đưa vào PR #3 - PQ-09).
+Đã sửa 2026-11-29: ghi chú "presigned GET URL" trên các file ERD Excalidraw đổi thành URL công khai ở hình ERD v0.2.1 (Tran Dinh Hai vẽ 2026-11-29, Bách approve, merge ở PR #102 ngày 2026-11-29). Chưa sửa: repo contract (theo P4, chờ đưa vào PR #3 - PQ-09).
 
 ## 🔗 Liên kết kiến thức
 - [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/03-cp-team|Chốt cùng team CP]]

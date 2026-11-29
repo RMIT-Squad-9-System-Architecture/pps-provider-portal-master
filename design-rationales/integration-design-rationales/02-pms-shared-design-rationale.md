@@ -118,19 +118,19 @@ Dòng của CP chỉ là gợi ý; CP viết ở T65, T66. Idempotency: `correla
 | Khách thấy phòng đã hết tới bước báo giá (PM6) | Chấp nhận; PP quyết định nên không bán trùng |
 | CP tắt thì không có rating mới (PM8) | PMS hiển thị bản sao gần nhất. CP không đồng ý PM8 thì lùi về PP gửi kèm như contract 0.2.1 |
 | PM11 là cách hiểu của nhóm, có thể bị đọc chặt hơn từ "only while ... active" | Ghi rõ vào PMS contract; nên hỏi thầy |
-| Gia hạn chỉ làm được sau khi hết hạn (SM-14 T1) nên phòng bị gỡ rồi đăng lại | D18 xử lý |
+| Gia hạn chỉ làm được sau khi hết hạn (SM-14 T1) nên phòng bị gỡ rồi đăng lại | ✅ D18-3 (Tran Dinh Hai 2026-11-28): mua trước gói nối tiếp trong 30 ngày cuối, PP gửi lại listing với `subscriptionValidTo` mới; SM-14 sửa theo đề nghị của D18 |
 | Chặng trong 3 s là con số đề xuất | Đo lại ở M2 |
 
 ## 6. Trạng thái và việc còn mở
 
 | Hạng mục | Trạng thái |
 |---|---|
-| PM1 → PM13 | 🟡 PP chốt đề xuất 2026-11-25; chờ CP và Squad 10 (PQ-42); tin soạn sẵn ở [[sandbox/handoffs/handoffs-milestone-1/ho-m1-01-api-contract-pp-side/02-outgoing-messages-2026-11-25\|Outgoing Messages]] |
+| PM1 → PM13 | 🟡 PP chốt đề xuất 2026-11-25; ✅ CP (Team 18) đồng ý 2026-11-25 kèm điều kiện ở PMS plan 0.1 §5, §7 (`pms-master` PR #3); ⏳ chờ Squad 10. Tin soạn sẵn cũ ở [[sandbox/handoffs/handoffs-milestone-1/ho-m1-01-api-contract-pp-side/02-outgoing-messages-2026-11-25\|Outgoing Messages]] |
 | SM-17 chưa có luồng báo giá và hủy từ PMS | D18 bổ sung |
-| Rating tính theo provider nhưng `partner_rating_snapshot` gắn theo phòng (`publication_id`) | D18 quyết định |
+| Rating tính theo provider nhưng `partner_rating_snapshot` gắn theo phòng (`publication_id`) | ✅ D18-2 (Tran Dinh Hai 2026-11-28): theo provider, key `providerId`; ERD 05 đã đổi ở ERD v0.2.1 (PR #102, 2026-11-29), xem [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d18-pms-shared-design/02-pms-contract-provider-portals-draft\|bản nháp PMS contract]] |
 | Contract 0.2.1 dòng "CP calculates, PP relays" | Sửa qua PR #3 của contract nếu CP đồng ý PM8 |
 | Squad 10 ở Hàn Quốc và Nhật Bản | Theo CP K44; nhánh ghi trong repo PMS chưa merge |
-| `PARTNER_COLLECTED` trong PMS contract | S1-16, D18 |
+| `PARTNER_COLLECTED` trong PMS contract | ✅ D18-4 (2026-11-28): đã viết vào bản nháp phần Provider Portals của PMS contract §5.2, theo PQ-13, PQ-43 |
 
 ## 🔗 Liên kết kiến thức
 - [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d18-pms-shared-design/00-index|D18 PMS Shared Design]]

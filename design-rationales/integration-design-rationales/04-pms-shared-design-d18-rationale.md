@@ -1,0 +1,99 @@
+---
+tags: [design-rationale, integration, pms, kafka, milestone-1, pps]
+aliases: [D18 Rationale, PMS Shared Design D18 Rationale, Rationale tích hợp 04]
+status: proposed
+created: 2026-11-28
+---
+# 🔗 PMS Shared Design (D18) - Design Rationale
+
+> [!abstract] Tóm tắt
+> Ghi lý do các quyết định D18 đưa thêm vào PM1 → PM13 của [[design-rationales/integration-design-rationales/02-pms-shared-design-rationale|PMS Shared Design Rationale]]: PQ-55 (booking qua PMS khi chưa biết kết quả, CP đồng ý 2026-11-28 kèm 4 điều kiện, Tran Dinh Hai chấp nhận) và D18-1 → D18-4 (Tran Dinh Hai, 2026-11-28). Mọi điểm là **đề xuất của Squad 9**: Team 17 và Team 18 đã đồng ý, **Squad 10 chưa review**, nên status là `proposed`. Chi tiết payload ở [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d18-pms-shared-design/02-pms-contract-provider-portals-draft|bản nháp PMS contract]]; giải thích từng luồng ở [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d18-pms-shared-design/01-pms-shared-design-walkthrough|walkthrough D18]].
+
+**Điều hướng:** [[design-rationales/00-index|Design Rationales]] · [[design-rationales/integration-design-rationales/00-index|Integration Rationale Index]] · ← Prev [[design-rationales/integration-design-rationales/03-messaging-integration-rationale|Messaging & Integration]]
+
+## Mục lục
+
+| # | Mục |
+|---|---|
+| 1 | [[#1. Bối cảnh]] |
+| 2 | [[#2. Quyết định]] |
+| 3 | [[#3. Lựa chọn thay thế đã cân nhắc]] |
+| 4 | [[#4. Trade-off và rủi ro]] |
+| 5 | [[#5. Tác động tới quality attributes]] |
+| 6 | [[#6. Trạng thái phê duyệt]] |
+
+## 1. Bối cảnh
+
+| Hạng mục | Nội dung |
+|---|---|
+| Yêu cầu | BE-U09, INT-U01 → INT-U03, PP-PMS-S01, PP-PMS-S02, DEP-U05, TW-S06; Forum D02 §1b |
+| Đã chốt trước | PM1 → PM13 (PP 2026-11-25, CP đồng ý 2026-11-25 ở PMS plan 0.1); PQ-12, PQ-13, PQ-43 |
+| Vấn đề D18 giải | (1) booking có thể đã được tạo ở PP chủ phòng mà PMS và CP không biết; (2) lệnh hủy tới khi create đang chạy; (3) rating đối tác gắn theo provider hay phòng; (4) gia hạn gói làm phòng bị gỡ; (5) `PARTNER_COLLECTED` chưa có trong PMS contract |
+| Nguồn quyết định | Trả lời của Lam (CP) cho handoff PQ-55, 2026-11-28 (CP K81 → K85); Tran Dinh Hai chọn D18-1 → D18-3 ngày 2026-11-28 |
+
+## 2. Quyết định
+
+| # | Quyết định | Nguồn |
+|---|---|---|
+| PQ-55a | Sau 7 s chưa có kết quả, PMS trả CP `OUTCOME_UNKNOWN` (envelope `OK`) kèm `orderId` và PMS booking reference, rồi báo kết quả cuối qua `pms.booking.outcome` | CP K81 → K85 |
+| PQ-55b | Booking Relay đối soát với PP chủ phòng bằng cùng khóa: mỗi phút trong 30 phút, rồi khoảng 10 phút một lần tới khi có trả lời, cho cả create và cancel; không có topic hỏi trạng thái | CP K81 → K85 |
+| PQ-55c | `deadlineAt` = `sentAt` của lần gửi PMS đang xử lý + 10 s, chuyển nguyên sang chủ phòng; dung sai 2 s; mọi máy đồng bộ NTP. Lần thứ 4 hết hạn mà chưa chuyển lần nào thì `FAILED` | CP K81 → K85 |
+| PQ-55d | Chủ phòng không tạo gì sau `deadlineAt`; gửi lại cùng khóa trả kết quả đã lưu hoặc `BOOKING_NOT_FOUND`; hủy theo khóa và ghi lại khóa đã hủy. Khách tự quyết hủy; squad thu tiền chỉ hoàn khi `CANCELLED` hoặc `FAILED` | PQ-55 |
+| D18-1 | Lệnh hủy tới khi create của cùng khóa đang chạy: trả `BOOKING_IN_PROGRESS` (`retryable` true), không đổi gì; PMS gửi lại trong vòng đối soát. Báo giá không tạo bản ghi | Tran Dinh Hai |
+| D18-2 | `pms.rating.snapshot` theo `providerId`, một bản tóm tắt cho mỗi provider và squad đối tác | Tran Dinh Hai |
+| D18-3 | Gia hạn trước: trong 30 ngày cuối được mua gói năm sau, bắt đầu ngày sau khi gói cũ hết; trả tiền xong PP gửi lại listing với `subscriptionValidTo` mới | Tran Dinh Hai |
+| D18-4 | `PARTNER_COLLECTED` trong PMS contract: squad đặt đã thu tiền; PP chủ phòng giữ phòng, không đụng tới tiền, giữ `total` để xem; luật hủy theo squad thu tiền; hai squad tự thanh toán ngoài sandbox | PQ-13, PQ-43 |
+| D18-5 | Lệnh hủy khi chưa biết kết quả nhận `BOOKING_NOT_FOUND` (chưa có booking, khóa đã ghi là đã hủy): PMS báo CP outcome **`CANCELLED`**, `cancelledBy` `CUSTOMER`, `bookingId` `null`; CP hoàn tiền như mọi lần hủy. Là đề xuất của PP, CP xác nhận vì `pms.booking.outcome` thuộc phần Booking của Team 18 | Bách review PR #100 (2026-11-29) |
+| D18-6 | Vòng đối soát không tự dừng: Booking Relay ghi log mỗi lần hỏi lại (khóa, số lần hỏi, thời gian đã chờ; không ghi dữ liệu khách) và **cảnh báo từ log** khi thời gian chờ quá 30 phút, theo cách cảnh báo từ log của [[design-rationales/architecture-design-rationales/09-gcp-observability-rationale\|Rationale 09]] | Bách review PR #100 (2026-11-29) |
+
+## 3. Lựa chọn thay thế đã cân nhắc
+
+| Điểm | Phương án loại | Vì sao |
+|---|---|---|
+| PQ-55, trả CP | PMS im lặng để CP hết giờ · trả `503` retryable | CP không biết booking có hay không, khách có thể đặt trùng · gửi lại vẫn có thể không kịp |
+| PQ-55, tra cứu | Thêm cặp `pms.booking.status.*` · dùng lại lệnh create để hỏi | PMS ngừng chạy thì không ai trả lời, PMS chạy thì đã tự đẩy outcome · dễ hiểu nhầm |
+| PQ-55, thất bại | Sau 30 phút tự báo `FAILED` · CP hoàn tiền ngay khi hết 10 s | Có thể hoàn tiền cho booking đã có · khách có booking mà không trả tiền |
+| PQ-55, dừng đối soát | Dừng sau 30 phút | Chủ phòng chạy lại ở phút 40 thì đơn kẹt mãi, lệnh hủy cũng kẹt (điều kiện của CP) |
+| D18-1 | Ghi `cancel_requested_at` rồi tự hủy khi create xong · chờ create xong trong cùng request | Thêm cột và bước chuyển, sửa ERD · dễ vượt mốc 3 s của PMS |
+| D18-2 | Theo phòng · cả hai | Không có rating theo phòng trong SRS (review là của provider, Room chỉ là tiêu chí); phải chép số hoặc Squad 10 tự tính · phức tạp nhất |
+| D18-3 | Kéo dài chính gói đang có · giữ như cũ | Trái ghi chú "gia hạn = gói mới" của D04 · phòng bị gỡ rồi đăng lại, booking mới bị chặn trong khoảng hở |
+| D18-5 | Báo `FAILED` | PMS plan chỉ cho `FAILED` ở hai trường hợp của create nên CP phải sửa định nghĩa; khách tự hủy mà thấy "thất bại" |
+| D18-6 | Chỉ ghi log · metric và cảnh báo 30 phút · cảnh báo từ 10 phút | Khóa treo âm thầm, phải tự đọc log · thêm metric và code export ở M2 trong khi log đã đủ dữ liệu · trong 30 phút đầu hỏi lại mỗi phút là bình thường nên dễ báo nhầm |
+
+## 4. Trade-off và rủi ro
+
+| Rủi ro | Giảm thiểu |
+|---|---|
+| Vòng đối soát không dừng làm Booking Relay gửi mãi khi chủ phòng ngừng hẳn | Sau 30 phút chỉ còn khoảng 10 phút một lần; khách được chọn hủy; đó là chi phí nhỏ so với hoàn tiền nhầm |
+| Hủy khi create đang chạy chậm khoảng 1 phút (D18-1) | Khách chỉ được hoàn tiền khi có outcome `CANCELLED`; CP vẫn hiện "đang chờ" |
+| `BOOKING_NOT_FOUND` chỉ đúng nếu mọi máy đồng bộ giờ | Yêu cầu NTP ghi vào contract cho cả hai squad |
+| Cảnh báo khóa treo (D18-6) cần alert policy trên project C, nơi chủ tài khoản C quản lý Máy 5 (CP K79); ngưỡng 30 phút chưa đo | Nhờ chủ tài khoản C và CP qua HO-M1-12 §3; thử bằng drill tắt mock chủ phòng ở GĐ5 (HO-M1-11 §5) |
+| Squad 10 không đồng ý một phần | Mọi điểm ghi "Proposed by Squad 9"; mock theo Forum D02 nếu Squad 10 trễ |
+| ERD 05, SM-14, SM-17 (D04) và D11 chưa đổi theo D18 | Đề nghị owner cập nhật ở HO-M1-12 §5. Phần ERD 05 và field guide 05 đã làm ở PR #102 (ERD v0.2.1, 2026-11-29); SM-14, SM-17 và D11 còn chờ owner |
+| Tên lỗi lệch giữa PMS plan (`NOT_FOUND`) và bản nháp contract | ✅ Chốt `BOOKING_NOT_FOUND` (Tran Dinh Hai 2026-11-29): đúng mẫu `<ĐỐI TƯỢNG>_NOT_FOUND` và đã có trong contract Squad 9; báo Lam sửa chữ trong PMS plan |
+| PM11 là cách nhóm đọc PP-PMS-S02 | Ghi vào contract; nên hỏi giảng viên |
+
+## 5. Tác động tới quality attributes
+
+| Quality attribute | Tác động |
+|---|---|
+| Reliability | Không mất booking và không hoàn tiền nhầm khi phản hồi bị mất: đối soát cùng khóa, `deadlineAt`, ghi khóa đã hủy (INT-U02, INT-U03) |
+| Availability | Gia hạn trước giữ phòng luôn hiển thị trên nền tảng đối tác |
+| Consistency | Một nguồn rating (CP chủ provider), một key (`providerId`); PP chủ phòng luôn quyết định còn phòng và giá |
+| Security | PMS chỉ có ACL trên `pms.*`, chỉ nhận từ Máy 5; không chở mật khẩu, thẻ, tài khoản PayPal |
+| Modifiability | Mỗi team một module; contract chia phần theo team viết |
+
+## 6. Trạng thái phê duyệt
+
+| Hạng mục | Trạng thái |
+|---|---|
+| PQ-55 | ✅ CP đồng ý 2026-11-28 (K81 → K85, ghi vào PMS plan `c15733d`); Tran Dinh Hai chấp nhận 4 điều kiện · ⏳ Squad 10 |
+| D18-1 → D18-4 | ✅ Tran Dinh Hai 2026-11-28 · ⏳ Squad 10 (phần chạm contract) |
+| D18-5, D18-6 | ✅ Tran Dinh Hai 2026-11-29 theo review của Bách · ⏳ CP xác nhận D18-5 · ⏳ Squad 10 |
+| Bản nháp PMS contract phần Provider Portals | 🟡 Bách review lần 1 ngày 2026-11-29 (PR #100), đã sửa theo review |
+
+## 🔗 Liên kết kiến thức
+- [[design-rationales/integration-design-rationales/02-pms-shared-design-rationale|PMS Shared Design Rationale]]
+- [[design-rationales/integration-design-rationales/03-messaging-integration-rationale|Messaging & Integration Rationale]]
+- [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d18-pms-shared-design/01-pms-shared-design-walkthrough|D18 Walkthrough]]
+- [[sandbox/handoffs/handoffs-milestone-1/ho-m1-12-d18-pms-shared-design/00-index|HO-M1-12]]
