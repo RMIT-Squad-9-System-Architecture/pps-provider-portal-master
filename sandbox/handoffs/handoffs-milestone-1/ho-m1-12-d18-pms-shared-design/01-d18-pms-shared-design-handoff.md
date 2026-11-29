@@ -112,20 +112,20 @@ Giảng viên đã trả lời PQ-01, PQ-03, khớp cách hiểu của nhóm ([[
 
 ## 8. Đề nghị cho message nội bộ và design của Minh (D18-7, D18-8, 2026-11-29)
 
-Kiểm luồng ngày 2026-11-29 cho thấy message nội bộ trong catalog Kafka chở thiếu trường mà contract PMS cần (đặt phòng không chạy được trọn đường). D06 §6 của catalog đã ghi các trường đủ sẽ xác nhận ở D18. Đây là đề nghị, D18 chưa sửa tài liệu của Minh. Bảng truy từng trường: [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d18-pms-shared-design/05-pms-field-trace|Truy vết trường]].
+Kiểm luồng ngày 2026-11-29 cho thấy message nội bộ trong catalog Kafka chở thiếu trường mà contract PMS cần (đặt phòng không chạy được trọn đường). D06 §6 của catalog đã ghi các trường đủ sẽ xác nhận ở D18. Đây là đề nghị, D18 chưa sửa tài liệu của Minh. Bảng truy từng trường: [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d18-pms-shared-design/05-pms-field-trace|Truy vết trường]]. Ngày 2026-11-30 Tran Dinh Hai sửa hộ các dòng có ✅; các dòng còn lại chưa làm. Sơ đồ D03 View 2 (nhãn `reads listings`) cũng cần sửa, làm cùng hình C4 05 và D14.
 
 | Message / tài liệu | Cần thêm hoặc đổi |
 |---|---|
-| `pp.account.provider-changed` | Thêm group `pp-pms-main` (PMS Integration). PMS Integration không lưu `payee`; cân nhắc BE-M05 vì event có chở trường này |
-| `pp.catalogue.branch-changed` | Thêm group `pp-pms-main`; thêm `cityName` vào payload; ví dụ `cityCode` `VNSGN` sửa thành `VN-SGN` |
-| `pp.pms.quote.request` | Bỏ `adults`, `children` khỏi bắt buộc: request báo giá của hai squad không có |
-| `pp.pms.quote.response` | Thêm `checkIn`, `checkOut`, `nights`, `quantity`, `pricePerNight`, `subtotal`; Booking lưu báo giá `source = PMS_PARTNER` |
-| `pp.pms.booking-create.request` | Thêm `checkIn`, `checkOut`, `quantity`, `adults`, `children`, `guest.fullName`, `guest.email`, `guest.phone`, `guest.countryCode` (thay `displayName`), `payment.amount`, `payment.capturedAt`, `requestingSquadCode` |
-| `pp.pms.booking-create.response` | Thêm `roomId`, `checkIn`, `checkOut`, `quantity`, `adults`, `children`, `total`, `cancelledBy`, `cancellationReason`, `createdAt`, `updatedAt`; mã lỗi theo contract §5.2 |
-| `pp.pms.booking-cancel.request` / `.response` | Request thêm `cancelledBy`, `reason`; response như create response, mã lỗi gồm `BOOKING_ENDED` |
-| `pp.booking.status-changed` | Thêm `cancelledBy`, `reason` |
-| D06 §3, §8 và catalog | Cập nhật bên nghe và ACL của `pp-pms` |
-| D03 §bảng event | Thêm PMS Integration vào bên nghe provider và branch |
+| `pp.account.provider-changed` | ✅ 2026-11-30 (chờ Minh review). Thêm group `pp-pms-main` (PMS Integration). PMS Integration không lưu `payee`; cân nhắc BE-M05 vì event có chở trường này |
+| `pp.catalogue.branch-changed` | ✅ 2026-11-30 (chờ Minh review). Thêm group `pp-pms-main`; thêm `cityName` vào payload; ví dụ `cityCode` `VNSGN` sửa thành `VN-SGN` |
+| `pp.pms.quote.request` | ✅ 2026-11-30 (chờ Minh review). Bỏ `adults`, `children` khỏi bắt buộc: request báo giá của hai squad không có |
+| `pp.pms.quote.response` | ✅ 2026-11-30 (chờ Minh review). Thêm `checkIn`, `checkOut`, `nights`, `quantity`, `pricePerNight`, `subtotal`; Booking lưu báo giá `source = PMS_PARTNER` |
+| `pp.pms.booking-create.request` | ✅ 2026-11-30 (chờ Minh review). Thêm `checkIn`, `checkOut`, `quantity`, `adults`, `children`, `guest.fullName`, `guest.email`, `guest.phone`, `guest.countryCode` (thay `displayName`), `payment.amount`, `payment.capturedAt`. Khi sửa: `payment` mang `mode`, `status`, `amount`, `capturedAt`; **không** thêm `requestingSquadCode` vì Booking không có cột lưu, mã squad ở lại PMS Integration |
+| `pp.pms.booking-create.response` | ✅ 2026-11-30 (chờ Minh review). Thêm `roomId`, `checkIn`, `checkOut`, `quantity`, `adults`, `children`, `total`, `cancelledBy`, `cancellationReason`, `createdAt`, `updatedAt`; mã lỗi theo contract §5.2 |
+| `pp.pms.booking-cancel.request` / `.response` | ✅ 2026-11-30 (chờ Minh review). Request thêm `cancelledBy`, `reason`; response như create response, mã lỗi gồm `BOOKING_ENDED` |
+| `pp.booking.status-changed` | ✅ 2026-11-30 (chờ Minh review). Thêm `cancelledBy`, `reason` |
+| D06 §3, §8 và catalog | ✅ 2026-11-30 (chờ Minh review). Cập nhật bên nghe và ACL của `pp-pms` |
+| D03 §bảng event | ✅ 2026-11-30 (chờ Minh review). Thêm PMS Integration vào bên nghe provider và branch |
 | D05 | Ba bảng mới ở PMS Integration DB; tính lại CPU Máy 6 §3.2 (AGENTS §6.4) |
 | D11 §1, §2, đặc tả và hình C4 05, Rationale 12, HO-M1-09 | Listener cho provider và branch, ba domain model bản sao, luồng gửi lại; bỏ PQ-64 còn mở |
 | D14 S6 | Nguồn của dữ liệu đăng phòng |

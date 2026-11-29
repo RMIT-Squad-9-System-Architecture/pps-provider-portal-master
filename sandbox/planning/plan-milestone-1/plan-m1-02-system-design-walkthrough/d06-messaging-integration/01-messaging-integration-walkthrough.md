@@ -61,8 +61,8 @@ Catalog là nguồn cho khóa, payload, JSON, bên tạo, retention và ACL theo
 
 | Topic hoặc cặp | Bên gửi → bên dùng | Chính sách và group |
 |---|---|---|
-| `pp.account.provider-changed` | Account → Search, Booking, Event | Compact theo provider; mỗi shard Search/Booking đọc độc lập; Event `pp-event-main` |
-| `pp.catalogue.branch-changed` | Catalogue → Search, Booking | Compact theo branch; group theo shard |
+| `pp.account.provider-changed` | Account → Search, Booking, Event, PMS Integration | Compact theo provider; mỗi shard Search/Booking đọc độc lập; Event `pp-event-main`; PMS `pp-pms-main` |
+| `pp.catalogue.branch-changed` | Catalogue → Search, Booking, PMS Integration | Compact theo branch; group theo shard và PMS `pp-pms-main` |
 | `pp.catalogue.listing-changed` | Catalogue → Search, Booking, PMS Integration | Compact theo room; group theo shard và PMS `pp-pms-main` |
 | `pp.booking.inventory-changed` | Booking → Search, Catalogue | Compact theo room; group theo shard |
 | `pp.rating.summary-updated` | Rating → Search | Compact theo provider; group theo shard; Rating là bản sao CP |
@@ -273,10 +273,12 @@ Tên từ PMS rationale §4 và PQ-32. Request/response sử dụng hậu tố t
 | `pms.reservation.outcome` | Event | PMS Integration → PMS, định danh PMS booking | Bên đọc PMS, proposal |
 | `pms.rating.snapshot` | Event | PMS → PMS Integration, providerId | `pp-pms-partner-events` |
 
-- **Quote.** PMS Integration kiểm quyền chia sẻ/còn hạn cho booking mới, chuyển `pp.pms.quote.request`; Booking đọc giá/tồn kho theo shard, trả quote hoặc lỗi. Snapshot listing của PMS không quyết định còn phòng.
-- **Create.** PMS Integration kiểm listing/gói rồi chuyển `pp.pms.booking-create.request`; Booking idempotent, giữ phòng một lần và trả `bookingId`/trạng thái tiếp nhận. PMS Integration phản hồi sau khi nhận kết quả này, không chờ lễ tân duyệt. Với booking partner thu tiền theo PQ-13, giữ `PARTNER_COLLECTED`; không tạo giao dịch PP PayPal thay partner.
-- **Cancel.** Dùng `pp.pms.booking-cancel.request` và cặp response; Booking kiểm mapping PMS–PP và quyền sở hữu, xử lý idempotent. Gói hết hạn chặn tạo mới, còn booking đã có đi tiếp theo PM11. Khi lễ tân quyết định, Booking outbox `pp.booking.status-changed` → PMS Integration → `pms.reservation.outcome`; đối soát khi nhận muộn theo PQ-55.
-- **Listing/rating.** Kiểm gói và publish/withdraw room tĩnh (Forum D02 §1b). Giữ `listingVersion`, retry/reconcile theo SM-16. PMS có thể gửi rating summary cho phòng đã chia sẻ; CP trả rating/reviews cho PMS trực tiếp theo PQ-33. Chiều CP↔PMS thuần CP dùng PMS rationale và D18. Mock Squad 10 publish/consume đúng cặp `pms.*`, mô phỏng out-of-order, duplicate, timeout và outcome muộn; giữ dấu vết demo khi có partner thật.
+- **Quote.** PMS Integration kiểm quyền chia sẻ/còn hạn cho booking mới, chuyển `pp.pms.quote.request`; Booking đọc giá/tồn kho theo shard, trả quote hoặc lỗi. Snapshot listing của PMS không quyết định còn phòng. Booking lưu báo giá đối tác ở `booking_quote` với `source = PMS_PARTNER` (D18-8). Request không mang số khách.
+- **Create.** PMS Integration kiểm listing/gói rồi chuyển `pp.pms.booking-create.request`; Booking idempotent, giữ phòng một lần và trả `bookingId`/trạng thái tiếp nhận. PMS Integration phản hồi sau khi nhận kết quả này, không chờ lễ tân duyệt. Với booking partner thu tiền theo PQ-13, giữ `PARTNER_COLLECTED`; không tạo giao dịch PP PayPal thay partner. Create mang ngày, số phòng, số khách, bốn trường khách (PM7) và `payment` có `capturedAt`; Booking dùng giá đã lưu của `quoteId`, nhận báo giá hết hạn sau lúc đã capture, và giữ `quote_id` trên `reservation`.
+- **Cancel.** Dùng `pp.pms.booking-cancel.request` và cặp response; Booking kiểm mapping PMS–PP và quyền sở hữu, xử lý idempotent. Gói hết hạn chặn tạo mới, còn booking đã có đi tiếp theo PM11. Khi lễ tân quyết định, Booking outbox `pp.booking.status-changed` → PMS Integration → `pms.reservation.outcome`; đối soát khi nhận muộn theo PQ-55. Cancel mang `cancelledBy`, `reason`; sau `checkOut` theo giờ branch, Booking trả `BOOKING_ENDED` (D18-9). `pp.booking.status-changed` mang thêm `cancelledBy`, `reason`. Mã lỗi từng cặp ở catalog §6.
+- **Listing/rating.** Kiểm gói và publish/withdraw room tĩnh (Forum D02 §1b). Giữ `listingVersion`, retry/reconcile theo SM-16. PMS có thể gửi rating summary cho phòng đã chia sẻ; CP trả rating/reviews cho PMS trực tiếp theo PQ-33. Chiều CP↔PMS thuần CP dùng PMS rationale và D18. Mock Squad 10 publish/consume đúng cặp `pms.*`, mô phỏng out-of-order, duplicate, timeout và outcome muộn; giữ dấu vết demo khi có partner thật. PMS Integration đăng phòng từ ba bản sao dựng từ `pp.account.provider-changed`, `pp.catalogue.branch-changed` và `pp.catalogue.listing-changed` ở group `pp-pms-main` (D18-7).
+
+Phần PMS ở §3 và §7 sửa ngày 2026-11-30 theo D18-7 → D18-9 (Tran Dinh Hai sửa, chờ Tran Nhat Minh review). Trường dữ liệu với Shared PMS theo [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d18-pms-shared-design/02-pms-contract-provider-portals-draft|contract PP của D18]], vẫn là đề xuất chờ Squad 10.
 
 ## 8. ACL và phân vùng tin cậy
 
@@ -290,11 +292,11 @@ Tên từ PMS rationale §4 và PQ-32. Request/response sử dụng hậu tố t
 | `pp-booking` | Account/branch/listing compact; bốn booking request `rs.*`; ba PMS request nội bộ | Inventory/status; bốn booking response và outcome `rs.*`; ba PMS response nội bộ |
 | `pp-rating` | Ba rating response `rs.*` | Ba rating request `rs.*`, rating summary nội bộ |
 | `pp-event` | Account compact; favorite `rs.*`; top providers response | Top providers request; regional event notification và favorite DLT `rs.*` theo PR #3 |
-| `pp-pms` | Listing compact, Booking status, ba PMS response nội bộ; listing responses, reservation requests, rating snapshot `pms.*` | Ba PMS request nội bộ; listing requests, reservation responses và outcome `pms.*` |
+| `pp-pms` | Account, branch và listing compact, Booking status, ba PMS response nội bộ; listing responses, reservation requests, rating snapshot `pms.*` | Ba PMS request nội bộ; listing requests, reservation responses và outcome `pms.*` |
 | `pp-admin` | DLT của PP theo group `pp-admin-dlt`, quarantine qua quyền vận hành | Replay qua endpoint/worker được uỷ quyền, không ghi trực tiếp vào compact stream |
 | CP / PMS | Chỉ đúng luồng `rs.*` / `pms.*` tương ứng | Chỉ đúng luồng partner, không được `pp.*` |
 
-Mỗi service đọc topic nguồn có quyền write DLT tương ứng trong catalog. PP dùng Kafka nội bộ và `rs.*`/luồng PMS được grant, không đọc `cp.*`. DLT của PMS chỉ sau khi contract xác nhận. Không trao đổi password, token, passport, card hoặc credential provider; dữ liệu payee riêng giới hạn cho Booking (catalog và PQ-52). PR #3 đang tính quota 5 MiB/s theo một principal PP, nhiều principal không tự chia chung một bucket. PQ-53 đề xuất giữ ngân sách tổng, phân bổ/đo theo D07. Nếu CP chọn một user PP, đổi cấu hình credential và grant hợp nhất cho PP, giữ topic, group, payload, partition và chức năng; ghi nhận blast radius lớn hơn.
+Mỗi service đọc topic nguồn có quyền write DLT tương ứng trong catalog. PP dùng Kafka nội bộ và `rs.*`/luồng PMS được grant, không đọc `cp.*`. DLT của PMS chỉ sau khi contract xác nhận. Không trao đổi password, token, passport, card hoặc credential provider; dữ liệu payee chỉ Booking được dùng; Search, Event và PMS Integration đọc cùng topic `provider-changed` nhưng không ghi trường này (catalog và PQ-52). PR #3 đang tính quota 5 MiB/s theo một principal PP, nhiều principal không tự chia chung một bucket. PQ-53 đề xuất giữ ngân sách tổng, phân bổ/đo theo D07. Nếu CP chọn một user PP, đổi cấu hình credential và grant hợp nhất cho PP, giữ topic, group, payload, partition và chức năng; ghi nhận blast radius lớn hơn.
 
 ## 9. Truy vết và bàn giao
 

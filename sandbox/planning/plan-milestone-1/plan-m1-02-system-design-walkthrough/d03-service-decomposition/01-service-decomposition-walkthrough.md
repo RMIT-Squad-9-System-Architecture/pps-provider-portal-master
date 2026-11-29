@@ -80,14 +80,14 @@ Mỗi dữ liệu có **một** service sở hữu authoritative; service khác 
 
 | Dữ liệu (entity ứng viên D01 §2.2) | Service sở hữu | Bản sao ở đâu | Cập nhật bản sao qua |
 |---|---|---|---|
-| `ProviderAccount`, `ActivationToken`, `SsoIdentity`, `LoginAttempt`, `RefreshToken`, `AccountDirectory`, `ProviderProfile` (gồm `providerCategory`, logo, `payee`) | Account | Search (tên, loại, logo), Booking (tên, `payee` cho Quote) | `pp.account.provider-changed` |
-| `Branch`, `RoomListing`, `RoomImage`, `RoomAmenity`, `ArchivedRoomListing`, `DiscountPackage`, `RoomDiscountPolicy` | Catalogue | Search (document FTS), Booking (giá, tổng số lượng, chính sách giảm giá), PMS Integration (phòng được chia sẻ) | `pp.catalogue.branch-changed`, `pp.catalogue.listing-changed` |
+| `ProviderAccount`, `ActivationToken`, `SsoIdentity`, `LoginAttempt`, `RefreshToken`, `AccountDirectory`, `ProviderProfile` (gồm `providerCategory`, logo, `payee`) | Account | Search (tên, loại, logo), Booking (tên, `payee` cho Quote), PMS Integration (hồ sơ công khai để đăng phòng, D18-7) | `pp.account.provider-changed` |
+| `Branch`, `RoomListing`, `RoomImage`, `RoomAmenity`, `ArchivedRoomListing`, `DiscountPackage`, `RoomDiscountPolicy` | Catalogue | Search (document FTS), Booking (giá, tổng số lượng, chính sách giảm giá), PMS Integration (branch và phòng được chia sẻ, D18-7) | `pp.catalogue.branch-changed`, `pp.catalogue.listing-changed` |
 | Số phòng đang giữ / đã xác nhận (tồn kho thực) | **Booking** | Search (số trống cho PP-SEARCH-S03), Catalogue (chặn archive phòng có booking active - PP-ROOM-S04) | `pp.booking.inventory-changed` |
 | `Reservation`, `ReservationGuest`, `AppliedDiscountSnapshot`, `WorkflowArchive`, `OutboxMessage` | Booking | - | - |
 | `EscrowTransaction`, `PaymentOperation` | Booking | - (trạng thái tiền đi kèm `rs.booking.outcome`) | - |
 | `PmsSubscriptionPayment` | PMS Integration | - | - |
 | File ảnh phòng (object trong bucket `pp-room-images`); `RoomImage` giữ object key, kích thước, thứ tự | Catalogue | Search (URL thumbnail trong document) | `pp.catalogue.listing-changed` |
-| File logo (bucket `pp-provider-logos`); `ProviderProfile.logoKey` | Account | Search, Event Notification (URL logo cho PP-EVENT-U01) | `pp.account.provider-changed` |
+| File logo (bucket `pp-provider-logos`); `ProviderProfile.logoKey` | Account | Search, Event Notification (URL logo cho PP-EVENT-U01), PMS Integration (URL logo khi đăng phòng) | `pp.account.provider-changed` |
 | `BookingDirectory` (`bookingId` → shard, không shard) | Booking | Booking Routing Cache (Redis) | Ghi **trước** transaction của shard, có bù trừ (D05 §5.3); sửa 2026-11-25 |
 | `RatingStatsRequest`, `RatingStatsResult`, rating summary | Rating (bản sao của CP - CP là authoritative) | Search (`RatingSummarySnapshot`) | `pp.rating.summary-updated` |
 | `EventNotificationSchedule` | Event Notification | - | - |
@@ -150,7 +150,7 @@ Câu trả lời chuẩn bị sẵn khi bị hỏi "vì sao Gateway dùng chung 
 
 ### R8 - PMS Integration là adapter riêng
 
-PMS Integration giữ vai trò adapter (T4), kiểm quyền lợi gói (PP-PMS-S02) theo nghiệp vụ, consume `listing-changed` để publish/gỡ phòng. Theo D06 Q2, adapter gọi Booking qua ba cặp `pp.pms.quote`, `pp.pms.booking-create`, `pp.pms.booking-cancel` với hậu tố `.request` và `.response`; Booking sở hữu tồn kho và hiệu ứng đặt/hủy. Timeout nội bộ đề xuất ≤ 2 s theo deadline còn lại (PQ-52). Topic ngoài `pms.*` do PP đề xuất (PQ-32, [[design-rationales/integration-design-rationales/02-pms-shared-design-rationale|Rationale PMS]]), chờ PMS contract hai squad.
+PMS Integration giữ vai trò adapter (T4), kiểm quyền lợi gói (PP-PMS-S02) theo nghiệp vụ, consume `provider-changed`, `branch-changed`, `listing-changed`, giữ ba bản sao rồi publish/gỡ phòng (D18-7). Theo D06 Q2, adapter gọi Booking qua ba cặp `pp.pms.quote`, `pp.pms.booking-create`, `pp.pms.booking-cancel` với hậu tố `.request` và `.response`; Booking sở hữu tồn kho và hiệu ứng đặt/hủy. Timeout nội bộ đề xuất ≤ 2 s theo deadline còn lại (PQ-52). Topic ngoài `pms.*` do PP đề xuất (PQ-32, [[design-rationales/integration-design-rationales/02-pms-shared-design-rationale|Rationale PMS]]), chờ PMS contract hai squad.
 
 ### R9 - G07: kho ảnh phòng và logo
 
@@ -235,8 +235,8 @@ Danh mục tóm tắt topic nội bộ theo [[sandbox/planning/plan-milestone-1/
 
 | Topic | Producer | Consumer | Key | Mục đích |
 |---|---|---|---|---|
-| `pp.account.provider-changed` | Account | Search, Booking, Event Notification | `providerId` | Snapshot provider, `compact` |
-| `pp.catalogue.branch-changed` | Catalogue | Search, Booking | `branchId` | Snapshot branch, `compact` |
+| `pp.account.provider-changed` | Account | Search, Booking, Event Notification, PMS Integration | `providerId` | Snapshot provider, `compact` |
+| `pp.catalogue.branch-changed` | Catalogue | Search, Booking, PMS Integration | `branchId` | Snapshot branch, `compact` |
 | `pp.catalogue.listing-changed` | Catalogue | Search, Booking, PMS Integration | `roomId` | Snapshot phòng, gồm trạng thái archive và cờ chia sẻ, `compact` |
 | `pp.booking.inventory-changed` | Booking | Search, Catalogue | `roomId` | Snapshot tồn kho theo đêm và `activeBookingCount` (đề xuất PQ-52), `compact` |
 | `pp.booking.status-changed` | Booking | PMS Integration | `bookingId` | Sự kiện nghiệp vụ về trạng thái booking PMS, `delete` |
@@ -245,6 +245,8 @@ Danh mục tóm tắt topic nội bộ theo [[sandbox/planning/plan-milestone-1/
 | `pp.pms.quote.request` / `.response` | PMS Integration / Booking | Booking / PMS Integration | `roomId` | Báo giá |
 | `pp.pms.booking-create.request` / `.response` | PMS Integration / Booking | Booking / PMS Integration | `pmsBookingId` | Tạo, trả `bookingId` và kết quả giữ phòng |
 | `pp.pms.booking-cancel.request` / `.response` | PMS Integration / Booking | Booking / PMS Integration | `pmsBookingId` | Hủy booking |
+
+PMS Integration nghe thêm provider và branch từ 2026-11-30 (D18-7; Tran Dinh Hai sửa, chờ Tran Nhat Minh review). Nhãn trên View 2 (`reads listings`) chưa cập nhật, sửa cùng PR hình C4 05.
 
 Đề xuất PQ-52 dùng group `pp-<service>-<shard>` cho projection ghi shard và một group chung mỗi service cho request/response. Group Booking có hai instance và định tuyến tới shard đích. CP chờ 10 s mỗi lần gửi, tổng danh nghĩa 54 s với backoff 2/4/8 s. Chặng PMS đề xuất 3 + 1 + 3 = 7 s trong ngân sách ngoài 10 s, chặng PP nội bộ tối đa 2 s mỗi lần và bị giới hạn bởi deadline còn lại. Top providers đề xuất 10 s mỗi lần.
 
@@ -263,7 +265,7 @@ Commit offset nguồn sau khi DLT được ack, rồi cảnh báo. Consumer proj
 | Luồng | Các bước (rút gọn) | ID |
 |---|---|---|
 | CP đặt phòng + escrow | CP authorize + capture vào tài khoản platform → `rs.booking.create.request` → Booking (1 trong 2 instance cùng consumer group) giữ phòng → `rs.booking.create.response` → lễ tân duyệt qua Gateway → Booking đổi trạng thái `CONFIRMED`, escrow **vẫn giữ** → ghi outbox → `rs.booking.outcome`; **đầu ngày check-in** (giờ branch) job của Booking gọi PayPal release (payout tới `payee`) → outbox `FUNDS_UPDATED` (đổi 2026-11-24 theo CP C4 / P2, [[design-rationales/architecture-design-rationales/03-data-model-per-service-rationale#R13 - Luật hủy booking dùng escrow\|R13]]); khách hủy trước check-in thì Booking refund khoản đang giữ | PP-BOOK-S01, S02, U01, PP-MONEY-U01, S01 |
-| Tạo phòng → search + PMS | Provider tạo phòng qua Gateway → Catalogue → `pp.catalogue.listing-changed` → Search cập nhật document (PostgreSQL rồi Elasticsearch, D05 §7.6); PMS Integration kiểm gói còn hạn rồi publish phòng chia sẻ lên PMS | PP-ROOM-S02, PP-SEARCH-S01, PP-PMS-S02, BE-U09 |
+| Tạo phòng → search + PMS | Provider tạo phòng qua Gateway → Catalogue → `pp.catalogue.listing-changed` → Search cập nhật document (PostgreSQL rồi Elasticsearch, D05 §7.6); PMS Integration kiểm gói còn hạn, ghép thông tin provider và branch từ bản sao (D18-7) rồi publish phòng chia sẻ lên PMS | PP-ROOM-S02, PP-SEARCH-S01, PP-PMS-S02, BE-U09 |
 | Thống kê rating | Provider mở trang rating → Gateway → Rating gửi `rs.rating.statistics.request` (giữ `correlationId`) → CP trả trên `.response` → Rating ghép và trả; timeout thì resend | PP-RATING-S01, M01, U01, U02 |
 | Thông báo sự kiện | CP publish `rs.event.favorite` → Event lưu lịch (ngay hoặc mốc 60 ngày) → đến hạn hỏi Search top 2 → publish `rs.event.notification` đúng một lần | PP-EVENT-S01, S02, U01, U02 |
 | Upload ảnh phòng | Provider chọn ảnh → Gateway → Catalogue kiểm định dạng, resize + nén → `PutObject` lên R2 → lưu `RoomImage` (object key) → `listing-changed` → Search cập nhật URL thumbnail; CP và FE hiển thị ảnh bằng URL công khai tải thẳng từ R2 (CP được cache, CP P1) | PP-ROOM-S05, PP-PROFILE-M01 (cùng luồng cho logo qua Account) |
