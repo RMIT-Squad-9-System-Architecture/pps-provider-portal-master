@@ -20,7 +20,7 @@ created: 2026-11-24
 | PQ-40 | Tên bảng thật của CP để thay bảng stub trong ERD của PP? | **Giữ tên stub hiện tại, đổi một lần** khi ghép data model cả squad | CP đã gửi tên bảng 2026-11-29 ([CP issue #6](https://github.com/8Knights-Squad-System-Architecture/cps-customer-portal-master/issues/6)) | ✅ Đã chốt 2026-11-29, xem [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/04-closed-history#1. Danh sách\|Đã chốt]] |
 | PQ-41 | Khách của CP đặt phòng Squad 10 qua PMS thì ai thu tiền? | **Đề xuất CP thu và hoàn tiền** | CP chốt trong kế hoạch PMS (T64, 26/11) | ✅ CP đồng ý 2026-11-25 (PMS plan 0.1 §7) · ⏳ chờ Squad 10 |
 | PQ-47 | CP đồng ý ba điểm của D05 chạm tới contract (một điểm chỉ báo)? | **Đề xuất**, xem §2 | PP gửi qua PR #3, CP trả lời | 📝 PP đề xuất · ⏳ chờ gửi |
-| PQ-53 | CP và PP xử lý attempt hết hạn, kết quả create chưa xác định và quota giữa nhiều SASL principal thế nào? | **Đề xuất** tiếp tục dùng contract ghim cho mặt ngoài trong lúc chờ duyệt. Xem §2 | PP đưa vào bản nháp PR #3, CP xác nhận semantics. Phần quota D07 CP đồng ý 2026-11-28 (K75) | ❓ Mở |
+| PQ-53 | CP và PP xử lý attempt hết hạn, kết quả create chưa xác định và quota giữa nhiều SASL principal thế nào? | **Đề xuất** tiếp tục dùng contract ghim cho mặt ngoài trong lúc chờ duyệt. Xem §2 | PP đưa vào bản nháp PR #3, CP xác nhận semantics. Phần quota D07 CP đồng ý 2026-11-28 (K75). D14 S1 và S3 truy deadline, trạng thái chưa xác định và resend | ❓ Mở |
 | PQ-57 | Thêm mã `503` cho PP-API-01? | **Đề xuất** `LOCATIONS_UNAVAILABLE`, `retryable = true` | PP gửi qua PR #3, CP trả lời | ✅ CP đồng ý 2026-11-28 (K74), xem Đã chốt |
 
 PQ-41 (ai thu tiền khi khách CP đặt phòng Squad 10) đã đóng theo PMS plan 0.1 §7 của CP (2026-11-25). PQ-57 (mã `503` cho PP-API-01) đã đóng 2026-11-28: CP chọn `LOCATIONS_UNAVAILABLE` (K74). PQ-11 (CP chọn SSO provider nào) đã đóng: hai portal dùng OAuth client riêng nên CP chọn gì cũng không ảnh hưởng PP ([[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/04-closed-history|Đã chốt]]).
@@ -63,7 +63,7 @@ Comment soạn sẵn: [[sandbox/handoffs/handoffs-milestone-1/ho-m1-01-api-contr
 | Đề xuất của PP | Áp cùng luật: **CP thu tiền và hoàn tiền** cho khách của mình, phía Squad 10 không giữ escrow ([[design-rationales/integration-design-rationales/02-pms-shared-design-rationale\|Rationale PM13]]) |
 | Vì sao | Một luật cho cả hai chiều; khách trả qua cổng quen thuộc; ít tích hợp nhất |
 | Đã loại | Squad 10 thu tiền (khách phải trả qua cổng của squad khác); chia đôi (phải đối soát giữa hai squad) |
-| Ai chốt | CP, trong T64. Tin soạn sẵn: [[sandbox/handoffs/handoffs-milestone-1/ho-m1-01-api-contract-pp-side/02-outgoing-messages-2026-11-25\|Outgoing Messages §3]] (chưa gửi). Ảnh hưởng: PMS contract (S1-16) |
+| Ai chốt | CP, trong T64. Tin soạn sẵn: [[sandbox/handoffs/handoffs-milestone-1/ho-m1-01-api-contract-pp-side/02-outgoing-messages-2026-11-25\|Outgoing Messages §3]] (chưa gửi). Ảnh hưởng: PMS contract (S1-16); D11 chỉ ghi nhận, không xử lý chiều này (walkthrough §4) |
 | Kết quả | ✅ CP đồng ý 2026-11-25 (PMS plan 0.1, `pms-master` PR #3 §7): khách trả tiền trên portal của squad mình; chủ phòng từ chối hoặc hủy thì Order Service của CP hoàn tiền. Đây là ngoại lệ so với contract Squad 9 (PP giữ escrow), CP thêm vào contract. Đã chuyển sang Đã chốt |
 
 ### PQ-47 - Ba điểm của D05 chạm tới contract

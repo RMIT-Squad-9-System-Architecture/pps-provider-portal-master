@@ -238,7 +238,9 @@ Dùng quy tắc [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-wal
 
 ### 6.5. DB nguồn restore cũ hoặc mất Kafka
 
-- D15 điều phối dưới quyền operator được PP duyệt. Cô lập phạm vi (đóng ghi/relay, fence producer cũ và dừng group), xác nhận snapshot authoritative nhất, WAL/backup còn lại, directory và hiệu ứng bên ngoài.
+> **Phạm vi M2 (D15 V11, PQ-63, 2026-11-28):** khi mất Máy 6, M2 không dựng lại Máy 6 và không chạy các bước dưới; Provider Portal dừng, dữ liệu còn ở bucket R2 ngoài GCP. Các bước giữ làm mô tả thiết kế cho DB nguồn restore cũ hoặc mất Kafka, vẫn là đề xuất PQ-52.
+
+- Người vận hành được PP duyệt điều phối. Cô lập phạm vi (đóng ghi/relay, fence producer cũ và dừng group), xác nhận snapshot authoritative nhất, WAL/backup còn lại, directory và hiệu ứng bên ngoài.
 - Chọn generation mới từ registry vận hành nằm ngoài DB đã restore hoặc topic/group mới có ACL riêng, cùng broker nếu còn. Ops chọn registry ngoài vùng restore để chỉ có một generation đang phục vụ; client dùng mapping cấu hình topic/group của generation đó, gồm grant mới.
 - Dựng staging trống và phát full snapshot từ nguồn đến watermark đã chụp khi dừng ghi, đối chiếu tập key, checksum/version, tombstone dạng state và dữ liệu mồ côi trước khi đổi route/offset.
 - Mốc đọc vừa đổi phải giữ offset ngay sau watermark đã áp dụng hoặc idempotently bắt kịp phần đuôi trước khi mở đọc. Khi kiểm qua, cắt chuyển các service cùng generation rồi mới mở ghi.

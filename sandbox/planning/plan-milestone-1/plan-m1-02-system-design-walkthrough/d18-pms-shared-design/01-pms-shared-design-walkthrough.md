@@ -43,7 +43,8 @@ created: 2026-11-28
 | Điều kiện của Team 18 (PMS plan 0.1 §5, §7) | User Kafka của PMS chỉ có ACL trên `pms.*` và chỉ nhận từ Máy 5; module dự phòng trong mock; CP hoàn tiền booking đối tác | ✅ Team 17 đồng ý (2026-11-28) |
 | PQ-55 | Booking qua PMS khi chưa biết kết quả | ✅ CP đồng ý 2026-11-28, Tran Dinh Hai chấp nhận 4 điều kiện · ⏳ Squad 10 |
 | D18-1 → D18-4 | Hủy khi create đang chạy, rating theo provider, gia hạn trước, `PARTNER_COLLECTED` | ✅ Tran Dinh Hai 2026-11-28 |
-| D06 §7, D11 (PR #92), ERD 05, SM-14 → SM-17 | Phía trong PP: PMS Integration Service, bảng, state machine | D06 trên `main`; D11 chờ merge; ERD và SM của D04 |
+| D18-5, D18-6 | Outcome khi hủy nhận `BOOKING_NOT_FOUND`, cảnh báo từ log cho khóa treo | ✅ Tran Dinh Hai 2026-11-29 (review của Bách ở PR #100) · ⏳ CP xác nhận D18-5 |
+| D06 §7, D11, D14 (PR #92), ERD 05, SM-14 → SM-17 | Phía trong PP: PMS Integration Service, bảng, state machine | D06 trên `main`; D11, D14 vào `main` 2026-11-29 (PR #92); ERD và SM của D04 |
 
 ## 2. PMS gồm gì, ai làm, chạy ở đâu
 
@@ -121,8 +122,8 @@ Trường hợp hiếm: PP chủ phòng đã tạo booking ngay sát hạn, như
 |---|---|
 | 1 | Sau 7 s chưa có kết quả, PMS trả CP `OUTCOME_UNKNOWN` (envelope `OK`, không phải lỗi) kèm `orderId` và PMS booking reference; CP ngừng gửi lại |
 | 2 | PMS chỉ chuyển cho chủ phòng lần gửi còn hạn (`deadlineAt` riêng cho từng lần). Lần thứ 4 đã hết hạn mà chưa chuyển lần nào thì PMS biết chắc không có booking và báo `FAILED` |
-| 3 | Booking Relay hỏi lại chủ phòng bằng cùng `pmsBookingId` mỗi phút trong 30 phút, sau đó khoảng 10 phút một lần cho tới khi có trả lời, cho cả create và cancel |
-| 4 | Có booking → outcome `CREATED`; `BOOKING_NOT_FOUND` sau `deadlineAt` → `FAILED` |
+| 3 | Booking Relay hỏi lại chủ phòng bằng cùng `pmsBookingId` mỗi phút trong 30 phút, sau đó khoảng 10 phút một lần cho tới khi có trả lời, cho cả create và cancel. Mỗi lần hỏi lại ghi log khóa, số lần, thời gian đã chờ; Cloud Logging cảnh báo khi một khóa đã chờ quá 30 phút (D18-6) |
+| 4 | Create: có booking → outcome `CREATED`; `BOOKING_NOT_FOUND` sau `deadlineAt` → `FAILED`. Cancel: hủy được → `CANCELLED`; `BOOKING_NOT_FOUND` (chưa có booking, khóa đã ghi là đã hủy) → `CANCELLED`, `bookingId` `null` (D18-5) |
 | 5 | Khách tự quyết chờ hay hủy; sau 30 phút CP hiện "Chủ phòng chưa phản hồi. Bạn có thể tiếp tục chờ hoặc hủy để được hoàn tiền". CP chỉ hoàn tiền khi nhận `CANCELLED` hoặc `FAILED` |
 
 Booking Relay do Team 17 làm, nên vòng đối soát này là việc của PP Squad 9. Quy tắc áp cho **cả hai chiều**: khi khách Squad 9 đặt phòng Squad 10 thì PP Squad 10 là chủ phòng và phải xử lý `deadlineAt`, `BOOKING_NOT_FOUND`, hủy theo khóa.
@@ -192,7 +193,7 @@ Giảng viên (23/11): squad đối tác trễ thì dựng **mock application** 
 |---|---|---|
 | D04 (Bách) | `partner_rating_snapshot` theo provider (✅ đã vẽ ở ERD v0.2.1, PR #102); SM-14 gia hạn trước; SM-17 thêm T6b, T8 và điều kiện T1 | HO-M1-12 §5 |
 | D06 §7 (Minh) | Không đổi: key rating đã là `providerId`; giao thức đối soát của PQ-55 khớp §4.7 | - |
-| D11, D14 (Minh, PR #92) | D11 §6 bỏ điểm mở về khóa rating; §7 bỏ qua provider đã trả gói nối tiếp; PQ-63 (sắp là PQ-65) chốt theo D18-2 | HO-M1-12 §5 |
+| D11, D14 (Minh, PR #92) | ✅ D11 §5, §6 và D14 S5 theo PQ-55, D18-1, D18-2; PQ-65 đóng (PR #92, 2026-11-29). Còn D11 §7 bỏ qua provider đã trả gói nối tiếp, làm sau SM-14 | HO-M1-12 §5 |
 | D15 (Hải) | Không đổi: Máy 5 chạy PMS, Ops Agent do chủ tài khoản C cài (CP K79) | - |
 | PMS contract (S1-16) | Phần Provider Portals từ [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d18-pms-shared-design/02-pms-contract-provider-portals-draft\|bản nháp]]; Team 18 viết phần Booking (T66) | HO-M1-12 §4 |
 

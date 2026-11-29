@@ -30,6 +30,8 @@ created: 2026-11-28
 | D18-2 | Rating đối tác theo `providerId` | Tran Dinh Hai 2026-11-28 |
 | D18-3 | Gia hạn trước trong 30 ngày cuối bằng gói nối tiếp | Tran Dinh Hai 2026-11-28 |
 | D18-4 | `PARTNER_COLLECTED` viết vào contract theo PQ-13, PQ-43 | Đã chốt từ trước |
+| D18-5 | Hủy khi chưa biết kết quả nhận `BOOKING_NOT_FOUND` → outcome `CANCELLED` cho CP (`bookingId` `null`); chờ CP xác nhận | Tran Dinh Hai 2026-11-29, theo câu hỏi của Bách |
+| D18-6 | Vòng đối soát ghi log mỗi lần hỏi lại; cảnh báo từ log khi một khóa chờ quá 30 phút | Tran Dinh Hai 2026-11-29, theo đề nghị của Bách |
 
 ## 3. Còn chờ
 
@@ -37,7 +39,9 @@ created: 2026-11-28
 |---|---|---|
 | Xác nhận PM1 → PM13, PQ-55, bản nháp contract | Squad 10 | Cuộc họp hai squad (PMS plan 0.1 §10) |
 | Team nào của Squad 10 làm Listing Publication, Rating Sharing; mở mạng cho Máy 5; ai tạo topic trên mỗi broker | Squad 10, Squad 9 | PMS plan 0.1 §10 |
-| Duyệt 8 điểm đầu bản nháp contract (`squadCode`, `source`, tên lỗi, 30 ngày, …) | Bách, khi review PR D18 | Tên lỗi đã chốt `BOOKING_NOT_FOUND` (2026-11-29) |
+| Duyệt 8 điểm đầu bản nháp contract (`squadCode`, `source`, tên lỗi, 30 ngày, …) | Bách, khi review PR D18 | Bách review lần 1 ngày 2026-11-29 (PR #100): đã sắp lại bảng, sửa tóm tắt, bỏ danh sách trùng (chỉ giữ ở §5), viết rõ T1, thêm D18-5, D18-6 |
+| Xác nhận outcome `CANCELLED` khi hủy nhận `BOOKING_NOT_FOUND` (D18-5) | CP (Team 18) | Thuộc phần Booking của PMS contract |
+| Tạo alert policy từ log cho khóa treo (D18-6) trên project C | Chủ tài khoản C, CP đồng ý | Máy 5 thuộc tài khoản C (CP K79, HO-M1-11 §4); chủ tài khoản C còn chờ PQ-105 |
 | Review Team 17 cho PMS plan 0.1 | ✅ Đã gửi Lam 2026-11-28 | |
 | Cách đọc PP-PMS-S02 ở PM11 | Giảng viên | Nên hỏi |
 
@@ -59,11 +63,26 @@ D18 không sửa tài liệu của Minh, Bách. Các chỗ dưới đây đang l
 | ERD 05 và ERD tổng, Excalidraw (Bách) | ✅ Đã vẽ lại m7 từ stub `provider_account` ở ERD v0.2.1 (PR #102, 2026-11-29); không làm bản v03 riêng | D18-2 |
 | Field guide 05 §3.1, m1 (Bách) | Không đổi bảng; ghi một provider có tối đa một gói nối tiếp chưa tới ngày hiệu lực | D18-3 |
 | SM-14 (Bách) | T1 cho mua gói khi gói hiện tại còn 30 ngày hoặc ít hơn và chưa có gói nối tiếp; T2 gói nối tiếp `valid_from` = `valid_to` cũ + 1 ngày; định nghĩa "đang hiệu lực" = `ACTIVE` và hôm nay trong `valid_from` → `valid_to`; T4 không gỡ phòng khi có gói nối tiếp đã trả tiền | D18-3 |
-| SM-17 (Bách) | T6b: `RECEIVED` + cancel → giữ, trả `BOOKING_IN_PROGRESS`. T8: `[*]` + cancel → `CANCELLED` (`booking_id` `NULL`), ghi khóa đã hủy. T1: không tạo khi khóa đã hủy hoặc đã qua `deadlineAt` | D18-1, PQ-55 |
-| D11 §6, đặc tả C4 05 dòng 87, Rationale 12 dòng 77 (Minh, PR #92) | Bỏ ghi chú "khóa rating đang lệch"; §6 bước 2 giữ bản mới nhất theo provider và squad đối tác. Sơ đồ C4 05 không cần đổi | D18-2 |
-| D11 §7 "Hết hạn gói" (Minh, PR #92) | PMS Scheduler chỉ gỡ phòng khi provider không có gói nối tiếp đã trả tiền; khi gói nối tiếp được thanh toán, Publication Service gửi lại listing với `subscriptionValidTo` mới | D18-3 |
-| D11 §5 "Commit muộn" (Minh, PR #92) | Đoạn "chờ CP và Squad 10 thống nhất ở D18" đổi thành trỏ tới kết quả PQ-55 | PQ-55 |
-| Sổ PQ trong PR #92 (Minh) | PQ-63 (Minh đề xuất đổi thành PQ-65) chuyển sang Đã chốt theo D18-2 | D18-2 |
+| SM-17 (Bách) | T6b, T8 và guard mới của T1, chi tiết ở §5.1 | D18-1, PQ-55 |
+| D11 §6, đặc tả C4 05 dòng 87, Rationale 12 dòng 77 (Minh, PR #92) | ✅ Đã làm ở PR #92 (vào `main` 2026-11-29). Bỏ ghi chú "khóa rating đang lệch"; §6 bước 2 giữ bản mới nhất theo provider và squad đối tác. Sơ đồ C4 05 không cần đổi | D18-2 |
+| D11 §7 "Hết hạn gói" (Minh, PR #92) | ⏳ Chưa làm ở PR #92; làm sau khi SM-14 sửa theo D18-3. PMS Scheduler chỉ gỡ phòng khi provider không có gói nối tiếp đã trả tiền; khi gói nối tiếp được thanh toán, Publication Service gửi lại listing với `subscriptionValidTo` mới | D18-3 |
+| D11 §5 "Commit muộn" (Minh, PR #92) | ✅ Đã làm ở PR #92 (vào `main` 2026-11-29). Đoạn "chờ CP và Squad 10 thống nhất ở D18" đổi thành trỏ tới kết quả PQ-55 | PQ-55 |
+| [[design-rationales/architecture-design-rationales/09-gcp-observability-rationale\|Rationale 09]] (Minh) | Thêm nguồn cảnh báo từ log thứ ba bên cạnh DLT và outbox: dòng log hỏi lại của Booking Relay có thời gian chờ quá 30 phút | D18-6 |
+| Sổ PQ trong PR #92 (Minh) | ✅ Đã làm ở PR #92 (vào `main` 2026-11-29). PQ-65 (trước là PQ-63) chuyển sang Đã chốt theo D18-2 | D18-2 |
+
+### 5.1. SM-17: đề nghị chi tiết
+
+Đề nghị owner D04 thêm vào [[sandbox/handoffs/handoffs-milestone-1/ho-m1-03-d04-data-model-erd-conventions/04-state-machines#SM-17 PMS forwarded booking|SM-17]]. T1b hiện có giữ nguyên: phòng chưa `PUBLISHED` hoặc gói hết hạn thì `REJECTED` và trả lỗi.
+
+| # | Từ | Sự kiện | Guard | Đến | Hành động | Nguồn |
+|---|---|---|---|---|---|---|
+| T1 (thêm guard) | `[*]` | Create request từ PMS | Chưa có dòng cho `pms_booking_id`, chưa qua `deadlineAt` (dung sai lệch đồng hồ 2 s), cùng các guard T1 hiện có | `RECEIVED` | Như T1 hiện có | PQ-55 |
+| T1c | `[*]` | Create request từ PMS | Chưa có dòng cho `pms_booking_id` và đã qua `deadlineAt` | Không tạo dòng | Không tạo booking; trả `BOOKING_NOT_FOUND` (`retryable` false) | PQ-55 |
+| T1d | Trạng thái hiện có của dòng | Create request từ PMS với khóa đã có dòng (gửi lại) | Dòng đã có cho `pms_booking_id` | Giữ trạng thái | Không tạo booking thứ hai. Dòng `CANCELLED` từ T8 (`booking_id` `NULL`): trả `BOOKING_NOT_FOUND`. Dòng còn `RECEIVED`: xử lý như T7. Trạng thái khác: trả kết quả đã lưu | PQ-55 |
+| T6b | `RECEIVED` | Cancel request từ PMS | Create của cùng `pms_booking_id` chưa có kết quả | Giữ `RECEIVED` | Trả `BOOKING_IN_PROGRESS`, `retryable` true | D18-1 |
+| T8 | `[*]` | Cancel request từ PMS | Chưa có dòng nào cho `pms_booking_id` | `CANCELLED` (`booking_id` để `NULL`) | Ghi lại khóa đã hủy, trả `BOOKING_NOT_FOUND` | PQ-55 |
+
+T8 cần ERD lưu được dòng không có dữ liệu booking (các cột như `publication_id`, `check_in`, `total_amount` đang không cho `NULL`); cách làm chờ Bách chọn.
 
 ## 6. Design nào dùng gì
 

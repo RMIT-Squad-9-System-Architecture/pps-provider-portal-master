@@ -117,7 +117,7 @@ Thứ tự bật trong Máy 6: PostgreSQL → Redis, Elasticsearch. Service ở 
 
 **CA nội bộ** (V5): một CA cho squad PP, khóa CA không nằm trên VM nào. Mỗi máy một chứng chỉ ghi IP nội bộ của máy. CP và PMS chỉ cần tin CA này khi nối Kafka Máy 4; Kafka dùng chung với CP nên cách cấp chứng chỉ cho broker cần CP đồng ý. CP đồng ý ngày 2026-11-28 (K78): dùng CA của PP, CP để CA trong truststore riêng chỉ cho Kafka và Eureka; PP gửi file PEM của CA khi tạo xong và báo trước khi đổi CA hoặc chứng chỉ broker.
 
-Firewall theo ma trận N1 → N12 của [[sandbox/planning/plan-milestone-2/plan-m2-01-deployment-research/05-network-and-security#2. Ma trận luồng (góc nhìn PP)|PLAN-M2-01 §2]], D15 đề xuất đổi port Kafka từ 9092 sang **9093** vì dùng `SASL_SSL` (PP đề xuất, chờ CP ở PQ-110; ma trận trong PLAN-M2-01 do Minh cập nhật, xem HO-M1-11 §7). Trình duyệt gọi thẳng `api-pp.<domain>` (PQ-118 (a), theo D07 E2).
+Firewall theo ma trận N1 → N12 của [[sandbox/planning/plan-milestone-2/plan-m2-01-deployment-research/05-network-and-security#2. Ma trận luồng (góc nhìn PP)|PLAN-M2-01 §2]], D15 đề xuất đổi port Kafka từ 9092 sang **9093** vì dùng `SASL_SSL` (CP đồng ý 2026-11-28, K78; ma trận trong PLAN-M2-01 đã cập nhật 2026-11-29). Trình duyệt gọi thẳng `api-pp.<domain>` (PQ-118 (a), theo D07 E2).
 
 ## 5. Backup và khôi phục
 
@@ -147,6 +147,7 @@ Firewall theo ma trận N1 → N12 của [[sandbox/planning/plan-milestone-2/pla
 | Lưu và xem | Cloud Monitoring (số đo, dashboard, cảnh báo) và Cloud Logging (tra log theo `X-Request-Id`, `correlationId`), dịch vụ quản lý của GCP nên không chiếm VM nào. Số đo ứng dụng và log có thể tính phí theo mức dùng, kiểm ở GĐ1 |
 | Cảnh báo máy | CPU (có sẵn, không cần agent), RAM, đĩa Máy 6 (qua Ops Agent) cảnh báo bằng Cloud Monitoring theo ngưỡng D05 §9.5 |
 | Cảnh báo backup | Bản backup mới nhất cũ hơn 26 giờ (V1) |
+| Cảnh báo đối soát PMS | Cảnh báo từ log trên project C: Booking Relay ở Máy 5 có khóa chờ kết quả quá 30 phút (D18-6). Chủ tài khoản C tạo policy (CP K79) |
 | SLO (D02 §5.4) | 99% search trả trong 2 s; outcome booking tới CP trong 30 s; không mất `rs.booking.outcome` (tuổi outbox) |
 | Dữ liệu ra ngoài | Log không chứa mật khẩu, token, email, số điện thoại; khóa log bằng `X-Request-Id`, `correlationId` |
 

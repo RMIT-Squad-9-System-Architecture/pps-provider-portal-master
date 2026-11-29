@@ -9,7 +9,7 @@ created: 2026-11-28
 # 📝 D18 - PMS contract, phần Provider Portals (bản nháp của Team 17)
 
 > [!abstract] Tóm tắt
-> Bản nháp phần **Provider Portals** của PMS contract hai squad (S1-16), do Team 17 (PP Squad 9) viết theo PMS plan 0.1 của CP (`pms-master` PR #3) và PMS Shared Design Rationale PM1 → PM13. Nội dung contract viết bằng tiếng Anh để đưa nguyên vào PMS contract sau khi Bách review trong PR D18. Mọi điểm là **đề xuất của Squad 9**, thành "Agreed" khi Squad 10 xác nhận (AGENTS của `pms-master` §3). Bốn điểm còn chờ quyết định D18 (D18-1 → D18-4) được đánh dấu ngay tại chỗ. Câu trả lời PQ-55 của CP (2026-11-28, Hải chấp nhận 4 điều kiện) đã đưa vào §2 và §5.
+> Bản nháp phần **Provider Portals** của PMS contract hai squad (S1-16), do Team 17 (PP Squad 9) viết theo PMS plan 0.1 của CP (`pms-master` PR #3) và PMS Shared Design Rationale PM1 → PM13. Nội dung contract viết bằng tiếng Anh để đưa nguyên vào PMS contract sau khi Bách review trong PR D18. Mọi điểm là **đề xuất của Squad 9**, thành "Agreed" khi Squad 10 xác nhận (AGENTS của `pms-master` §3). D18-1 → D18-4 đã chốt ngày 2026-11-28, xem bảng "Quyết định D18 đã chốt". Câu trả lời PQ-55 của CP (2026-11-28, Hải chấp nhận 4 điều kiện) đã đưa vào §2 và §5.
 
 **Điều hướng:** ⬆ [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d18-pms-shared-design/00-index|D18 Index]] · [[design-rationales/integration-design-rationales/02-pms-shared-design-rationale|PMS Shared Design Rationale]]
 
@@ -19,11 +19,12 @@ created: 2026-11-28
 |---|---|---|---|
 | 1 | Giá trị `squadCode` | `SQUAD-9`, `SQUAD-10` | Plan 0.1 chỉ nói "thêm `squadCode`", chưa có giá trị |
 | 2 | `source` của envelope thêm `PMS` | `PP`, `CP`, `PMS` | Contract Squad 9 chỉ có `CP`, `PP` |
-| 3 | Tên lỗi mới | `SUBSCRIPTION_INACTIVE`, `LISTING_NOT_PUBLISHED`, `STALE_LISTING_VERSION`, `BOOKING_NOT_FOUND` | Theo mẫu `<ĐỐI TƯỢNG>_NOT_FOUND` của contract Squad 9. ✅ `BOOKING_NOT_FOUND` chốt 2026-11-29 (dùng lại mã có sẵn, ở PMS tra theo `pmsBookingId`), thay cho `BOOKING_NOT_FOUND` trong PQ-55 |
+| 3 | Tên lỗi mới | `SUBSCRIPTION_INACTIVE`, `LISTING_NOT_PUBLISHED`, `STALE_LISTING_VERSION`, `BOOKING_NOT_FOUND` | Theo mẫu `<ĐỐI TƯỢNG>_NOT_FOUND` của contract Squad 9. ✅ `BOOKING_NOT_FOUND` chốt 2026-11-29 (dùng lại mã có sẵn, ở PMS tra theo `pmsBookingId`), thay cho `NOT_FOUND` của PMS plan |
 | 4 | Quote qua PMS không có giảm giá Premium | `discount` luôn `null` | Theo PM6: PMS không mang giảm giá Premium |
 | 5 | D18-1 → D18-4 | ✅ D18-1 (§5.1, §5.3), D18-2 (§3, §6), D18-3 (§4.1, §7) chốt 2026-11-28. D18-4 (§5.2) viết theo PQ-13, PQ-43 đã chốt từ trước | Không còn điểm để trống |
-| 8 | Gia hạn được mở từ 30 ngày trước hạn | 30 ngày | Con số đề xuất trong D18-3, đổi được |
+| 6 | PQ-55 | ✅ Đã đưa câu trả lời của CP vào §2, §5.2, §5.3, §5.5 | CP đồng ý 2026-11-28, Hải chấp nhận 4 điều kiện; chờ Squad 10 |
 | 7 | Mã lỗi `BOOKING_IN_PROGRESS` | `retryable` true, dùng khi lệnh hủy tới lúc create của cùng khóa đang chạy | Theo D18-1 |
+| 8 | Gia hạn được mở từ 30 ngày trước hạn | 30 ngày | Con số đề xuất trong D18-3, đổi được |
 
 ## Quyết định D18 đã chốt
 
@@ -33,33 +34,12 @@ created: 2026-11-28
 | D18-2 | Rating của khách squad đối tác gửi về PP (`pms.rating.snapshot`) tính theo provider hay theo phòng | **Theo provider**: key `providerId`, mỗi provider một bản tóm tắt cho mỗi squad đối tác | SRS và contract Squad 9 định nghĩa review là của cả provider, "Room" chỉ là một tiêu chí chấm điểm, nên không có rating của một phòng. Khớp D06 §7 (key `providerId`) và PMS plan 0.1 của CP ("rating summaries of shared providers"); mỗi provider một message. Đã loại: theo phòng (phải chép cùng một số cho mọi phòng, hoặc Squad 10 tự tính theo phòng, trái SRS); cả hai (phức tạp nhất). Đây cũng là câu trả lời cho câu Minh mở ở PR #92 (PQ-63, Minh đề xuất đổi thành PQ-65) | Tran Dinh Hai 2026-11-28 |
 | D18-3 | Gia hạn gói PMS thế nào để phòng không bị gỡ khỏi PMS lúc gói cũ hết hạn | **Mua trước gói nối tiếp**: trong 30 ngày cuối được mua gói năm sau; gói mới bắt đầu ngày sau khi gói cũ hết; thanh toán xong PP gửi lại listing với `subscriptionValidTo` mới | Không có khoảng hở, khách đối tác vẫn thấy phòng. Không đổi ERD vì bảng đã cho một provider nhiều gói; đúng quy ước Q4 và ghi chú "gia hạn = gói mới" của D04. Đã loại: kéo dài chính gói đang có (trái ghi chú của D04, lịch sử từng năm chỉ còn trong bảng payment); giữ như cũ (phòng bị gỡ rồi đăng lại, booking mới bị chặn trong khoảng hở) | Tran Dinh Hai 2026-11-28 |
 | D18-4 | `PARTNER_COLLECTED` trong PMS contract nghĩa là gì | Squad gửi booking đã thu tiền; PP chủ phòng giữ phòng, ghi booking, không đụng tới tiền (không escrow, không PayPal, không hoàn tiền), giữ `total` để lễ tân xem; luật hủy theo squad thu tiền; hai squad tự thanh toán với nhau ngoài sandbox | Không phải quyết định mới: chép từ PQ-13 (2026-11-24), PQ-43 (2026-11-25, Rationale 03 R15) và PMS plan 0.1 §7 sang contract | Đã chốt ở PQ-13, PQ-43 |
+| D18-5 | Lệnh hủy khi chưa biết kết quả nhận `BOOKING_NOT_FOUND` thì PMS báo CP outcome nào | **`CANCELLED`** (`cancelledBy` `CUSTOMER`, `bookingId` `null`) | Đúng việc khách đã làm; CP đã coi hủy là trường hợp được hoàn tiền (K84), không phải sửa định nghĩa `FAILED` của PMS plan. Đã loại: `FAILED` (CP phải sửa định nghĩa, khách tự hủy lại thấy "thất bại"). CP còn phải xác nhận | Tran Dinh Hai 2026-11-29 (Bách hỏi ở PR #100) |
+| D18-6 | Vòng đối soát không tự dừng, làm sao biết khóa treo | **Cảnh báo từ log**: mỗi lần hỏi lại ghi một dòng log có khóa, số lần hỏi, thời gian đã chờ (không có dữ liệu khách); Cloud Logging phát cảnh báo khi có dòng log với thời gian chờ quá 30 phút | Dùng lại cách cảnh báo từ log của Rationale 09 (đang dùng cho DLT), không thêm metric hay code export; 30 phút trùng mốc CP hiện "chờ hoặc hủy". Đã loại: chỉ ghi log (khóa treo âm thầm, điều Bách lo); metric và cảnh báo 30 phút (thêm metric và code export ở M2); cảnh báo từ 10 phút (trong 30 phút đầu hỏi lại mỗi phút là bình thường nên dễ báo nhầm). Cần chủ tài khoản C tạo alert policy trên project C (Máy 5, CP K79) | Tran Dinh Hai 2026-11-29 (Bách đề nghị ở PR #100) |
 
-## Đề nghị cập nhật tài liệu của người khác (D18-2)
+## Đề nghị cập nhật tài liệu của người khác
 
-D18 không sửa tài liệu của Minh, Bách. Các chỗ dưới đây cần owner cập nhật khi làm lần tới:
-
-| Tài liệu (owner) | Đề nghị |
-|---|---|
-| Field guide 05 §3.5 `partner_rating_snapshot` (Bách) | ✅ Đã làm ở PR #102 (ERD v0.2.1, 2026-11-29). Bỏ `FK publication_id`, thêm `RF provider_id` tới `provider_account`; một dòng cho mỗi `provider_id` và `partner_squad_code`, giữ bản có `as_of` mới nhất |
-| Field guide 05 §2 (Mermaid), §4 quan hệ m7 (Bách) | ✅ Đã làm ở PR #102 (ERD v0.2.1, 2026-11-29). m7 đổi thành `provider_account` (stub) → `partner_rating_snapshot`, 1 : 0..N, nét đứt (`RF`), cột `provider_id` |
-| ERD 05 và ERD tổng, Excalidraw (Bách) | ✅ Đã vẽ lại đường m7 ở ERD v0.2.1 (PR #102, 2026-11-29); không làm bản v03 riêng |
-| D11 walkthrough §6, đặc tả C4 05 dòng 87, Rationale 12 dòng 77 (Minh, PR #92) | Bỏ ghi chú "khóa đang lệch"; bước 2 của §6 ghi "giữ bản mới nhất theo provider và squad đối tác". Sơ đồ C4 05 không cần đổi |
-| Sổ PQ trong PR #92 (Minh) | PQ-63 (Minh đề xuất đổi thành PQ-65) chuyển sang Đã chốt theo D18-2 |
-| D06 §7 (Minh) | Không cần sửa: key đã là `providerId` |
-| SM-14 (HO-M1-03, owner D04) theo D18-3 | T1: điều kiện "không có gói `ACTIVE` khác" đổi thành "không có gói `ACTIVE` khác, trừ khi gói đó còn 30 ngày hoặc ít hơn và chưa có gói nối tiếp". T2: gói nối tiếp nhận `valid_from` = `valid_to` cũ + 1 ngày, `valid_to` = +1 năm. Thêm định nghĩa: gói **đang hiệu lực** khi `ACTIVE` và hôm nay nằm trong `valid_from` → `valid_to`. T4: khi gói cũ hết hạn mà có gói nối tiếp đã trả tiền thì không kích hoạt SM-16 T4 (không gỡ phòng) |
-| Field guide 05 §3.1, quan hệ m1 (Bách) | Không đổi bảng. Ghi thêm: một provider có tối đa một gói nối tiếp chưa tới ngày hiệu lực |
-| D11 §7 "Hết hạn gói" (Minh, PR #92) | PMS Scheduler chỉ gỡ phòng khi provider không có gói nối tiếp đã trả tiền; khi gói nối tiếp được thanh toán, Publication Service gửi lại listing với `subscriptionValidTo` mới |
-
-## Đề nghị cập nhật SM-17 (HO-M1-03, owner D04)
-
-D18 không sửa state machine của D04. Đề nghị owner D04 thêm vào [[sandbox/handoffs/handoffs-milestone-1/ho-m1-03-d04-data-model-erd-conventions/04-state-machines#SM-17 PMS forwarded booking|SM-17]]:
-
-| # | Từ | Sự kiện | Guard | Đến | Hành động | Nguồn |
-|---|---|---|---|---|---|---|
-| T6b | `RECEIVED` | Cancel request từ PMS | Create của cùng `pms_booking_id` chưa có kết quả | Giữ `RECEIVED` | Trả `BOOKING_IN_PROGRESS`, `retryable` true | D18-1 |
-| T8 | `[*]` | Cancel request từ PMS | Chưa có dòng nào cho `pms_booking_id` | `CANCELLED` (`booking_id` để `NULL`) | Ghi lại khóa đã hủy, trả `BOOKING_NOT_FOUND` | PQ-55 |
-| T1 (thêm guard) | `[*]` | Create request từ PMS | Khóa đã có dòng `CANCELLED` từ T8, hoặc đã qua `deadlineAt` | `REJECTED` hoặc giữ dòng cũ | Không tạo booking; trả kết quả đã lưu hoặc `BOOKING_NOT_FOUND` | PQ-55 |
-| 6 | PQ-55 | ✅ Đã đưa câu trả lời của CP vào §2, §5.2, §5.3, §5.5 | CP đồng ý 2026-11-28, Hải chấp nhận 4 điều kiện; chờ Squad 10 |
+D18 không sửa tài liệu của Minh, Bách. Danh sách đề nghị, gồm bảng chuyển trạng thái đề nghị thêm vào SM-14 và SM-17, chỉ giữ ở [[sandbox/handoffs/handoffs-milestone-1/ho-m1-12-d18-pms-shared-design/01-d18-pms-shared-design-handoff#5. Đề nghị cập nhật tài liệu của người khác|HO-M1-12 §5]] để không lệch giữa hai nơi (Bách review 2026-11-29).
 
 ---
 
@@ -279,8 +259,8 @@ Agreed by Team 18 on 2026-11-28 with four conditions, accepted by Team 17 on the
 |---|---|
 | 1. Answer to the requesting CP | When the owning PP has not answered a create within 7 s, the PMS answers `pms.booking.create.response` with envelope `status` `OK` and the payload state `OUTCOME_UNKNOWN`. It is not an error, so the CP stops resending. The answer and every later `pms.booking.outcome` carry the CP's `orderId` and the PMS booking reference |
 | 2. Only one attempt goes on | The PMS forwards to the owning PP only an attempt whose `deadlineAt` has not passed. Later attempts with the same `correlationId` receive the current result. An attempt that has expired when the PMS reads it is skipped without an answer. When attempt 4 has expired and no attempt was forwarded, the PMS knows no booking exists and sends `FAILED` on `pms.booking.outcome` |
-| 3. Asking the owning PP again | The Booking Relay resends the create (or the cancel) to the owning PP with the same `pmsBookingId` every minute for 30 minutes, then about every 10 minutes until the owning PP answers. It never stops on its own |
-| 4. Final result | A stored booking → `CREATED` on `pms.booking.outcome`. `BOOKING_NOT_FOUND` after `deadlineAt` → `FAILED` |
+| 3. Asking the owning PP again | The Booking Relay resends the create (or the cancel) to the owning PP with the same `pmsBookingId` every minute for 30 minutes, then about every 10 minutes until the owning PP answers. It never stops on its own. It logs every resend with the key, the number of the resend and the time waited, and no guest data. A log-based alert fires when a resend has waited more than 30 minutes, so a key that stays unknown is never silent |
+| 4. Final result | For a create: a stored booking → `CREATED` on `pms.booking.outcome`; `BOOKING_NOT_FOUND` after `deadlineAt` → `FAILED`. For a cancel: the owning PP's `PartnerBooking` with status `CANCELLED` → `CANCELLED`; `BOOKING_NOT_FOUND` (no booking was made and the key is now recorded as cancelled) → `CANCELLED` with `cancelledBy` `CUSTOMER` and `bookingId` null. The requesting squad refunds on either `CANCELLED` |
 | 5. Customer and money | The partner customer decides whether to cancel or keep waiting; the requesting CP never cancels on its own. After 30 minutes the CP may offer "wait or cancel for a refund". The requesting squad refunds only after a `CANCELLED` or `FAILED` outcome, never while the result is unknown |
 
 The requesting CP's side (`OUTCOME_UNKNOWN`, at most 4 attempts, no refund while the result is unknown) is written in the Booking part by Team 18 (T66). Both rules apply in both directions: when a Squad 10 customer books a Squad 9 room, PP Squad 9 is the owning PP and CP Squad 10 is the requesting CP.
@@ -308,15 +288,15 @@ A review is about a provider as a whole, not about a room; Room is only a rating
 
 ---
 
-## Đối chiếu với D11 của Minh (PR #92, chưa merge)
+## Đối chiếu với D11 của Minh (PR #92, vào `main` 2026-11-29)
 
 | Điểm | D11 | Bản nháp này | Kết luận |
 |---|---|---|---|
 | Topic ngoài `pms.listing.*`, `pms.reservation.*`, `pms.rating.snapshot` | Như plan | Như plan | ✅ Khớp. `pp.pms.quote.request` trong D11 là cặp nội bộ PMS Integration → Booking (D06 Q2), không phải topic PMS |
 | Chống trùng booking | `pms_booking_id` là khóa chính, `bookingId = UUIDv5(pmsBookingId)` | Khóa `pmsBookingId` | ✅ Khớp |
 | `PARTNER_COLLECTED`, không escrow | Có | Có | ✅ Khớp; nghĩa chi tiết ở D18-4 |
-| Khóa của `pms.rating.snapshot` | Còn mở, D11 đánh số **PQ-63** | Mở ở D18-2 | ⚠ Số PQ-63 trùng với PQ-63 của D15 đã có trên `main`. Đề nghị Minh đổi số trong PR #92 |
-| Nguồn dữ liệu phòng khi gói vừa kích hoạt | Còn mở, D11 đánh số **PQ-64** | Không chạm contract | ⚠ Mã kế tiếp trên `main` là PQ-64, nên khi merge PR #92 Minh cần giữ đúng thứ tự |
+| Khóa của `pms.rating.snapshot` | `providerId` (PQ-65, đóng 2026-11-29 theo D18-2) | Theo provider (D18-2) | ✅ Khớp |
+| Nguồn dữ liệu phòng khi gói vừa kích hoạt | Còn mở, **PQ-64** | Không chạm contract | Chờ team PP chọn ở review D11 |
 | Kiểm gói | `valid_to` + `ACTIVE` ở mỗi thao tác | `subscriptionValidTo` gửi kèm listing | ✅ Bổ sung cho nhau: PP kiểm ở phía mình, PMS kiểm ở phía PMS (PM10) |
 
 ## 🔗 Liên kết kiến thức

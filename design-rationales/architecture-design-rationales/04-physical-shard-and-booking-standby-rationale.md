@@ -86,7 +86,7 @@ Chi tiết datasource, port, dung lượng: [[sandbox/planning/plan-milestone-1/
 | **Mất Máy 6 thì toàn bộ PP dừng** | Volume + backup ngoài máy; khôi phục theo D05 §9.2; nói thẳng là trade-off |
 | `vn`, `th` chung một VM: tách instance chỉ che lỗi process | Shard là datasource riêng nên tách máy chỉ đổi connection string |
 | Mất dữ liệu tới lần backup cuối khi hỏng đĩa | Chu kỳ backup (PQ-50); đối chiếu PayPal; CP gửi lại theo `orderId` (idempotent) |
-| 15 PostgreSQL + 4 Redis + Elasticsearch trên 8 GB | Ước tính ~6.6 GB, đo ở GĐ2 |
+| 15 PostgreSQL + 4 Redis + Elasticsearch trên 8 GB | Ước tính ~6.6 GB, chưa gồm Ops Agent; đo ở GĐ2 |
 
 **Hạ mức.** So với bản đầu, bỏ standby và bỏ cô lập máy là **hạ mức** (AGENTS §3b.3); Tran Nhat Minh quyết định, Tran Dinh Hai xác nhận (trực tiếp). Không có ID Ultimo nào đòi standby DB hay shard khác máy nên cấp mục tiêu ở AGENTS §1 không đổi. Gộp instance sau này vẫn phải hỏi người dùng và ghi rationale. Forum D02 §3b: thiết kế Ultimo ở M1 không bị ảnh hưởng nếu M2 không đạt.
 
