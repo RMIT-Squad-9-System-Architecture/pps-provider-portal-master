@@ -17,7 +17,7 @@ aliases: [PLAN-M1-02 D04, Data Model per Service]
 
 | # | Note | Nội dung |
 |---|---|---|
-| 01 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d04-service-data-model/01-provider-portal-erd-all-services-v02.excalidraw\|Provider Portal ERD all services]] | Bản tổng: 7 service đặt cạnh nhau + legend + bảng chung; draft v0.1, chờ team review và CP đồng ý ký hiệu |
+| 01 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d04-service-data-model/01-provider-portal-erd-all-services-v02.excalidraw\|Provider Portal ERD all services]] | Bản tổng: 7 service đặt cạnh nhau + legend + bảng chung; draft v0.2.1 (2026-11-29), chờ team review và CP đồng ý ký hiệu |
 | 02 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d04-service-data-model/02-data-model-walkthrough\|D04 Walkthrough]] | Danh mục bảng, tham chiếu liên service, mẫu thiết kế, độ phủ requirement |
 | ↗ | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/05-d04-decision-analysis\|Phân tích quyết định D04]] | Đã chuyển sang sổ câu hỏi PLAN-M1-02 (2026-11-24): 4 quyết định khóa 15 phút, hủy sau release escrow, thanh toán PMS, công cụ vẽ - đều đã chốt |
 | 04 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d04-service-data-model/04-sharding-strategy-explained\|Sharding Strategy Explained]] | Giải thích nguyên lý sharding, bản đồ shard 4 service, hai loại shard key, flow đăng ký / login / chuyển shard / search / booking, trade-off |

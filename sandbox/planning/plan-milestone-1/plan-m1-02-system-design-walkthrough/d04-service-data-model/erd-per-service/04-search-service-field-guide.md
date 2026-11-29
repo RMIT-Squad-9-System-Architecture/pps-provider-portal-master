@@ -27,7 +27,7 @@ created: 2026-11-24
 
 Search DB: PostgreSQL full-text search. Read model (CQRS) fed by Kafka events; shards vn, th by country of the branch + global directory.
 
-**Sửa 2026-11-25 (D05):** `search_vn`, `search_th`, `search_global` là **ba instance** PostgreSQL (PQ-44); thêm Elasticsearch 1 node (§5). Đề xuất thêm, vẽ ở ERD v03 (PQ-46): `name_normalized` ở `provider_search_doc` và `room_search_doc` (index `gin_trgm_ops` cho `ALL` và cho term tiếng Thái của B1; giữ chữ Thái, D05 §7.1), `doc_version BIGINT` ở `room_search_doc` (đồng bộ Elasticsearch), bảng global `room_directory_replica` (`room_id` → `shard_id`, cùng mẫu với Booking) cho PP-API-05.
+**Sửa 2026-11-25 (D05):** `search_vn`, `search_th`, `search_global` là **ba instance** PostgreSQL (PQ-44); thêm Elasticsearch 1 node (§5). Đề xuất thêm, vẽ vào ERD khi PQ-46 duyệt: `name_normalized` ở `provider_search_doc` và `room_search_doc` (index `gin_trgm_ops` cho `ALL` và cho term tiếng Thái của B1; giữ chữ Thái, D05 §7.1), `doc_version BIGINT` ở `room_search_doc` (đồng bộ Elasticsearch), bảng global `room_directory_replica` (`room_id` → `shard_id`, cùng mẫu với Booking) cho PP-API-05.
 
 | # | Bảng | Vị trí | Vai trò | Requirement chính | State machine |
 |---|---|---|---|---|---|
@@ -228,7 +228,7 @@ Stub là bảng xám "ref only": chỉ một dòng khóa của bảng thuộc se
 | Store | Nội dung | Requirement |
 |---|---|---|
 | Redis: Search Cache | Trang kết quả `search:{cityCode}:{ver}:{hash}` (TTL 60 s); dữ liệu đổi thì tăng `ver:{cityCode}` nên trang cũ không ai đọc (D05 §8.2); tập shard của provider, phòng → shard, response đã trả | BE-M08, PP-SEARCH-M02, U01, INT-U03 |
-| Elasticsearch: `pp-rooms-vn`, `pp-rooms-th` 🎁 | Document theo phòng cho FTS `ANY`; dẫn xuất từ PostgreSQL, dựng lại được; chỉ Search Service dùng (D05 §7, chưa có trên ERD v0.2) | PP-SEARCH-M01 🎁 |
+| Elasticsearch: `pp-rooms-vn`, `pp-rooms-th` 🎁 | Document theo phòng cho FTS `ANY`; dẫn xuất từ PostgreSQL, dựng lại được; chỉ Search Service dùng (D05 §7, chưa có trên ERD v0.2.1) | PP-SEARCH-M01 🎁 |
 
 ## 🔗 Liên kết kiến thức
 - [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d04-service-data-model/erd-per-service/04-search-service-erd-v02.excalidraw|Search Service ERD (Excalidraw)]]

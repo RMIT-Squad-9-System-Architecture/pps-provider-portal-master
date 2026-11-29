@@ -7,7 +7,7 @@ aliases: [D04 ERD per Service, ERD per Service]
 # 🗂️ D04 - ERD per Service - Mục lục
 
 > [!abstract] Phạm vi
-> ERD của Provider Portal chia **mỗi service một file Excalidraw**, cộng một file legend + bảng chung. Mỗi file có legend ở trên cùng nên đọc riêng được. Bảng của service khác mà service này tham chiếu tới (stub, bảng xám "ref only") nằm **ngoài** boundary của service. **Mỗi service được tham chiếu có đúng một khung đại diện** trong view: khung viền đứt mang tên và màu của service đó, chứa tất cả stub của nó; nét đứt đi xuyên qua cạnh boundary. Bản hiện tại: **draft v0.2** (file có hậu tố `-v02`). Bản tổng [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d04-service-data-model/01-provider-portal-erd-all-services-v02.excalidraw|ERD all services]] chỉ đặt 7 file này cạnh nhau; tất cả sinh từ cùng một nguồn dữ liệu. Các cột và bảng [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d05-data-storage-strategy/01-data-storage-strategy-walkthrough|D05]] đề xuất thêm chỉ mới có trong field guide, vẽ ở v03 (PQ-38, PQ-46).
+> ERD của Provider Portal chia **mỗi service một file Excalidraw**, cộng một file legend + bảng chung. Mỗi file có legend ở trên cùng nên đọc riêng được. Bảng của service khác mà service này tham chiếu tới (stub, bảng xám "ref only") nằm **ngoài** boundary của service. **Mỗi service được tham chiếu có đúng một khung đại diện** trong view: khung viền đứt mang tên và màu của service đó, chứa tất cả stub của nó; nét đứt đi xuyên qua cạnh boundary. Bản hiện tại: **draft v0.2.1** (file vẫn giữ hậu tố `-v02`; v0.2.1 Tran Dinh Hai vẽ 2026-11-29, nhánh `feature/hai/d04-erd-fixes-S1-19`, chờ Bách review). Bản tổng [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d04-service-data-model/01-provider-portal-erd-all-services-v02.excalidraw|ERD all services]] chỉ đặt 7 file này cạnh nhau; tất cả sinh từ cùng một nguồn dữ liệu. Các cột và bảng [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d05-data-storage-strategy/01-data-storage-strategy-walkthrough|D05]] đề xuất thêm chỉ mới có trong field guide; được duyệt (PQ-46, PQ-54, PQ-62) thì vẽ thêm vào bộ hình này, không làm bản v03 riêng. Phần đã chốt đã vẽ ở v0.2.1: URL ảnh công khai (CP P1), `PARTNER_COLLECTED` và cột thanh toán cho NULL ở `reservation` (PQ-13, PQ-43), `room_directory_replica` (PQ-43), `total_amount` và `currency` ở `pms_forwarded_booking` (PQ-43), `partner_rating_snapshot` theo `provider_id` (D18-2).
 
 **Điều hướng:** ⬆ [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d04-service-data-model/00-index|D04 Index]] · [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d04-service-data-model/02-data-model-walkthrough|D04 Walkthrough]]
 
@@ -35,7 +35,7 @@ Mỗi view có một note giải thích **mục đích từng trường** (khóa
 | 03 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d04-service-data-model/erd-per-service/03-catalogue-service-field-guide\|Catalogue Service fields]] | 9 bảng: gói giảm giá, country/city, branch, phòng, archive, ảnh, tiện nghi, room directory |
 | 04 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d04-service-data-model/erd-per-service/04-search-service-field-guide\|Search Service fields]] | 6 bảng read model: document (`ALL` + đường lùi FTS 🎁), rating snapshot, tồn kho theo đêm, provider shard directory; Elasticsearch ở mục store |
 | 05 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d04-service-data-model/erd-per-service/05-pms-integration-service-field-guide\|PMS Integration Service fields]] | 5 bảng: gói PMS, thanh toán gói, publication, booking từ PMS, rating đối tác |
-| 06 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d04-service-data-model/erd-per-service/06-booking-service-field-guide\|Booking Service fields]] | 10 bảng: replica, tồn kho, quote, reservation, khách, archive quy trình, escrow 🎁, payment operation 🎁 |
+| 06 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d04-service-data-model/erd-per-service/06-booking-service-field-guide\|Booking Service fields]] | 11 bảng: replica, tồn kho, quote, reservation, khách, archive quy trình, escrow 🎁, payment operation 🎁, directory, room directory replica |
 | 07 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d04-service-data-model/erd-per-service/07-rating-service-field-guide\|Rating Service fields]] | 6 bảng: request, rating tổng, kết quả thống kê, review, hạng mục con, lựa chọn soạn sẵn |
 | 08 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d04-service-data-model/erd-per-service/08-event-notification-service-field-guide\|Event Notification Service fields]] | 3 bảng 🎁: lịch theo favorite, thông báo, provider được gợi ý |
 
@@ -93,12 +93,13 @@ Mỗi dòng dưới đây là **một** khung trong view; bảng xám liệt kê
 | 02 Account | 70 | 205 | 0 | 0 |
 | 03 Catalogue | 67 | 200 | 0 | 0 |
 | 04 Search | 63 | 165 | 0 | 0 |
-| 05 PMS Integration | 57 | 154 | 0 | 0 |
-| 06 Booking | 95 | 276 | 0 | 1 |
+| 05 PMS Integration | 57 | 155 | 0 | 0 |
+| 06 Booking | 100 | 290 | 0 | 1 |
 | 07 Rating | 56 | 146 | 0 | 0 |
 | 08 Event Notification | 41 | 107 | 0 | 0 |
-| Bản tổng | 389 | 1091 | 0 | 1 |
+| Bản tổng | 394 | 1106 | 0 | 1 |
 
+- v0.2.1 (2026-11-29): `room_directory_replica` nối từ stub `room_listing` có sẵn (b17), `partner_rating_snapshot` nối từ stub `provider_account` có sẵn (m7, vòng ra mép trái); không thêm khung hay stub nào, số đường cắt giữ nguyên.
 - Mỗi service được tham chiếu đúng một khung; khung cách boundary ít nhất 20 px và không chồng nhau; không đường nào cắt khung của service khác, chữ tiêu đề service hay chữ tên khung.
 - Mọi id text đúng 8 ký tự, tách đúng bằng regex `\s\^(.{8})[
 ]+` của plugin, nội dung khớp `originalText`; không emoji; id element không trùng.

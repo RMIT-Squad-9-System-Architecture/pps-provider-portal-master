@@ -42,9 +42,9 @@ Còn **5 câu và 13 việc chờ**, gồm 3 câu mở của team/partner và 2 
 |---|---|---|
 | PQ-52 | PP duyệt giao thức, cách phục hồi và quyền cắt chuyển. Phần D15 đã xong: V11 chỉ giữ backup ngoài GCP (PQ-63, 2026-11-28) | D05, D06, D08, D10, D11, D14, D15, D17 |
 | PQ-53 | CP xác nhận attempt, deadline, kết quả create chưa xác định và ACL trước khi sửa contract chung; phần quota CP đồng ý 2026-11-28 (K75) | D06, D07, D10, D11, S1-15 |
-| PQ-54 | Team/Bách rà trường đề xuất trước khi gộp phạm vi đã duyệt vào ERD v03 | D04, D16, PQ-38, PQ-46 |
+| PQ-54 | Team/Bách rà trường đề xuất trước khi vẽ phạm vi đã duyệt vào ERD | D04, D16, PQ-38, PQ-46 |
 | PQ-55 | CP/Squad 10 xác nhận đối soát và bù trừ khi PMS create commit muộn trước khi chốt contract PMS | D11, D18, S1-16 |
-| PQ-62 | Team PP duyệt ngân sách CPU Máy 6, ngưỡng chuyển ES → B1 (G12) và ngưỡng vận hành của D05; số đo ở GĐ2 | D05, D07, D08, D14, D15, D17, ERD v03 |
+| PQ-62 | Team PP duyệt ngân sách CPU Máy 6, ngưỡng chuyển ES → B1 (G12) và ngưỡng vận hành của D05; số đo ở GĐ2 | D05, D07, D08, D14, D15, D17, ERD |
 
 ## 2. Tra mã gốc D06
 
@@ -53,7 +53,7 @@ Còn **5 câu và 13 việc chờ**, gồm 3 câu mở của team/partner và 2 
 | D06 Q0–Q5 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/04-closed-history#1. Danh sách\|Lịch sử quyết định]] | Đã chốt phạm vi và hướng thiết kế |
 | D06 P1–P9, P13 và phục hồi mở rộng | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/02-pp-team#3. PQ-52 - Giao thức nội bộ và phục hồi D06\|PQ-52]]; phần giao tiếp CP ở PQ-53 | Đề xuất |
 | D06 P5–P6, P12 và Bộ câu hỏi PR #3 về deadline / orderId | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/03-cp-team#PQ-53 - Deadline, đối soát Booking và quyền Kafka\|PQ-53]] | Mở với CP |
-| D06 P3, P5, P9 và mô hình hỗ trợ phục hồi | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/02-pp-team#4. PQ-54 - Đề xuất cho vòng review ERD v03\|PQ-54]] | Chờ rà trước ERD v03 |
+| D06 P3, P5, P9 và mô hình hỗ trợ phục hồi | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/02-pp-team#4. PQ-54 - Đề xuất cho vòng review ERD\|PQ-54]] | Chờ rà trước khi vẽ thêm vào ERD |
 | D06 P10–P11 và create PMS commit muộn | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/02-pp-team#5. PQ-55 - Đối soát kết quả commit muộn với PMS\|PQ-55]]. P10 dùng lại PQ-32/33/41/42. P11 áp dụng quyết định nội bộ Q2 khi cập nhật SM-08/17 | Câu hỏi đối soát mở ở D18/S1-16 |
 
 ## 3. Tra mã gốc D07

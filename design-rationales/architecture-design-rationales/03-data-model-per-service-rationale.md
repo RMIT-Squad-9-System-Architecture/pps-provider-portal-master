@@ -191,7 +191,7 @@ sequenceDiagram
 | R14 công cụ vẽ | ✅ Cả squad dùng Excalidraw (CP C3, K46, 2026-11-24) |
 | R5 URL ảnh công khai | ✅ Người dùng nhận CP P1 2026-11-24 |
 | D3 thanh toán booking PMS | ✅ `PARTNER_COLLECTED` (PQ-13, 2026-11-24) |
-| R15 schema `PARTNER_COLLECTED`, `room_directory_replica` | ✅ Tran Dinh Hai chốt 2026-11-25 (PQ-43); hình ERD v03 ở PQ-38, Bách review |
+| R15 schema `PARTNER_COLLECTED`, `room_directory_replica` | ✅ Tran Dinh Hai chốt 2026-11-25 (PQ-43); hình ERD v0.2.1 (Tran Dinh Hai vẽ 2026-11-29, nhánh `feature/hai/d04-erd-fixes-S1-19`, chờ Bách review) |
 
 ## 🔗 Liên kết kiến thức
 - [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d04-service-data-model/02-data-model-walkthrough|D04 Walkthrough]]
