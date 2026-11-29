@@ -42,7 +42,7 @@ created: 2026-11-25
 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d06-messaging-integration/01-messaging-integration-walkthrough#8. ACL và phân vùng tin cậy\|D06 §3, §8]] | Consumer group, SASL principal theo service | 📝 Đề xuất D06 (PQ-52, PQ-53) |
 | API contract PR #3 (`05b3393`) | Partner key, mã lỗi, ngưỡng 50 / 10 / 5 request mỗi giây, quota 5 MiB/s | PR chưa merge. Phần D07 dùng giống bản D06 ghim (`5e71144`) |
 | Forum D02, CL-01 | Máy 4 chung Kafka + Gateway + Discovery là đủ; CL-01 không có ID nào thuộc D07 | ✅ |
-| [[assignment-requirements/forum-qna/discussion-04/00-index\|Forum D04]] (PQ-02) | JWE sau SSO cũng bị thu hồi | ⏳ Giả định của nhóm, thầy chưa trả lời |
+| [[assignment-requirements/forum-qna/discussion-04/00-index\|Forum D04]] (PQ-02) | JWE sau SSO cũng bị thu hồi | ✅ Giảng viên xác nhận (ghi nhận 2026-11-29) |
 
 **Ngoài phạm vi:** circuit breaker PayPal (D04 R13a), giao thức Kafka (D06), sơ đồ container chính thức (D08), bố trí máy (D15), runbook và đo đạc (GĐ2, D15).
 
@@ -260,7 +260,8 @@ sequenceDiagram
 |---|---|
 | Vì sao thu hồi cả `sid`? | Trong 15 phút một phiên có thể có nhiều access token còn hạn vì đã refresh. Chỉ thu hồi token đang cầm thì token cũ hơn vẫn dùng được |
 | Redis mất dữ liệu thì thu hồi theo `jti` có mất không? | Key `jti` mất, nhưng không hở. Logout luôn thu hồi **cả phiên**, không có thao tác nào chỉ thu hồi `jti`; Account dựng lại `revoked:sid` từ `refresh_token.revoked_at` |
-| Áp cho phiên SSO không? | Có, mọi JWE do ứng dụng phát (PQ-02, chờ thầy). Token của Google nằm ngoài phạm vi |
+| Áp cho phiên SSO không? | Có, mọi JWE do ứng dụng phát (✅ giảng viên xác nhận, [[assignment-requirements/forum-qna/discussion-04/03-interpretation\|Forum D04]]). Token của Google nằm ngoài phạm vi |
+| Token đã logout có bị giải mã không? | Có, một lần: `jti`, `sid` nằm trong phần mã hóa nên Gateway chỉ biết token đã logout sau khi tra thu hồi. Biết rồi thì trả `401 TOKEN_REVOKED` ngay, không dùng claim, không chuyển tới service. Đây là cách nhóm đọc câu "You shall not decrypt a token if you know it is already logged out"; phương án không chọn ở [[assignment-requirements/forum-qna/discussion-04/03-interpretation#2. Câu về giải mã token đã logout\|Forum D04 §2]] |
 | Token hết hạn? | Bị từ chối bằng `exp`, không cần Redis (PP-LOGIN-M03) |
 | Khóa tài khoản có đá phiên đang mở không? | **Không** (E13 📝). Nếu có, ai biết email của provider đều đá được họ ra bằng cách cố tình gõ sai 5 lần |
 | Reset mật khẩu, đóng tài khoản? | Thu hồi **mọi** family của tài khoản |
@@ -490,6 +491,7 @@ Câu hỏi còn mở: [[sandbox/planning/plan-milestone-1/plan-m1-02-system-desi
 | Question | Answer |
 |---|---|
 | Why does the gateway reject requests when Redis is down? | *"PP-LOGIN-M03 says a revoked token must be refused. If we cannot check, we cannot promise that. Most outages that take this Redis down also take the databases down, because they share one machine, so failing open would buy very little."* |
+| Do you decrypt a token that is already logged out? | *"The token ids are inside the encrypted part, so the gateway learns that a token is logged out only after it decrypts it and checks Redis. From that moment it rejects the request, uses none of the claims and forwards nothing. Putting the ids in the protected header would let us check first; we kept the approved design and noted it as an option."* |
 | Why sign the token if it is already encrypted? | *"With a shared key, whoever can decrypt can also create a token. The inner signature means only Account Service can issue one, even if another service is compromised. What the frontend receives is still a JWE."* |
 | Why not keep tokens in localStorage? | *"Any script on the page can read localStorage. The refresh token lives in an HttpOnly cookie, so a script cannot steal a seven-day session. The access token lives in memory and expires in fifteen minutes."* |
 | Why one circuit breaker per instance? | *"With one breaker per route, a single hung instance produces about fifty percent errors and blocks the healthy one too. PP-LOGIN-U06 asks us to keep sending requests to the healthy destination."* |

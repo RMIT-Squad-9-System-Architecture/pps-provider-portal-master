@@ -8,7 +8,7 @@ created: 2026-11-24
 # 🎓 Hỏi thầy (PQ-01 → PQ-04)
 
 > [!abstract] Tóm tắt
-> Bốn câu về các điểm bất thường của PP SRS. **Design đã chốt theo giả định (✅ 2026-11-24)**, không câu nào chặn design; gửi cho thầy chỉ để xác nhận. Thầy trả lời khác giả định thì mở lại và sửa design. Cả bốn câu đã đăng Canvas (PQ-05 đóng): PQ-01, PQ-03 xác nhận theo quyết định của CP; PQ-02, PQ-04 đợi thầy phản hồi.
+> Bốn câu về các điểm bất thường của PP SRS. **Design đã chốt theo giả định (✅ 2026-11-24)**, không câu nào chặn design; gửi cho thầy chỉ để xác nhận. Thầy trả lời khác giả định thì mở lại và sửa design. Cả bốn câu đã đăng Canvas (PQ-05 đóng): **PQ-01, PQ-03 thầy đã trả lời** ([[assignment-requirements/forum-qna/discussion-03/03-interpretation|Forum D03]]), trước đó đóng theo quyết định của CP; **PQ-02, PQ-04 thầy đã trả lời, đúng giả định** (ghi nhận 2026-11-29, [[assignment-requirements/forum-qna/discussion-04/03-interpretation|Forum D04]]).
 
 **Điều hướng:** ⬆ [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/00-index|Pending Questions]] · Next → [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/02-pp-team|Team PP]]
 
@@ -16,10 +16,10 @@ created: 2026-11-24
 
 | PQ    | Mã gốc                 | Câu hỏi                                                                           | Giả định đã chốt cho design                                                             | Gửi thầy                                                                                  |
 | ----- | ---------------------- | --------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
-| PQ-01 | Q-01 · A04 · CP O2     | "premium membership" trong PP-PMS-S02 có phải gói PMS 200 USD/năm của provider    | ✅ Đúng: điều kiện là `pms_subscription` của provider, không phụ thuộc Premium của khách | 📤 Đã hỏi ở thread 5 Project Discussion (01:13 ngày 24/11) - ✅ xác nhận theo quyết định của CP (người dùng 2026-11-25) |
-| PQ-02 | Q-02 · A08             | JWE phát hành sau SSO có phải thu hồi qua Redis riêng                             | ✅ Thu hồi **mọi** JWE do ứng dụng phát hành, kể cả sau SSO                              | 📤 Đã gửi (người dùng xác nhận 2026-11-25) - ⏳ đợi thầy phản hồi |
-| PQ-03 | Q-03 · A09 · CP O1, C9 | Làm escrow thì có cần demo thêm direct payment + payout riêng (PP-MONEY-M01, M02) | ✅ Không, chỉ escrow (CL-01: escrow là bonus; CP cũng chỉ làm escrow)                    | 📤 Đã hỏi ở thread 5 - ✅ xác nhận theo quyết định của CP, K47 (người dùng 2026-11-25) |
-| PQ-04 | Q-04 · A10             | BE-M07 (shard), BE-M08 (Redis cache) còn bắt buộc ở microservices                 | ✅ Còn - không bị thay thế (AGENTS §3b.1)                                                | 📤 Đã gửi (người dùng xác nhận 2026-11-25) - ⏳ đợi thầy phản hồi |
+| PQ-01 | Q-01 · A04 · CP O2     | "premium membership" trong PP-PMS-S02 có phải gói PMS 200 USD/năm của provider    | ✅ Đúng: điều kiện là `pms_subscription` của provider, không phụ thuộc Premium của khách | ✅ Thầy đã trả lời, khớp giả định (ghi nhận 2026-11-29, [[assignment-requirements/forum-qna/discussion-03/03-interpretation\|Forum D03]]); trước đó đóng theo CP ngày 2026-11-25 |
+| PQ-02 | Q-02 · A08             | JWE phát hành sau SSO có phải thu hồi qua Redis riêng                             | ✅ Thu hồi **mọi** JWE do ứng dụng phát hành, kể cả sau SSO                              | ✅ Thầy đã trả lời, đúng giả định (ghi nhận 2026-11-29, [[assignment-requirements/forum-qna/discussion-04/03-interpretation\|Forum D04]]) |
+| PQ-03 | Q-03 · A09 · CP O1, C9 | Làm escrow thì có cần demo thêm direct payment + payout riêng (PP-MONEY-M01, M02) | ✅ Không, chỉ escrow (CL-01: escrow là bonus; CP cũng chỉ làm escrow)                    | ✅ Thầy đã trả lời, khớp giả định (ghi nhận 2026-11-29, [[assignment-requirements/forum-qna/discussion-03/03-interpretation\|Forum D03]]); trước đó đóng theo CP ngày 2026-11-25 |
+| PQ-04 | Q-04 · A10             | BE-M07 (shard), BE-M08 (Redis cache) còn bắt buộc ở microservices                 | ✅ Còn - không bị thay thế (AGENTS §3b.1)                                                | ✅ Thầy đã trả lời, đúng giả định (ghi nhận 2026-11-29, [[assignment-requirements/forum-qna/discussion-04/03-interpretation\|Forum D04]]) |
 
 Bản đã đăng: PQ-01, PQ-03 ở [[assignment-requirements/forum-qna/discussion-03/01-questions|Forum D03]] · PQ-02, PQ-04 ở [[assignment-requirements/forum-qna/discussion-04/01-questions|Forum D04]].
 

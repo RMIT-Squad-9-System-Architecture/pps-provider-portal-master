@@ -160,7 +160,7 @@ Rating và review mà khách squad đối tác viết cho provider của PP:
 
 **Vì sao gia hạn trước bằng gói nối tiếp:** không có khoảng hở làm phòng biến mất khỏi nền tảng đối tác; không đổi ERD vì bảng đã cho một provider nhiều gói; đúng quy ước Q4 của D04 ("làm lại thì tạo bản ghi mới") và ghi chú "gia hạn = gói mới". SM-14 sửa theo đề nghị ở HO-M1-12 §5.
 
-PM11 ("hết hạn chỉ chặn booking mới") là cách nhóm đọc PP-PMS-S02 *"only while the premium membership is active"*; vẫn nên hỏi giảng viên.
+Giảng viên xác nhận gói của provider hết hạn thì phòng không còn truy cập được trên mọi nền tảng tham gia PMS ([[assignment-requirements/forum-qna/discussion-03/03-interpretation|Forum D03]]), nên chặn booking **mới** là đúng. Phần booking đã tạo trước khi hết hạn vẫn đi tiếp (PM11) là cách nhóm hiểu, câu trả lời không nói tới.
 
 ## 11. Mock khi squad đối tác trễ
 
@@ -213,7 +213,7 @@ Giảng viên (23/11): squad đối tác trễ thì dựng **mock application** 
 Không ghi câu hỏi ở note này. Việc còn chờ:
 
 - **Squad 10** xác nhận PM1 → PM13, PQ-55 và bản nháp contract; chọn team làm Listing Publication và Rating Sharing; cách mở mạng giữa hai squad cho Máy 5; ai tạo topic trên mỗi broker (PMS plan 0.1 §10).
-- **Giảng viên**: cách đọc PP-PMS-S02 ở PM11.
+- **Giảng viên** (nếu hỏi thêm): booking đã tạo trước khi gói hết hạn có được đi tiếp không (PM11). Phần phòng ngừng truy cập khi hết gói đã được xác nhận.
 - **Bách review** các điểm đầu bản nháp contract trong PR D18.
 
 Sổ câu hỏi: [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/00-index|Pending Questions]].

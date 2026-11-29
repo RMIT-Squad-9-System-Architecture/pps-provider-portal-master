@@ -71,7 +71,7 @@ created: 2026-11-28
 | Squad 10 không đồng ý một phần | Mọi điểm ghi "Proposed by Squad 9"; mock theo Forum D02 nếu Squad 10 trễ |
 | ERD 05, SM-14, SM-17 (D04) và D11 chưa đổi theo D18 | Đề nghị owner cập nhật ở HO-M1-12 §5. Phần ERD 05 và field guide 05 đã làm ở PR #102 (ERD v0.2.1, 2026-11-29); SM-14, SM-17 và D11 còn chờ owner |
 | Tên lỗi lệch giữa PMS plan (`NOT_FOUND`) và bản nháp contract | ✅ Chốt `BOOKING_NOT_FOUND` (Tran Dinh Hai 2026-11-29): đúng mẫu `<ĐỐI TƯỢNG>_NOT_FOUND` và đã có trong contract Squad 9; báo Lam sửa chữ trong PMS plan |
-| PM11 là cách nhóm đọc PP-PMS-S02 | Ghi vào contract; nên hỏi giảng viên |
+| Phần "booking đã tạo trước khi hết hạn vẫn đi tiếp" của PM11 là cách nhóm đọc PP-PMS-S02; giảng viên chỉ xác nhận phòng ngừng truy cập khi hết gói ([[assignment-requirements/forum-qna/discussion-03/03-interpretation\|Forum D03]]) | Ghi vào contract rõ đây là cách Squad 9 hiểu; hỏi thêm giảng viên nếu có dịp |
 
 ## 5. Tác động tới quality attributes
 

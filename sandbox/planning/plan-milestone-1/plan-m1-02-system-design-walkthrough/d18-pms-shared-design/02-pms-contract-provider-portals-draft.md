@@ -283,7 +283,7 @@ A review is about a provider as a whole, not about a room; Room is only a rating
 
 - The owning PP collects the 200 USD yearly PMS subscription of its own providers (PM9, PP-PMS-S01).
 - The PMS checks `subscriptionValidTo` on every cross-platform operation, and a job runs every minute to withdraw rooms whose subscription has ended (PM10).
-- When a subscription ends, new bookings are refused; pending and confirmed bookings continue to the end (PM11). This is Squad 9's reading of PP-PMS-S02 and still needs the lecturer's confirmation.
+- When a subscription ends, new bookings are refused; pending and confirmed bookings continue to the end (PM11). The lecturer confirmed that when a provider's subscription ends, its rooms are no longer accessible to any platform on the PMS. Letting bookings made before that continue is Squad 9's reading of PP-PMS-S02, which the lecturer's answer does not cover.
 - **Renewal (D18-3).** A provider may pay for the next year during the last 30 days of the current subscription. The next year starts the day after the current one ends. As soon as it is paid, the owning PP sends every shared room again (`pms.listing.publish`, higher `listingVersion`) with the new `subscriptionValidTo`. The PMS therefore never withdraws the rooms at the old end date, and the `pmsListingId` stays the same. A provider who renews only after the end date buys a new subscription; its rooms were withdrawn at the end date and are published again after payment.
 
 ---
