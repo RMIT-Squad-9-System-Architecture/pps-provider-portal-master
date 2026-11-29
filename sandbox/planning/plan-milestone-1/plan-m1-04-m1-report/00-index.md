@@ -41,6 +41,6 @@ flowchart LR
 
 ## 🔗 Liên kết kiến thức
 - [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/00-index|PLAN-M1-02 System Design Walkthrough]]
-- [[sandbox/planning/plan-milestone-1/plan-m1-01-sprint-1-2-task-breakdown/00-index|PLAN-M1-01 Sprint 1 & 2 Task Breakdown]] — S2-15 → S2-20
+- [[sandbox/planning/plan-milestone-1/plan-m1-01-sprint-1-2-task-breakdown/00-index|PLAN-M1-01 Sprint 1 & 2 Task Breakdown]]: S2-15 → S2-20
 - [[templates/05-milestone-1-report-template/00-index|Milestone 1 Report Template]]
 - [[assignment-requirements/milestone-1/01-milestone-1-overview|Milestone 1 Overview and Rubric]]

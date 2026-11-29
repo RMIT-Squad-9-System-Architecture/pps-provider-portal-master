@@ -39,6 +39,7 @@ aliases: [PLAN-M1-04 Source Sync Rules, Quy tắc đồng bộ report M1]
 | R11 | **Format cố định.** Không sửa `preamble.tex` (lề, font, caption, header). Mọi hình đi kèm đoạn "Explanatory note", mọi bảng dùng booktabs có caption | So với `templates/05-milestone-1-report-template/00-index.md` |
 | R12 | **Cổng xuất bản.** Chỉ xuất PDF nộp bài khi: 0 `\tofill`, 0 `\blocked`, 0 "FIGURE PENDING", mọi chương 🟢 và mốc đồng bộ mới hơn commit cuối của nguồn | Checklist ở Build & Export §4 |
 | R13 | **Dễ hiểu trước, low level chỉ khi thật cần.** Xuyên suốt report viết cho người đọc hiểu được ngay: nói hệ thống làm gì và vì sao. Chi tiết low level chỉ đưa vào khi nó là lý do của một quyết định hoặc rubric đòi | Xem §3; rà ở cross-review S2-20 |
+| R14 | **Không dùng em dash.** Strictly follow: không dùng ký tự em dash U+2014 trong Markdown, LaTeX, Mermaid, bảng, chú thích, tiêu đề hoặc nhãn thuộc PLAN-M1-04. Dùng dấu hai chấm, dấu phẩy, dấu chấm phẩy, ngoặc đơn hoặc dấu gạch nối | Kiểm `grep -r` ký tự em dash trong folder PLAN-M1-04 trước khi cross-review |
 
 ## 3. Văn phong (R13)
 
@@ -81,4 +82,4 @@ flowchart LR
 - [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/00-index|PLAN-M1-02 Pending Questions]]
 - [[assignment-requirements/forum-qna/00-index|Forum Q&A]]
 - [[assignment-requirements/clarifications/00-index|Clarifications]]
-- [[AGENTS|Project Rules]] — §3, §3d, §3e, §3g
+- [[AGENTS|Project Rules]]: §3, §3d, §3e, §3g
