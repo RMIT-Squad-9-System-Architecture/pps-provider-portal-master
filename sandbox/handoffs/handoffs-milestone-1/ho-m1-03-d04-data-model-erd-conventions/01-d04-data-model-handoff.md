@@ -8,7 +8,7 @@ created: 2026-11-24
 # 🤝 Handoff - D04 Data Model per Service + ERD Conventions
 
 > [!abstract] Tóm tắt
-> Bàn giao bản nháp **v0.1** của data model Provider Portal (D04, task S1-17 → S1-19): ERD crow's foot vẽ bằng Excalidraw cho 7 microservice, bộ quy ước ERD để **team CP vẽ giống** (S1-14, Forum D01), và 18 state machine dạng bảng. Mọi thứ là **đề xuất, chờ team PP review và CP đồng ý ký hiệu**; chưa chuyển sang `technical-documents/sdd/`.
+> Bàn giao bản nháp **v0.1** (hình hiện tại **v0.2.1**, 2026-11-29) của data model Provider Portal (D04, task S1-17 → S1-19): ERD crow's foot vẽ bằng Excalidraw cho 7 microservice, bộ quy ước ERD để **team CP vẽ giống** (S1-14, Forum D01), và 18 state machine dạng bảng. Mọi thứ là **đề xuất, chờ team PP review và CP đồng ý ký hiệu**; chưa chuyển sang `technical-documents/sdd/`.
 
 **Điều hướng:** ⬆ [[sandbox/handoffs/handoffs-milestone-1/ho-m1-03-d04-data-model-erd-conventions/00-index|HO-M1-03]] · [[sandbox/status-tracking|Status Tracking]] · [[design-rationales/architecture-design-rationales/03-data-model-per-service-rationale|Rationale]] · Next → [[sandbox/handoffs/handoffs-milestone-1/ho-m1-03-d04-data-model-erd-conventions/02-erd-design-conventions|ERD Conventions]]
 
@@ -24,13 +24,13 @@ created: 2026-11-24
 
 | Sản phẩm | File | Ghi chú |
 |---|---|---|
-| ERD PP theo service | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d04-service-data-model/01-provider-portal-erd-all-services-v02.excalidraw\|01-provider-portal-erd-all-services]] + [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d04-service-data-model/erd-per-service/00-index\|ERD per service]] | Mỗi service một file (draft v0.2); stub nằm ngoài boundary, mỗi service được tham chiếu có đúng một khung đại diện chứa mọi stub của nó. Bản tổng chỉ đặt 7 service cạnh nhau. Kiểm tra: 0 đường cắt bảng, id text 8 ký tự, không emoji |
+| ERD PP theo service | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d04-service-data-model/01-provider-portal-erd-all-services-v02.excalidraw\|01-provider-portal-erd-all-services]] + [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d04-service-data-model/erd-per-service/00-index\|ERD per service]] | Mỗi service một file (draft v0.2.1, Tran Dinh Hai vẽ 2026-11-29, nhánh `feature/hai/d04-erd-fixes-S1-19`, chờ Bách review); stub nằm ngoài boundary, mỗi service được tham chiếu có đúng một khung đại diện chứa mọi stub của nó. Bản tổng chỉ đặt 7 service cạnh nhau. Kiểm tra: 0 đường cắt bảng, id text 8 ký tự, không emoji |
 | Walkthrough D04 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d04-service-data-model/02-data-model-walkthrough\|02-data-model-walkthrough]] | Danh mục bảng, trace tới ID `PP-*`, pattern đã dùng, câu hỏi mở |
 | Quy ước ERD | [[sandbox/handoffs/handoffs-milestone-1/ho-m1-03-d04-data-model-erd-conventions/02-erd-design-conventions\|02-erd-design-conventions]] + [[sandbox/handoffs/handoffs-milestone-1/ho-m1-03-d04-data-model-erd-conventions/03-erd-conventions-sample.excalidraw\|sơ đồ mẫu]] | Để gửi CP |
 | State machines | [[sandbox/handoffs/handoffs-milestone-1/ho-m1-03-d04-data-model-erd-conventions/04-state-machines\|04-state-machines]] | SM-01 → SM-18, liên kết chéo theo mã bước |
 | Rationale | [[design-rationales/architecture-design-rationales/03-data-model-per-service-rationale\|Data Model per Service Rationale]] | Lựa chọn, phương án thay thế, trade-off |
 | Rationale shard vật lý + standby | [[design-rationales/architecture-design-rationales/04-physical-shard-and-booking-standby-rationale\|Physical Shard and Booking Standby]] | PQ-22, PQ-27 (2026-11-25); sửa cùng ngày ở PQ-44: 15 PostgreSQL ở Máy 6, không standby |
-| Rationale lưu trữ D05 | [[design-rationales/architecture-design-rationales/06-data-storage-strategy-rationale\|Data Storage Strategy Rationale]] + [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d05-data-storage-strategy/01-data-storage-strategy-walkthrough\|D05 Walkthrough]] | Giao thức ghi nhiều instance, Elasticsearch, cache theo phiên bản (đề xuất, PQ-48); cột và bảng mới cho ERD v03 (PQ-46) |
+| Rationale lưu trữ D05 | [[design-rationales/architecture-design-rationales/06-data-storage-strategy-rationale\|Data Storage Strategy Rationale]] + [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d05-data-storage-strategy/01-data-storage-strategy-walkthrough\|D05 Walkthrough]] | Giao thức ghi nhiều instance, Elasticsearch, cache theo phiên bản (đề xuất, PQ-48); cột và bảng mới vẽ vào ERD khi PQ-46 duyệt |
 
 ## Gửi team CP
 

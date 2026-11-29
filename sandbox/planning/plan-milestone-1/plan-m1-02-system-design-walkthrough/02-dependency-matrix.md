@@ -116,8 +116,8 @@ Dùng khi một design đã chốt bị sửa lại: phải mở lại các desi
 | D02 | D03, D08, D10, D11, D14, D16 | Danh sách actor và hệ thống ngoài (email, SSO, payment, PMS) phải xuất hiện giống nhau trên container, component, flow và bản squad |
 | D03 | D04, D06, D07, D08, D09, D16, D17, D01 | Đổi/gộp/tách service → đổi boundary ERD, danh mục topic, route Gateway, box container, FE service layer, cột "Service" trong ma trận; justification maintainability/scalability |
 | D04 | D05, D10, D11, D16, D01, API contract | Entity đổi → kiểm tra shard key, cache key; Domain Model + Repository trong check L1 của component; ERD squad; payload trong API contract |
-| D05 | D06, D07, D08, D10, D11, D12, D14, D15, D17, D18, ERD v03 | DB / Redis / Elasticsearch / shard / kho ảnh trên container; consumer group theo shard; Redis và `503` khi lỗi; máy đặt DB ở deployment; luật bộ chữ của tên ở form FE và PMS; ví dụ performance/scalability (D05 §12); ngân sách CPU và ngưỡng ES → B1 (D05 §3.2, §7.8, §9.5, đề xuất PQ-62) → D07, D14, D15, D17, ERD v03 |
-| D06 | D07, D08, D10, D11, D14, D15, D17, D18, ERD v03, API/PMS contract | ACL/quota → D07; topology/group → D08; idempotency và ba cặp PMS → D10/D11/D14; recovery → D15; trade-offs → D17; partner schema/deadline → D18/S1-16; bảng/cột → PQ-54 |
+| D05 | D06, D07, D08, D10, D11, D12, D14, D15, D17, D18, ERD | DB / Redis / Elasticsearch / shard / kho ảnh trên container; consumer group theo shard; Redis và `503` khi lỗi; máy đặt DB ở deployment; luật bộ chữ của tên ở form FE và PMS; ví dụ performance/scalability (D05 §12); ngân sách CPU và ngưỡng ES → B1 (D05 §3.2, §7.8, §9.5, đề xuất PQ-62) → D07, D14, D15, D17, ERD |
+| D06 | D07, D08, D10, D11, D14, D15, D17, D18, ERD, API/PMS contract | ACL/quota → D07; topology/group → D08; idempotency và ba cặp PMS → D10/D11/D14; recovery → D15; trade-offs → D17; partner schema/deadline → D18/S1-16; bảng/cột → PQ-54 |
 | D07 | D08, D09, D10, D11, D12, D14, D15, D17 | Gateway, Discovery có credential, rate limit, circuit breaker trên container BE và FE; token và mã lỗi → D09, D12; readiness và timeout → D10, D11; luồng failover → D14; Máy 4, TLS, domain → D15; trade-off → D17 |
 | D08 | D10, D11, D14, D15, D16 | Component phải nằm trong đúng container; flow đi đúng container; mapping container → máy; system design squad |
 | D09 | D12, D13, D14, D15, D17 | Tên container và quy tắc phụ thuộc của 2 FE component; luồng bắt đầu từ FE → D14; nginx, cấu hình URL → D15; trade-off → D17 |
@@ -160,7 +160,7 @@ Phát hiện khi rà soát ngày 2026-11-24. Đây là **đề xuất sửa**; c
 | Danh sách city, sub-region squad đối tác | D04, D05, D11 | ✅ CP duyệt 12 `cityCode` (K50); `country_shard_map` không cần dùng chung (PQ-10); Squad 10 ở Hàn Quốc, Nhật Bản (K44, PQ-36) | S1-02, S1-14 |
 | ~~API REST giữa PP FE và Booking chưa có~~ (đã xử lý 2026-11-26) | Không còn chặn | D10 xác nhận D12 §5 (PQ-60 ✅), thêm lặp lại an toàn, `409`, `504`; đổi thì chỉ sửa Booking API và Mapper | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d12-fe-component-business/01-booking-components-walkthrough#5. API đề xuất cho frontend\|D12 §5]] |
 | CP + Squad 10 chưa xác nhận đề xuất PMS | D18, D06, D11 | Gửi CP (PQ-42); design đi tiếp theo đề xuất, dùng mock nếu trễ | [[design-rationales/integration-design-rationales/02-pms-shared-design-rationale\|PMS Shared Design Rationale]] |
-| Schema theo PQ-13, PQ-23 | D04, D05, D10 | ✅ Chốt ở PQ-43 (R15); tài liệu chữ đã sửa, hình ERD sửa ở PQ-38 | S1-19, PQ-38 |
+| Schema theo PQ-13, PQ-23 | D04, D05, D10 | ✅ Chốt ở PQ-43 (R15); tài liệu chữ đã sửa, hình ERD v0.2.1 (Tran Dinh Hai vẽ 2026-11-29, nhánh `feature/hai/d04-erd-fixes-S1-19`, chờ Bách review) | S1-19, PQ-38 |
 
 ## 🔗 Liên kết kiến thức
 - [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/00-index|PLAN-M1-02 Index]]

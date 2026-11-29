@@ -258,7 +258,7 @@ Hạn lấy từ [[meeting-minutes/sprint-1-22-11-2026/02-2026-11-24-daily-stand
 | 2 | Nhắc giảng viên về Forum D03, D04 (S1-32) | Hải | 25/11 09:00 | - | ⚪ [[sandbox/handoffs/handoffs-milestone-1/ho-m1-01-api-contract-pp-side/02-outgoing-messages-2026-11-25\|Tin soạn sẵn §4]] |
 | 3 | Xác nhận PQ-16, PQ-30, PQ-38 (phần kiểm mạng Máy 1 - Máy 2 hết cần từ PQ-44) | Bách, Minh | 25/11 | #1 | ⏳ |
 | 4 | D05 (S1-26) | Minh | 25/11 21:00 | D03, D04, PQ-22, 27, 43 | 🟡 Nội dung xong, ở `main` từ 2026-11-26; PQ-51 (tên chữ Thái) sửa thêm 25/11; CPU và ngưỡng ES → B1 thêm 26/11 (#4e); chờ #4b, #4e ([[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d05-data-storage-strategy/01-data-storage-strategy-walkthrough\|Walkthrough]]) |
-| 4b | Review PR gộp D05 và D06, duyệt giao thức G1 → G11 (PQ-48), báo Bách phạm vi ERD v03 (PQ-46) | Minh mở PR, Bách review, cả team duyệt | [CẦN ĐIỀN] | #4, #4c | 🟡 Đã mở [PR #84](https://github.com/8Knights-Squad-System-Architecture/pps-provider-portal-master/pull/84) vào `main`, kèm bảng "Thay đổi truy vết" của D05 §10. Nội dung vào `main` ngày 2026-11-26; các đề xuất còn chờ duyệt. Phần review D06 ở #4d |
+| 4b | Review PR gộp D05 và D06, duyệt giao thức G1 → G11 (PQ-48), báo Bách phạm vi vẽ thêm vào ERD (PQ-46) | Minh mở PR, Bách review, cả team duyệt | [CẦN ĐIỀN] | #4, #4c | 🟡 Đã mở [PR #84](https://github.com/8Knights-Squad-System-Architecture/pps-provider-portal-master/pull/84) vào `main`, kèm bảng "Thay đổi truy vết" của D05 §10. Nội dung vào `main` ngày 2026-11-26; các đề xuất còn chờ duyệt. Phần review D06 ở #4d |
 | 4c | D06 (S1-26) | Minh | 25/11 21:00 | D03, #4 (D05 §6), PQ-32 | 🟡 Có nội dung [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d06-messaging-integration/01-messaging-integration-walkthrough\|Walkthrough]], rationale 03 và catalog JSON; đã gộp với D05 trong [PR #84](https://github.com/8Knights-Squad-System-Architecture/pps-provider-portal-master/pull/84), xem #4d |
 | 4d | Review D06: giao thức và recovery (PQ-52), chuyển ERD cho vòng review (PQ-54), thông tin partner theo #7c/PQ-55 | [CẦN ĐIỀN] | [CẦN ĐIỀN] | #4c | ⏳ [[sandbox/handoffs/handoffs-milestone-1/ho-m1-05-d06-messaging-integration/00-index\|HO-M1-05]]; đầu vào có thể dùng kèm nhãn §6.5 |
 | 4e | Review PR #85: duyệt ngân sách CPU Máy 6, ngưỡng ES → B1 (G12), ngưỡng vận hành (PQ-62); chốt số ngưỡng, người gỡ cờ `MANUAL`, bảng `search_engine_flag` (gộp PQ-46) | Minh mở PR; Bách review (chờ xác nhận); cả team duyệt | [CẦN ĐIỀN] | #4 | 🟡 Đã mở [PR #85](https://github.com/8Knights-Squad-System-Architecture/pps-provider-portal-master/pull/85) từ `feature/minh/d05-S1-26`. Đáp ứng góp ý CPU và ngưỡng của Bách ở PR #84; design sau dùng kèm nhãn §6.4 |
@@ -280,10 +280,10 @@ Hạn lấy từ [[meeting-minutes/sprint-1-22-11-2026/02-2026-11-24-daily-stand
 | 10 | Review data model S1-17 → S1-19, gồm PQ-43 và phần D05 thêm (PQ-46) | Bách, Minh, Hải | 27/11 22:00 | D04, #4 | ⚪ |
 | 11 | D18 (S1-31) | Hải | 27/11 21:00 | D04, #4 (D05 §12), #4c, #6 | ⚪ |
 | 12 | D17 (S1-28) | Minh | 29/11 00:00 (gia hạn 28/11) | D05 §3.2, §7, §9, §11; D06 rationale §3; D07 §9, §13 và rationale 07 §4, §5; D09 §12 và rationale FE 02 §4, §5; D12 §10, D13 §5, §10 và rationale FE 03 §4, §5; D14, D15; D16 bổ sung sau | ⚪ Trích [[assignment-requirements/clarifications/02-2026-11-25-elasticsearch-fts\|CL-02]] trong report. Chuẩn bị giải thích vai trò của chỉ mục Elasticsearch, PostgreSQL và B1 theo D05 §9.4 |
-| 13 | ERD v03 (PQ-38, gồm PQ-46) | Bách | Ngay sau #10 | #3, #4b, #4e (`search_engine_flag`), #10; rà PQ-54 (gồm index `refresh_token (revoked_at)` của D07) với PQ-38/46 | ⚪ |
+| 13 | ERD (PQ-38, gồm PQ-46). Phần đã chốt (CP P1, PQ-43, D18-2) đã vẽ ở hình ERD v0.2.1 (Tran Dinh Hai vẽ 2026-11-29, nhánh `feature/hai/d04-erd-fixes-S1-19`, chờ Bách review); không làm bản v03 riêng; đề xuất PQ-46, PQ-54, PQ-62 được duyệt thì vẽ thêm vào cùng bộ hình | Bách | Ngay sau #10 | #3, #4b, #4e (`search_engine_flag`), #10; rà PQ-54 (gồm index `refresh_token (revoked_at)` của D07) với PQ-38/46 | ⚪ |
 | 13b | SDD phần lưu trữ D05 (PQ-49) | [CẦN ĐIỀN] | Trước 01/12 | #4b | ⚪ |
 | 14 | S1-22 traceability | Minh | 28/11 | Ma trận D01 được cập nhật theo PR (PQ-30) | ⚪ |
-| 15 | D16 / S2-04 squad data model, đổi tên stub (PQ-40) | Bách + CP | 01/12 | #13, CP gửi tên bảng (28/11) | ⚪ |
+| 15 | D16 / S2-04 squad data model, đổi tên stub (PQ-40) | Bách + CP | 01/12 | #13, CP gửi tên bảng (28/11) | 🟡 2026-11-29: phần PP gửi CP đã sửa (PQ-40 ✅, ERD v0.2.1 bản tổng `json`); chờ CP ghép ở `cps-customer-portal-master` PR #126 |
 | 16 | Freeze sơ đồ · S2-14 kiểm traceability cuối | Cả team · Minh | 01/12 · 02/12 | #4b, #4e, #9, #11, #13b, #15 | ⚪ |
 | 17 | Nộp M1 | Cả team | 04/12 18:00 | #16 | ⚪ |
 
@@ -325,7 +325,7 @@ Hạn lấy từ [[meeting-minutes/sprint-1-22-11-2026/02-2026-11-24-daily-stand
 | D15 | §3, §7.2, §7.8, §9, §12 | Máy 6, giới hạn RAM / CPU (`cpus`, `cpu_shares`), ngưỡng cảnh báo, nơi đặt công cụ đo, thứ tự khởi động, encoding `UTF8` và `lc_ctype`, backup (PQ-50). ✅ Đã đưa vào D15 v1 (walkthrough §3, §5, §6) |
 | D17 | §3.2, §7.8, §9.3, §9.4, §11 | Trade-off và câu vấn đáp |
 | D18 | §12 | Tên phòng publish lên PMS có thể là chữ Thái (UTF-8) |
-| ERD v03 | §12 | Cột và bảng mới (PQ-46); `search_engine_flag` nếu PQ-62 duyệt |
+| ERD (vẽ thêm khi duyệt) | §12 | Cột và bảng mới (PQ-46); `search_engine_flag` nếu PQ-62 duyệt |
 
 #### CPU Máy 6 và ngưỡng ES → B1 (đề xuất, PQ-62)
 
@@ -367,7 +367,7 @@ Tóm tắt để tra nhanh. **Số gốc ở [[sandbox/planning/plan-milestone-1
 |---|---|---|
 | Bảy service, Kafka một broker chung CP, đường biên PMS Integration | ✅ D03; D05 `df89cdd` đã tích hợp vào D06 | Dùng làm topology. Booking failover cấp instance, broker RF1 |
 | `rs.*` | 📌 Bản contract PR #3 ở `5e71144`, gồm một DLT do PP đề xuất | Đối chiếu lại PR trước khi chốt hoặc gửi thay đổi |
-| `pp.*`, projection/offset, retry/DLT, schema và recovery | 📝 PQ-52 và PQ-54 | Dùng làm đầu vào thiết kế kèm nhãn đề xuất; ERD v03 theo #13 |
+| `pp.*`, projection/offset, retry/DLT, schema và recovery | 📝 PQ-52 và PQ-54 | Dùng làm đầu vào thiết kế kèm nhãn đề xuất; vẽ vào ERD theo #13 |
 | Quota/ACL và order CP bất định | ⏳ PQ-53 | D07 làm định lượng, D10/D14 giữ nhánh đối soát; gửi bản nháp qua PR #3 ở #7c |
 | `pms.*` và late commit | ⏳ PQ-32/33/41/42/55 | D11/D14 theo đề xuất; D18/S1-16 chốt ngoài squad, dùng mock nếu partner trễ |
 
@@ -377,7 +377,7 @@ Tóm tắt để tra nhanh. **Số gốc ở [[sandbox/planning/plan-milestone-1
 | D10/D11 → D14 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d06-messaging-integration/01-messaging-integration-walkthrough#4. Request/response, thời gian và idempotency\|D06 §4]] · [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d06-messaging-integration/01-messaging-integration-walkthrough#7. PMS — giao thức phía PP đề xuất\|§7]] | Booking idempotency/failover, PMS quote/create/cancel, sequence ack/offset và late commit |
 | D15 → D17 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d06-messaging-integration/01-messaging-integration-walkthrough#5. Consumer, lỗi, DLT và broker outage\|D06 §5]] · [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d06-messaging-integration/01-messaging-integration-walkthrough#6. Phục hồi bản sao và thứ tự publish\|§6]] | D15 chuyển thành runbook và đo GĐ2; D17 dùng bằng chứng và trade-off |
 | D18/S1-16 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d06-messaging-integration/01-messaging-integration-walkthrough#7. PMS — giao thức phía PP đề xuất\|D06 §7]] | Chốt schemas bên ngoài, ngân sách deadline, đối soát và mock với các bên |
-| ERD v03 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/00-index\|PQ-54]] | Gộp review với PQ-38/PQ-46 |
+| ERD (vẽ thêm khi duyệt) | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/00-index\|PQ-54]] | Gộp review với PQ-38/PQ-46 |
 
 **Khi #4d và #7c có kết quả:** ghi nguồn chốt vào sổ PQ, cập nhật rationale/catalog và các design đã dùng rồi đổi trạng thái ở §1, §6.3 và status-tracking. Handoff [[sandbox/handoffs/handoffs-milestone-1/ho-m1-05-d06-messaging-integration/00-index\|HO-M1-05]] giữ bản nháp câu hỏi cho CP và thứ tự downstream.
 
@@ -430,7 +430,7 @@ D08 v2 và D10 v1 đã qua rà soát cấu trúc note, mục lục, wikilink và
 | D14 | D07 §6 → §8 | ✅ Đã vẽ [[technical-documents/c4/09-2-sequence-login-refresh-logout.excalidraw\|S2]] (login, refresh, logout, fail-closed) và [[technical-documents/c4/09-3-sequence-booking-failover.excalidraw\|S3]] (Gateway chuyển instance và Kafka rebalance). E1, E2 chốt 2026-11-25, các điểm khác duyệt ở PQ-61 |
 | D15 | D07 §4, §9, §12; SDD §7, §10 | TLS nội bộ, domain cho cookie, PLAN-M2-01 PQ-118 theo (a), tắt self-preservation. ✅ Đã làm ở D15 v1 (V5, V7) |
 | D17 | D07 §9, §13; Rationale 07 §4, §5 | Trade-off và câu vấn đáp |
-| ERD v03 | PQ-61, PQ-54 | Chỉ thêm index `refresh_token (revoked_at)`, không thêm cột |
+| ERD | PQ-61, PQ-54 | Chỉ thêm index `refresh_token (revoked_at)`, không thêm cột; ghi ở field guide Account (hình ERD không vẽ index) |
 
 **D05, D06, D07, D09, D12, D13 đã ở `main` từ 2026-11-26.** Phần D05, D06 giữ nguyên commit của Minh tới `1ce58da`. Phần S1-29 (`49312de`) bị push thẳng lên `main` do nhầm khi PR #83 còn review; Luong Chi Bach revert (`76bd654`) rồi khôi phục (`62c5d7b`). Có mặt trên `main` **không** có nghĩa là các đề xuất đã duyệt. PR #83 đóng sau khi trả lời review; phần đồng bộ với D08 (id `token_revocation_store` ở D03, D07; màu chữ và tiêu đề sơ đồ theo D08; redirect sang Google, PayPal chỉ vẽ ở D09) đi qua nhánh `feature/hai/d07-S1-29` (dựng lại từ `main` ngày 2026-11-26) và [PR #86](https://github.com/8Knights-Squad-System-Architecture/pps-provider-portal-master/pull/86), vào `main` ngày 2026-11-26 (`e6637fa`). Thay đổi vào `main` luôn qua PR, không push thẳng. D06 đổi thì rà lại D07 §8, §10. Nhánh `feature/minh/d08-d10` tách từ `c5194b5`, đã rebase lên `main` (`16ced19`) rồi merge `main` có PR #86 (`e6637fa`) ngày 2026-11-26, giữ nội dung của cả hai; sau đó đổi tên thành `feature/minh/d08-d10-d11-d14` (§6.6). Mã câu hỏi mới cấp theo quy tắc ở §6.0 (kiểm mọi nhánh đang mở). Nhánh đã push thì lấy `main` mới bằng **merge**, không rebase (giống §6.4).
 
