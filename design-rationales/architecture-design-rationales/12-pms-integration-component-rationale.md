@@ -78,6 +78,8 @@ Rủi ro mở: hai câu hỏi mới phát sinh ở D11. PQ-65: khóa của `pms.
 
 **Cập nhật 2026-11-29.** PQ-65 đóng theo D18-2: rating theo `providerId`, ERD v0.2.1 đã theo. PQ-55 được CP đồng ý ngày 2026-11-28 (K81 → K85) và vẫn chờ Squad 10; walkthrough D11 §4, §5 và đặc tả §3 đã cập nhật. Sơ đồ C4 05 không đổi.
 
+**Cập nhật 2026-11-30.** PQ-64 đóng theo D18-7: PMS Integration giữ ba bản sao provider, branch và phòng đã bật chia sẻ. Walkthrough D11 và đặc tả C4 05 đã sửa phần chữ (sửa 2026-11-30, Tran Dinh Hai, chờ Tran Nhat Minh review); hình C4 05 và việc gán component, domain model cho dữ liệu mới chờ sửa.
+
 ## 5. Tác động tới quality attributes
 
 | Thuộc tính | Tác động |
@@ -98,7 +100,7 @@ Rủi ro mở: hai câu hỏi mới phát sinh ở D11. PQ-65: khóa của `pms.
 | D11-7, D11-8 | 📝 Plan v3, chờ review của team |
 | Giao thức với Shared PMS (PM1 → PM13) | 🤝 PP đề xuất, chờ CP và Squad 10 (PQ-42); kết quả chưa biết PQ-55 (CP đồng ý, chờ Squad 10) |
 | Phần D05, D07 dùng trong D11 | 📝 PQ-48 · ✅ PQ-61 (D07) |
-| PQ-64 | ⏳ Mở cho team PP |
+| PQ-64 | ✅ Đóng theo D18-7 (Tran Dinh Hai 2026-11-29) |
 | PQ-65 | ✅ Đóng theo D18-2 (Tran Dinh Hai 2026-11-28) |
 | Review của team cho D11 | ⏳ Chưa có |
 

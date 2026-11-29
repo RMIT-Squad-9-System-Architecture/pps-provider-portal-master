@@ -17,14 +17,14 @@ created: 2026-11-28
 
 | # | Điểm | Đề xuất trong bản nháp | Ghi chú |
 |---|---|---|---|
-| 1 | Giá trị `squadCode` | `SQUAD-9`, `SQUAD-10` | Plan 0.1 chỉ nói "thêm `squadCode`", chưa có giá trị |
-| 2 | `source` của envelope thêm `PMS` | `PP`, `CP`, `PMS` | Contract Squad 9 chỉ có `CP`, `PP` |
-| 3 | Tên lỗi mới | `SUBSCRIPTION_INACTIVE`, `LISTING_NOT_PUBLISHED`, `STALE_LISTING_VERSION`, `BOOKING_NOT_FOUND` | Theo mẫu `<ĐỐI TƯỢNG>_NOT_FOUND` của contract Squad 9. ✅ `BOOKING_NOT_FOUND` chốt 2026-11-29 (dùng lại mã có sẵn, ở PMS tra theo `pmsBookingId`), thay cho `NOT_FOUND` của PMS plan |
-| 4 | Quote qua PMS không có giảm giá Premium | `discount` luôn `null` | Theo PM6: PMS không mang giảm giá Premium |
-| 5 | D18-1 → D18-4 | ✅ D18-1 (§5.1, §5.3), D18-2 (§3, §6), D18-3 (§4.1, §7) chốt 2026-11-28. D18-4 (§5.2) viết theo PQ-13, PQ-43 đã chốt từ trước | Không còn điểm để trống |
-| 6 | PQ-55 | ✅ Đã đưa câu trả lời của CP vào §2, §5.2, §5.3, §5.5 | CP đồng ý 2026-11-28, Hải chấp nhận 4 điều kiện; chờ Squad 10 |
-| 7 | Mã lỗi `BOOKING_IN_PROGRESS` | `retryable` true, dùng khi lệnh hủy tới lúc create của cùng khóa đang chạy | Theo D18-1 |
-| 8 | Gia hạn được mở từ 30 ngày trước hạn | 30 ngày | Con số đề xuất trong D18-3, đổi được |
+| 1 | Giá trị `squadCode` | `SQUAD-9`, `SQUAD-10` | Plan 0.1 chỉ nói "thêm `squadCode`", chưa có giá trị · ✅ Bách đồng ý 2026-11-29; với `pms.rating.snapshot` thì `squadCode` = `partnerSquadCode` (đã sửa §2) |
+| 2 | `source` của envelope thêm `PMS` | `PP`, `CP`, `PMS` | Contract Squad 9 chỉ có `CP`, `PP` · ✅ Bách đồng ý 2026-11-29; `PMS` chỉ dùng trên topic `pms.*` |
+| 3 | Tên lỗi mới | `SUBSCRIPTION_INACTIVE`, `LISTING_NOT_PUBLISHED`, `STALE_LISTING_VERSION`, `BOOKING_NOT_FOUND` | Theo mẫu `<ĐỐI TƯỢNG>_NOT_FOUND` của contract Squad 9. ✅ `BOOKING_NOT_FOUND` chốt 2026-11-29 (dùng lại mã có sẵn, ở PMS tra theo `pmsBookingId`), thay cho `NOT_FOUND` của PMS plan · ✅ Bách đồng ý 2026-11-29 |
+| 4 | Quote qua PMS không có giảm giá Premium | `discount` luôn `null` | Theo PM6: PMS không mang giảm giá Premium · ✅ Bách đồng ý 2026-11-29 |
+| 5 | D18-1 → D18-4 | ✅ D18-1 (§5.1, §5.3), D18-2 (§3, §6), D18-3 (§4.1, §7) chốt 2026-11-28. D18-4 (§5.2) viết theo PQ-13, PQ-43 đã chốt từ trước | Không còn điểm để trống · ✅ Bách đồng ý 2026-11-29 (câu trả lời ghi trùng nội dung dòng 4, chờ Bách xác nhận) |
+| 6 | PQ-55 | ✅ Đã đưa câu trả lời của CP vào §2, §5.2, §5.3, §5.5 | CP đồng ý 2026-11-28, Hải chấp nhận 4 điều kiện; chờ Squad 10 · ✅ Bách đã đối chiếu K81 → K85 ngày 2026-11-29: khớp |
+| 7 | Mã lỗi `BOOKING_IN_PROGRESS` | `retryable` true, dùng khi lệnh hủy tới lúc create của cùng khóa đang chạy | Theo D18-1 · ✅ Bách đồng ý 2026-11-29 |
+| 8 | Gia hạn được mở từ 30 ngày trước hạn | 30 ngày | Con số đề xuất trong D18-3, đổi được · ✅ Bách đồng ý, chốt 30 ngày 2026-11-29 |
 
 ## Quyết định D18 đã chốt
 
@@ -36,6 +36,13 @@ created: 2026-11-28
 | D18-4 | `PARTNER_COLLECTED` trong PMS contract nghĩa là gì | Squad gửi booking đã thu tiền; PP chủ phòng giữ phòng, ghi booking, không đụng tới tiền (không escrow, không PayPal, không hoàn tiền), giữ `total` để lễ tân xem; luật hủy theo squad thu tiền; hai squad tự thanh toán với nhau ngoài sandbox | Không phải quyết định mới: chép từ PQ-13 (2026-11-24), PQ-43 (2026-11-25, Rationale 03 R15) và PMS plan 0.1 §7 sang contract | Đã chốt ở PQ-13, PQ-43 |
 | D18-5 | Lệnh hủy khi chưa biết kết quả nhận `BOOKING_NOT_FOUND` thì PMS báo CP outcome nào | **`CANCELLED`** (`cancelledBy` `CUSTOMER`, `bookingId` `null`) | Đúng việc khách đã làm; CP đã coi hủy là trường hợp được hoàn tiền (K84), không phải sửa định nghĩa `FAILED` của PMS plan. Đã loại: `FAILED` (CP phải sửa định nghĩa, khách tự hủy lại thấy "thất bại"). CP còn phải xác nhận | Tran Dinh Hai 2026-11-29 (Bách hỏi ở PR #100) |
 | D18-6 | Vòng đối soát không tự dừng, làm sao biết khóa treo | **Cảnh báo từ log**: mỗi lần hỏi lại ghi một dòng log có khóa, số lần hỏi, thời gian đã chờ (không có dữ liệu khách); Cloud Logging phát cảnh báo khi có dòng log với thời gian chờ quá 30 phút | Dùng lại cách cảnh báo từ log của Rationale 09 (đang dùng cho DLT), không thêm metric hay code export; 30 phút trùng mốc CP hiện "chờ hoặc hủy". Đã loại: chỉ ghi log (khóa treo âm thầm, điều Bách lo); metric và cảnh báo 30 phút (thêm metric và code export ở M2); cảnh báo từ 10 phút (trong 30 phút đầu hỏi lại mỗi phút là bình thường nên dễ báo nhầm). Cần chủ tài khoản C tạo alert policy trên project C (Máy 5, CP K79) | Tran Dinh Hai 2026-11-29 (Bách đề nghị ở PR #100) |
+| D18-7 | PMS Integration lấy dữ liệu đăng phòng ở đâu, và dữ liệu phòng khi gói vừa kích hoạt (PQ-64) | **Giữ 3 bản sao**: mọi provider, mọi branch, và phòng đã bật chia sẻ (có gói hay chưa) | `pp.catalogue.listing-changed` chỉ chở `providerId`, `branchId`. Có sẵn dữ liệu cả khi phòng đổi lẫn khi gói kích hoạt, cùng mẫu với Search, Booking. Đã loại: đọc lại topic khi kích hoạt (phải quét cả topic); Catalogue chép dữ liệu provider vào event phòng (Catalogue không sở hữu hồ sơ, đổi event Search và Booking đang dùng). Tải thêm trên Máy 6 ước tính khoảng 0,1% (chưa đo) | Tran Dinh Hai 2026-11-29 (Bách giao ERD, data model) |
+| D18-8 | Lưu báo giá cho khách squad đối tác ở đâu | **Dùng chung `booking_quote`**; booking qua PMS có `quote_id` | Contract hai squad yêu cầu dùng giá đã lưu theo `quoteId`, nhận quote hết hạn nếu tiền được thu trước hạn. Đã loại: bảng `partner_quote` riêng (gần trùng bảng cũ); tính lại giá khi đặt (trái contract, giá có thể lệch số khách đã trả) | Tran Dinh Hai 2026-11-29 |
+| D18-9 | Lệnh hủy tới sau khi khách đã trả phòng | **Từ chối `BOOKING_ENDED`** khi hôm nay (giờ branch) đã qua `checkOut` | Không hủy được kỳ ở đã xong dù luật bên squad thu tiền lỏng; khớp phần Booking của CP (`pms-master` PR #6). Đã loại: nhận mọi lệnh hủy; chặn từ ngày nhận phòng (áp luật Squad 9 lên Squad 10) | Tran Dinh Hai 2026-11-29 |
+| D18-10 | Tên mã lỗi khi chủ phòng không có booking cho khóa được hỏi | **Giữ `BOOKING_NOT_FOUND`** ở chặng PMS ↔ chủ phòng, khóa `pmsBookingId` | Đúng mẫu `<ĐỐI TƯỢNG>_NOT_FOUND`, đã có trong D18. Phần Booking của CP dùng cùng tên ở chặng Customer Portal với khóa `orderId`, nên mỗi phần ghi rõ chặng. Đã loại: `NOT_FOUND` (quá chung); `BOOKING_NOT_CREATED` (cả hai bên phải sửa) | Tran Dinh Hai 2026-11-29 |
+| D18-11 | Booking Relay có giữ thông tin khách không | **Chỉ giữ khi còn có thể phải gửi lại create; có kết quả cuối thì xóa** | Giữ dữ liệu cá nhân ít nhất (BE-M05); thông tin vẫn còn ở chủ phòng và squad đặt. Đã loại: giữ thêm 30 ngày; không xóa | Tran Dinh Hai 2026-11-29 (CP hỏi ở `pms-master` PR #6 mục 12.6) |
+| D18-12 | Bản ghi thanh toán giữa hai squad | **Đồng ý đề xuất của CP, sửa điều kiện**: `NOT_DUE` khi booking bị từ chối **hoặc bị hủy** | Không có message nào báo cho PMS rằng tiền đã hoàn; squad thu tiền phải hoàn mỗi khi hủy. Đã loại: chỉ lưu số liệu, không có trạng thái; không ghi gì | Tran Dinh Hai 2026-11-29 (CP hỏi ở `pms-master` PR #3 ngày 28/11) |
+| D18-13 | Booking Relay kết thúc một lượt tạo booking thế nào (K88 của CP) | **Mỗi lượt đúng một outcome `CREATE_RESOLVED`**, kể cả khi đã trả lời kịp hoặc bị từ chối | Bên đặt mất câu trả lời vẫn nhận được kết quả; khớp phần Booking của CP. Đã loại: chỉ gửi sau `OUTCOME_UNKNOWN` (đơn mất câu trả lời có thể chờ mãi); để mở khi gửi Squad 10 | Tran Dinh Hai 2026-11-30 |
 
 ## Đề nghị cập nhật tài liệu của người khác
 
@@ -72,7 +79,7 @@ The Customer Portal parts (`pms.search.*`, `pms.booking.*`, `pms.rating.summarie
 | Field | Type | Rule |
 |---|---|---|
 | `source` | string, `PP`, `CP` or `PMS` | Producer |
-| `squadCode` | string, `SQUAD-9` or `SQUAD-10` | Squad of the producer. When the PMS produces, the squad whose request it carries |
+| `squadCode` | string, `SQUAD-9` or `SQUAD-10` | Squad of the producer. When the PMS produces, the squad whose request or data it carries; on `pms.rating.snapshot` this equals `partnerSquadCode` |
 | `deadlineAt` | timestamp, `pms.reservation.create.request` and `pms.reservation.cancel.request` only | `sentAt` of the requesting CP's attempt that the PMS is forwarding, plus 10 s. The PMS keeps the same value when it resends to the owning PP (PQ-55) |
 
 - **Correlation.** The `correlationId` stays the same across both hops, from the requesting CP to the owning PP and back (PM4).
@@ -82,6 +89,7 @@ The Customer Portal parts (`pms.search.*`, `pms.booking.*`, `pms.rating.summarie
 - **Idempotency.** The responder handles each `correlationId` once and sends the stored response again for a resend. Business keys: `roomId` and `listingVersion` for listings, `pmsBookingId` for bookings, `outcomeId` for outcomes.
 - **Shared types.** `Money`, `CityRef`, `RoomType`, `ProviderCategory`, `Amenity`, `BookingStatus` and `CancelledBy` keep their meaning from the squad contracts. Every price is in `USD`.
 - **Data never sent through the PMS:** passwords, login email or phone of a provider, passports, birthdays, card data, PayPal accounts, Premium discounts (PM6, PM7).
+- **Guest data in the PMS (D18-11).** The Booking Relay keeps the guest fields of a create only while it may still have to send that create to the owning PP again (§5.5). It erases them once the final result is known. Its routing record keeps no guest data.
 
 ### 3. Topics
 
@@ -100,28 +108,29 @@ The Customer Portal parts (`pms.search.*`, `pms.booking.*`, `pms.rating.summarie
 | `pms.reservation.outcome` | owning PP | PMS | `pmsBookingId` | `PartnerBookingOutcome` |
 | `pms.rating.snapshot` | PMS | owning PP | `providerId` | `PartnerRatingSnapshot` |
 
-Who creates each topic on each broker is an open point of the PMS plan (§10).
+On each squad's broker, the consumer of a topic creates it, with 3 partitions (rule 8.4 of Squad 9's contract, the same rule as the Customer Portal search part). Squad 10 has not confirmed this for the topics above.
 
 ### 4. Listings
 
 #### 4.1 Publish or update (`SharedListing`)
 
-The PP sends a room only while its provider's PMS subscription is active (PP-PMS-S02). Every change of a shared room sends the full static record again with a higher `listingVersion`.
+The PP sends a room only while its provider's PMS subscription is active (PP-PMS-S02). It sends the full static record again with a higher `listingVersion` whenever the room, its branch or its provider's public profile changes.
 
 | Field | Type | Required | Rule |
 |---|---|---|---|
 | `roomId` | string (UUID) | yes | ID of the room in the owning PP |
 | `listingVersion` | integer | yes | Increases on every change; the PMS keeps the highest version and ignores older ones |
-| `provider` | object | yes | `providerId` (UUID), `name`, `category` (`ProviderCategory`) |
+| `provider` | object | yes | `providerId` (UUID), `name`, `category` (`ProviderCategory`), `logoUrl` (public URL or null), `description` (public, up to 2,000 characters, empty string when none), `publicContact.website` (URL or null), `publicContact.phone` (E.164 or null). Only public data; never the login email or phone, or payment data |
 | `branch` | object | yes | `branchId`, `name`, `address`, `city` (`CityRef`, PM12) |
 | `name` | string | yes | Room name |
 | `roomType` | `RoomType` | yes | |
-| `description` | string | yes | UTF-8; names may be in Thai or another local script (PQ-51) |
+| `description` | string | yes | Room description, up to 2,000 characters, empty string when none. UTF-8; names may be in Thai or another local script (PQ-51) |
+| `maxGuests` | integer | yes | Adults plus children one room can hold |
 | `amenities` | array of `Amenity` | yes | |
-| `imageUrls` | array of string | yes | Public URLs that do not expire |
+| `imageUrls` | array of string | yes | 1 to 10 public URLs that do not expire; the first is the cover |
 | `basePricePerNight` | `Money` | yes | Base price, without any discount |
 | `totalRooms` | integer | yes | Total rooms of this type; not availability for a stay (PM6) |
-| `subscriptionValidTo` | date | yes | Last day of the provider's paid PMS subscriptions, so the PMS can check it on every operation (PM10). When the provider has already paid the next year (§7), it is the last day of that next year |
+| `subscriptionValidTo` | date | yes | Last day of the provider's paid PMS subscriptions, so the PMS can check it on every operation (PM10). When the provider has already paid the next year (§7), it is the last day of that next year. An ISO-8601 date, read in the time zone of `branch.city.timeZone`: the subscription covers the whole day and ends at 00:00 the next day |
 
 Response `ListingAck`
 
@@ -134,11 +143,20 @@ Response `ListingAck`
 
 Errors: `STALE_LISTING_VERSION` (`retryable` false) when the PMS already holds a higher version; `SUBSCRIPTION_INACTIVE` (`retryable` false) when `subscriptionValidTo` is in the past.
 
+**Only the latest request counts.** The PP applies a `ListingAck` or an error only when it answers its latest request for that room (matched by `correlationId`). An answer to an older version, including `STALE_LISTING_VERSION`, is dropped. When the room, its branch or its provider changes while a publication is not acknowledged yet, the PP sends the new record with a higher `listingVersion`.
+
 ```json
 {
   "roomId": "e6a2d9c4-1f7b-4e3a-8c5d-2b9f0a7e4c16",
   "listingVersion": 7,
-  "provider": { "providerId": "0b7f4c2e-5d1a-4e8b-9c3f-6a2d8e1b7f40", "name": "Saigon Riverside Hotel", "category": "HOTEL" },
+  "provider": {
+    "providerId": "0b7f4c2e-5d1a-4e8b-9c3f-6a2d8e1b7f40",
+    "name": "Saigon Riverside Hotel",
+    "category": "HOTEL",
+    "logoUrl": "https://img.example.com/providers/0b7f4c2e/logo.webp",
+    "description": "Riverside hotel in District 1.",
+    "publicContact": { "website": "https://saigon-riverside.example", "phone": "+842838000000" }
+  },
   "branch": {
     "branchId": "5c1e8a7d-2f4b-4d6e-9a3c-7b0d1e5f2a84",
     "name": "Saigon Riverside Hotel - District 1",
@@ -148,6 +166,7 @@ Errors: `STALE_LISTING_VERSION` (`retryable` false) when the PMS already holds a
   "name": "Deluxe Double",
   "roomType": "DOUBLE_BED",
   "description": "Double room with a river view",
+  "maxGuests": 2,
   "amenities": ["FREE_WIFI", "PRIVATE_BATHROOM", "AIR_CONDITIONING"],
   "imageUrls": ["https://img.example.com/rooms/e6a2d9c4/1.jpg"],
   "basePricePerNight": { "currency": "USD", "value": "45.00" },
@@ -164,6 +183,8 @@ Errors: `STALE_LISTING_VERSION` (`retryable` false) when the PMS already holds a
 | `listingVersion` | integer | yes | Higher than the last published version |
 | `reason` | `PROVIDER_UNSHARED`, `ROOM_ARCHIVED` or `SUBSCRIPTION_ENDED` | yes | |
 
+A provider that is disabled or deleted is sent as `PROVIDER_UNSHARED` for each of its rooms; an archived branch is sent as `ROOM_ARCHIVED` for each of its rooms.
+
 Withdrawing stops new quotes and bookings for the room. Bookings already made continue (PM11).
 
 ### 5. Partner bookings
@@ -179,11 +200,26 @@ A customer of the requesting squad books a room of the owning squad. The request
 | `checkIn`, `checkOut` | date | yes | Same rules as the squad contract (at most 30 nights, `checkIn` not before today in the branch time zone) |
 | `quantity` | integer | yes | 1 to 20 |
 
-The response is the squad contract's `Quote`. `discount` is always `null`, because the PMS never carries Premium status (PM6). A quote does not hold rooms; it expires after 15 minutes.
+Response `Quote`
 
-Errors: `ROOM_NOT_FOUND`, `LISTING_NOT_PUBLISHED`, `SUBSCRIPTION_INACTIVE`, `INVALID_DATE_RANGE`, `INVALID_QUANTITY`, `NOT_ENOUGH_ROOMS`.
+| Field | Type | Rule |
+|---|---|---|
+| `quoteId` | string (UUID) | Issued and stored by the owning PP |
+| `roomId` | string (UUID) | |
+| `checkIn`, `checkOut` | date | |
+| `nights` | integer | |
+| `quantity` | integer | |
+| `pricePerNight` | `Money` | Base price |
+| `subtotal` | `Money` | `pricePerNight` x `nights` x `quantity` |
+| `discount` | null | Always null, because the PMS never carries Premium status (PM6) |
+| `total` | `Money` | Equal to `subtotal` |
+| `expiresAt` | timestamp | 15 minutes after the quote is created |
 
-A quote creates no record in the owning PP; the PP only forwards it to its booking service and returns the result (SM-17 T5, D18-1).
+The Booking Relay adds the owning `squadCode` when it answers the requesting CP. A quote does not hold rooms.
+
+Errors: `ROOM_NOT_FOUND`, `LISTING_NOT_PUBLISHED`, `SUBSCRIPTION_INACTIVE`, `INVALID_DATE_RANGE`, `INVALID_QUANTITY`, `NOT_ENOUGH_ROOMS`, `BOOKING_UNAVAILABLE` (`retryable` true, see §5.2).
+
+**The owning PP stores the quote (D18-8).** The create of §5.2 uses the stored price and dates of this `quoteId`. A quote creates no forwarded-booking record in the PMS Integration Service (SM-17 T5, D18-1); the booking service keeps the quote.
 
 #### 5.2 Create (`PartnerBookingRequest` → `PartnerBooking`)
 
@@ -191,10 +227,13 @@ A quote creates no record in the owning PP; the PP only forwards it to its booki
 |---|---|---|---|
 | `pmsBookingId` | string | yes | Given by the PMS; the owning PP creates at most one booking per value |
 | `quoteId` | string (UUID) | yes | From 5.1; the owning PP uses its stored price |
+| `roomId` | string (UUID) | yes | Same as the quote |
+| `checkIn`, `checkOut` | date | yes | Same as the quote |
+| `quantity` | integer | yes | Same as the quote |
 | `requestingSquadCode` | string | yes | Squad whose customer books |
 | `guest` | object | yes | `fullName`, `email`, `phone`, `countryCode` only (PM7) |
-| `adults`, `children` | integer | yes | Guest counts |
-| `payment` | object | yes | `mode` `PARTNER_COLLECTED`, `collectedBySquadCode`, `total` (`Money`). See "`PARTNER_COLLECTED`" below |
+| `adults`, `children` | integer | yes | Guest counts; `adults` at least 1; `quantity` at most `adults` + `children` |
+| `payment` | object | yes | `mode` `PARTNER_COLLECTED`, `status` `CAPTURED`, `collectedBySquadCode`, `amount` (`Money`, equal to the quote `total`), `capturedAt` (timestamp the requesting squad's gateway confirmed the capture). See "`PARTNER_COLLECTED`" below |
 
 Response `PartnerBooking`
 
@@ -203,17 +242,28 @@ Response `PartnerBooking`
 | `pmsBookingId` | string | |
 | `bookingId` | string (UUID) | Booking ID in the owning PP |
 | `status` | `BookingStatus` | `PENDING_APPROVAL` after create |
-| `checkIn`, `checkOut`, `quantity` | | |
-| `total` | `Money` | |
+| `roomId` | string (UUID) | |
+| `checkIn`, `checkOut` | date | |
+| `quantity`, `adults`, `children` | integer | |
+| `total` | `Money` | The quote `total` |
+| `cancelledBy` | `CancelledBy` or null | |
+| `cancellationReason` | string or null | Up to 500 characters |
+| `createdAt`, `updatedAt` | timestamp | |
 
-Errors: `QUOTE_EXPIRED`, `NOT_ENOUGH_ROOMS`, `LISTING_NOT_PUBLISHED`, `SUBSCRIPTION_INACTIVE` (subscription ended before the booking was created, PM11).
+For its answer to the requesting CP, the Booking Relay adds the CP's `orderId`, the owning `squadCode`, and `provider`, `branch` and `roomName` from the PMS copy of the listing.
+
+Errors, all with `retryable` false: `QUOTE_NOT_FOUND`; `QUOTE_EXPIRED`, only when `payment.capturedAt` is after the quote's `expiresAt` (a quote that expired after the capture is still accepted); `QUOTE_MISMATCH` (room, dates or quantity differ from the quote); `QUANTITY_EXCEEDS_GUESTS`; `PAYMENT_NOT_COMPLETED` (`mode` or `status` is wrong); `PAYMENT_AMOUNT_MISMATCH`; `NOT_ENOUGH_ROOMS`; `LISTING_NOT_PUBLISHED`; `SUBSCRIPTION_INACTIVE` (subscription ended before the booking was created, PM11).
+
+**Codes on the Customer Portal leg.** The Booking Relay passes these codes on to the requesting CP, except `LISTING_NOT_PUBLISHED` and `SUBSCRIPTION_INACTIVE`, which it answers as `ROOM_NOT_FOUND`, the code the Customer Portal part uses for a room that is no longer shared.
+
+**No result in time.** On the quote, create and cancel topics the owning PP may answer `BOOKING_UNAVAILABLE` with `retryable` true when it has no result inside its time budget. For a quote the Booking Relay passes it on. For a create or a cancel it counts as no result: the Booking Relay resends within its 7 s window and then reconciles (§5.5). It never turns it into `FAILED`.
 
 **`PARTNER_COLLECTED` (D18-4).** A payment mode defined in this PMS contract, not in the squad contracts. It means:
 - The requesting squad has already collected the payment, into its own PayPal platform account, before it sends the create.
 - The owning PP holds the rooms and records the booking, but moves no money: no escrow, no PayPal call, no release on the check-in day, no refund on a cancel. It keeps `total` only so the receptionist can see the price of the stay.
 - When the booking is rejected or cancelled, the requesting squad refunds its own capture (PM13).
-- Cancellation follows the rules of the squad that collected the payment (PQ-13). The owning PP accepts every cancel the PMS forwards for a booking that is not already `CANCELLED`.
-- No money reaches the owning squad's provider inside the system, because the PMS never carries PayPal accounts. The two squads settle outside the sandbox. This is a known limitation (PMS plan 0.1 §7).
+- Cancellation follows the rules of the squad that collected the payment (PQ-13), with one limit set by the owning PP: a stay that has ended cannot be cancelled (§5.3, D18-9).
+- No money reaches the owning squad's provider inside the system, because the PMS never carries PayPal accounts. The two squads settle outside the sandbox, from the settlement record of §8. Only the transfer itself is a known limitation (PMS plan 0.1 §7).
 
 **Rules of the owning PP (PQ-55, agreed by Team 18 on 2026-11-28):**
 - It creates nothing after `deadlineAt`, allowing 2 s of clock skew. A request that arrives later still receives the stored result of an earlier attempt with the same `pmsBookingId`.
@@ -234,9 +284,15 @@ Cancellation follows the rules of the squad that collected the payment (PQ-13); 
 
 **Cancel while the create is still running (D18-1).** When the owning PP is still creating the booking for this key, it answers the error `BOOKING_IN_PROGRESS` with `retryable` true and changes nothing. The PMS sends the cancel again: once after 1 s inside its 7 s window, then in the reconciliation of §5.5, which never stops on its own. Once the create has finished, the cancel is handled like any other cancel.
 
+**A stay that has ended (D18-9).** The owning PP cancels a booking that is `PENDING_APPROVAL` or `CONFIRMED` while today, in the branch time zone, is not after `checkOut`. After that it answers `BOOKING_ENDED` and changes nothing. A cancel for a booking that is already `CANCELLED` returns the stored result.
+
+The response `PartnerBooking` is that of §5.2, with `status` `CANCELLED` and `cancelledBy`.
+
 Errors:
-- `BOOKING_NOT_FOUND` (`retryable` false) when no booking exists for the key; the key is still recorded as cancelled.
+- `BOOKING_NOT_FOUND` (`retryable` false) when no booking exists for the key; the key is still recorded as cancelled. On this leg the key is `pmsBookingId` (D18-10); the Customer Portal part uses the same name on its own leg, keyed by `orderId`.
 - `BOOKING_IN_PROGRESS` (`retryable` true) while the create for the key is still running.
+- `BOOKING_ENDED` (`retryable` false) when the stay has ended.
+- `BOOKING_UNAVAILABLE` (`retryable` true) when the owning PP has no result inside its time budget (§5.2).
 
 #### 5.4 Receptionist decision (`PartnerBookingOutcome`, one-way)
 
@@ -247,7 +303,8 @@ Errors:
 | `bookingId` | string (UUID) | |
 | `status` | `CONFIRMED` or `CANCELLED` | |
 | `cancelledBy` | `CancelledBy` or null | `RECEPTIONIST` when the receptionist cancels |
-| `decidedAt` | timestamp | |
+| `reason` | string or null | Up to 500 characters, shown to the customer |
+| `occurredAt` | timestamp | When the owning PP recorded the decision |
 
 The PMS forwards the decision to the requesting CP on `pms.booking.outcome`. When the status is `CANCELLED`, the requesting squad refunds its own capture (PM13).
 
@@ -260,8 +317,9 @@ Agreed by Team 18 on 2026-11-28 with four conditions, accepted by Team 17 on the
 | 1. Answer to the requesting CP | When the owning PP has not answered a create within 7 s, the PMS answers `pms.booking.create.response` with envelope `status` `OK` and the payload state `OUTCOME_UNKNOWN`. It is not an error, so the CP stops resending. The answer and every later `pms.booking.outcome` carry the CP's `orderId` and the PMS booking reference |
 | 2. Only one attempt goes on | The PMS forwards to the owning PP only an attempt whose `deadlineAt` has not passed. Later attempts with the same `correlationId` receive the current result. An attempt that has expired when the PMS reads it is skipped without an answer. When attempt 4 has expired and no attempt was forwarded, the PMS knows no booking exists and sends `FAILED` on `pms.booking.outcome` |
 | 3. Asking the owning PP again | The Booking Relay resends the create (or the cancel) to the owning PP with the same `pmsBookingId` every minute for 30 minutes, then about every 10 minutes until the owning PP answers. It never stops on its own. It logs every resend with the key, the number of the resend and the time waited, and no guest data. A log-based alert fires when a resend has waited more than 30 minutes, so a key that stays unknown is never silent |
-| 4. Final result | For a create: a stored booking → `CREATED` on `pms.booking.outcome`; `BOOKING_NOT_FOUND` after `deadlineAt` → `FAILED`. For a cancel: the owning PP's `PartnerBooking` with status `CANCELLED` → `CANCELLED`; `BOOKING_NOT_FOUND` (no booking was made and the key is now recorded as cancelled) → `CANCELLED` with `cancelledBy` `CUSTOMER` and `bookingId` null. The requesting squad refunds on either `CANCELLED` |
-| 5. Customer and money | The partner customer decides whether to cancel or keep waiting; the requesting CP never cancels on its own. After 30 minutes the CP may offer "wait or cancel for a refund". The requesting squad refunds only after a `CANCELLED` or `FAILED` outcome, never while the result is unknown |
+| 4. Final result | For a create: a stored booking → `CREATED` on `pms.booking.outcome`; `BOOKING_NOT_FOUND` after `deadlineAt` → `FAILED` with `failureCode` `NOT_CREATED`. For a cancel: the owning PP's `PartnerBooking` with status `CANCELLED` → `CANCELLED`; `BOOKING_NOT_FOUND` (no booking was made and the key is now recorded as cancelled) → `CANCELLED` with `cancelledBy` `CUSTOMER` and `bookingId` null. The requesting squad refunds on either `CANCELLED` |
+| 5. Customer and money | The partner customer decides whether to cancel or keep waiting; the requesting CP never cancels on its own. After 30 minutes the CP may offer "wait or cancel for a refund". The requesting squad refunds, once per order, only after a `CANCELLED` or `FAILED` outcome, never while the result is unknown |
+| 6. Every create ends once (D18-13) | Booking Relay ends **every** create with exactly one `CREATE_RESOLVED` outcome on `pms.booking.outcome`, also when it has already answered the create in time. `CREATED` carries the booking. `FAILED` means the owning PP holds no booking for this order and never will; `failureCode` says why: the rejection code (`LISTING_NOT_PUBLISHED` and `SUBSCRIPTION_INACTIVE` go out as `ROOM_NOT_FOUND`, §5.2), `NOT_CREATED` (step 4), `DEADLINE_EXPIRED` (step 2), or `CANCELLED` when the customer cancelled before Booking Relay forwarded the create. When the create was forwarded, the customer cancelled while the result was unknown and no booking was made, the requester gets `BOOKING_CANCELLED` with `bookingId` null (D18-5) and the create ends with `FAILED` `NOT_CREATED`. The messages are those of the Booking part (`pms-master` PR #6, sections 7 and 9) |
 
 The requesting CP's side (`OUTCOME_UNKNOWN`, at most 4 attempts, no refund while the result is unknown) is written in the Booking part by Team 18 (T66). Both rules apply in both directions: when a Squad 10 customer books a Squad 9 room, PP Squad 9 is the owning PP and CP Squad 10 is the requesting CP.
 
@@ -282,9 +340,13 @@ A review is about a provider as a whole, not about a room; Room is only a rating
 ### 7. Subscription and renewal
 
 - The owning PP collects the 200 USD yearly PMS subscription of its own providers (PM9, PP-PMS-S01).
-- The PMS checks `subscriptionValidTo` on every cross-platform operation, and a job runs every minute to withdraw rooms whose subscription has ended (PM10).
+- The PMS checks `subscriptionValidTo` on every cross-platform operation, and a job runs every minute to withdraw rooms whose subscription has ended (PM10). The date is read in the branch time zone (§4.1).
 - When a subscription ends, new bookings are refused; pending and confirmed bookings continue to the end (PM11). The lecturer confirmed that when a provider's subscription ends, its rooms are no longer accessible to any platform on the PMS. Letting bookings made before that continue is Squad 9's reading of PP-PMS-S02, which the lecturer's answer does not cover.
 - **Renewal (D18-3).** A provider may pay for the next year during the last 30 days of the current subscription. The next year starts the day after the current one ends. As soon as it is paid, the owning PP sends every shared room again (`pms.listing.publish`, higher `listingVersion`) with the new `subscriptionValidTo`. The PMS therefore never withdraws the rooms at the old end date, and the `pmsListingId` stays the same. A provider who renews only after the end date buys a new subscription; its rooms were withdrawn at the end date and are published again after payment.
+
+### 8. Settlement record (D18-12)
+
+The Booking Relay keeps, in the routing record of each partner booking, the owning `providerId`, the booking `total` and its currency, and a settlement status. The status is `DUE` from the check-in day, and `NOT_DUE` when the booking is rejected **or cancelled**. No message tells the PMS that a refund was made; the squad that collected the payment must refund every rejected or cancelled booking (§5.2). The squads pay what is due outside the sandbox from these records. A booking cancelled after the squads have already paid is corrected between them by hand.
 
 ---
 
@@ -296,7 +358,7 @@ A review is about a provider as a whole, not about a room; Room is only a rating
 | Chống trùng booking | `pms_booking_id` là khóa chính, `bookingId = UUIDv5(pmsBookingId)` | Khóa `pmsBookingId` | ✅ Khớp |
 | `PARTNER_COLLECTED`, không escrow | Có | Có | ✅ Khớp; nghĩa chi tiết ở D18-4 |
 | Khóa của `pms.rating.snapshot` | `providerId` (PQ-65, đóng 2026-11-29 theo D18-2) | Theo provider (D18-2) | ✅ Khớp |
-| Nguồn dữ liệu phòng khi gói vừa kích hoạt | Còn mở, **PQ-64** | Không chạm contract | Chờ team PP chọn ở review D11 |
+| Nguồn dữ liệu phòng khi gói vừa kích hoạt | Ghi còn mở (**PQ-64**) | D18-7: giữ 3 bản sao | ⚠ PQ-64 đóng 2026-11-29; D11 cần cập nhật |
 | Kiểm gói | `valid_to` + `ACTIVE` ở mỗi thao tác | `subscriptionValidTo` gửi kèm listing | ✅ Bổ sung cho nhau: PP kiểm ở phía mình, PMS kiểm ở phía PMS (PM10) |
 
 ## 🔗 Liên kết kiến thức

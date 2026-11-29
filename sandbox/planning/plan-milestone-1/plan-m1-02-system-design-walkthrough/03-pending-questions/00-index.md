@@ -17,16 +17,16 @@ aliases: [PLAN-M1-02 Pending Questions, Câu hỏi chờ chốt PLAN-M1-02, Pend
 | #   | Note                                                                                                                                               | Ai làm        | Nội dung                                                                                                                                                           | Còn mở                   |
 | --- | -------------------------------------------------------------------------------------------------------------------------------------------------- | ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------ |
 | 01  | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/01-lecturer-questions\|Hỏi thầy]]                    | Thầy (PP gửi) | PQ-02, PQ-04: ✅ thầy đã trả lời, đúng giả định (ghi nhận 2026-11-29, [[assignment-requirements/forum-qna/discussion-04/03-interpretation\|Forum D04]]); PQ-01, PQ-03: ✅ thầy đã trả lời, khớp giả định ([[assignment-requirements/forum-qna/discussion-03/03-interpretation\|Forum D03]]) | 0 câu chờ |
-| 02  | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/02-pp-team\|Team PP]] | Team PP | Câu mở PQ-52, 64. Việc chờ PQ-16, 30, 46, 48, 49, 54, 62 (PQ-38, PQ-65 ✅ 2026-11-29) | 2 câu, 7 việc chờ |
+| 02  | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/02-pp-team\|Team PP]] | Team PP | Câu mở PQ-52. Việc chờ PQ-16, 30, 46, 48, 49, 54, 62 (PQ-38, PQ-64, PQ-65 ✅ 2026-11-29) | 1 câu, 7 việc chờ |
 | 03  | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/03-cp-team\|Team CP]] | Team CP | Câu mở PQ-53. Việc chờ PQ-09, 47 (PQ-40 ✅ 2026-11-29) | 1 câu, 2 việc chờ |
-| 04  | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/04-closed-history\|Đã chốt]] | - | 94 mục đã chốt, kèm nguồn và mã gốc | - |
+| 04  | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/04-closed-history\|Đã chốt]] | - | 95 mục đã chốt, kèm nguồn và mã gốc | - |
 | 05  | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/05-d04-decision-analysis\|Phân tích D04 D1 → D4]]    | -             | Phương án, ưu nhược của 4 quyết định D04 (tham khảo)                                                                                                               | -                        |
 | 06  | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/06-cp-alignment-2026-11-24\|Phản hồi CP 2026-11-24]] | -             | CP trả lời C1 → C10, P1 → P4, X1 → X11, O1 → O4 và PP xử lý từng điểm (tham khảo)                                                                                  | -                        |
 
 ```mermaid
 flowchart LR
-    L["Hỏi thầy<br/>0 câu chờ"] --> H["Đã chốt<br/>94 mục"]
-    PP["Team PP<br/>2 câu, 7 việc chờ"] --> H
+    L["Hỏi thầy<br/>0 câu chờ"] --> H["Đã chốt<br/>95 mục"]
+    PP["Team PP<br/>1 câu, 7 việc chờ"] --> H
     CP["Team CP<br/>1 câu, 2 việc chờ"] --> H
     style L fill:#fdebd0,stroke:#e67e22,color:#1a1a1a
     style PP fill:#1F618D,stroke:#154360,color:#ffffff
@@ -36,7 +36,7 @@ flowchart LR
 
 ## 1. Dashboard
 
-Còn **3 câu và 9 việc chờ**, đều là câu mở của team/partner; không còn câu nào chờ giảng viên. Walkthrough D06 và D14 dùng các quyết định đã chốt và đánh dấu đề xuất theo từng nguồn. D14 đã có bản v1, các PQ dưới đây tiếp tục giới hạn phần có thể chốt của từng thiết kế (xem [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d14-feature-flow-traces/01-feature-flow-traces-walkthrough|walkthrough D14]] và [[sandbox/handoffs/handoffs-milestone-1/ho-m1-10-d14-feature-flow-traces/00-index|HO-M1-10]]).
+Còn **2 câu và 9 việc chờ**, đều là câu mở của team/partner; không còn câu nào chờ giảng viên. Walkthrough D06 và D14 dùng các quyết định đã chốt và đánh dấu đề xuất theo từng nguồn. D14 đã có bản v1, các PQ dưới đây tiếp tục giới hạn phần có thể chốt của từng thiết kế (xem [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d14-feature-flow-traces/01-feature-flow-traces-walkthrough|walkthrough D14]] và [[sandbox/handoffs/handoffs-milestone-1/ho-m1-10-d14-feature-flow-traces/00-index|HO-M1-10]]).
 
 | Mục | Phần còn chờ | Design / task ảnh hưởng |
 |---|---|---|
@@ -48,7 +48,7 @@ Còn **3 câu và 9 việc chờ**, đều là câu mở của team/partner; kh�
 | PQ-55 | ✅ CP đồng ý 2026-11-28 (K81 → K85: `OUTCOME_UNKNOWN`, đối soát cùng khóa, `deadlineAt` từng lần gửi, hủy theo khóa); ⏳ chờ Squad 10 trước khi chốt contract PMS, xem Đã chốt | D11, D14, D18, S1-16 |
 | PQ-57 | ✅ Đã chốt 2026-11-28: CP đồng ý `LOCATIONS_UNAVAILABLE` (K74), xem Đã chốt | D07, S1-15 |
 | PQ-62 | Team PP duyệt ngân sách CPU Máy 6, ngưỡng chuyển ES → B1 (G12) và ngưỡng vận hành của D05; số đo ở GĐ2 | D05, D07, D08, D14, D15, D17, ERD |
-| PQ-64 | Team PP chọn nguồn dữ liệu phòng khi gói PMS kích hoạt | D11, D14 (walkthrough), ERD |
+| PQ-64 | ✅ Đã chốt 2026-11-29 (D18-7), xem Đã chốt | D11, D14 (cập nhật theo HO-M1-12 §8) |
 
 ## 2. Tra mã gốc D06
 

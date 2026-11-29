@@ -6,7 +6,7 @@ aliases: [HO-M1-09, D11 PMS Integration Component Handoff]
 # HO-M1-09 - D11 PMS Integration Service Component - Mục lục
 
 > [!abstract] Phạm vi
-> Bàn giao kết quả D11 (S1-27): component diagram PMS Integration Service, walkthrough, hai câu hỏi mới (PQ-64; PQ-65 đã đóng theo D18-2) và những gì D14, D17, D18 dùng tiếp. Lý do ở [[design-rationales/architecture-design-rationales/12-pms-integration-component-rationale|Rationale 12]].
+> Bàn giao kết quả D11 (S1-27): component diagram PMS Integration Service, walkthrough, hai câu hỏi mới (PQ-64; PQ-65 đã đóng theo D18-2) và những gì D14, D17, D18 dùng tiếp. Lý do ở [[design-rationales/architecture-design-rationales/12-pms-integration-component-rationale|Rationale 12]]. PQ-64 đóng theo D18-7 ngày 2026-11-29.
 
 **Điều hướng:** ⬆ [[sandbox/handoffs/handoffs-milestone-1/00-index|Milestone 1 Handoffs]] · [[sandbox/status-tracking|Status Tracking]]
 
