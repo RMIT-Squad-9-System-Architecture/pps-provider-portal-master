@@ -1,0 +1,4 @@
+# The Obsidian Excalidraw parser matches LF in Drawing and Text Elements.
+technical-documents/c4/02-container-provider-portal.excalidraw.md text eol=lf
+technical-documents/c4/05-component-pms-integration-service.excalidraw.md text eol=lf
+technical-documents/c4/09-[1-6]-*.excalidraw.md text eol=lf

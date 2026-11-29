@@ -33,15 +33,15 @@ Port là giá trị mặc định của công nghệ; port service chốt ở G�
 |---|---|---|---|---|---|
 | N1 | Internet | Máy 3 | HTTPS 443 (80 chuyển hướng) | Tải frontend | Công khai |
 | N2 | Internet | Máy 4 Gateway | HTTPS 443 | REST của FE (SPA chạy trong trình duyệt, DR-21) và partner REST | Công khai |
-| N3 | Máy 4 Gateway | Máy 1, 2 | HTTP, port service | Định tuyến theo Eureka (BE-U05, U06) | Chỉ từ IP Máy 4 |
-| N4 | Máy 1, 2 | Máy 4 Eureka | 8761 + credential | Đăng ký, heartbeat | Chỉ subnet backend |
-| N5 | Máy 1, 2 | Máy 4 Kafka | 9092 SASL | `pp.*`, `rs.*`, topic PMS | Chỉ subnet backend |
+| N3 | Máy 4 Gateway | Máy 1, 2 | HTTPS (CA nội bộ, D15 V5), port service | Định tuyến theo Eureka (BE-U05, U06) | Chỉ từ IP Máy 4 |
+| N4 | Máy 1, 2 | Máy 4 Eureka | 8761 HTTPS + credential | Đăng ký, heartbeat | Chỉ subnet backend |
+| N5 | Máy 1, 2 | Máy 4 Kafka | 9093 `SASL_SSL` (CP K78) | `pp.*`, `rs.*`, topic PMS | Chỉ subnet backend |
 | N6 | Máy 1, 2 | Máy 6 | 5411 - 5425 (15 PostgreSQL), 6381 - 6384 (4 Redis), 9200 TLS (Elasticsearch, chỉ Search) - port là đề xuất của D05 §2, chốt ở DevOps registry | DB, Redis, Elasticsearch của chính service; mỗi kho một credential | Chỉ Máy 1, 2; không mở internet |
 | N7 | **Máy 4 Gateway** | **Máy 6** Token Revocation Store | Redis, user chỉ đọc | Từ chối token đã thu hồi (D03 R7, PP-LOGIN-M03) | Chỉ IP Máy 4, chỉ port Redis đó |
-| N8 | Máy 5 PMS | Máy 4 Kafka | 9092 SASL | BE-U09 | Chỉ IP Máy 5 |
+| N8 | Máy 5 PMS | Máy 4 Kafka | 9093 `SASL_SSL` | BE-U09 | Chỉ IP Máy 5 |
 | N9 | Squad đối tác; Máy 5 ra Kafka của squad đối tác (PM4) | Máy 5 / Kafka | Theo PQ-114, PQ-115 | PMS liên squad | Danh sách IP + xác thực |
-| N10 | Máy 1, 2, 4, 5, 6 | Internet (chiều ra) | 443, 587 hoặc 465 | PayPal, Google, R2, SMTP, pull image | Chỉ chiều ra |
-| N11 | Thành viên | Mọi máy | SSH 22 | Quản trị | Chỉ IP thành viên |
+| N10 | Máy 1, 2, 4, 5, 6 | Internet (chiều ra) | 443, 587 hoặc 465 | PayPal, Google, R2 (ảnh và backup `pp-db-backups`), API Cloud Monitoring và Cloud Logging, SMTP, pull image | Chỉ chiều ra; Máy 1, 2, 6 đi qua Cloud NAT (D15 V8) |
+| N11 | Thành viên qua IAP | Mọi máy | SSH 22 | Quản trị (`gcloud compute ssh --tunnel-through-iap`) | Chỉ dải IAP `35.235.240.0/20`; Máy 1, 2, 6 không có IP công khai (D15) |
 | N12 | Máy 3 nginx | Máy 4 Gateway | HTTP(S) qua peering | Chỉ khi chọn cách (b) của PQ-118 | Chỉ IP Máy 3 |
 
 ```mermaid
@@ -53,7 +53,7 @@ flowchart LR
     BE --> DB["Máy 6 DB + Redis"]
     BE <--> K["Máy 4 Kafka"]
     PMS["Máy 5 PMS"] <--> K
-    BE -- "N10 chiều ra" --> X["PayPal, Google, R2, SMTP"]
+    BE -- "N10 chiều ra" --> X["PayPal, Google, R2, SMTP, Cloud API"]
     style I fill:#fdebd0,stroke:#e67e22,color:#1a1a1a
     style G fill:#1F618D,stroke:#154360,color:#ffffff
     style K fill:#935116,stroke:#6E2C00,color:#ffffff
@@ -77,7 +77,7 @@ Máy không có IP ngoài thì không tự ra internet được, trong khi Accou
 - Google SSO không nhận redirect URI là IP thô, phải HTTPS và domain thuộc public suffix list ([Google OAuth](https://developers.google.com/identity/protocols/oauth2/web-server)). Vì PP-REG-U01, PP-LOGIN-U01 cần SSO trên môi trường deploy nên **domain là bắt buộc**, không chỉ là cách giảm rủi ro IP đổi.
 - R2 cũng cần domain công khai cho bucket ảnh (registry `R2_*_PUBLIC_URL`). Một domain đặt ở Cloudflare dùng được cho cả hai.
 - Đề xuất subdomain: `app-pp.<domain>`, `app-cp.<domain>` (Máy 3), `api-pp.<domain>`, `api-cp.<domain>` hoặc `api.<domain>` (Máy 4), `img.<domain>` (R2). Cùng domain gốc giúp cookie refresh token cùng site; CORS vẫn phải cấu hình ở Gateway.
-- Hai Gateway chung IP Máy 4 cùng cần 443 thì phải có reverse proxy chia theo hostname, hoặc dùng chung một Gateway (PQ-110). Contract đang có hai biến `PP_GATEWAY_URL` và `CP_GATEWAY_URL`.
+- Hai Gateway chung IP Máy 4 cùng cần 443 thì dùng Edge Proxy chia theo hostname (✅ PQ-110, CP K76, K77). Contract đang có hai biến `PP_GATEWAY_URL` và `CP_GATEWAY_URL`.
 
 ### Đường frontend → Gateway (DR-21)
 

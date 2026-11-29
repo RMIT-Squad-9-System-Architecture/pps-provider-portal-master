@@ -4,18 +4,18 @@ tags: [planning, milestone-2, deployment, capacity, microservices, pps]
 aliases: [Service Placement, Phân bổ service lên máy, Capacity Budget]
 status: Đề xuất
 created: 2026-11-24
-updated: 2026-11-26
+updated: 2026-11-28
 ---
 # 🧩 Phân bổ service lên máy và ngân sách tài nguyên
 
 > [!abstract] Tóm tắt
-> Đặt **7 service PP (10 instance)** của D03 lên Máy 1 và 2, mỗi máy 5 instance; Account, Booking chạy trên cả hai máy (đã chốt 2026-11-25), plan đề xuất thêm **Search** (PQ-117). Máy 6 chứa 15 PostgreSQL, 4 Redis và 1 Elasticsearch (PQ-119, D05). Máy 4 là điểm nghẽn: thêm k3s server thì 8 GB rất sát, nhất là khi hai team dùng Gateway/Discovery riêng. Mọi số RAM và CPU (Máy 6: 18% ở demo, 50% ở trần contract, mức cao vượt máy) là **ước tính, phải đo ở GĐ2**.
+> Đặt **7 service PP (10 instance)** của D03 lên Máy 1 và 2, mỗi máy 5 instance; Account, Booking (chốt 2026-11-25) và **Search** (chốt 2026-11-28, PQ-117) chạy trên cả hai máy. Máy 6 chứa 15 PostgreSQL, 4 Redis và 1 Elasticsearch (PQ-119, D05). Máy 4 là điểm nghẽn: thêm k3s server thì 8 GB rất sát, nhất là khi hai team dùng Gateway/Discovery riêng. Mọi số RAM và CPU (Máy 6: 18% ở demo, 50% ở trần contract, mức cao vượt máy) là **ước tính, phải đo ở GĐ2**.
 
 **Điều hướng:** [[sandbox/planning/plan-milestone-2/plan-m2-01-deployment-research/00-index|🏠 PLAN-M2-01]] · ← Prev [[sandbox/planning/plan-milestone-2/plan-m2-01-deployment-research/03-vm-options/00-index|VM Options]] · Next → [[sandbox/planning/plan-milestone-2/plan-m2-01-deployment-research/05-network-and-security|Network & Security]]
 
 ## 1. Phân bổ container PP
 
-Danh mục service và số instance lấy từ [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d03-service-decomposition/01-service-decomposition-walkthrough#3. Danh mục service|D03 §3]]. Tài liệu nguồn (chốt 25/11) đặt quy tắc: login và booking trên cả hai máy, các service còn lại chia theo bounded context và **mỗi service chỉ nằm trên một máy**. Bảng dưới theo quy tắc đó, trừ Search; chia cụ thể từng service là đề xuất của plan này.
+Danh mục service và số instance lấy từ [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d03-service-decomposition/01-service-decomposition-walkthrough#3. Danh mục service|D03 §3]]. Tài liệu nguồn (chốt 25/11) đặt quy tắc: login và booking trên cả hai máy, các service còn lại chia theo bounded context và **mỗi service chỉ nằm trên một máy**. Bảng dưới theo quy tắc đó, trừ Search (chốt 2026-11-28, PQ-117); chia cụ thể từng service là đề xuất của plan này.
 
 | Thành phần | Instance | Máy 1 | Máy 2 | Lý do |
 |---|---|---|---|---|
@@ -32,7 +32,7 @@ Danh mục service và số instance lấy từ [[sandbox/planning/plan-mileston
 |---|---|
 | Máy 3 | `provider_web_app` (nginx, React SPA) |
 | Máy 6 | 15 PostgreSQL của 7 service (D05 §2), Elasticsearch 1 node 🎁; Token Revocation Store, Account Routing Cache, Search Cache, Booking Routing Cache (4 Redis - DR-02) |
-| Máy 4 (chung) | Kafka KRaft x 1, PP API Gateway x 1, Eureka x 2 (D03 R13); phần của CP theo PQ-110; reverse proxy nếu cần chia 443 |
+| Máy 4 (chung) | Kafka KRaft x 1, PP API Gateway x 1, Eureka x 2 (D03 R13); phần của CP theo PQ-110 ✅; Edge Proxy chia 443 (D15 V7) |
 | Máy 5 (chung) | PMS + DB/cache (D18) |
 | Ngoài VM | Cloudflare R2 (ảnh), Google SSO, PayPal sandbox, Email |
 
@@ -80,7 +80,7 @@ Giả định khi ước tính: mỗi JVM Spring Boot giới hạn 768 MB, OS + 
 | **6 (15 PostgreSQL + Elasticsearch 1 GB - đã chốt, PQ-119 (d))** | 15 x 0.3 + 0.4 + 1.0 + 0.7 | **~6.6 GB** | 8 GB | Đủ nhưng còn ~1.4 GB; phải đo ở GĐ2. Thêm k3s agent 0.5 GB → ~7.1 GB, sát |
 | 1, 2 nếu DB theo bản cũ của rationale 04 (5 PostgreSQL mỗi máy) | 4.5 + 5 x 0.3 | ~6.0 GB | 8 GB | Không dùng (PQ-44, PQ-119) |
 | 4 (Gateway + Eureka dùng chung) | 1.5 + 0.75 + 2 x 0.5 + 0.1 (Redis rate limit) + 0.7 | ~4.05 GB | 8 GB | Đủ; thêm k3s ~6.05 GB |
-| 4 (**đề xuất PQ-110**: Gateway riêng, Eureka chung) | 1.5 + 2 x 0.75 + 2 x 0.5 + 0.1 + 0.1 (proxy) + 0.7 | ~4.9 GB | 8 GB | Đủ; thêm k3s ~6.9 GB, sát |
+| 4 (**PQ-110 ✅**: Gateway riêng, Eureka chung) | 1.5 + 2 x 0.75 + 2 x 0.5 + 0.1 + 0.1 (proxy) + 0.7 | ~4.9 GB | 8 GB | Đủ; thêm k3s ~6.9 GB, sát |
 | 4 (hai team riêng Gateway + Eureka) | 1.5 + 2 x 0.75 + 4 x 0.5 + 0.1 + 0.1 + 0.7 | ~5.9 GB | 8 GB | Đủ; **thêm k3s ~7.9 GB, quá sát** |
 | 5 (không có Kafka riêng) | 2 x 0.75 + 0.3 + 0.1 + 0.7 | ~2.6 GB | 4 GB | Đủ |
 | 5 (có Kafka riêng) | 2.6 + 1.5 | ~4.1 GB | 4 GB | **Không đủ** - ảnh hưởng PQ-114 |
@@ -113,7 +113,7 @@ Cloud Monitoring và Cloud Logging là dịch vụ quản lý của GCP. Ops Age
 | Máy | Cần | Ghi chú |
 |---|---|---|
 | 4 | Dành dung lượng cho log Kafka | Forum D02 §4 "decent storage space for Kafka"; tài liệu nguồn chưa ghi dung lượng → đề xuất đặt retention theo giờ và giới hạn byte, chốt số ở GĐ3 (DR-17) |
-| 6 | Dữ liệu PostgreSQL + WAL, index Elasticsearch | Docker volume; snapshot ổ đĩa trước ngày demo; `pg_dump` ra nơi private **ngoài Máy 6** (PQ-50 của PLAN-M1-02). `vm.max_map_count` cho Elasticsearch |
+| 6 | Dữ liệu PostgreSQL + WAL, index Elasticsearch | Docker volume; snapshot ổ đĩa trước ngày demo; `pg_dump` mỗi đêm ra bucket R2 private `pp-db-backups` **ngoài Máy 6** (D15 V1; PQ-50 của PLAN-M1-02 đã đóng). `vm.max_map_count` cho Elasticsearch |
 | Còn lại | Image + log container | Giới hạn log driver để không đầy đĩa |
 
 ## 4. Thứ tự khởi động

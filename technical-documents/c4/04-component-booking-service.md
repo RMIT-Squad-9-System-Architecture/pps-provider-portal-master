@@ -8,7 +8,7 @@ created: 2026-11-26
 # 🧾 C4 L3 - Booking Service (Backend component 1/2)
 
 > [!abstract] Tóm tắt
-> Component diagram của **Booking Service** (D10), backend component diagram thứ nhất của ARCH-D02. Sơ đồ chia theo bốn tầng L1: một hàng điểm vào (Controller), Service, Domain Model và Repository, cộng hai component hạ tầng. Booking nói chuyện với đối tác **Customer Portal** (Kafka và PP-API-09 qua Gateway) và hệ thống ngoài **PayPal Sandbox** (escrow 🎁). Bản v1 ngày 2026-11-26. API REST cho frontend đã được Tran Nhat Minh xác nhận (PQ-60). Phần lấy từ D05, D06, D07 vẫn là đề xuất (PQ-48, PQ-52, PQ-61); kết quả chưa rõ và quota với CP chờ PQ-53; phía PMS chờ PQ-55.
+> Component diagram của **Booking Service** (D10), backend component diagram thứ nhất của ARCH-D02. Sơ đồ chia theo bốn tầng L1: một hàng điểm vào (Controller), Service, Domain Model và Repository, cộng hai component hạ tầng. Booking nói chuyện với đối tác **Customer Portal** (Kafka và PP-API-09 qua Gateway) và hệ thống ngoài **PayPal Sandbox** (escrow 🎁). Bản v1 ngày 2026-11-26. API REST cho frontend đã được Tran Nhat Minh xác nhận (PQ-60). Phần lấy từ D07 đã duyệt (PQ-61, 2026-11-28), quota với CP đã chốt (K75). Phần lấy từ D05, D06 vẫn là đề xuất (PQ-48, PQ-52); kết quả chưa rõ với CP chờ PQ-53; phía PMS chờ PQ-55.
 
 **Điều hướng:** ⬆ [[technical-documents/c4/00-index|C4 Architecture]] · [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d10-be-component-reservation-payment/01-booking-service-walkthrough|D10 Walkthrough]] · ← [[technical-documents/c4/02-container-provider-portal|D08 Backend Container]]
 
@@ -32,9 +32,9 @@ created: 2026-11-26
 
 Sơ đồ đọc từ trên xuống theo L1. API Gateway và Customer Portal gọi vào hàng điểm vào; điểm vào chỉ gọi Service; Service dùng Domain Model và gọi Repository; Repository ánh xạ Domain Model và đọc ghi kho dữ liệu ở hàng dưới cùng. Đường liền là lời gọi đồng bộ (HTTP, in-process, JDBC, RESP), đường đứt là trao đổi qua Kafka. Khung đứt bao ngoài là ranh giới container Booking Service, chạy 2 instance theo D08; boundary và component không vẽ box chồng (MI-8). Container ngoài ranh giới có nhiều instance thì vẽ box chồng lệch như D08: `Discovery Service x 2` là hai box (MI-1 → MI-3).
 
-Theo quyết định Q6 của D10, ngoài ranh giới chỉ vẽ những container và hệ thống mà Booking gọi trực tiếp hoặc gọi vào Booking: API Gateway, Discovery Service, Kafka Broker, `booking_vn`, `booking_th`, `booking_global`, Booking Routing Cache, PayPal Sandbox và Customer Portal. Search, Catalogue, Account và PMS Integration chỉ trao đổi với Booking qua Kafka, nên tên của chúng nằm trên nhãn mũi tên Kafka thay vì có box riêng (ARCH-D04). Mã element ngoài ranh giới giữ đúng mã của D08.
+Theo quyết định Q6 của D10, ngoài ranh giới chỉ vẽ những container và hệ thống mà Booking gọi trực tiếp hoặc gọi vào Booking: API Gateway, Discovery Service, Kafka Broker, `booking_vn`, `booking_th`, `booking_global`, Booking Routing Cache, PayPal Sandbox và Customer Portal. Search, Catalogue, Account và PMS Integration chỉ trao đổi với Booking qua Kafka. Tên các service này được ghi trong đặc tả quan hệ ở §5 (ARCH-D04). Mã element ngoài ranh giới giữ đúng mã của D08.
 
-Sơ đồ và SVG được sinh bằng script từ spec ở §5 (D10 plan v3, phương án A4). Lệch plan: mũi tên đi vuông góc qua khe giữa hàng và cột thay vì mũi tên thẳng, để không mũi tên nào cắt qua box; nhãn được đặt bằng thuật toán tránh chồng nhau. Obsidian Excalidraw xuất lại SVG khi mở và lưu file.
+Sơ đồ và SVG lấy các quan hệ từ spec ở §5. Bên trong ranh giới Booking Service, bốn khung nét đứt phân nhóm Controller, Service, Domain Model và Repository. Hai component hạ tầng có box riêng bên trong Booking Service. Các hàng được giãn theo chiều dọc và mỗi khung tầng có khoảng đệm quanh component. Mọi mũi tên dùng nét liền, với động từ ngắn đặt phía trên đoạn ngang. Chi tiết công nghệ và giao thức nằm trong §5. Obsidian Excalidraw xuất lại SVG khi mở và lưu file.
 
 ## 2. Element
 
@@ -42,8 +42,8 @@ Cột "Trạng thái" cho biết căn cứ của trách nhiệm đó: ✅ là đ
 
 | Element | Tầng | Trách nhiệm | `[Kind: Technology]` | Kênh | Requirement | Trạng thái |
 |---|---|---|---|---|---|---|
-| Security Filter (`security_filter`) | Điểm vào (Controller) | Re-checks JWE; verifies Gateway secret on partner calls | `[Component: Spring Security]` | HTTP (từ Gateway) | PP-LOGIN-M01, BE-S03, INT-M03 | 📝 D07 E3, E12 (PQ-61) |
-| Booking REST Controller (`booking_rest_controller`) | Điểm vào (Controller) | Serves receptionist booking API from D12 | `[Component: Spring MVC]` | REST | PP-BOOK-S02, PP-MONEY-S01, FE-L04, PP-ROOM-M02 | ✅ API PQ-60; 📝 hành vi lặp lại D07 (PQ-61) |
+| Security Filter (`security_filter`) | Điểm vào (Controller) | Re-checks JWE; verifies Gateway secret on partner calls | `[Component: Spring Security]` | HTTPS (từ Gateway) | PP-LOGIN-M01, BE-S03, INT-M03 | ✅ D07 E3, E12 (PQ-61) |
+| Booking REST Controller (`booking_rest_controller`) | Điểm vào (Controller) | Serves receptionist booking API from D12 | `[Component: Spring MVC]` | REST | PP-BOOK-S02, PP-MONEY-S01, FE-L04, PP-ROOM-M02 | ✅ API PQ-60; ✅ hành vi lặp lại D07 (PQ-61) |
 | Partner Booking Controller (`partner_booking_controller`) | Điểm vào (Controller) | Serves PP-API-09 booking status to Customer Portal | `[Component: Spring MVC]` | REST | PP-API-09, PP-MONEY-M03 | ✅ PP-API-09 trong contract |
 | Booking Request Listener (`booking_request_listener`) | Điểm vào (Controller) | Consumes CP and PMS requests as one group | `[Component: Spring Kafka]` | Kafka | PP-BOOK-S01, PP-BOOK-U01, BE-U09, INT-U01 | 📝 D06 §3, §4 (PQ-52) |
 | Replica Event Listener (`replica_event_listener`) | Điểm vào (Controller) | Consumes provider, branch and listing changes per shard | `[Component: Spring Kafka]` | Kafka | BE-U02, BE-U03 | 📝 D06 §3 (PQ-52) |
@@ -60,9 +60,9 @@ Cột "Trạng thái" cho biết căn cứ của trách nhiệm đó: ✅ là đ
 | Shard Routing Cache Client (`routing_cache_client`) | Repository | Caches booking and room shard routes | `[Component: Lettuce]` | RESP | BE-M07, BE-M08 | ✅ Redis PQ-44, PQ-119 |
 | Outbox Relay & Applier (`outbox_relay`) | Hạ tầng | Publishes outbox to Kafka; applies global room directory | `[Component: Spring Boot]` | Kafka, JDBC | BE-U02, INT-U02, PP-MONEY-M03 | 📝 D05 §5.3, D06 §6 (PQ-48, PQ-52) |
 | PayPal Client (`paypal_client`) | Hạ tầng | Calls PayPal with breaker and idempotency key | `[Component: Resilience4j + HTTP]` | HTTPS | PP-MONEY-U01 | 📝 R13a |
-| API Gateway (`api_gateway`) | Ngoài ranh giới | Routes /bookings and partner status to Booking | `[Container: Spring Cloud Gateway]` | HTTP | BE-U05, BE-U07 | 📝 D07 (PQ-61) |
-| Discovery Service x 2 (`discovery_service`) | Ngoài ranh giới | One credential per service | `[Container: Eureka]` | HTTP | BE-U06 | 📝 D07 E9 (PQ-61) |
-| Kafka Broker (`kafka_broker`) | Ngoài ranh giới | Shared with CP; topic ACLs and quotas | `[Container: Kafka KRaft]` | Kafka | BE-U02, BE-U09, INT-U01 | ✅ D03; 🤝 quota PQ-53 |
+| API Gateway (`api_gateway`) | Ngoài ranh giới | Routes /bookings and partner status to Booking | `[Container: Spring Cloud Gateway]` | HTTPS | BE-U05, BE-U07 | ✅ D07 (PQ-61) |
+| Discovery Service x 2 (`discovery_service`) | Ngoài ranh giới | One credential per service | `[Container: Eureka]` | HTTPS | BE-U06 | ✅ D07 E9 (PQ-61) |
+| Kafka Broker (`kafka_broker`) | Ngoài ranh giới | Shared with CP; topic ACLs and quotas | `[Container: Kafka KRaft]` | Kafka | BE-U02, BE-U09, INT-U01 | ✅ D03; ✅ quota (CP K75) |
 | booking_vn (`booking_vn`) | Ngoài ranh giới | VN booking and escrow | `[Container: PostgreSQL]` | JDBC | BE-U03, PP-BOOK-S02 | ✅ PQ-44, PQ-119 |
 | booking_th (`booking_th`) | Ngoài ranh giới | TH booking and escrow | `[Container: PostgreSQL]` | JDBC | BE-U03, PP-BOOK-S02 | ✅ PQ-44, PQ-119 |
 | booking_global (`booking_global`) | Ngoài ranh giới | Booking and room directories | `[Container: PostgreSQL]` | JDBC | BE-U03, BE-M07 | ✅ PQ-44, PQ-119 |
@@ -84,7 +84,7 @@ Cột "Trạng thái" cho biết căn cứ của trách nhiệm đó: ✅ là đ
 
 | Quan hệ (`id`) | Từ → Tới | Nhãn | Kênh | Requirement |
 |---|---|---|---|---|
-| `gateway_filter` | API Gateway → Security Filter | Routes /bookings and partner status | HTTP | BE-U05, PP-BOOK-S02, PP-API-09 |
+| `gateway_filter` | API Gateway → Security Filter | Routes /bookings and partner status | HTTPS | BE-U05, PP-BOOK-S02, PP-API-09 |
 | `filter_rest` | Security Filter → Booking REST Controller | Delegates verified receptionist calls | in-process | PP-LOGIN-M01, BE-S03 |
 | `filter_partner` | Security Filter → Partner Booking Controller | Delegates verified partner calls | in-process | INT-M03, PP-API-09 |
 | `rest_reservation` | Booking REST Controller → Reservation Service | Calls list, approve, cancel, archive | in-process | PP-BOOK-S02, PP-MONEY-S01, PP-ROOM-M02 |
@@ -127,7 +127,7 @@ Cột "Trạng thái" cho biết căn cứ của trách nhiệm đó: ✅ là đ
 | `paypal_call` | PayPal Client → PayPal Sandbox | Releases or refunds escrow | HTTPS | PP-MONEY-U01, ARCH-D02 |
 | `cp_kafka` | Customer Portal ⇢ Kafka Broker | Exchanges rs.booking.* messages | Kafka | INT-U01, INT-U02, PP-BOOK-S01 |
 | `cp_gateway` | Customer Portal → API Gateway | Gets booking status with partner key | HTTPS | PP-API-09, INT-M03 |
-| `booking_discovery` | Booking Service → Discovery Service x 2 | Registers / sends heartbeat | HTTP | BE-U06 |
+| `booking_discovery` | Booking Service → Discovery Service x 2 | Registers / sends heartbeat | HTTPS | BE-U06 |
 
 **Luồng chính trên sơ đồ.**
 
@@ -139,7 +139,7 @@ Cột "Trạng thái" cho biết căn cứ của trách nhiệm đó: ✅ là đ
 | CP tra trạng thái | Customer Portal → API Gateway → Security Filter → Partner Booking Controller → Reservation Service | PP-API-09, INT-M03 |
 | Booking từ PMS | PMS Integration → Kafka → Booking Request Listener → Reservation Service; kết quả và `pp.booking.status-changed` qua Outbox Relay & Applier | BE-U09, PP-PMS-S02 (📝 D06 §7, PQ-55) |
 | Bản sao | Account, Catalogue → Kafka → Replica Event Listener → Replica Projection Service → Shard Booking Repository | BE-U02, BE-U03 |
-| Failover | API Gateway chọn instance khỏe; Booking Request Listener chia partition trong group `pp-booking-requests` | PP-BOOK-U01 (📝 D07 §8, PQ-61) |
+| Failover | API Gateway chọn instance khỏe; Booking Request Listener chia partition trong group `pp-booking-requests` | PP-BOOK-U01 (✅ D07 §8, PQ-61) |
 
 ## 4. API REST cho frontend (PQ-60)
 
@@ -154,7 +154,7 @@ Cột "Trạng thái" cho biết căn cứ của trách nhiệm đó: ✅ là đ
 | `PUT` / `DELETE /bookings/{bookingId}/workflow-archive` | Archive / khôi phục | `409 INVALID_STATE` |
 | `POST /bookings/{bookingId}/funds-retry` | Tạo thao tác tiền mới khi `FAILED` (SM-09 T7) | `409 INVALID_STATE` |
 
-D10 bổ sung ba hành vi, lấy từ D07 §8 (📝 đề xuất D07, PQ-61):
+D10 bổ sung ba hành vi, lấy từ D07 §8 (✅ PQ-61):
 
 1. **Lặp lại an toàn.** Gửi lại duyệt hoặc hủy cho một booking **đã ở trạng thái đích** thì trả trạng thái hiện tại với `200`, không tạo hiệu ứng lần hai và không báo lỗi.
 2. **`409 VERSION_CONFLICT` chỉ khi** `If-Match` lệch `version` **và** booking chưa ở trạng thái đích. Phản hồi kèm trạng thái mới để frontend vẽ lại.
@@ -164,7 +164,7 @@ Mọi thao tác ghi gửi `If-Match: <version>`; phản hồi luôn có `allowed
 
 ## 5. Spec
 
-Mã element ngoài ranh giới thống nhất với D08. Mỗi element và quan hệ có `covers`. Mũi tên trên sơ đồ có `customData.relId` bằng `id` của quan hệ; chữ trên mũi tên là `label [tech]`.
+Mã element ngoài ranh giới thống nhất với D08. Mỗi element và quan hệ có `covers`. Mũi tên trên sơ đồ có `customData.relId` bằng `id` của quan hệ. `label` và `tech` ghi mô tả đầy đủ và công nghệ của quan hệ.
 
 ```json
 {
@@ -531,7 +531,7 @@ Mã element ngoài ranh giới thống nhất với D08. Mỗi element và quan 
    "from": "api_gateway",
    "to": "security_filter",
    "label": "Routes /bookings and partner status",
-   "tech": "HTTP",
+   "tech": "HTTPS",
    "async": false,
    "covers": [
     "BE-U05",
@@ -1031,7 +1031,7 @@ Mã element ngoài ranh giới thống nhất với D08. Mỗi element và quan 
    "from": "booking_service",
    "to": "discovery_service",
    "label": "Registers / sends heartbeat",
-   "tech": "HTTP",
+   "tech": "HTTPS",
    "async": false,
    "covers": [
     "BE-U06"
@@ -1055,15 +1055,22 @@ Booking Service chạy 2 instance ở Máy 1 và Máy 2 theo D03 và PLAN-M2-01;
 
 **Kafka.** Booking Request Listener nhận `rs.booking.*.request` và `pp.pms.*.request` trong một group `pp-booking-requests`; khi một instance chết, partition chuyển sang instance kia (PP-BOOK-U01). Kết quả cuối, thay đổi tồn kho và outbox ghi trong **một giao dịch shard**, nên gửi lại cùng `orderId` hoặc `cancel-{bookingId}` nhận đúng kết quả đã lưu; offset chỉ commit sau khi Kafka xác nhận (📝 D06 §4, PQ-52). Replica Event Listener dùng group theo shard `pp-booking-{vn,th}`. Retry và DLT theo D06 §5.
 
-**Circuit breaker.** PayPal Client bọc mọi lời gọi PayPal bằng Resilience4j: timeout 5 s, cửa sổ 10 lời gọi, mở khi lỗi từ 50%, chờ 30 s, 2 lời gọi thử; lỗi `4xx` không tính (📝 R13a). Khi breaker mở, lễ tân vẫn duyệt hoặc hủy được, Escrow Service ghi thao tác tiền `REQUESTED` và CP thấy `funds.status = PENDING`. Breaker theo từng instance và gửi lại một lần ở Gateway thuộc D07 (📝 PQ-61).
+**Circuit breaker.** PayPal Client bọc mọi lời gọi PayPal bằng Resilience4j: timeout 5 s, cửa sổ 10 lời gọi, mở khi lỗi từ 50%, chờ 30 s, 2 lời gọi thử; lỗi `4xx` không tính (📝 R13a). Khi breaker mở, lễ tân vẫn duyệt hoặc hủy được, Escrow Service ghi thao tác tiền `REQUESTED` và CP thấy `funds.status = PENDING`. Breaker theo từng instance và gửi lại một lần ở Gateway thuộc D07 (✅ PQ-61).
 
-**Rate limiting.** Thực hiện ở API Gateway theo IP, partner key và `providerId` (📝 D07 §5); Booking không đếm lại. Chiều Kafka dùng quota byte theo principal `pp-booking` (🤝 PQ-53).
+**Rate limiting.** Thực hiện ở API Gateway theo IP, partner key và `providerId` (✅ D07 §5); Booking không đếm lại. Chiều Kafka dùng quota byte theo principal `pp-booking` (✅ CP K75).
 
-**Replication.** Service có 2 instance; PostgreSQL không có standby (✅ PQ-44). Readiness của Booking không gồm trạng thái từng shard, nên `booking_vn` chết không làm Gateway loại cả hai instance; request cho shard đó nhận `503 DATA_SHARD_UNAVAILABLE` (📝 D07 §4.3).
+**Replication.** Service có 2 instance; PostgreSQL không có standby (✅ PQ-44). Readiness của Booking không gồm trạng thái từng shard, nên `booking_vn` chết không làm Gateway loại cả hai instance; request cho shard đó nhận `503 DATA_SHARD_UNAVAILABLE` (✅ D07 §4.3).
 
 ### 4. Observability
 
-Theo dõi consumer lag của `pp-booking-requests` và `pp-booking-{vn,th}`, số bản ghi outbox `PENDING` và tuổi bản ghi cũ nhất, số thao tác tiền `FAILED`, trạng thái breaker `paypal` và số booking reconciler phải đối soát (📝 D06 §5, D05 §9). `X-Request-Id` từ Gateway được ghi vào log của Booking để nối log. Nền tảng dashboard, SLO và ngưỡng cảnh báo do D15 chốt và đo ở GĐ2.
+Theo dõi consumer lag của `pp-booking-requests` và `pp-booking-{vn,th}`, số bản ghi outbox `PENDING` và tuổi bản ghi cũ nhất, số thao tác tiền `FAILED`, trạng thái breaker `paypal` và số booking reconciler phải đối soát (📝 D06 §5, D05 §9). `X-Request-Id` từ Gateway được ghi vào log của Booking để nối log.
+
+Công cụ giám sát là Cloud Monitoring, Cloud Logging và Ops Agent (✅ [[design-rationales/architecture-design-rationales/09-gcp-observability-rationale|Rationale 09]]):
+
+- **Số đo và dashboard.** Booking xuất số đo ứng dụng qua OpenTelemetry; Ops Agent trên Máy 1 và 2 gửi vào Cloud Monitoring. Consumer lag lấy từ phép đo offset Kafka theo group và partition.
+- **Cảnh báo và SLO.** SLO **đề xuất**, chưa đo ([[technical-documents/c4/01-context-provider-portal#5.4. Observability|C4 Context §5.4]]): giao kết quả booking cho CP trong 30 s và không mất message `rs.booking.outcome`, lấy tuổi outbox làm tín hiệu sớm. Message mới vào DLT của Booking phát log có cấu trúc để tạo cảnh báo theo log; cảnh báo outbox dựa trên tuổi bản ghi chưa publish lâu nhất. Ngưỡng đo ở GĐ2.
+- **Tra log.** Trong Cloud Logging, lọc theo `X-Request-Id` cho HTTP và `correlationId` cho Kafka.
+- **Giới hạn trace.** M2 lần theo luồng giữa các service bằng log tương quan, chưa có distributed tracing.
 
 ### 5. Multi-tenancy
 
@@ -1071,7 +1078,7 @@ Not needed: Provider Portal phục vụ các provider trong cùng một sản ph
 
 ### 6. Security service
 
-Danh tính do Account Service phát dưới dạng JWE (✅ D07 E2 về nơi giữ token). Gateway kiểm token và tra Token Revocation Store; Security Filter của Booking **kiểm lại** JWE (chữ ký bên trong, `aud`, `exp`, role) và kiểm secret `X-Gateway-Auth` cho đường partner (📝 D07 E3, E12, PQ-61). Security Filter **không** đọc Token Revocation Store: theo D07 §3 chỉ Gateway làm việc đó, nên sơ đồ không có container này. Quyền sở hữu bản ghi kiểm ở Reservation Service. Booking dùng user PostgreSQL riêng cho từng kho, user Redis `pp-booking` chỉ trên `booking:*`, `room:*`, và principal Kafka `pp-booking` (📝 SDD Edge §7, D06 §8). Secret PayPal và secret Gateway là biến môi trường, khai báo ở DevOps registry trước GĐ3.
+Danh tính do Account Service phát dưới dạng JWE (✅ D07 E2 về nơi giữ token). Gateway kiểm token và tra Token Revocation Store; Security Filter của Booking **kiểm lại** JWE (chữ ký bên trong, `aud`, `exp`, role) và kiểm secret `X-Gateway-Auth` cho đường partner (✅ D07 E3, E12, PQ-61). Security Filter **không** đọc Token Revocation Store: theo D07 §3 chỉ Gateway làm việc đó, nên sơ đồ không có container này. Quyền sở hữu bản ghi kiểm ở Reservation Service. Booking dùng user PostgreSQL riêng cho từng kho, user Redis `pp-booking` chỉ trên `booking:*`, `room:*`, và principal Kafka `pp-booking` (✅ SDD Edge §7; 📝 D06 §8). Secret PayPal và secret Gateway là biến môi trường, khai báo ở DevOps registry trước GĐ3.
 
 ### 7. Instances and scaling
 
@@ -1084,12 +1091,12 @@ Container Booking Service chạy **2 instance** cố định (D03, D08); hai ins
 | Đúng level | Component diagram của một container; container khác chỉ là box trừu tượng, không mở bên trong (ARCH-D04) |
 | L1 | Mọi điểm vào (trừ Security Filter) gọi ít nhất một Service; Security Filter chỉ chuyển cho hai REST controller; mọi Service dùng Domain Model và gọi Repository; mọi Repository ánh xạ Domain Model và đọc ghi một kho; không điểm vào nào gọi thẳng Repository; Domain Model không gọi ra ngoài |
 | Lệch L1 chấp nhận | Outbox Relay & Applier là poller chủ động, gọi thẳng Repository và Kafka mà không qua Service, theo mẫu relay của [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d05-data-storage-strategy/01-data-storage-strategy-walkthrough\|D05]] (relay và applier là component BE). PayPal Client chỉ được Escrow Service gọi |
-| L2 | Booking Service → Discovery Service "Registers / sends heartbeat [HTTP]". Mũi tên Gateway → Discovery "Resolves service instances" là quan hệ giữa hai container, đã có ở D08 nên không vẽ lại ở đây |
+| L2 | Booking Service → Discovery Service "Registers / sends heartbeat [HTTPS]". Mũi tên Gateway → Discovery "Resolves service instances" là quan hệ giữa hai container, đã có ở D08 nên không vẽ lại ở đây |
 | Multi-instance | `Discovery Service x 2` hai box chồng lệch; boundary Booking Service x 2 và component không vẽ chồng (MI-8) |
 | ARCH-D02 | Component nói chuyện với nhau, với đối tác Customer Portal (Kafka, PP-API-09) và với hệ thống ngoài PayPal Sandbox |
-| ARCH-D05 | Mỗi box có tên, `[Kind: Technology]` và trách nhiệm; mỗi mũi tên có nhãn bắt đầu bằng động từ và kênh trong ngoặc vuông |
-| Kết nối | Đồ thị liên thông, mọi mũi tên bind vào element ở hai đầu; script kiểm `check_d10.js` (AC-30) đạt |
-| Trình bày | Có tiêu đề, ngày, legend; Kafka nét đứt. Kiểm hình học trên 44 mũi tên: 0 nhãn chồng nhau, 0 nhãn đè lên box hoặc đường của mũi tên khác. Đã đối chiếu ảnh render SVG nền sáng. |
+| ARCH-D05 | Mỗi box có tên, `[Kind: Technology]` và trách nhiệm. Mũi tên có nhãn động từ ngắn. Công nghệ của từng quan hệ ghi ở §5. |
+| Kết nối | Đồ thị liên thông khi tính quan hệ chứa component. Cả 44 mũi tên bind đúng hai đầu theo spec ở §5. |
+| Trình bày | Bốn khung có khoảng đệm quanh các component theo tầng trong spec. Bản Excalidraw và SVG khớp đủ 44 mũi tên nét liền và nhãn phía trên đường nối. |
 | API frontend | Đã đối chiếu với D12 §5; PQ-60 đóng (§4) |
 
 ## 🔗 Liên kết kiến thức
