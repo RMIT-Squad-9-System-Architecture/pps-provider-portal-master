@@ -158,7 +158,7 @@ Rating và review mà khách squad đối tác viết cho provider của PP:
 | Gia hạn | Trong **30 ngày cuối** được mua gói năm sau; gói mới bắt đầu ngày sau khi gói cũ hết; thanh toán xong PP gửi lại listing với `subscriptionValidTo` mới, nên phòng không bị gỡ và `pmsListingId` giữ nguyên | D18-3 |
 | Gia hạn sau khi đã hết | Mua gói mới; phòng đã bị gỡ ở ngày hết hạn được publish lại sau khi trả tiền | SM-14 T5 |
 
-**Vì sao gia hạn trước bằng gói nối tiếp:** không có khoảng hở làm phòng biến mất khỏi nền tảng đối tác; không đổi ERD vì bảng đã cho một provider nhiều gói; đúng quy ước Q4 của D04 ("làm lại thì tạo bản ghi mới") và ghi chú "gia hạn = gói mới". SM-14 sửa theo đề nghị ở HO-M1-12 §5.
+**Vì sao gia hạn trước bằng gói nối tiếp:** không có khoảng hở làm phòng biến mất khỏi nền tảng đối tác; không đổi ERD vì bảng đã cho một provider nhiều gói; đúng quy ước Q4 của D04 ("làm lại thì tạo bản ghi mới") và ghi chú "gia hạn = gói mới". SM-14 và SM-16 T3 đã sửa theo D18-3 (2026-11-29, chờ owner D04 review).
 
 Giảng viên xác nhận gói của provider hết hạn thì phòng không còn truy cập được trên mọi nền tảng tham gia PMS ([[assignment-requirements/forum-qna/discussion-03/03-interpretation|Forum D03]]), nên chặn booking **mới** là đúng. Phần booking đã tạo trước khi hết hạn vẫn đi tiếp (PM11) là cách nhóm hiểu, câu trả lời không nói tới.
 
@@ -191,9 +191,9 @@ Giảng viên (23/11): squad đối tác trễ thì dựng **mock application** 
 
 | Design (owner) | Tác động | Ghi ở |
 |---|---|---|
-| D04 (Bách) | `partner_rating_snapshot` theo provider (✅ đã vẽ ở ERD v0.2.1, PR #102); SM-14 gia hạn trước; SM-17 thêm T6b, T8 và điều kiện T1 | HO-M1-12 §5 |
+| D04 (Bách) | `partner_rating_snapshot` theo provider (✅ đã vẽ ở ERD v0.2.1, PR #102); SM-14 gia hạn trước (✅ đã sửa 2026-11-29, chờ owner review); SM-17 thêm T6b, T8 và điều kiện T1 | HO-M1-12 §5 |
 | D06 §7 (Minh) | Không đổi: key rating đã là `providerId`; giao thức đối soát của PQ-55 khớp §4.7 | - |
-| D11, D14 (Minh, PR #92) | ✅ D11 §5, §6 và D14 S5 theo PQ-55, D18-1, D18-2; PQ-65 đóng (PR #92, 2026-11-29). Còn D11 §7 bỏ qua provider đã trả gói nối tiếp, làm sau SM-14 | HO-M1-12 §5 |
+| D11, D14 (Minh, PR #92) | ✅ D11 §5, §6 và D14 S5 theo PQ-55, D18-1, D18-2; PQ-65 đóng (PR #92, 2026-11-29). Gia hạn D18-3 ở D11 §1, §4, §7, đặc tả C4 05 và D14 WT-07, WT-10 sửa ngày 2026-11-30, chờ Minh review | HO-M1-12 §5 |
 | D15 (Hải) | Không đổi: Máy 5 chạy PMS, Ops Agent do chủ tài khoản C cài (CP K79) | - |
 | PMS contract (S1-16) | Phần Provider Portals từ [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d18-pms-shared-design/02-pms-contract-provider-portals-draft\|bản nháp]]; Team 18 viết phần Booking (T66) | HO-M1-12 §4 |
 

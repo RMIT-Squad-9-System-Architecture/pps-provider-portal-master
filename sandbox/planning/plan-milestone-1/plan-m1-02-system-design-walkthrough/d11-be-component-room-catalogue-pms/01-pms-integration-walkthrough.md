@@ -57,10 +57,10 @@ Quyết định của Tran Nhat Minh ngày 2026-11-26 (spec deep interview, plan
 | Bước | Việc | Nguồn |
 |---|---|---|
 | 1 | Provider bấm mua gói. Security Filter kiểm lại JWE và role; Controller gọi Subscription Service | ✅ D07 E3 (PQ-61) |
-| 2 | Subscription Service kiểm provider chưa có gói `ACTIVE`, tạo `pms_subscription` `PENDING_PAYMENT` với 200.00 USD (SM-14 T1) | ✅ PP-PMS-S01 · 📝 SM-14 |
+| 2 | Subscription Service kiểm provider được mua: chưa có gói `ACTIVE`, hoặc gói đang hiệu lực còn 30 ngày hoặc ít hơn và chưa có gói nối tiếp. Đạt thì tạo `pms_subscription` `PENDING_PAYMENT` với 200.00 USD (SM-14 T1) | ✅ PP-PMS-S01 · ✅ D18-3 · 📝 SM-14 |
 | 3 | PayPal Client tạo order PayPal với khóa idempotency; lưu `paypal_order_id` (duy nhất) và payment `CREATED` (SM-15 T1). Frontend chuyển provider sang trang duyệt của PayPal | 📝 SM-15 · redirect vẽ ở D09 |
 | 4 | Provider duyệt; frontend quay về và gọi Controller; payment `APPROVED` (SM-15 T2), rồi PayPal Client capture; payment `CAPTURED` (SM-15 T3) | 📝 SM-15 |
-| 5 | Gói `ACTIVE`, `valid_from` hôm nay, `valid_to` sau một năm (SM-14 T2). Subscription Service gọi Publication Service để đưa các phòng đang bật chia sẻ vào hàng chờ publish (SM-16 T1, xem §2) | 📝 SM-14 T2 → SM-16 T1 |
+| 5 | Gói thành `ACTIVE` (SM-14 T2). Không còn gói đang hiệu lực: `valid_from` hôm nay, `valid_to` sau một năm; Subscription Service gọi Publication Service để đưa các phòng đang bật chia sẻ vào hàng chờ publish (SM-16 T1, xem §2). Gói nối tiếp: `valid_from` là `valid_to` cũ cộng 1 ngày, `valid_to` sau đó một năm; Publication Service gửi lại mọi phòng đang chia sẻ với `subscriptionValidTo` mới và `listingVersion` cao hơn (SM-16 T3), phòng đã `WITHDRAWN` đi SM-16 T1 | ✅ D18-3 · 📝 SM-14 T2 → SM-16 T1, T3 |
 | 6 | Trang hồ sơ đọc trạng thái, `valid_from`, `valid_to` qua `/pms` | ✅ PP-PMS-S01 (lưu và hiển thị) |
 
 **Hủy và lỗi.** Provider hủy trên PayPal, hoặc order quá 3 giờ chưa xong, thì PMS Scheduler đưa payment về `CANCELLED` và gói về `CANCELLED` (SM-15 T4, SM-14 T3). Capture lỗi thì payment `FAILED` (SM-15 T5). Bấm mua lần nữa dùng lại khóa idempotency nên PayPal không tạo hai order cho cùng một lần thanh toán.
@@ -102,7 +102,7 @@ Quyết định của Tran Nhat Minh ngày 2026-11-26 (spec deep interview, plan
 |---|---|---|
 | 1 | Shared PMS gửi `pms.reservation.create.request` có định danh booking của PMS | 📝 D06 §7 (PQ-42) |
 | 2 | Relay Service **tra `pms_booking_id` trước** khi chuyển tiếp: đã có thì trả lại kết quả đã lưu với `correlationId` hiện tại, không tạo lần hai | 📝 khóa chính ERD 05 (Draft) · 📝 D06 §4.6 |
-| 3 | Kiểm phòng `PUBLISHED`, gói `ACTIVE` và `valid_to` chưa qua (SM-17 T1, PM10). Create mới còn phải chưa qua `deadlineAt` và khóa chưa bị hủy (§5). Sai thì `REJECTED` và trả lỗi (SM-17 T1b) | 📝 SM-17 · 📝 PQ-55 |
+| 3 | Kiểm phòng `PUBLISHED`, provider có gói đang hiệu lực (SM-14) (SM-17 T1, PM10). Create mới còn phải chưa qua `deadlineAt` và khóa chưa bị hủy (§5). Sai thì `REJECTED` và trả lỗi (SM-17 T1b) | 📝 SM-17 · 📝 PQ-55 |
 | 4 | Ghi `pms_forwarded_booking` `RECEIVED` với `guest_snapshot` tối thiểu (PM7), cùng request chờ, rồi gửi `pp.pms.booking-create.request`. Booking dùng `bookingId = UUIDv5(pmsBookingId)` nên gửi lại cùng khóa an toàn | 📝 PM7, D05 §5.3 (PQ-48) |
 | 5 | Booking giữ phòng một lần, tạo booking `PARTNER_COLLECTED`, **không** tạo escrow; trả `pp.pms.booking-create.response` | ✅ PQ-13, PQ-43 · D10 §5 |
 | 6 | Booking Reply Listener chuyển kết quả: `FORWARDED`, lưu `booking_id` (SM-17 T2), hoặc `REJECTED` (SM-17 T2b). Relay Service trả PMS **sau khi commit**; không chờ lễ tân duyệt | 📝 D06 §4.6 |
@@ -156,10 +156,12 @@ Chiều ngược lại, rating và review mà khách CP viết cho phòng PP th�
 | Bước | Việc | Nguồn |
 |---|---|---|
 | 1 | Job mỗi phút: gói `ACTIVE` có `valid_to` đã qua thành `EXPIRED` (SM-14 T4) | 📝 PM10 |
-| 2 | Không chờ job: mọi thao tác liên nền tảng tự kiểm `valid_to` (`publication_plan_check`, `relay_plan_check`) | 📝 PM10, PP-PMS-S02 |
-| 3 | Subscription Service gọi Publication Service gỡ mọi phòng của provider trong cùng lần chạy (SM-16 T4) | 📝 SM-16 |
-| 4 | Chặn booking **mới** (SM-17 T1b); booking đã nhận hoặc đã duyệt đi tiếp tới khi xong, kể cả cancel (PM11) | 📝 PM11 |
-| 5 | Gia hạn là tạo gói mới, quay về §1 (SM-14 T5) | 📝 SM-14 |
+| 2 | Không chờ job: mọi thao tác liên nền tảng tự kiểm provider có gói đang hiệu lực (hôm nay nằm trong `valid_from` → `valid_to`) (`publication_plan_check`, `relay_plan_check`) | 📝 PM10, PP-PMS-S02 |
+| 3 | Provider **không** có gói nối tiếp đã trả tiền: Subscription Service gọi Publication Service gỡ mọi phòng của provider trong cùng lần chạy (SM-16 T4). Có gói nối tiếp: giữ phòng | ✅ D18-3 · 📝 SM-16 |
+| 4 | Không có gói nối tiếp: chặn booking **mới** (SM-17 T1b). Có gói nối tiếp: vẫn nhận booking mới. Cả hai trường hợp, booking đã nhận hoặc đã duyệt đi tiếp tới khi xong, kể cả cancel (PM11) | ✅ D18-3 · 📝 PM11 |
+| 5 | Gia hạn trước: trong 30 ngày cuối, provider mua gói nối tiếp qua §1. Gói đã hết hạn thì mua gói mới, quay về §1 (SM-14 T5) | ✅ D18-3 · 📝 SM-14 |
+
+**Gói đang hiệu lực** và **gói nối tiếp** theo định nghĩa ở [[sandbox/handoffs/handoffs-milestone-1/ho-m1-03-d04-data-model-erd-conventions/04-state-machines#SM-14 PMS subscription|SM-14]]. §1 bước 2, 5, §4 bước 3 và §7 bước 2 → 5 sửa ngày 2026-11-30 theo D18-3 (Tran Dinh Hai sửa, chờ Tran Nhat Minh review).
 
 PM11 là cách hiểu của nhóm, có thể bị đọc chặt hơn từ "only while ... active" của PP-PMS-S02. Rationale PMS §5 đề nghị ghi rõ vào PMS contract và hỏi giảng viên.
 
