@@ -60,6 +60,17 @@ created: 2026-11-25
 
 Việc còn lại cho người khác: Minh bỏ nhãn "đề xuất D07 (PQ-61)" ở D08, D10, D11, D14 khi cập nhật lần tới (AGENTS §6.6).
 
+## 6. Đề nghị cập nhật sau Forum D04 (2026-11-29)
+
+Giảng viên đã trả lời PQ-02, PQ-04, đúng giả định ([[assignment-requirements/forum-qna/discussion-04/03-interpretation|Forum D04]]). Không đổi thiết kế. Các chỗ sau còn ghi "chờ thầy" hoặc "giả định", đề nghị owner cập nhật:
+
+| Tài liệu (owner) | Đề nghị |
+|---|---|
+| D05 walkthrough, dòng PQ-04 (Tran Nhat Minh) | Đổi "Giả định, ⏳ không chặn" thành ✅ giảng viên xác nhận (Forum D04) |
+| D01 anomalies A08, A10 và §2 (Luong Chi Bach) | "Đã hỏi, chờ thầy" thành ✅ giảng viên xác nhận (Forum D04) |
+| D01 index, ma trận truy vết (dòng BE-M07, BE-M08), lecturer messages (Luong Chi Bach) | Bỏ "chờ Q-04", "chờ thầy" |
+| Report M1, chương 02 Assumptions (Luong Chi Bach) | PQ-02, PQ-04 viết như requirement đã làm rõ, trích Forum D04; không viết "assumption, awaiting lecturer confirmation" |
+
 ## 🔗 Liên kết kiến thức
 - [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d07-edge-security-resilience/01-edge-security-resilience-walkthrough|D07 Walkthrough]]
 - [[design-rationales/architecture-design-rationales/07-edge-security-resilience-rationale|Rationale 07]]

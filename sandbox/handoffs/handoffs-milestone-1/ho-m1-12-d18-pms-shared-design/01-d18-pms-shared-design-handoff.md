@@ -43,7 +43,7 @@ created: 2026-11-28
 | Xác nhận outcome `CANCELLED` khi hủy nhận `BOOKING_NOT_FOUND` (D18-5) | CP (Team 18) | Thuộc phần Booking của PMS contract |
 | Tạo alert policy từ log cho khóa treo (D18-6) trên project C | Chủ tài khoản C, CP đồng ý | Máy 5 thuộc tài khoản C (CP K79, HO-M1-11 §4); chủ tài khoản C còn chờ PQ-105 |
 | Review Team 17 cho PMS plan 0.1 | ✅ Đã gửi Lam 2026-11-28 | |
-| Cách đọc PP-PMS-S02 ở PM11 | Giảng viên | Nên hỏi |
+| Booking đã tạo trước khi gói PMS hết hạn có được đi tiếp không (PM11) | Giảng viên | Nên hỏi nếu có dịp. Phần phòng ngừng truy cập khi hết gói đã được xác nhận ([[assignment-requirements/forum-qna/discussion-03/03-interpretation\|Forum D03]]) |
 
 ## 4. Việc tiếp theo
 
@@ -92,6 +92,17 @@ T8 lưu một dòng không có dữ liệu booking. Luong Chi Bach chọn ngày 
 | D14 (Minh) | Luồng booking đối tác và đối soát (walkthrough §6, §7) |
 | D04, ERD v0.2.1 (Bách) | §5 ở trên |
 | D17 (Minh) | Trade-off ở Rationale tích hợp 04 §4 và câu vấn đáp ở walkthrough §14 |
+
+## 7. Đề nghị cập nhật sau Forum D03 (2026-11-29)
+
+Giảng viên đã trả lời PQ-01, PQ-03, khớp cách hiểu của nhóm ([[assignment-requirements/forum-qna/discussion-03/03-interpretation|Forum D03]]). Không đổi thiết kế. Đề nghị owner cập nhật:
+
+| Tài liệu (owner) | Đề nghị |
+|---|---|
+| D01 anomalies A04, A09; index, lecturer messages (Luong Chi Bach) | Đổi "chờ thầy", "chốt theo CP" thành ✅ giảng viên xác nhận (Forum D03) |
+| D11 walkthrough, dòng nhắc Forum D03 Q1 "giảng viên chưa trả lời" (Tran Nhat Minh) | Ghi giảng viên đã xác nhận; booking đã nhận vẫn theo cách hiểu PM11 |
+| Report M1, chương 02 Assumptions (Luong Chi Bach) | PQ-01, PQ-03 viết như requirement đã làm rõ; ghi escrow là bonus ở Milestone 1 |
+| `assignment-requirements/` (cả team) | Repo còn PP SRS v1.0 và Common Requirements v1.0; giảng viên đã đăng bản sửa đổi (PP SRS v1.2, Common v1.1), `pms-master` đã thay ở PR #4 |
 
 ## 🔗 Liên kết kiến thức
 - [[sandbox/handoffs/handoffs-milestone-1/ho-m1-12-d18-pms-shared-design/00-index|HO-M1-12]]
