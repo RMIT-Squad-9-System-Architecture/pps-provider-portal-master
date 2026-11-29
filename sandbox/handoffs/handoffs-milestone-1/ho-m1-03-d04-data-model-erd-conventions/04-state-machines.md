@@ -311,14 +311,17 @@ Trang hồ sơ FE đọc `status`, `valid_from`, `valid_to` qua `/pms` (PP-PMS-S
 
 | # | Từ | Sự kiện | Guard | Đến | Hành động | Kích hoạt |
 |---|---|---|---|---|---|---|
-| T1 | `[*]`, `WITHDRAWN` | listing-changed `shared_to_pms = true` hoặc [[#SM-14 PMS subscription\|SM-14]] T2 | Gói `ACTIVE` | `PENDING_PUBLISH` | `listing_snapshot` (không kèm rating, PQ-33 - chờ CP đồng ý); outbox `pms.listing.publish.request` (PQ-32, đề xuất) | [[#SM-18 Outbox message\|SM-18]] T1 |
-| T2 | `PENDING_PUBLISH` | PMS xác nhận | - | `PUBLISHED` | Lưu `pms_listing_id`, `published_at` | - |
+| T1 | `[*]`, `WITHDRAWN` | listing-changed `shared_to_pms = true`, hoặc [[#SM-14 PMS subscription\|SM-14]] T2, hoặc provider-changed, branch-changed làm phòng còn chia sẻ đủ điều kiện đăng (D18-7) | Gói đang hiệu lực; đủ ba bản sao; phòng, provider và branch đều `ACTIVE`; phòng còn `shared_to_pms` | `PENDING_PUBLISH` | `listing_snapshot` (không kèm rating, PQ-33 - chờ CP đồng ý); outbox `pms.listing.publish.request` (PQ-32, đề xuất) | [[#SM-18 Outbox message\|SM-18]] T1 |
+| T2 | `PENDING_PUBLISH` | PMS xác nhận | Phản hồi thuộc request mới nhất của phòng (`listingVersion` bằng `listing_version`) | `PUBLISHED` | Lưu `pms_listing_id`, `published_at` | - |
 | T3 | `PUBLISHED` | listing-changed (giá, số lượng...); provider-changed hoặc branch-changed của phòng đang chia sẻ (D18-7); hoặc [[#SM-14 PMS subscription\|SM-14]] T2 của gói nối tiếp | Gói đang hiệu lực; event nguồn phải mới hơn `source_version` của bản sao tương ứng (listing, provider, branch). Gói nối tiếp không cần event nguồn | `PENDING_PUBLISH` | Tăng `listing_version` rồi gửi bản cập nhật, để Shared PMS nhận cả khi phòng không đổi; khi do gói nối tiếp thì bản gửi mang `subscriptionValidTo` mới (D18-3) | - |
-| T4 | `PUBLISHED`, `PENDING_PUBLISH` | Gói `EXPIRED` khi provider không có gói nối tiếp (D18-3), phòng archive, bỏ cờ chia sẻ, branch `ARCHIVED`, hoặc provider `DISABLED` / `DELETED` | - | `PENDING_WITHDRAW` | Outbox lệnh gỡ khỏi PMS (trong 1 lần chạy scheduler, 1 phút) | - |
-| T5 | `PENDING_WITHDRAW` | PMS xác nhận | - | `WITHDRAWN` | `withdrawn_at` | - |
-| T6 | `PENDING_*` | PMS từ chối / hết lần thử | - | `FAILED` | Cảnh báo; job thử lại đưa về `PENDING_*` | - |
+| T3b | `PENDING_PUBLISH` | Mọi sự kiện của T3 tới khi Shared PMS chưa trả lời | Như T3 | `PENDING_PUBLISH` | Cập nhật `listing_snapshot`, tăng `listing_version`, ghi outbox request mới; phản hồi của bản cũ bị bỏ | - |
+| T4 | `PUBLISHED`, `PENDING_PUBLISH`, `FAILED` | Gói `EXPIRED` khi provider không có gói nối tiếp (D18-3), phòng archive, bỏ cờ chia sẻ, branch `ARCHIVED`, hoặc provider `DISABLED` / `DELETED` | - | `PENDING_WITHDRAW` | Outbox lệnh gỡ khỏi PMS (trong 1 lần chạy scheduler, 1 phút) | - |
+| T5 | `PENDING_WITHDRAW` | PMS xác nhận | Phản hồi thuộc request mới nhất | `WITHDRAWN` | `withdrawn_at`. Lúc này phòng lại đủ điều kiện của T1 (ví dụ được chia sẻ lại trong lúc chờ gỡ) thì đi T1 ngay | - |
+| T6 | `PENDING_*` | PMS từ chối / hết lần thử | Thuộc request mới nhất; phản hồi của bản cũ, kể cả `STALE_LISTING_VERSION`, bị bỏ | `FAILED` | Cảnh báo; job thử lại ghép lại `listing_snapshot` từ ba bản sao, tăng `listing_version`, rồi đưa về `PENDING_PUBLISH` hoặc `PENDING_WITHDRAW` theo điều kiện lúc thử | - |
 
-**Nguồn của `listing_snapshot` (D18-7, đóng PQ-64).** PMS Integration ghép từ ba bản sao của mình: `listing_replica` (phòng đã bật chia sẻ), `provider_replica` và `branch_replica`. T1 do SM-14 T2 chỉ lấy phòng trong `listing_replica` còn `shared_to_pms`. Thiếu bản sao provider hoặc branch thì chưa gửi, chờ event tới. Sửa ngày 2026-11-29, chờ review.
+**Nguồn của `listing_snapshot` (D18-7, đóng PQ-64).** PMS Integration ghép từ ba bản sao của mình: `listing_replica` (phòng đã bật chia sẻ), `provider_replica` và `branch_replica`. T1 do SM-14 T2 chỉ lấy phòng trong `listing_replica` còn `shared_to_pms`. Thiếu bản sao provider hoặc branch thì chưa gửi; khi event còn thiếu tới, T1 đăng phòng. Sửa ngày 2026-11-29, chờ review.
+
+T1 (sự kiện provider, branch), T2, T3b, T4 (`FAILED`), T5, T6 bổ sung ngày 2026-11-30: trước đó phòng có thể không bao giờ được đăng khi dữ liệu provider, branch tới sau, và thay đổi trong lúc chờ Shared PMS có thể bị mất. Chờ Luong Chi Bach review.
 
 ## SM-17 PMS forwarded booking
 

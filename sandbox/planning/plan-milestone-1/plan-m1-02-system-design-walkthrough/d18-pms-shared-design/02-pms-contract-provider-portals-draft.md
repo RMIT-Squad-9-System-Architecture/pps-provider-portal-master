@@ -143,6 +143,8 @@ Response `ListingAck`
 
 Errors: `STALE_LISTING_VERSION` (`retryable` false) when the PMS already holds a higher version; `SUBSCRIPTION_INACTIVE` (`retryable` false) when `subscriptionValidTo` is in the past.
 
+**Only the latest request counts.** The PP applies a `ListingAck` or an error only when it answers its latest request for that room (matched by `correlationId`). An answer to an older version, including `STALE_LISTING_VERSION`, is dropped. When the room, its branch or its provider changes while a publication is not acknowledged yet, the PP sends the new record with a higher `listingVersion`.
+
 ```json
 {
   "roomId": "e6a2d9c4-1f7b-4e3a-8c5d-2b9f0a7e4c16",
@@ -215,7 +217,7 @@ Response `Quote`
 
 The Booking Relay adds the owning `squadCode` when it answers the requesting CP. A quote does not hold rooms.
 
-Errors: `ROOM_NOT_FOUND`, `LISTING_NOT_PUBLISHED`, `SUBSCRIPTION_INACTIVE`, `INVALID_DATE_RANGE`, `INVALID_QUANTITY`, `NOT_ENOUGH_ROOMS`.
+Errors: `ROOM_NOT_FOUND`, `LISTING_NOT_PUBLISHED`, `SUBSCRIPTION_INACTIVE`, `INVALID_DATE_RANGE`, `INVALID_QUANTITY`, `NOT_ENOUGH_ROOMS`, `BOOKING_UNAVAILABLE` (`retryable` true, see §5.2).
 
 **The owning PP stores the quote (D18-8).** The create of §5.2 uses the stored price and dates of this `quoteId`. A quote creates no forwarded-booking record in the PMS Integration Service (SM-17 T5, D18-1); the booking service keeps the quote.
 
@@ -254,6 +256,8 @@ Errors, all with `retryable` false: `QUOTE_NOT_FOUND`; `QUOTE_EXPIRED`, only whe
 
 **Codes on the Customer Portal leg.** The Booking Relay passes these codes on to the requesting CP, except `LISTING_NOT_PUBLISHED` and `SUBSCRIPTION_INACTIVE`, which it answers as `ROOM_NOT_FOUND`, the code the Customer Portal part uses for a room that is no longer shared.
 
+**No result in time.** On the quote, create and cancel topics the owning PP may answer `BOOKING_UNAVAILABLE` with `retryable` true when it has no result inside its time budget. For a quote the Booking Relay passes it on. For a create or a cancel it counts as no result: the Booking Relay resends within its 7 s window and then reconciles (§5.5). It never turns it into `FAILED`.
+
 **`PARTNER_COLLECTED` (D18-4).** A payment mode defined in this PMS contract, not in the squad contracts. It means:
 - The requesting squad has already collected the payment, into its own PayPal platform account, before it sends the create.
 - The owning PP holds the rooms and records the booking, but moves no money: no escrow, no PayPal call, no release on the check-in day, no refund on a cancel. It keeps `total` only so the receptionist can see the price of the stay.
@@ -288,6 +292,7 @@ Errors:
 - `BOOKING_NOT_FOUND` (`retryable` false) when no booking exists for the key; the key is still recorded as cancelled. On this leg the key is `pmsBookingId` (D18-10); the Customer Portal part uses the same name on its own leg, keyed by `orderId`.
 - `BOOKING_IN_PROGRESS` (`retryable` true) while the create for the key is still running.
 - `BOOKING_ENDED` (`retryable` false) when the stay has ended.
+- `BOOKING_UNAVAILABLE` (`retryable` true) when the owning PP has no result inside its time budget (§5.2).
 
 #### 5.4 Receptionist decision (`PartnerBookingOutcome`, one-way)
 
