@@ -160,10 +160,10 @@ flowchart TB
 
 | Khóa | Cột | Kiểu | Mục đích | Requirement / ghi chú |
 |---|---|---|---|---|
-| PK | `pms_booking_id` | `VARCHAR(64)` | ID booking do PMS cấp; khóa chính nên nhận trùng không tạo hai lần | - |
+| PK | `pms_booking_id` | `VARCHAR(64)` | ID booking do PMS cấp; khóa chính nên nhận trùng không tạo hai lần; **proposed, waiting for Squad 10** | - |
 | FK | `publication_id` | `UUID` | Phòng đã publish được đặt | FK |
 | RF,UK | `booking_id` | `UUID NULL` | Reservation tạo ở Booking; `NULL` trước khi chuyển | `RF` tới Booking |
-| - | `partner_squad_code` | `VARCHAR(20)` | Squad đối tác gửi booking | - |
+| - | `partner_squad_code` | `VARCHAR(10)` | Squad đối tác gửi booking; giá trị dạng `SQUAD-<n>` (`SQUAD-9`, `SQUAD-10`); **proposed, waiting for Squad 10** | - |
 | - | `guest_snapshot` | `JSONB` | Thông tin khách theo trường hai squad đã thống nhất | PMS contract (S1-16) |
 | - | `check_in` | `DATE` | Ngày nhận phòng | - |
 | - | `check_out` | `DATE` | Ngày trả phòng | - |
@@ -189,7 +189,7 @@ flowchart TB
 |---|---|---|---|---|
 | PK | `snapshot_id` | `UUID` | Khóa chính | - |
 | RF | `provider_id` | `UUID` | Provider có phòng chia sẻ | `RF` tới Account; D18-2 (trước là `FK publication_id`) |
-| - | `partner_squad_code` | `VARCHAR(20)` | Squad đối tác | - |
+| - | `partner_squad_code` | `VARCHAR(10)` | Squad đối tác; giá trị dạng `SQUAD-<n>` (`SQUAD-9`, `SQUAD-10`); **proposed, waiting for Squad 10** | - |
 | - | `overall_average` | `NUMERIC(2,1) NULL` | Overall trung bình bên đối tác | - |
 | - | `review_count` | `INT` | Số review | - |
 | - | `as_of` | `TIMESTAMPTZ` | Thời điểm đối tác tính | - |

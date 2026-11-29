@@ -5,10 +5,10 @@ aliases: [Pending Questions - CP Team, Việc của team CP, Chốt cùng team C
 status: Active
 created: 2026-11-24
 ---
-# 🟩 Team CP (1 câu mở, 4 việc chờ)
+# 🟩 Team CP (1 câu mở, 3 việc chờ)
 
 > [!abstract] Tóm tắt
-> D06 thêm PQ-53 để CP cùng chốt semantics Booking và cấp quyền Kafka. D07 bổ sung số chia quota vào PQ-53 và thêm PQ-57. Bốn việc trước đó tiếp tục chờ gửi, thực hiện hoặc xác nhận. Ngày 2026-11-28 CP trả lời PQ-57 (đã chốt) và phần quota của PQ-53 (K74, K75). Phản hồi của CP ngày 2026-11-24 ở [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/06-cp-alignment-2026-11-24|CP Alignment]].
+> D06 thêm PQ-53 để CP cùng chốt semantics Booking và cấp quyền Kafka. D07 bổ sung số chia quota vào PQ-53 và thêm PQ-57. Bốn việc trước đó tiếp tục chờ gửi, thực hiện hoặc xác nhận (PQ-40 đã chốt 2026-11-29, còn 3 việc chờ). Ngày 2026-11-28 CP trả lời PQ-57 (đã chốt) và phần quota của PQ-53 (K74, K75). Phản hồi của CP ngày 2026-11-24 ở [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/06-cp-alignment-2026-11-24|CP Alignment]].
 
 **Điều hướng:** ⬆ [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/00-index|Pending Questions]] · ← Prev [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/02-pp-team|Team PP]] · Next → [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/04-closed-history|Đã chốt]]
 
@@ -17,7 +17,7 @@ created: 2026-11-24
 | PQ | Câu hỏi | PP đã quyết | Còn chờ | Trạng thái |
 |---|---|---|---|---|
 | PQ-09 | Xử lý PR #3 của API contract thế nào? | **Yêu cầu CP sửa 3 chỗ rồi mới merge**; câu về rating hỏi riêng, không chặn merge | Hải đăng comment (26/11) → CP sửa và merge | ✅ PP chốt · ⏳ chờ CP |
-| PQ-40 | Tên bảng thật của CP để thay bảng stub trong ERD của PP? | **Giữ tên stub hiện tại, đổi một lần** khi ghép data model cả squad | CP gửi tên bảng (T02, T09, T15, hạn 28/11) | ✅ PP chốt · ⏳ chờ CP |
+| PQ-40 | Tên bảng thật của CP để thay bảng stub trong ERD của PP? | **Giữ tên stub hiện tại, đổi một lần** khi ghép data model cả squad | CP đã gửi tên bảng 2026-11-29 ([CP issue #6](https://github.com/8Knights-Squad-System-Architecture/cps-customer-portal-master/issues/6)) | ✅ Đã chốt 2026-11-29, xem [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/04-closed-history#1. Danh sách\|Đã chốt]] |
 | PQ-41 | Khách của CP đặt phòng Squad 10 qua PMS thì ai thu tiền? | **Đề xuất CP thu và hoàn tiền** | CP chốt trong kế hoạch PMS (T64, 26/11) | ✅ PP đề xuất · ⏳ chờ CP |
 | PQ-47 | CP đồng ý ba điểm của D05 chạm tới contract (một điểm chỉ báo)? | **Đề xuất**, xem §2 | PP gửi qua PR #3, CP trả lời | 📝 PP đề xuất · ⏳ chờ gửi |
 | PQ-53 | CP và PP xử lý attempt hết hạn, kết quả create chưa xác định và quota giữa nhiều SASL principal thế nào? | **Đề xuất** tiếp tục dùng contract ghim cho mặt ngoài trong lúc chờ duyệt. Xem §2 | PP đưa vào bản nháp PR #3, CP xác nhận semantics. Phần quota D07 CP đồng ý 2026-11-28 (K75) | ❓ Mở |
@@ -52,6 +52,7 @@ Comment soạn sẵn: [[sandbox/handoffs/handoffs-milestone-1/ho-m1-01-api-contr
 | Quyết định | Giữ tên hiện tại trong ERD (PQ-38, v0.2.1); đổi **một lần** ở D16 / S2-04 khi ghép data model cả squad |
 | Vì sao | CP chỉ có tên bảng sau 28/11. Chờ thì trễ ERD; đổi nhiều lần thì phải sinh lại hình nhiều lần |
 | Lưu ý gửi CP | Tránh đặt tên bảng là `order` vì trùng từ khóa SQL |
+| Kết quả 2026-11-29 | CP gửi tên: `customer_order` (`order_id`), `customer_account` (`customer_id`); `review`, `event_favorite` giữ nguyên. PP đã đổi hai stub trong ERD v0.2.1 (S2-04) |
 
 ### PQ-41 - Khách CP đặt phòng Squad 10
 
