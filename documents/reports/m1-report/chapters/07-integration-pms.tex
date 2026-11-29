@@ -1,0 +1,33 @@
+% =============================================================================
+% Chapter 7 -- Integration and PMS
+% SOURCES (PLAN-M1-04 §03 row 07):
+%   D06 01-messaging-integration-walkthrough
+%   technical-documents/external-systems/01-pp-kafka-message-catalog
+%   D11 01-pms-integration-walkthrough
+%   D18 PMS shared design -> EMPTY on 2026-11-29: BLOCKED
+%   Forum D02 (PMS connected by all 4 teams, mock partner), Forum D05 (PMS mandatory at Ultimo)
+% =============================================================================
+\section{Integration and PMS}
+\label{sec:integration}
+% SRC: D06 01-messaging-integration-walkthrough
+\tofill{Kafka topics, request/response correlation, resend (INT-U01--INT-U03).}
+
+% SRC: D06 01-messaging-integration-walkthrough; technical-documents/external-systems/01-pp-kafka-message-catalog
+\begin{table}[H]
+\centering
+\caption{Integration messages.}
+\label{tab:messages}
+\small
+\begin{tabularx}{\textwidth}{@{}L{3.2cm}L{3.0cm}X@{}}
+\toprule
+\textbf{Topic / endpoint} & \textbf{Producer $\rightarrow$ Consumer} & \textbf{Purpose} \\
+\midrule
+\tofill{topic} & \tofill{A $\rightarrow$ B} & \tofill{purpose} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Property Management System (PMS)}
+\label{sec:pms}
+% SRC: D18 (empty) + D11 01-pms-integration-walkthrough; Forum D02, Forum D05
+\blocked{D18 PMS shared design is a placeholder. PMS is mandatory at Ultimo (Forum D05): PP publishes rooms to the PMS, PMS contract agreed with the partner squad, mock partner application plan \cite{forum}. Write after D18 is filled; open PQ-42, PQ-55, PQ-64.}
