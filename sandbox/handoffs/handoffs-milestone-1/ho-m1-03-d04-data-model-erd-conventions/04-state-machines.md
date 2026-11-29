@@ -318,15 +318,21 @@ Trang hồ sơ FE đọc `status`, `valid_from`, `valid_to` qua `/pms` (PP-PMS-S
 
 | # | Từ | Sự kiện | Guard | Đến | Hành động | Kích hoạt |
 |---|---|---|---|---|---|---|
-| T1 | `[*]` | Create request từ PMS | Booking mới; publication `PUBLISHED`; gói `ACTIVE` và `valid_to` chưa qua (PP-PMS-S02, PQ-34) | `RECEIVED` | Lưu `guest_snapshot` theo trường sẽ chốt với partner, ghi request chờ rồi gửi thẳng `pp.pms.booking-create.request` (Q2 ngoại lệ request/response, D06 §4.2; D11). Lặp lại tra request và kết quả đã lưu theo khóa nghiệp vụ có phạm vi (PQ-52) | [[#SM-08 Reservation status\|SM-08]] T1 (`source = PMS_PARTNER`) |
+| T1 | `[*]` | Create request từ PMS | Booking mới: chưa có dòng cho `pms_booking_id` và chưa qua `deadlineAt` (dung sai lệch đồng hồ 2 s, PQ-55); publication `PUBLISHED`; gói `ACTIVE` và `valid_to` chưa qua (PP-PMS-S02, PQ-34) | `RECEIVED` | Lưu `guest_snapshot` theo trường sẽ chốt với partner, ghi request chờ rồi gửi thẳng `pp.pms.booking-create.request` (Q2 ngoại lệ request/response, D06 §4.2; D11). Lặp lại tra request và kết quả đã lưu theo khóa nghiệp vụ có phạm vi (PQ-52) | [[#SM-08 Reservation status\|SM-08]] T1 (`source = PMS_PARTNER`) |
 | T1b | `[*]` | Create request từ PMS | Guard sai cho booking mới | `REJECTED` | Trả lỗi cho PMS | - |
+| T1c | `[*]` | Create request từ PMS | Chưa có dòng cho `pms_booking_id` và đã qua `deadlineAt` | Không tạo dòng | Không tạo booking; trả `BOOKING_NOT_FOUND` (`retryable` false) | - |
+| T1d | Trạng thái hiện có | Create request từ PMS với khóa đã có dòng (gửi lại) | Đã có dòng cho `pms_booking_id` | Giữ trạng thái | Không tạo booking thứ hai. Dòng `CANCELLED` từ T8 (`booking_id` `NULL`): trả `BOOKING_NOT_FOUND`. Dòng còn `RECEIVED`: xử lý như T7. Trạng thái khác: trả kết quả đã lưu | - |
 | T2 | `RECEIVED` | `pp.pms.booking-create.response` thành công | `correlationId` khớp | `FORWARDED` | Lưu `booking_id` từ response và gửi response tương ứng lên PMS | - |
 | T2b | `RECEIVED` | Create response terminal từ Booking | `correlationId` khớp và nghiệp vụ đã từ chối | `REJECTED` | Lưu kết quả và gửi lỗi nghiệp vụ cho PMS | - |
 | T3 | `FORWARDED` | `pp.booking.status-changed` = `CONFIRMED` | Có liên kết `booking_id`; nếu event đến trước T2 thì park đến khi liên kết được ghi (đề xuất PQ-52) | `CONFIRMED` | Báo PMS | - |
 | T4 | `FORWARDED`, `CONFIRMED` | `pp.booking.status-changed` = `CANCELLED` | Có liên kết `booking_id`; nếu event đến trước T2 thì park (đề xuất PQ-52) | `CANCELLED` | Báo PMS | - |
 | T5 | Giữ trạng thái | Quote request từ PMS | Phòng được chia sẻ theo gói còn hiệu lực | Giữ trạng thái | Gửi `pp.pms.quote.request`, nhận `pp.pms.quote.response` rồi trả kết quả cho PMS | - |
 | T6 | `FORWARDED`, `CONFIRMED` | Cancel request từ PMS | Tra booking đã nhận và áp dụng guard ở Booking; booking đã nhận vẫn được xử lý sau khi gói hết hạn (PQ-34) | Theo T4 khi có event | Gửi `pp.pms.booking-cancel.request`; nhận `pp.pms.booking-cancel.response` rồi trả kết quả cho PMS | [[#SM-08 Reservation status\|SM-08]] T3/T4 |
+| T6b | `RECEIVED` | Cancel request từ PMS | Create của cùng `pms_booking_id` chưa có kết quả | Giữ `RECEIVED` | Trả `BOOKING_IN_PROGRESS` (`retryable` true); PMS gửi lại (D18-1) | - |
 | T7 | Giữ trạng thái | Timeout/lỗi retryable hoặc response muộn | Đối chiếu request chờ và deadline | Giữ trạng thái | Nếu kênh ngoài hoạt động, trả lỗi retryable theo đề xuất; không đưa create sang `REJECTED` vì có thể Booking đã commit. Đối soát response muộn và trạng thái chưa xác định theo PQ-55 | - |
+| T8 | `[*]` | Cancel request từ PMS | Chưa có dòng nào cho `pms_booking_id` | `CANCELLED` (`booking_id` `NULL`) | Ghi dòng chỉ có khóa, `partner_squad_code`, `status`, `received_at` (9 cột dữ liệu booking để `NULL`, ràng buộc `CHECK` ở field guide 05 §3.4); trả `BOOKING_NOT_FOUND`. Create đến muộn rơi vào T1d (PQ-55) | - |
+
+T1c, T1d, T6b, T8 và guard mới của T1 thêm ngày 2026-11-29 theo D18 (PQ-55, D18-1); Luong Chi Bach chọn cách lưu dòng T8 (9 cột cho `NULL` kèm `CHECK`) và nhờ Tran Dinh Hai sửa trong PR #100.
 
 ## SM-18 Outbox message
 

@@ -63,7 +63,7 @@ D18 không sửa tài liệu của Minh, Bách. Các chỗ dưới đây đang l
 | ERD 05 và ERD tổng, Excalidraw (Bách) | ✅ Đã vẽ lại m7 từ stub `provider_account` ở ERD v0.2.1 (PR #102, 2026-11-29); không làm bản v03 riêng | D18-2 |
 | Field guide 05 §3.1, m1 (Bách) | Không đổi bảng; ghi một provider có tối đa một gói nối tiếp chưa tới ngày hiệu lực | D18-3 |
 | SM-14 (Bách) | T1 cho mua gói khi gói hiện tại còn 30 ngày hoặc ít hơn và chưa có gói nối tiếp; T2 gói nối tiếp `valid_from` = `valid_to` cũ + 1 ngày; định nghĩa "đang hiệu lực" = `ACTIVE` và hôm nay trong `valid_from` → `valid_to`; T4 không gỡ phòng khi có gói nối tiếp đã trả tiền | D18-3 |
-| SM-17 (Bách) | T6b, T8 và guard mới của T1, chi tiết ở §5.1 | D18-1, PQ-55 |
+| SM-17 (Bách) | ✅ Đã làm ở PR #100 (Bách nhờ Hải, 2026-11-29): T6b, T8, T1c, T1d và guard mới của T1, chi tiết ở §5.1 | D18-1, PQ-55 |
 | D11 §6, đặc tả C4 05 dòng 87, Rationale 12 dòng 77 (Minh, PR #92) | ✅ Đã làm ở PR #92 (vào `main` 2026-11-29). Bỏ ghi chú "khóa rating đang lệch"; §6 bước 2 giữ bản mới nhất theo provider và squad đối tác. Sơ đồ C4 05 không cần đổi | D18-2 |
 | D11 §7 "Hết hạn gói" (Minh, PR #92) | ⏳ Chưa làm ở PR #92; làm sau khi SM-14 sửa theo D18-3. PMS Scheduler chỉ gỡ phòng khi provider không có gói nối tiếp đã trả tiền; khi gói nối tiếp được thanh toán, Publication Service gửi lại listing với `subscriptionValidTo` mới | D18-3 |
 | D11 §5 "Commit muộn" (Minh, PR #92) | ✅ Đã làm ở PR #92 (vào `main` 2026-11-29). Đoạn "chờ CP và Squad 10 thống nhất ở D18" đổi thành trỏ tới kết quả PQ-55 | PQ-55 |
@@ -82,7 +82,7 @@ D18 không sửa tài liệu của Minh, Bách. Các chỗ dưới đây đang l
 | T6b | `RECEIVED` | Cancel request từ PMS | Create của cùng `pms_booking_id` chưa có kết quả | Giữ `RECEIVED` | Trả `BOOKING_IN_PROGRESS`, `retryable` true | D18-1 |
 | T8 | `[*]` | Cancel request từ PMS | Chưa có dòng nào cho `pms_booking_id` | `CANCELLED` (`booking_id` để `NULL`) | Ghi lại khóa đã hủy, trả `BOOKING_NOT_FOUND` | PQ-55 |
 
-T8 cần ERD lưu được dòng không có dữ liệu booking (các cột như `publication_id`, `check_in`, `total_amount` đang không cho `NULL`); cách làm chờ Bách chọn.
+T8 lưu một dòng không có dữ liệu booking. Luong Chi Bach chọn ngày 2026-11-29: 9 cột của `pms_forwarded_booking` cho `NULL`, kèm `CHECK` bắt buộc có giá trị khi `status` khác `CANCELLED` hoặc `booking_id` khác `NULL`. Tran Dinh Hai sửa ở PR #100: SM-17, field guide 05 §3.4, ERD 05 và hình tổng.
 
 ## 6. Design nào dùng gì
 

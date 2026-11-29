@@ -161,20 +161,34 @@ flowchart TB
 | Khóa | Cột | Kiểu | Mục đích | Requirement / ghi chú |
 |---|---|---|---|---|
 | PK | `pms_booking_id` | `VARCHAR(64)` | ID booking do PMS cấp; khóa chính nên nhận trùng không tạo hai lần; **proposed, waiting for Squad 10** | - |
-| FK | `publication_id` | `UUID` | Phòng đã publish được đặt | FK |
+| FK | `publication_id` | `UUID NULL` | Phòng đã publish được đặt; `NULL` chỉ ở dòng khóa đã hủy trước khi có booking (SM-17 T8) | FK; ràng buộc `CHECK` bên dưới |
 | RF,UK | `booking_id` | `UUID NULL` | Reservation tạo ở Booking; `NULL` trước khi chuyển | `RF` tới Booking |
 | - | `partner_squad_code` | `VARCHAR(10)` | Squad đối tác gửi booking; giá trị dạng `SQUAD-<n>` (`SQUAD-9`, `SQUAD-10`); **proposed, waiting for Squad 10** | - |
-| - | `guest_snapshot` | `JSONB` | Thông tin khách theo trường hai squad đã thống nhất | PMS contract (S1-16) |
-| - | `check_in` | `DATE` | Ngày nhận phòng | - |
-| - | `check_out` | `DATE` | Ngày trả phòng | - |
-| - | `quantity` | `SMALLINT` | Số phòng | - |
-| - | `adults` | `SMALLINT` | Số người lớn | - |
-| - | `children` | `SMALLINT` | Số trẻ em | - |
-| - | `total_amount` | `NUMERIC(10,2)` | Tổng tiền theo báo giá PP trả qua PMS; squad đối tác tự thu | PQ-43; hình ERD v0.2.1 |
-| - | `currency` | `CHAR(3)` | Tiền tệ (`USD`) | PQ-43 |
+| - | `guest_snapshot` | `JSONB NULL` | Thông tin khách theo trường hai squad đã thống nhất | PMS contract (S1-16) |
+| - | `check_in` | `DATE NULL` | Ngày nhận phòng | - |
+| - | `check_out` | `DATE NULL` | Ngày trả phòng | - |
+| - | `quantity` | `SMALLINT NULL` | Số phòng | - |
+| - | `adults` | `SMALLINT NULL` | Số người lớn | - |
+| - | `children` | `SMALLINT NULL` | Số trẻ em | - |
+| - | `total_amount` | `NUMERIC(10,2) NULL` | Tổng tiền theo báo giá PP trả qua PMS; squad đối tác tự thu | PQ-43; hình ERD v0.2.1 |
+| - | `currency` | `CHAR(3) NULL` | Tiền tệ (`USD`) | PQ-43 |
 | - | `status` | `ENUM(RECEIVED, FORWARDED, CONFIRMED, CANCELLED, REJECTED)` | Đã nhận, đã chuyển, đã xác nhận, đã hủy, bị từ chối | SM-17 |
 | - | `received_at` | `TIMESTAMPTZ` | Thời điểm nhận | - |
 | - | `decided_at` | `TIMESTAMPTZ NULL` | Thời điểm lễ tân quyết định | - |
+
+**Dòng khóa đã hủy (SM-17 T8, PQ-55).** Lệnh hủy từ PMS có thể tới trước khi có booking cho `pms_booking_id`. PP ghi một dòng `CANCELLED` chỉ có khóa, `partner_squad_code`, `status`, `received_at`, để create đến muộn không tạo được booking. Vì vậy 9 cột `publication_id`, `guest_snapshot`, `check_in`, `check_out`, `quantity`, `adults`, `children`, `total_amount`, `currency` cho `NULL`, kèm ràng buộc:
+
+```sql
+CHECK (
+  (status = 'CANCELLED' AND booking_id IS NULL)
+  OR (publication_id IS NOT NULL AND guest_snapshot IS NOT NULL
+      AND check_in IS NOT NULL AND check_out IS NOT NULL
+      AND quantity IS NOT NULL AND adults IS NOT NULL AND children IS NOT NULL
+      AND total_amount IS NOT NULL AND currency IS NOT NULL)
+)
+```
+
+Nghĩa là 9 cột bắt buộc có giá trị khi `status` khác `CANCELLED` hoặc `booking_id` khác `NULL`. Chọn cách này thay vì bảng riêng cho khóa đã hủy để create đến muộn chỉ tra một khóa chính (Luong Chi Bach chọn 2026-11-29, PR #100). Hình ERD không vẽ `CHECK`.
 
 ### 3.5. partner_rating_snapshot
 
@@ -203,7 +217,7 @@ flowchart TB
 | m2 | `pms_subscription` | `pms_subscription_payment` | 1 : 0..N | Nét liền (FK) | `subscription_id` | Mỗi gói có các lần thanh toán |
 | m3 | `pms_subscription` | `shared_room_publication` | 1 : 0..N | Nét liền (FK) | `subscription_id` | Gói cho phép publish nhiều phòng |
 | m4 | `room_listing` (stub) | `shared_room_publication` | 1 : 0..1 | Nét đứt (`RF`) | `room_id` | Mỗi phòng tối đa một publication |
-| m5 | `shared_room_publication` | `pms_forwarded_booking` | 1 : 0..N | Nét liền (FK) | `publication_id` | Phòng đã publish nhận nhiều booking từ PMS |
+| m5 | `shared_room_publication` | `pms_forwarded_booking` | 1 : 0..N | Nét liền (FK) | `publication_id` | Phòng đã publish nhận nhiều booking từ PMS; dòng khóa đã hủy (T8) để `publication_id` `NULL` |
 | m6 | `reservation` (stub) | `pms_forwarded_booking` | 1 : 0..1 | Nét đứt (`RF`) | `booking_id` | Mỗi reservation ứng tối đa một booking PMS |
 | m7 | `provider_account` (stub) | `partner_rating_snapshot` | 1 : 0..N | Nét đứt (`RF`) | `provider_id` | Provider có một bản tóm tắt rating cho mỗi squad đối tác (D18-2) |
 
