@@ -37,6 +37,8 @@ M1-P03 đòi hai ưu và hai hạn chế cho mỗi trong sáu thuộc tính, t�
 | Q4 | Máy 6 được xuất hiện ở hai hạn chế: Resilience L1 (mất máy) và Scalability L1 (năng lực dùng chung) | Tran Nhat Minh, 2026-11-29 |
 | Q5 | Điểm trùng chủ đề với tài liệu quality của contract được đánh dấu, tối đa một mỗi thuộc tính | Đề xuất qua review plan, duyệt cùng plan 2026-11-29 |
 
+**Cập nhật 2026-11-29 (Q2):** Tran Nhat Minh yêu cầu thêm ví dụ D16 trước khi bản gộp xong. Đoạn D16 dùng thêm nguồn ngoài `main` của PP: SDD trên `main` của CP, [CP issue #6](https://github.com/RMIT-Squad-9-System-Architecture/cps-customer-portal-master/issues/6) và bản gộp draft ở [CP PR #126](https://github.com/RMIT-Squad-9-System-Architecture/cps-customer-portal-master/pull/126); mỗi đoạn ghi nhãn 📝 D16 đang gộp.
+
 ## 3. Lựa chọn thay thế đã cân nhắc
 
 | Phương án | Vì sao không chọn |

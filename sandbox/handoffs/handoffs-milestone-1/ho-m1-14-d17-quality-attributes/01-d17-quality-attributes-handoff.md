@@ -94,6 +94,17 @@ Câu trích nguyên văn từ file nguồn. Reviewer kiểm nhận định khôn
 | Performance L1 | Cái giá của read model có cache: kết quả có thể trễ, lặp hoặc sót giữa các trang | 01-data-storage-strategy-walkthrough: "một provider chuyển qua ranh giới cursor có thể bị lặp hoặc bỏ sót"<br>01-data-storage-strategy-walkthrough: "Tải lại từ trang đầu để lấy thứ tự theo dữ liệu hiện tại"<br>contract: "Cached search pages and rating snapshots can be up to 60 seconds and 10 minutes stale" |
 | Performance L2 | Mỗi request cần đăng nhập tốn hai lớp mật mã và một lượt đi tới kho thu hồi | 07-edge-security-resilience-rationale: "Hai lớp mật mã và một vòng mạng Máy 4 ↔ Máy 6 mỗi request"<br>07-edge-security-resilience-rationale: "Gateway kiểm token không gọi Account"<br>01-edge-security-resilience: "timeout 100 ms, breaker riêng" |
 
+### Câu nguồn cho đoạn D16
+
+Nguồn ở repo CP, script kiểm của D17 không đọc được nên reviewer đối chiếu tay.
+
+| Điểm | Câu trong nguồn |
+|---|---|
+| Maintainability S1, Extensibility S2 | [CP issue #6](https://github.com/RMIT-Squad-9-System-Architecture/cps-customer-portal-master/issues/6): "No other table is shared: every link between CP and PP is a reference by ID (BE-U03)"<br>[CP issue #6](https://github.com/RMIT-Squad-9-System-Architecture/cps-customer-portal-master/issues/6): "CP's stubs of PP tables are confirmed: `provider_account` (`provider_id`), `reservation` (`booking_id`), `room_listing` (`room_id`), and also `booking_quote` (`quote_id`)" |
+| Scalability S1 | [CP SDD identity](https://github.com/RMIT-Squad-9-System-Architecture/cps-customer-portal-master/blob/main/technical-documents/sdd/14-identity-service-data-model.md): "Yes, by `country_code` through `country_shard_map`"<br>[CP SDD review](https://github.com/RMIT-Squad-9-System-Architecture/cps-customer-portal-master/blob/main/technical-documents/sdd/01-review-service-data-model.md): "Reviews are sharded by `providerId` across three PostgreSQL shard databases" |
+
+Năm tên bảng trùng ở Maintainability S1 lấy bằng cách so tên bảng giữa file gộp nháp của CP và ERD gộp của PP.
+
 ## 5. Còn lại
 
 | Việc | Trạng thái |
@@ -101,7 +112,7 @@ Câu trích nguyên văn từ file nguồn. Reviewer kiểm nhận định khôn
 | Bách review D17 (DoD D3) | ⏳ Đã yêu cầu review ở [PR #101](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/pull/101) ngày 2026-11-29 |
 | DoD #77 "kiểm prompt với Bách trước khi làm" | ⚪ **Chưa thực hiện**; làm theo quyết định của Tran Nhat Minh ngày 2026-11-29 |
 | Commit, PR, link vào issue #77 | ✅ [PR #101](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/pull/101) (base `feature/minh/d11-d14`, nhắc #77); đổi base sang `main` sau khi PR #92 merge |
-| Bổ sung ví dụ D16 | ⚪ Chờ D16 |
+| Bổ sung ví dụ D16 | 🟡 2026-11-29 thêm ví dụ ở Maintainability S1, Extensibility S2, Scalability S1 từ bản đang gộp; rà lại khi [CP PR #126](https://github.com/RMIT-Squad-9-System-Architecture/cps-customer-portal-master/pull/126) merge |
 | Câu hỏi mở mới | Không phát sinh câu mới; các phụ thuộc đã có mã trong sổ PQ |
 
 ## 🔗 Liên kết kiến thức

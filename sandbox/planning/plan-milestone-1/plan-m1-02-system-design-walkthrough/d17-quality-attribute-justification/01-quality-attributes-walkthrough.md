@@ -34,6 +34,8 @@ updated: 2026-11-29
 | `[FE]` `[BE]` `[INF]` | Lớp của ví dụ: frontend, backend, hạ tầng |
 | `[C]` | Trùng chủ đề với tài liệu quality của contract; mỗi thuộc tính tối đa một điểm |
 
+Đoạn **Squad data model (D16)** ở ba điểm (Maintainability S1, Extensibility S2, Scalability S1) lấy từ data model gộp **đang làm**: ERD PP đã ở `main`, phần CP nằm ở [CP PR #126](https://github.com/RMIT-Squad-9-System-Architecture/cps-customer-portal-master/pull/126) còn draft, phần PP chưa dán vào file gộp (2026-11-29).
+
 ### Bảng tóm tắt
 
 | Thuộc tính | Ưu 1 | Ưu 2 | Hạn chế 1 | Hạn chế 2 |
@@ -51,11 +53,13 @@ updated: 2026-11-29
 
 **Ví dụ:** Số phòng đang giữ và đã xác nhận thuộc Booking. Search và Catalogue chỉ giữ bản sao đọc nhận qua `pp.booking.inventory-changed`, không đọc database của Booking. Cách lưu tồn kho được thiết kế để đổi trong phạm vi Booking, miễn event giữ nguyên.
 
+**Squad data model (D16):** Giữa hai portal không có database hay bảng dữ liệu dùng chung (`outbox_message`, `processed_message` chỉ chung định nghĩa cột): mọi liên kết CP ↔ PP là tham chiếu bằng ID tới stub, không có foreign key chéo. Ngày 2026-11-29 PP đổi tên hai stub (`order` → `customer_order`, `customer` → `customer_account`) và việc đổi tên không kéo theo đổi khóa, cột hay quan hệ nào. Cái giá: đổi tên một bảng được tham chiếu vẫn phải báo và sửa ở phía bên kia; trong hình gộp, năm tên bảng có ở cả hai portal (`country_shard_map`, `shard_migration`, `sso_identity`, `account_lock`, `refresh_token`) nên người đọc phải dựa vào boundary để phân biệt.
+
 **Cái giá / giảm nhẹ:** Dữ liệu được sao chép và chỉ nhất quán sau một khoảng trễ.
 
 **Chứng minh:** Container diagram D08: mỗi PostgreSQL chỉ có mũi tên từ service sở hữu. Chưa có code để kiểm.
 
-**Nguồn:** [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d03-service-decomposition/01-service-decomposition-walkthrough#4. Quyền sở hữu dữ liệu|D03 §4]] 📝 D03 v0.4 chờ review · [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d05-data-storage-strategy/01-data-storage-strategy-walkthrough#2.1. PostgreSQL (15 instance)|D05 §2.1]] ✅ PQ-22, PQ-44
+**Nguồn:** [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d03-service-decomposition/01-service-decomposition-walkthrough#4. Quyền sở hữu dữ liệu|D03 §4]] 📝 D03 v0.4 chờ review · [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d05-data-storage-strategy/01-data-storage-strategy-walkthrough#2.1. PostgreSQL (15 instance)|D05 §2.1]] ✅ PQ-22, PQ-44 · [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d04-service-data-model/01-provider-portal-erd-all-services-v02.excalidraw|ERD gộp PP]] ✅ PQ-40 · [CP issue #6](https://github.com/RMIT-Squad-9-System-Architecture/cps-customer-portal-master/issues/6) · 📝 D16 đang gộp ([CP PR #126](https://github.com/RMIT-Squad-9-System-Architecture/cps-customer-portal-master/pull/126), draft)
 
 **Requirement:** Ultimo: BE-U01, BE-U03 · Cấp dưới còn hiệu lực: BE-S02 (tách tầng và repository), BE-M07
 
@@ -123,11 +127,13 @@ updated: 2026-11-29
 
 **Ví dụ:** Provider cư trú ở một nước mới chỉ cần thêm dòng `country_shard_map` và dùng shard sẵn có. Một bản sao đọc mới chỉ cần thêm một consumer group.
 
+**Squad data model (D16):** Stub bảng PP ở phía CP chỉ mang ID (`provider_account`, `room_listing`, `reservation`, `booking_quote`), không mang shard hay `country_shard_map` của PP. Vì vậy PP thêm dòng ánh xạ cho một nước cư trú mới không đổi bảng nào bên CP.
+
 **Cái giá / giảm nhẹ:** Đổi ánh xạ của nước đã có tài khoản thì phải chuyển shard (SM-04).
 
 **Chứng minh:** Bảng ánh xạ ở data model; consumer group ở D06. Chưa chạy thử.
 
-**Nguồn:** [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d05-data-storage-strategy/01-data-storage-strategy-walkthrough#11. Trade-off theo quality attributes|D05 §11]] ✅ PQ-22 (bố trí shard) · 📝 PQ-48, PQ-52 (giao thức)
+**Nguồn:** [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d05-data-storage-strategy/01-data-storage-strategy-walkthrough#11. Trade-off theo quality attributes|D05 §11]] ✅ PQ-22 (bố trí shard) · 📝 PQ-48, PQ-52 (giao thức) · [CP issue #6](https://github.com/RMIT-Squad-9-System-Architecture/cps-customer-portal-master/issues/6) · 📝 D16 đang gộp ([CP PR #126](https://github.com/RMIT-Squad-9-System-Architecture/cps-customer-portal-master/pull/126), draft)
 
 **Requirement:** Ultimo: BE-U02 · Cấp dưới còn hiệu lực: BE-M07, PP-REG-S04
 
@@ -225,11 +231,13 @@ updated: 2026-11-29
 
 **Ví dụ:** Tìm theo city `VN-DAD` hoặc giữ phòng chỉ truy vấn một shard; `cityCode` mang sẵn mã nước.
 
+**Squad data model (D16):** Mỗi bên chia shard theo khóa riêng: PP chia dữ liệu chỗ ở và booking theo nước của chỗ ở, tài khoản provider theo `country_shard_map` (shard `vn`, `th`); CP chia tài khoản khách theo `country_shard_map` (2 shard) và review theo `providerId` (3 shard). Liên kết giữa hai bên là ID, không có foreign key hay join chéo, nên một bên đổi cách shard không buộc bên kia đổi theo. Cái giá: ghép dữ liệu hai bên phải đi qua message hoặc API.
+
 **Cái giá / giảm nhẹ:** Danh sách booking của lễ tân vẫn đọc cả hai shard (PQ-24), và một nước đông vẫn là hot shard.
 
 **Chứng minh:** Bảng định tuyến ở D05 §4.2. Chưa đo tải.
 
-**Nguồn:** [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d05-data-storage-strategy/01-data-storage-strategy-walkthrough#4.2. Request tới đúng shard bằng gì|D05 §4.2]] ✅ PQ-24 · 📝 PQ-48 (giao thức) · [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d05-data-storage-strategy/01-data-storage-strategy-walkthrough#11. Trade-off theo quality attributes|D05 §11]] ✅ PQ-22
+**Nguồn:** [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d05-data-storage-strategy/01-data-storage-strategy-walkthrough#4.2. Request tới đúng shard bằng gì|D05 §4.2]] ✅ PQ-24 · 📝 PQ-48 (giao thức) · [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d05-data-storage-strategy/01-data-storage-strategy-walkthrough#11. Trade-off theo quality attributes|D05 §11]] ✅ PQ-22 · [CP SDD identity](https://github.com/RMIT-Squad-9-System-Architecture/cps-customer-portal-master/blob/main/technical-documents/sdd/14-identity-service-data-model.md) · [CP SDD review](https://github.com/RMIT-Squad-9-System-Architecture/cps-customer-portal-master/blob/main/technical-documents/sdd/01-review-service-data-model.md) · 📝 D16 đang gộp ([CP PR #126](https://github.com/RMIT-Squad-9-System-Architecture/cps-customer-portal-master/pull/126), draft)
 
 **Requirement:** Ultimo: PP-SEARCH-U01, PP-PROFILE-U01 · Cấp dưới còn hiệu lực: BE-M07
 
@@ -427,7 +435,7 @@ Nguồn: [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthroug
 
 | Khi | Rà các block |
 |---|---|
-| D16 có data model gộp CP + PP | Extensibility S2, L1; Scalability S1 (thêm ví dụ liên team) |
+| D16 gộp xong ([CP PR #126](https://github.com/RMIT-Squad-9-System-Architecture/cps-customer-portal-master/pull/126) merge) | Rà đoạn D16 ở Maintainability S1, Extensibility S2, Scalability S1 theo hình gộp thật; Extensibility L1 chưa có ví dụ liên team |
 | GĐ2 đo được tải | Resilience S1, S2; Scalability L1; Performance S1, L2 |
 | D18 (PR #100) vào `main` | Extensibility S1 (PQ-42, PQ-55 có thể đã trả lời) |
 | PQ-48 hoặc PQ-52 chốt | Maintainability L2; Extensibility S1, S2, L1, L2; Resilience L2; Scalability S1; Performance S1, L1 |
