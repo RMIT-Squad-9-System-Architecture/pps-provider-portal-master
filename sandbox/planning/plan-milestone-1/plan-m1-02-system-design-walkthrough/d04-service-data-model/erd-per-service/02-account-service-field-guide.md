@@ -27,7 +27,7 @@ created: 2026-11-24
 
 Account DB: PostgreSQL. Shards vn, th by country_of_residence (via country_shard_map) + global schema. Owner of provider identity and public profile.
 
-**Sửa 2026-11-25 (PQ-44):** `account_vn`, `account_th`, `account_global` là **ba instance** PostgreSQL. Giao thức ghi ở [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d05-data-storage-strategy/01-data-storage-strategy-walkthrough#5. Ghi dữ liệu qua nhiều instance|D05 §5]]. `provider_account` thêm `migrating_to VARCHAR(8) NULL`: cờ đóng băng khi chuyển shard (SM-04) - **Đề xuất D05, chưa có trên ERD v0.2** (PQ-46).
+**Sửa 2026-11-25 (PQ-44):** `account_vn`, `account_th`, `account_global` là **ba instance** PostgreSQL. Giao thức ghi ở [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d05-data-storage-strategy/01-data-storage-strategy-walkthrough#5. Ghi dữ liệu qua nhiều instance|D05 §5]]. `provider_account` thêm `migrating_to VARCHAR(8) NULL`: cờ đóng băng khi chuyển shard (SM-04) - **Đề xuất D05, chưa có trên ERD v0.2.1** (PQ-46).
 
 | # | Bảng | Vị trí | Vai trò | Requirement chính | State machine |
 |---|---|---|---|---|---|
@@ -233,7 +233,7 @@ flowchart TB
 | - | `session_type` | `ENUM(LOCAL, SSO)` | Phiên đăng nhập cục bộ hay SSO - requirement bắt Access/Refresh Token cho **cả hai** | PP-LOGIN-U02 |
 | - | `issued_at` | `TIMESTAMPTZ` | Thời điểm phát | - |
 | - | `expires_at` | `TIMESTAMPTZ` | Hạn dùng; quá hạn thì không refresh được, job dọn dẹp xóa sau 30 ngày | SM-03 T5 |
-| - | `revoked_at` | `TIMESTAMPTZ NULL` | Thời điểm thu hồi (logout, đóng tài khoản, phát hiện dùng lại); `NULL` = chưa thu hồi | PP-LOGIN-M03 |
+| - | `revoked_at` | `TIMESTAMPTZ NULL` | Thời điểm thu hồi (logout, đóng tài khoản, phát hiện dùng lại); `NULL` = chưa thu hồi | PP-LOGIN-M03; có index `refresh_token (revoked_at)` (D07, PQ-61), hình ERD không vẽ index |
 | FK | `replaced_by_id` | `UUID NULL` | Token mới đã thay token này khi refresh (tự tham chiếu). Có giá trị = token đã bị xoay, không được dùng nữa | SM-03 T2; quan hệ tự tham chiếu 0..1 - 0..1 |
 
 ### 3.8. account_directory
@@ -251,9 +251,9 @@ flowchart TB
 | UK | `email` | `VARCHAR(254)` | Email, `UK` toàn subsystem - đây mới là chỗ chặn email trùng | PP-REG-S02, G08 |
 | UK | `phone_e164` | `VARCHAR(16)` | Phone, `UK` toàn subsystem; giúp login bằng phone tìm được shard cả khi Redis cache miss | G09 |
 | - | `shard_id` | `VARCHAR(8)` | Shard đang chứa tài khoản | PP-LOGIN-U03 |
-| - | `status` | `ENUM(ACTIVE, MIGRATING)` | `MIGRATING` khi đang chuyển shard → chặn sửa hồ sơ khác trong lúc chuyển. Thêm `PENDING`: đã giữ chỗ email/phone, chưa có bản ghi ở shard; login không định tuyến dòng này - **Đề xuất D05, chưa có trên ERD v0.2** (PQ-46) | SM-01 T1, SM-04 T1, T3 |
-| - | `lease_until` | `TIMESTAMPTZ NULL` | Hạn của dòng `PENDING`; quá hạn thì job kiểm shard rồi finalize hoặc xóa - **Đề xuất D05, chưa có trên ERD v0.2** (PQ-46) | D05 §5.1 |
-| UK | `sso_subject` | `VARCHAR(255) NULL` | Google `sub` → shard, để login SSO không broadcast - **Đề xuất D05, chưa có trên ERD v0.2** (PQ-46) | PP-LOGIN-U01, U03 |
+| - | `status` | `ENUM(ACTIVE, MIGRATING)` | `MIGRATING` khi đang chuyển shard → chặn sửa hồ sơ khác trong lúc chuyển. Thêm `PENDING`: đã giữ chỗ email/phone, chưa có bản ghi ở shard; login không định tuyến dòng này - **Đề xuất D05, chưa có trên ERD v0.2.1** (PQ-46) | SM-01 T1, SM-04 T1, T3 |
+| - | `lease_until` | `TIMESTAMPTZ NULL` | Hạn của dòng `PENDING`; quá hạn thì job kiểm shard rồi finalize hoặc xóa - **Đề xuất D05, chưa có trên ERD v0.2.1** (PQ-46) | D05 §5.1 |
+| UK | `sso_subject` | `VARCHAR(255) NULL` | Google `sub` → shard, để login SSO không broadcast - **Đề xuất D05, chưa có trên ERD v0.2.1** (PQ-46) | PP-LOGIN-U01, U03 |
 | - | `updated_at` | `TIMESTAMPTZ` | Thời điểm cập nhật gần nhất | - |
 
 ### 3.9. country_shard_map
@@ -282,13 +282,13 @@ flowchart TB
 | Khóa | Cột | Kiểu | Mục đích | Requirement / ghi chú |
 |---|---|---|---|---|
 | PK | `migration_id` | `UUID` | Khóa chính | - |
-| RF | `provider_id` | `UUID` | Tài khoản được chuyển. Mỗi tài khoản tối đa **một** lần chuyển chưa xong: partial unique index với `status` khác `COMPLETED`, `ROLLED_BACK` - **Đề xuất D05, chưa có trên ERD v0.2** (PQ-46) | `RF` (bản ghi ở shard); SM-04 T1 |
+| RF | `provider_id` | `UUID` | Tài khoản được chuyển. Mỗi tài khoản tối đa **một** lần chuyển chưa xong: partial unique index với `status` khác `COMPLETED`, `ROLLED_BACK` - **Đề xuất D05, chưa có trên ERD v0.2.1** (PQ-46) | `RF` (bản ghi ở shard); SM-04 T1 |
 | - | `source_shard` | `VARCHAR(8)` | Shard nguồn | - |
 | - | `target_shard` | `VARCHAR(8)` | Shard đích (tra từ `country_shard_map` theo quốc gia mới) | - |
-| - | `new_country` | `CHAR(2)` | Quốc gia cư trú mới; nhiều nước chung một shard nên job chạy tiếp cần cột này - **Đề xuất D05, chưa có trên ERD v0.2** (PQ-46) | SM-04 |
-| - | `lease_owner` | `VARCHAR(64) NULL` | Worker đang giữ lần chuyển; mọi bước kiểm đúng chủ - **Đề xuất D05, chưa có trên ERD v0.2** (PQ-46) | SM-04, D05 §5.2 |
-| - | `lease_until` | `TIMESTAMPTZ NULL` | Hạn giữ (60 s); worker khác chỉ tiếp quản khi đã hết hạn - **Đề xuất D05, chưa có trên ERD v0.2** (PQ-46) | SM-04, D05 §5.2 |
-| - | `status` | `ENUM(STARTED, COPIED, DIRECTORY_SWITCHED, SOURCE_PURGED, COMPLETED, FAILED, ROLLING_BACK, ROLLED_BACK)` | Bước hiện tại; `ROLLING_BACK` giữ chỗ đến khi cleanup xong và TX-G khôi phục directory. **Đề xuất D05, chưa có trên ERD v0.2** (PQ-46) | SM-04 T1 → T6 |
+| - | `new_country` | `CHAR(2)` | Quốc gia cư trú mới; nhiều nước chung một shard nên job chạy tiếp cần cột này - **Đề xuất D05, chưa có trên ERD v0.2.1** (PQ-46) | SM-04 |
+| - | `lease_owner` | `VARCHAR(64) NULL` | Worker đang giữ lần chuyển; mọi bước kiểm đúng chủ - **Đề xuất D05, chưa có trên ERD v0.2.1** (PQ-46) | SM-04, D05 §5.2 |
+| - | `lease_until` | `TIMESTAMPTZ NULL` | Hạn giữ (60 s); worker khác chỉ tiếp quản khi đã hết hạn - **Đề xuất D05, chưa có trên ERD v0.2.1** (PQ-46) | SM-04, D05 §5.2 |
+| - | `status` | `ENUM(STARTED, COPIED, DIRECTORY_SWITCHED, SOURCE_PURGED, COMPLETED, FAILED, ROLLING_BACK, ROLLED_BACK)` | Bước hiện tại; `ROLLING_BACK` giữ chỗ đến khi cleanup xong và TX-G khôi phục directory. **Đề xuất D05, chưa có trên ERD v0.2.1** (PQ-46) | SM-04 T1 → T6 |
 | - | `started_at` | `TIMESTAMPTZ` | Thời điểm bắt đầu | - |
 | - | `finished_at` | `TIMESTAMPTZ NULL` | Thời điểm kết thúc (thành công, lỗi hoặc rollback) | - |
 | - | `failure_reason` | `VARCHAR(255) NULL` | Mô tả lỗi khi `FAILED` / `ROLLED_BACK` | - |

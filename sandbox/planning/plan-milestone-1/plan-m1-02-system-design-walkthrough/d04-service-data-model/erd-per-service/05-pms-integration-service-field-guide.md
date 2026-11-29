@@ -33,7 +33,7 @@ PMS Integration DB: PostgreSQL (not sharded). 200 USD yearly PMS plan, rooms sha
 | 3.2 | [[#3.2. pms_subscription_payment\|`pms_subscription_payment`]] | single database | Giao dịch PayPal Orders để trả phí gói PMS (tạo order, provider duyệt, capture). | PP-PMS-S01 | [[sandbox/handoffs/handoffs-milestone-1/ho-m1-03-d04-data-model-erd-conventions/04-state-machines#SM-15 PMS subscription payment\|SM-15]] |
 | 3.3 | [[#3.3. shared_room_publication\|`shared_room_publication`]] | single database | Trạng thái **publish phòng của PP lên PMS** (Forum D02: PP phải publish phòng). | PP-PMS-S02, BE-U09, Forum D02 §1b | [[sandbox/handoffs/handoffs-milestone-1/ho-m1-03-d04-data-model-erd-conventions/04-state-machines#SM-16 Shared room publication\|SM-16]] |
 | 3.4 | [[#3.4. pms_forwarded_booking\|`pms_forwarded_booking`]] | single database | Booking của khách **squad đối tác** cho phòng PP đã publish, do PMS chuyển tới. | PP-PMS-S02, BE-U09 | [[sandbox/handoffs/handoffs-milestone-1/ho-m1-03-d04-data-model-erd-conventions/04-state-machines#SM-17 PMS forwarded booking\|SM-17]] |
-| 3.5 | [[#3.5. partner_rating_snapshot\|`partner_rating_snapshot`]] | single database | Bản sao rating mà khách squad đối tác viết cho phòng PP đã chia sẻ; lễ tân xem trên trang hồ sơ khi gói còn hạn. | PP-PMS-S02, D03 R15 | - |
+| 3.5 | [[#3.5. partner_rating_snapshot\|`partner_rating_snapshot`]] | single database | Bản sao tóm tắt rating mà khách squad đối tác viết cho provider có phòng chia sẻ, một dòng cho mỗi provider và squad đối tác (D18-2); lễ tân xem trên trang hồ sơ khi gói còn hạn. | PP-PMS-S02, D03 R15 | - |
 
 Cột **Khóa**: `PK` khóa chính · `FK` khóa ngoại cùng database (nét liền) · `UK` unique · `SK` shard key · `RF` tham chiếu theo ID sang nơi khác (nét đứt, không có ràng buộc DB). Kiểu có `NULL` là cột cho phép rỗng; mọi cột khác `NOT NULL`. Chi tiết: [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d04-service-data-model/erd-per-service/01-legend-and-common-tables-field-guide|Legend field guide]].
 
@@ -69,7 +69,7 @@ flowchart TB
     n_stub_rm -.->|"1 : 0..1"| n_pub
     n_pub -->|"1 : 0..N"| n_fwd
     n_stub_rs -.->|"1 : 0..1"| n_fwd
-    n_pub -->|"1 : 0..N"| n_prs
+    n_stub_pa -.->|"1 : 0..N"| n_prs
     classDef tbl fill:#d6eaf8,stroke:#1F618D,color:#1a1a1a
     classDef stub fill:#eaecee,stroke:#5D6D7E,color:#1a1a1a,stroke-dasharray: 5 5
     classDef store fill:#fef9e7,stroke:#9A7D0A,color:#1a1a1a
@@ -170,7 +170,7 @@ flowchart TB
 | - | `quantity` | `SMALLINT` | Số phòng | - |
 | - | `adults` | `SMALLINT` | Số người lớn | - |
 | - | `children` | `SMALLINT` | Số trẻ em | - |
-| - | `total_amount` | `NUMERIC(10,2)` | Tổng tiền theo báo giá PP trả qua PMS; squad đối tác tự thu | PQ-43; hình ERD thêm ở v03 |
+| - | `total_amount` | `NUMERIC(10,2)` | Tổng tiền theo báo giá PP trả qua PMS; squad đối tác tự thu | PQ-43; hình ERD v0.2.1 |
 | - | `currency` | `CHAR(3)` | Tiền tệ (`USD`) | PQ-43 |
 | - | `status` | `ENUM(RECEIVED, FORWARDED, CONFIRMED, CANCELLED, REJECTED)` | Đã nhận, đã chuyển, đã xác nhận, đã hủy, bị từ chối | SM-17 |
 | - | `received_at` | `TIMESTAMPTZ` | Thời điểm nhận | - |
@@ -181,14 +181,14 @@ flowchart TB
 | Hạng mục | Nội dung |
 |---|---|
 | Vị trí | single database |
-| Mục đích | Bản sao rating mà khách squad đối tác viết cho phòng PP đã chia sẻ; lễ tân xem trên trang hồ sơ khi gói còn hạn. |
+| Mục đích | Bản sao tóm tắt rating mà khách squad đối tác viết cho provider có phòng chia sẻ; lễ tân xem trên trang hồ sơ khi gói còn hạn. Review là của cả provider, "Room" chỉ là một tiêu chí chấm điểm, nên tóm tắt theo provider (D18-2, Tran Dinh Hai 2026-11-28). Giữ bản có `as_of` mới nhất cho mỗi `provider_id` và `partner_squad_code` |
 | Requirement | PP-PMS-S02, D03 R15 |
 | State machine | - |
 
 | Khóa | Cột | Kiểu | Mục đích | Requirement / ghi chú |
 |---|---|---|---|---|
 | PK | `snapshot_id` | `UUID` | Khóa chính | - |
-| FK | `publication_id` | `UUID` | Phòng đã chia sẻ | FK |
+| RF | `provider_id` | `UUID` | Provider có phòng chia sẻ | `RF` tới Account; D18-2 (trước là `FK publication_id`) |
 | - | `partner_squad_code` | `VARCHAR(20)` | Squad đối tác | - |
 | - | `overall_average` | `NUMERIC(2,1) NULL` | Overall trung bình bên đối tác | - |
 | - | `review_count` | `INT` | Số review | - |
@@ -205,7 +205,7 @@ flowchart TB
 | m4 | `room_listing` (stub) | `shared_room_publication` | 1 : 0..1 | Nét đứt (`RF`) | `room_id` | Mỗi phòng tối đa một publication |
 | m5 | `shared_room_publication` | `pms_forwarded_booking` | 1 : 0..N | Nét liền (FK) | `publication_id` | Phòng đã publish nhận nhiều booking từ PMS |
 | m6 | `reservation` (stub) | `pms_forwarded_booking` | 1 : 0..1 | Nét đứt (`RF`) | `booking_id` | Mỗi reservation ứng tối đa một booking PMS |
-| m7 | `shared_room_publication` | `partner_rating_snapshot` | 1 : 0..N | Nét liền (FK) | `publication_id` | Phòng đã publish có nhiều bản sao rating đối tác |
+| m7 | `provider_account` (stub) | `partner_rating_snapshot` | 1 : 0..N | Nét đứt (`RF`) | `provider_id` | Provider có một bản tóm tắt rating cho mỗi squad đối tác (D18-2) |
 
 ## 5. Stub và store ngoài database
 
@@ -213,7 +213,7 @@ Stub là bảng xám "ref only": chỉ một dòng khóa của bảng thuộc se
 
 | Stub | Service sở hữu | Khóa | Cột `RF` trỏ tới |
 |---|---|---|---|
-| `provider_account` | Account Service | `provider_id` | `provider_id` ở `pms_subscription` |
+| `provider_account` | Account Service | `provider_id` | `provider_id` ở `pms_subscription`, `partner_rating_snapshot` (cùng một stub; đường m7 vòng ra mép trái hình) |
 | `room_listing` | Catalogue Service | `room_id` | `room_id` ở `shared_room_publication` |
 | `reservation` | Booking Service | `booking_id` | `booking_id` ở `pms_forwarded_booking` |
 

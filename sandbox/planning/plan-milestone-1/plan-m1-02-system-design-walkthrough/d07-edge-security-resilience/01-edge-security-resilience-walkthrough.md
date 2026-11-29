@@ -483,7 +483,7 @@ Câu hỏi còn mở: [[sandbox/planning/plan-milestone-1/plan-m1-02-system-desi
 | D14 | Vẽ chính thức login, logout, refresh, failover (Mermaid ở đây là nháp) |
 | D15 | PQ-118 theo (a), domain PQ-106, IP thật khi có reverse proxy, TLS nội bộ, thứ tự khởi động, RAM Redis rate limit ở Máy 4 không cần nữa |
 | D17 | §9, §13 và bảng trade-off ở Rationale 07 |
-| ERD v03 | **Không thêm cột.** Thêm index `refresh_token (revoked_at)` cho việc ghi lại Redis; gộp PQ-54 |
+| ERD | **Không thêm cột.** Thêm index `refresh_token (revoked_at)` cho việc ghi lại Redis; ghi ở field guide Account (hình ERD v0.2.1 không vẽ index) |
 
 ## 13. Chuẩn bị vấn đáp
 

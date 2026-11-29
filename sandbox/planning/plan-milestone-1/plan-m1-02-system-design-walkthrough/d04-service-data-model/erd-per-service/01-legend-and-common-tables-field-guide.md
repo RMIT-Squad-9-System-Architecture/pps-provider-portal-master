@@ -123,7 +123,7 @@ flowchart LR
 | Hạng mục | Nội dung |
 |---|---|
 | Vị trí | in every service DB that consumes from Kafka (D05: mỗi shard một bảng, consumer group riêng mỗi shard) |
-| Mục đích | **Idempotent consumer**: consumer ghi ID message đã xử lý cùng transaction với tác dụng của nó; message đến lần hai thấy ID đã có thì bỏ qua. Search: message trùng vẫn tăng phiên bản cache trước khi ack (D05 §6.2). Event đến trước bản ghi cha ghi vào `parked_event` - **Đề xuất D05, chưa có trên ERD v0.2** (PQ-46). |
+| Mục đích | **Idempotent consumer**: consumer ghi ID message đã xử lý cùng transaction với tác dụng của nó; message đến lần hai thấy ID đã có thì bỏ qua. Search: message trùng vẫn tăng phiên bản cache trước khi ack (D05 §6.2). Event đến trước bản ghi cha ghi vào `parked_event` - **Đề xuất D05, chưa có trên ERD v0.2.1** (PQ-46). |
 | Requirement | BE-U02, INT-U03 |
 | State machine | - |
 
