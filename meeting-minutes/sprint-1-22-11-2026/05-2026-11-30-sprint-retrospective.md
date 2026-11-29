@@ -81,6 +81,7 @@ Không.
 - [x] Ghi rationale vào `design-rationales/` nếu có quyết định kỹ thuật: không có quyết định kỹ thuật mới
 - [x] Thêm biên bản vào [[pps-provider-portal-master/meeting-minutes/sprint-1-22-11-2026/00-index|Sprint 1 index]]
 - [x] Task Sprint 1 chưa Done đã đổi field Sprint sang Sprint 2 trên board (2026-11-30); S1-12 (#16), S1-13 (#17) Done theo biên bản này
+- [x] Dọn board: đóng 23 issue trùng hoặc lỗi thời (có comment trỏ sang issue chính), archive các issue không làm; chi tiết ở [[sandbox/planning/plan-milestone-1/plan-m1-01-sprint-1-2-task-breakdown/03-sprint-2-backlog#3.5. Task carry-over và task mới (2026-11-30)|Sprint 2 Backlog §3.5]]
 
 ## 🔗 Liên kết kiến thức
 - [[pps-provider-portal-master/meeting-minutes/sprint-1-22-11-2026/00-index|Sprint 1 - Meeting Minutes]]

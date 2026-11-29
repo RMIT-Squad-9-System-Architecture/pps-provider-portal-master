@@ -125,6 +125,8 @@ Nguồn: [[pps-provider-portal-master/meeting-minutes/sprint-1-22-11-2026/05-202
 | S2-36 | Report onboarding: hướng dẫn làm report trong repo, plan report + link ở `documents/reports/`, rebase report, cài LaTeX | Luong Chi Bach | [CẦN ĐIỀN] | [CẦN ĐIỀN] | [CẦN ĐIỀN] | PLAN-M1-04 |
 | S2-37 | Design PMS Client + kiểm tra ảnh hưởng tới design task khác, đổi theo nếu có | [CẦN ĐIỀN] | Luong Chi Bach | [CẦN ĐIỀN] | [CẦN ĐIỀN] | BE-U09, PP-PMS-S01, PP-PMS-S02, INT-U01 → INT-U03 |
 
+Dọn board 2026-11-30 (người dùng duyệt): đóng Done S1-17 → S1-21 (#21 → #25), S1-10 (#14); đóng duplicate rồi archive S2-05, S2-06, S2-07, S2-09 (#34, #35, #36, #38), S2-12a → S2-13c (#42 → #47) vì trùng batch S1-27 (#76), S1-28 (#77), S1-29 (#78); đóng not planned rồi archive S2-01 → S2-03 (#30 → #32, D04 đã gộp ERD v0.2.1), S1-16 (#20, gộp vào S2-11 #40), S1-25 (#72), S1-35 (#97), #1. Giữ mở S2-08 (#37) và S2-10 (#39) vì #78 đã đóng mà sơ đồ chính thức D13 và FE container v2 chưa xong. Trace event announcement (từ S2-12c) chuyển về #76.
+
 Phân công khác từ Sprint 2 Planning: S2-04 (D16) chờ CP, giục Lam (Forum D06: ghi deadline tích hợp và CP block trong stand-up); S2-11 (PMS integration) do Tran Dinh Hai phụ trách cùng team Vinh, Tran Nhat Minh hỗ trợ.
 
 ## 4. Phụ thuộc và đường găng
