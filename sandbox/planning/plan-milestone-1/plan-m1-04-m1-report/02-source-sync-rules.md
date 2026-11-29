@@ -40,6 +40,8 @@ aliases: [PLAN-M1-04 Source Sync Rules, Quy tắc đồng bộ report M1]
 | R12 | **Cổng xuất bản.** Chỉ xuất PDF nộp bài khi: 0 `\tofill`, 0 `\blocked`, 0 "FIGURE PENDING", mọi chương 🟢 và mốc đồng bộ mới hơn commit cuối của nguồn | Checklist ở Build & Export §4 |
 | R13 | **Dễ hiểu trước, low level chỉ khi thật cần.** Xuyên suốt report viết cho người đọc hiểu được ngay: nói hệ thống làm gì và vì sao. Chi tiết low level chỉ đưa vào khi nó là lý do của một quyết định hoặc rubric đòi | Xem §3; rà ở cross-review S2-20 |
 | R14 | **Không dùng em dash.** Strictly follow: không dùng ký tự em dash U+2014 trong Markdown, LaTeX, Mermaid, bảng, chú thích, tiêu đề hoặc nhãn thuộc PLAN-M1-04. Dùng dấu hai chấm, dấu phẩy, dấu chấm phẩy, ngoặc đơn hoặc dấu gạch nối | Kiểm `grep -r` ký tự em dash trong folder PLAN-M1-04 trước khi cross-review |
+| R15 | **Không thêm giả định giới hạn trang.** Không có tối đa hoặc tối thiểu số trang trong nguồn M1 và template hiện có. Dùng yêu cầu định dạng A4 và độ đủ đầy rubric làm cổng chất lượng | Không rút gọn hoặc mở rộng chỉ để đạt số trang giả định |
+| R16 | **Sơ đồ có mặt trong report và trong bộ nộp.** Nhúng bản hình C4/data model vào report; giữ file gốc và SVG có thể mở trong thư mục submission để dùng trong phỏng vấn theo M1-P04 | Checklist submission kiểm đủ hình trong report, nguồn trong thư mục nộp và link không lỗi |
 
 ## 3. Văn phong (R13)
 
