@@ -45,7 +45,7 @@ PMS sharing & Web App $\rightarrow$ Gateway $\rightarrow$ PMS Integration for th
 API Gateway & Every REST call, from the Web App or from the CP, enters through one API Gateway (Spring Cloud Gateway); no service is exposed directly. It routes only to Account, Catalogue, Booking, Rating and PMS Integration (Search and Event Notification are reached through Kafka only), limits request rates by IP, partner key and provider (\texttt{429} with \texttt{Retry-After}) and checks the CP's partner key. It is stateless and runs as one instance that Docker restarts & BE-U04, BE-U05; INT-M03 \\
 Tokens & The Gateway checks the encrypted token and reads revocations from the Token Revocation Store. If that store does not answer, the request is rejected (\texttt{503}). Each service checks the token again & PP-LOGIN-M01, M03, M04 \\
 Service discovery & All seven services register with the Discovery Service (Eureka) and send heartbeats, each with its own credential, so an unknown service cannot register. The Gateway asks Discovery for the live instances of a service before routing. Discovery runs as two peers that copy the registry to each other, so losing one does not stop routing & BE-U05, BE-U06 \\
-Routing and failover & The Gateway keeps a circuit breaker per Account and Booking instance, skips instances whose breaker is open and returns \texttt{503} at once when none is left; Kafka requests to Booking move to the other instance in the same consumer group & BE-U07, BE-U08; PP-LOGIN-U06; PP-BOOK-U01 \\
+Routing and failover & The Gateway keeps a circuit breaker for every instance it routes to, skips instances whose breaker is open and returns \texttt{503} at once when none is left; Kafka requests to Booking move to the other instance in the same consumer group & BE-U07, BE-U08; PP-LOGIN-U06; PP-BOOK-U01 \\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -54,7 +54,7 @@ Each service reads and writes only its own PostgreSQL and shares state through K
 
 \subsection{Edge, Security and Resilience}
 \label{sec:edge}
-% SRC: D07 01-edge-security-resilience-walkthrough §2-§10 (E1-E13; team approved 2026-11-28, E4 still proposed;
+% SRC: D07 01-edge-security-resilience-walkthrough §2-§10; D15 V6 (breaker for single-instance services, PQ-63) (E1-E13; team approved 2026-11-28, E4 kept as proposed by Tran Dinh Hai, closed-history PQ-61;
 %      Kafka quota split agreed with CP 2026-11-28); synced 2026-11-30 from commit 326b79d
 The PP has two entry points: REST calls pass through the API Gateway, Kafka messages from the CP and the PMS go straight to the broker, so each has its own protection. Table~\ref{tab:edge} lists the decisions; \hyperref[sec:appendix-edge]{Appendix~C} shows both entry points in one view, and sequences S2 and S3 (Section~\ref{sec:flows}) walk through sign-in, logout and failover. Thresholds and timeouts are defaults, to be measured in Milestone~2.
 
@@ -85,16 +85,16 @@ Access token & JWE, 15~minutes, kept in browser memory; inside it, a JWT signed 
 Refresh token & Random string, 7~days, \texttt{HttpOnly} cookie, only its hash stored; rotated on each use & Scripts cannot read it; reuse of an old one after 10~s revokes the session as theft (PP-LOGIN-U02) \\
 Logout & Revokes the whole session in the Token Revocation Store, for local and Google sign-in & A session may hold several unexpired access tokens after refreshes (PP-LOGIN-M03, M04) \\
 Store unavailable & Fail closed: \texttt{503} & A revoked token never passes; cost: every signed-in API depends on Machine~6 \\
+Store loses data & The Gateway requires a ready marker, which Account sets after rewriting recent revocations from the database & An empty store must not be read as ``nothing revoked'' (PP-LOGIN-M03, M04) \\
 Account lock & Does not end open sessions & Otherwise anyone who knows a provider's email could log them out \\
 \midrule
 \multicolumn{3}{@{}l}{\textit{Circuit breakers and failover}} \\
-Breaker & One per Account and Booking instance; only connection errors, timeouts and \texttt{5xx} count & A breaker per route would let one hung instance block the healthy one (BE-U08, PP-LOGIN-U06) \\
+Breaker & One per instance behind the Gateway; only connection errors, timeouts and \texttt{5xx} count & Account and Booking: a breaker per route would let one hung instance block the healthy one (BE-U08, PP-LOGIN-U06). Single-instance Catalogue, Rating, PMS Integration: return \texttt{503} at once instead of waiting for a timeout, and retry when the machine is back \\
 Resend & At most once, to another instance, only if the first never received the request & A timed-out write may already have counted a failed sign-in or approved a booking \\
 Booking failover & Receptionist: Gateway moves the call to the second instance. CP: Kafka gives the dead instance's partitions to the other one in about 10~s; the repeated \texttt{orderId} stops duplicates & Both entry points fail over and neither client changes (PP-BOOK-U01); a timed-out approval is re-read, not resent \\
 \bottomrule
 \end{tabularx}
 \end{table}
-\pending{Proposed: if the Token Revocation Store loses its data, the Gateway waits for a ready marker that Account sets after rewriting recent revocations, so an empty store is not read as ``nothing revoked''.}
 
 \begin{table}[H]
 \centering
