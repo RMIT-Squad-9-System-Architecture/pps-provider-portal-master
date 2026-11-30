@@ -49,6 +49,9 @@ created: 2026-11-28
 | D18-14 | Create quá `deadlineAt` mà chưa có dòng: lưu dòng khóa đã đóng rồi mới trả `BOOKING_NOT_FOUND` | ✅ Tran Dinh Hai 2026-11-30 · ⏳ Luong Chi Bach, Minh review · ⏳ Squad 10 |
 | D18-15 | `pms.booking.outcome` giữ tin ít nhất 7 ngày; Booking Relay lưu outcome đã gửi và gửi lại khi bên đặt yêu cầu | ✅ Tran Dinh Hai 2026-11-30 · ⏳ Luong Chi Bach, Minh review · ⏳ Team 18, Squad 10 |
 | D18-16 | Mỗi provider chỉ có một đơn mua gói đang chờ trả tiền; bấm mua lại thì mở lại đơn đó | ✅ Tran Dinh Hai 2026-11-30 · ⏳ Luong Chi Bach, Minh review |
+| D18-17 | `deadlineAt` trên chặng PMS → PP chủ phòng = `sentAt` + 30 s, dung sai lệch giờ 5 s (Team 18 đề xuất theo yêu cầu của Squad 10) | ✅ Tran Dinh Hai 2026-11-30 · ⏳ Team 18 ghi dòng K mới · ⏳ Squad 10 |
+| D18-18 | `BOOKING_NOT_FOUND` chỉ là kết quả cuối khi chủ phòng bảo đảm không create nào còn commit được: PP Squad 9 có (D18-14), với PP Squad 10 thì đối soát tiếp | ✅ Tran Dinh Hai 2026-11-30 (theo K90 của Team 18) · ⏳ Squad 10 |
+| D18-19 | Gửi lại outcome bằng tay: tra theo `squadCode` và `orderId`; không thấy thì báo rõ một trong ba trường hợp, không câu nào là kết quả cuối hay làm bên đặt tự hoàn tiền | ✅ Tran Dinh Hai 2026-11-30 · ⏳ Team 18, Squad 10 |
 | D06 §7, D11, D14 (PR #92), ERD 05, SM-14 → SM-17 | Phía trong PP: PMS Integration Service, bảng, state machine | D06 trên `main`; D11, D14 vào `main` 2026-11-29 (PR #92); ERD và SM của D04 |
 
 ## 2. PMS gồm gì, ai làm, chạy ở đâu
@@ -87,9 +90,9 @@ Mỗi portal chỉ nối broker của squad mình. PMS là client của cả hai
 | Tên topic | `pms.<domain>.<action>.request` / `.response`; message một chiều dùng một topic | PM4 |
 | Envelope | Envelope của contract squad, thêm `squadCode` (`SQUAD-9`, `SQUAD-10`), `source` thêm `PMS`; `deadlineAt` cho create và cancel | PM4, PQ-55 |
 | Tương quan | `correlationId` giữ nguyên qua hai chặng CP → PMS → PP (INT-U02) | PM4 |
-| Thời gian | CP chờ 10 s mỗi lần, gửi tối đa 4 lần (2, 4, 8 s). PMS chờ PP chủ phòng **3 s**, gửi lại 1 lần sau 1 s, tổng 7 s, để kịp mốc 10 s của CP (INT-U03) | PM5, PQ-55 |
+| Thời gian | CP chờ 10 s mỗi lần, gửi tối đa 4 lần (2, 4, 8 s). PMS chờ PP chủ phòng **3 s**, gửi lại 1 lần sau 1 s, tổng 7 s, để kịp mốc 10 s của CP (INT-U03). PMS chỉ chuyển lần gửi còn trong 10 s kể từ `sentAt`; `deadlineAt` gửi cho chủ phòng = `sentAt` + 30 s | PM5, PQ-55, D18-17 |
 | Hết lượt | Quote, listing: vào `<topic>.dlt`. Create, cancel chưa biết kết quả: sang đối soát (§7) | PM5, PQ-55 |
-| Đồng hồ | Mọi máy dùng `pms.*` đồng bộ NTP; dung sai lệch giờ 2 s | PQ-55 |
+| Đồng hồ | Mọi máy dùng `pms.*` đồng bộ NTP; chủ phòng cho phép lệch giờ 5 s với `deadlineAt` | PQ-55, D18-17 |
 
 Danh sách 12 topic giữa PP và PMS ở [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d18-pms-shared-design/02-pms-contract-provider-portals-draft#3. Topics|bản nháp contract §3]]. Phần CP (`pms.search.*`, `pms.booking.*`, `pms.rating.summaries`, `pms.rating.reviews`) do Team 18 và CP Squad 10 viết.
 
@@ -129,11 +132,11 @@ Trường hợp hiếm: PP chủ phòng đã tạo booking ngay sát hạn, như
 | Bước | Quy tắc |
 |---|---|
 | 1 | Sau 7 s chưa có kết quả, PMS trả CP `OUTCOME_UNKNOWN` (envelope `OK`, không phải lỗi) kèm `orderId` và PMS booking reference; CP ngừng gửi lại |
-| 2 | PMS chỉ chuyển cho chủ phòng lần gửi còn hạn (`deadlineAt` riêng cho từng lần). Lần thứ 4 đã hết hạn mà chưa chuyển lần nào thì PMS biết chắc không có booking và báo `FAILED` |
-| 3 | Booking Relay hỏi lại chủ phòng bằng cùng `pmsBookingId` mỗi phút trong 30 phút, sau đó khoảng 10 phút một lần cho tới khi có trả lời, cho cả create và cancel. Mỗi lần hỏi lại ghi log khóa, số lần, thời gian đã chờ; Cloud Logging cảnh báo khi một khóa đã chờ quá 30 phút (D18-6) |
-| 4 | Create: có booking → outcome `CREATED`; `BOOKING_NOT_FOUND` sau `deadlineAt` → `FAILED`. Cancel: hủy được → `CANCELLED`; `BOOKING_NOT_FOUND` (chưa có booking, khóa đã ghi là đã hủy) → `CANCELLED`, `bookingId` `null` (D18-5) |
+| 2 | PMS chỉ chuyển cho chủ phòng lần gửi còn trong 10 s kể từ `sentAt`; mỗi lần có `deadlineAt` riêng, bằng `sentAt` + 30 s (D18-17). Lần thứ 4 đã hết hạn mà chưa chuyển lần nào thì PMS biết chắc không có booking và báo `FAILED` |
+| 3 | Booking Relay hỏi lại chủ phòng bằng cùng `pmsBookingId` mỗi phút trong 30 phút, sau đó khoảng 10 phút một lần cho tới khi có trả lời, cho cả create và cancel. Mỗi lần hỏi lại ghi log khóa, số lần, thời gian đã chờ; Cloud Logging cảnh báo khi một khóa đã chờ quá 30 phút (D18-6). Lần hỏi lại mang `deadlineAt` cũ nên không bao giờ tạo booking (D18-18) |
+| 4 | Create: có booking → outcome `CREATED`; `BOOKING_NOT_FOUND` sau `deadlineAt` → `FAILED` chỉ khi chủ phòng bảo đảm không create nào còn commit được: PP Squad 9 có dòng khóa đã đóng (D18-14); với `BOOKING_NOT_FOUND` trơn của PP Squad 10 thì giữ chưa biết và hỏi tiếp (D18-18, K90 của Team 18). Cancel: hủy được → `CANCELLED`; `BOOKING_NOT_FOUND` (chưa có booking, khóa đã ghi là đã hủy) → `CANCELLED`, `bookingId` `null` (D18-5) |
 | 5 | Khách tự quyết chờ hay hủy; sau 30 phút CP hiện "Chủ phòng chưa phản hồi. Bạn có thể tiếp tục chờ hoặc hủy để được hoàn tiền". CP chỉ hoàn tiền khi nhận `CANCELLED` hoặc `FAILED` |
-| 6 | Bên đặt mất outcome (ngừng lâu hơn thời hạn giữ tin, ít nhất 7 ngày, hoặc mất dữ liệu) thì báo cho Team 17; người vận hành cho Booking Relay gửi lại outcome đã lưu, cùng `outcomeId`. Bên đặt bỏ `outcomeId` trùng, nên không đặt hay hoàn tiền hai lần (D18-15) |
+| 6 | Bên đặt mất outcome (ngừng lâu hơn thời hạn giữ tin, ít nhất 7 ngày, hoặc mất dữ liệu) thì báo cho Team 17; người vận hành cho Booking Relay gửi lại outcome đã lưu, cùng `outcomeId`. Bên đặt bỏ `outcomeId` trùng, nên không đặt hay hoàn tiền hai lần (D18-15). Bên đặt báo `squadCode` và các `orderId` bị mất; không thấy outcome thì người vận hành báo rõ create chưa có kết quả cuối, Booking Relay xác minh được là chưa từng nhận đơn đó, hay dữ liệu đang có không chứng minh được bên nào. Câu trả lời này không phải kết quả cuối và không làm bên đặt tự hoàn tiền (D18-19) |
 
 Booking Relay do Team 17 làm, nên vòng đối soát này là việc của PP Squad 9. Quy tắc áp cho **cả hai chiều**: khi khách Squad 9 đặt phòng Squad 10 thì PP Squad 10 là chủ phòng và phải xử lý `deadlineAt`, `BOOKING_NOT_FOUND`, hủy theo khóa.
 
