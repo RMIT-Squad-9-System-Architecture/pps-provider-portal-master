@@ -57,13 +57,13 @@ Escrow Transaction ^c58e0d4b
 
 [Component: Domain Model] ^6572d898
 
-SM-09 lifecycle, payee, SM-11 funds status ^835d07b4
+Escrow lifecycle, payee and funds status ^835d07b4
 
 Room Night Inventory ^6a0185ee
 
 [Component: Domain Model] ^f8b08ba7
 
-SM-07 held and confirmed
+Held and confirmed
 nights, room replicas ^8f19bd0e
 
 Shard Booking Repository ^20ed13bb
@@ -1278,22 +1278,22 @@ Stacked boxes = number of running instances. ^ff365506
 			"frameId": null,
 			"roundness": null,
 			"seed": 1056,
-			"version": 96023238,
-			"versionNonce": 2049939357,
+			"version": 96023239,
+			"versionNonce": 49947276,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1796023238832,
+			"updated": 1796033787016,
 			"link": null,
 			"locked": false,
 			"id": "835d07b4",
 			"type": "text",
-			"x": 182.12,
+			"x": 213.47,
 			"y": 928.25,
-			"width": 305.76,
+			"width": 243.05,
 			"height": 17.5,
-			"text": "SM-09 lifecycle, payee, SM-11 funds status",
-			"originalText": "SM-09 lifecycle, payee, SM-11 funds status",
-			"rawText": "SM-09 lifecycle, payee, SM-11 funds status",
+			"text": "Escrow lifecycle, payee and funds status",
+			"originalText": "Escrow lifecycle, payee and funds status",
+			"rawText": "Escrow lifecycle, payee and funds status",
 			"fontSize": 14,
 			"fontFamily": 7,
 			"textAlign": "center",
@@ -1461,22 +1461,22 @@ Stacked boxes = number of running instances. ^ff365506
 			"frameId": null,
 			"roundness": null,
 			"seed": 1052,
-			"version": 96023238,
-			"versionNonce": 649674291,
+			"version": 96023239,
+			"versionNonce": 649682210,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1796023238832,
+			"updated": 1796033787016,
 			"link": null,
 			"locked": false,
 			"id": "8f19bd0e",
 			"type": "text",
-			"x": 617.64,
+			"x": 641.54,
 			"y": 919.5,
-			"width": 174.72,
+			"width": 126.92,
 			"height": 35,
-			"text": "SM-07 held and confirmed\nnights, room replicas",
-			"originalText": "SM-07 held and confirmed\nnights, room replicas",
-			"rawText": "SM-07 held and confirmed\nnights, room replicas",
+			"text": "Held and confirmed\nnights, room replicas",
+			"originalText": "Held and confirmed\nnights, room replicas",
+			"rawText": "Held and confirmed\nnights, room replicas",
 			"fontSize": 14,
 			"fontFamily": 7,
 			"textAlign": "center",

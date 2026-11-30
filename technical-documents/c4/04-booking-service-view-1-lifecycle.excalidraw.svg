@@ -27,11 +27,11 @@
 <rect x="75.0" y="625.0" width="330.0" height="120.0" rx="10" fill="#1F618D" stroke="#154360" stroke-width="2"/>
 <text font-family="'Lilita One', L0, L1, L2, L3, 'Segoe UI', sans-serif" font-size="21" fill="#ffffff" text-anchor="middle"><tspan x="240.0" y="668.1">Booking REST Controller</tspan></text>
 <text font-family="'Lilita One', L0, L1, L2, L3, 'Segoe UI', sans-serif" font-size="15" fill="#ffffff" text-anchor="middle"><tspan x="240.0" y="692.8">[Component: Spring MVC]</tspan></text>
-<text font-family="'Lilita One', L0, L1, L2, L3, 'Segoe UI', sans-serif" font-size="14" fill="#ffffff" text-anchor="middle"><tspan x="240.0" y="715.9">Serves receptionist booking API from D12</tspan></text>
+<text font-family="'Lilita One', L0, L1, L2, L3, 'Segoe UI', sans-serif" font-size="14" fill="#ffffff" text-anchor="middle"><tspan x="240.0" y="715.9">Serves the booking API for receptionists</tspan></text>
 <rect x="435.0" y="625.0" width="330.0" height="120.0" rx="10" fill="#1F618D" stroke="#154360" stroke-width="2"/>
 <text font-family="'Lilita One', L0, L1, L2, L3, 'Segoe UI', sans-serif" font-size="21" fill="#ffffff" text-anchor="middle"><tspan x="600.0" y="659.4">Partner Booking Controller</tspan></text>
 <text font-family="'Lilita One', L0, L1, L2, L3, 'Segoe UI', sans-serif" font-size="15" fill="#ffffff" text-anchor="middle"><tspan x="600.0" y="684.0">[Component: Spring MVC]</tspan></text>
-<text font-family="'Lilita One', L0, L1, L2, L3, 'Segoe UI', sans-serif" font-size="14" fill="#ffffff" text-anchor="middle"><tspan x="600.0" y="707.1">Serves PP-API-09 booking</tspan><tspan x="600.0" y="724.6">status to Customer Portal</tspan></text>
+<text font-family="'Lilita One', L0, L1, L2, L3, 'Segoe UI', sans-serif" font-size="14" fill="#ffffff" text-anchor="middle"><tspan x="600.0" y="707.1">Serves booking status</tspan><tspan x="600.0" y="724.6">to Customer Portal</tspan></text>
 <rect x="795.0" y="625.0" width="330.0" height="120.0" rx="10" fill="#1F618D" stroke="#154360" stroke-width="2"/>
 <text font-family="'Lilita One', L0, L1, L2, L3, 'Segoe UI', sans-serif" font-size="21" fill="#ffffff" text-anchor="middle"><tspan x="960.0" y="659.4">Booking Scheduler</tspan></text>
 <text font-family="'Lilita One', L0, L1, L2, L3, 'Segoe UI', sans-serif" font-size="15" fill="#ffffff" text-anchor="middle"><tspan x="960.0" y="684.0">[Component: Spring Scheduling]</tspan></text>
@@ -51,11 +51,11 @@
 <rect x="150.0" y="1245.0" width="540.0" height="120.0" rx="10" fill="#1F618D" stroke="#154360" stroke-width="2"/>
 <text font-family="'Lilita One', L0, L1, L2, L3, 'Segoe UI', sans-serif" font-size="21" fill="#ffffff" text-anchor="middle"><tspan x="420.0" y="1279.4">Reservation</tspan></text>
 <text font-family="'Lilita One', L0, L1, L2, L3, 'Segoe UI', sans-serif" font-size="15" fill="#ffffff" text-anchor="middle"><tspan x="420.0" y="1304.0">[Component: Domain Model]</tspan></text>
-<text font-family="'Lilita One', L0, L1, L2, L3, 'Segoe UI', sans-serif" font-size="14" fill="#ffffff" text-anchor="middle"><tspan x="420.0" y="1327.1">SM-08 lifecycle, guests,</tspan><tspan x="420.0" y="1344.6">quotes, archive, location</tspan></text>
+<text font-family="'Lilita One', L0, L1, L2, L3, 'Segoe UI', sans-serif" font-size="14" fill="#ffffff" text-anchor="middle"><tspan x="420.0" y="1327.1">Booking lifecycle, guests,</tspan><tspan x="420.0" y="1344.6">quotes, archive, location</tspan></text>
 <rect x="800.0" y="1245.0" width="540.0" height="120.0" rx="10" fill="#1F618D" stroke="#154360" stroke-width="2"/>
 <text font-family="'Lilita One', L0, L1, L2, L3, 'Segoe UI', sans-serif" font-size="21" fill="#ffffff" text-anchor="middle"><tspan x="1070.0" y="1279.4">Room Night Inventory</tspan></text>
 <text font-family="'Lilita One', L0, L1, L2, L3, 'Segoe UI', sans-serif" font-size="15" fill="#ffffff" text-anchor="middle"><tspan x="1070.0" y="1304.0">[Component: Domain Model]</tspan></text>
-<text font-family="'Lilita One', L0, L1, L2, L3, 'Segoe UI', sans-serif" font-size="14" fill="#ffffff" text-anchor="middle"><tspan x="1070.0" y="1327.1">SM-07 held and confirmed</tspan><tspan x="1070.0" y="1344.6">nights, room replicas</tspan></text>
+<text font-family="'Lilita One', L0, L1, L2, L3, 'Segoe UI', sans-serif" font-size="14" fill="#ffffff" text-anchor="middle"><tspan x="1070.0" y="1327.1">Held and confirmed</tspan><tspan x="1070.0" y="1344.6">nights, room replicas</tspan></text>
 <rect x="65.0" y="1550.0" width="330.0" height="120.0" rx="10" fill="#1F618D" stroke="#154360" stroke-width="2"/>
 <text font-family="'Lilita One', L0, L1, L2, L3, 'Segoe UI', sans-serif" font-size="21" fill="#ffffff" text-anchor="middle"><tspan x="230.0" y="1593.2">Shard Routing Cache Client</tspan></text>
 <text font-family="'Lilita One', L0, L1, L2, L3, 'Segoe UI', sans-serif" font-size="15" fill="#ffffff" text-anchor="middle"><tspan x="230.0" y="1617.8">[Component: Lettuce]</tspan></text>

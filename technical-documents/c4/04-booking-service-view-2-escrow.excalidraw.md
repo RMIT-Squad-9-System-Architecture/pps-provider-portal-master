@@ -51,7 +51,7 @@ Booking REST Controller ^557cd899
 
 [Component: Spring MVC] ^526ea7fa
 
-Serves receptionist booking API from D12 ^6ec63fe8
+Serves the booking API for receptionists ^6ec63fe8
 
 Booking Scheduler ^333775fe
 
@@ -85,13 +85,13 @@ Escrow Transaction ^2cd57f63
 
 [Component: Domain Model] ^46c0c7a8
 
-SM-09 lifecycle, payee, SM-11 funds status ^8eba1f71
+Escrow lifecycle, payee and funds status ^8eba1f71
 
 Payment Operation ^a2259a44
 
 [Component: Domain Model] ^460ab65b
 
-SM-10 PayPal operation
+PayPal operation
 with idempotency key ^0aa7a299
 
 Shard Booking Repository ^77968157
@@ -1104,22 +1104,22 @@ Stacked boxes = number of running instances. ^0bbb1445
 			"frameId": null,
 			"roundness": null,
 			"seed": 1016,
-			"version": 96023238,
-			"versionNonce": 368436467,
+			"version": 96023239,
+			"versionNonce": 368444386,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1796023238469,
+			"updated": 1796033787012,
 			"link": null,
 			"locked": false,
 			"id": "6ec63fe8",
 			"type": "text",
-			"x": 669.4,
+			"x": 694.21,
 			"y": 358.25,
-			"width": 291.2,
+			"width": 241.58,
 			"height": 17.5,
-			"text": "Serves receptionist booking API from D12",
-			"originalText": "Serves receptionist booking API from D12",
-			"rawText": "Serves receptionist booking API from D12",
+			"text": "Serves the booking API for receptionists",
+			"originalText": "Serves the booking API for receptionists",
+			"rawText": "Serves the booking API for receptionists",
 			"fontSize": 14,
 			"fontFamily": 7,
 			"textAlign": "center",
@@ -2011,22 +2011,22 @@ Stacked boxes = number of running instances. ^0bbb1445
 			"frameId": null,
 			"roundness": null,
 			"seed": 1056,
-			"version": 96023238,
-			"versionNonce": 2049939357,
+			"version": 96023239,
+			"versionNonce": 49947276,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1796023238469,
+			"updated": 1796033787013,
 			"link": null,
 			"locked": false,
 			"id": "8eba1f71",
 			"type": "text",
-			"x": 652.12,
+			"x": 683.48,
 			"y": 1158.25,
-			"width": 305.76,
+			"width": 243.05,
 			"height": 17.5,
-			"text": "SM-09 lifecycle, payee, SM-11 funds status",
-			"originalText": "SM-09 lifecycle, payee, SM-11 funds status",
-			"rawText": "SM-09 lifecycle, payee, SM-11 funds status",
+			"text": "Escrow lifecycle, payee and funds status",
+			"originalText": "Escrow lifecycle, payee and funds status",
+			"rawText": "Escrow lifecycle, payee and funds status",
 			"fontSize": 14,
 			"fontFamily": 7,
 			"textAlign": "center",
@@ -2190,22 +2190,22 @@ Stacked boxes = number of running instances. ^0bbb1445
 			"frameId": null,
 			"roundness": null,
 			"seed": 1060,
-			"version": 96023238,
-			"versionNonce": 1728777395,
+			"version": 96023239,
+			"versionNonce": 1728785314,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1796023238469,
+			"updated": 1796033787013,
 			"link": null,
 			"locked": false,
 			"id": "0aa7a299",
 			"type": "text",
-			"x": 1104.92,
+			"x": 1118.41,
 			"y": 1149.5,
-			"width": 160.16,
+			"width": 133.18,
 			"height": 35,
-			"text": "SM-10 PayPal operation\nwith idempotency key",
-			"originalText": "SM-10 PayPal operation\nwith idempotency key",
-			"rawText": "SM-10 PayPal operation\nwith idempotency key",
+			"text": "PayPal operation\nwith idempotency key",
+			"originalText": "PayPal operation\nwith idempotency key",
+			"rawText": "PayPal operation\nwith idempotency key",
 			"fontSize": 14,
 			"fontFamily": 7,
 			"textAlign": "center",

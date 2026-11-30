@@ -63,7 +63,7 @@ Booking REST Controller ^21993bd1
 
 [Component: Spring MVC] ^26816d44
 
-Serves receptionist booking API from D12 ^320c145c
+Serves the booking API for receptionists ^320c145c
 
 Booking Request Listener ^83102585
 
@@ -110,20 +110,20 @@ Escrow Transaction ^6835fa49
 
 [Component: Domain Model] ^e4d0b6f5
 
-SM-09 lifecycle, payee, SM-11 funds status ^f6cb4123
+Escrow lifecycle, payee and funds status ^f6cb4123
 
 Reservation ^f1274c7f
 
 [Component: Domain Model] ^eed69f8b
 
-SM-08 lifecycle, guests,
+Booking lifecycle, guests,
 quotes, archive, location ^b78c2cc6
 
 Room Night Inventory ^a3570644
 
 [Component: Domain Model] ^9d2eca7f
 
-SM-07 held and confirmed
+Held and confirmed
 nights, room replicas ^78e9e50f
 
 Shard Booking Repository ^03940ecf
@@ -1574,22 +1574,22 @@ Stacked boxes = number of running instances. ^63823b43
 			"frameId": null,
 			"roundness": null,
 			"seed": 1016,
-			"version": 96023237,
-			"versionNonce": 368436467,
+			"version": 96023238,
+			"versionNonce": 368444386,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1796023237885,
+			"updated": 1796033787001,
 			"link": null,
 			"locked": false,
 			"id": "320c145c",
 			"type": "text",
-			"x": 261.4991760253906,
+			"x": 264.21,
 			"y": 508.25,
-			"width": 247.00164794921875,
+			"width": 241.58,
 			"height": 17.5,
-			"text": "Serves receptionist booking API from D12",
-			"originalText": "Serves receptionist booking API from D12",
-			"rawText": "Serves receptionist booking API from D12",
+			"text": "Serves the booking API for receptionists",
+			"originalText": "Serves the booking API for receptionists",
+			"rawText": "Serves the booking API for receptionists",
 			"fontSize": 14,
 			"fontFamily": 7,
 			"textAlign": "center",
@@ -2855,22 +2855,22 @@ Stacked boxes = number of running instances. ^63823b43
 			"frameId": null,
 			"roundness": null,
 			"seed": 1056,
-			"version": 96023238,
-			"versionNonce": 986596900,
+			"version": 96023239,
+			"versionNonce": 986604819,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1796023286563,
+			"updated": 1796033787001,
 			"link": null,
 			"locked": false,
 			"id": "f6cb4123",
 			"type": "text",
-			"x": 253.8271942138672,
+			"x": 263.48,
 			"y": 1258.25,
-			"width": 262.3456115722656,
+			"width": 243.05,
 			"height": 17.5,
-			"text": "SM-09 lifecycle, payee, SM-11 funds status",
-			"originalText": "SM-09 lifecycle, payee, SM-11 funds status",
-			"rawText": "SM-09 lifecycle, payee, SM-11 funds status",
+			"text": "Escrow lifecycle, payee and funds status",
+			"originalText": "Escrow lifecycle, payee and funds status",
+			"rawText": "Escrow lifecycle, payee and funds status",
 			"fontSize": 14,
 			"fontFamily": 7,
 			"textAlign": "center",
@@ -3034,22 +3034,22 @@ Stacked boxes = number of running instances. ^63823b43
 			"frameId": null,
 			"roundness": null,
 			"seed": 1048,
-			"version": 96023237,
-			"versionNonce": 2022973171,
+			"version": 96023238,
+			"versionNonce": 22981090,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1796023237885,
+			"updated": 1796033787001,
 			"link": null,
 			"locked": false,
 			"id": "b78c2cc6",
 			"type": "text",
-			"x": 921.6331024169922,
+			"x": 918.12,
 			"y": 1249.5,
-			"width": 146.73379516601562,
+			"width": 153.76,
 			"height": 35,
-			"text": "SM-08 lifecycle, guests,\nquotes, archive, location",
-			"originalText": "SM-08 lifecycle, guests,\nquotes, archive, location",
-			"rawText": "SM-08 lifecycle, guests,\nquotes, archive, location",
+			"text": "Booking lifecycle, guests,\nquotes, archive, location",
+			"originalText": "Booking lifecycle, guests,\nquotes, archive, location",
+			"rawText": "Booking lifecycle, guests,\nquotes, archive, location",
 			"fontSize": 14,
 			"fontFamily": 7,
 			"textAlign": "center",
@@ -3213,22 +3213,22 @@ Stacked boxes = number of running instances. ^63823b43
 			"frameId": null,
 			"roundness": null,
 			"seed": 1052,
-			"version": 96023237,
-			"versionNonce": 649674291,
+			"version": 96023238,
+			"versionNonce": 649682210,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1796023237885,
+			"updated": 1796033787001,
 			"link": null,
 			"locked": false,
 			"id": "78e9e50f",
 			"type": "text",
-			"x": 1364.5420989990234,
+			"x": 1381.54,
 			"y": 1249.5,
-			"width": 160.91580200195312,
+			"width": 126.92,
 			"height": 35,
-			"text": "SM-07 held and confirmed\nnights, room replicas",
-			"originalText": "SM-07 held and confirmed\nnights, room replicas",
-			"rawText": "SM-07 held and confirmed\nnights, room replicas",
+			"text": "Held and confirmed\nnights, room replicas",
+			"originalText": "Held and confirmed\nnights, room replicas",
+			"rawText": "Held and confirmed\nnights, room replicas",
 			"fontSize": 14,
 			"fontFamily": 7,
 			"textAlign": "center",

@@ -219,7 +219,7 @@ Mã element ngoài ranh giới thống nhất với D08. Mỗi element và quan 
    "parent": "booking_service",
    "name": "Booking REST Controller",
    "tech": "Spring MVC",
-   "desc": "Serves receptionist booking API from D12",
+   "desc": "Serves the booking API for receptionists",
    "covers": [
     "PP-BOOK-S02",
     "PP-MONEY-S01",
@@ -234,7 +234,7 @@ Mã element ngoài ranh giới thống nhất với D08. Mỗi element và quan 
    "parent": "booking_service",
    "name": "Partner Booking Controller",
    "tech": "Spring MVC",
-   "desc": "Serves PP-API-09 booking status to Customer Portal",
+   "desc": "Serves booking status to Customer Portal",
    "covers": [
     "PP-API-09",
     "PP-MONEY-M03"
@@ -331,7 +331,7 @@ Mã element ngoài ranh giới thống nhất với D08. Mỗi element và quan 
    "parent": "booking_service",
    "name": "Reservation",
    "tech": "Domain Model",
-   "desc": "SM-08 lifecycle, guests, quotes, archive, location",
+   "desc": "Booking lifecycle, guests, quotes, archive, location",
    "covers": [
     "PP-BOOK-S02",
     "PP-MONEY-S01",
@@ -345,7 +345,7 @@ Mã element ngoài ranh giới thống nhất với D08. Mỗi element và quan 
    "parent": "booking_service",
    "name": "Room Night Inventory",
    "tech": "Domain Model",
-   "desc": "SM-07 held and confirmed nights, room replicas",
+   "desc": "Held and confirmed nights, room replicas",
    "covers": [
     "PP-BOOK-S02",
     "PP-ROOM-S04"
@@ -358,7 +358,7 @@ Mã element ngoài ranh giới thống nhất với D08. Mỗi element và quan 
    "parent": "booking_service",
    "name": "Escrow Transaction",
    "tech": "Domain Model",
-   "desc": "SM-09 lifecycle, payee, SM-11 funds status",
+   "desc": "Escrow lifecycle, payee and funds status",
    "covers": [
     "PP-MONEY-U01",
     "PP-MONEY-M03"
@@ -371,7 +371,7 @@ Mã element ngoài ranh giới thống nhất với D08. Mỗi element và quan 
    "parent": "booking_service",
    "name": "Payment Operation",
    "tech": "Domain Model",
-   "desc": "SM-10 PayPal operation with idempotency key",
+   "desc": "PayPal operation with idempotency key",
    "covers": [
     "PP-MONEY-U01"
    ]

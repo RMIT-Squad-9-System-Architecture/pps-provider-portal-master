@@ -101,13 +101,13 @@ PMS Subscription ^a7b675db
 
 [Component: Domain Model] ^36408b99
 
-SM-14 plan and SM-15 PayPal payment ^ca6ac644
+PMS plan and its PayPal payment ^ca6ac644
 
 Shared Room Publication ^8cad6d4b
 
 [Component: Domain Model] ^2e218408
 
-SM-16 shared room and listing version ^fca92d5c
+Shared room status and listing version ^fca92d5c
 
 Listing Source Replica ^5468a63c
 
@@ -2606,22 +2606,22 @@ Stacked boxes = number of running instances. ^7b3b8e13
 			"frameId": null,
 			"roundness": null,
 			"seed": 2052,
-			"version": 96023240,
-			"versionNonce": 1745630835,
+			"version": 96023241,
+			"versionNonce": 1745638754,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1796023240050,
+			"updated": 1796033787029,
 			"link": null,
 			"locked": false,
 			"id": "ca6ac644",
 			"type": "text",
-			"x": 215.55915069580075,
+			"x": 233.53,
 			"y": 1193.25,
-			"width": 238.88169860839844,
+			"width": 202.93,
 			"height": 17.5,
-			"text": "SM-14 plan and SM-15 PayPal payment",
-			"originalText": "SM-14 plan and SM-15 PayPal payment",
-			"rawText": "SM-14 plan and SM-15 PayPal payment",
+			"text": "PMS plan and its PayPal payment",
+			"originalText": "PMS plan and its PayPal payment",
+			"rawText": "PMS plan and its PayPal payment",
 			"fontSize": 14,
 			"fontFamily": 7,
 			"textAlign": "center",
@@ -2785,22 +2785,22 @@ Stacked boxes = number of running instances. ^7b3b8e13
 			"frameId": null,
 			"roundness": null,
 			"seed": 2056,
-			"version": 96023240,
-			"versionNonce": 431218877,
+			"version": 96023241,
+			"versionNonce": 431226796,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1796023240050,
+			"updated": 1796033787029,
 			"link": null,
 			"locked": false,
 			"id": "fca92d5c",
 			"type": "text",
-			"x": 619.2551727294922,
+			"x": 619.41,
 			"y": 1193.25,
-			"width": 231.48965454101562,
+			"width": 231.17,
 			"height": 17.5,
-			"text": "SM-16 shared room and listing version",
-			"originalText": "SM-16 shared room and listing version",
-			"rawText": "SM-16 shared room and listing version",
+			"text": "Shared room status and listing version",
+			"originalText": "Shared room status and listing version",
+			"rawText": "Shared room status and listing version",
 			"fontSize": 14,
 			"fontFamily": 7,
 			"textAlign": "center",

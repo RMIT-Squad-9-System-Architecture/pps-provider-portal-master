@@ -27,11 +27,11 @@
 <rect x="190.0" y="1010.0" width="330.0" height="120.0" rx="10" fill="#1F618D" stroke="#154360" stroke-width="2"/>
 <text font-family="'Lilita One', L0, L1, L2, L3, 'Segoe UI', sans-serif" font-size="21" fill="#ffffff" text-anchor="middle"><tspan x="355.0" y="1053.2">Escrow Transaction</tspan></text>
 <text font-family="'Lilita One', L0, L1, L2, L3, 'Segoe UI', sans-serif" font-size="15" fill="#ffffff" text-anchor="middle"><tspan x="355.0" y="1077.8">[Component: Domain Model]</tspan></text>
-<text font-family="'Lilita One', L0, L1, L2, L3, 'Segoe UI', sans-serif" font-size="14" fill="#ffffff" text-anchor="middle"><tspan x="355.0" y="1100.8">SM-09 lifecycle, payee, SM-11 funds status</tspan></text>
+<text font-family="'Lilita One', L0, L1, L2, L3, 'Segoe UI', sans-serif" font-size="14" fill="#ffffff" text-anchor="middle"><tspan x="355.0" y="1100.8">Escrow lifecycle, payee and funds status</tspan></text>
 <rect x="560.0" y="1010.0" width="330.0" height="120.0" rx="10" fill="#1F618D" stroke="#154360" stroke-width="2"/>
 <text font-family="'Lilita One', L0, L1, L2, L3, 'Segoe UI', sans-serif" font-size="21" fill="#ffffff" text-anchor="middle"><tspan x="725.0" y="1044.4">Room Night Inventory</tspan></text>
 <text font-family="'Lilita One', L0, L1, L2, L3, 'Segoe UI', sans-serif" font-size="15" fill="#ffffff" text-anchor="middle"><tspan x="725.0" y="1069.0">[Component: Domain Model]</tspan></text>
-<text font-family="'Lilita One', L0, L1, L2, L3, 'Segoe UI', sans-serif" font-size="14" fill="#ffffff" text-anchor="middle"><tspan x="725.0" y="1092.1">SM-07 held and confirmed</tspan><tspan x="725.0" y="1109.6">nights, room replicas</tspan></text>
+<text font-family="'Lilita One', L0, L1, L2, L3, 'Segoe UI', sans-serif" font-size="14" fill="#ffffff" text-anchor="middle"><tspan x="725.0" y="1092.1">Held and confirmed</tspan><tspan x="725.0" y="1109.6">nights, room replicas</tspan></text>
 <rect x="190.0" y="1340.0" width="780.0" height="120.0" rx="10" fill="#1F618D" stroke="#154360" stroke-width="2"/>
 <text font-family="'Lilita One', L0, L1, L2, L3, 'Segoe UI', sans-serif" font-size="21" fill="#ffffff" text-anchor="middle"><tspan x="580.0" y="1383.2">Shard Booking Repository</tspan></text>
 <text font-family="'Lilita One', L0, L1, L2, L3, 'Segoe UI', sans-serif" font-size="15" fill="#ffffff" text-anchor="middle"><tspan x="580.0" y="1407.8">[Component: Spring Data JDBC]</tspan></text>

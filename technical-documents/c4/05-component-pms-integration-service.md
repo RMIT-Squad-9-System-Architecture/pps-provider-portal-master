@@ -368,7 +368,7 @@ Mã element ngoài ranh giới thống nhất với D08. Mỗi element và quan 
    "parent": "pms_integration_service",
    "name": "PMS Subscription",
    "tech": "Domain Model",
-   "desc": "SM-14 plan and SM-15 PayPal payment",
+   "desc": "PMS plan and its PayPal payment",
    "covers": [
     "PP-PMS-S01"
    ]
@@ -380,7 +380,7 @@ Mã element ngoài ranh giới thống nhất với D08. Mỗi element và quan 
    "parent": "pms_integration_service",
    "name": "Shared Room Publication",
    "tech": "Domain Model",
-   "desc": "SM-16 shared room and listing version",
+   "desc": "Shared room status and listing version",
    "covers": [
     "PP-PMS-S02",
     "BE-U09"
@@ -418,7 +418,7 @@ Mã element ngoài ranh giới thống nhất với D08. Mỗi element và quan 
    "parent": "pms_integration_service",
    "name": "Forwarded Booking",
    "tech": "Domain Model",
-   "desc": "SM-17 PMS booking linked to Booking",
+   "desc": "PMS booking linked to a portal booking",
    "covers": [
     "BE-U09",
     "PP-PMS-S02"

@@ -43,14 +43,14 @@ Booking REST Controller ^TbFBhZMz
 
 [Component: Spring MVC] ^vUvNNnx8
 
-Serves receptionist booking API from D12 ^CIvdxQAw
+Serves the booking API for receptionists ^CIvdxQAw
 
 Partner Booking Controller ^gfBeJgqQ
 
 [Component: Spring MVC] ^Myxa4dEc
 
-Serves PP-API-09 booking
-status to Customer Portal ^6Y46bw8L
+Serves booking status
+to Customer Portal ^6Y46bw8L
 
 Booking Request Listener ^MZGCqm0u
 
@@ -97,27 +97,27 @@ Reservation ^J1KpM8xF
 
 [Component: Domain Model] ^ri0Q44qv
 
-SM-08 lifecycle, guests,
+Booking lifecycle, guests,
 quotes, archive, location ^Wo07SyaT
 
 Room Night Inventory ^DWw3apBJ
 
 [Component: Domain Model] ^bdG1FNDN
 
-SM-07 held and confirmed
+Held and confirmed
 nights, room replicas ^6VXg1dmH
 
 Escrow Transaction ^VQwJntEB
 
 [Component: Domain Model] ^Q6UPoQeN
 
-SM-09 lifecycle, payee, SM-11 funds status ^roxjwkuE
+Escrow lifecycle, payee and funds status ^roxjwkuE
 
 Payment Operation ^UIqjLHMY
 
 [Component: Domain Model] ^lbOf1aa2
 
-SM-10 PayPal operation
+PayPal operation
 with idempotency key ^QIN2sdng
 
 Shard Booking Repository ^0ZcUlgQ5
@@ -1078,22 +1078,22 @@ Stacked boxes = number of running instances. Booking Service x 2 is the boundary
 			"frameId": null,
 			"roundness": null,
 			"seed": 1016,
-			"version": 2,
-			"versionNonce": 368436467,
+			"version": 3,
+			"versionNonce": 368444386,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1795693544942,
+			"updated": 1796033787040,
 			"link": null,
 			"locked": false,
 			"id": "CIvdxQAw",
 			"type": "text",
-			"x": 239.4,
+			"x": 264.21,
 			"y": 1219.25,
-			"width": 291.2,
+			"width": 241.58,
 			"height": 17.5,
-			"text": "Serves receptionist booking API from D12",
-			"originalText": "Serves receptionist booking API from D12",
-			"rawText": "Serves receptionist booking API from D12",
+			"text": "Serves the booking API for receptionists",
+			"originalText": "Serves the booking API for receptionists",
+			"rawText": "Serves the booking API for receptionists",
 			"fontSize": 14,
 			"fontFamily": 7,
 			"textAlign": "center",
@@ -1257,22 +1257,22 @@ Stacked boxes = number of running instances. Booking Service x 2 is the boundary
 			"frameId": null,
 			"roundness": null,
 			"seed": 1020,
-			"version": 2,
-			"versionNonce": 1054966835,
+			"version": 3,
+			"versionNonce": 1054974754,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1795693544942,
+			"updated": 1796033787040,
 			"link": null,
 			"locked": false,
 			"id": "6Y46bw8L",
 			"type": "text",
-			"x": 724.0,
+			"x": 748.48,
 			"y": 1210.5,
-			"width": 182.0,
+			"width": 133.04,
 			"height": 35,
-			"text": "Serves PP-API-09 booking\nstatus to Customer Portal",
-			"originalText": "Serves PP-API-09 booking\nstatus to Customer Portal",
-			"rawText": "Serves PP-API-09 booking\nstatus to Customer Portal",
+			"text": "Serves booking status\nto Customer Portal",
+			"originalText": "Serves booking status\nto Customer Portal",
+			"rawText": "Serves booking status\nto Customer Portal",
 			"fontSize": 14,
 			"fontFamily": 7,
 			"textAlign": "center",
@@ -2582,22 +2582,22 @@ Stacked boxes = number of running instances. Booking Service x 2 is the boundary
 			"frameId": null,
 			"roundness": null,
 			"seed": 1048,
-			"version": 2,
-			"versionNonce": 2022973171,
+			"version": 3,
+			"versionNonce": 22981090,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1795693544942,
+			"updated": 1796033787040,
 			"link": null,
 			"locked": false,
 			"id": "Wo07SyaT",
 			"type": "text",
-			"x": 724.0,
+			"x": 738.12,
 			"y": 2746.5,
-			"width": 182.0,
+			"width": 153.76,
 			"height": 35,
-			"text": "SM-08 lifecycle, guests,\nquotes, archive, location",
-			"originalText": "SM-08 lifecycle, guests,\nquotes, archive, location",
-			"rawText": "SM-08 lifecycle, guests,\nquotes, archive, location",
+			"text": "Booking lifecycle, guests,\nquotes, archive, location",
+			"originalText": "Booking lifecycle, guests,\nquotes, archive, location",
+			"rawText": "Booking lifecycle, guests,\nquotes, archive, location",
 			"fontSize": 14,
 			"fontFamily": 7,
 			"textAlign": "center",
@@ -2769,22 +2769,22 @@ Stacked boxes = number of running instances. Booking Service x 2 is the boundary
 			"frameId": null,
 			"roundness": null,
 			"seed": 1052,
-			"version": 2,
-			"versionNonce": 649674291,
+			"version": 3,
+			"versionNonce": 649682210,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1795693544942,
+			"updated": 1796033787040,
 			"link": null,
 			"locked": false,
 			"id": "6VXg1dmH",
 			"type": "text",
-			"x": 1157.64,
+			"x": 1181.54,
 			"y": 2746.5,
-			"width": 174.72,
+			"width": 126.92,
 			"height": 35,
-			"text": "SM-07 held and confirmed\nnights, room replicas",
-			"originalText": "SM-07 held and confirmed\nnights, room replicas",
-			"rawText": "SM-07 held and confirmed\nnights, room replicas",
+			"text": "Held and confirmed\nnights, room replicas",
+			"originalText": "Held and confirmed\nnights, room replicas",
+			"rawText": "Held and confirmed\nnights, room replicas",
 			"fontSize": 14,
 			"fontFamily": 7,
 			"textAlign": "center",
@@ -2952,22 +2952,22 @@ Stacked boxes = number of running instances. Booking Service x 2 is the boundary
 			"frameId": null,
 			"roundness": null,
 			"seed": 1056,
-			"version": 43,
-			"versionNonce": 2049939357,
+			"version": 44,
+			"versionNonce": 49947276,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1795748955047,
+			"updated": 1796033787041,
 			"link": null,
 			"locked": false,
 			"id": "roxjwkuE",
 			"type": "text",
-			"x": 1792.12,
+			"x": 1823.47,
 			"y": 2755.25,
-			"width": 305.76,
+			"width": 243.05,
 			"height": 17.5,
-			"text": "SM-09 lifecycle, payee, SM-11 funds status",
-			"originalText": "SM-09 lifecycle, payee, SM-11 funds status",
-			"rawText": "SM-09 lifecycle, payee, SM-11 funds status",
+			"text": "Escrow lifecycle, payee and funds status",
+			"originalText": "Escrow lifecycle, payee and funds status",
+			"rawText": "Escrow lifecycle, payee and funds status",
 			"fontSize": 14,
 			"fontFamily": 7,
 			"textAlign": "center",
@@ -3131,22 +3131,22 @@ Stacked boxes = number of running instances. Booking Service x 2 is the boundary
 			"frameId": null,
 			"roundness": null,
 			"seed": 1060,
-			"version": 2,
-			"versionNonce": 1728777395,
+			"version": 3,
+			"versionNonce": 1728785314,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1795693544942,
+			"updated": 1796033787041,
 			"link": null,
 			"locked": false,
 			"id": "QIN2sdng",
 			"type": "text",
-			"x": 2419.92,
+			"x": 2433.41,
 			"y": 2746.5,
-			"width": 160.16,
+			"width": 133.18,
 			"height": 35,
-			"text": "SM-10 PayPal operation\nwith idempotency key",
-			"originalText": "SM-10 PayPal operation\nwith idempotency key",
-			"rawText": "SM-10 PayPal operation\nwith idempotency key",
+			"text": "PayPal operation\nwith idempotency key",
+			"originalText": "PayPal operation\nwith idempotency key",
+			"rawText": "PayPal operation\nwith idempotency key",
 			"fontSize": 14,
 			"fontFamily": 7,
 			"textAlign": "center",

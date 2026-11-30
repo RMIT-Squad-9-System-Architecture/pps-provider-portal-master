@@ -108,19 +108,19 @@ PMS Subscription ^52ded245
 
 [Component: Domain Model] ^f364d155
 
-SM-14 plan and SM-15 PayPal payment ^506e32cf
+PMS plan and its PayPal payment ^506e32cf
 
 Shared Room Publication ^99f71c71
 
 [Component: Domain Model] ^71bf51e7
 
-SM-16 shared room and listing version ^70b374f7
+Shared room status and listing version ^70b374f7
 
 Forwarded Booking ^bafb0991
 
 [Component: Domain Model] ^da33f358
 
-SM-17 PMS booking linked to Booking ^21cd9aa3
+PMS booking linked to a portal booking ^21cd9aa3
 
 PMS Integration Repository ^89cc891f
 
@@ -2839,22 +2839,22 @@ Stacked boxes = number of running instances. ^ec89d165
 			"frameId": null,
 			"roundness": null,
 			"seed": 2052,
-			"version": 96023240,
-			"versionNonce": 1841449252,
+			"version": 96023241,
+			"versionNonce": 1841457171,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1796023346343,
+			"updated": 1796033787021,
 			"link": null,
 			"locked": false,
 			"id": "506e32cf",
 			"type": "text",
-			"x": 265.55915069580084,
+			"x": 283.54,
 			"y": 1258.25,
-			"width": 238.88169860839844,
+			"width": 202.93,
 			"height": 17.5,
-			"text": "SM-14 plan and SM-15 PayPal payment",
-			"originalText": "SM-14 plan and SM-15 PayPal payment",
-			"rawText": "SM-14 plan and SM-15 PayPal payment",
+			"text": "PMS plan and its PayPal payment",
+			"originalText": "PMS plan and its PayPal payment",
+			"rawText": "PMS plan and its PayPal payment",
 			"fontSize": 14,
 			"fontFamily": 7,
 			"textAlign": "center",
@@ -3018,22 +3018,22 @@ Stacked boxes = number of running instances. ^ec89d165
 			"frameId": null,
 			"roundness": null,
 			"seed": 2056,
-			"version": 96023239,
-			"versionNonce": 431218877,
+			"version": 96023240,
+			"versionNonce": 431226796,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1796023239628,
+			"updated": 1796033787021,
 			"link": null,
 			"locked": false,
 			"id": "70b374f7",
 			"type": "text",
-			"x": 879.2551727294922,
+			"x": 879.41,
 			"y": 1258.25,
-			"width": 231.48965454101562,
+			"width": 231.17,
 			"height": 17.5,
-			"text": "SM-16 shared room and listing version",
-			"originalText": "SM-16 shared room and listing version",
-			"rawText": "SM-16 shared room and listing version",
+			"text": "Shared room status and listing version",
+			"originalText": "Shared room status and listing version",
+			"rawText": "Shared room status and listing version",
 			"fontSize": 14,
 			"fontFamily": 7,
 			"textAlign": "center",
@@ -3197,22 +3197,22 @@ Stacked boxes = number of running instances. ^ec89d165
 			"frameId": null,
 			"roundness": null,
 			"seed": 2064,
-			"version": 96023239,
-			"versionNonce": 891492925,
+			"version": 96023240,
+			"versionNonce": 891500844,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1796023239628,
+			"updated": 1796033787021,
 			"link": null,
 			"locked": false,
 			"id": "21cd9aa3",
 			"type": "text",
-			"x": 1331.187141418457,
+			"x": 1327.33,
 			"y": 1258.25,
-			"width": 227.62571716308594,
+			"width": 235.34,
 			"height": 17.5,
-			"text": "SM-17 PMS booking linked to Booking",
-			"originalText": "SM-17 PMS booking linked to Booking",
-			"rawText": "SM-17 PMS booking linked to Booking",
+			"text": "PMS booking linked to a portal booking",
+			"originalText": "PMS booking linked to a portal booking",
+			"rawText": "PMS booking linked to a portal booking",
 			"fontSize": 14,
 			"fontFamily": 7,
 			"textAlign": "center",

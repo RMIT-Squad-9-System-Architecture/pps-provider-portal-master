@@ -57,14 +57,14 @@ Booking REST Controller ^97d6db78
 
 [Component: Spring MVC] ^b043496c
 
-Serves receptionist booking API from D12 ^08361737
+Serves the booking API for receptionists ^08361737
 
 Partner Booking Controller ^51412def
 
 [Component: Spring MVC] ^7a197d94
 
-Serves PP-API-09 booking
-status to Customer Portal ^8142aebb
+Serves booking status
+to Customer Portal ^8142aebb
 
 Booking Scheduler ^3c0ee2a2
 
@@ -97,14 +97,14 @@ Reservation ^04ad1efa
 
 [Component: Domain Model] ^e35555a9
 
-SM-08 lifecycle, guests,
+Booking lifecycle, guests,
 quotes, archive, location ^1a807771
 
 Room Night Inventory ^1f82ad82
 
 [Component: Domain Model] ^d1bd4672
 
-SM-07 held and confirmed
+Held and confirmed
 nights, room replicas ^577606f4
 
 Shard Routing Cache Client ^672b4369
@@ -1358,22 +1358,22 @@ Stacked boxes = number of running instances. ^1274c98a
 			"frameId": null,
 			"roundness": null,
 			"seed": 1016,
-			"version": 96023238,
-			"versionNonce": 368436467,
+			"version": 96023239,
+			"versionNonce": 368444386,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1796023238376,
+			"updated": 1796033787007,
 			"link": null,
 			"locked": false,
 			"id": "08361737",
 			"type": "text",
-			"x": 74.4,
+			"x": 99.21,
 			"y": 603.25,
-			"width": 291.2,
+			"width": 241.58,
 			"height": 17.5,
-			"text": "Serves receptionist booking API from D12",
-			"originalText": "Serves receptionist booking API from D12",
-			"rawText": "Serves receptionist booking API from D12",
+			"text": "Serves the booking API for receptionists",
+			"originalText": "Serves the booking API for receptionists",
+			"rawText": "Serves the booking API for receptionists",
 			"fontSize": 14,
 			"fontFamily": 7,
 			"textAlign": "center",
@@ -1537,22 +1537,22 @@ Stacked boxes = number of running instances. ^1274c98a
 			"frameId": null,
 			"roundness": null,
 			"seed": 1020,
-			"version": 96023238,
-			"versionNonce": 1054966835,
+			"version": 96023239,
+			"versionNonce": 1054974754,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1796023238376,
+			"updated": 1796033787007,
 			"link": null,
 			"locked": false,
 			"id": "8142aebb",
 			"type": "text",
-			"x": 489.0,
+			"x": 513.48,
 			"y": 594.5,
-			"width": 182.0,
+			"width": 133.04,
 			"height": 35,
-			"text": "Serves PP-API-09 booking\nstatus to Customer Portal",
-			"originalText": "Serves PP-API-09 booking\nstatus to Customer Portal",
-			"rawText": "Serves PP-API-09 booking\nstatus to Customer Portal",
+			"text": "Serves booking status\nto Customer Portal",
+			"originalText": "Serves booking status\nto Customer Portal",
+			"rawText": "Serves booking status\nto Customer Portal",
 			"fontSize": 14,
 			"fontFamily": 7,
 			"textAlign": "center",
@@ -2468,22 +2468,22 @@ Stacked boxes = number of running instances. ^1274c98a
 			"frameId": null,
 			"roundness": null,
 			"seed": 1048,
-			"version": 96023238,
-			"versionNonce": 2022973171,
+			"version": 96023239,
+			"versionNonce": 22981090,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1796023238376,
+			"updated": 1796033787008,
 			"link": null,
 			"locked": false,
 			"id": "1a807771",
 			"type": "text",
-			"x": 309.0,
+			"x": 323.12,
 			"y": 1214.5,
-			"width": 182.0,
+			"width": 153.76,
 			"height": 35,
-			"text": "SM-08 lifecycle, guests,\nquotes, archive, location",
-			"originalText": "SM-08 lifecycle, guests,\nquotes, archive, location",
-			"rawText": "SM-08 lifecycle, guests,\nquotes, archive, location",
+			"text": "Booking lifecycle, guests,\nquotes, archive, location",
+			"originalText": "Booking lifecycle, guests,\nquotes, archive, location",
+			"rawText": "Booking lifecycle, guests,\nquotes, archive, location",
 			"fontSize": 14,
 			"fontFamily": 7,
 			"textAlign": "center",
@@ -2651,22 +2651,22 @@ Stacked boxes = number of running instances. ^1274c98a
 			"frameId": null,
 			"roundness": null,
 			"seed": 1052,
-			"version": 96023238,
-			"versionNonce": 649674291,
+			"version": 96023239,
+			"versionNonce": 649682210,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1796023238376,
+			"updated": 1796033787008,
 			"link": null,
 			"locked": false,
 			"id": "577606f4",
 			"type": "text",
-			"x": 962.64,
+			"x": 986.54,
 			"y": 1214.5,
-			"width": 174.72,
+			"width": 126.92,
 			"height": 35,
-			"text": "SM-07 held and confirmed\nnights, room replicas",
-			"originalText": "SM-07 held and confirmed\nnights, room replicas",
-			"rawText": "SM-07 held and confirmed\nnights, room replicas",
+			"text": "Held and confirmed\nnights, room replicas",
+			"originalText": "Held and confirmed\nnights, room replicas",
+			"rawText": "Held and confirmed\nnights, room replicas",
 			"fontSize": 14,
 			"fontFamily": 7,
 			"textAlign": "center",

@@ -76,7 +76,7 @@ PMS Subscription ^0f85c6d9
 
 [Component: Domain Model] ^0e1c4f0e
 
-SM-14 plan and SM-15 PayPal payment ^37f80f3d
+PMS plan and its PayPal payment ^37f80f3d
 
 PayPal Client ^0db74d1b
 
@@ -1808,22 +1808,22 @@ Stacked boxes = number of running instances. ^54113d91
 			"frameId": null,
 			"roundness": null,
 			"seed": 2052,
-			"version": 96023239,
-			"versionNonce": 1745630835,
+			"version": 96023240,
+			"versionNonce": 1745638754,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1796023239729,
+			"updated": 1796033787025,
 			"link": null,
 			"locked": false,
 			"id": "37f80f3d",
 			"type": "text",
-			"x": 500.55915069580084,
+			"x": 518.54,
 			"y": 1193.25,
-			"width": 238.88169860839844,
+			"width": 202.93,
 			"height": 17.5,
-			"text": "SM-14 plan and SM-15 PayPal payment",
-			"originalText": "SM-14 plan and SM-15 PayPal payment",
-			"rawText": "SM-14 plan and SM-15 PayPal payment",
+			"text": "PMS plan and its PayPal payment",
+			"originalText": "PMS plan and its PayPal payment",
+			"rawText": "PMS plan and its PayPal payment",
 			"fontSize": 14,
 			"fontFamily": 7,
 			"textAlign": "center",

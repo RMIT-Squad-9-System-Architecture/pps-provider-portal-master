@@ -104,13 +104,13 @@ PMS Subscription ^HGm3OpPI
 
 [Component: Domain Model] ^d1yZC9DY
 
-SM-14 plan and SM-15 PayPal payment ^Y4478R0u
+PMS plan and its PayPal payment ^Y4478R0u
 
 Shared Room Publication ^YGXeStNh
 
 [Component: Domain Model] ^naVbuvvn
 
-SM-16 shared room and listing version ^cKZpmV2g
+Shared room status and listing version ^cKZpmV2g
 
 Partner Rating Snapshot ^bBaklb3r
 
@@ -122,7 +122,7 @@ Forwarded Booking ^sn3Fpug1
 
 [Component: Domain Model] ^DmAwd3NY
 
-SM-17 PMS booking linked to Booking ^LwGKw6jR
+PMS booking linked to a portal booking ^LwGKw6jR
 
 PMS Integration Repository ^O3JfBUrE
 
@@ -2781,22 +2781,22 @@ Maps ^LsrcMpLb
 			"frameId": null,
 			"roundness": null,
 			"seed": 2052,
-			"version": 50,
-			"versionNonce": 1745630835,
+			"version": 51,
+			"versionNonce": 1745638754,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1795751067018,
+			"updated": 1796033787049,
 			"link": null,
 			"locked": false,
 			"id": "Y4478R0u",
 			"type": "text",
-			"x": 681.32,
+			"x": 707.26,
 			"y": 2839.25,
-			"width": 254.8,
+			"width": 202.93,
 			"height": 17.5,
-			"text": "SM-14 plan and SM-15 PayPal payment",
-			"originalText": "SM-14 plan and SM-15 PayPal payment",
-			"rawText": "SM-14 plan and SM-15 PayPal payment",
+			"text": "PMS plan and its PayPal payment",
+			"originalText": "PMS plan and its PayPal payment",
+			"rawText": "PMS plan and its PayPal payment",
 			"fontSize": 14,
 			"fontFamily": 7,
 			"textAlign": "center",
@@ -2964,22 +2964,22 @@ Maps ^LsrcMpLb
 			"frameId": null,
 			"roundness": null,
 			"seed": 2056,
-			"version": 2,
-			"versionNonce": 431218877,
+			"version": 3,
+			"versionNonce": 431226796,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1795685510941,
+			"updated": 1796033787049,
 			"link": null,
 			"locked": false,
 			"id": "cKZpmV2g",
 			"type": "text",
-			"x": 1370.32,
+			"x": 1389.41,
 			"y": 2839.25,
-			"width": 269.36,
+			"width": 231.17,
 			"height": 17.5,
-			"text": "SM-16 shared room and listing version",
-			"originalText": "SM-16 shared room and listing version",
-			"rawText": "SM-16 shared room and listing version",
+			"text": "Shared room status and listing version",
+			"originalText": "Shared room status and listing version",
+			"rawText": "Shared room status and listing version",
 			"fontSize": 14,
 			"fontFamily": 7,
 			"textAlign": "center",
@@ -3322,22 +3322,22 @@ Maps ^LsrcMpLb
 			"frameId": null,
 			"roundness": null,
 			"seed": 2064,
-			"version": 2,
-			"versionNonce": 891492925,
+			"version": 3,
+			"versionNonce": 891500844,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1795685510941,
+			"updated": 1796033787049,
 			"link": null,
 			"locked": false,
 			"id": "LwGKw6jR",
 			"type": "text",
-			"x": 2907.6,
+			"x": 2917.33,
 			"y": 2839.25,
-			"width": 254.8,
+			"width": 235.34,
 			"height": 17.5,
-			"text": "SM-17 PMS booking linked to Booking",
-			"originalText": "SM-17 PMS booking linked to Booking",
-			"rawText": "SM-17 PMS booking linked to Booking",
+			"text": "PMS booking linked to a portal booking",
+			"originalText": "PMS booking linked to a portal booking",
+			"rawText": "PMS booking linked to a portal booking",
 			"fontSize": 14,
 			"fontFamily": 7,
 			"textAlign": "center",
