@@ -23,7 +23,7 @@ aliases: [S1 Booking Approval and Escrow, D14 S1 Sequence]
 ## Text Elements
 [Sequence Diagram] Provider Portal - Booking Approval and Escrow ^t5345189
 
-Updated: 2026-11-27 ^t35340e7
+Updated: 2026-11-30 ^t35340e7
 
 Customer Portal
 [External System: RoomScanner partner]
@@ -103,8 +103,6 @@ alt [reply in time] ^tfb41094
 
 14. Release escrow payment ^t44d37ff
 
-Open proposals: PQ-48, PQ-52 ^tc5e7d13
-
 Legend: Solid = synchronous  ·  Dashed = Kafka or reply  ·  alt = conditional branch ^tbd01901
 
 Component ^t9acc987
@@ -183,9 +181,9 @@ External System ^t3a00f42
    "y": 79,
    "width": 166,
    "height": 22,
-   "text": "Updated: 2026-11-27",
-   "originalText": "Updated: 2026-11-27",
-   "rawText": "Updated: 2026-11-27",
+   "text": "Updated: 2026-11-30",
+   "originalText": "Updated: 2026-11-30",
+   "rawText": "Updated: 2026-11-30",
    "fontSize": 17,
    "fontFamily": 2,
    "textAlign": "left",
@@ -272,7 +270,7 @@ External System ^t3a00f42
   },
   {
    "angle": 0,
-   "strokeColor": "#1a1a1a",
+   "strokeColor": "#ffffff",
    "backgroundColor": "transparent",
    "fillStyle": "solid",
    "strokeWidth": 1,
@@ -302,7 +300,7 @@ External System ^t3a00f42
    "originalText": "Customer Portal\n[External System: RoomScanner partner]\nSearches and books rooms",
    "rawText": "Customer Portal\n[External System: RoomScanner partner]\nSearches and books rooms",
    "fontSize": 11,
-   "fontFamily": 2,
+   "fontFamily": 7,
    "textAlign": "center",
    "verticalAlign": "top",
    "containerId": null,
@@ -387,7 +385,7 @@ External System ^t3a00f42
   },
   {
    "angle": 0,
-   "strokeColor": "#1a1a1a",
+   "strokeColor": "#ffffff",
    "backgroundColor": "transparent",
    "fillStyle": "solid",
    "strokeWidth": 1,
@@ -417,7 +415,7 @@ External System ^t3a00f42
    "originalText": "Kafka Broker\n[Container: Kafka KRaft]\nRoutes Kafka messages",
    "rawText": "Kafka Broker\n[Container: Kafka KRaft]\nRoutes Kafka messages",
    "fontSize": 17,
-   "fontFamily": 2,
+   "fontFamily": 7,
    "textAlign": "center",
    "verticalAlign": "top",
    "containerId": null,
@@ -470,8 +468,8 @@ External System ^t3a00f42
   },
   {
    "angle": 0,
-   "strokeColor": "#5D82A8",
-   "backgroundColor": "#85BBF0",
+   "strokeColor": "#154360",
+   "backgroundColor": "#1F618D",
    "fillStyle": "solid",
    "strokeWidth": 1.5,
    "strokeStyle": "solid",
@@ -502,7 +500,7 @@ External System ^t3a00f42
   },
   {
    "angle": 0,
-   "strokeColor": "#1a1a1a",
+   "strokeColor": "#ffffff",
    "backgroundColor": "transparent",
    "fillStyle": "solid",
    "strokeWidth": 1,
@@ -532,7 +530,7 @@ External System ^t3a00f42
    "originalText": "Booking Request Listener\n[Component: Spring Kafka]\nReceives booking requests",
    "rawText": "Booking Request Listener\n[Component: Spring Kafka]\nReceives booking requests",
    "fontSize": 17,
-   "fontFamily": 2,
+   "fontFamily": 7,
    "textAlign": "center",
    "verticalAlign": "top",
    "containerId": null,
@@ -585,8 +583,8 @@ External System ^t3a00f42
   },
   {
    "angle": 0,
-   "strokeColor": "#5D82A8",
-   "backgroundColor": "#85BBF0",
+   "strokeColor": "#154360",
+   "backgroundColor": "#1F618D",
    "fillStyle": "solid",
    "strokeWidth": 1.5,
    "strokeStyle": "solid",
@@ -617,7 +615,7 @@ External System ^t3a00f42
   },
   {
    "angle": 0,
-   "strokeColor": "#1a1a1a",
+   "strokeColor": "#ffffff",
    "backgroundColor": "transparent",
    "fillStyle": "solid",
    "strokeWidth": 1,
@@ -647,7 +645,7 @@ External System ^t3a00f42
    "originalText": "Reservation Service\n[Component: Spring Boot]\nHolds and confirms rooms",
    "rawText": "Reservation Service\n[Component: Spring Boot]\nHolds and confirms rooms",
    "fontSize": 17,
-   "fontFamily": 2,
+   "fontFamily": 7,
    "textAlign": "center",
    "verticalAlign": "top",
    "containerId": null,
@@ -732,7 +730,7 @@ External System ^t3a00f42
   },
   {
    "angle": 0,
-   "strokeColor": "#1a1a1a",
+   "strokeColor": "#ffffff",
    "backgroundColor": "transparent",
    "fillStyle": "solid",
    "strokeWidth": 1,
@@ -762,7 +760,7 @@ External System ^t3a00f42
    "originalText": "booking_vn\n[Container: PostgreSQL]\nVietnam bookings and escrow",
    "rawText": "booking_vn\n[Container: PostgreSQL]\nVietnam bookings and escrow",
    "fontSize": 15,
-   "fontFamily": 2,
+   "fontFamily": 7,
    "textAlign": "center",
    "verticalAlign": "top",
    "containerId": null,
@@ -815,8 +813,8 @@ External System ^t3a00f42
   },
   {
    "angle": 0,
-   "strokeColor": "#5D82A8",
-   "backgroundColor": "#85BBF0",
+   "strokeColor": "#154360",
+   "backgroundColor": "#1F618D",
    "fillStyle": "solid",
    "strokeWidth": 1.5,
    "strokeStyle": "solid",
@@ -847,7 +845,7 @@ External System ^t3a00f42
   },
   {
    "angle": 0,
-   "strokeColor": "#1a1a1a",
+   "strokeColor": "#ffffff",
    "backgroundColor": "transparent",
    "fillStyle": "solid",
    "strokeWidth": 1,
@@ -877,7 +875,7 @@ External System ^t3a00f42
    "originalText": "Escrow Service\n[Component: Spring Boot]\nSchedules escrow release",
    "rawText": "Escrow Service\n[Component: Spring Boot]\nSchedules escrow release",
    "fontSize": 17,
-   "fontFamily": 2,
+   "fontFamily": 7,
    "textAlign": "center",
    "verticalAlign": "top",
    "containerId": null,
@@ -962,7 +960,7 @@ External System ^t3a00f42
   },
   {
    "angle": 0,
-   "strokeColor": "#1a1a1a",
+   "strokeColor": "#ffffff",
    "backgroundColor": "transparent",
    "fillStyle": "solid",
    "strokeWidth": 1,
@@ -992,7 +990,7 @@ External System ^t3a00f42
    "originalText": "PayPal Sandbox\n[External System: Payment gateway]\nReleases escrow payments",
    "rawText": "PayPal Sandbox\n[External System: Payment gateway]\nReleases escrow payments",
    "fontSize": 12,
-   "fontFamily": 2,
+   "fontFamily": 7,
    "textAlign": "center",
    "verticalAlign": "top",
    "containerId": null,
@@ -1045,8 +1043,8 @@ External System ^t3a00f42
   },
   {
    "angle": 0,
-   "strokeColor": "#5D82A8",
-   "backgroundColor": "#85BBF0",
+   "strokeColor": "#154360",
+   "backgroundColor": "#1F618D",
    "fillStyle": "solid",
    "strokeWidth": 1.5,
    "strokeStyle": "solid",
@@ -1077,7 +1075,7 @@ External System ^t3a00f42
   },
   {
    "angle": 0,
-   "strokeColor": "#1a1a1a",
+   "strokeColor": "#ffffff",
    "backgroundColor": "transparent",
    "fillStyle": "solid",
    "strokeWidth": 1,
@@ -1107,7 +1105,7 @@ External System ^t3a00f42
    "originalText": "Booking REST Controller\n[Component: Spring MVC]\nReceives approval",
    "rawText": "Booking REST Controller\n[Component: Spring MVC]\nReceives approval",
    "fontSize": 17,
-   "fontFamily": 2,
+   "fontFamily": 7,
    "textAlign": "center",
    "verticalAlign": "top",
    "containerId": null,
@@ -1192,7 +1190,7 @@ External System ^t3a00f42
   },
   {
    "angle": 0,
-   "strokeColor": "#1a1a1a",
+   "strokeColor": "#ffffff",
    "backgroundColor": "transparent",
    "fillStyle": "solid",
    "strokeWidth": 1,
@@ -1222,7 +1220,7 @@ External System ^t3a00f42
    "originalText": "API Gateway\n[Container: Spring Cloud Gateway]\nRoutes and checks requests",
    "rawText": "API Gateway\n[Container: Spring Cloud Gateway]\nRoutes and checks requests",
    "fontSize": 13,
-   "fontFamily": 2,
+   "fontFamily": 7,
    "textAlign": "center",
    "verticalAlign": "top",
    "containerId": null,
@@ -1307,7 +1305,7 @@ External System ^t3a00f42
   },
   {
    "angle": 0,
-   "strokeColor": "#1a1a1a",
+   "strokeColor": "#ffffff",
    "backgroundColor": "transparent",
    "fillStyle": "solid",
    "strokeWidth": 1,
@@ -1337,7 +1335,7 @@ External System ^t3a00f42
    "originalText": "Provider Web App\n[Container: React SPA]\nPage → package → HttpUtil",
    "rawText": "Provider Web App\n[Container: React SPA]\nPage → package → HttpUtil",
    "fontSize": 16,
-   "fontFamily": 2,
+   "fontFamily": 7,
    "textAlign": "center",
    "verticalAlign": "top",
    "containerId": null,
@@ -3302,43 +3300,6 @@ External System ^t3a00f42
    "groupIds": [],
    "frameId": null,
    "roundness": null,
-   "seed": 8387,
-   "version": 1,
-   "versionNonce": 66416653,
-   "isDeleted": false,
-   "boundElements": [],
-   "updated": 1795737600000,
-   "link": null,
-   "locked": false,
-   "id": "tc5e7d13",
-   "type": "text",
-   "x": 30,
-   "y": 1261,
-   "width": 215,
-   "height": 19,
-   "text": "Open proposals: PQ-48, PQ-52",
-   "originalText": "Open proposals: PQ-48, PQ-52",
-   "rawText": "Open proposals: PQ-48, PQ-52",
-   "fontSize": 15,
-   "fontFamily": 2,
-   "textAlign": "left",
-   "verticalAlign": "top",
-   "containerId": null,
-   "autoResize": true,
-   "lineHeight": 1.25
-  },
-  {
-   "angle": 0,
-   "strokeColor": "#40556c",
-   "backgroundColor": "transparent",
-   "fillStyle": "solid",
-   "strokeWidth": 1,
-   "strokeStyle": "solid",
-   "roughness": 0,
-   "opacity": 100,
-   "groupIds": [],
-   "frameId": null,
-   "roundness": null,
    "seed": 8388,
    "version": 1,
    "versionNonce": 66424572,
@@ -3403,8 +3364,8 @@ External System ^t3a00f42
   },
   {
    "angle": 0,
-   "strokeColor": "#5D82A8",
-   "backgroundColor": "#85BBF0",
+   "strokeColor": "#154360",
+   "backgroundColor": "#1F618D",
    "fillStyle": "solid",
    "strokeWidth": 1,
    "strokeStyle": "solid",

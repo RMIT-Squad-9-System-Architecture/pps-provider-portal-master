@@ -23,6 +23,7 @@ Walkthrough D18 và bản nháp PMS contract phần Provider Portals có từ 20
 | 02 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d18-pms-shared-design/02-pms-contract-provider-portals-draft\|PMS contract - Provider Portals (bản nháp)]] | Phần Team 17 của PMS contract (S1-16): topic, payload, lỗi; D18-1 → D18-4 đã chốt 2026-11-28, D18-5, D18-6 ngày 2026-11-29 (review của Bách); đã có kết quả PQ-55 (CP đồng ý 2026-11-28); đối chiếu D11 |
 | 03 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d18-pms-shared-design/03-pms-landscape-view.excalidraw\|View 1 - PMS gồm gì, ai làm]] | Bản làm việc (Excalidraw): hai squad, hai broker Kafka, PMS trên Máy 5, module của từng team (walkthrough §2) |
 | 04 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d18-pms-shared-design/04-partner-booking-view.excalidraw\|View 2 - Booking đối tác]] | Bản làm việc (Excalidraw): thứ tự message khi khách Squad 10 đặt phòng Squad 9 qua PMS (walkthrough §6) |
+| 05 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d18-pms-shared-design/05-pms-field-trace\|Truy vết trường qua PMS]] | Mỗi trường CP và Squad 10 cần: nguồn, message, nơi lưu; chỗ còn chờ |
 
 ## ❓ Câu hỏi cần chốt khi bắt đầu
 

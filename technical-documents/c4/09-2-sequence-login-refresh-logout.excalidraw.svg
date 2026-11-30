@@ -3,22 +3,22 @@
 <defs><marker id="message_arrowhead" viewBox="0 0 11 10" refX="11" refY="5" markerWidth="11" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L11 5L0 10z" fill="#555555"/></marker></defs>
 <rect width="1266" height="1395" fill="#ffffff"/>
 <text id="t5345189" xml:space="preserve" font-family="Helvetica, Arial, sans-serif" font-size="33" fill="#1a1a1a" text-anchor="start"><tspan x="30" y="60">[Sequence Diagram] Provider Portal - Login, Refresh and Logout</tspan></text>
-<text id="t35340e7" xml:space="preserve" font-family="Helvetica, Arial, sans-serif" font-size="17" fill="#40556c" text-anchor="start"><tspan x="30" y="96">Updated: 2026-11-27</tspan></text>
+<text id="t35340e7" xml:space="preserve" font-family="Helvetica, Arial, sans-serif" font-size="17" fill="#40556c" text-anchor="start"><tspan x="30" y="96">Updated: 2026-11-30</tspan></text>
 <polyline id="provider_web_app_lifeline" points="145,210 145,1278" fill="none" stroke="#a3b3c4" stroke-width="1" stroke-dasharray="8 6"/>
 <rect id="provider_web_app" x="30" y="120" width="230" height="90" rx="10" fill="#438DD5" stroke="#2E6295" stroke-width="1.5"/>
-<text id="tfabd97b" xml:space="preserve" font-family="Helvetica, Arial, sans-serif" font-size="16" fill="#1a1a1a" text-anchor="middle"><tspan x="145" y="151">Provider Web App</tspan><tspan x="145" y="171">[Container: React SPA]</tspan><tspan x="145" y="191">Page → package → HttpUtil</tspan></text>
+<text font-weight="700" id="tfabd97b" xml:space="preserve" font-family="'Lilita One', 'Segoe UI', Arial, sans-serif" font-size="16" fill="#ffffff" text-anchor="middle"><tspan x="145" y="151">Provider Web App</tspan><tspan x="145" y="171">[Container: React SPA]</tspan><tspan x="145" y="191">Page → package → HttpUtil</tspan></text>
 <polyline id="api_gateway_lifeline" points="389,210 389,1278" fill="none" stroke="#a3b3c4" stroke-width="1" stroke-dasharray="8 6"/>
 <rect id="api_gateway" x="274" y="120" width="230" height="90" rx="10" fill="#438DD5" stroke="#2E6295" stroke-width="1.5"/>
-<text id="tfd9f86a" xml:space="preserve" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#1a1a1a" text-anchor="middle"><tspan x="389" y="153.625">API Gateway</tspan><tspan x="389" y="169.875">[Container: Spring Cloud Gateway]</tspan><tspan x="389" y="186.125">Routes and checks requests</tspan></text>
+<text font-weight="700" id="tfd9f86a" xml:space="preserve" font-family="'Lilita One', 'Segoe UI', Arial, sans-serif" font-size="13" fill="#ffffff" text-anchor="middle"><tspan x="389" y="153.625">API Gateway</tspan><tspan x="389" y="169.875">[Container: Spring Cloud Gateway]</tspan><tspan x="389" y="186.125">Routes and checks requests</tspan></text>
 <polyline id="account_service_1_lifeline" points="633,210 633,1278" fill="none" stroke="#a3b3c4" stroke-width="1" stroke-dasharray="8 6"/>
 <rect id="account_service_1" x="518" y="120" width="230" height="90" rx="10" fill="#438DD5" stroke="#2E6295" stroke-width="1.5"/>
-<text id="tc022fcf" xml:space="preserve" font-family="Helvetica, Arial, sans-serif" font-size="16" fill="#1a1a1a" text-anchor="middle"><tspan x="633" y="151">Account Service (account-1)</tspan><tspan x="633" y="171">[Container: Spring Boot]</tspan><tspan x="633" y="191">First account instance</tspan></text>
+<text font-weight="700" id="tc022fcf" xml:space="preserve" font-family="'Lilita One', 'Segoe UI', Arial, sans-serif" font-size="16" fill="#ffffff" text-anchor="middle"><tspan x="633" y="151">Account Service (account-1)</tspan><tspan x="633" y="171">[Container: Spring Boot]</tspan><tspan x="633" y="191">First account instance</tspan></text>
 <polyline id="account_service_2_lifeline" points="877,210 877,1278" fill="none" stroke="#a3b3c4" stroke-width="1" stroke-dasharray="8 6"/>
 <rect id="account_service_2" x="762" y="120" width="230" height="90" rx="10" fill="#438DD5" stroke="#2E6295" stroke-width="1.5"/>
-<text id="t247b1eb" xml:space="preserve" font-family="Helvetica, Arial, sans-serif" font-size="16" fill="#1a1a1a" text-anchor="middle"><tspan x="877" y="151">Account Service (account-2)</tspan><tspan x="877" y="171">[Container: Spring Boot]</tspan><tspan x="877" y="191">Second account instance</tspan></text>
+<text font-weight="700" id="t247b1eb" xml:space="preserve" font-family="'Lilita One', 'Segoe UI', Arial, sans-serif" font-size="16" fill="#ffffff" text-anchor="middle"><tspan x="877" y="151">Account Service (account-2)</tspan><tspan x="877" y="171">[Container: Spring Boot]</tspan><tspan x="877" y="191">Second account instance</tspan></text>
 <polyline id="token_revocation_store_lifeline" points="1121,210 1121,1278" fill="none" stroke="#a3b3c4" stroke-width="1" stroke-dasharray="8 6"/>
 <rect id="token_revocation_store" x="1006" y="120" width="230" height="90" rx="10" fill="#438DD5" stroke="#2E6295" stroke-width="1.5"/>
-<text id="t60da78d" xml:space="preserve" font-family="Helvetica, Arial, sans-serif" font-size="17" fill="#1a1a1a" text-anchor="middle"><tspan x="1121" y="150.125">Token Revocation Store</tspan><tspan x="1121" y="171.375">[Container: Redis]</tspan><tspan x="1121" y="192.625">Stores session revocations</tspan></text>
+<text font-weight="700" id="t60da78d" xml:space="preserve" font-family="'Lilita One', 'Segoe UI', Arial, sans-serif" font-size="17" fill="#ffffff" text-anchor="middle"><tspan x="1121" y="150.125">Token Revocation Store</tspan><tspan x="1121" y="171.375">[Container: Redis]</tspan><tspan x="1121" y="192.625">Stores session revocations</tspan></text>
 <rect id="phase_01_band" x="30" y="228" width="1206" height="32" rx="5" fill="#eaf2fa" stroke="#c5d9ee" stroke-width="1"/>
 <text id="tf77f872" xml:space="preserve" font-family="Helvetica, Arial, sans-serif" font-size="16" fill="#40556c" text-anchor="start"><tspan x="43" y="250">Login — account-1 refuses connections</tspan></text>
 <rect id="phase_02_band" x="30" y="500" width="1206" height="32" rx="5" fill="#eaf2fa" stroke="#c5d9ee" stroke-width="1"/>
@@ -76,7 +76,6 @@
 <rect id="m14_label_paper" x="157" y="1201" width="220" height="24" rx="0" fill="#ffffff" stroke="none" stroke-width="1"/>
 <text id="t44d37ff" xml:space="preserve" font-family="Helvetica, Arial, sans-serif" font-size="17" fill="#1a1a1a" text-anchor="middle"><tspan x="267" y="1219">14. Return 503 unavailable</tspan></text>
 <polyline id="footer_rule" points="30,1289 1236,1289" fill="none" stroke="#d3dde7" stroke-width="1"/>
-<text id="tc5e7d13" xml:space="preserve" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#40556c" text-anchor="start"><tspan x="30" y="1316">Open proposals: PQ-48</tspan></text>
 <text id="tbd01901" xml:space="preserve" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#40556c" text-anchor="end"><tspan x="1236" y="1346">Legend: Solid = synchronous  ·  Dashed = Kafka or reply  ·  alt = conditional branch</tspan></text>
 <text id="t8af1d22" xml:space="preserve" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#40556c" text-anchor="end"><tspan x="1236" y="1373">Container</tspan></text>
 <rect id="legend_container_swatch" x="1144" y="1360" width="17" height="13" rx="3" fill="#438DD5" stroke="#2E6295" stroke-width="1"/>

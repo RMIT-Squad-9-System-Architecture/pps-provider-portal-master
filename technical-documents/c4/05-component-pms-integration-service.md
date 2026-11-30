@@ -8,7 +8,7 @@ created: 2026-11-26
 # 🔌 C4 L3 - PMS Integration Service (Backend component 2/2)
 
 > [!abstract] Tóm tắt
-> Component diagram của **PMS Integration Service** (D11), backend component diagram thứ hai của ARCH-D02. Sơ đồ có 17 component theo bốn tầng L1: hàng điểm vào (Controller), Service, Domain Model, Repository, cộng hai component hạ tầng. Service nói chuyện với đối tác **Shared PMS** qua Kafka và với hệ thống ngoài **PayPal Sandbox** để thu phí gói PMS 200 USD/năm. Bản v1 ngày 2026-11-26. Cách chia component, sơ đồ gọn và cách ghi topic `pms.*` đã được Tran Nhat Minh chốt (Q1 → Q4). Giao thức với Shared PMS là **PP đề xuất**, chờ CP và Squad 10 (PQ-42). Phần lấy từ D07 đã duyệt (PQ-61, 2026-11-28); phần D05, D06 chờ PQ-48, PQ-52; quota Kafka của PP đã chốt với CP (K75); đối soát commit muộn chờ PQ-55.
+> Component diagram của **PMS Integration Service** (D11), backend component diagram thứ hai của ARCH-D02. Sơ đồ có 18 component theo bốn tầng L1: hàng điểm vào (Controller), Service, Domain Model, Repository, cộng hai component hạ tầng. Service nói chuyện với đối tác **Shared PMS** qua Kafka và với hệ thống ngoài **PayPal Sandbox** để thu phí gói PMS 200 USD/năm. Bản v1 ngày 2026-11-26; v2 ngày 2026-11-30 thêm domain model Listing Source Replica (D11-10, Tran Dinh Hai, chờ Tran Nhat Minh review). Cách chia component, sơ đồ gọn và cách ghi topic `pms.*` đã được Tran Nhat Minh chốt (Q1 → Q4). Giao thức với Shared PMS là **PP đề xuất**, chờ CP và Squad 10 (PQ-42). Phần lấy từ D07 đã duyệt (PQ-61, 2026-11-28); phần D05, D06 chờ PQ-48, PQ-52; quota Kafka của PP đã chốt với CP (K75); đối soát commit muộn chờ PQ-55.
 
 **Điều hướng:** ⬆ [[technical-documents/c4/00-index|C4 Architecture]] · [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d11-be-component-room-catalogue-pms/01-pms-integration-walkthrough|D11 Walkthrough]] · ← [[technical-documents/c4/04-component-booking-service|D10 Booking Service]]
 
@@ -26,17 +26,34 @@ created: 2026-11-26
 
 ## 1. Sơ đồ
 
-![[technical-documents/c4/05-component-pms-integration-service.excalidraw]]
+![[technical-documents/c4/05-pms-integration-view-0-overview.excalidraw]]
 
-[[technical-documents/c4/05-component-pms-integration-service.excalidraw|Mở bản Excalidraw chỉnh sửa được]] · [[technical-documents/c4/05-component-pms-integration-service.excalidraw.svg|Mở bản SVG]]
+Hình trên là View 0 (tổng quan). Bốn view ở [[#View chia theo CL-03]] là sơ đồ nộp. Sơ đồ đầy đủ là bản tham chiếu, nằm ở folder planning D11: [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d11-be-component-room-catalogue-pms/05-component-pms-integration-service.excalidraw|Excalidraw]] · [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d11-be-component-room-catalogue-pms/05-component-pms-integration-service.excalidraw.svg|SVG]]. Các đoạn dưới đây tả sơ đồ đầy đủ.
 
-Sơ đồ đọc từ trên xuống theo L1. API Gateway gọi vào Security Filter và Kafka Broker giao message cho bốn listener. Điểm vào gọi Service. Service dùng Domain Model và gọi Repository để ánh xạ Domain Model và đọc ghi `pms_integration`. Khung nét đứt bao ngoài là ranh giới của một instance PMS Integration Service. `Discovery Service x 2` vẽ hai box chồng lệch theo D08 (MI-1 → MI-3).
+Sơ đồ đầy đủ đọc từ trên xuống theo L1. API Gateway gọi vào Security Filter và Kafka Broker giao message cho bốn listener. Điểm vào gọi Service. Service dùng Domain Model và gọi Repository để ánh xạ Domain Model và đọc ghi `pms_integration`. Khung nét đứt bao ngoài là ranh giới của một instance PMS Integration Service. `Discovery Service x 2` vẽ hai box chồng lệch theo D08 (MI-1 → MI-3).
 
-Theo quyết định Q2, ngoài ranh giới chỉ có sáu element mà PMS Integration gọi trực tiếp hoặc gọi vào nó: API Gateway, Discovery Service, Kafka Broker, `pms_integration`, PayPal Sandbox và Shared PMS. Booking và Catalogue chỉ trao đổi với PMS Integration qua Kafka. Các topic `pp.pms.*`, `pp.booking.status-changed` và `pp.catalogue.listing-changed` được ghi trong đặc tả quan hệ ở §5 (ARCH-D04), giống D10-4. Mã element ngoài ranh giới giữ đúng mã của D08.
+Theo quyết định Q2, ngoài ranh giới chỉ có sáu element mà PMS Integration gọi trực tiếp hoặc gọi vào nó: API Gateway, Discovery Service, Kafka Broker, `pms_integration`, PayPal Sandbox và Shared PMS. Booking và Catalogue chỉ trao đổi với PMS Integration qua Kafka. Các topic `pp.pms.*`, `pp.booking.status-changed`, `pp.catalogue.listing-changed`, `pp.catalogue.branch-changed` và `pp.account.provider-changed` được ghi trong đặc tả quan hệ ở §5 (ARCH-D04), giống D10-4. Mã element ngoài ranh giới giữ đúng mã của D08.
 
 Theo Q4 và quy ước trình bày đã chốt ngày 2026-11-27, mọi mũi tên dùng nét liền và nhãn động từ ngắn. Họ topic Shared PMS (`pms.listing.*`, `pms.reservation.*`, `pms.rating.snapshot`), tên đầy đủ, consumer group và thời gian chờ nằm ở §4 với nhãn PP đề xuất (PQ-42). Bảng quan hệ §3 và spec §5 ghi kênh của từng mũi tên.
 
 Sơ đồ và SVG lấy các quan hệ từ spec §5. Bốn khung nét đứt phân nhóm Controller, Service, Domain Model và Repository. Hai component hạ tầng có box riêng trong ranh giới service. Bản Excalidraw giữ `json` thường và xuống dòng LF để plugin đọc đúng tiêu đề, ngày cập nhật và các nhãn khi lưu lại.
+
+Màu (người dùng chọn 2026-11-30, theo D08 và D10): mọi chữ trong box có nền màu là trắng, đậm (font Lilita One); chữ ngoài box giữ màu tối. Component có nền `#1F618D`, viền `#154360`, theo cặp nền đậm - chữ trắng của [[obsidian-skills/obsidian-skills/03-mermaid-guidelines|Mermaid Guidelines]]. Cách này lệch [[c4-rules/03-excalidraw-c4-drawing#2. Ký hiệu element|C4 Rules §2]] (nền `#85BBF0`, chữ `#1a1a1a`). Spec ở §5 không chứa màu, nên sinh lại sơ đồ thì giữ các màu này.
+
+### View chia theo CL-03
+
+Người dùng duyệt bốn view ngày 2026-11-30 ([[assignment-requirements/clarifications/03-2026-11-30-c4-diagram-views|CL-03]]). Cùng ngày, người dùng quyết định bốn view là sơ đồ nộp và chuyển sơ đồ đầy đủ khỏi `technical-documents/c4/` sang folder planning D11 làm bản tham chiếu.
+
+| View | Nội dung |
+|---|---|
+| [[technical-documents/c4/05-pms-integration-view-0-overview.excalidraw\|View 0]] ([SVG](05-pms-integration-view-0-overview.excalidraw.svg)) | Tổng quan |
+| [[technical-documents/c4/05-pms-integration-view-1-plan.excalidraw\|View 1]] ([SVG](05-pms-integration-view-1-plan.excalidraw.svg)) | Gói PMS |
+| [[technical-documents/c4/05-pms-integration-view-2-publication.excalidraw\|View 2]] ([SVG](05-pms-integration-view-2-publication.excalidraw.svg)) | Publish phòng |
+| [[technical-documents/c4/05-pms-integration-view-3-relay.excalidraw\|View 3]] ([SVG](05-pms-integration-view-3-relay.excalidraw.svg)) | Chuyển tiếp booking đối tác |
+
+Quy ước trên view: nhãn mũi tên in đậm, gồm động từ và đối tượng; mũi tên ra ngoài process ghi thêm `[công nghệ]` ở dòng dưới, mũi tên không ghi là lời gọi trong process. Khung đứt là ranh giới container và các layer; box xếp chồng là số instance.
+
+Mỗi view có legend ở góc dưới phải theo [[c4-rules/03-excalidraw-c4-drawing#5. Legend và trình bày|C4 Rules §5]] (thêm 2026-11-30). Còn lệch: nhãn mũi tên của view chi tiết hơn nhãn trên sơ đồ đầy đủ (bốn view dùng cùng một bộ nhãn).
 
 ## 2. Element
 
@@ -47,7 +64,7 @@ Cột "Trạng thái" cho biết căn cứ của trách nhiệm: ✅ là đã ch
 | Security Filter (`security_filter`) | Điểm vào (Controller) | Re-checks JWE on PMS plan requests | `[Component: Spring Security]` | HTTPS (từ Gateway) | PP-LOGIN-M01, BE-S03 | ✅ D07 E3 (PQ-61) |
 | PMS Subscription Controller (`pms_subscription_controller`) | Điểm vào (Controller) | Serves plan purchase, status, shared rooms, partner ratings | `[Component: Spring MVC]` | REST | PP-PMS-S01, PP-PMS-S02 | ✅ PP-PMS-S01 (lưu và hiển thị trạng thái gói) · 📝 SM-14, SM-15 |
 | PMS Scheduler (`pms_scheduler`) | Điểm vào (Controller) | Expires plans, cancels stale orders, retries, reconciles | `[Component: Spring Scheduling]` | Lịch nội bộ | PP-PMS-S02, INT-U03 | 📝 PM10, SM-15 T4, SM-16 T6, PQ-55 |
-| Listing Event Listener (`listing_event_listener`) | Điểm vào (Controller) | Consumes listing changes for shared rooms | `[Component: Spring Kafka]` | Kafka | BE-U02, BE-U09 | 📝 D06 §3 (PQ-52) |
+| Listing Event Listener (`listing_event_listener`) | Điểm vào (Controller) | Consumes room, branch and provider changes | `[Component: Spring Kafka]` | Kafka | BE-U02, BE-U09 | ✅ D18-7 · 📝 D06 §3 (PQ-52) |
 | Partner Event Listener (`partner_event_listener`) | Điểm vào (Controller) | Consumes PMS publish results and rating snapshots | `[Component: Spring Kafka]` | Kafka | BE-U09, INT-U02 | 📝 D06 §7 (PQ-42) |
 | Partner Request Listener (`partner_request_listener`) | Điểm vào (Controller) | Consumes PMS quote, create and cancel requests | `[Component: Spring Kafka]` | Kafka | BE-U09, INT-U01, INT-U02 | 📝 PM4, D06 §7 (PQ-42, PQ-52) |
 | Booking Reply Listener (`booking_reply_listener`) | Điểm vào (Controller) | Consumes Booking replies and status changes | `[Component: Spring Kafka]` | Kafka | INT-U02, BE-U02 | ✅ ba cặp `pp.pms.*` (D06 Q2) · 📝 group D06 §3 (PQ-52) |
@@ -56,6 +73,7 @@ Cột "Trạng thái" cho biết căn cứ của trách nhiệm: ✅ là đã ch
 | Partner Booking Relay Service (`partner_booking_relay_service`) | Service | Relays PMS bookings to Booking; tracks correlation | `[Component: Spring Boot]` | in-process, Kafka | BE-U09, INT-U01, INT-U02, INT-U03 | ✅ PQ-13 `PARTNER_COLLECTED` · 📝 SM-17, D06 §4 (PQ-52), PQ-55 |
 | PMS Subscription (`subscription_model`) | Domain Model | SM-14 plan and SM-15 PayPal payment | `[Component: Domain Model]` | in-process | PP-PMS-S01 | 📝 SM-14, SM-15 (HO-M1-03) |
 | Shared Room Publication (`publication_model`) | Domain Model | SM-16 shared room and listing version | `[Component: Domain Model]` | in-process | PP-PMS-S02, BE-U09 | 📝 SM-16 (HO-M1-03) |
+| Listing Source Replica (`listing_source_model`) | Domain Model | Copies of providers, branches and rooms | `[Component: Domain Model]` | in-process | PP-PMS-S02, BE-U03 | ✅ D18-7, D11-10 |
 | Partner Rating Snapshot (`rating_snapshot_model`) | Domain Model | Partner rating summary received from PMS | `[Component: Domain Model]` | in-process | BE-U09 | 📝 PM8 (PQ-42) · ✅ khóa theo provider (D18-2) |
 | Forwarded Booking (`forwarded_booking_model`) | Domain Model | SM-17 PMS booking linked to Booking | `[Component: Domain Model]` | in-process | BE-U09, PP-PMS-S02 | ✅ PQ-13, PQ-43 · 📝 SM-17 |
 | PMS Integration Repository (`pms_repository`) | Repository | Maps domain to pms_integration tables | `[Component: Spring Data JDBC]` | JDBC | BE-U03 | ✅ một PostgreSQL không shard (PQ-22, PQ-44, PQ-119) |
@@ -64,7 +82,7 @@ Cột "Trạng thái" cho biết căn cứ của trách nhiệm: ✅ là đã ch
 | API Gateway (`api_gateway`) | Ngoài ranh giới | Routes /pms requests to PMS Integration | `[Container: Spring Cloud Gateway]` | HTTPS | BE-U05 | ✅ D07 (PQ-61) |
 | Discovery Service x 2 (`discovery_service`) | Ngoài ranh giới | One credential per service | `[Container: Eureka]` | HTTPS | BE-U06 | ✅ D07 E9 (PQ-61) |
 | Kafka Broker (`kafka_broker`) | Ngoài ranh giới | Shared with CP; topic ACLs and quotas | `[Container: Kafka KRaft]` | Kafka | BE-U02, BE-U09, INT-U01 | ✅ D03 · ✅ quota (CP K75) |
-| pms_integration (`pms_integration`) | Ngoài ranh giới | Plans, publications, forwarded bookings, ratings | `[Container: PostgreSQL]` | JDBC | BE-U03, PP-PMS-S01 | ✅ PQ-44, PQ-119 |
+| pms_integration (`pms_integration`) | Ngoài ranh giới | Plans, publications, source copies, forwarded bookings, ratings | `[Container: PostgreSQL]` | JDBC | BE-U03, PP-PMS-S01 | ✅ PQ-44, PQ-119 |
 | PayPal Sandbox (`payment_gateway`) | Ngoài ranh giới | Charges the 200 USD yearly PMS plan | `[External System: Payment gateway]` | HTTPS | PP-PMS-S01, ARCH-D02 | ✅ PP-PMS-S01 (thu phí gói) · 📝 PM9 (PQ-42) |
 | Shared PMS (`shared_pms`) | Ngoài ranh giới | Shares rooms and bookings across squads | `[External System: Cross-squad partner]` | Kafka, SASL_SSL | BE-U09, PP-PMS-S02, ARCH-D02 | ✅ Forum D02 §1b (PP publish phòng lên PMS) · 🤝 giao thức PQ-42 |
 
@@ -77,12 +95,13 @@ Cột "Trạng thái" cho biết căn cứ của trách nhiệm: ✅ là đã ch
 | Thử lại publish | Theo lịch backoff | Publication Service: publication chờ quá hạn hoặc `FAILED` → gửi lại hoặc giữ cảnh báo | 📝 D06 §4.1, SM-16 T6 |
 | Đối soát commit muộn | Theo lịch | Partner Booking Relay Service: request tới Booking chưa có kết quả → gửi lại cùng khóa; outcome đi qua outbox; PMS hỏi lại cùng khóa thì trả kết quả đã lưu (walkthrough §5) | 📝 D06 §4.6, §4.7, PQ-55 |
 
-**Bảng gán bảng dữ liệu vào Domain Model.** Bốn box Domain Model phủ đủ năm bảng của [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d04-service-data-model/erd-per-service/05-pms-integration-service-field-guide|ERD 05]]:
+**Bảng gán bảng dữ liệu vào Domain Model.** Năm box Domain Model phủ đủ tám bảng nghiệp vụ của [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d04-service-data-model/erd-per-service/05-pms-integration-service-field-guide|ERD 05]]:
 
 | Domain Model | Bảng | Ghi chú |
 |---|---|---|
 | PMS Subscription | `pms_subscription`, `pms_subscription_payment` | SM-14, SM-15; mỗi provider tối đa một gói đang hiệu lực và một gói nối tiếp chưa tới ngày hiệu lực, cả hai là `ACTIVE` (D18-3) |
-| Shared Room Publication | `shared_room_publication` | SM-16; `listing_version` bỏ event cũ hơn |
+| Shared Room Publication | `shared_room_publication` | SM-16; `listing_version` là số của bản gửi, tăng ở mỗi lần gửi |
+| Listing Source Replica | `provider_replica`, `branch_replica`, `listing_replica` | D18-7; mỗi bảng bỏ event cũ hơn theo `source_version`; không lưu `payee` |
 | Forwarded Booking | `pms_forwarded_booking` | SM-17; khóa chính `pms_booking_id` làm create lặp lại an toàn |
 | Partner Rating Snapshot | `partner_rating_snapshot` | Một dòng cho mỗi `provider_id` và `partner_squad_code`, giữ `as_of` mới nhất (D18-2, ERD v0.2.1) |
 | (hạ tầng) | `outbox_message`, `processed_message`, `parked_event`, trường request chờ (`correlation_id`, attempt, deadline) | 📝 D05 §6, D06 §4.2, §5.2 (PQ-52); cột mới vẽ thêm vào ERD qua PQ-46, PQ-54. Không vẽ box riêng |
@@ -106,6 +125,7 @@ Cột "Trạng thái" cho biết căn cứ của trách nhiệm: ✅ là đã ch
 | `subscription_uses` | Subscription Service → PMS Subscription | Uses | in-process | PP-PMS-S01 |
 | `publication_uses` | Publication Service → Shared Room Publication | Uses | in-process | PP-PMS-S02 |
 | `publication_rating` | Publication Service → Partner Rating Snapshot | Uses | in-process | BE-U09 |
+| `publication_source` | Publication Service → Listing Source Replica | Uses | in-process | PP-PMS-S02, BE-U03 |
 | `publication_plan_check` | Publication Service → PMS Subscription | Checks plan validity | in-process | PP-PMS-S02 |
 | `relay_uses` | Partner Booking Relay Service → Forwarded Booking | Uses | in-process | BE-U09 |
 | `relay_plan_check` | Partner Booking Relay Service → PMS Subscription | Checks plan entitlement | in-process | PP-PMS-S02 |
@@ -116,6 +136,7 @@ Cột "Trạng thái" cho biết căn cứ của trách nhiệm: ✅ là đã ch
 | `repo_map_subscription` | PMS Integration Repository → PMS Subscription | Maps | in-process | BE-U03 |
 | `repo_map_publication` | PMS Integration Repository → Shared Room Publication | Maps | in-process | BE-U03 |
 | `repo_map_rating` | PMS Integration Repository → Partner Rating Snapshot | Maps | in-process | BE-U03 |
+| `repo_map_source` | PMS Integration Repository → Listing Source Replica | Maps | in-process | BE-U03 |
 | `repo_map_forwarded` | PMS Integration Repository → Forwarded Booking | Maps | in-process | BE-U03 |
 | `repo_db` | PMS Integration Repository → pms_integration | Reads and writes | JDBC | BE-U03 |
 | `subscription_paypal` | Subscription Service → PayPal Client | Calls order create and capture | in-process | PP-PMS-S01 |
@@ -123,7 +144,7 @@ Cột "Trạng thái" cho biết căn cứ của trách nhiệm: ✅ là đã ch
 | `relay_send` | Partner Booking Relay Service ⇢ Kafka Broker | Sends pp.pms.*.request, pms.reservation.* replies | Kafka | INT-U01, INT-U02, BE-U09 |
 | `outbox_read` | Outbox Relay → PMS Integration Repository | Reads outbox rows | in-process | BE-U02 |
 | `outbox_kafka` | Outbox Relay ⇢ Kafka Broker | Publishes pms.listing.* requests, pms.reservation.* outcomes | Kafka | BE-U02, BE-U09 |
-| `kafka_listing` | Kafka Broker ⇢ Listing Event Listener | Delivers pp.catalogue.listing-changed | Kafka | BE-U02 |
+| `kafka_listing` | Kafka Broker ⇢ Listing Event Listener | Delivers listing, provider and branch changes | Kafka | BE-U02 |
 | `kafka_partner_events` | Kafka Broker ⇢ Partner Event Listener | Delivers pms.listing.* results, pms.rating.snapshot | Kafka | BE-U09, INT-U02 |
 | `kafka_partner_requests` | Kafka Broker ⇢ Partner Request Listener | Delivers pms.reservation.* requests | Kafka | INT-U01, BE-U09 |
 | `kafka_replies` | Kafka Broker ⇢ Booking Reply Listener | Delivers pp.pms.*.response, pp.booking.status-changed | Kafka | INT-U02 |
@@ -136,7 +157,7 @@ Cột "Trạng thái" cho biết căn cứ của trách nhiệm: ✅ là đã ch
 
 | SM | Chuyển | Điểm vào | Service | Domain Model | Ghi chú |
 |---|---|---|---|---|---|
-| SM-14 | T1 mua gói → `PENDING_PAYMENT` | PMS Subscription Controller | Subscription Service | PMS Subscription | Kèm SM-15 T1 |
+| SM-14 | T1 mua gói → `PENDING_PAYMENT`; T1b bấm mua lại khi đang chờ | PMS Subscription Controller | Subscription Service | PMS Subscription | Kèm SM-15 T1. Mỗi provider một gói chờ; bấm mua lại không tạo gói mới (D18-16) |
 | SM-14 | T2 `CAPTURED` → `ACTIVE` | PMS Subscription Controller | Subscription Service | PMS Subscription | `subscription_publication` kích hoạt SM-16 T1; gói nối tiếp thì SM-16 T3 cho phòng đang chia sẻ, phòng `WITHDRAWN` đi T1 (D18-3) |
 | SM-14 | T3 thanh toán hủy hoặc lỗi → `CANCELLED` | Controller hoặc PMS Scheduler | Subscription Service | PMS Subscription | Theo SM-15 T4, T5 |
 | SM-14 | T4 hết hạn → `EXPIRED` | PMS Scheduler | Subscription Service | PMS Subscription | Không có gói nối tiếp thì `subscription_publication` kích hoạt SM-16 T4 (D18-3); mọi thao tác liên nền tảng cũng tự kiểm `valid_to` |
@@ -146,10 +167,11 @@ Cột "Trạng thái" cho biết căn cứ của trách nhiệm: ✅ là đã ch
 | SM-15 | T3 capture → `CAPTURED` | PMS Subscription Controller | Subscription Service → PayPal Client | PMS Subscription | Kích hoạt SM-14 T2 |
 | SM-15 | T4 provider hủy hoặc quá 3 giờ → `CANCELLED` | Controller hoặc PMS Scheduler | Subscription Service | PMS Subscription | Kích hoạt SM-14 T3 |
 | SM-15 | T5 capture lỗi → `FAILED` | PMS Subscription Controller | Subscription Service → PayPal Client | PMS Subscription | Lỗi capture thật từ PayPal; breaker mở thì từ chối ngay và giữ trạng thái (xem §6 Resilience) |
-| SM-16 | T1 → `PENDING_PUBLISH` | Listing Event Listener, hoặc Subscription Service khi gói kích hoạt | Publication Service | Shared Room Publication, PMS Subscription | Kiểm gói còn hạn, ghi outbox để gửi `pms.listing.publish.request`. Nguồn dữ liệu phòng khi gói vừa kích hoạt chờ PQ-64 |
-| SM-16 | T2 PMS xác nhận → `PUBLISHED` | Partner Event Listener | Publication Service | Shared Room Publication | Lưu `pms_listing_id` |
-| SM-16 | T3 listing đổi, hoặc gói nối tiếp được trả → `PENDING_PUBLISH` | Listing Event Listener, hoặc Subscription Service khi gói nối tiếp được trả | Publication Service | Shared Room Publication, PMS Subscription | Listing đổi: chỉ khi event mới hơn bản đã gửi. Gói nối tiếp: gửi lại với `listingVersion` cao hơn (D18-3) |
-| SM-16 | T4 → `PENDING_WITHDRAW` | Subscription Service (gói hết hạn, không có gói nối tiếp) hoặc Listing Event Listener (archive, bỏ chia sẻ) | Publication Service | Shared Room Publication | Ghi outbox để gửi `pms.listing.withdraw.request` |
+| SM-16 | T1 → `PENDING_PUBLISH` | Listing Event Listener, hoặc Subscription Service khi gói kích hoạt | Publication Service | Listing Source Replica, Shared Room Publication, PMS Subscription | Kiểm gói đang hiệu lực, đủ ba bản sao (D18-7) và phòng có ít nhất 1 ảnh (R16), ghi outbox để gửi `pms.listing.publish.request`. Dữ liệu còn thiếu tới sau thì đăng lúc đó |
+| SM-16 | T2 PMS xác nhận → `PUBLISHED` | Partner Event Listener | Publication Service | Shared Room Publication | Lưu `pms_listing_id`; chỉ áp dụng phản hồi của request mới nhất |
+| SM-16 | T3 listing, provider hoặc branch đổi, hoặc gói nối tiếp được trả → `PENDING_PUBLISH` | Listing Event Listener, hoặc Subscription Service khi gói nối tiếp được trả | Publication Service | Listing Source Replica, Shared Room Publication, PMS Subscription | Event: chỉ khi mới hơn bản đã xử lý. Gói nối tiếp: gửi lại với `listingVersion` cao hơn (D18-3) |
+| SM-16 | T3b đổi dữ liệu khi đang `PENDING_PUBLISH` | Như T3 | Publication Service | Listing Source Replica, Shared Room Publication, PMS Subscription | Gửi bản mới với `listingVersion` cao hơn; bỏ phản hồi của bản cũ |
+| SM-16 | T4 → `PENDING_WITHDRAW` | Subscription Service (gói hết hạn, không có gói nối tiếp) hoặc Listing Event Listener (archive, bỏ chia sẻ, branch archive, provider khóa hay xóa) | Publication Service | Shared Room Publication | Ghi outbox để gửi `pms.listing.withdraw.request` |
 | SM-16 | T5 PMS xác nhận gỡ → `WITHDRAWN` | Partner Event Listener | Publication Service | Shared Room Publication | |
 | SM-16 | T6 từ chối hoặc hết lần thử → `FAILED` | Partner Event Listener hoặc PMS Scheduler | Publication Service | Shared Room Publication | Job thử lại đưa về `PENDING_*` |
 | SM-17 | T1 create hợp lệ → `RECEIVED` | Partner Request Listener | Partner Booking Relay Service | Forwarded Booking, PMS Subscription, Shared Room Publication | Kiểm gói và phòng đã publish; gửi `pp.pms.booking-create.request` |
@@ -159,12 +181,12 @@ Cột "Trạng thái" cho biết căn cứ của trách nhiệm: ✅ là đã ch
 | SM-17 | T3 lễ tân duyệt → `CONFIRMED` | Booking Reply Listener (`pp.booking.status-changed`) | Partner Booking Relay Service | Forwarded Booking | Event đến trước liên kết thì park (PQ-52); outbox `pms.reservation.outcome` |
 | SM-17 | T4 hủy → `CANCELLED` | Booking Reply Listener | Partner Booking Relay Service | Forwarded Booking | Như T3 |
 | SM-17 | T5 quote | Partner Request Listener, rồi Booking Reply Listener | Partner Booking Relay Service | Shared Room Publication, PMS Subscription | Giữ trạng thái; gửi `pp.pms.quote.request` |
-| SM-17 | T6 cancel từ PMS | Partner Request Listener, rồi Booking Reply Listener | Partner Booking Relay Service | Forwarded Booking | Gửi `pp.pms.booking-cancel.request`; booking đã nhận vẫn hủy được sau khi gói hết hạn (PM11) |
+| SM-17 | T6, T6c cancel từ PMS | Partner Request Listener, rồi Booking Reply Listener | Partner Booking Relay Service | Forwarded Booking | Gửi `pp.pms.booking-cancel.request`; booking đã nhận vẫn hủy được sau khi gói hết hạn (PM11); booking đã hủy thì Booking trả kết quả đã lưu (T6c) |
 | SM-17 | T7 hết thời gian hoặc phản hồi muộn | PMS Scheduler, Booking Reply Listener | Partner Booking Relay Service | Forwarded Booking | Gửi lại cùng khóa; đối soát theo PQ-55 |
-| SM-17 | T6b cancel khi create đang chạy → giữ `RECEIVED` (đề xuất D18, chưa vào state machine) | Partner Request Listener | Partner Booking Relay Service | Forwarded Booking | Trả `BOOKING_IN_PROGRESS`, `retryable` true (D18-1) |
-| SM-17 | T8 cancel khi chưa có dòng → `CANCELLED` (đề xuất D18, chưa vào state machine) | Partner Request Listener | Partner Booking Relay Service | Forwarded Booking | Ghi khóa đã hủy, trả `BOOKING_NOT_FOUND`; create đến muộn không tạo gì (PQ-55) |
+| SM-17 | T6b cancel khi create đang chạy → giữ `RECEIVED` (D18-1) | Partner Request Listener | Partner Booking Relay Service | Forwarded Booking | Trả `BOOKING_IN_PROGRESS`, `retryable` true (D18-1) |
+| SM-17 | T8 cancel khi chưa có dòng, T1c create quá hạn → `CANCELLED` (PQ-55, D18-14) | Partner Request Listener | Partner Booking Relay Service | Forwarded Booking | Ghi khóa đã đóng, trả `BOOKING_NOT_FOUND`; create đến muộn không tạo gì (PQ-55, D18-14). Cancel cho khóa đã đóng hoặc create đã bị từ chối cũng trả `BOOKING_NOT_FOUND` (T8b) |
 
-Các dòng về gia hạn (job hết hạn gói, domain model PMS Subscription, SM-14 T2, T4, T5, SM-16 T3, T4) sửa ngày 2026-11-30 theo D18-3 (Tran Dinh Hai sửa, chờ Tran Nhat Minh review). Element, mũi tên và spec của sơ đồ không đổi.
+Các dòng về gia hạn (job hết hạn gói, domain model PMS Subscription, SM-14 T2, T4, T5, SM-16 T3, T4) sửa ngày 2026-11-30 theo D18-3 (Tran Dinh Hai sửa, chờ Tran Nhat Minh review). Cùng ngày sửa thêm theo D18-7: các dòng SM-16 T1 → T4, T3b, SM-17 T6b, T8, bảng topic §4 và ghi chú bản sao (cùng người sửa, cùng chờ review). Sơ đồ và spec thêm domain model Listing Source Replica, hai mũi tên `publication_source`, `repo_map_source` cùng ngày (D11-10).
 
 ## 4. Topic, group và thời gian chờ
 
@@ -173,6 +195,7 @@ Bảng này ghi các họ topic tương ứng với các quan hệ qua Kafka. T�
 | Topic | Kiểu | Hướng | Component phía PP | Group phía PP | Thời gian chờ và gửi lại |
 |---|---|---|---|---|---|
 | `pp.catalogue.listing-changed` | Event, compact theo phòng | Catalogue → PMS Integration | Listing Event Listener | `pp-pms-main` | - |
+| `pp.account.provider-changed`, `pp.catalogue.branch-changed` | Event, compact theo provider, branch | Account, Catalogue → PMS Integration | Listing Event Listener | `pp-pms-main` | - |
 | `pp.pms.quote.request` / `.response` | Request/response | PMS Integration → Booking → PMS Integration | Partner Booking Relay Service gửi; Booking Reply Listener nhận | `pp-pms-responses` (Booking nghe ở `pp-booking-requests`) | Tối đa 2 s mỗi lần, trong deadline còn lại (D06 §4.1) |
 | `pp.pms.booking-create.request` / `.response` | Request/response | Như trên | Như trên | Như trên | Như trên; khóa `pmsBookingId` |
 | `pp.pms.booking-cancel.request` / `.response` | Request/response | Như trên | Như trên | Như trên | Như trên |
@@ -251,7 +274,7 @@ Mã element ngoài ranh giới thống nhất với D08. Mỗi element và quan 
    "parent": "pms_integration_service",
    "name": "Listing Event Listener",
    "tech": "Spring Kafka",
-   "desc": "Consumes listing changes for shared rooms",
+   "desc": "Consumes room, branch and provider changes",
    "covers": [
     "BE-U02",
     "BE-U09"
@@ -345,7 +368,7 @@ Mã element ngoài ranh giới thống nhất với D08. Mỗi element và quan 
    "parent": "pms_integration_service",
    "name": "PMS Subscription",
    "tech": "Domain Model",
-   "desc": "SM-14 plan and SM-15 PayPal payment",
+   "desc": "PMS plan and its PayPal payment",
    "covers": [
     "PP-PMS-S01"
    ]
@@ -357,10 +380,23 @@ Mã element ngoài ranh giới thống nhất với D08. Mỗi element và quan 
    "parent": "pms_integration_service",
    "name": "Shared Room Publication",
    "tech": "Domain Model",
-   "desc": "SM-16 shared room and listing version",
+   "desc": "Shared room status and listing version",
    "covers": [
     "PP-PMS-S02",
     "BE-U09"
+   ]
+  },
+  {
+   "id": "listing_source_model",
+   "kind": "component",
+   "layer": "domain",
+   "parent": "pms_integration_service",
+   "name": "Listing Source Replica",
+   "tech": "Domain Model",
+   "desc": "Copies of providers, branches and rooms",
+   "covers": [
+    "PP-PMS-S02",
+    "BE-U03"
    ]
   },
   {
@@ -382,7 +418,7 @@ Mã element ngoài ranh giới thống nhất với D08. Mỗi element và quan 
    "parent": "pms_integration_service",
    "name": "Forwarded Booking",
    "tech": "Domain Model",
-   "desc": "SM-17 PMS booking linked to Booking",
+   "desc": "PMS booking linked to a portal booking",
    "covers": [
     "BE-U09",
     "PP-PMS-S02"
@@ -462,7 +498,7 @@ Mã element ngoài ranh giới thống nhất với D08. Mỗi element và quan 
    "kind": "container",
    "name": "pms_integration",
    "tech": "PostgreSQL",
-   "desc": "Plans, publications, forwarded bookings, ratings",
+   "desc": "Plans, publications, source copies, forwarded bookings, ratings",
    "covers": [
     "BE-U03",
     "PP-PMS-S01"
@@ -665,6 +701,18 @@ Mã element ngoài ranh giới thống nhất với D08. Mỗi element và quan 
    ]
   },
   {
+   "id": "publication_source",
+   "from": "publication_service",
+   "to": "listing_source_model",
+   "label": "Uses",
+   "tech": "in-process",
+   "async": false,
+   "covers": [
+    "PP-PMS-S02",
+    "BE-U03"
+   ]
+  },
+  {
    "id": "publication_plan_check",
    "from": "publication_service",
    "to": "subscription_model",
@@ -777,6 +825,17 @@ Mã element ngoài ranh giới thống nhất với D08. Mỗi element và quan 
    ]
   },
   {
+   "id": "repo_map_source",
+   "from": "pms_repository",
+   "to": "listing_source_model",
+   "label": "Maps",
+   "tech": "in-process",
+   "async": false,
+   "covers": [
+    "BE-U03"
+   ]
+  },
+  {
    "id": "repo_map_forwarded",
    "from": "pms_repository",
    "to": "forwarded_booking_model",
@@ -861,7 +920,7 @@ Mã element ngoài ranh giới thống nhất với D08. Mỗi element và quan 
    "id": "kafka_listing",
    "from": "kafka_broker",
    "to": "listing_event_listener",
-   "label": "Delivers pp.catalogue.listing-changed",
+   "label": "Delivers listing, provider and branch changes",
    "tech": "Kafka",
    "async": true,
    "covers": [
@@ -979,9 +1038,9 @@ Container PMS Integration Service chạy **1 instance** cố định (D03, D08).
 | Kiểm | Kết quả |
 |---|---|
 | Đúng level | Component diagram của một container; container khác chỉ là box trừu tượng, không mở bên trong (ARCH-D04) |
-| L1 | Mọi điểm vào (trừ Security Filter) gọi ít nhất một Service; Security Filter chỉ chuyển cho PMS Subscription Controller; mọi Service dùng Domain Model và gọi Repository; Repository ánh xạ bốn Domain Model và đọc ghi `pms_integration`; không điểm vào nào gọi thẳng Repository hay Domain Model; Domain Model không gọi ra ngoài |
+| L1 | Mọi điểm vào (trừ Security Filter) gọi ít nhất một Service; Security Filter chỉ chuyển cho PMS Subscription Controller; mọi Service dùng Domain Model và gọi Repository; Repository ánh xạ năm Domain Model và đọc ghi `pms_integration`; không điểm vào nào gọi thẳng Repository hay Domain Model; Domain Model không gọi ra ngoài |
 | Lệch L1 chấp nhận | Outbox Relay là poller chủ động, đọc outbox thẳng qua Repository rồi phát lên Kafka, theo mẫu relay của D05 và D10. PayPal Client chỉ được Subscription Service gọi |
-| Mũi tên bắt buộc | `subscription_publication`, `publication_plan_check`, `relay_plan_check`, `relay_publication_check` có mặt; mỗi chuyển trạng thái SM-14 → SM-17 có component chịu trách nhiệm (§3) |
+| Mũi tên bắt buộc | `subscription_publication`, `publication_plan_check`, `relay_plan_check`, `relay_publication_check`, `publication_source`, `repo_map_source` có mặt; mỗi chuyển trạng thái SM-14 → SM-17 có component chịu trách nhiệm (§3) |
 | L2 | PMS Integration Service → Discovery Service "Registers / sends heartbeat [HTTPS]". Gateway → Discovery "Resolves service instances" là quan hệ giữa hai container, đã có ở D08 |
 | Multi-instance | `Discovery Service x 2` hai box chồng lệch; boundary và component không vẽ chồng (MI-8) |
 | ARCH-D02 | Component nói chuyện với nhau, với đối tác Shared PMS (Kafka) và với hệ thống ngoài PayPal Sandbox |

@@ -32,7 +32,7 @@ created: 2026-11-25
 | D15 | C4 note §5.2; nginx, file cấu hình URL, CSP |
 | D17 | Walkthrough §12; Rationale §4, §5 |
 | S1-21 (#25) | Sơ đồ v1 + rationale này là đầu ra; còn thiếu review và PR |
-| S2-10 (#39) | Đối chiếu tên với D08, D12, D13 |
+| S2-10 (#39) | Đối chiếu tên với D08, D12, D13. ✅ 2026-11-30: D09 v2, chờ review |
 
 ## 3. Kiểm thiết kế
 

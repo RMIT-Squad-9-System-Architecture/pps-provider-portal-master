@@ -165,7 +165,7 @@ flowchart TB
 | Hạng mục | Nội dung |
 |---|---|
 | Vị trí | shard: vn \| th |
-| Mục đích | Document của listing phòng: mọi trường cần để lọc (loại phòng, tiện nghi, số khách, giá) và trả kết quả (ảnh, giảm giá Premium). |
+| Mục đích | Document của listing phòng: mọi trường cần để lọc (loại phòng, tiện nghi, số khách, giá) và trả kết quả (ảnh, giảm giá Premium). Search chỉ trả phòng có ít nhất 1 ảnh; phòng chưa có ảnh không hiện cho khách (R16). |
 | Requirement | PP-SEARCH-S01, S03, M01 🎁, M02 |
 | State machine | - |
 

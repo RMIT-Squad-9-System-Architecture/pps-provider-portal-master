@@ -62,7 +62,7 @@ Theo C4 chuẩn, SPA là **một** container: mọi module chạy chung một ti
 | Security | Chặn trang, mở phiên, refresh, logout | Chứa nghiệp vụ |
 | 7 gói Business Components | Headless, Reusable, Utility, State (qua hook), HttpUtil (qua service), Assets | Import gói khác |
 | Headless Components | Không gọi gì ngoài hàm và template **được truyền vào** | Import service, State, gói nghiệp vụ, Reusable |
-| Reusable Components | Headless (hành vi của nút, ô nhập) | Biết nghiệp vụ, gọi service |
+| Reusable Components | Headless (hành vi của nút, ô nhập, hộp thoại; truyền qua props, [[technical-documents/c4/07-component-headless\|C4 07]]) | Biết nghiệp vụ, gọi service |
 | State Management | Không gọi gì | Gọi backend, lưu xuống đĩa |
 | HttpUtil | URL Config, API Gateway | Import Security hay State; nhận hàm lấy token qua tham số |
 | Utility | Không gọi gì | Giữ state |

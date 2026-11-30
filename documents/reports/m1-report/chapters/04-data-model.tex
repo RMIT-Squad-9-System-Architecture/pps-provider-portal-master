@@ -4,7 +4,9 @@
 %   D04 02-data-model-walkthrough, 04-sharding-strategy-explained,
 %       erd-per-service/*-field-guide, 01-provider-portal-erd-all-services-v02
 %   D05 01-data-storage-strategy-walkthrough
-%   D16 (squad data model)  -> EMPTY on 2026-11-29: BLOCKED
+%   D16 (squad data model)  -> walkthrough still EMPTY on 2026-11-30: BLOCKED
+%       (CP merged the squad ERD in cps-customer-portal-master PR #126;
+%        awaiting Bach review and CP conflict fix)
 %   Forum D01 (notation, merged squad model), Forum D05 (quantity),
 %   Forum D06 (identical squad model, integration deadline)
 % =============================================================================
@@ -12,22 +14,22 @@
 \label{sec:datamodel}
 \subsection{Notation and Conventions}
 % SRC: D04 02-data-model-walkthrough; erd-per-service/01-legend-and-common-tables-field-guide; Forum D01
-\tofill{Single ERD notation agreed with the Customer Portal team; how cross-service references are drawn (reference-by-ID vs FK) -- used consistently \cite{forum}.}
+\tofill{READY: Single ERD notation agreed with the Customer Portal team; how cross-service references are drawn (reference-by-ID vs FK) -- used consistently \cite{forum}.}
 
 \subsection{Provider Portal Data Model (per Service Boundary)}
 % FIG F02: d04-service-data-model/01-provider-portal-erd-all-services-v02.excalidraw.md
 \reportfigure{erd-pp-all-services.png}{\textwidth}{Provider Portal ERD grouped by microservice (database per service).}{fig:erd-pp}
 % SRC: D04 02-data-model-walkthrough; erd-per-service/*-field-guide
-\noindent\textbf{Explanatory note.} \tofill{Entities, relationships, how each mandatory feature is supported (M1-D01, M1-P01).}
+\noindent\textbf{Explanatory note.} \tofill{READY (ERD v0.2.1 merged in PR \#102): Entities, relationships, how each mandatory feature is supported (M1-D01, M1-P01).}
 
 \subsection{Storage and Sharding Strategy}
 \label{sec:storage}
 % SRC: D05 01-data-storage-strategy-walkthrough; D04 04-sharding-strategy-explained; CL-02 (Elasticsearch)
-\tofill{Database engine per service, country shards, full-text search, Redis cache; only decisions marked closed in D05 / PQ log.}
+\tofill{READY: Database engine per service, country shards, full-text search, Redis cache; only decisions marked closed in D05 / PQ log.} \pending{G1--G11 (PQ-48) and the Machine 6 CPU budget and ES fallback thresholds (PQ-62) still await team review: write as proposed.}
 
 \subsection{Squad Data Model (Merged CP + PP)}
 % SRC: D16 -- no walkthrough yet; Forum D01 Q4, Forum D06
-\blocked{D16 squad data model walkthrough is empty. Write only after D16 records the merged CP + PP model agreed with CP. The image must be identical to the one in the CP report (Forum D06). If too large, place the image in the submission folder and add a hyperlink here \cite{forum}.}
+\blocked{D16 squad data model walkthrough is empty. CP has merged the squad ERD (CP repo PR \#126), awaiting Bach's review and CP's conflict fix; PP's E6 decision (PQ-66) not yet answered on that PR. Write only after D16 records the merged CP + PP model agreed with CP. The image must be identical to the one in the CP report (Forum D06). If too large, place the image in the submission folder and add a hyperlink here \cite{forum}.}
 % FIG F03: D16 merged squad ERD (not produced yet)
 \reportfigure{erd-squad-merged.png}{\textwidth}{Squad data model (Customer Portal + Provider Portal).}{fig:erd-squad}
 \noindent\textbf{Explanatory note.} \blocked{shared identifiers and ownership, from D16.}

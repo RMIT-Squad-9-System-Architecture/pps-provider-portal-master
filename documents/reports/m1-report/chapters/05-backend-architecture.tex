@@ -22,29 +22,147 @@
 \caption{C4 Container diagram of the Provider Portal.}
 \label{fig:container}
 \end{figure}
-% SRC: D08 01-backend-container-walkthrough
-\noindent\textbf{Explanatory note.} \tofill{Trace representative feature flows across layers, services and stores (M1-P02).}
+% SRC: technical-documents/c4/02-container-provider-portal §1 (notation), §2 (trace table); D08 01-backend-container-walkthrough
+%      synced 2026-11-30 from commit b9ef5bd
+\pending{View breakdown: the full container diagram is dense. It will be split into views for readability (as done for the component diagrams), and the full diagram will move to the Appendix. Update this figure and note after that.}
+
+\noindent\textbf{Explanatory note.} Solid lines are synchronous calls; dashed lines are Kafka producer or consumer links. Overlapping boxes mark several instances of the same container. Rate limiting, token checks and circuit breakers are policies inside the API Gateway, so they are written in its box rather than drawn as separate containers. Table~\ref{tab:container-trace} traces the main feature flows across the diagram (M1-P02).
+
+\begin{table}[H]
+\centering
+\caption{Feature flows traced across the backend containers.}
+\label{tab:container-trace}
+\small
+\begin{tabularx}{\textwidth}{@{}L{2.4cm}X L{3.0cm}@{}}
+\toprule
+\textbf{Flow} & \textbf{Path on the diagram} & \textbf{Requirements} \\
+\midrule
+Account and sign-in & Provider $\rightarrow$ Web App $\rightarrow$ Gateway $\rightarrow$ Account. Account uses its own PostgreSQL, two Redis stores (account routing, token revocation), email for activation, Google sign-in and the logo bucket, and publishes provider changes over Kafka. It is the only service that issues tokens & PP-REG-S01, S03, U01, U03; PP-LOGIN-M03, M04, U04; PP-PROFILE-M01 \\
+Rooms and search & Web App $\rightarrow$ Gateway $\rightarrow$ Catalogue $\rightarrow$ its database and the image bucket. Catalogue publishes branch and room changes to Search, Booking and PMS Integration. The CP gets cities from Catalogue through the Gateway and sends searches to Search over Kafka; Search uses PostgreSQL, Redis and Elasticsearch (bonus) & PP-ROOM-S02, S05, U02; PP-SEARCH-U01, U02, M01 \\
+Booking and escrow & The CP sends quote, create, cancel and eligibility requests to Booking over Kafka and checks booking status over REST; the provider approves through the Gateway. Booking holds the room in the right shard, reports outcomes over Kafka, publishes availability to Search and Catalogue, and calls PayPal to release or refund escrow (bonus) & PP-BOOK-S01, S02, U01; PP-ROOM-S04; PP-MONEY-S01, U01 \\
+Ratings and events & Web App $\rightarrow$ Gateway $\rightarrow$ Rating; Rating exchanges requests with the CP over Kafka and pushes summaries to Search. Event Notification (bonus) reads favourites from the CP, asks Search for the top providers and sends notifications back to the CP & PP-RATING-U01, U02; PP-EVENT-U01, U02 \\
+PMS sharing & Web App $\rightarrow$ Gateway $\rightarrow$ PMS Integration for the subscription, paid through PayPal. PMS Integration publishes and withdraws rooms on the Shared PMS over Kafka and forwards PMS bookings to Booking; outcomes return the same way & BE-U09; PP-PMS-S01, S02; INT-U01, U02 \\
+API Gateway & Every REST call, from the Web App or from the CP, enters through one API Gateway (Spring Cloud Gateway); no service is exposed directly. It routes only to Account, Catalogue, Booking, Rating and PMS Integration (Search and Event Notification are reached through Kafka only), limits request rates by IP, partner key and provider (\texttt{429} with \texttt{Retry-After}) and checks the CP's partner key. It is stateless and runs as one instance that Docker restarts & BE-U04, BE-U05; INT-M03 \\
+Tokens & The Gateway checks the encrypted token and reads revocations from the Token Revocation Store. If that store does not answer, the request is rejected (\texttt{503}). Each service checks the token again & PP-LOGIN-M01, M03, M04 \\
+Service discovery & All seven services register with the Discovery Service (Eureka) and send heartbeats, each with its own credential, so an unknown service cannot register. The Gateway asks Discovery for the live instances of a service before routing. Discovery runs as two peers that copy the registry to each other, so losing one does not stop routing & BE-U05, BE-U06 \\
+Routing and failover & The Gateway keeps a circuit breaker per Account and Booking instance, skips instances whose breaker is open and returns \texttt{503} at once when none is left; Kafka requests to Booking move to the other instance in the same consumer group & BE-U07, BE-U08; PP-LOGIN-U06; PP-BOOK-U01 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Each service reads and writes only its own PostgreSQL and shares state through Kafka; the search index can be rebuilt from PostgreSQL (BE-U01--U03). \pending{Internal Kafka protocol and access control (D05, D06 proposals) still await team review: written as proposed.}
 
 \subsection{Edge, Security and Resilience}
 \label{sec:edge}
-% SRC: D07 01-edge-security-resilience-walkthrough; technical-documents/sdd/01-edge-security-resilience
-\tofill{API Gateway, Service Discovery with credentials, rate limit, circuit breaker, JWE and Redis revocation, failover (decisions E1--E13).}
+% SRC: D07 01-edge-security-resilience-walkthrough §2-§10 (E1-E13; team approved 2026-11-28, E4 still proposed;
+%      Kafka quota split agreed with CP 2026-11-28); synced 2026-11-30 from commit 326b79d
+The PP has two entry points: REST calls pass through the API Gateway, Kafka messages from the CP and the PMS go straight to the broker, so each has its own protection. Table~\ref{tab:edge} lists the decisions; \hyperref[sec:appendix-edge]{Appendix~C} shows both entry points in one view, and sequences S2 and S3 (Section~\ref{sec:flows}) walk through sign-in, logout and failover. Thresholds and timeouts are defaults, to be measured in Milestone~2.
+
+\begin{table}[H]
+\centering
+\caption{Edge, security and resilience decisions.}
+\label{tab:edge}
+\small
+\begin{tabularx}{\textwidth}{@{}L{2.5cm}X X@{}}
+\toprule
+\textbf{Concern} & \textbf{Decision} & \textbf{Why / trade-off} \\
+\midrule
+\multicolumn{3}{@{}l}{\textit{Gateway and discovery}} \\
+Request path & Check route, rate limit, identity, revocation, per-provider limit, healthy instance, in that order; forward only if all pass & Cheap checks first; bad requests stop at the edge (BE-U05) \\
+Authorization & Three layers: Gateway (token valid, not revoked), service filter (issued by Account, right role), business layer (provider owns the record) & Identity is read from the token, never from a plain header that can be forged inside the network \\
+Discovery & Two Eureka peers; one credential per service, valid only for its own name & A compromised service cannot register as Account and collect passwords (BE-U06) \\
+Self-preservation & Switched off & With ten instances, one machine down removes half; Eureka would keep the dead ones listed \\
+Readiness & Reports the process only, not its databases & One failed country shard must not mark both Booking instances unhealthy \\
+No instance left & \texttt{503} at once; if both Eureka peers fail, use the last known list & Fast, controlled failure (BE-U07) \\
+\midrule
+\multicolumn{3}{@{}l}{\textit{Rate limiting (Table~\ref{tab:ratelimit})}} \\
+REST counters & In the Gateway's memory & No extra Redis on every request; counters reset when the Gateway restarts \\
+Kafka & Byte quota at the broker, 5~MiB/s in total for PP, agreed with the CP & Kafka cannot return \texttt{429} \\
+Sign-in & IP limit set above the account lock (five failures in 60~s) & IP limit stops one machine trying many accounts; the lock stops many machines trying one (PP-LOGIN-M02) \\
+\midrule
+\multicolumn{3}{@{}l}{\textit{Tokens and sessions}} \\
+Access token & JWE, 15~minutes, kept in browser memory; inside it, a JWT signed by Account & Services need the key to decrypt; the signature keeps token creation with Account only (PP-LOGIN-M01) \\
+Refresh token & Random string, 7~days, \texttt{HttpOnly} cookie, only its hash stored; rotated on each use & Scripts cannot read it; reuse of an old one after 10~s revokes the session as theft (PP-LOGIN-U02) \\
+Logout & Revokes the whole session in the Token Revocation Store, for local and Google sign-in & A session may hold several unexpired access tokens after refreshes (PP-LOGIN-M03, M04) \\
+Store unavailable & Fail closed: \texttt{503} & A revoked token never passes; cost: every signed-in API depends on Machine~6 \\
+Account lock & Does not end open sessions & Otherwise anyone who knows a provider's email could log them out \\
+\midrule
+\multicolumn{3}{@{}l}{\textit{Circuit breakers and failover}} \\
+Breaker & One per Account and Booking instance; only connection errors, timeouts and \texttt{5xx} count & A breaker per route would let one hung instance block the healthy one (BE-U08, PP-LOGIN-U06) \\
+Resend & At most once, to another instance, only if the first never received the request & A timed-out write may already have counted a failed sign-in or approved a booking \\
+Booking failover & Receptionist: Gateway moves the call to the second instance. CP: Kafka gives the dead instance's partitions to the other one in about 10~s; the repeated \texttt{orderId} stops duplicates & Both entry points fail over and neither client changes (PP-BOOK-U01); a timed-out approval is re-read, not resent \\
+\bottomrule
+\end{tabularx}
+\end{table}
+\pending{Proposed: if the Token Revocation Store loses its data, the Gateway waits for a ready marker that Account sets after rewriting recent revocations, so an empty store is not read as ``nothing revoked''.}
+
+\begin{table}[H]
+\centering
+\caption{Rate limits at each entry point (BE-U04).}
+\label{tab:ratelimit}
+\small
+\begin{tabularx}{\textwidth}{@{}L{3.4cm}L{3.0cm}X L{2.6cm}@{}}
+\toprule
+\textbf{Entry point} & \textbf{Scope} & \textbf{Threshold} & \textbf{Response} \\
+\midrule
+REST from the CP & Partner key, per API group & 50 and 10 requests/s (squad contract) & \texttt{429} + \texttt{Retry-After} \\
+REST, not signed in & IP, per \texttt{/auth} route & e.g.\ sign-in 20 requests per 60~s & \texttt{429} + \texttt{Retry-After} \\
+REST, signed in & Provider & 30 requests/s & \texttt{429} + \texttt{Retry-After} \\
+Kafka from the CP & CP's broker identity & Byte quota, 5~MiB/s in total for PP & Broker slows down, no rejection \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Behaviour when a component fails.}
+\label{tab:failure}
+\small
+\begin{tabularx}{\textwidth}{@{}L{4.0cm}X@{}}
+\toprule
+\textbf{Failure} & \textbf{What the user sees} \\
+\midrule
+One Account or Booking instance & Nothing; at most one slower request \\
+Both Account instances & Sign-in and refresh return \texttt{503}; signed-in users keep working until their token expires \\
+Catalogue, Rating or PMS Integration & Only that feature returns \texttt{503} \\
+One or both Eureka peers & Nothing, until instances change address or the Gateway restarts \\
+Token Revocation Store & Signed-in APIs return \texttt{503}; partner APIs and sign-in still work \\
+One country shard & That country gets \texttt{503}; the other is unaffected \\
+Kafka broker & REST works; CP and PMS flows pause and resume from the outbox \\
+API Gateway & All REST stops; CP--PP traffic over Kafka continues; Docker restarts it \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\noindent\textbf{Known limits.} Fail closed makes the Token Revocation Store, which shares Machine~6 with all databases, a dependency of every signed-in API; failing open would gain little, since the services cannot answer without Machine~6 anyway. Redundancy is at service level, as PP-BOOK-U01 asks: both Booking instances share databases without a standby.
 
 \subsection{C4 Component Diagrams}
-% FIG F05: technical-documents/c4/04-component-booking-service.excalidraw.md
-\reportfigure{c4-04-component-booking.png}{\textwidth}{C4 Component diagram -- Booking Service.}{fig:component-booking}
+% FIG F05-0: technical-documents/c4/04-booking-service-view-0-overview.excalidraw.md
+\reportfigure{c4-04-component-booking-view-0.png}{\textwidth}{C4 Component diagram -- Booking Service, overview.}{fig:component-booking}
+% FIG F05-1: technical-documents/c4/04-booking-service-view-1-lifecycle.excalidraw.md
+\reportfigure{c4-04-component-booking-view-1.png}{\textwidth}{C4 Component diagram -- Booking Service, booking lifecycle.}{fig:component-booking-1}
+% FIG F05-2: technical-documents/c4/04-booking-service-view-2-escrow.excalidraw.md
+\reportfigure{c4-04-component-booking-view-2.png}{\textwidth}{C4 Component diagram -- Booking Service, escrow and payment.}{fig:component-booking-2}
+% FIG F05-3: technical-documents/c4/04-booking-service-view-3-sync.excalidraw.md
+\reportfigure{c4-04-component-booking-view-3.png}{\textwidth}{C4 Component diagram -- Booking Service, replica sync and outbox.}{fig:component-booking-3}
 % SRC: D10 01-booking-service-walkthrough
-\noindent\textbf{Explanatory note.} \tofill{Controller $\rightarrow$ Service $\rightarrow$ Domain Model $\leftarrow$ Repository $\rightarrow$ database.}
+\noindent\textbf{Explanatory note.} \pending{Four CL-03 views approved by the user 2026-11-30, still awaiting team review; arrow labels more detailed than the full diagram.} \tofill{READY: Controller $\rightarrow$ Service $\rightarrow$ Domain Model $\leftarrow$ Repository $\rightarrow$ database.}
 
-% FIG F06: technical-documents/c4/05-component-pms-integration-service.excalidraw.md
-\reportfigure{c4-05-component-pms-integration.png}{\textwidth}{C4 Component diagram -- PMS Integration Service.}{fig:component-pms}
+% FIG F06-0: technical-documents/c4/05-pms-integration-view-0-overview.excalidraw.md
+\reportfigure{c4-05-component-pms-integration-view-0.png}{\textwidth}{C4 Component diagram -- PMS Integration Service, overview.}{fig:component-pms}
+% FIG F06-1: technical-documents/c4/05-pms-integration-view-1-plan.excalidraw.md
+\reportfigure{c4-05-component-pms-integration-view-1.png}{\textwidth}{C4 Component diagram -- PMS Integration Service, PMS plan.}{fig:component-pms-1}
+% FIG F06-2: technical-documents/c4/05-pms-integration-view-2-publication.excalidraw.md
+\reportfigure{c4-05-component-pms-integration-view-2.png}{\textwidth}{C4 Component diagram -- PMS Integration Service, room publication.}{fig:component-pms-2}
+% FIG F06-3: technical-documents/c4/05-pms-integration-view-3-relay.excalidraw.md
+\reportfigure{c4-05-component-pms-integration-view-3.png}{\textwidth}{C4 Component diagram -- PMS Integration Service, partner booking relay.}{fig:component-pms-3}
 % SRC: D11 01-pms-integration-walkthrough
-\noindent\textbf{Explanatory note.} \tofill{Controller $\rightarrow$ Service $\rightarrow$ Domain Model $\leftarrow$ Repository $\rightarrow$ database.}
+\noindent\textbf{Explanatory note.} \pending{Four CL-03 views awaiting team review; the protocol with the Shared PMS is a PP proposal until CP and Squad 10 confirm (PQ-42).} \tofill{READY: Controller $\rightarrow$ Service $\rightarrow$ Domain Model $\leftarrow$ Repository $\rightarrow$ database.}
 
 \subsection{Feature Flow Traces}
 \label{sec:flows}
 % SRC: D14 01-feature-flow-traces-walkthrough (S1..S6); technical-documents/c4/09-sequence-feature-flows
-\tofill{One sentence per flow: which requirement it proves and which containers it crosses.}
+\tofill{READY (D14 v1): One sentence per flow: which requirement it proves and which containers it crosses.} \pending{S5, S6 depend on the PMS protocol (PQ-42, Squad 10 not confirmed): write as proposed.}
 
 % FIG F07..F12: technical-documents/c4/09-1 .. 09-6 *.excalidraw.md
 \reportfigure{seq-09-1-booking-approval-escrow.png}{\textwidth}{Sequence S1 -- booking approval with escrow.}{fig:seq-1}

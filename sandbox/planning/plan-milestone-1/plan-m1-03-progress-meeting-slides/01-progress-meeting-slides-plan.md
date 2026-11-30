@@ -34,6 +34,7 @@ status: done
 9. Checklist nghiệm thu
 10. Câu hỏi chờ người dùng chốt
 11. Điều chỉnh sau review 2026-11-27
+12. Phản hồi của giảng viên 2026-11-27
 
 ## 1. Mục tiêu và nguồn yêu cầu
 
@@ -251,6 +252,16 @@ Người dùng review bản đầu; triết lý mục 2 và 4 giữ nguyên, ch�
 | 10 | Thêm D11, lấy D10 và D11 bản mới từ nhánh `feature/minh/d11-d14` (2026-11-27) | SVG `04` (D10, layout mới có khung tầng) và `05` (D11 PMS Integration v1, chờ review) lấy từ commit `cfa8f81`, chưa vào `main`; khi PR D11/D14 vào `main` thì so lại. Slide D11 đặt sau D10, deck thành 29 slide; script thêm thẻ 28, khối C khoảng 5:40 |
 | 11 | Thêm section về việc làm rõ đề với giảng viên (2026-11-27) | Section mới **02 Clarifying the brief** đặt sau section 01 (Workflow thành 03, Design thành 04, QnA thành 05; deck 34 slide). Bốn slide: quy trình 5 bước Spot → Check → Ask → Record → Apply và trạng thái ⏳ → ✅ → 🔁; thứ tự ưu tiên nguồn theo AGENTS §3d.2 và §3e; số liệu (2 clarification, 4 thread forum: 2 đã trả lời, 2 chờ) và ví dụ CL-02 trích nguyên văn câu trả lời; nhánh khi chưa có trả lời (Forum D03, D04). Script thêm thẻ 11 → 15 (khoảng 1:45), đánh số lại các thẻ sau. Agenda 5 mục, `export_native.py` có bản shape tương ứng. Số liệu phải đếm lại sáng ngày họp |
 | 12 | Ví dụ CL-02 dùng ảnh chụp Teams (2026-11-27) | Slide 14 thay hai thẻ Q, A bằng ảnh `assets/photos/asking-for-clarification.png` (người dùng cung cấp), giữ thẻ tác động; script và `export_native.py` cập nhật theo |
+
+## 12. Phản hồi của giảng viên 2026-11-27
+
+Nguồn: [[pps-provider-portal-master/meeting-minutes/sprint-1-22-11-2026/03-2026-11-27-lecturer-progress-meeting|Lecturer Progress Meeting 2026-11-27]].
+
+| # | Nhận xét của thầy | Việc tiếp theo |
+|---|---|---|
+| 1 | Bố trí, quản lý công việc của team oke | Giữ cách làm hiện tại (board, stand-up, PR review) |
+| 2 | Cần xem lại các trình bày | Làm lại slide và script theo nội dung thầy yêu cầu ([CẦN ĐIỀN: 21 dòng yêu cầu, xem §4 biên bản]) |
+| 3 | Nguyên nhân: không biết nội dung trước nên chuẩn bị chưa đúng, dù đã có chuẩn bị | Lần sau hỏi trước thầy cần trình bày gì, đối chiếu với thông báo và rubric trước khi làm slide |
 
 ## 🔗 Liên kết kiến thức
 - [[sandbox/handoffs/handoffs-milestone-1/ho-m1-08-progress-meeting-slides/00-index|HO-M1-08 Progress Meeting Slides Handoff]]

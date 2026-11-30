@@ -30,8 +30,18 @@ created: 2026-11-28
 | D18-2 | Rating đối tác theo `providerId` | Tran Dinh Hai 2026-11-28 |
 | D18-3 | Gia hạn trước trong 30 ngày cuối bằng gói nối tiếp | Tran Dinh Hai 2026-11-28 |
 | D18-4 | `PARTNER_COLLECTED` viết vào contract theo PQ-13, PQ-43 | Đã chốt từ trước |
-| D18-5 | Hủy khi chưa biết kết quả nhận `BOOKING_NOT_FOUND` → outcome `CANCELLED` cho CP (`bookingId` `null`); chờ CP xác nhận | Tran Dinh Hai 2026-11-29, theo câu hỏi của Bách |
+| D18-5 | Hủy khi chưa biết kết quả nhận `BOOKING_NOT_FOUND` → outcome `CANCELLED` cho CP (`bookingId` `null`); ✅ Team 18 xác nhận 2026-11-30 (`trandat1305`, `pms-master` PR #6) | Tran Dinh Hai 2026-11-29, theo câu hỏi của Bách |
 | D18-6 | Vòng đối soát ghi log mỗi lần hỏi lại; cảnh báo từ log khi một khóa chờ quá 30 phút | Tran Dinh Hai 2026-11-29, theo đề nghị của Bách |
+| D18-7 | PMS Integration giữ ba bản sao provider, branch, phòng đã bật chia sẻ (đóng PQ-64) | Tran Dinh Hai 2026-11-29 (Bach giao ERD, data model) |
+| D18-8 | Báo giá đối tác lưu chung `booking_quote` | Tran Dinh Hai 2026-11-29 |
+| D18-9 | Từ chối hủy khi đã qua `checkOut` (`BOOKING_ENDED`) | Tran Dinh Hai 2026-11-29 |
+| D18-10 | Giữ `BOOKING_NOT_FOUND` | Tran Dinh Hai 2026-11-29 |
+| D18-11 | Booking Relay xóa thông tin khách khi có kết quả cuối | Tran Dinh Hai 2026-11-29 |
+| D18-12 | Bản ghi thanh toán, `NOT_DUE` khi bị từ chối hoặc bị hủy | Tran Dinh Hai 2026-11-29 |
+| D18-13 | Mỗi lượt tạo booking kết thúc bằng đúng một `CREATE_RESOLVED` (đồng ý K88 của CP); cần trả lời trên `pms-master` PR #6 | Tran Dinh Hai 2026-11-30 |
+| D18-14 | Create quá `deadlineAt` mà chưa có dòng: lưu dòng khóa đã đóng rồi mới trả `BOOKING_NOT_FOUND`; SM-17, field guide 05 §3.4, D11 §4, §5 đã sửa, chờ Luong Chi Bach và Minh review | Tran Dinh Hai 2026-11-30 |
+| D18-15 | `pms.booking.outcome` giữ tin ít nhất 7 ngày; Booking Relay lưu outcome đã gửi (không giữ chữ tự do) và gửi lại cùng `outcomeId` khi bên đặt yêu cầu | Tran Dinh Hai 2026-11-30 |
+| D18-16 | Một đơn mua gói chờ trả tiền cho mỗi provider; bấm mua lại mở lại đơn đó. SM-14, field guide 05 §3.1, D11, D14 đã sửa, chờ Luong Chi Bach và Minh review | Tran Dinh Hai 2026-11-30 |
 
 ## 3. Còn chờ
 
@@ -39,8 +49,9 @@ created: 2026-11-28
 |---|---|---|
 | Xác nhận PM1 → PM13, PQ-55, bản nháp contract | Squad 10 | Cuộc họp hai squad (PMS plan 0.1 §10) |
 | Team nào của Squad 10 làm Listing Publication, Rating Sharing; mở mạng cho Máy 5; ai tạo topic trên mỗi broker | Squad 10, Squad 9 | PMS plan 0.1 §10 |
-| Duyệt 8 điểm đầu bản nháp contract (`squadCode`, `source`, tên lỗi, 30 ngày, …) | Bách, khi review PR D18 | Bách review lần 1 ngày 2026-11-29 (PR #100): đã sắp lại bảng, sửa tóm tắt, bỏ danh sách trùng (chỉ giữ ở §5), viết rõ T1, thêm D18-5, D18-6 |
-| Xác nhận outcome `CANCELLED` khi hủy nhận `BOOKING_NOT_FOUND` (D18-5) | CP (Team 18) | Thuộc phần Booking của PMS contract |
+| Duyệt 8 điểm đầu bản nháp contract (`squadCode`, `source`, tên lỗi, 30 ngày, …) | Bách, khi review PR D18 | Bách review lần 1 ngày 2026-11-29 (PR #100): đã sắp lại bảng, sửa tóm tắt, bỏ danh sách trùng (chỉ giữ ở §5), viết rõ T1, thêm D18-5, D18-6 · ✅ Đủ 8 điểm: Bách đồng ý, điểm 5 xác nhận 2026-11-30 (Tran Dinh Hai ghi lại) |
+| Xác nhận outcome `CANCELLED` khi hủy nhận `BOOKING_NOT_FOUND` (D18-5) | CP (Team 18) | ✅ Team 18 xác nhận 2026-11-30 (`trandat1305`, `pms-master` PR #6) |
+| Sửa phần Booking và PMS plan theo D18-14, D18-15; đặt thời hạn giữ `pms.booking.outcome` ít nhất 7 ngày trên broker của mình | CP (Team 18); Squad 10 trên broker của họ | Danh sách gửi Lam soạn 2026-11-30; ⏳ chờ Team 18, Squad 10 |
 | Tạo alert policy từ log cho khóa treo (D18-6) trên project C | Chủ tài khoản C, CP đồng ý | Máy 5 thuộc tài khoản C (CP K79, HO-M1-11 §4); chủ tài khoản C còn chờ PQ-105 |
 | Review Team 17 cho PMS plan 0.1 | ✅ Đã gửi Lam 2026-11-28 | |
 | Booking đã tạo trước khi gói PMS hết hạn có được đi tiếp không (PM11) | Giảng viên | Nên hỏi nếu có dịp. Phần phòng ngừng truy cập khi hết gói đã được xác nhận ([[assignment-requirements/forum-qna/discussion-03/03-interpretation\|Forum D03]]) |
@@ -48,7 +59,7 @@ created: 2026-11-28
 ## 4. Việc tiếp theo
 
 1. Bách review bản nháp trong PR D18. Sau đó đưa phần Provider Portals vào PMS contract để Team 18 và Squad 10 review. Mỗi squad giữ một bản (Forum D02).
-2. Kiểm commit `c15733d` của Lam trên `pms-master` PR #3 (PQ-55 trong PMS plan §5): nội dung khớp D18; plan ghi `NOT_FOUND`, PP đã chốt `BOOKING_NOT_FOUND` (2026-11-29), nhờ Lam sửa chữ này.
+2. Kiểm commit `c15733d` của Lam trên `pms-master` PR #3 (PQ-55 trong PMS plan §5): nội dung khớp D18; plan ghi `NOT_FOUND`, PP đã chốt `BOOKING_NOT_FOUND` (2026-11-29), nhờ Lam sửa chữ này. ✅ Lam đã sửa; `pms-master` PR #3 merge 2026-11-30 (`20ace2c`).
 3. Mang PQ-55 và D18-1 → D18-4 vào cuộc họp với Squad 10, nói rõ quy tắc áp cho cả hai chiều.
 4. Dựng mock Squad 10 cho phần PP (Listing Publication dự phòng) ở M2 nếu Squad 10 trễ.
 
@@ -67,7 +78,7 @@ D18 không sửa tài liệu của Minh, Bách. Các chỗ dưới đây đang l
 | D11 §6, đặc tả C4 05 dòng 87, Rationale 12 dòng 77 (Minh, PR #92) | ✅ Đã làm ở PR #92 (vào `main` 2026-11-29). Bỏ ghi chú "khóa rating đang lệch"; §6 bước 2 giữ bản mới nhất theo provider và squad đối tác. Sơ đồ C4 05 không cần đổi | D18-2 |
 | D11 §1, §4, §7, đặc tả C4 05 §3, D14 walkthrough WT-07, WT-10, Rationale 12 D11-7 (Minh) | ✅ Đã sửa 2026-11-30 trong PR #105 (Tran Dinh Hai sửa, chờ Tran Nhat Minh review); không đổi sơ đồ. PMS Scheduler chỉ gỡ phòng khi provider không có gói nối tiếp đã trả tiền; khi gói nối tiếp được thanh toán, Publication Service gửi lại listing với `subscriptionValidTo` mới | D18-3 |
 | D11 §5 "Commit muộn" (Minh, PR #92) | ✅ Đã làm ở PR #92 (vào `main` 2026-11-29). Đoạn "chờ CP và Squad 10 thống nhất ở D18" đổi thành trỏ tới kết quả PQ-55 | PQ-55 |
-| [[design-rationales/architecture-design-rationales/09-gcp-observability-rationale\|Rationale 09]] (Minh) | Thêm nguồn cảnh báo từ log thứ ba bên cạnh DLT và outbox: dòng log hỏi lại của Booking Relay có thời gian chờ quá 30 phút | D18-6 |
+| [[design-rationales/architecture-design-rationales/09-gcp-observability-rationale\|Rationale 09]] (Minh) | ✅ 2026-11-30 (chờ Minh review). Thêm nguồn cảnh báo từ log thứ ba bên cạnh DLT và outbox: dòng log hỏi lại của Booking Relay có thời gian chờ quá 30 phút | D18-6 |
 | Sổ PQ trong PR #92 (Minh) | ✅ Đã làm ở PR #92 (vào `main` 2026-11-29). PQ-65 (trước là PQ-63) chuyển sang Đã chốt theo D18-2 | D18-2 |
 
 ### 5.1. SM-17: đề nghị chi tiết
@@ -83,6 +94,8 @@ D18 không sửa tài liệu của Minh, Bách. Các chỗ dưới đây đang l
 | T8 | `[*]` | Cancel request từ PMS | Chưa có dòng nào cho `pms_booking_id` | `CANCELLED` (`booking_id` để `NULL`) | Ghi lại khóa đã hủy, trả `BOOKING_NOT_FOUND` | PQ-55 |
 
 T8 lưu một dòng không có dữ liệu booking. Luong Chi Bach chọn ngày 2026-11-29: 9 cột của `pms_forwarded_booking` cho `NULL`, kèm `CHECK` bắt buộc có giá trị khi `status` khác `CANCELLED` hoặc `booking_id` khác `NULL`. Tran Dinh Hai sửa ở PR #100: SM-17, field guide 05 §3.4, ERD 05 và hình tổng.
+
+Ngày 2026-11-30, D18-14 sửa T1c, T1d và thêm T8b: T1c cũng lưu một dòng như T8. Bảng trên là bản đề nghị ngày 2026-11-29; bản đang dùng ở SM-17.
 
 ## 6. Design nào dùng gì
 
@@ -100,9 +113,30 @@ Giảng viên đã trả lời PQ-01, PQ-03, khớp cách hiểu của nhóm ([[
 | Tài liệu (owner) | Đề nghị |
 |---|---|
 | D01 anomalies A04, A09; index, lecturer messages (Luong Chi Bach) | Đổi "chờ thầy", "chốt theo CP" thành ✅ giảng viên xác nhận (Forum D03) |
-| D11 walkthrough, dòng nhắc Forum D03 Q1 "giảng viên chưa trả lời" (Tran Nhat Minh) | Ghi giảng viên đã xác nhận; booking đã nhận vẫn theo cách hiểu PM11 |
+| D11 walkthrough, dòng nhắc Forum D03 Q1 "giảng viên chưa trả lời" (Tran Nhat Minh) | ✅ 2026-11-30 (chờ Minh review). Ghi giảng viên đã xác nhận; booking đã nhận vẫn theo cách hiểu PM11 |
 | Report M1, chương 02 Assumptions (Luong Chi Bach) | PQ-01, PQ-03 viết như requirement đã làm rõ; ghi escrow là bonus ở Milestone 1 |
 | `assignment-requirements/` (cả team) | Repo còn PP SRS v1.0 và Common Requirements v1.0; giảng viên đã đăng bản sửa đổi (PP SRS v1.2, Common v1.1), `pms-master` đã thay ở PR #4 |
+
+## 8. Đề nghị cho message nội bộ và design của Minh (D18-7, D18-8, 2026-11-29)
+
+Kiểm luồng ngày 2026-11-29 cho thấy message nội bộ trong catalog Kafka chở thiếu trường mà contract PMS cần (đặt phòng không chạy được trọn đường). D06 §6 của catalog đã ghi các trường đủ sẽ xác nhận ở D18. Đây là đề nghị, D18 chưa sửa tài liệu của Minh. Bảng truy từng trường: [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d18-pms-shared-design/05-pms-field-trace|Truy vết trường]]. Ngày 2026-11-30 Tran Dinh Hai sửa hộ các dòng có ✅; các dòng còn lại chưa làm. Sơ đồ C4 05, D14 S6 và nhãn D03 View 2 sửa cùng ngày.
+
+| Message / tài liệu | Cần thêm hoặc đổi |
+|---|---|
+| `pp.account.provider-changed` | ✅ 2026-11-30 (chờ Minh review). Thêm group `pp-pms-main` (PMS Integration). PMS Integration không lưu `payee`; cân nhắc BE-M05 vì event có chở trường này |
+| `pp.catalogue.branch-changed` | ✅ 2026-11-30 (chờ Minh review). Thêm group `pp-pms-main`; thêm `cityName` vào payload; ví dụ `cityCode` `VNSGN` sửa thành `VN-SGN` |
+| `pp.pms.quote.request` | ✅ 2026-11-30 (chờ Minh review). Bỏ `adults`, `children` khỏi bắt buộc: request báo giá của hai squad không có |
+| `pp.pms.quote.response` | ✅ 2026-11-30 (chờ Minh review). Thêm `checkIn`, `checkOut`, `nights`, `quantity`, `pricePerNight`, `subtotal`; Booking lưu báo giá `source = PMS_PARTNER` |
+| `pp.pms.booking-create.request` | ✅ 2026-11-30 (chờ Minh review). Thêm `checkIn`, `checkOut`, `quantity`, `adults`, `children`, `guest.fullName`, `guest.email`, `guest.phone`, `guest.countryCode` (thay `displayName`), `payment.amount`, `payment.capturedAt`. Khi sửa: `payment` mang `mode`, `status`, `amount`, `capturedAt`; **không** thêm `requestingSquadCode` vì Booking không có cột lưu, mã squad ở lại PMS Integration |
+| `pp.pms.booking-create.response` | ✅ 2026-11-30 (chờ Minh review). Thêm `roomId`, `checkIn`, `checkOut`, `quantity`, `adults`, `children`, `total`, `cancelledBy`, `cancellationReason`, `createdAt`, `updatedAt`; mã lỗi theo contract §5.2 |
+| `pp.pms.booking-cancel.request` / `.response` | ✅ 2026-11-30 (chờ Minh review). Request thêm `cancelledBy`, `reason`; response như create response, mã lỗi gồm `BOOKING_ENDED` |
+| `pp.booking.status-changed` | ✅ 2026-11-30 (chờ Minh review). Thêm `cancelledBy`, `reason` |
+| D06 §3, §8 và catalog | ✅ 2026-11-30 (chờ Minh review). Cập nhật bên nghe và ACL của `pp-pms` |
+| D03 §bảng event | ✅ 2026-11-30 (chờ Minh review). Thêm PMS Integration vào bên nghe provider và branch |
+| D05 | ✅ 2026-11-30 (chờ Minh review). Ba bảng mới ở PMS Integration DB; tính lại CPU Máy 6 §3.2 (AGENTS §6.4) |
+| D11 §1, §2, đặc tả và hình C4 05, Rationale 12, HO-M1-09 | ✅ Chữ và hình C4 05 sửa 2026-11-30, thêm Listing Source Replica (D11-10; chờ Minh review). Listener cho provider và branch, ba domain model bản sao, luồng gửi lại; bỏ PQ-64 còn mở |
+| D14 S6 | ✅ Walkthrough D14, hình S6 và note C4 09 sửa 2026-11-30 (chờ Minh review). Nguồn của dữ liệu đăng phòng |
+| D08 đặc tả | ✅ 2026-11-30 (chờ Minh review). PMS Integration nhận thêm provider và branch qua Kafka |
 
 ## 🔗 Liên kết kiến thức
 - [[sandbox/handoffs/handoffs-milestone-1/ho-m1-12-d18-pms-shared-design/00-index|HO-M1-12]]

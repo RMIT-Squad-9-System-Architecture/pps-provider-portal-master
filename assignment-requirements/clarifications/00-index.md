@@ -15,6 +15,7 @@ aliases: [Clarifications, Lecturer Clarifications, Làm rõ yêu cầu với gi�
 |---|---|---|---|---|
 | CL-01 | [[assignment-requirements/clarifications/01-2026-11-24-bonus-feature-announcement\|Bonus Feature Announcement]] | Thông báo của giảng viên: escrow, thông báo sự kiện favorite trong 2 tháng, FTS chuyển thành bonus (làm được cộng, không làm không trừ) | PP-MONEY-U01, PP-EVENT-U01, PP-EVENT-U02, PP-SEARCH-M01 (CP-MONEY-U04, CP-EVENT-U03, CP-SEARCH-M01) | 🔁 Đã áp dụng |
 | CL-02 | [[assignment-requirements/clarifications/02-2026-11-25-elasticsearch-fts\|Dùng Elasticsearch cho FTS]] | Giảng viên xác nhận được dùng Elasticsearch và cần giải thích lựa chọn | PP-SEARCH-M01 🎁 | 🔁 Đã áp dụng |
+| CL-03 | [[assignment-requirements/clarifications/03-2026-11-30-c4-diagram-views\|Chia view cho sơ đồ C4]] | Được chia sơ đồ phức tạp thành nhiều view cùng level, có tổng quan trước, chia theo khối logic, giữ nguyên tên và nhãn | Sơ đồ C4 của M1 | 🔁 Đã áp dụng |
 
 > [!note] Thông báo chủ động
 > Ngoài lượt hỏi - đáp, folder này cũng lưu **thông báo chủ động** của giảng viên làm đổi cách hiểu requirement (ví dụ CL-01). Khi đó mục "Câu hỏi" ghi "Không có - thông báo chủ động".

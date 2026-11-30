@@ -5,7 +5,18 @@
 \label{sec:appendix}
 \subsection*{Proof of lecturer clarifications}
 \label{sec:proof-email}
-\tofill{Screenshots of forum/email replies used as requirements, with one caption each.}
+\tofill{READY: Screenshots of forum/email replies used as requirements, with one caption each.}
 
 \subsection*{A. API Contract Summary}
-\tofill{Endpoints / topics with JSON request-response examples (TW-U04).}
+\pending{Contract changes K74, K75 still in contract PR \#3, awaiting PP review.} \tofill{READY: Endpoints / topics with JSON request-response examples (TW-U04).}
+
+\subsection*{B. Full Backend Container Diagram}
+\label{sec:appendix-container}
+\pending{Move the full C4 02 container diagram here once its view breakdown is in Section~\ref{sec:backend}.}
+
+\subsection*{C. Edge Security View (supporting)}
+\label{sec:appendix-edge}
+% FIG: sandbox/.../d07-edge-security-resilience/02-edge-security-view.excalidraw.md
+% Supporting working view of D07, NOT a second container diagram (ARCH-D01 allows exactly one).
+\reportfigure{appendix-edge-security-view.png}{\textwidth}{Edge security view: the two entry points (REST through the API Gateway, Kafka to the broker), Service Discovery and the Token Revocation Store. Supporting view only; the backend container diagram is Figure~\ref{fig:container}.}{fig:edge-view}
+\noindent\textbf{Explanatory note.} Referenced from Section~\ref{sec:edge}. It shows only the edge path; databases, the other Redis stores and external systems are in the container diagram.

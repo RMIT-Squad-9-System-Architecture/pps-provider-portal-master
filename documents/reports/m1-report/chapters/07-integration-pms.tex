@@ -4,13 +4,14 @@
 %   D06 01-messaging-integration-walkthrough
 %   technical-documents/external-systems/01-pp-kafka-message-catalog
 %   D11 01-pms-integration-walkthrough
-%   D18 PMS shared design -> EMPTY on 2026-11-29: BLOCKED
+%   D18 01-pms-shared-design-walkthrough, 02-pms-contract-provider-portals-draft
+%       (filled 2026-11-28..30; Squad 10 has not confirmed: PENDING)
 %   Forum D02 (PMS connected by all 4 teams, mock partner), Forum D05 (PMS mandatory at Ultimo)
 % =============================================================================
 \section{Integration and PMS}
 \label{sec:integration}
 % SRC: D06 01-messaging-integration-walkthrough
-\tofill{Kafka topics, request/response correlation, resend (INT-U01--INT-U03).}
+\tofill{READY: Kafka topics, request/response correlation, resend (INT-U01--INT-U03).} \pending{Internal protocol and recovery (PQ-52) await team review; attempt, deadline and ACL (PQ-53) await CP: write as proposed. Quota (K75) and the 503 code (K74) are agreed.}
 
 % SRC: D06 01-messaging-integration-walkthrough; technical-documents/external-systems/01-pp-kafka-message-catalog
 \begin{table}[H]
@@ -22,12 +23,12 @@
 \toprule
 \textbf{Topic / endpoint} & \textbf{Producer $\rightarrow$ Consumer} & \textbf{Purpose} \\
 \midrule
-\tofill{topic} & \tofill{A $\rightarrow$ B} & \tofill{purpose} \\
+\tofill{READY: from the Kafka catalog} & \tofill{A $\rightarrow$ B} & \tofill{purpose} \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
 \subsection{Property Management System (PMS)}
 \label{sec:pms}
-% SRC: D18 (empty) + D11 01-pms-integration-walkthrough; Forum D02, Forum D05
-\blocked{D18 PMS shared design is a placeholder. PMS is mandatory at Ultimo (Forum D05): PP publishes rooms to the PMS, PMS contract agreed with the partner squad, mock partner application plan \cite{forum}. Write after D18 is filled; open PQ-42, PQ-55, PQ-64.}
+% SRC: D18 01-pms-shared-design-walkthrough, 02-pms-contract-provider-portals-draft + D11 01-pms-integration-walkthrough; Forum D02, Forum D05
+\tofill{READY: PMS is mandatory at Ultimo (Forum D05): PP publishes rooms to the PMS, PMS contract with the partner squad, mock partner application plan \cite{forum}. Decisions D18-1 to D18-13 agreed with CP.} \pending{Squad 10 has not confirmed the PMS protocol (PQ-42) or PQ-55; D18-14, D18-15, D18-16 and R16 are in PR \#116 awaiting review: write these as proposed.}

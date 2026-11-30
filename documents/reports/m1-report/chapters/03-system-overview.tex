@@ -58,5 +58,34 @@ Third-party services & Google Identity & Single sign-on provider for sign-up and
 
 \subsection{Service Decomposition}
 \label{sec:decomposition}
-% SRC: D03 01-service-decomposition-walkthrough (service list, data ownership)
-\tofill{Bounded contexts and the list of microservices with the data each owns.}
+% SRC: D03 01-service-decomposition-walkthrough §2 (T1, T2, T4), §3 (service list, instances), §4 (data ownership)
+%      synced 2026-11-30 from commit 62c5d7b
+The PP backend is split into seven business microservices (Table~\ref{tab:services}). Each service owns its data in its own database and never reads another service's database (BE-U03); services that need the data keep a read-only copy refreshed by Kafka events, and services talk to each other only through Kafka (BE-U02). We drew the boundaries so that each business rule is checked inside one service and one transaction, each Kafka topic agreed with the CP has exactly one owner, and each external system is called by as few services as possible.
+
+\begin{table}[H]
+\centering
+\caption{Provider Portal microservices and infrastructure, their responsibilities and the data they own.}
+\label{tab:services}
+\small
+\begin{tabularx}{\textwidth}{@{}L{2.3cm}X L{4.4cm}c@{}}
+\toprule
+\textbf{Service} & \textbf{Responsibility} & \textbf{Data it owns} & \textbf{Inst.} \\
+\midrule
+Account & Registration, activation, sign-in (email, phone, Google), encrypted tokens and revocation on logout, public profile and logo, the provider's PayPal payee & Accounts, profiles, refresh tokens; sharded by country of residence & 2 \\
+Catalogue & Branches, room listings and quantities, room images, amenities, room archive, discount packages, list of cities & Branches, rooms, images, discounts; sharded by the branch's country & 1 \\
+Search & Answers CP searches for providers and rooms (filters, full-text search (bonus), pagination); gives Event Notification the top two providers of a city & No primary data: a read model built from copies of providers, rooms, availability and ratings & 2 \\
+Booking & Quote, booking, room hold, approval by the owning provider, cancellation, outcome to the CP, bookings forwarded by the PMS; escrow release and refund with PayPal (bonus) & Reservations, real room availability, escrow payments; sharded by the branch's country & 2 \\
+Rating & Requests rating statistics from the CP over Kafka, matches replies, resends, pushes summaries to Search & A cached copy of the CP's ratings (the CP owns them) & 1 \\
+Event Notification (bonus) & Schedules favourite-region events from the CP, asks Search for the top two providers, publishes one notification per favourite & Notification schedules & 1 \\
+PMS Integration & PMS subscription (200~USD per year via PayPal), publishing and withdrawing shared rooms, forwarding PMS bookings to Booking & Subscriptions, their payments, room publications & 1 \\
+\midrule
+\multicolumn{4}{@{}l}{\textit{Infrastructure (not business services)}} \\
+API Gateway & Single entry for all REST calls from the Web App and the CP; routes through Discovery, limits request rates, checks tokens and the CP's partner key, breaks circuits per instance & None; rate counters are kept in memory & 1 \\
+Discovery Service & Every service registers and sends heartbeats with its own credential; the Gateway looks up live instances here & Registry of live instances, copied between the two peers & 2 \\
+Kafka Broker & All service-to-service messages, and messages with the CP and the Shared PMS & Topics; one broker shared with the CP & 1 \\
+Cloudflare R2 & External object storage for room images and provider logos, served by public URL & Image files; each bucket belongs to Catalogue or Account & -- \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Account, Search and Booking run two instances because each has a failover or redundancy requirement (PP-LOGIN-U06, PP-BOOK-U01, and at least two responders per Kafka request topic in the squad contract). Chapter~\ref{sec:backend} shows how the services and the infrastructure connect.

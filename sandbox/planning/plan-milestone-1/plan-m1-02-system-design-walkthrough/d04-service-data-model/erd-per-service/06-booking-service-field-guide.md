@@ -173,7 +173,7 @@ flowchart TB
 | Hạng mục | Nội dung |
 |---|---|
 | Vị trí | shard: vn \| th |
-| Mục đích | Báo giá CP xin trước khi khách trả tiền: chốt giá/đêm, giảm giá đã áp và tổng tiền tại một thời điểm, kèm hạn dùng. Booking tạo sau đó dựa trên quote, nên đổi giá/gói sau này không làm sai booking cũ. |
+| Mục đích | Báo giá CP xin trước khi khách trả tiền, và báo giá cho khách squad đối tác qua PMS (D18-8): chốt giá/đêm, giảm giá đã áp và tổng tiền tại một thời điểm, kèm hạn dùng. Booking tạo sau đó dựa trên quote, nên đổi giá/gói sau này không làm sai booking cũ. |
 | Requirement | PP-DISCOUNT-S02, G06, contract PP-API-06 |
 | State machine | - |
 
@@ -185,7 +185,8 @@ flowchart TB
 | - | `check_out` | `DATE` | Ngày trả phòng (không tính đêm này) | - |
 | - | `nights` | `SMALLINT` | Số đêm = `check_out - check_in` | - |
 | - | `quantity` | `SMALLINT` | Số phòng | - |
-| - | `membership_tier` | `ENUM(STANDARD, PREMIUM)` | Hạng thành viên của khách do CP gửi; chỉ `PREMIUM` được giảm | PP-DISCOUNT-S01, S02 |
+| - | `source` | `ENUM(CUSTOMER_PORTAL, PMS_PARTNER)` | Báo giá cho khách CP hay cho khách squad đối tác qua PMS | D18-8 |
+| - | `membership_tier` | `ENUM(STANDARD, PREMIUM) NULL` | Hạng thành viên của khách do CP gửi; chỉ `PREMIUM` được giảm. `NULL` với báo giá đối tác, vì PMS không chở Premium | PP-DISCOUNT-S01, S02, D18-8; ràng buộc `CHECK` bên dưới |
 | - | `membership_valid_until` | `DATE NULL` | Hạn Premium tại lúc quote → ghi lại **thời điểm xét điều kiện** | PP-DISCOUNT-S02 |
 | - | `price_per_night` | `NUMERIC(10,2)` | Giá/đêm tại lúc quote | - |
 | - | `subtotal` | `NUMERIC(10,2)` | Tổng trước giảm giá | - |
@@ -194,6 +195,8 @@ flowchart TB
 | - | `currency` | `CHAR(3)` | Tiền tệ | - |
 | - | `expires_at` | `TIMESTAMPTZ` | Hạn dùng quote; booking hợp lệ khi còn hạn hoặc `captured_at <= expires_at` | SM-08 T1 |
 | - | `created_at` | `TIMESTAMPTZ` | Thời điểm báo giá | - |
+
+**Báo giá cho khách squad đối tác (D18-8).** Contract PMS yêu cầu chủ phòng tạo booking theo giá đã lưu của `quoteId`, nên Booking lưu cả báo giá đối tác ở bảng này: `source = PMS_PARTNER`, `membership_tier` và `membership_valid_until` `NULL`, `applied_discount` `NULL`, `total` = `subtotal`. Ràng buộc: `CHECK (source = 'PMS_PARTNER' OR membership_tier IS NOT NULL)`. Một báo giá chỉ dùng cho một booking (`reservation.quote_id` `UK`). Đã loại: bảng `partner_quote` riêng; tính lại giá lúc đặt. Hình ERD không vẽ `CHECK`.
 
 ### 3.5. reservation
 
@@ -207,7 +210,7 @@ flowchart TB
 | Khóa | Cột | Kiểu | Mục đích | Requirement / ghi chú |
 |---|---|---|---|---|
 | PK | `booking_id` | `UUID` | Khóa chính, contract `bookingId` | - |
-| FK,UK | `quote_id` | `UUID NULL` | Quote làm căn cứ giá; `UK` → một quote chỉ dùng một lần; `NULL` với booking từ PMS | Quan hệ 0..1 - 0..1 |
+| FK,UK | `quote_id` | `UUID NULL` | Quote làm căn cứ giá; `UK` → một quote chỉ dùng một lần. Booking từ PMS **có** `quote_id` (D18-8) | Quan hệ 0..1 - 0..1 |
 | FK | `room_id` | `UUID` | Phòng được đặt | FK tới `room_replica` |
 | FK | `provider_id` | `UUID` | Provider sở hữu → chỉ tài khoản này được duyệt | PP-MONEY-S01 (chỉ lễ tân duyệt), A13 |
 | RF,UK | `order_id` | `UUID NULL` | Order bên CP; `UK` giúp nhận lại cùng request không tạo hai booking; `NULL` khi nguồn PMS | `RF` tới CP, idempotent |
@@ -359,7 +362,7 @@ Phòng vừa tạo mà event chưa tới thì trả lỗi thử lại được; 
 | b5 | `room_replica` | `reservation` | 1 : 0..N | Nét liền (FK) | `room_id` | Phòng có nhiều booking |
 | b6 | `provider_replica` | `reservation` | 1 : 0..N | Nét liền (FK) | `provider_id` | Provider có nhiều booking |
 | b7 | `room_replica` | `booking_quote` | 1 : 0..N | Nét liền (FK) | `room_id` | Phòng có nhiều quote |
-| b8 | `booking_quote` | `reservation` | 0..1 : 0..1 | Nét liền (FK) | `quote_id` | Booking từ CP dùng một quote; quote dùng tối đa một lần |
+| b8 | `booking_quote` | `reservation` | 0..1 : 0..1 | Nét liền (FK) | `quote_id` | Booking từ CP hoặc PMS dùng một quote; quote dùng tối đa một lần |
 | b9 | `reservation` | `booking_directory` | 1 : 1 | Nét đứt (`RF`) | `booking_id` | Mỗi booking có đúng một dòng tra cứu global |
 | b10 | `customer_order` (stub) | `reservation` | 1 : 0..1 | Nét đứt (`RF`) | `order_id` | Mỗi order của CP tạo tối đa một booking |
 | b11 | `pms_forwarded_booking` (stub) | `reservation` | 1 : 0..1 | Nét đứt (`RF`) | `pms_booking_id` | Mỗi booking PMS chuyển tới tạo tối đa một booking |

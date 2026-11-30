@@ -21,6 +21,7 @@ created: 2026-11-25
 | 4 | [[#4. Trade-off và rủi ro]] |
 | 5 | [[#5. Tác động tới quality attributes]] |
 | 6 | [[#6. Trạng thái phê duyệt]] |
+| 7 | [[#7. Sửa sơ đồ 2026-11-30]] |
 
 ## 1. Bối cảnh
 
@@ -98,6 +99,19 @@ Giải thích: [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walk
 | Nơi giữ token (D07 E2) | ✅ Tran Dinh Hai 2026-11-25 |
 | F1 → F10 | ✅ Team PP 2026-11-28 (PQ-58): theo đề xuất |
 | Sơ đồ v1 | 📝 Chờ review; v2 ở S2-10 sau D12, D13 |
+
+## 7. Sửa sơ đồ 2026-11-30
+
+Tran Dinh Hai chốt, chờ team review. Không đổi các quyết định đã duyệt ở mục 2.
+
+| Thay đổi | Vì sao |
+|---|---|
+| Sơ đồ một trang dọc, không chia view | Chữ đọc được trong report (6,4 pt). CL-03 cho chia nhưng không bắt buộc; muốn chia Container diagram thì nhóm hiểu là cần hỏi thêm |
+| Chữ trắng trên container và hệ thống ngoài | Theo C4 Rules §2 và D08 hiện tại |
+| Loại của ba hệ thống ngoài ghi như D08 | Một thứ một tên ở mọi sơ đồ (ARCH-D06) |
+| Reusable → Headless là `[props]`, có cả hộp thoại | Khớp C4 07: Reusable đi qua component headless, component đó mới gọi hook |
+| Nhãn quan hệ dưới 6 từ | C4 Level Rules §1 |
+| Xếp lại để mũi tên vào giữa cạnh hộp; mỗi hệ thống ngoài đứng dưới gói gọi nó | Nhiều mũi tên chạm sát góc hộp nên khó đọc (Tran Dinh Hai xem sơ đồ). Đổi thứ tự bảy gói trên hình, không đổi gói hay quan hệ |
 
 ## 🔗 Liên kết kiến thức
 - [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d09-frontend-container/01-frontend-architecture-walkthrough|D09 Walkthrough]]

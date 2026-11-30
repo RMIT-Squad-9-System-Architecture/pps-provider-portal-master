@@ -23,7 +23,7 @@ aliases: [S6 Publish Rooms to Shared PMS, D14 S6 Sequence]
 ## Text Elements
 [Sequence Diagram] Provider Portal - Publish Rooms to Shared PMS ^t5345189
 
-Updated: 2026-11-27 ^t35340e7
+Updated: 2026-11-30 ^t35340e7
 
 Catalogue Service
 [Container: Spring Boot]
@@ -35,7 +35,7 @@ Routes Kafka messages ^t994cb12
 
 Listing Event Listener
 [Component: Spring Kafka]
-Reads room listing changes ^t4312631
+Reads listing source changes ^t4312631
 
 Publication Service
 [Component: Spring Boot]
@@ -88,8 +88,6 @@ alt [PMS accepts] ^tfb41094
 11. Save published ^tea1190e
 
 12. Mark failed for retry ^t5db8093
-
-Open proposals: PQ-42, PQ-48, PQ-52, PQ-64 ^tc5e7d13
 
 Legend: Solid = synchronous  ·  Dashed = Kafka or reply  ·  alt = conditional branch ^tbd01901
 
@@ -169,9 +167,9 @@ Container ^t8af1d22
    "y": 79,
    "width": 166,
    "height": 22,
-   "text": "Updated: 2026-11-27",
-   "originalText": "Updated: 2026-11-27",
-   "rawText": "Updated: 2026-11-27",
+   "text": "Updated: 2026-11-30",
+   "originalText": "Updated: 2026-11-30",
+   "rawText": "Updated: 2026-11-30",
    "fontSize": 17,
    "fontFamily": 2,
    "textAlign": "left",
@@ -258,7 +256,7 @@ Container ^t8af1d22
   },
   {
    "angle": 0,
-   "strokeColor": "#1a1a1a",
+   "strokeColor": "#ffffff",
    "backgroundColor": "transparent",
    "fillStyle": "solid",
    "strokeWidth": 1,
@@ -288,7 +286,7 @@ Container ^t8af1d22
    "originalText": "Catalogue Service\n[Container: Spring Boot]\nPublishes listing changes",
    "rawText": "Catalogue Service\n[Container: Spring Boot]\nPublishes listing changes",
    "fontSize": 17,
-   "fontFamily": 2,
+   "fontFamily": 7,
    "textAlign": "center",
    "verticalAlign": "top",
    "containerId": null,
@@ -373,7 +371,7 @@ Container ^t8af1d22
   },
   {
    "angle": 0,
-   "strokeColor": "#1a1a1a",
+   "strokeColor": "#ffffff",
    "backgroundColor": "transparent",
    "fillStyle": "solid",
    "strokeWidth": 1,
@@ -403,7 +401,7 @@ Container ^t8af1d22
    "originalText": "Kafka Broker\n[Container: Kafka KRaft]\nRoutes Kafka messages",
    "rawText": "Kafka Broker\n[Container: Kafka KRaft]\nRoutes Kafka messages",
    "fontSize": 17,
-   "fontFamily": 2,
+   "fontFamily": 7,
    "textAlign": "center",
    "verticalAlign": "top",
    "containerId": null,
@@ -456,8 +454,8 @@ Container ^t8af1d22
   },
   {
    "angle": 0,
-   "strokeColor": "#5D82A8",
-   "backgroundColor": "#85BBF0",
+   "strokeColor": "#154360",
+   "backgroundColor": "#1F618D",
    "fillStyle": "solid",
    "strokeWidth": 1.5,
    "strokeStyle": "solid",
@@ -488,7 +486,7 @@ Container ^t8af1d22
   },
   {
    "angle": 0,
-   "strokeColor": "#1a1a1a",
+   "strokeColor": "#ffffff",
    "backgroundColor": "transparent",
    "fillStyle": "solid",
    "strokeWidth": 1,
@@ -514,11 +512,11 @@ Container ^t8af1d22
    "y": 135,
    "width": 204,
    "height": 60,
-   "text": "Listing Event Listener\n[Component: Spring Kafka]\nReads room listing changes",
-   "originalText": "Listing Event Listener\n[Component: Spring Kafka]\nReads room listing changes",
-   "rawText": "Listing Event Listener\n[Component: Spring Kafka]\nReads room listing changes",
+   "text": "Listing Event Listener\n[Component: Spring Kafka]\nReads listing source changes",
+   "originalText": "Listing Event Listener\n[Component: Spring Kafka]\nReads listing source changes",
+   "rawText": "Listing Event Listener\n[Component: Spring Kafka]\nReads listing source changes",
    "fontSize": 16,
-   "fontFamily": 2,
+   "fontFamily": 7,
    "textAlign": "center",
    "verticalAlign": "top",
    "containerId": null,
@@ -571,8 +569,8 @@ Container ^t8af1d22
   },
   {
    "angle": 0,
-   "strokeColor": "#5D82A8",
-   "backgroundColor": "#85BBF0",
+   "strokeColor": "#154360",
+   "backgroundColor": "#1F618D",
    "fillStyle": "solid",
    "strokeWidth": 1.5,
    "strokeStyle": "solid",
@@ -603,7 +601,7 @@ Container ^t8af1d22
   },
   {
    "angle": 0,
-   "strokeColor": "#1a1a1a",
+   "strokeColor": "#ffffff",
    "backgroundColor": "transparent",
    "fillStyle": "solid",
    "strokeWidth": 1,
@@ -633,7 +631,7 @@ Container ^t8af1d22
    "originalText": "Publication Service\n[Component: Spring Boot]\nManages room publication state",
    "rawText": "Publication Service\n[Component: Spring Boot]\nManages room publication state",
    "fontSize": 14,
-   "fontFamily": 2,
+   "fontFamily": 7,
    "textAlign": "center",
    "verticalAlign": "top",
    "containerId": null,
@@ -686,8 +684,8 @@ Container ^t8af1d22
   },
   {
    "angle": 0,
-   "strokeColor": "#5D82A8",
-   "backgroundColor": "#85BBF0",
+   "strokeColor": "#154360",
+   "backgroundColor": "#1F618D",
    "fillStyle": "solid",
    "strokeWidth": 1.5,
    "strokeStyle": "solid",
@@ -718,7 +716,7 @@ Container ^t8af1d22
   },
   {
    "angle": 0,
-   "strokeColor": "#1a1a1a",
+   "strokeColor": "#ffffff",
    "backgroundColor": "transparent",
    "fillStyle": "solid",
    "strokeWidth": 1,
@@ -748,7 +746,7 @@ Container ^t8af1d22
    "originalText": "Outbox Relay\n[Component: Spring Kafka]\nPublishes outbox messages",
    "rawText": "Outbox Relay\n[Component: Spring Kafka]\nPublishes outbox messages",
    "fontSize": 16,
-   "fontFamily": 2,
+   "fontFamily": 7,
    "textAlign": "center",
    "verticalAlign": "top",
    "containerId": null,
@@ -833,7 +831,7 @@ Container ^t8af1d22
   },
   {
    "angle": 0,
-   "strokeColor": "#1a1a1a",
+   "strokeColor": "#ffffff",
    "backgroundColor": "transparent",
    "fillStyle": "solid",
    "strokeWidth": 1,
@@ -863,7 +861,7 @@ Container ^t8af1d22
    "originalText": "pms_integration\n[Container: PostgreSQL]\nStores PMS state",
    "rawText": "pms_integration\n[Container: PostgreSQL]\nStores PMS state",
    "fontSize": 17,
-   "fontFamily": 2,
+   "fontFamily": 7,
    "textAlign": "center",
    "verticalAlign": "top",
    "containerId": null,
@@ -916,8 +914,8 @@ Container ^t8af1d22
   },
   {
    "angle": 0,
-   "strokeColor": "#5D82A8",
-   "backgroundColor": "#85BBF0",
+   "strokeColor": "#154360",
+   "backgroundColor": "#1F618D",
    "fillStyle": "solid",
    "strokeWidth": 1.5,
    "strokeStyle": "solid",
@@ -948,7 +946,7 @@ Container ^t8af1d22
   },
   {
    "angle": 0,
-   "strokeColor": "#1a1a1a",
+   "strokeColor": "#ffffff",
    "backgroundColor": "transparent",
    "fillStyle": "solid",
    "strokeWidth": 1,
@@ -978,7 +976,7 @@ Container ^t8af1d22
    "originalText": "Partner Event Listener\n[Component: Spring Kafka]\nReads Shared PMS results",
    "rawText": "Partner Event Listener\n[Component: Spring Kafka]\nReads Shared PMS results",
    "fontSize": 17,
-   "fontFamily": 2,
+   "fontFamily": 7,
    "textAlign": "center",
    "verticalAlign": "top",
    "containerId": null,
@@ -1063,7 +1061,7 @@ Container ^t8af1d22
   },
   {
    "angle": 0,
-   "strokeColor": "#1a1a1a",
+   "strokeColor": "#ffffff",
    "backgroundColor": "transparent",
    "fillStyle": "solid",
    "strokeWidth": 1,
@@ -1093,7 +1091,7 @@ Container ^t8af1d22
    "originalText": "Shared PMS\n[External System: Cross-squad partner]\nShares rooms across squads",
    "rawText": "Shared PMS\n[External System: Cross-squad partner]\nShares rooms across squads",
    "fontSize": 11,
-   "fontFamily": 2,
+   "fontFamily": 7,
    "textAlign": "center",
    "verticalAlign": "top",
    "containerId": null,
@@ -2769,43 +2767,6 @@ Container ^t8af1d22
    "groupIds": [],
    "frameId": null,
    "roundness": null,
-   "seed": 8373,
-   "version": 1,
-   "versionNonce": 66305787,
-   "isDeleted": false,
-   "boundElements": [],
-   "updated": 1795737600000,
-   "link": null,
-   "locked": false,
-   "id": "tc5e7d13",
-   "type": "text",
-   "x": 30,
-   "y": 1105,
-   "width": 323,
-   "height": 19,
-   "text": "Open proposals: PQ-42, PQ-48, PQ-52, PQ-64",
-   "originalText": "Open proposals: PQ-42, PQ-48, PQ-52, PQ-64",
-   "rawText": "Open proposals: PQ-42, PQ-48, PQ-52, PQ-64",
-   "fontSize": 15,
-   "fontFamily": 2,
-   "textAlign": "left",
-   "verticalAlign": "top",
-   "containerId": null,
-   "autoResize": true,
-   "lineHeight": 1.25
-  },
-  {
-   "angle": 0,
-   "strokeColor": "#40556c",
-   "backgroundColor": "transparent",
-   "fillStyle": "solid",
-   "strokeWidth": 1,
-   "strokeStyle": "solid",
-   "roughness": 0,
-   "opacity": 100,
-   "groupIds": [],
-   "frameId": null,
-   "roundness": null,
    "seed": 8374,
    "version": 1,
    "versionNonce": 66313706,
@@ -2937,8 +2898,8 @@ Container ^t8af1d22
   },
   {
    "angle": 0,
-   "strokeColor": "#5D82A8",
-   "backgroundColor": "#85BBF0",
+   "strokeColor": "#154360",
+   "backgroundColor": "#1F618D",
    "fillStyle": "solid",
    "strokeWidth": 1,
    "strokeStyle": "solid",

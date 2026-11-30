@@ -23,7 +23,7 @@ aliases: [S4 Search with Elasticsearch Fallback, D14 S4 Sequence]
 ## Text Elements
 [Sequence Diagram] Provider Portal - Search with Elasticsearch Fallback ^t5345189
 
-Updated: 2026-11-27 ^t35340e7
+Updated: 2026-11-30 ^t35340e7
 
 Customer Portal
 [External System: RoomScanner partner]
@@ -77,7 +77,7 @@ alt [trial window passes] ^tfb41094
 
 9. Open breaker 30 s ^td8ba463
 
-10. Run B1 full-text search ^t3baf9e1
+10. Run PostgreSQL search ^t3baf9e1
 
 11. Resume ES queries ^tea1190e
 
@@ -86,8 +86,6 @@ alt [trial window passes] ^tfb41094
 13. Send trial queries ^tbc51f1b
 
 14. Clear SLOW flag ^t44d37ff
-
-Open proposals: PQ-48, PQ-52, PQ-62 ^tc5e7d13
 
 Legend: Solid = synchronous  ·  Dashed = Kafka or reply  ·  alt = conditional branch ^tbd01901
 
@@ -167,9 +165,9 @@ Stacked boxes = running instances ^tfc0d4e2
    "y": 79,
    "width": 166,
    "height": 22,
-   "text": "Updated: 2026-11-27",
-   "originalText": "Updated: 2026-11-27",
-   "rawText": "Updated: 2026-11-27",
+   "text": "Updated: 2026-11-30",
+   "originalText": "Updated: 2026-11-30",
+   "rawText": "Updated: 2026-11-30",
    "fontSize": 17,
    "fontFamily": 2,
    "textAlign": "left",
@@ -256,7 +254,7 @@ Stacked boxes = running instances ^tfc0d4e2
   },
   {
    "angle": 0,
-   "strokeColor": "#1a1a1a",
+   "strokeColor": "#ffffff",
    "backgroundColor": "transparent",
    "fillStyle": "solid",
    "strokeWidth": 1,
@@ -286,7 +284,7 @@ Stacked boxes = running instances ^tfc0d4e2
    "originalText": "Customer Portal\n[External System: RoomScanner partner]\nSearches and books rooms",
    "rawText": "Customer Portal\n[External System: RoomScanner partner]\nSearches and books rooms",
    "fontSize": 11,
-   "fontFamily": 2,
+   "fontFamily": 7,
    "textAlign": "center",
    "verticalAlign": "top",
    "containerId": null,
@@ -371,7 +369,7 @@ Stacked boxes = running instances ^tfc0d4e2
   },
   {
    "angle": 0,
-   "strokeColor": "#1a1a1a",
+   "strokeColor": "#ffffff",
    "backgroundColor": "transparent",
    "fillStyle": "solid",
    "strokeWidth": 1,
@@ -401,7 +399,7 @@ Stacked boxes = running instances ^tfc0d4e2
    "originalText": "Kafka Broker\n[Container: Kafka KRaft]\nRoutes Kafka messages",
    "rawText": "Kafka Broker\n[Container: Kafka KRaft]\nRoutes Kafka messages",
    "fontSize": 17,
-   "fontFamily": 2,
+   "fontFamily": 7,
    "textAlign": "center",
    "verticalAlign": "top",
    "containerId": null,
@@ -518,7 +516,7 @@ Stacked boxes = running instances ^tfc0d4e2
   },
   {
    "angle": 0,
-   "strokeColor": "#1a1a1a",
+   "strokeColor": "#ffffff",
    "backgroundColor": "transparent",
    "fillStyle": "solid",
    "strokeWidth": 1,
@@ -548,7 +546,7 @@ Stacked boxes = running instances ^tfc0d4e2
    "originalText": "Search Service x 2\n[Container: Spring Boot]\nFinds and ranks providers",
    "rawText": "Search Service x 2\n[Container: Spring Boot]\nFinds and ranks providers",
    "fontSize": 17,
-   "fontFamily": 2,
+   "fontFamily": 7,
    "textAlign": "center",
    "verticalAlign": "top",
    "containerId": null,
@@ -633,7 +631,7 @@ Stacked boxes = running instances ^tfc0d4e2
   },
   {
    "angle": 0,
-   "strokeColor": "#1a1a1a",
+   "strokeColor": "#ffffff",
    "backgroundColor": "transparent",
    "fillStyle": "solid",
    "strokeWidth": 1,
@@ -663,7 +661,7 @@ Stacked boxes = running instances ^tfc0d4e2
    "originalText": "Search Cache\n[Container: Redis]\nCaches search result pages",
    "rawText": "Search Cache\n[Container: Redis]\nCaches search result pages",
    "fontSize": 16,
-   "fontFamily": 2,
+   "fontFamily": 7,
    "textAlign": "center",
    "verticalAlign": "top",
    "containerId": null,
@@ -748,7 +746,7 @@ Stacked boxes = running instances ^tfc0d4e2
   },
   {
    "angle": 0,
-   "strokeColor": "#1a1a1a",
+   "strokeColor": "#ffffff",
    "backgroundColor": "transparent",
    "fillStyle": "solid",
    "strokeWidth": 1,
@@ -778,7 +776,7 @@ Stacked boxes = running instances ^tfc0d4e2
    "originalText": "Elasticsearch\n[Container: Elasticsearch]\nMatches indexed terms",
    "rawText": "Elasticsearch\n[Container: Elasticsearch]\nMatches indexed terms",
    "fontSize": 17,
-   "fontFamily": 2,
+   "fontFamily": 7,
    "textAlign": "center",
    "verticalAlign": "top",
    "containerId": null,
@@ -863,7 +861,7 @@ Stacked boxes = running instances ^tfc0d4e2
   },
   {
    "angle": 0,
-   "strokeColor": "#1a1a1a",
+   "strokeColor": "#ffffff",
    "backgroundColor": "transparent",
    "fillStyle": "solid",
    "strokeWidth": 1,
@@ -893,7 +891,7 @@ Stacked boxes = running instances ^tfc0d4e2
    "originalText": "search_vn\n[Container: PostgreSQL]\nVietnam search projection",
    "rawText": "search_vn\n[Container: PostgreSQL]\nVietnam search projection",
    "fontSize": 17,
-   "fontFamily": 2,
+   "fontFamily": 7,
    "textAlign": "center",
    "verticalAlign": "top",
    "containerId": null,
@@ -2334,9 +2332,9 @@ Stacked boxes = running instances ^tfc0d4e2
    "locked": false,
    "id": "m10_label_paper",
    "type": "rectangle",
-   "x": 890.5,
+   "x": 884.5,
    "y": 834,
-   "width": 217,
+   "width": 229,
    "height": 24
   },
   {
@@ -2361,13 +2359,13 @@ Stacked boxes = running instances ^tfc0d4e2
    "locked": false,
    "id": "t3baf9e1",
    "type": "text",
-   "x": 895.5,
+   "x": 889.5,
    "y": 835,
-   "width": 207,
+   "width": 219,
    "height": 22,
-   "text": "10. Run B1 full-text search",
-   "originalText": "10. Run B1 full-text search",
-   "rawText": "10. Run B1 full-text search",
+   "text": "10. Run PostgreSQL search",
+   "originalText": "10. Run PostgreSQL search",
+   "rawText": "10. Run PostgreSQL search",
    "fontSize": 17,
    "fontFamily": 2,
    "textAlign": "center",
@@ -2845,43 +2843,6 @@ Stacked boxes = running instances ^tfc0d4e2
    "endBinding": null,
    "startArrowhead": null,
    "endArrowhead": null
-  },
-  {
-   "angle": 0,
-   "strokeColor": "#40556c",
-   "backgroundColor": "transparent",
-   "fillStyle": "solid",
-   "strokeWidth": 1,
-   "strokeStyle": "solid",
-   "roughness": 0,
-   "opacity": 100,
-   "groupIds": [],
-   "frameId": null,
-   "roundness": null,
-   "seed": 8376,
-   "version": 1,
-   "versionNonce": 66329544,
-   "isDeleted": false,
-   "boundElements": [],
-   "updated": 1795737600000,
-   "link": null,
-   "locked": false,
-   "id": "tc5e7d13",
-   "type": "text",
-   "x": 30,
-   "y": 1261,
-   "width": 269,
-   "height": 19,
-   "text": "Open proposals: PQ-48, PQ-52, PQ-62",
-   "originalText": "Open proposals: PQ-48, PQ-52, PQ-62",
-   "rawText": "Open proposals: PQ-48, PQ-52, PQ-62",
-   "fontSize": 15,
-   "fontFamily": 2,
-   "textAlign": "left",
-   "verticalAlign": "top",
-   "containerId": null,
-   "autoResize": true,
-   "lineHeight": 1.25
   },
   {
    "angle": 0,
