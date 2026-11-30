@@ -299,7 +299,7 @@ Hạn lấy từ [[meeting-minutes/sprint-1-22-11-2026/02-2026-11-24-daily-stand
 | 13 | ERD (PQ-38, gồm PQ-46). Phần đã chốt (CP P1, PQ-43, D18-2) đã vẽ ở hình ERD v0.2.1 (Tran Dinh Hai vẽ 2026-11-29, Bách approve, merge ở PR #102 ngày 2026-11-29); không làm bản v03 riêng; đề xuất PQ-46, PQ-54, PQ-62 được duyệt thì vẽ thêm vào cùng bộ hình | Bách | Ngay sau #10 | #3, #4b, #4e (`search_engine_flag`), #10; rà PQ-54 (gồm index `refresh_token (revoked_at)` của D07) với PQ-38/46 | ✅ PR #102 merge 2026-11-29 (Bách approve), PQ-38 đóng |
 | 13b | SDD phần lưu trữ D05 (PQ-49) | [CẦN ĐIỀN] | Trước 01/12 | #4b | ⚪ |
 | 14 | S1-22 traceability | Minh | 28/11 | Ma trận D01 được cập nhật theo PR (PQ-30) | ⚪ |
-| 15 | D16 / S2-04 squad data model, đổi tên stub (PQ-40) | Bách + CP | 01/12 | #13, CP gửi tên bảng (28/11) | 🟡 2026-11-29: phần PP gửi CP đã sửa (PQ-40 ✅, ERD v0.2.1 bản tổng `json`); chờ CP ghép ở `cps-customer-portal-master` PR #126 |
+| 15 | D16 / S2-04 squad data model, đổi tên stub (PQ-40) | Bách + CP | 01/12 | #13, CP gửi tên bảng (28/11) | 🟡 2026-11-29: phần PP gửi CP đã sửa (PQ-40 ✅, ERD v0.2.1 bản tổng `json`); chờ CP ghép ở `cps-customer-portal-master` PR #126. 2026-11-30: CP đã ghép xong; Tran Nhat Minh review phần của mình trên PR #126 ([comment](https://github.com/RMIT-Squad-9-System-Architecture/cps-customer-portal-master/pull/126#issuecomment-7268106617)); còn chờ Bách review và CP gỡ conflict; E6 đã chốt ở PP: xóa dòng (PQ-66), chưa trả lời trên PR #126 |
 | 16 | Freeze sơ đồ · S2-14 kiểm traceability cuối | Cả team · Minh | 01/12 · 02/12 | #4b, #4e, #9, #11, #13b, #15 | ⚪ |
 | 17 | Nộp M1 | Cả team | 04/12 18:00 | #16 | ⚪ |
 
