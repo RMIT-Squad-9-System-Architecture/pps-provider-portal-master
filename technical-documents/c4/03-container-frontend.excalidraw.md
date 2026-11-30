@@ -14,14 +14,12 @@ aliases: [Provider Web App Container Diagram, D09 Frontend Container]
 ## Text Elements
 [Container Diagram] Provider Web App ^e83ebfce
 
-Provider Portal, Team 17. Updated 2026-11-30 (layout and colours only); content approved by the team 2026-11-28 (PQ-58).
+Provider Portal, Team 17. v2, 2026-11-30 (S2-10, aligned with the other diagrams), not yet reviewed; v1 approved (PQ-58).
 Course convention: each React module group is drawn as a container. All of them run in one browser SPA. ^ee09e339
 
-Provider Portal
-[Software System] ^d80ceac2
+Provider Portal [Software System] ^d80ceac2
 
-Provider Web App
-[Frontend subsystem] ^e606cf1c
+Provider Web App [Frontend subsystem] ^e606cf1c
 
 Accommodation Provider
 [Person]
@@ -65,8 +63,7 @@ Assets
 [Container: Static Files]
 Icons, images, fonts ^4d112d6c
 
-Business Components
-[Container Group] ^a1e0baca
+Business Components [Container Group] ^a1e0baca
 
 Auth Components
 [Container: React]
@@ -148,18 +145,18 @@ API Gateway
 Single REST entry of the backend ^97aad6bb
 
 Google Identity
-[External System: SSO,
-OIDC]
+[External System: OIDC
+provider]
 Provider sign-in page ^25abe19a
 
 PayPal Sandbox
 [External System:
-payment]
+Payment gateway]
 Approval page of the
 PMS fee ^d189003f
 
 Cloudflare R2
-[External System: object
+[External System: S3 object
 storage]
 Public room images, logos ^29256640
 
@@ -188,8 +185,8 @@ notices [selector] ^f2f65ab8
 Stores session
 [dispatch] ^7f84eeb1
 
-Supplies token, sends refresh
-and logout [function call] ^7dd87f41
+Supplies token, sends
+refresh, logout [function call] ^7dd87f41
 
 Renders feature
 components
@@ -198,7 +195,7 @@ components
 Loads images,
 icons [import] ^bb75070f
 
-Hooks read and update
+Hooks read, update
 shared state [selector,
 dispatch] ^d0f3d1a5
 
@@ -209,8 +206,8 @@ Reads
 backend URL
 [import] ^9f06fbd0
 
-Calls /api/v1 with JWE;
-refresh cookie on /auth
+Calls /api/v1 with
+JWE, cookie
 [REST/HTTPS, JSON] ^10dfd83b
 
 Validates and
@@ -222,9 +219,10 @@ and templates [props] ^cf8daa90
 Uses styled
 elements [props] ^3cb353d6
 
-Uses button
-and field
-behaviour [hook] ^ca605590
+Uses button,
+field, dialog
+behaviour
+[props] ^ca605590
 
 Redirects to sign in
 [HTTPS, OIDC] ^6e42e82b
@@ -237,7 +235,8 @@ Loads logo
 [HTTPS] ^75de6167
 
 Loads room
-images [HTTPS] ^cdf92f56
+images
+[HTTPS] ^cdf92f56
 
 Legend ^632cf1c4
 
@@ -255,8 +254,7 @@ Text in [brackets] on an arrow is the channel.
 Arrow points from caller to callee.
 Arrow on the group = every package in it.
 Stacked boxes = number of running instances.
-None here: one SPA, served as static
-files by one nginx instance. ^ca14484a
+None here: one SPA, served as static files by one nginx. ^ca14484a
 
 %%
 ## Drawing
@@ -313,7 +311,7 @@ files by one nginx instance. ^ca14484a
    "type": "text",
    "x": 0,
    "y": 40,
-   "width": 922.0,
+   "width": 904.0,
    "height": 36.8,
    "angle": 0,
    "strokeColor": "#1a1a1a",
@@ -334,9 +332,9 @@ files by one nginx instance. ^ca14484a
    "updated": 1795602261034,
    "link": null,
    "locked": false,
-   "text": "Provider Portal, Team 17. Updated 2026-11-30 (layout and colours only); content approved by the team 2026-11-28 (PQ-58).\nCourse convention: each React module group is drawn as a container. All of them run in one browser SPA.",
-   "originalText": "Provider Portal, Team 17. Updated 2026-11-30 (layout and colours only); content approved by the team 2026-11-28 (PQ-58).\nCourse convention: each React module group is drawn as a container. All of them run in one browser SPA.",
-   "rawText": "Provider Portal, Team 17. Updated 2026-11-30 (layout and colours only); content approved by the team 2026-11-28 (PQ-58).\nCourse convention: each React module group is drawn as a container. All of them run in one browser SPA.",
+   "text": "Provider Portal, Team 17. v2, 2026-11-30 (S2-10, aligned with the other diagrams), not yet reviewed; v1 approved (PQ-58).\nCourse convention: each React module group is drawn as a container. All of them run in one browser SPA.",
+   "originalText": "Provider Portal, Team 17. v2, 2026-11-30 (S2-10, aligned with the other diagrams), not yet reviewed; v1 approved (PQ-58).\nCourse convention: each React module group is drawn as a container. All of them run in one browser SPA.",
+   "rawText": "Provider Portal, Team 17. v2, 2026-11-30 (S2-10, aligned with the other diagrams), not yet reviewed; v1 approved (PQ-58).\nCourse convention: each React module group is drawn as a container. All of them run in one browser SPA.",
    "fontSize": 16,
    "fontFamily": 7,
    "textAlign": "left",
@@ -354,9 +352,9 @@ files by one nginx instance. ^ca14484a
    "id": "pp_boundary",
    "type": "rectangle",
    "x": 0,
-   "y": 208,
+   "y": 206,
    "width": 1180,
-   "height": 1188,
+   "height": 1130,
    "angle": 0,
    "strokeColor": "#444444",
    "backgroundColor": "transparent",
@@ -386,9 +384,9 @@ files by one nginx instance. ^ca14484a
    "id": "d80ceac2",
    "type": "text",
    "x": 28,
-   "y": 1348.6,
-   "width": 158.0,
-   "height": 41.4,
+   "y": 1311.6,
+   "width": 260.0,
+   "height": 18.4,
    "angle": 0,
    "strokeColor": "#1a1a1a",
    "backgroundColor": "transparent",
@@ -408,10 +406,10 @@ files by one nginx instance. ^ca14484a
    "updated": 1795602261034,
    "link": null,
    "locked": false,
-   "text": "Provider Portal\n[Software System]",
-   "originalText": "Provider Portal\n[Software System]",
-   "rawText": "Provider Portal\n[Software System]",
-   "fontSize": 18,
+   "text": "Provider Portal [Software System]",
+   "originalText": "Provider Portal [Software System]",
+   "rawText": "Provider Portal [Software System]",
+   "fontSize": 16,
    "fontFamily": 7,
    "textAlign": "left",
    "verticalAlign": "top",
@@ -430,7 +428,7 @@ files by one nginx instance. ^ca14484a
    "x": 8,
    "y": 366,
    "width": 1164,
-   "height": 977,
+   "height": 938,
    "angle": 0,
    "strokeColor": "#444444",
    "backgroundColor": "transparent",
@@ -460,9 +458,9 @@ files by one nginx instance. ^ca14484a
    "id": "e606cf1c",
    "type": "text",
    "x": 36,
-   "y": 1295.6,
-   "width": 184.0,
-   "height": 41.4,
+   "y": 1279.6,
+   "width": 300.0,
+   "height": 18.4,
    "angle": 0,
    "strokeColor": "#1a1a1a",
    "backgroundColor": "transparent",
@@ -482,10 +480,10 @@ files by one nginx instance. ^ca14484a
    "updated": 1795602261034,
    "link": null,
    "locked": false,
-   "text": "Provider Web App\n[Frontend subsystem]",
-   "originalText": "Provider Web App\n[Frontend subsystem]",
-   "rawText": "Provider Web App\n[Frontend subsystem]",
-   "fontSize": 18,
+   "text": "Provider Web App [Frontend subsystem]",
+   "originalText": "Provider Web App [Frontend subsystem]",
+   "rawText": "Provider Web App [Frontend subsystem]",
+   "fontSize": 16,
    "fontFamily": 7,
    "textAlign": "left",
    "verticalAlign": "top",
@@ -1272,7 +1270,7 @@ files by one nginx instance. ^ca14484a
    "x": 36,
    "y": 1100,
    "width": 1124,
-   "height": 189,
+   "height": 168,
    "angle": 0,
    "strokeColor": "#444444",
    "backgroundColor": "transparent",
@@ -1333,10 +1331,10 @@ files by one nginx instance. ^ca14484a
   {
    "id": "a1e0baca",
    "type": "text",
-   "x": 48,
-   "y": 1241.6,
-   "width": 181.0,
-   "height": 41.4,
+   "x": 40,
+   "y": 1243.6,
+   "width": 300.0,
+   "height": 18.4,
    "angle": 0,
    "strokeColor": "#1a1a1a",
    "backgroundColor": "transparent",
@@ -1356,10 +1354,10 @@ files by one nginx instance. ^ca14484a
    "updated": 1795602261034,
    "link": null,
    "locked": false,
-   "text": "Business Components\n[Container Group]",
-   "originalText": "Business Components\n[Container Group]",
-   "rawText": "Business Components\n[Container Group]",
-   "fontSize": 18,
+   "text": "Business Components [Container Group]",
+   "originalText": "Business Components [Container Group]",
+   "rawText": "Business Components [Container Group]",
+   "fontSize": 16,
    "fontFamily": 7,
    "textAlign": "left",
    "verticalAlign": "top",
@@ -2499,7 +2497,7 @@ files by one nginx instance. ^ca14484a
    "id": "google_identity",
    "type": "rectangle",
    "x": 0,
-   "y": 1462,
+   "y": 1406,
    "width": 190,
    "height": 108,
    "angle": 0,
@@ -2540,9 +2538,9 @@ files by one nginx instance. ^ca14484a
   {
    "id": "25abe19a",
    "type": "text",
-   "x": 9.5,
-   "y": 1479.2,
-   "width": 171.0,
+   "x": 7.5,
+   "y": 1423.2,
+   "width": 175.0,
    "height": 73.6,
    "angle": 0,
    "strokeColor": "#ffffff",
@@ -2565,9 +2563,9 @@ files by one nginx instance. ^ca14484a
    "updated": 1795602261123,
    "link": null,
    "locked": false,
-   "text": "Google Identity\n[External System: SSO,\nOIDC]\nProvider sign-in page",
-   "originalText": "Google Identity\n[External System: SSO,\nOIDC]\nProvider sign-in page",
-   "rawText": "Google Identity\n[External System: SSO,\nOIDC]\nProvider sign-in page",
+   "text": "Google Identity\n[External System: OIDC\nprovider]\nProvider sign-in page",
+   "originalText": "Google Identity\n[External System: OIDC\nprovider]\nProvider sign-in page",
+   "rawText": "Google Identity\n[External System: OIDC\nprovider]\nProvider sign-in page",
    "fontSize": 16,
    "fontFamily": 7,
    "textAlign": "center",
@@ -2584,9 +2582,9 @@ files by one nginx instance. ^ca14484a
   {
    "id": "payment_gateway",
    "type": "rectangle",
-   "x": 204,
-   "y": 1462,
-   "width": 180,
+   "x": 202,
+   "y": 1406,
+   "width": 188,
    "height": 108,
    "angle": 0,
    "strokeColor": "#6B6B6B",
@@ -2626,8 +2624,8 @@ files by one nginx instance. ^ca14484a
   {
    "id": "d189003f",
    "type": "text",
-   "x": 215.5,
-   "y": 1470.0,
+   "x": 217.5,
+   "y": 1414.0,
    "width": 157.0,
    "height": 92.0,
    "angle": 0,
@@ -2651,9 +2649,9 @@ files by one nginx instance. ^ca14484a
    "updated": 1795602261123,
    "link": null,
    "locked": false,
-   "text": "PayPal Sandbox\n[External System:\npayment]\nApproval page of the\nPMS fee",
-   "originalText": "PayPal Sandbox\n[External System:\npayment]\nApproval page of the\nPMS fee",
-   "rawText": "PayPal Sandbox\n[External System:\npayment]\nApproval page of the\nPMS fee",
+   "text": "PayPal Sandbox\n[External System:\nPayment gateway]\nApproval page of the\nPMS fee",
+   "originalText": "PayPal Sandbox\n[External System:\nPayment gateway]\nApproval page of the\nPMS fee",
+   "rawText": "PayPal Sandbox\n[External System:\nPayment gateway]\nApproval page of the\nPMS fee",
    "fontSize": 16,
    "fontFamily": 7,
    "textAlign": "center",
@@ -2670,9 +2668,9 @@ files by one nginx instance. ^ca14484a
   {
    "id": "object_storage",
    "type": "rectangle",
-   "x": 398,
-   "y": 1462,
-   "width": 250,
+   "x": 402,
+   "y": 1406,
+   "width": 232,
    "height": 108,
    "angle": 0,
    "strokeColor": "#6B6B6B",
@@ -2716,9 +2714,9 @@ files by one nginx instance. ^ca14484a
   {
    "id": "29256640",
    "type": "text",
-   "x": 427.0,
-   "y": 1479.2,
-   "width": 192.0,
+   "x": 416.0,
+   "y": 1423.2,
+   "width": 204.0,
    "height": 73.6,
    "angle": 0,
    "strokeColor": "#ffffff",
@@ -2741,9 +2739,9 @@ files by one nginx instance. ^ca14484a
    "updated": 1795602261034,
    "link": null,
    "locked": false,
-   "text": "Cloudflare R2\n[External System: object\nstorage]\nPublic room images, logos",
-   "originalText": "Cloudflare R2\n[External System: object\nstorage]\nPublic room images, logos",
-   "rawText": "Cloudflare R2\n[External System: object\nstorage]\nPublic room images, logos",
+   "text": "Cloudflare R2\n[External System: S3 object\nstorage]\nPublic room images, logos",
+   "originalText": "Cloudflare R2\n[External System: S3 object\nstorage]\nPublic room images, logos",
+   "rawText": "Cloudflare R2\n[External System: S3 object\nstorage]\nPublic room images, logos",
    "fontSize": 16,
    "fontFamily": 7,
    "textAlign": "center",
@@ -2761,9 +2759,9 @@ files by one nginx instance. ^ca14484a
    "id": "r_person_main",
    "type": "arrow",
    "x": 145,
-   "y": 206,
+   "y": 200,
    "width": 0,
-   "height": 184,
+   "height": 190,
    "angle": 0,
    "strokeColor": "#555555",
    "backgroundColor": "transparent",
@@ -2790,7 +2788,7 @@ files by one nginx instance. ^ca14484a
     ],
     [
      0,
-     184
+     190
     ]
    ],
    "lastCommittedPoint": null,
@@ -3667,9 +3665,9 @@ files by one nginx instance. ^ca14484a
   {
    "id": "7dd87f41",
    "type": "text",
-   "x": 605.5,
+   "x": 605.0,
    "y": 405,
-   "width": 221.0,
+   "width": 222.0,
    "height": 36.8,
    "angle": 0,
    "strokeColor": "#1a1a1a",
@@ -3690,9 +3688,9 @@ files by one nginx instance. ^ca14484a
    "updated": 1795602261034,
    "link": null,
    "locked": false,
-   "text": "Supplies token, sends refresh\nand logout [function call]",
-   "originalText": "Supplies token, sends refresh\nand logout [function call]",
-   "rawText": "Supplies token, sends refresh\nand logout [function call]",
+   "text": "Supplies token, sends\nrefresh, logout [function call]",
+   "originalText": "Supplies token, sends\nrefresh, logout [function call]",
+   "rawText": "Supplies token, sends\nrefresh, logout [function call]",
    "fontSize": 16,
    "fontFamily": 7,
    "textAlign": "center",
@@ -3988,7 +3986,7 @@ files by one nginx instance. ^ca14484a
    "type": "text",
    "x": 816,
    "y": 764,
-   "width": 176.0,
+   "width": 175.0,
    "height": 55.2,
    "angle": 0,
    "strokeColor": "#1a1a1a",
@@ -4009,9 +4007,9 @@ files by one nginx instance. ^ca14484a
    "updated": 1795602261034,
    "link": null,
    "locked": false,
-   "text": "Hooks read and update\nshared state [selector,\ndispatch]",
-   "originalText": "Hooks read and update\nshared state [selector,\ndispatch]",
-   "rawText": "Hooks read and update\nshared state [selector,\ndispatch]",
+   "text": "Hooks read, update\nshared state [selector,\ndispatch]",
+   "originalText": "Hooks read, update\nshared state [selector,\ndispatch]",
+   "rawText": "Hooks read, update\nshared state [selector,\ndispatch]",
    "fontSize": 16,
    "fontFamily": 7,
    "textAlign": "left",
@@ -4301,9 +4299,9 @@ files by one nginx instance. ^ca14484a
   {
    "id": "10dfd83b",
    "type": "text",
-   "x": 865.0,
+   "x": 886.0,
    "y": 306,
-   "width": 175.0,
+   "width": 154.0,
    "height": 55.2,
    "angle": 0,
    "strokeColor": "#1a1a1a",
@@ -4324,9 +4322,9 @@ files by one nginx instance. ^ca14484a
    "updated": 1795602261034,
    "link": null,
    "locked": false,
-   "text": "Calls /api/v1 with JWE;\nrefresh cookie on /auth\n[REST/HTTPS, JSON]",
-   "originalText": "Calls /api/v1 with JWE;\nrefresh cookie on /auth\n[REST/HTTPS, JSON]",
-   "rawText": "Calls /api/v1 with JWE;\nrefresh cookie on /auth\n[REST/HTTPS, JSON]",
+   "text": "Calls /api/v1 with\nJWE, cookie\n[REST/HTTPS, JSON]",
+   "originalText": "Calls /api/v1 with\nJWE, cookie\n[REST/HTTPS, JSON]",
+   "rawText": "Calls /api/v1 with\nJWE, cookie\n[REST/HTTPS, JSON]",
    "fontSize": 16,
    "fontFamily": 7,
    "textAlign": "right",
@@ -4721,10 +4719,10 @@ files by one nginx instance. ^ca14484a
   {
    "id": "ca605590",
    "type": "text",
-   "x": 513.5,
-   "y": 929,
-   "width": 125.0,
-   "height": 55.2,
+   "x": 528.0,
+   "y": 910,
+   "width": 96.0,
+   "height": 73.6,
    "angle": 0,
    "strokeColor": "#1a1a1a",
    "backgroundColor": "transparent",
@@ -4744,9 +4742,9 @@ files by one nginx instance. ^ca14484a
    "updated": 1795602261034,
    "link": null,
    "locked": false,
-   "text": "Uses button\nand field\nbehaviour [hook]",
-   "originalText": "Uses button\nand field\nbehaviour [hook]",
-   "rawText": "Uses button\nand field\nbehaviour [hook]",
+   "text": "Uses button,\nfield, dialog\nbehaviour\n[props]",
+   "originalText": "Uses button,\nfield, dialog\nbehaviour\n[props]",
+   "rawText": "Uses button,\nfield, dialog\nbehaviour\n[props]",
    "fontSize": 16,
    "fontFamily": 7,
    "textAlign": "center",
@@ -4763,10 +4761,10 @@ files by one nginx instance. ^ca14484a
   {
    "id": "r_auth_google",
    "type": "arrow",
-   "x": 37,
+   "x": 42,
    "y": 1171,
-   "width": 15,
-   "height": 285,
+   "width": 20,
+   "height": 229,
    "angle": 0,
    "strokeColor": "#555555",
    "backgroundColor": "transparent",
@@ -4792,12 +4790,12 @@ files by one nginx instance. ^ca14484a
      0
     ],
     [
-     -15,
+     -20,
      0
     ],
     [
-     -15,
-     285
+     -20,
+     229
     ]
    ],
    "lastCommittedPoint": null,
@@ -4831,7 +4829,7 @@ files by one nginx instance. ^ca14484a
    "id": "6e42e82b",
    "type": "text",
    "x": 30,
-   "y": 1400,
+   "y": 1343,
    "width": 143.0,
    "height": 36.8,
    "angle": 0,
@@ -4872,10 +4870,10 @@ files by one nginx instance. ^ca14484a
   {
    "id": "r_pms_paypal",
    "type": "arrow",
-   "x": 300,
+   "x": 347,
    "y": 1240,
    "width": 0,
-   "height": 216,
+   "height": 160,
    "angle": 0,
    "strokeColor": "#555555",
    "backgroundColor": "transparent",
@@ -4902,7 +4900,7 @@ files by one nginx instance. ^ca14484a
     ],
     [
      0,
-     216
+     160
     ]
    ],
    "lastCommittedPoint": null,
@@ -4913,7 +4911,7 @@ files by one nginx instance. ^ca14484a
     "elementId": "pms_components",
     "mode": "orbit",
     "fixedPoint": [
-     0.649,
+     0.9603,
      1
     ]
    },
@@ -4921,7 +4919,7 @@ files by one nginx instance. ^ca14484a
     "elementId": "payment_gateway",
     "mode": "orbit",
     "fixedPoint": [
-     0.5333,
+     0.7713,
      0
     ]
    },
@@ -4935,8 +4933,8 @@ files by one nginx instance. ^ca14484a
   {
    "id": "cb56a5b3",
    "type": "text",
-   "x": 308,
-   "y": 1400,
+   "x": 355,
+   "y": 1343,
    "width": 94.0,
    "height": 55.2,
    "angle": 0,
@@ -4977,10 +4975,10 @@ files by one nginx instance. ^ca14484a
   {
    "id": "r_profile_r2",
    "type": "arrow",
-   "x": 440,
+   "x": 474,
    "y": 1240,
    "width": 0,
-   "height": 216,
+   "height": 160,
    "angle": 0,
    "strokeColor": "#555555",
    "backgroundColor": "transparent",
@@ -5007,7 +5005,7 @@ files by one nginx instance. ^ca14484a
     ],
     [
      0,
-     216
+     160
     ]
    ],
    "lastCommittedPoint": null,
@@ -5018,7 +5016,7 @@ files by one nginx instance. ^ca14484a
     "elementId": "profile_components",
     "mode": "orbit",
     "fixedPoint": [
-     0.5166,
+     0.7417,
      1
     ]
    },
@@ -5026,7 +5024,7 @@ files by one nginx instance. ^ca14484a
     "elementId": "object_storage",
     "mode": "orbit",
     "fixedPoint": [
-     0.168,
+     0.3103,
      0
     ]
    },
@@ -5040,8 +5038,8 @@ files by one nginx instance. ^ca14484a
   {
    "id": "75de6167",
    "type": "text",
-   "x": 448,
-   "y": 1400,
+   "x": 482,
+   "y": 1343,
    "width": 79.0,
    "height": 36.8,
    "angle": 0,
@@ -5082,10 +5080,10 @@ files by one nginx instance. ^ca14484a
   {
    "id": "r_property_r2",
    "type": "arrow",
-   "x": 592,
+   "x": 580,
    "y": 1240,
    "width": 0,
-   "height": 216,
+   "height": 160,
    "angle": 0,
    "strokeColor": "#555555",
    "backgroundColor": "transparent",
@@ -5112,7 +5110,7 @@ files by one nginx instance. ^ca14484a
     ],
     [
      0,
-     216
+     160
     ]
    ],
    "lastCommittedPoint": null,
@@ -5123,7 +5121,7 @@ files by one nginx instance. ^ca14484a
     "elementId": "property_components",
     "mode": "orbit",
     "fixedPoint": [
-     0.4636,
+     0.3841,
      1
     ]
    },
@@ -5131,7 +5129,7 @@ files by one nginx instance. ^ca14484a
     "elementId": "object_storage",
     "mode": "orbit",
     "fixedPoint": [
-     0.776,
+     0.7672,
      0
     ]
    },
@@ -5145,10 +5143,10 @@ files by one nginx instance. ^ca14484a
   {
    "id": "cdf92f56",
    "type": "text",
-   "x": 600,
-   "y": 1400,
-   "width": 118.0,
-   "height": 36.8,
+   "x": 588,
+   "y": 1343,
+   "width": 85.0,
+   "height": 55.2,
    "angle": 0,
    "strokeColor": "#1a1a1a",
    "backgroundColor": "transparent",
@@ -5168,9 +5166,9 @@ files by one nginx instance. ^ca14484a
    "updated": 1795602261034,
    "link": null,
    "locked": false,
-   "text": "Loads room\nimages [HTTPS]",
-   "originalText": "Loads room\nimages [HTTPS]",
-   "rawText": "Loads room\nimages [HTTPS]",
+   "text": "Loads room\nimages\n[HTTPS]",
+   "originalText": "Loads room\nimages\n[HTTPS]",
+   "rawText": "Loads room\nimages\n[HTTPS]",
    "fontSize": 16,
    "fontFamily": 7,
    "textAlign": "left",
@@ -5187,10 +5185,10 @@ files by one nginx instance. ^ca14484a
   {
    "id": "legend-frame",
    "type": "rectangle",
-   "x": 724,
-   "y": 1402,
-   "width": 456,
-   "height": 262,
+   "x": 704,
+   "y": 1342,
+   "width": 476,
+   "height": 224,
    "angle": 0,
    "strokeColor": "#444444",
    "backgroundColor": "transparent",
@@ -5219,8 +5217,8 @@ files by one nginx instance. ^ca14484a
   {
    "id": "632cf1c4",
    "type": "text",
-   "x": 736,
-   "y": 1406,
+   "x": 716,
+   "y": 1347,
    "width": 59.0,
    "height": 20.7,
    "angle": 0,
@@ -5261,8 +5259,8 @@ files by one nginx instance. ^ca14484a
   {
    "id": "legend-box0",
    "type": "rectangle",
-   "x": 736,
-   "y": 1433,
+   "x": 716,
+   "y": 1440,
    "width": 46,
    "height": 15,
    "angle": 0,
@@ -5293,8 +5291,8 @@ files by one nginx instance. ^ca14484a
   {
    "id": "0b015861",
    "type": "text",
-   "x": 794,
-   "y": 1431,
+   "x": 772,
+   "y": 1438,
    "width": 50.0,
    "height": 18.4,
    "angle": 0,
@@ -5335,8 +5333,8 @@ files by one nginx instance. ^ca14484a
   {
    "id": "legend-box1",
    "type": "rectangle",
-   "x": 736,
-   "y": 1455,
+   "x": 716,
+   "y": 1374,
    "width": 46,
    "height": 15,
    "angle": 0,
@@ -5367,8 +5365,8 @@ files by one nginx instance. ^ca14484a
   {
    "id": "dd8f09a0",
    "type": "text",
-   "x": 794,
-   "y": 1453,
+   "x": 772,
+   "y": 1372,
    "width": 306.0,
    "height": 18.4,
    "angle": 0,
@@ -5409,8 +5407,8 @@ files by one nginx instance. ^ca14484a
   {
    "id": "legend-box2",
    "type": "rectangle",
-   "x": 736,
-   "y": 1477,
+   "x": 716,
+   "y": 1396,
    "width": 46,
    "height": 15,
    "angle": 0,
@@ -5441,8 +5439,8 @@ files by one nginx instance. ^ca14484a
   {
    "id": "0873f9cb",
    "type": "text",
-   "x": 794,
-   "y": 1475,
+   "x": 772,
+   "y": 1394,
    "width": 251.0,
    "height": 18.4,
    "angle": 0,
@@ -5483,8 +5481,8 @@ files by one nginx instance. ^ca14484a
   {
    "id": "legend-bnd",
    "type": "rectangle",
-   "x": 736,
-   "y": 1499,
+   "x": 716,
+   "y": 1418,
    "width": 46,
    "height": 15,
    "angle": 0,
@@ -5515,8 +5513,8 @@ files by one nginx instance. ^ca14484a
   {
    "id": "2dbfddf3",
    "type": "text",
-   "x": 794,
-   "y": 1497,
+   "x": 772,
+   "y": 1416,
    "width": 262.0,
    "height": 18.4,
    "angle": 0,
@@ -5557,8 +5555,8 @@ files by one nginx instance. ^ca14484a
   {
    "id": "legend-ar0",
    "type": "arrow",
-   "x": 736,
-   "y": 1528,
+   "x": 892,
+   "y": 1447,
    "width": 46,
    "height": 0,
    "angle": 0,
@@ -5603,8 +5601,8 @@ files by one nginx instance. ^ca14484a
   {
    "id": "2f2837f1",
    "type": "text",
-   "x": 794,
-   "y": 1519,
+   "x": 950,
+   "y": 1438,
    "width": 173.0,
    "height": 18.4,
    "angle": 0,
@@ -5645,10 +5643,10 @@ files by one nginx instance. ^ca14484a
   {
    "id": "ca14484a",
    "type": "text",
-   "x": 736,
-   "y": 1545,
-   "width": 337.0,
-   "height": 110.4,
+   "x": 716,
+   "y": 1464,
+   "width": 400.0,
+   "height": 92.0,
    "angle": 0,
    "strokeColor": "#1a1a1a",
    "backgroundColor": "transparent",
@@ -5668,9 +5666,9 @@ files by one nginx instance. ^ca14484a
    "updated": 1795602261034,
    "link": null,
    "locked": false,
-   "text": "Text in [brackets] on an arrow is the channel.\nArrow points from caller to callee.\nArrow on the group = every package in it.\nStacked boxes = number of running instances.\nNone here: one SPA, served as static\nfiles by one nginx instance.",
-   "originalText": "Text in [brackets] on an arrow is the channel.\nArrow points from caller to callee.\nArrow on the group = every package in it.\nStacked boxes = number of running instances.\nNone here: one SPA, served as static\nfiles by one nginx instance.",
-   "rawText": "Text in [brackets] on an arrow is the channel.\nArrow points from caller to callee.\nArrow on the group = every package in it.\nStacked boxes = number of running instances.\nNone here: one SPA, served as static\nfiles by one nginx instance.",
+   "text": "Text in [brackets] on an arrow is the channel.\nArrow points from caller to callee.\nArrow on the group = every package in it.\nStacked boxes = number of running instances.\nNone here: one SPA, served as static files by one nginx.",
+   "originalText": "Text in [brackets] on an arrow is the channel.\nArrow points from caller to callee.\nArrow on the group = every package in it.\nStacked boxes = number of running instances.\nNone here: one SPA, served as static files by one nginx.",
+   "rawText": "Text in [brackets] on an arrow is the channel.\nArrow points from caller to callee.\nArrow on the group = every package in it.\nStacked boxes = number of running instances.\nNone here: one SPA, served as static files by one nginx.",
    "fontSize": 16,
    "fontFamily": 7,
    "textAlign": "left",

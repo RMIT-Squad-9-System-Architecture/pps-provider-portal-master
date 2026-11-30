@@ -44,8 +44,7 @@ Styled Button, Label and TextField, Dialog ^441b07e2
 
 Headless Table
 [Component: React]
-No markup of its own; gives rows, states and props to the template it
-receives ^7bcc778d
+No markup; gives rows, states and props to its template ^7bcc778d
 
 Headless Action
 Button
@@ -113,8 +112,8 @@ BookingRow
 [props] ^0c63fef3
 
 Calls loader,
-action and
-row template
+action, row
+template
 [callback] ^18fda5b6
 
 Passes
@@ -124,8 +123,8 @@ RoomCard
 [props] ^803f144f
 
 Calls loader,
-action and
-card template
+action, card
+template
 [callback] ^7b68d54c
 
 Button gives
@@ -189,6 +188,12 @@ Provider Portal [Software System] ^c7pplabl
 UI [Component Group] ^c7uilabl
 
 Hook [Component Group] ^c7hklabl
+
+Uses styled elements [props] ^c7bkrelb
+
+Uses styled
+elements
+[props] ^c7prrelb
 
 %%
 ## Drawing
@@ -288,7 +293,7 @@ Hook [Component Group] ^c7hklabl
    "x": 8,
    "y": 98,
    "width": 1164,
-   "height": 936,
+   "height": 996,
    "angle": 0,
    "strokeColor": "#444444",
    "backgroundColor": "transparent",
@@ -318,7 +323,7 @@ Hook [Component Group] ^c7hklabl
    "id": "ea8ee854",
    "type": "text",
    "x": 22,
-   "y": 1007.3,
+   "y": 1067.3,
    "width": 335.0,
    "height": 20.7,
    "angle": 0,
@@ -360,7 +365,7 @@ Hook [Component Group] ^c7hklabl
    "id": "headless_components",
    "type": "rectangle",
    "x": 14,
-   "y": 336,
+   "y": 396,
    "width": 1152,
    "height": 662,
    "angle": 0,
@@ -392,7 +397,7 @@ Hook [Component Group] ^c7hklabl
    "id": "abf78030",
    "type": "text",
    "x": 28,
-   "y": 971.3,
+   "y": 1031.3,
    "width": 391.0,
    "height": 20.7,
    "angle": 0,
@@ -434,8 +439,8 @@ Hook [Component Group] ^c7hklabl
    "id": "booking_components",
    "type": "rectangle",
    "x": 32,
-   "y": 114,
-   "width": 280,
+   "y": 174,
+   "width": 268,
    "height": 106,
    "angle": 0,
    "strokeColor": "#2E6295",
@@ -464,6 +469,10 @@ Hook [Component Group] ^c7hklabl
     {
      "type": "arrow",
      "id": "r_tbl_bk"
+    },
+    {
+     "type": "arrow",
+     "id": "r_bk_reuse"
     }
    ],
    "updated": 1795963189343,
@@ -479,8 +488,8 @@ Hook [Component Group] ^c7hklabl
   {
    "id": "65e24ebd",
    "type": "text",
-   "x": 61.0,
-   "y": 130.2,
+   "x": 55.0,
+   "y": 190.2,
    "width": 222.0,
    "height": 73.6,
    "angle": 0,
@@ -523,9 +532,9 @@ Hook [Component Group] ^c7hklabl
   {
    "id": "property_components",
    "type": "rectangle",
-   "x": 324,
-   "y": 114,
-   "width": 276,
+   "x": 330,
+   "y": 174,
+   "width": 230,
    "height": 106,
    "angle": 0,
    "strokeColor": "#2E6295",
@@ -554,6 +563,10 @@ Hook [Component Group] ^c7hklabl
     {
      "type": "arrow",
      "id": "r_tbl_pr"
+    },
+    {
+     "type": "arrow",
+     "id": "r_pr_reuse"
     }
    ],
    "updated": 1795963189343,
@@ -569,8 +582,8 @@ Hook [Component Group] ^c7hklabl
   {
    "id": "3780846e",
    "type": "text",
-   "x": 355.5,
-   "y": 139.4,
+   "x": 338.5,
+   "y": 199.4,
    "width": 213.0,
    "height": 55.2,
    "angle": 0,
@@ -613,9 +626,9 @@ Hook [Component Group] ^c7hklabl
   {
    "id": "reusable_components",
    "type": "rectangle",
-   "x": 628,
-   "y": 114,
-   "width": 520,
+   "x": 696,
+   "y": 174,
+   "width": 452,
    "height": 106,
    "angle": 0,
    "strokeColor": "#2E6295",
@@ -648,6 +661,14 @@ Hook [Component Group] ^c7hklabl
     {
      "type": "arrow",
      "id": "r_re_ff"
+    },
+    {
+     "type": "arrow",
+     "id": "r_bk_reuse"
+    },
+    {
+     "type": "arrow",
+     "id": "r_pr_reuse"
     }
    ],
    "updated": 1795963189343,
@@ -663,8 +684,8 @@ Hook [Component Group] ^c7hklabl
   {
    "id": "441b07e2",
    "type": "text",
-   "x": 730.0,
-   "y": 139.4,
+   "x": 764.0,
+   "y": 199.4,
    "width": 316.0,
    "height": 55.2,
    "angle": 0,
@@ -708,7 +729,7 @@ Hook [Component Group] ^c7hklabl
    "id": "headless_table",
    "type": "rectangle",
    "x": 32,
-   "y": 364,
+   "y": 424,
    "width": 568,
    "height": 130,
    "angle": 0,
@@ -765,10 +786,10 @@ Hook [Component Group] ^c7hklabl
   {
    "id": "7bcc778d",
    "type": "text",
-   "x": 56.5,
-   "y": 392.2,
-   "width": 519.0,
-   "height": 73.6,
+   "x": 104.0,
+   "y": 461.4,
+   "width": 424.0,
+   "height": 55.2,
    "angle": 0,
    "strokeColor": "#ffffff",
    "backgroundColor": "transparent",
@@ -790,9 +811,9 @@ Hook [Component Group] ^c7hklabl
    "updated": 1795963189343,
    "link": null,
    "locked": false,
-   "text": "Headless Table\n[Component: React]\nNo markup of its own; gives rows, states and props to the template it\nreceives",
-   "originalText": "Headless Table\n[Component: React]\nNo markup of its own; gives rows, states and props to the template it\nreceives",
-   "rawText": "Headless Table\n[Component: React]\nNo markup of its own; gives rows, states and props to the template it\nreceives",
+   "text": "Headless Table\n[Component: React]\nNo markup; gives rows, states and props to its template",
+   "originalText": "Headless Table\n[Component: React]\nNo markup; gives rows, states and props to its template",
+   "rawText": "Headless Table\n[Component: React]\nNo markup; gives rows, states and props to its template",
    "fontSize": 16,
    "fontFamily": 7,
    "textAlign": "center",
@@ -810,7 +831,7 @@ Hook [Component Group] ^c7hklabl
    "id": "headless_action_button",
    "type": "rectangle",
    "x": 616,
-   "y": 364,
+   "y": 424,
    "width": 176,
    "height": 130,
    "angle": 0,
@@ -856,7 +877,7 @@ Hook [Component Group] ^c7hklabl
    "id": "5bb199d0",
    "type": "text",
    "x": 630.0,
-   "y": 383.0,
+   "y": 443.0,
    "width": 148.0,
    "height": 92.0,
    "angle": 0,
@@ -900,7 +921,7 @@ Hook [Component Group] ^c7hklabl
    "id": "headless_confirm",
    "type": "rectangle",
    "x": 804,
-   "y": 364,
+   "y": 424,
    "width": 170,
    "height": 130,
    "angle": 0,
@@ -946,7 +967,7 @@ Hook [Component Group] ^c7hklabl
    "id": "6cd62e88",
    "type": "text",
    "x": 815.0,
-   "y": 383.0,
+   "y": 443.0,
    "width": 148.0,
    "height": 92.0,
    "angle": 0,
@@ -990,7 +1011,7 @@ Hook [Component Group] ^c7hklabl
    "id": "headless_form_field",
    "type": "rectangle",
    "x": 986,
-   "y": 364,
+   "y": 424,
    "width": 162,
    "height": 130,
    "angle": 0,
@@ -1036,7 +1057,7 @@ Hook [Component Group] ^c7hklabl
    "id": "5f18eb08",
    "type": "text",
    "x": 992.0,
-   "y": 392.2,
+   "y": 452.2,
    "width": 150.0,
    "height": 73.6,
    "angle": 0,
@@ -1080,7 +1101,7 @@ Hook [Component Group] ^c7hklabl
    "id": "use_headless_table",
    "type": "rectangle",
    "x": 32,
-   "y": 610,
+   "y": 670,
    "width": 568,
    "height": 130,
    "angle": 0,
@@ -1134,7 +1155,7 @@ Hook [Component Group] ^c7hklabl
    "id": "ef6b4569",
    "type": "text",
    "x": 52.5,
-   "y": 647.4,
+   "y": 707.4,
    "width": 527.0,
    "height": 55.2,
    "angle": 0,
@@ -1178,7 +1199,7 @@ Hook [Component Group] ^c7hklabl
    "id": "use_action_button",
    "type": "rectangle",
    "x": 616,
-   "y": 610,
+   "y": 670,
    "width": 176,
    "height": 130,
    "angle": 0,
@@ -1220,7 +1241,7 @@ Hook [Component Group] ^c7hklabl
    "id": "f097181a",
    "type": "text",
    "x": 626.5,
-   "y": 619.8,
+   "y": 679.8,
    "width": 155.0,
    "height": 110.4,
    "angle": 0,
@@ -1264,7 +1285,7 @@ Hook [Component Group] ^c7hklabl
    "id": "use_confirm",
    "type": "rectangle",
    "x": 804,
-   "y": 610,
+   "y": 670,
    "width": 170,
    "height": 130,
    "angle": 0,
@@ -1306,7 +1327,7 @@ Hook [Component Group] ^c7hklabl
    "id": "97768f0c",
    "type": "text",
    "x": 812.0,
-   "y": 629.0,
+   "y": 689.0,
    "width": 154.0,
    "height": 92.0,
    "angle": 0,
@@ -1350,7 +1371,7 @@ Hook [Component Group] ^c7hklabl
    "id": "use_form_field",
    "type": "rectangle",
    "x": 986,
-   "y": 610,
+   "y": 670,
    "width": 162,
    "height": 130,
    "angle": 0,
@@ -1392,7 +1413,7 @@ Hook [Component Group] ^c7hklabl
    "id": "6b33935e",
    "type": "text",
    "x": 995.5,
-   "y": 619.8,
+   "y": 679.8,
    "width": 143.0,
    "height": 110.4,
    "angle": 0,
@@ -1436,7 +1457,7 @@ Hook [Component Group] ^c7hklabl
    "id": "use_paged_loader",
    "type": "rectangle",
    "x": 32,
-   "y": 822,
+   "y": 882,
    "width": 180,
    "height": 108,
    "angle": 0,
@@ -1478,7 +1499,7 @@ Hook [Component Group] ^c7hklabl
    "id": "ab9f2bae",
    "type": "text",
    "x": 40.5,
-   "y": 830.0,
+   "y": 890.0,
    "width": 163.0,
    "height": 92.0,
    "angle": 0,
@@ -1522,7 +1543,7 @@ Hook [Component Group] ^c7hklabl
    "id": "use_selection",
    "type": "rectangle",
    "x": 226,
-   "y": 822,
+   "y": 882,
    "width": 180,
    "height": 108,
    "angle": 0,
@@ -1564,7 +1585,7 @@ Hook [Component Group] ^c7hklabl
    "id": "670c37f0",
    "type": "text",
    "x": 242.5,
-   "y": 830.0,
+   "y": 890.0,
    "width": 147.0,
    "height": 92.0,
    "angle": 0,
@@ -1608,7 +1629,7 @@ Hook [Component Group] ^c7hklabl
    "id": "use_polling",
    "type": "rectangle",
    "x": 420,
-   "y": 822,
+   "y": 882,
    "width": 180,
    "height": 108,
    "angle": 0,
@@ -1650,7 +1671,7 @@ Hook [Component Group] ^c7hklabl
    "id": "614319c9",
    "type": "text",
    "x": 428.0,
-   "y": 830.0,
+   "y": 890.0,
    "width": 164.0,
    "height": 92.0,
    "angle": 0,
@@ -1694,7 +1715,7 @@ Hook [Component Group] ^c7hklabl
    "id": "r_bk_tbl",
    "type": "arrow",
    "x": 72,
-   "y": 226,
+   "y": 286,
    "width": 0,
    "height": 132,
    "angle": 0,
@@ -1734,7 +1755,7 @@ Hook [Component Group] ^c7hklabl
     "elementId": "booking_components",
     "mode": "orbit",
     "fixedPoint": [
-     0.1429,
+     0.1493,
      1
     ]
    },
@@ -1757,7 +1778,7 @@ Hook [Component Group] ^c7hklabl
    "id": "0c63fef3",
    "type": "text",
    "x": 80,
-   "y": 232,
+   "y": 292,
    "width": 106.0,
    "height": 92.0,
    "angle": 0,
@@ -1799,7 +1820,7 @@ Hook [Component Group] ^c7hklabl
    "id": "r_tbl_bk",
    "type": "arrow",
    "x": 204,
-   "y": 358,
+   "y": 418,
    "width": 0,
    "height": 132,
    "angle": 0,
@@ -1847,7 +1868,7 @@ Hook [Component Group] ^c7hklabl
     "elementId": "booking_components",
     "mode": "orbit",
     "fixedPoint": [
-     0.6143,
+     0.6418,
      1
     ]
    },
@@ -1862,8 +1883,8 @@ Hook [Component Group] ^c7hklabl
    "id": "18fda5b6",
    "type": "text",
    "x": 212,
-   "y": 232,
-   "width": 103.0,
+   "y": 292,
+   "width": 96.0,
    "height": 73.6,
    "angle": 0,
    "strokeColor": "#1a1a1a",
@@ -1884,9 +1905,9 @@ Hook [Component Group] ^c7hklabl
    "updated": 1795963189343,
    "link": null,
    "locked": false,
-   "text": "Calls loader,\naction and\nrow template\n[callback]",
-   "originalText": "Calls loader,\naction and\nrow template\n[callback]",
-   "rawText": "Calls loader,\naction and\nrow template\n[callback]",
+   "text": "Calls loader,\naction, row\ntemplate\n[callback]",
+   "originalText": "Calls loader,\naction, row\ntemplate\n[callback]",
+   "rawText": "Calls loader,\naction, row\ntemplate\n[callback]",
    "fontSize": 16,
    "fontFamily": 7,
    "textAlign": "left",
@@ -1904,7 +1925,7 @@ Hook [Component Group] ^c7hklabl
    "id": "r_pr_tbl",
    "type": "arrow",
    "x": 364,
-   "y": 226,
+   "y": 286,
    "width": 0,
    "height": 132,
    "angle": 0,
@@ -1944,7 +1965,7 @@ Hook [Component Group] ^c7hklabl
     "elementId": "property_components",
     "mode": "orbit",
     "fixedPoint": [
-     0.1449,
+     0.1478,
      1
     ]
    },
@@ -1967,7 +1988,7 @@ Hook [Component Group] ^c7hklabl
    "id": "803f144f",
    "type": "text",
    "x": 372,
-   "y": 232,
+   "y": 292,
    "width": 92.0,
    "height": 92.0,
    "angle": 0,
@@ -2009,7 +2030,7 @@ Hook [Component Group] ^c7hklabl
    "id": "r_tbl_pr",
    "type": "arrow",
    "x": 496,
-   "y": 358,
+   "y": 418,
    "width": 0,
    "height": 132,
    "angle": 0,
@@ -2057,7 +2078,7 @@ Hook [Component Group] ^c7hklabl
     "elementId": "property_components",
     "mode": "orbit",
     "fixedPoint": [
-     0.6232,
+     0.7217,
      1
     ]
    },
@@ -2072,8 +2093,8 @@ Hook [Component Group] ^c7hklabl
    "id": "7b68d54c",
    "type": "text",
    "x": 504,
-   "y": 232,
-   "width": 110.0,
+   "y": 292,
+   "width": 96.0,
    "height": 73.6,
    "angle": 0,
    "strokeColor": "#1a1a1a",
@@ -2094,9 +2115,9 @@ Hook [Component Group] ^c7hklabl
    "updated": 1795963189343,
    "link": null,
    "locked": false,
-   "text": "Calls loader,\naction and\ncard template\n[callback]",
-   "originalText": "Calls loader,\naction and\ncard template\n[callback]",
-   "rawText": "Calls loader,\naction and\ncard template\n[callback]",
+   "text": "Calls loader,\naction, card\ntemplate\n[callback]",
+   "originalText": "Calls loader,\naction, card\ntemplate\n[callback]",
+   "rawText": "Calls loader,\naction, card\ntemplate\n[callback]",
    "fontSize": 16,
    "fontFamily": 7,
    "textAlign": "left",
@@ -2113,8 +2134,8 @@ Hook [Component Group] ^c7hklabl
   {
    "id": "r_re_ab",
    "type": "arrow",
-   "x": 660,
-   "y": 226,
+   "x": 740,
+   "y": 286,
    "width": 0,
    "height": 132,
    "angle": 0,
@@ -2154,7 +2175,7 @@ Hook [Component Group] ^c7hklabl
     "elementId": "reusable_components",
     "mode": "orbit",
     "fixedPoint": [
-     0.0615,
+     0.0973,
      1
     ]
    },
@@ -2162,7 +2183,7 @@ Hook [Component Group] ^c7hklabl
     "elementId": "headless_action_button",
     "mode": "orbit",
     "fixedPoint": [
-     0.25,
+     0.7045,
      0
     ]
    },
@@ -2176,8 +2197,8 @@ Hook [Component Group] ^c7hklabl
   {
    "id": "6b809359",
    "type": "text",
-   "x": 668,
-   "y": 241,
+   "x": 748,
+   "y": 301,
    "width": 95.0,
    "height": 55.2,
    "angle": 0,
@@ -2218,8 +2239,8 @@ Hook [Component Group] ^c7hklabl
   {
    "id": "r_re_cf",
    "type": "arrow",
-   "x": 848,
-   "y": 226,
+   "x": 888,
+   "y": 286,
    "width": 0,
    "height": 132,
    "angle": 0,
@@ -2259,7 +2280,7 @@ Hook [Component Group] ^c7hklabl
     "elementId": "reusable_components",
     "mode": "orbit",
     "fixedPoint": [
-     0.4231,
+     0.4248,
      1
     ]
    },
@@ -2267,7 +2288,7 @@ Hook [Component Group] ^c7hklabl
     "elementId": "headless_confirm",
     "mode": "orbit",
     "fixedPoint": [
-     0.2588,
+     0.4941,
      0
     ]
    },
@@ -2281,8 +2302,8 @@ Hook [Component Group] ^c7hklabl
   {
    "id": "9dec224a",
    "type": "text",
-   "x": 856,
-   "y": 241,
+   "x": 896,
+   "y": 301,
    "width": 91.0,
    "height": 55.2,
    "angle": 0,
@@ -2323,8 +2344,8 @@ Hook [Component Group] ^c7hklabl
   {
    "id": "r_re_ff",
    "type": "arrow",
-   "x": 1030,
-   "y": 226,
+   "x": 1050,
+   "y": 286,
    "width": 0,
    "height": 132,
    "angle": 0,
@@ -2364,7 +2385,7 @@ Hook [Component Group] ^c7hklabl
     "elementId": "reusable_components",
     "mode": "orbit",
     "fixedPoint": [
-     0.7731,
+     0.7832,
      1
     ]
    },
@@ -2372,7 +2393,7 @@ Hook [Component Group] ^c7hklabl
     "elementId": "headless_form_field",
     "mode": "orbit",
     "fixedPoint": [
-     0.2716,
+     0.3951,
      0
     ]
    },
@@ -2386,8 +2407,8 @@ Hook [Component Group] ^c7hklabl
   {
    "id": "00da9106",
    "type": "text",
-   "x": 1038,
-   "y": 232,
+   "x": 1058,
+   "y": 292,
    "width": 73.0,
    "height": 73.6,
    "angle": 0,
@@ -2429,7 +2450,7 @@ Hook [Component Group] ^c7hklabl
    "id": "r_t_h",
    "type": "arrow",
    "x": 316,
-   "y": 500,
+   "y": 560,
    "width": 0,
    "height": 104,
    "angle": 0,
@@ -2492,7 +2513,7 @@ Hook [Component Group] ^c7hklabl
    "id": "a4b36d13",
    "type": "text",
    "x": 324,
-   "y": 540,
+   "y": 600,
    "width": 181.0,
    "height": 36.8,
    "angle": 0,
@@ -2534,7 +2555,7 @@ Hook [Component Group] ^c7hklabl
    "id": "r_ab_h",
    "type": "arrow",
    "x": 660,
-   "y": 500,
+   "y": 560,
    "width": 0,
    "height": 104,
    "angle": 0,
@@ -2597,7 +2618,7 @@ Hook [Component Group] ^c7hklabl
    "id": "3f8a4b03",
    "type": "text",
    "x": 668,
-   "y": 531,
+   "y": 591,
    "width": 96.0,
    "height": 55.2,
    "angle": 0,
@@ -2639,7 +2660,7 @@ Hook [Component Group] ^c7hklabl
    "id": "r_cf_h",
    "type": "arrow",
    "x": 848,
-   "y": 500,
+   "y": 560,
    "width": 0,
    "height": 104,
    "angle": 0,
@@ -2702,7 +2723,7 @@ Hook [Component Group] ^c7hklabl
    "id": "8c7ddb43",
    "type": "text",
    "x": 856,
-   "y": 531,
+   "y": 591,
    "width": 96.0,
    "height": 55.2,
    "angle": 0,
@@ -2744,7 +2765,7 @@ Hook [Component Group] ^c7hklabl
    "id": "r_ff_h",
    "type": "arrow",
    "x": 1030,
-   "y": 500,
+   "y": 560,
    "width": 0,
    "height": 104,
    "angle": 0,
@@ -2807,7 +2828,7 @@ Hook [Component Group] ^c7hklabl
    "id": "d080c6f9",
    "type": "text",
    "x": 1038,
-   "y": 531,
+   "y": 591,
    "width": 96.0,
    "height": 55.2,
    "angle": 0,
@@ -2849,7 +2870,7 @@ Hook [Component Group] ^c7hklabl
    "id": "r_h_load",
    "type": "arrow",
    "x": 122,
-   "y": 746,
+   "y": 806,
    "width": 0,
    "height": 70,
    "angle": 0,
@@ -2912,7 +2933,7 @@ Hook [Component Group] ^c7hklabl
    "id": "37a8567f",
    "type": "text",
    "x": 130,
-   "y": 763,
+   "y": 823,
    "width": 93.0,
    "height": 36.8,
    "angle": 0,
@@ -2954,7 +2975,7 @@ Hook [Component Group] ^c7hklabl
    "id": "r_h_sel",
    "type": "arrow",
    "x": 316,
-   "y": 746,
+   "y": 806,
    "width": 0,
    "height": 70,
    "angle": 0,
@@ -3017,7 +3038,7 @@ Hook [Component Group] ^c7hklabl
    "id": "d6cf9135",
    "type": "text",
    "x": 324,
-   "y": 763,
+   "y": 823,
    "width": 124.0,
    "height": 36.8,
    "angle": 0,
@@ -3059,7 +3080,7 @@ Hook [Component Group] ^c7hklabl
    "id": "r_h_poll",
    "type": "arrow",
    "x": 510,
-   "y": 746,
+   "y": 806,
    "width": 0,
    "height": 70,
    "angle": 0,
@@ -3122,7 +3143,7 @@ Hook [Component Group] ^c7hklabl
    "id": "ca7d7e7a",
    "type": "text",
    "x": 518,
-   "y": 763,
+   "y": 823,
    "width": 134.0,
    "height": 36.8,
    "angle": 0,
@@ -3164,7 +3185,7 @@ Hook [Component Group] ^c7hklabl
    "id": "legend-frame",
    "type": "rectangle",
    "x": 300,
-   "y": 1082,
+   "y": 1142,
    "width": 880,
    "height": 166,
    "angle": 0,
@@ -3196,7 +3217,7 @@ Hook [Component Group] ^c7hklabl
    "id": "0dcf3530",
    "type": "text",
    "x": 316,
-   "y": 1088,
+   "y": 1148,
    "width": 59.0,
    "height": 20.7,
    "angle": 0,
@@ -3238,7 +3259,7 @@ Hook [Component Group] ^c7hklabl
    "id": "legend-box0",
    "type": "rectangle",
    "x": 316,
-   "y": 1118,
+   "y": 1178,
    "width": 46,
    "height": 16,
    "angle": 0,
@@ -3270,7 +3291,7 @@ Hook [Component Group] ^c7hklabl
    "id": "ed0259b0",
    "type": "text",
    "x": 374,
-   "y": 1117,
+   "y": 1177,
    "width": 84.0,
    "height": 18.4,
    "angle": 0,
@@ -3312,7 +3333,7 @@ Hook [Component Group] ^c7hklabl
    "id": "legend-box1",
    "type": "rectangle",
    "x": 316,
-   "y": 1141,
+   "y": 1201,
    "width": 46,
    "height": 16,
    "angle": 0,
@@ -3344,7 +3365,7 @@ Hook [Component Group] ^c7hklabl
    "id": "05ccf859",
    "type": "text",
    "x": 374,
-   "y": 1140,
+   "y": 1200,
    "width": 226.0,
    "height": 18.4,
    "angle": 0,
@@ -3386,7 +3407,7 @@ Hook [Component Group] ^c7hklabl
    "id": "legend-bnd",
    "type": "rectangle",
    "x": 316,
-   "y": 1164,
+   "y": 1224,
    "width": 46,
    "height": 16,
    "angle": 0,
@@ -3418,7 +3439,7 @@ Hook [Component Group] ^c7hklabl
    "id": "0684d996",
    "type": "text",
    "x": 374,
-   "y": 1163,
+   "y": 1223,
    "width": 262.0,
    "height": 18.4,
    "angle": 0,
@@ -3460,7 +3481,7 @@ Hook [Component Group] ^c7hklabl
    "id": "legend-ar0",
    "type": "arrow",
    "x": 316,
-   "y": 1195,
+   "y": 1255,
    "width": 46,
    "height": 0,
    "angle": 0,
@@ -3506,7 +3527,7 @@ Hook [Component Group] ^c7hklabl
    "id": "33505b48",
    "type": "text",
    "x": 374,
-   "y": 1186,
+   "y": 1246,
    "width": 131.0,
    "height": 18.4,
    "angle": 0,
@@ -3548,7 +3569,7 @@ Hook [Component Group] ^c7hklabl
    "id": "legend-ar1",
    "type": "arrow",
    "x": 316,
-   "y": 1218,
+   "y": 1278,
    "width": 46,
    "height": 0,
    "angle": 0,
@@ -3594,7 +3615,7 @@ Hook [Component Group] ^c7hklabl
    "id": "9ee06631",
    "type": "text",
    "x": 374,
-   "y": 1209,
+   "y": 1269,
    "width": 240.0,
    "height": 18.4,
    "angle": 0,
@@ -3636,7 +3657,7 @@ Hook [Component Group] ^c7hklabl
    "id": "fd8ef1cd",
    "type": "text",
    "x": 700,
-   "y": 1117,
+   "y": 1177,
    "width": 425.0,
    "height": 110.4,
    "angle": 0,
@@ -3680,7 +3701,7 @@ Hook [Component Group] ^c7hklabl
    "x": 0,
    "y": 90,
    "width": 1180,
-   "height": 980,
+   "height": 1040,
    "angle": 0,
    "strokeColor": "#444444",
    "backgroundColor": "transparent",
@@ -3709,7 +3730,7 @@ Hook [Component Group] ^c7hklabl
    "id": "c7pplabl",
    "type": "text",
    "x": 14,
-   "y": 1043.3,
+   "y": 1103.3,
    "width": 287.0,
    "height": 20.7,
    "angle": 0,
@@ -3750,7 +3771,7 @@ Hook [Component Group] ^c7hklabl
    "id": "ui_group",
    "type": "rectangle",
    "x": 22,
-   "y": 346,
+   "y": 406,
    "width": 1136,
    "height": 180,
    "angle": 0,
@@ -3781,7 +3802,7 @@ Hook [Component Group] ^c7hklabl
    "id": "c7uilabl",
    "type": "text",
    "x": 36,
-   "y": 499.3,
+   "y": 559.3,
    "width": 188.0,
    "height": 20.7,
    "angle": 0,
@@ -3822,7 +3843,7 @@ Hook [Component Group] ^c7hklabl
    "id": "hook_group",
    "type": "rectangle",
    "x": 22,
-   "y": 592,
+   "y": 652,
    "width": 1136,
    "height": 370,
    "angle": 0,
@@ -3853,7 +3874,7 @@ Hook [Component Group] ^c7hklabl
    "id": "c7hklabl",
    "type": "text",
    "x": 36,
-   "y": 935.3,
+   "y": 995.3,
    "width": 208.0,
    "height": 20.7,
    "angle": 0,
@@ -3879,6 +3900,220 @@ Hook [Component Group] ^c7hklabl
    "originalText": "Hook [Component Group]",
    "rawText": "Hook [Component Group]",
    "fontSize": 18,
+   "fontFamily": 7,
+   "textAlign": "left",
+   "verticalAlign": "top",
+   "containerId": null,
+   "lineHeight": 1.15,
+   "autoResize": true,
+   "hasTextLink": false,
+   "created": null,
+   "labelPosition": null,
+   "baseFontSize": null
+  },
+  {
+   "id": "r_bk_reuse",
+   "type": "arrow",
+   "x": 166,
+   "y": 168,
+   "width": 756,
+   "height": 32,
+   "angle": 0,
+   "strokeColor": "#555555",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 0,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": null,
+   "roundness": null,
+   "seed": 119928358,
+   "version": 3,
+   "versionNonce": 1218395024,
+   "isDeleted": false,
+   "boundElements": null,
+   "updated": 1795602261122,
+   "link": null,
+   "locked": false,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     -32
+    ],
+    [
+     756,
+     -32
+    ],
+    [
+     756,
+     0
+    ]
+   ],
+   "lastCommittedPoint": null,
+   "startArrowhead": null,
+   "endArrowhead": "arrow",
+   "elbowed": false,
+   "startBinding": {
+    "elementId": "booking_components",
+    "mode": "orbit",
+    "fixedPoint": [
+     0.96051227321238,
+     0.5001
+    ]
+   },
+   "endBinding": {
+    "elementId": "reusable_components",
+    "mode": "orbit",
+    "fixedPoint": [
+     0.23333333333333334,
+     0.5001
+    ]
+   },
+   "customData": {
+    "legacyTextWrap": true
+   },
+   "created": null,
+   "hasTextLink": false
+  },
+  {
+   "id": "c7bkrelb",
+   "type": "text",
+   "x": 420,
+   "y": 112,
+   "width": 219.0,
+   "height": 18.4,
+   "angle": 0,
+   "strokeColor": "#1a1a1a",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 1,
+   "strokeStyle": "solid",
+   "roughness": 0,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": null,
+   "roundness": null,
+   "seed": 104035878,
+   "version": 2,
+   "versionNonce": 2058887056,
+   "isDeleted": false,
+   "boundElements": null,
+   "updated": 1795602261034,
+   "link": null,
+   "locked": false,
+   "text": "Uses styled elements [props]",
+   "originalText": "Uses styled elements [props]",
+   "rawText": "Uses styled elements [props]",
+   "fontSize": 16,
+   "fontFamily": 7,
+   "textAlign": "left",
+   "verticalAlign": "top",
+   "containerId": null,
+   "lineHeight": 1.15,
+   "autoResize": true,
+   "hasTextLink": false,
+   "created": null,
+   "labelPosition": null,
+   "baseFontSize": null
+  },
+  {
+   "id": "r_pr_reuse",
+   "type": "arrow",
+   "x": 566,
+   "y": 227,
+   "width": 124,
+   "height": 0,
+   "angle": 0,
+   "strokeColor": "#555555",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 0,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": null,
+   "roundness": null,
+   "seed": 119928583,
+   "version": 3,
+   "versionNonce": 1218395024,
+   "isDeleted": false,
+   "boundElements": null,
+   "updated": 1795602261122,
+   "link": null,
+   "locked": false,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     124,
+     0
+    ]
+   ],
+   "lastCommittedPoint": null,
+   "startArrowhead": null,
+   "endArrowhead": "arrow",
+   "elbowed": false,
+   "startBinding": {
+    "elementId": "property_components",
+    "mode": "orbit",
+    "fixedPoint": [
+     0.96051227321238,
+     0.5001
+    ]
+   },
+   "endBinding": {
+    "elementId": "reusable_components",
+    "mode": "orbit",
+    "fixedPoint": [
+     0.23333333333333334,
+     0.5001
+    ]
+   },
+   "customData": {
+    "legacyTextWrap": true
+   },
+   "created": null,
+   "hasTextLink": false
+  },
+  {
+   "id": "c7prrelb",
+   "type": "text",
+   "x": 574,
+   "y": 166,
+   "width": 88.0,
+   "height": 55.2,
+   "angle": 0,
+   "strokeColor": "#1a1a1a",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 1,
+   "strokeStyle": "solid",
+   "roughness": 0,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": null,
+   "roundness": null,
+   "seed": 104036103,
+   "version": 2,
+   "versionNonce": 2058887056,
+   "isDeleted": false,
+   "boundElements": null,
+   "updated": 1795602261034,
+   "link": null,
+   "locked": false,
+   "text": "Uses styled\nelements\n[props]",
+   "originalText": "Uses styled\nelements\n[props]",
+   "rawText": "Uses styled\nelements\n[props]",
+   "fontSize": 16,
    "fontFamily": 7,
    "textAlign": "left",
    "verticalAlign": "top",

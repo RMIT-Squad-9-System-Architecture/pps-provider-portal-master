@@ -30,12 +30,12 @@ design: D13
 | Hạng mục | Nội dung |
 |---|---|
 | File | [[technical-documents/c4/07-component-headless.excalidraw\|07-component-headless.excalidraw]]; SVG do script sinh, Obsidian xuất lại khi lưu |
-| Người vẽ | Tran Dinh Hai, 2026-11-30, từ bản làm việc D13. Issue [#37 (S2-08)](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/37) trên board vẫn giao Tran Nhat Minh, chờ thống nhất |
+| Người vẽ | Tran Dinh Hai, 2026-11-30, từ bản làm việc D13 (S2-08) |
 | Màu | Component nền `#1F618D`, chữ trắng, như C4 06 và D10; lệch [[c4-rules/03-excalidraw-c4-drawing#2. Ký hiệu element\|C4 Rules §2]] (nền `#85BBF0`, chữ `#1a1a1a`) |
 | Phạm vi | Bên trong Headless Components; Booking, Property, Reusable Components là hộp đóng (ARCH-D04) |
 | Convention | Component Group nét đứt cho tầng UI và tầng hook, như C4 06; mũi tên nét đứt = gọi ngược qua hàm hoặc template được truyền vào; không có mũi tên tới HttpUtil, State Management hay Gateway (H2) |
 | Tầng service và state | Không có trong headless (H2). Tầng service của cặp sơ đồ nằm ở C4 06 (Booking API); State Management là container ở C4 06 |
-| Khác bản làm việc D13 | Thêm khung UI, Hook và Provider Portal; hai nhãn bắt đầu bằng `loadBookings` và `loadRooms` thêm động từ `Passes`; khung ghi chú H1 → H7 bỏ khỏi hình (luật ở [[design-rationales/frontend-design-rationales/03-booking-and-headless-components-rationale\|Rationale FE 03]]); tiêu đề, phụ đề, chú thích và màu component |
+| Khác bản làm việc D13 | Thêm khung UI, Hook và Provider Portal; thêm hai quan hệ Booking Components, Property Components → Reusable Components (đã có ở C4 03) để sơ đồ là **một khối liền** (C4 Rules §5); hai nhãn bắt đầu bằng `loadBookings` và `loadRooms` thêm động từ `Passes`; hai nhãn gọi ngược và mô tả Headless Table rút theo giới hạn số từ; khung ghi chú H1 → H7 bỏ khỏi hình (luật ở [[design-rationales/frontend-design-rationales/03-booking-and-headless-components-rationale\|Rationale FE 03]]); tiêu đề, phụ đề, chú thích và màu component |
 
 ## 2. Element
 
@@ -62,6 +62,7 @@ Hàng xóm: `booking_components`, `property_components`, `reusable_components` (
 | Booking Components, Property Components → Headless Table: truyền hàm tải, hành động trên dòng, template riêng của trang | props | FE-U01, FE-M02, H3 |
 | Headless Table → Booking Components, Property Components: gọi lại hàm tải, hành động và template | callback | FE-U02, H3 |
 | Reusable Components → Headless Action Button, Headless Confirm, Headless Form Field | props | FE-U01, FE-M01 |
+| Booking Components, Property Components → Reusable Components: dùng nút, ô nhập, hộp thoại đã có kiểu | props | FE-M01 |
 | Headless component → hook cùng tên | hook call | FE-U02, H1, H7 |
 | useHeadlessTable → usePagedLoader, useSelection, usePolling | hook call | H5, H6; polling theo D09 F9 |
 
@@ -69,42 +70,48 @@ Hàng xóm: `booking_components`, `property_components`, `reusable_components` (
 
 ## 4. Spec
 
-Sinh từ file sơ đồ; `id` trùng element id trong file Excalidraw. `callback` là mũi tên nét đứt.
+Spec đầy đủ, sinh từ file sơ đồ theo [[c4-rules/02-c4-level-rules#4. Spec trước khi vẽ|Level Rules §4]]; `id` trùng element id trong file Excalidraw. Mọi quan hệ có `covers`; element không có `covers` là đầu mút của ít nhất một quan hệ có (U2). Mũi tên nét đứt ghi kênh `callback`.
 
 ```json
 { "title": "[Component Diagram] Headless Components",
   "elements": [
-    {"id": "headless_components", "kind": "container_boundary", "name": "Headless Components", "tech": "React hooks"},
-    {"id": "booking_components", "kind": "container", "name": "Booking Components", "tech": "React", "desc": "Booking list: rows with status badges"},
-    {"id": "headless_action_button", "kind": "component", "name": "Headless Action Button", "tech": "React", "desc": "Passes state to the button it renders", "parent": "headless_components"},
-    {"id": "headless_confirm", "kind": "component", "name": "Headless Confirm", "tech": "React", "desc": "Passes open state and handlers to a dialog", "parent": "headless_components"},
-    {"id": "headless_form_field", "kind": "component", "name": "Headless Form Field", "tech": "React", "desc": "Passes label, value and error to a field", "parent": "headless_components"},
-    {"id": "headless_table", "kind": "component", "name": "Headless Table", "tech": "React", "desc": "No markup of its own; gives rows, states and props to the template it receives", "parent": "headless_components"},
-    {"id": "property_components", "kind": "container", "name": "Property Components", "tech": "React", "desc": "Room list: cards with images"},
-    {"id": "reusable_components", "kind": "container", "name": "Reusable Components", "tech": "React, CSS", "desc": "Styled Button, Label and TextField, Dialog"},
-    {"id": "use_action_button", "kind": "component", "name": "useActionButton", "tech": "React hook", "desc": "Blocks a second click while pending; error state", "parent": "headless_components"},
-    {"id": "use_confirm", "kind": "component", "name": "useConfirm", "tech": "React hook", "desc": "Open, close, focus, waits for the answer", "parent": "headless_components"},
-    {"id": "use_form_field", "kind": "component", "name": "useFormField", "tech": "React hook", "desc": "Value, touched, error, links label to field", "parent": "headless_components"},
-    {"id": "use_headless_table", "kind": "component", "name": "useHeadlessTable", "tech": "React hook", "desc": "Combines loading, selection and refresh; keyboard and aria attributes", "parent": "headless_components"},
-    {"id": "use_paged_loader", "kind": "component", "name": "usePagedLoader", "tech": "React hook", "desc": "Keyset pages, cancel, ignores late answers", "parent": "headless_components"},
-    {"id": "use_polling", "kind": "component", "name": "usePolling", "tech": "React hook", "desc": "Repeats while the tab is visible", "parent": "headless_components"},
-    {"id": "use_selection", "kind": "component", "name": "useSelection", "tech": "React hook", "desc": "Selected row IDs, kept across refresh", "parent": "headless_components"}
+    {"id": "pp_boundary", "kind": "system_boundary", "name": "Provider Portal", "parent": "headless_components"},
+    {"id": "web_boundary", "kind": "system_boundary", "name": "Provider Web App", "parent": "headless_components"},
+    {"id": "headless_components", "kind": "container_boundary", "name": "Headless Components", "parent": "hook_group"},
+    {"id": "ui_group", "kind": "component_group", "name": "UI", "parent": "headless_components"},
+    {"id": "hook_group", "kind": "component_group", "name": "Hook", "parent": "headless_components"},
+    {"id": "booking_components", "kind": "container", "name": "Booking Components", "tech": "React", "parent": "web_boundary"},
+    {"id": "property_components", "kind": "container", "name": "Property Components", "tech": "React", "parent": "web_boundary"},
+    {"id": "reusable_components", "kind": "container", "name": "Reusable Components", "tech": "React, CSS", "parent": "web_boundary"},
+    {"id": "headless_table", "kind": "component", "name": "Headless Table", "tech": "React", "parent": "ui_group"},
+    {"id": "headless_action_button", "kind": "component", "name": "Headless Action Button", "tech": "React", "parent": "ui_group"},
+    {"id": "headless_confirm", "kind": "component", "name": "Headless Confirm", "tech": "React", "parent": "ui_group"},
+    {"id": "headless_form_field", "kind": "component", "name": "Headless Form Field", "tech": "React", "parent": "ui_group"},
+    {"id": "use_headless_table", "kind": "component", "name": "useHeadlessTable", "tech": "React hook", "parent": "hook_group"},
+    {"id": "use_action_button", "kind": "component", "name": "useActionButton", "tech": "React hook", "parent": "hook_group"},
+    {"id": "use_confirm", "kind": "component", "name": "useConfirm", "tech": "React hook", "parent": "hook_group"},
+    {"id": "use_form_field", "kind": "component", "name": "useFormField", "tech": "React hook", "parent": "hook_group"},
+    {"id": "use_paged_loader", "kind": "component", "name": "usePagedLoader", "tech": "React hook", "parent": "hook_group"},
+    {"id": "use_selection", "kind": "component", "name": "useSelection", "tech": "React hook", "parent": "hook_group"},
+    {"id": "use_polling", "kind": "component", "name": "usePolling", "tech": "React hook", "parent": "hook_group"}
   ],
   "rels": [
-    {"from": "booking_components", "to": "headless_table", "label": "Passes loadBookings, row actions, BookingRow", "tech": "props"},
-    {"from": "headless_table", "to": "booking_components", "label": "Calls loader, action and row template", "tech": "callback", "callback": true},
-    {"from": "property_components", "to": "headless_table", "label": "Passes loadRooms, row actions, RoomCard", "tech": "props"},
-    {"from": "headless_table", "to": "property_components", "label": "Calls loader, action and card template", "tech": "callback", "callback": true},
-    {"from": "reusable_components", "to": "headless_action_button", "label": "Button gives action and look", "tech": "props"},
-    {"from": "reusable_components", "to": "headless_confirm", "label": "Dialog gives texts and look", "tech": "props"},
-    {"from": "reusable_components", "to": "headless_form_field", "label": "TextField gives rule and look", "tech": "props"},
-    {"from": "headless_table", "to": "use_headless_table", "label": "Uses state and handlers", "tech": "hook call"},
-    {"from": "headless_action_button", "to": "use_action_button", "label": "Uses state and handlers", "tech": "hook call"},
-    {"from": "headless_confirm", "to": "use_confirm", "label": "Uses state and handlers", "tech": "hook call"},
-    {"from": "headless_form_field", "to": "use_form_field", "label": "Uses state and handlers", "tech": "hook call"},
-    {"from": "use_headless_table", "to": "use_paged_loader", "label": "Loads pages", "tech": "hook call"},
-    {"from": "use_headless_table", "to": "use_selection", "label": "Tracks selection", "tech": "hook call"},
-    {"from": "use_headless_table", "to": "use_polling", "label": "Schedules refresh", "tech": "hook call"}
+    {"from": "booking_components", "to": "headless_table", "label": "Passes loadBookings, row actions, BookingRow", "tech": "props", "covers": ["FE-U01", "FE-M02"]},
+    {"from": "headless_table", "to": "booking_components", "label": "Calls loader, action, row template", "tech": "callback", "covers": ["FE-U02"]},
+    {"from": "property_components", "to": "headless_table", "label": "Passes loadRooms, row actions, RoomCard", "tech": "props", "covers": ["FE-U01", "FE-M02"]},
+    {"from": "headless_table", "to": "property_components", "label": "Calls loader, action, card template", "tech": "callback", "covers": ["FE-U02"]},
+    {"from": "reusable_components", "to": "headless_action_button", "label": "Button gives action and look", "tech": "props", "covers": ["FE-U01", "FE-M01"]},
+    {"from": "reusable_components", "to": "headless_confirm", "label": "Dialog gives texts and look", "tech": "props", "covers": ["FE-U01", "FE-M01"]},
+    {"from": "reusable_components", "to": "headless_form_field", "label": "TextField gives rule and look", "tech": "props", "covers": ["FE-U01", "FE-M01"]},
+    {"from": "headless_table", "to": "use_headless_table", "label": "Uses state and handlers", "tech": "hook call", "covers": ["FE-U02"]},
+    {"from": "headless_action_button", "to": "use_action_button", "label": "Uses state and handlers", "tech": "hook call", "covers": ["FE-U02"]},
+    {"from": "headless_confirm", "to": "use_confirm", "label": "Uses state and handlers", "tech": "hook call", "covers": ["FE-U02"]},
+    {"from": "headless_form_field", "to": "use_form_field", "label": "Uses state and handlers", "tech": "hook call", "covers": ["FE-U02"]},
+    {"from": "use_headless_table", "to": "use_paged_loader", "label": "Loads pages", "tech": "hook call", "covers": ["FE-U02"]},
+    {"from": "use_headless_table", "to": "use_selection", "label": "Tracks selection", "tech": "hook call", "covers": ["FE-U02"]},
+    {"from": "use_headless_table", "to": "use_polling", "label": "Schedules refresh", "tech": "hook call", "covers": ["FE-U02"]},
+    {"from": "booking_components", "to": "reusable_components", "label": "Uses styled elements", "tech": "props", "covers": ["FE-M01"]},
+    {"from": "property_components", "to": "reusable_components", "label": "Uses styled elements", "tech": "props", "covers": ["FE-M01"]}
   ] }
 ```
 
@@ -121,6 +128,8 @@ It ships inside the single SPA build and has no release cycle of its own.
 ### 3. Resilience
 
 Kafka is not used. A changed query cancels the old request and a late answer is ignored (H5). A refresh keeps the selection by row ID (H6). A failed refresh keeps the old rows, a failed next page keeps the pages already loaded and offers a retry, and polling stops while the tab is hidden. Leaving the page cancels requests and timers.
+
+Circuit breaking, rate limiting and replication are not handled in this layer. Circuit breakers and rate limits sit in the API Gateway (D07), and HttpUtil honours `Retry-After`. Components have no replicas; the SPA files are served by one nginx instance (C4 03).
 
 ### 4. Observability
 
@@ -144,12 +153,12 @@ Components have no instances of their own. The SPA runs once per browser.
 - [x] Mọi component có công nghệ, mọi mũi tên có nhãn và kênh
 - [x] Là headless **của** component nghiệp vụ ở C4 06 (ARCH-D03); container khác là hộp đóng (ARCH-D04)
 - [x] Tầng UI và hook nhận ra được; không có mũi tên tới service, store hay backend (FE-L02, H2)
-- [x] 11 component, 14 mũi tên, 0 cắt nhau, 0 chồng (script)
+- [x] 11 component, 16 mũi tên, một đồ thị liên thông, 0 cắt nhau, 0 chồng (script)
 - [x] L1: không áp dụng (không phải backend); L2: không áp dụng
 - [x] MI: không có element nhiều instance
 - [x] Tên hàng xóm trùng frontend container
 - [ ] Mở trong Obsidian để kiểm hình
-- [ ] Đối chiếu kênh với C4 03 ở S2-10: C4 03 ghi Reusable → Headless là `[hook]`, sơ đồ này ghi `[props]`, và nhãn ở C4 03 chỉ nhắc nút và ô nhập
+- [x] Tên, loại, công nghệ và kênh khớp C4 03, C4 06 và D08 (S2-10, kiểm bằng script 2026-11-30)
 - [ ] Review
 
 ## 🔗 Liên kết kiến thức

@@ -14,7 +14,7 @@ aliases: [Booking Components Component Diagram, D12 FE Component]
 ## Text Elements
 [Component Diagram] Booking Components ^e14bd7ca
 
-Provider Portal, Team 17. Updated 2026-11-30 (layout and colours only); content approved by the team 2026-11-28 (PQ-59).
+Provider Portal, Team 17. v2, 2026-11-30 (S2-10, aligned with the other diagrams), not yet reviewed; v1 approved (PQ-59).
 Frontend component diagram 1 of 2 (ARCH-D03): the business component. Its headless component is diagram 2. ^afb09a18
 
 Provider Portal [Software System] ^d1297ade
@@ -25,7 +25,8 @@ Booking Components [Container: React] ^2e81d3f9
 
 Page
 [Container: React]
-Booking list page and booking detail page ^34c851e0
+Booking list page and booking detail
+page ^34c851e0
 
 UI [Component Group] ^7b3826f3
 
@@ -88,8 +89,8 @@ time zone ^64f10998
 
 Reusable Components
 [Container: React, CSS]
-Styled buttons, fields, tables,
-dialogs ^1e68a054
+Styled buttons, fields,
+tables, dialogs ^1e68a054
 
 State Management
 [Container: Redux
@@ -123,16 +124,17 @@ template
 Renders
 [props] ^4784cf2b
 
-Workflow passes
-loader, actions,
-template [props] ^b106ff54
+Passes loader,
+actions, template
+[props] ^b106ff54
 
 Renders rows
 through passed
 template [callback] ^5f89621a
 
-Uses buttons, fields,
-dialogs, badges [props] ^06f4c5cb
+Uses buttons,
+fields, dialogs,
+badges [props] ^06f4c5cb
 
 User filters, pages,
 archives [hook call] ^5de579f9
@@ -144,11 +146,11 @@ Confirms a
 decision
 [hook call] ^e4136eb0
 
-Validates reason, formats
-money and dates [import] ^b5a4c9fa
+Validates and
+formats [import] ^b5a4c9fa
 
-Reads session and
-cities, posts notices
+Reads session, cities;
+posts notices
 [selector, dispatch] ^73596e53
 
 Lists, archives,
@@ -171,8 +173,9 @@ Sends REST requests
 Calls /api/v1/bookings with JWE
 [REST/HTTPS, JSON] ^1917c678
 
-Routes /bookings to a
-healthy instance [REST] ^81cd8f63
+Routes /bookings to
+healthy instance
+[REST/HTTPS] ^81cd8f63
 
 Legend ^8019907e
 
@@ -191,6 +194,13 @@ Arrow points from caller to callee.
 Arrow on a group = every component in it.
 Stacked boxes = number of running instances.
 Other containers are shown as black boxes (ARCH-D04). ^06aa2b88
+
+Assets
+[Container: Static Files]
+Icons, images, fonts ^d12astx1
+
+Loads images,
+icons [import] ^d12aslb1
 
 %%
 ## Drawing
@@ -242,7 +252,7 @@ Other containers are shown as black boxes (ARCH-D04). ^06aa2b88
    "type": "text",
    "x": 0,
    "y": 40,
-   "width": 922.0,
+   "width": 904.0,
    "height": 36.8,
    "angle": 0,
    "strokeColor": "#1a1a1a",
@@ -263,9 +273,9 @@ Other containers are shown as black boxes (ARCH-D04). ^06aa2b88
    "updated": 1795600000000,
    "link": null,
    "locked": false,
-   "text": "Provider Portal, Team 17. Updated 2026-11-30 (layout and colours only); content approved by the team 2026-11-28 (PQ-59).\nFrontend component diagram 1 of 2 (ARCH-D03): the business component. Its headless component is diagram 2.",
-   "originalText": "Provider Portal, Team 17. Updated 2026-11-30 (layout and colours only); content approved by the team 2026-11-28 (PQ-59).\nFrontend component diagram 1 of 2 (ARCH-D03): the business component. Its headless component is diagram 2.",
-   "rawText": "Provider Portal, Team 17. Updated 2026-11-30 (layout and colours only); content approved by the team 2026-11-28 (PQ-59).\nFrontend component diagram 1 of 2 (ARCH-D03): the business component. Its headless component is diagram 2.",
+   "text": "Provider Portal, Team 17. v2, 2026-11-30 (S2-10, aligned with the other diagrams), not yet reviewed; v1 approved (PQ-59).\nFrontend component diagram 1 of 2 (ARCH-D03): the business component. Its headless component is diagram 2.",
+   "originalText": "Provider Portal, Team 17. v2, 2026-11-30 (S2-10, aligned with the other diagrams), not yet reviewed; v1 approved (PQ-59).\nFrontend component diagram 1 of 2 (ARCH-D03): the business component. Its headless component is diagram 2.",
+   "rawText": "Provider Portal, Team 17. v2, 2026-11-30 (S2-10, aligned with the other diagrams), not yet reviewed; v1 approved (PQ-59).\nFrontend component diagram 1 of 2 (ARCH-D03): the business component. Its headless component is diagram 2.",
    "fontSize": 16,
    "fontFamily": 7,
    "textAlign": "left",
@@ -475,9 +485,9 @@ Other containers are shown as black boxes (ARCH-D04). ^06aa2b88
   {
    "id": "page",
    "type": "rectangle",
-   "x": 424,
+   "x": 400,
    "y": 112,
-   "width": 332,
+   "width": 320,
    "height": 100,
    "angle": 0,
    "strokeColor": "#2E6295",
@@ -515,10 +525,10 @@ Other containers are shown as black boxes (ARCH-D04). ^06aa2b88
   {
    "id": "34c851e0",
    "type": "text",
-   "x": 434.0,
-   "y": 134.4,
-   "width": 312.0,
-   "height": 55.2,
+   "x": 424.5,
+   "y": 125.2,
+   "width": 271.0,
+   "height": 73.6,
    "angle": 0,
    "strokeColor": "#ffffff",
    "backgroundColor": "transparent",
@@ -540,9 +550,9 @@ Other containers are shown as black boxes (ARCH-D04). ^06aa2b88
    "updated": 1795600000000,
    "link": null,
    "locked": false,
-   "text": "Page\n[Container: React]\nBooking list page and booking detail page",
-   "originalText": "Page\n[Container: React]\nBooking list page and booking detail page",
-   "rawText": "Page\n[Container: React]\nBooking list page and booking detail page",
+   "text": "Page\n[Container: React]\nBooking list page and booking detail\npage",
+   "originalText": "Page\n[Container: React]\nBooking list page and booking detail\npage",
+   "rawText": "Page\n[Container: React]\nBooking list page and booking detail\npage",
    "fontSize": 16,
    "fontFamily": 7,
    "textAlign": "center",
@@ -578,11 +588,11 @@ Other containers are shown as black boxes (ARCH-D04). ^06aa2b88
    "boundElements": [
     {
      "type": "arrow",
-     "id": "r_ui_headless"
+     "id": "r_ui_reuse"
     },
     {
      "type": "arrow",
-     "id": "r_ui_reuse"
+     "id": "r_ui_assets"
     }
    ],
    "updated": 1795600000000,
@@ -743,6 +753,10 @@ Other containers are shown as black boxes (ARCH-D04). ^06aa2b88
     {
      "type": "arrow",
      "id": "r_wf_hook"
+    },
+    {
+     "id": "r_ui_headless",
+     "type": "arrow"
     }
    ],
    "updated": 1795600000000,
@@ -1585,9 +1599,9 @@ Other containers are shown as black boxes (ARCH-D04). ^06aa2b88
   {
    "id": "reusable_components",
    "type": "rectangle",
-   "x": 868,
+   "x": 968,
    "y": 112,
-   "width": 288,
+   "width": 196,
    "height": 100,
    "angle": 0,
    "strokeColor": "#2E6295",
@@ -1621,9 +1635,9 @@ Other containers are shown as black boxes (ARCH-D04). ^06aa2b88
   {
    "id": "1e68a054",
    "type": "text",
-   "x": 898.5,
+   "x": 979.0,
    "y": 125.2,
-   "width": 227.0,
+   "width": 174.0,
    "height": 73.6,
    "angle": 0,
    "strokeColor": "#ffffff",
@@ -1646,9 +1660,9 @@ Other containers are shown as black boxes (ARCH-D04). ^06aa2b88
    "updated": 1795600000000,
    "link": null,
    "locked": false,
-   "text": "Reusable Components\n[Container: React, CSS]\nStyled buttons, fields, tables,\ndialogs",
-   "originalText": "Reusable Components\n[Container: React, CSS]\nStyled buttons, fields, tables,\ndialogs",
-   "rawText": "Reusable Components\n[Container: React, CSS]\nStyled buttons, fields, tables,\ndialogs",
+   "text": "Reusable Components\n[Container: React, CSS]\nStyled buttons, fields,\ntables, dialogs",
+   "originalText": "Reusable Components\n[Container: React, CSS]\nStyled buttons, fields,\ntables, dialogs",
+   "rawText": "Reusable Components\n[Container: React, CSS]\nStyled buttons, fields,\ntables, dialogs",
    "fontSize": 16,
    "fontFamily": 7,
    "textAlign": "center",
@@ -2040,7 +2054,7 @@ Other containers are shown as black boxes (ARCH-D04). ^06aa2b88
     "elementId": "page",
     "mode": "orbit",
     "fixedPoint": [
-     0.1627,
+     0.2437,
      1
     ]
    },
@@ -2134,7 +2148,7 @@ Other containers are shown as black boxes (ARCH-D04). ^06aa2b88
     "elementId": "page",
     "mode": "orbit",
     "fixedPoint": [
-     0.8313,
+     0.9375,
      1
     ]
    },
@@ -2375,10 +2389,10 @@ Other containers are shown as black boxes (ARCH-D04). ^06aa2b88
   {
    "id": "r_ui_headless",
    "type": "arrow",
-   "x": 306,
-   "y": 328,
-   "width": 0,
-   "height": 110,
+   "x": 386,
+   "y": 354,
+   "width": 64,
+   "height": 186,
    "angle": 0,
    "strokeColor": "#555555",
    "backgroundColor": "transparent",
@@ -2405,7 +2419,11 @@ Other containers are shown as black boxes (ARCH-D04). ^06aa2b88
     ],
     [
      0,
-     -110
+     -186
+    ],
+    [
+     -64,
+     -186
     ]
    ],
    "lastCommittedPoint": null,
@@ -2413,10 +2431,10 @@ Other containers are shown as black boxes (ARCH-D04). ^06aa2b88
    "endArrowhead": "arrow",
    "elbowed": false,
    "startBinding": {
-    "elementId": "ui_group",
+    "elementId": "booking_workflow",
     "mode": "orbit",
     "fixedPoint": [
-     0.2491,
+     0.066,
      0
     ]
    },
@@ -2424,17 +2442,17 @@ Other containers are shown as black boxes (ARCH-D04). ^06aa2b88
     "elementId": "headless_components",
     "mode": "orbit",
     "fixedPoint": [
-     0.9658,
-     1
+     1,
+     0.56
     ]
    }
   },
   {
    "id": "b106ff54",
    "type": "text",
-   "x": 314,
-   "y": 244,
-   "width": 131.0,
+   "x": 242.0,
+   "y": 236,
+   "width": 136.0,
    "height": 55.2,
    "angle": 0,
    "strokeColor": "#1a1a1a",
@@ -2455,12 +2473,12 @@ Other containers are shown as black boxes (ARCH-D04). ^06aa2b88
    "updated": 1795600000000,
    "link": null,
    "locked": false,
-   "text": "Workflow passes\nloader, actions,\ntemplate [props]",
-   "originalText": "Workflow passes\nloader, actions,\ntemplate [props]",
-   "rawText": "Workflow passes\nloader, actions,\ntemplate [props]",
+   "text": "Passes loader,\nactions, template\n[props]",
+   "originalText": "Passes loader,\nactions, template\n[props]",
+   "rawText": "Passes loader,\nactions, template\n[props]",
    "fontSize": 16,
    "fontFamily": 7,
-   "textAlign": "left",
+   "textAlign": "right",
    "verticalAlign": "top",
    "containerId": null,
    "lineHeight": 1.15,
@@ -2469,7 +2487,7 @@ Other containers are shown as black boxes (ARCH-D04). ^06aa2b88
   {
    "id": "r_headless_row",
    "type": "arrow",
-   "x": 130,
+   "x": 70,
    "y": 218,
    "width": 0,
    "height": 136,
@@ -2510,7 +2528,7 @@ Other containers are shown as black boxes (ARCH-D04). ^06aa2b88
     "elementId": "headless_components",
     "mode": "orbit",
     "fixedPoint": [
-     0.363,
+     0.1575,
      1
     ]
    },
@@ -2518,7 +2536,7 @@ Other containers are shown as black boxes (ARCH-D04). ^06aa2b88
     "elementId": "booking_row",
     "mode": "orbit",
     "fixedPoint": [
-     0.4245,
+     0.1415,
      0
     ]
    }
@@ -2526,7 +2544,7 @@ Other containers are shown as black boxes (ARCH-D04). ^06aa2b88
   {
    "id": "5f89621a",
    "type": "text",
-   "x": 138,
+   "x": 78,
    "y": 244,
    "width": 151.0,
    "height": 55.2,
@@ -2564,9 +2582,9 @@ Other containers are shown as black boxes (ARCH-D04). ^06aa2b88
    "id": "r_ui_reuse",
    "type": "arrow",
    "x": 1100,
-   "y": 328,
+   "y": 334,
    "width": 0,
-   "height": 110,
+   "height": 116,
    "angle": 0,
    "strokeColor": "#555555",
    "backgroundColor": "transparent",
@@ -2593,7 +2611,7 @@ Other containers are shown as black boxes (ARCH-D04). ^06aa2b88
     ],
     [
      0,
-     -110
+     -116
     ]
    ],
    "lastCommittedPoint": null,
@@ -2612,7 +2630,7 @@ Other containers are shown as black boxes (ARCH-D04). ^06aa2b88
     "elementId": "reusable_components",
     "mode": "orbit",
     "fixedPoint": [
-     0.8056,
+     0.6735,
      1
     ]
    }
@@ -2620,10 +2638,10 @@ Other containers are shown as black boxes (ARCH-D04). ^06aa2b88
   {
    "id": "06f4c5cb",
    "type": "text",
-   "x": 914.0,
-   "y": 253,
-   "width": 178.0,
-   "height": 36.8,
+   "x": 978.0,
+   "y": 244,
+   "width": 114.0,
+   "height": 55.2,
    "angle": 0,
    "strokeColor": "#1a1a1a",
    "backgroundColor": "transparent",
@@ -2643,9 +2661,9 @@ Other containers are shown as black boxes (ARCH-D04). ^06aa2b88
    "updated": 1795600000000,
    "link": null,
    "locked": false,
-   "text": "Uses buttons, fields,\ndialogs, badges [props]",
-   "originalText": "Uses buttons, fields,\ndialogs, badges [props]",
-   "rawText": "Uses buttons, fields,\ndialogs, badges [props]",
+   "text": "Uses buttons,\nfields, dialogs,\nbadges [props]",
+   "originalText": "Uses buttons,\nfields, dialogs,\nbadges [props]",
+   "rawText": "Uses buttons,\nfields, dialogs,\nbadges [props]",
    "fontSize": 16,
    "fontFamily": 7,
    "textAlign": "right",
@@ -3002,7 +3020,7 @@ Other containers are shown as black boxes (ARCH-D04). ^06aa2b88
    "type": "text",
    "x": 60,
    "y": 636,
-   "width": 200.0,
+   "width": 129.0,
    "height": 36.8,
    "angle": 0,
    "strokeColor": "#1a1a1a",
@@ -3023,9 +3041,9 @@ Other containers are shown as black boxes (ARCH-D04). ^06aa2b88
    "updated": 1795600000000,
    "link": null,
    "locked": false,
-   "text": "Validates reason, formats\nmoney and dates [import]",
-   "originalText": "Validates reason, formats\nmoney and dates [import]",
-   "rawText": "Validates reason, formats\nmoney and dates [import]",
+   "text": "Validates and\nformats [import]",
+   "originalText": "Validates and\nformats [import]",
+   "rawText": "Validates and\nformats [import]",
    "fontSize": 16,
    "fontFamily": 7,
    "textAlign": "left",
@@ -3094,9 +3112,9 @@ Other containers are shown as black boxes (ARCH-D04). ^06aa2b88
   {
    "id": "73596e53",
    "type": "text",
-   "x": 968.0,
+   "x": 959.0,
    "y": 944,
-   "width": 152.0,
+   "width": 161.0,
    "height": 55.2,
    "angle": 0,
    "strokeColor": "#1a1a1a",
@@ -3117,9 +3135,9 @@ Other containers are shown as black boxes (ARCH-D04). ^06aa2b88
    "updated": 1795600000000,
    "link": null,
    "locked": false,
-   "text": "Reads session and\ncities, posts notices\n[selector, dispatch]",
-   "originalText": "Reads session and\ncities, posts notices\n[selector, dispatch]",
-   "rawText": "Reads session and\ncities, posts notices\n[selector, dispatch]",
+   "text": "Reads session, cities;\nposts notices\n[selector, dispatch]",
+   "originalText": "Reads session, cities;\nposts notices\n[selector, dispatch]",
+   "rawText": "Reads session, cities;\nposts notices\n[selector, dispatch]",
    "fontSize": 16,
    "fontFamily": 7,
    "textAlign": "right",
@@ -3760,10 +3778,10 @@ Other containers are shown as black boxes (ARCH-D04). ^06aa2b88
   {
    "id": "81cd8f63",
    "type": "text",
-   "x": 682.0,
-   "y": 1298,
-   "width": 176.0,
-   "height": 36.8,
+   "x": 694.0,
+   "y": 1348,
+   "width": 152.0,
+   "height": 55.2,
    "angle": 0,
    "strokeColor": "#1a1a1a",
    "backgroundColor": "transparent",
@@ -3783,9 +3801,9 @@ Other containers are shown as black boxes (ARCH-D04). ^06aa2b88
    "updated": 1795600000000,
    "link": null,
    "locked": false,
-   "text": "Routes /bookings to a\nhealthy instance [REST]",
-   "originalText": "Routes /bookings to a\nhealthy instance [REST]",
-   "rawText": "Routes /bookings to a\nhealthy instance [REST]",
+   "text": "Routes /bookings to\nhealthy instance\n[REST/HTTPS]",
+   "originalText": "Routes /bookings to\nhealthy instance\n[REST/HTTPS]",
+   "rawText": "Routes /bookings to\nhealthy instance\n[REST/HTTPS]",
    "fontSize": 16,
    "fontFamily": 7,
    "textAlign": "center",
@@ -4254,6 +4272,193 @@ Other containers are shown as black boxes (ARCH-D04). ^06aa2b88
    "containerId": null,
    "lineHeight": 1.15,
    "autoResize": true
+  },
+  {
+   "id": "assets",
+   "type": "rectangle",
+   "x": 758,
+   "y": 112,
+   "width": 192,
+   "height": 100,
+   "angle": 0,
+   "strokeColor": "#2E6295",
+   "backgroundColor": "#438DD5",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 0,
+   "opacity": 100,
+   "groupIds": [
+    "g-assets-b"
+   ],
+   "frameId": null,
+   "roundness": {
+    "type": 3
+   },
+   "seed": 102184758,
+   "version": 2,
+   "versionNonce": 604592496,
+   "isDeleted": false,
+   "boundElements": [
+    {
+     "type": "arrow",
+     "id": "r_ui_assets"
+    }
+   ],
+   "updated": 1795602261034,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "legacyTextWrap": true
+   },
+   "created": null,
+   "hasTextLink": false
+  },
+  {
+   "id": "d12astx1",
+   "type": "text",
+   "x": 764.5,
+   "y": 134.4,
+   "width": 179.0,
+   "height": 55.2,
+   "angle": 0,
+   "strokeColor": "#ffffff",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 1,
+   "strokeStyle": "solid",
+   "roughness": 0,
+   "opacity": 100,
+   "groupIds": [
+    "g-assets-b"
+   ],
+   "frameId": null,
+   "roundness": null,
+   "seed": 105059110,
+   "version": 2,
+   "versionNonce": 2129081744,
+   "isDeleted": false,
+   "boundElements": null,
+   "updated": 1795602261034,
+   "link": null,
+   "locked": false,
+   "text": "Assets\n[Container: Static Files]\nIcons, images, fonts",
+   "originalText": "Assets\n[Container: Static Files]\nIcons, images, fonts",
+   "rawText": "Assets\n[Container: Static Files]\nIcons, images, fonts",
+   "fontSize": 16,
+   "fontFamily": 7,
+   "textAlign": "center",
+   "verticalAlign": "top",
+   "containerId": null,
+   "lineHeight": 1.15,
+   "autoResize": true,
+   "hasTextLink": false,
+   "created": null,
+   "labelPosition": null,
+   "baseFontSize": null
+  },
+  {
+   "id": "r_ui_assets",
+   "type": "arrow",
+   "x": 840,
+   "y": 334,
+   "width": 0,
+   "height": 116,
+   "angle": 0,
+   "strokeColor": "#555555",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 0,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": null,
+   "roundness": null,
+   "seed": 119928662,
+   "version": 3,
+   "versionNonce": 382716816,
+   "isDeleted": false,
+   "boundElements": null,
+   "updated": 1795602261120,
+   "link": null,
+   "locked": false,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     -116
+    ]
+   ],
+   "lastCommittedPoint": null,
+   "startArrowhead": null,
+   "endArrowhead": "arrow",
+   "elbowed": false,
+   "startBinding": {
+    "elementId": "ui_group",
+    "mode": "orbit",
+    "fixedPoint": [
+     0.5496264674493063,
+     0.5001
+    ]
+   },
+   "endBinding": {
+    "elementId": "assets",
+    "mode": "orbit",
+    "fixedPoint": [
+     0.5001,
+     0.5001
+    ]
+   },
+   "customData": {
+    "legacyTextWrap": true
+   },
+   "created": null,
+   "hasTextLink": false
+  },
+  {
+   "id": "d12aslb1",
+   "type": "text",
+   "x": 848,
+   "y": 253,
+   "width": 106.0,
+   "height": 36.8,
+   "angle": 0,
+   "strokeColor": "#1a1a1a",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 1,
+   "strokeStyle": "solid",
+   "roughness": 0,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": null,
+   "roundness": null,
+   "seed": 105059110,
+   "version": 2,
+   "versionNonce": 1458584976,
+   "isDeleted": false,
+   "boundElements": null,
+   "updated": 1795602261034,
+   "link": null,
+   "locked": false,
+   "text": "Loads images,\nicons [import]",
+   "originalText": "Loads images,\nicons [import]",
+   "rawText": "Loads images,\nicons [import]",
+   "fontSize": 16,
+   "fontFamily": 7,
+   "textAlign": "left",
+   "verticalAlign": "top",
+   "containerId": null,
+   "lineHeight": 1.15,
+   "autoResize": true,
+   "hasTextLink": false,
+   "created": null,
+   "labelPosition": null,
+   "baseFontSize": null
   }
  ],
  "appState": {

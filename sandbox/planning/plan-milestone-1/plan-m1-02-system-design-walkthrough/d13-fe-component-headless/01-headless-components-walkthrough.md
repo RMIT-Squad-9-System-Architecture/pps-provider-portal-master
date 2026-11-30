@@ -38,7 +38,7 @@ created: 2026-11-25
 | D12 | Loader, hành động trên dòng, template | ✅ PQ-59 (2026-11-28) |
 | [[knowledge/w3/03-headless-component\|W3 Headless]], [[knowledge/w3/06-interactive-c4-labs\|W3 Labs]] | Định nghĩa và quy tắc phụ thuộc | Kiến thức khóa học |
 
-**Sở hữu:** issue #78 giao Hải **design note** D13; issue #37 (S2-08) giao **Minh** vẽ sơ đồ chính thức, Hải review. Note này không thay sơ đồ đó. Ngày 2026-11-30 Tran Dinh Hai quyết định tự vẽ sơ đồ này ([[technical-documents/c4/07-component-headless|C4 07]]); board chưa đổi người.
+**Sở hữu:** issue #78 giao Hải **design note** D13; issue #37 (S2-08) giao **Minh** vẽ sơ đồ chính thức, Hải review. Note này không thay sơ đồ đó. Ngày 2026-11-30 Tran Dinh Hai quyết định tự vẽ sơ đồ này ([[technical-documents/c4/07-component-headless|C4 07]]).
 
 ## 2. Các component
 
@@ -65,6 +65,8 @@ created: 2026-11-25
 | H7 | Phím tắt và thuộc tính `aria` nằm trong hook |
 
 Mũi tên nét đứt trên hình là **gọi ngược qua hàm được truyền vào**, không phải import. Headless không có mũi tên tới HttpUtil, State Management hay Gateway.
+
+Trên [[technical-documents/c4/07-component-headless|C4 07]], Booking Components và Property Components còn có mũi tên tới Reusable Components (quan hệ đã có ở D09): nút, ô nhập và hộp thoại của hai gói dùng hành vi headless qua đó.
 
 ## 3. Hợp đồng của headless table
 
