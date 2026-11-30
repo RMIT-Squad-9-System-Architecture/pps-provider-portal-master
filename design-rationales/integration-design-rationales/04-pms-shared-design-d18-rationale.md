@@ -37,7 +37,7 @@ created: 2026-11-28
 |---|---|---|
 | PQ-55a | Sau 7 s chưa có kết quả, PMS trả CP `OUTCOME_UNKNOWN` (envelope `OK`) kèm `orderId` và PMS booking reference, rồi báo kết quả cuối qua `pms.booking.outcome` | CP K81 → K85 |
 | PQ-55b | Booking Relay đối soát với PP chủ phòng bằng cùng khóa: mỗi phút trong 30 phút, rồi khoảng 10 phút một lần tới khi có trả lời, cho cả create và cancel; không có topic hỏi trạng thái | CP K81 → K85 |
-| PQ-55c | `deadlineAt` = `sentAt` của lần gửi PMS đang xử lý + 10 s, chuyển nguyên sang chủ phòng; dung sai 2 s; mọi máy đồng bộ NTP. Lần thứ 4 hết hạn mà chưa chuyển lần nào thì `FAILED` | CP K81 → K85 |
+| PQ-55c | `deadlineAt` = `sentAt` của lần gửi PMS đang xử lý + 10 s, chuyển nguyên sang chủ phòng; dung sai 2 s (từ 2026-11-30 thay bằng D18-17: + 30 s, dung sai 5 s); mọi máy đồng bộ NTP. Lần thứ 4 hết hạn mà chưa chuyển lần nào thì `FAILED` | CP K81 → K85 |
 | PQ-55d | Chủ phòng không tạo gì sau `deadlineAt`; gửi lại cùng khóa trả kết quả đã lưu hoặc `BOOKING_NOT_FOUND`; hủy theo khóa và ghi lại khóa đã hủy. Khách tự quyết hủy; squad thu tiền chỉ hoàn khi `CANCELLED` hoặc `FAILED` | PQ-55 |
 | D18-1 | Lệnh hủy tới khi create của cùng khóa đang chạy: trả `BOOKING_IN_PROGRESS` (`retryable` true), không đổi gì; PMS gửi lại trong vòng đối soát. Báo giá không tạo bản ghi | Tran Dinh Hai |
 | D18-2 | `pms.rating.snapshot` theo `providerId`, một bản tóm tắt cho mỗi provider và squad đối tác | Tran Dinh Hai |
@@ -55,6 +55,9 @@ created: 2026-11-28
 | D18-14 | Create tới khi đã qua `deadlineAt` mà chủ phòng chưa có gì cho khóa: lưu dòng khóa đã đóng (`CANCELLED`, không có `booking_id`) và commit rồi mới trả `BOOKING_NOT_FOUND` | Tran Dinh Hai 2026-11-30 |
 | D18-15 | `pms.booking.outcome` giữ tin ít nhất 7 ngày (con số đề xuất, chưa đo; bằng `pp.booking.status-changed`). Booking Relay lưu mỗi outcome trước khi gửi, cùng bản ghi định tuyến, không giữ chữ tự do; khi bên đặt yêu cầu thì người vận hành cho gửi lại cùng `outcomeId` | Tran Dinh Hai 2026-11-30 |
 | D18-16 | Mỗi provider chỉ có một gói `PENDING_PAYMENT` (guard SM-14 T1 và unique index một phần); bấm mua lại thì mở lại order đang chờ, hoặc tạo order cho chính gói đó nếu lần gọi PayPal trước lỗi (SM-14 T1b) | Tran Dinh Hai 2026-11-30 |
+| D18-17 | `deadlineAt` gửi cho chủ phòng = `sentAt` của lần gửi + 30 s, chủ phòng cho phép lệch giờ 5 s; PMS vẫn chỉ chuyển lần gửi còn trong 10 s kể từ `sentAt` | Team 18 đề xuất ở `pms-master` PR #6 (2026-11-30) theo yêu cầu của Squad 10; Tran Dinh Hai đồng ý |
+| D18-18 | `BOOKING_NOT_FOUND` chỉ là kết quả cuối khi chủ phòng bảo đảm không create nào còn commit được cho khóa: PP Squad 9 có dòng khóa đã đóng (D18-14) nên Booking Relay báo `FAILED` `NOT_CREATED`; với `BOOKING_NOT_FOUND` trơn của PP Squad 10, Booking Relay giữ `OUTCOME_UNKNOWN` và hỏi lại với `deadlineAt` cũ tới khi có `CREATED` hoặc `CANCELLED` | K90 của Team 18; Tran Dinh Hai xác nhận 2026-11-30 |
+| D18-19 | Gửi lại outcome bằng tay tra theo `squadCode` và `orderId` của bên đặt (cả bảng lưu trữ); không thấy thì báo rõ: create chưa có kết quả cuối, hoặc Booking Relay chưa từng nhận đơn đó | Mục 10 phần Booking của Đạt; Tran Dinh Hai xác nhận 2026-11-30 |
 
 ## 3. Lựa chọn thay thế đã cân nhắc
 
@@ -79,6 +82,9 @@ created: 2026-11-28
 | D18-14 | Lưu dòng `REJECTED` · giữ nguyên, chỉ dựa vào `deadlineAt` | Phải sửa `CHECK` và cách lưu dòng khóa đã đóng mà Luong Chi Bach đã chọn · không có bản ghi nào cho lời từ chối, trong khi Squad 10 yêu cầu lời từ chối được lưu trước khi CP hoàn tiền, và việc từ chối phụ thuộc đồng hồ của máy xử lý |
 | D18-15 | Giữ tin trên Kafka mãi, không gửi lại · thêm thao tác tra trạng thái | Mỗi squad một broker, một bản sao, mất dữ liệu là mất kết quả mà không có đường khôi phục, và phụ thuộc cấu hình broker, consumer của squad đặt (dù ít việc code hơn, đủ cho một dự án ngắn) · thêm cặp topic và mở lại quyết định không có tra trạng thái (CP K82), Team 18 và Squad 10 đều phải sửa |
 | D18-16 | Để nguyên · chặn bằng cách báo lỗi khi bấm mua lại | Provider bị thu hai lần mà thiết kế không có bước hoàn phí gói · đóng trang PayPal thì không có đường quay lại để trả hay hủy, và gói chờ chưa có order (gọi PayPal lỗi) sẽ khóa provider mãi |
+| D18-17 | Giữ 10 s, dung sai 2 s | Chủ phòng chậm hơn vài giây là đơn rơi vào `OUTCOME_UNKNOWN`; Squad 10 xin nới |
+| D18-18 | Coi mọi `BOOKING_NOT_FOUND` sau hạn là kết quả cuối | PP Squad 10 không lưu dòng khóa đã đóng; đồng hồ lệch quá dung sai thì create muộn vẫn thành booking sau khi bên đặt hoàn tiền |
+| D18-19 | Tra theo khoảng thời gian · thêm topic tra trạng thái | Bên đặt luôn biết đơn nào còn chờ · mở lại quyết định không có tra trạng thái (K82) |
 
 ## 4. Trade-off và rủi ro
 
@@ -94,6 +100,8 @@ created: 2026-11-28
 | D18-14: dòng do lệnh hủy và dòng do create quá hạn giống hệt nhau, và tên `CANCELLED` không đúng hẳn với dòng thứ hai | Hai dòng cùng một nghĩa: khóa đã đóng, không bao giờ có booking; field guide 05 §3.4 ghi rõ. Mỗi khóa quá hạn thêm một lần ghi |
 | D18-15 thêm dữ liệu lưu và một công cụ gửi lại phải làm, test ở M2; gửi lại bằng tay nên bên đặt phải phát hiện và báo; tin gửi lại không có `reason` | Chỉ lưu thông điệp đã gửi, không thêm topic. Kafka giữ ít nhất 7 ngày nên gửi lại là trường hợp hiếm. Bên đặt vẫn biết kết quả và hoàn tiền đúng, chỉ thiếu lý do hiển thị |
 | D18-16: muốn đổi sang đơn mới thì phải hủy đơn cũ trên trang PayPal hoặc đợi tối đa 3 giờ. Luật không bao phủ trường hợp kết quả capture không rõ rồi order bị hủy sau 3 giờ | Mở lại đúng order đang chờ nên provider luôn trả tiếp hoặc hủy được. Kết quả capture không rõ cần đối soát với PayPal trước khi hủy; chưa thiết kế |
+| D18-17: chủ phòng vẫn có thể tạo booking tới 35 s sau `sentAt`, khi bên đặt đã nhận `OUTCOME_UNKNOWN`; Booking Relay phải giữ hai mốc khác nhau (10 s để chuyển lần gửi, 30 s cho chủ phòng) | Bên đặt chờ và không hoàn tiền khi chưa biết; `CREATE_RESOLVED` báo kết quả. Hai mốc ghi rõ ở mục 4.3 phần Booking và bản nháp phần Provider Portals |
+| D18-18: đơn với PP Squad 10 có thể chờ lâu nếu Squad 10 chỉ trả `BOOKING_NOT_FOUND` | Khách hủy được bất cứ lúc nào; lệnh hủy theo khóa cho `CANCELLED` và bên đặt hoàn tiền. Cảnh báo khi một khóa chờ quá 30 phút (D18-6) |
 | ERD 05, SM-14, SM-17 (D04) và D11 chưa đổi theo D18 | Đề nghị owner cập nhật ở HO-M1-12 §5. Phần ERD 05 và field guide 05 đã làm ở PR #102 (ERD v0.2.1, 2026-11-29); SM-14, SM-17 và D11 còn chờ owner |
 | Tên lỗi lệch giữa PMS plan (`NOT_FOUND`) và bản nháp contract | ✅ Chốt `BOOKING_NOT_FOUND` (Tran Dinh Hai 2026-11-29): đúng mẫu `<ĐỐI TƯỢNG>_NOT_FOUND` và đã có trong contract Squad 9; báo Lam sửa chữ trong PMS plan · ✅ PMS plan đã sửa, `pms-master` PR #3 merge 2026-11-30 |
 | Phần "booking đã tạo trước khi hết hạn vẫn đi tiếp" của PM11 là cách nhóm đọc PP-PMS-S02; giảng viên chỉ xác nhận phòng ngừng truy cập khi hết gói ([[assignment-requirements/forum-qna/discussion-03/03-interpretation\|Forum D03]]) | Ghi vào contract rõ đây là cách Squad 9 hiểu; hỏi thêm giảng viên nếu có dịp |
@@ -120,6 +128,9 @@ created: 2026-11-28
 | D18-14 | ✅ Tran Dinh Hai 2026-11-30 · ⏳ Luong Chi Bach review SM-17, field guide 05 · ⏳ Minh review D11, D14, note C4 05 · ⏳ Squad 10 |
 | D18-15 | ✅ Tran Dinh Hai 2026-11-30 · ⏳ Luong Chi Bach, Minh review · ⏳ Team 18, Squad 10 |
 | D18-16 | ✅ Tran Dinh Hai 2026-11-30 · ⏳ Luong Chi Bach review SM-14, field guide 05 · ⏳ Minh review D11, D14, note C4 05 |
+| D18-17 | ✅ Tran Dinh Hai 2026-11-30 · ⏳ Team 18 ghi dòng K mới, sửa PMS plan §5 · ⏳ Squad 10 |
+| D18-18 | ✅ Tran Dinh Hai 2026-11-30 (theo K90 của Team 18) · ⏳ Squad 10 |
+| D18-19 | ✅ Tran Dinh Hai 2026-11-30 · ⏳ Team 18, Squad 10 |
 | Bản nháp PMS contract phần Provider Portals | 🟡 Bách review lần 1 ngày 2026-11-29 (PR #100), đã sửa theo review |
 
 ## 🔗 Liên kết kiến thức
