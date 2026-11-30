@@ -24,7 +24,8 @@
 \end{figure}
 % SRC: technical-documents/c4/02-container-provider-portal §1 (notation), §2 (trace table); D08 01-backend-container-walkthrough
 %      synced 2026-11-30 from commit b9ef5bd
-\pending{View breakdown: the full container diagram is dense. It will be split into views for readability (as done for the component diagrams), and the full diagram will move to the Appendix. Update this figure and note after that.}
+% SRC: D08 01-backend-container-walkthrough §3 (views, CL-03); full diagram stays the submitted one (ARCH-D01)
+Figure~\ref{fig:container} is the single backend container diagram of the PP (ARCH-D01). \textbf{To see the breakdown views of this diagram, go to \hyperref[sec:appendix-container]{Appendix~B}.} To make it easier to read, the appendix splits the same diagram into five views: an overview, then access and identity, rooms and search, booking with payment and PMS, and ratings with notifications. Each view keeps the same container names and relationship labels, so every flow in Table~\ref{tab:container-trace} can be read within one picture.
 
 \noindent\textbf{Explanatory note.} Solid lines are synchronous calls; dashed lines are Kafka producer or consumer links. Overlapping boxes mark several instances of the same container. Rate limiting, token checks and circuit breakers are policies inside the API Gateway, so they are written in its box rather than drawn as separate containers. Table~\ref{tab:container-trace} traces the main feature flows across the diagram (M1-P02).
 
@@ -50,7 +51,17 @@ Routing and failover & The Gateway keeps a circuit breaker for every instance it
 \end{tabularx}
 \end{table}
 
-Each service reads and writes only its own PostgreSQL and shares state through Kafka; the search index can be rebuilt from PostgreSQL (BE-U01--U03). \pending{Internal Kafka protocol and access control (D05, D06 proposals) still await team review: written as proposed.}
+% SRC: D06 01-messaging-integration-walkthrough §3, §5, §6, §8; D05 §6 (outbox / inbox)
+%      PQ-48 (D05) and PQ-52 (D06 internal protocol) approved by the PP team 2026-11-30;
+%      CP-side semantics and ACL for rs.* topics remain with PQ-53. synced 2026-11-30
+Each service reads and writes only its own PostgreSQL and shares state through Kafka; the search index can be rebuilt from PostgreSQL (BE-U01--U03). The internal Kafka protocol works as follows:
+\begin{itemize}
+  \item \textbf{Full-state topics.} Provider, branch, room, availability and rating changes are published as complete snapshots keyed by their ID, each with a rising version number. Kafka keeps only the latest snapshot per key, so a copy that is lost can be rebuilt by replaying the topic. Each country database of Search and Booking reads these topics in its own consumer group.
+  \item \textbf{Safe publishing and consuming.} A change and its message are saved in one transaction (outbox), and a relay sends the message afterwards. Consumers record handled messages, so a duplicate is applied only once.
+  \item \textbf{Failure handling.} Temporary failures pause only the affected partition and retry. A malformed message goes to a dead-letter topic, and an unclear failure is retried at most three times. A child record that arrives before its parent is parked until the parent appears.
+  \item \textbf{Access control.} Each service connects with its own credential over TLS. It may write only to the topics it owns and read only the topics it consumes, so a service cannot impersonate another. The CP and the PMS are limited to their own \texttt{rs.*} and \texttt{pms.*} topics and cannot read internal \texttt{pp.*} topics.
+\end{itemize}
+How the two portals handle expired requests, and the CP's own Kafka permissions, are still being agreed with the CP and are proposals for now.
 
 \subsection{Edge, Security and Resilience}
 \label{sec:edge}
@@ -146,7 +157,7 @@ API Gateway & All REST stops; CP--PP traffic over Kafka continues; Docker restar
 % FIG F05-3: technical-documents/c4/04-booking-service-view-3-sync.excalidraw.md
 \reportfigure{c4-04-component-booking-view-3.png}{\textwidth}{C4 Component diagram -- Booking Service, replica sync and outbox.}{fig:component-booking-3}
 % SRC: D10 01-booking-service-walkthrough
-\noindent\textbf{Explanatory note.} \pending{Four CL-03 views approved by the user 2026-11-30, still awaiting team review; arrow labels more detailed than the full diagram.} \tofill{READY: Controller $\rightarrow$ Service $\rightarrow$ Domain Model $\leftarrow$ Repository $\rightarrow$ database.}
+\noindent\textbf{Explanatory note.} \pending{Four CL-03 views (submitted diagram; the full diagram is the reference) approved by the user 2026-11-30 and merged in PR \#118, still awaiting team review.} \tofill{READY: Controller $\rightarrow$ Service $\rightarrow$ Domain Model $\leftarrow$ Repository $\rightarrow$ database.}
 
 % FIG F06-0: technical-documents/c4/05-pms-integration-view-0-overview.excalidraw.md
 \reportfigure{c4-05-component-pms-integration-view-0.png}{\textwidth}{C4 Component diagram -- PMS Integration Service, overview.}{fig:component-pms}
@@ -157,7 +168,7 @@ API Gateway & All REST stops; CP--PP traffic over Kafka continues; Docker restar
 % FIG F06-3: technical-documents/c4/05-pms-integration-view-3-relay.excalidraw.md
 \reportfigure{c4-05-component-pms-integration-view-3.png}{\textwidth}{C4 Component diagram -- PMS Integration Service, partner booking relay.}{fig:component-pms-3}
 % SRC: D11 01-pms-integration-walkthrough
-\noindent\textbf{Explanatory note.} \pending{Four CL-03 views awaiting team review; the protocol with the Shared PMS is a PP proposal until CP and Squad 10 confirm (PQ-42).} \tofill{READY: Controller $\rightarrow$ Service $\rightarrow$ Domain Model $\leftarrow$ Repository $\rightarrow$ database.}
+\noindent\textbf{Explanatory note.} \pending{Four CL-03 views (submitted diagram) approved by the user 2026-11-30 and merged in PR \#118, still awaiting team review; the protocol with the Shared PMS is a PP proposal until CP and Squad 10 confirm (PQ-42).} \tofill{READY: Controller $\rightarrow$ Service $\rightarrow$ Domain Model $\leftarrow$ Repository $\rightarrow$ database.}
 
 \subsection{Feature Flow Traces}
 \label{sec:flows}

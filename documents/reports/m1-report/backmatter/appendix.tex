@@ -8,11 +8,22 @@
 \tofill{READY: Screenshots of forum/email replies used as requirements, with one caption each.}
 
 \subsection*{A. API Contract Summary}
-\pending{Contract changes K74, K75 still in contract PR \#3, awaiting PP review.} \tofill{READY: Endpoints / topics with JSON request-response examples (TW-U04).}
+\pending{Contract changes K74, K75 are in contract PR \#3, approved by the CP on 2026-11-29 but not merged; still awaiting PP review.} \tofill{READY: Endpoints / topics with JSON request-response examples (TW-U04).}
 
-\subsection*{B. Full Backend Container Diagram}
+\subsection*{B. Backend Container Views (supporting)}
 \label{sec:appendix-container}
-\pending{Move the full C4 02 container diagram here once its view breakdown is in Section~\ref{sec:backend}.}
+% SRC: D08 01-backend-container-walkthrough §3; technical-documents/c4/02-container-provider-portal (View chia theo CL-03); CL-03
+% FIG F04-V0..V4: technical-documents/c4/02-container-view-{0..4}-*.excalidraw.md
+%      exported 2026-11-30 from the working copy (user choice), SVG rendered at scale 1.5, white background
+% Supporting views of the one container diagram (Figure fig:container), NOT extra container diagrams (ARCH-D01).
+The five views below split the backend container diagram (Figure~\ref{fig:container}) by business area, as the lecturer allowed for complex C4 diagrams. View~0 is the overview: the seven services, the shared infrastructure, the partners and the external systems, without the data stores. Views~1 to~4 each show one group of services with their own databases and caches. The Web App, the API Gateway, the Discovery Service, Kafka and the external systems are repeated wherever a view needs them. Container names and relationship labels are the same as in the full diagram.
+
+\reportfigure{c4-02-container-view-0-overview.png}{0.85\textwidth}{Backend container view 0: overview of services, infrastructure and external systems.}{fig:container-view-0}
+\reportfigure{c4-02-container-view-1-identity.png}{\textwidth}{Backend container view 1: access and identity (Account Service and its stores, Google, Email, R2).}{fig:container-view-1}
+\reportfigure{c4-02-container-view-2-catalogue-search.png}{\textwidth}{Backend container view 2: rooms and search (Catalogue and Search Services, their stores, R2, Customer Portal).}{fig:container-view-2}
+\reportfigure{c4-02-container-view-3-booking-pms.png}{\textwidth}{Backend container view 3: booking, payment and PMS (Booking and PMS Integration Services, their stores, PayPal, Shared PMS).}{fig:container-view-3}
+\reportfigure{c4-02-container-view-4-rating-notification.png}{\textwidth}{Backend container view 4: ratings and notifications (Rating and Event Notification Services, their stores, Customer Portal).}{fig:container-view-4}
+\noindent\textbf{Explanatory note.} Read View~0 first to see how a request enters through the Web App or the Customer Portal, passes the API Gateway or Kafka, and reaches a service. Then open the view for the feature of interest: for example, View~3 shows a booking reaching Booking Service through the Gateway or Kafka, Booking choosing the Vietnam, Thailand or global database, and releasing or refunding escrow with PayPal. Solid arrows are synchronous calls and dashed arrows are Kafka exchanges, as in the full diagram.
 
 \subsection*{C. Edge Security View (supporting)}
 \label{sec:appendix-edge}

@@ -59,11 +59,11 @@ Tên container, mô tả và nhãn quan hệ lấy từ spec ở §3. Cách đ�
 | Account Service x 2 | Manages identity and provider profiles | Only issuer of JWE; identity and profiles | ✅ E3 (PQ-61) |
 | Token Revocation Store | Stores token revocations | Revocations, fail closed | ✅ E1 |
 | Provider Web App | Manages provider operations | Access token in memory, refresh cookie | ✅ E2 |
-| Kafka Broker | One broker shared with Customer Portal | Shared with CP; topic ACLs and quotas | 📝 D06 §8 (PQ-52) · ✅ quota (CP K75) |
+| Kafka Broker | One broker shared with Customer Portal | Shared with CP; topic ACLs and quotas | ✅ D06 §8 (PQ-52) · ✅ quota (CP K75) |
 | Web App → Gateway | Calls portal API | Calls API + JWE | ✅ E2 |
 | Customer Portal → Gateway | Gets cities and booking status | Gets cities, status with key | Partner key theo contract (INT-M03) · ✅ secret Gateway → service E12 (PQ-61) |
 | Gateway → Token Revocation Store | Reads revocation status | Reads revoked:* only | ✅ D03 R7, E1 |
-| Customer Portal, Shared PMS → Kafka | `[Kafka]` | `[Kafka, SASL_SSL]` | 📝 D06 §8 (PQ-52) · ✅ TLS D15 V5 |
+| Customer Portal, Shared PMS → Kafka | `[Kafka]` | `[Kafka, SASL_SSL]` | ✅ D06 §8 (PQ-52) · ✅ TLS D15 V5 |
 
 Các đường gọi service → Discovery giữ nhãn bắt buộc của L2. Nhãn kênh theo D15 V5 (TLS mọi chặng qua VM): Gateway → service và service → Discovery là `[HTTPS]`, Kafka là `SASL_SSL`. Hành vi CP/PMS khi kết quả đến muộn vẫn chờ PQ-53/55. Các mục được theo dõi tại [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/00-index|Pending Questions]].
 

@@ -13,8 +13,41 @@
 \section{Data Model}
 \label{sec:datamodel}
 \subsection{Notation and Conventions}
-% SRC: D04 02-data-model-walkthrough; erd-per-service/01-legend-and-common-tables-field-guide; Forum D01
-\tofill{READY: Single ERD notation agreed with the Customer Portal team; how cross-service references are drawn (reference-by-ID vs FK) -- used consistently \cite{forum}.}
+% SRC: Forum D01 02-answer (Q1-Q3); 03-pending-questions/06-cp-alignment-2026-11-24 C1, C3 (CP K45, K46; PQ-07 closed)
+%      synced 2026-11-30
+The lecturer accepts any ERD notation as long as it is used consistently, and because both teams of a squad must present the same data model, the notation has to be agreed with the Customer Portal (CP) team \cite{forum}. We use crow's-foot ERDs, and the CP team adopted our full set of conventions, so every Provider Portal (PP) diagram in this chapter and the merged squad model use the same symbols. Both teams draw in Excalidraw.
+
+% FIG F17: d04-service-data-model/erd-per-service/01-legend-and-common-tables-v02.excalidraw.md
+%      exported 2026-11-30 from main 2bb5dba (SVG rendered at scale 2, white background)
+\reportfigure{erd-legend.png}{\textwidth}{ERD legend and the two common tables present in every service database.}{fig:erd-legend}
+% SRC: erd-per-service/01-legend-and-common-tables-field-guide §1-§3
+\noindent\textbf{Explanatory note.} The upper frame is the legend that every ERD view in this chapter follows. On the left it shows the four crow's-foot line ends, followed by a solid line (a foreign key that the database enforces) and a dashed line (a reference by ID). The symbol next to a table says how many rows of that table relate to one row at the other end of the line. On the right it explains the key and type columns. It also lists the tag under each table name: \emph{shard} means one copy per country database, \emph{global} means the unsharded database of the same service, and \emph{reference data} means a small table copied to every shard. The lower frame shows the two tables that every service database contains. \texttt{outbox\_message} is written in the same transaction as the business change and later relayed to Kafka. \texttt{processed\_message} records which messages a consumer has already handled, so a message delivered twice is applied only once. Table~\ref{tab:erd-notation} summarises the notation.
+
+% SRC: erd-per-service/01-legend-and-common-tables-field-guide §1, §2; D04 02-data-model-walkthrough (Notation, stub rules)
+\begin{table}[H]
+\centering
+\caption{ERD notation used by both portals of the squad.}
+\label{tab:erd-notation}
+\small
+\begin{tabularx}{\textwidth}{@{}L{4.2cm}X@{}}
+\toprule
+\textbf{Symbol} & \textbf{Meaning} \\
+\midrule
+Crow's-foot line ends & How many rows on that side relate to one row on the other side: exactly one, zero or one, one or many, zero or many \\
+Solid line & Foreign key inside the same database; the database enforces it \\
+Dashed line & Reference by ID with no database constraint: to another service, between the global and the country parts of one service, or to object storage \\
+Grey stub table with a dashed border & A ``ref only'' copy of another service's table showing just its key. It sits outside the service boundary, with one frame per referenced service \\
+Key column: \texttt{PK}, \texttt{FK}, \texttt{UK}, \texttt{SK}, \texttt{RF} & Primary key, foreign key in the same database, unique key, shard key (the column that decides which country database holds the row), and reference by ID. Combinations such as \texttt{PK,FK} carry both meanings \\
+\texttt{ENUM(A, B, C)} & Lists every allowed value, spelled as in the squad API contract \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% SRC: D04 02-data-model-walkthrough (cross-service references, replicated reference tables); Forum D01 Q2, Q3
+\paragraph{Cross-service references.} Each microservice owns its database (BE-U03), so the ERD is grouped into one boundary per service, as the lecturer suggested \cite{forum}. A foreign key cannot cross a service boundary. A column that points to another service's data is therefore marked \texttt{RF} and drawn as a dashed line to a grey stub of that table: we use reference by ID, never a cross-service foreign key. The lecturer accepts either style when it is applied consistently \cite{forum}, and we apply this one in every diagram. Solid foreign-key lines appear only inside one database, for example between a branch and its rooms. The small reference tables of countries and cities are copied into every country database, so they keep solid lines there.
+
+% SRC: 06-cp-alignment-2026-11-24 C1 (CP K45)
+\paragraph{Naming.} Tables use singular \texttt{snake\_case} names. Archived records live in tables named \texttt{archived\_<name>}. Every database contains the same two messaging tables, \texttt{outbox\_message} and \texttt{processed\_message}, which Section~\ref{sec:storage} explains.
 
 \subsection{Provider Portal Data Model (per Service Boundary)}
 % FIG F02: d04-service-data-model/01-provider-portal-erd-all-services-v02.excalidraw.md
@@ -24,8 +57,49 @@
 
 \subsection{Storage and Sharding Strategy}
 \label{sec:storage}
-% SRC: D05 01-data-storage-strategy-walkthrough; D04 04-sharding-strategy-explained; CL-02 (Elasticsearch)
-\tofill{READY: Database engine per service, country shards, full-text search, Redis cache; only decisions marked closed in D05 / PQ log.} \pending{G1--G11 (PQ-48) and the Machine 6 CPU budget and ES fallback thresholds (PQ-62) still await team review: write as proposed.}
+% SRC: D05 01-data-storage-strategy-walkthrough §1-§9, §11; D04 04-sharding-strategy-explained; CL-02 (Elasticsearch)
+%      Decisions: Q1-Q8, PQ-22, PQ-44, PQ-51, PQ-119 (closed 2026-11-25); G1-G11 (PQ-48) and G12 / CPU budget (PQ-62)
+%      approved by the PP team 2026-11-30. CPU figures remain estimates until measured in phase 2.
+%      synced 2026-11-30
+This section explains where each service keeps its data, how data is split by country, how full-text search works, and what Redis caches. Every store is private to the service that owns it: each one has its own credentials, and no other service can connect to it (BE-U03).
+
+% SRC: D05 §2.1, §2.2, §3 (Machine 6, no standby, backup), Q1, Q2, Q4, Q7, Q8
+\paragraph{Database engine per service.} Every service stores its business data in PostgreSQL. The four services that hold country data split it into a Vietnam database, a Thailand database and a separate \emph{global} database for lookups that do not yet know the country. The other three services keep a single database (Table~\ref{tab:stores}). In total the PP runs 15 PostgreSQL databases, 4 Redis stores and one Elasticsearch node. All of them run on one data machine (Machine 6) without hot standby: data is kept on persistent volumes with the write-ahead log, containers restart on their own, and backups go to a private bucket outside Machine 6. Room images and provider logos are stored in Cloudflare R2, not in a database.
+
+\begin{table}[H]
+\centering
+\caption{Data stores owned by each Provider Portal service.}
+\label{tab:stores}
+\small
+\begin{tabularx}{\textwidth}{@{}L{2.6cm}L{4.4cm}X@{}}
+\toprule
+\textbf{Service} & \textbf{PostgreSQL} & \textbf{Other stores} \\
+\midrule
+Account & Vietnam, Thailand, global & Redis Token Revocation Store (revoked tokens, failed-login counters); Redis Account Routing Cache; R2 bucket for logos \\
+Catalogue & Vietnam, Thailand, global & R2 bucket for room images \\
+Search & Vietnam, Thailand, global & Elasticsearch (bonus full-text search); Redis Search Cache \\
+Booking & Vietnam, Thailand, global & Redis Booking Routing Cache \\
+Rating & One database & -- \\
+Event Notification & One database & -- \\
+PMS Integration & One database & -- \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% SRC: D05 §4.1, §4.2; D04 04-sharding-strategy-explained §7; PQ-24, PQ-26
+\paragraph{Country shards.} A \emph{shard} is one country's slice of a service's data, kept in its own database. Catalogue, Search and Booking shard by the country of the branch, which never changes, so a search in one city and a booking for one room touch only one shard (PP-SEARCH-U01). Account shards by the provider's country of residence through a mapping table, so residents of other countries can be assigned to an existing shard, and a provider who moves can be migrated to the other shard. A request finds its shard in one of three ways: from the first two letters of the city code, from a Redis routing cache keyed by ID, or, when the cache misses, from a directory table in the global database. The receptionist's booking list covers both countries, so Booking queries the two shards in parallel. If one shard fails, the caller gets a retryable error instead of a partial list.
+
+% SRC: D05 §5.1, §5.3, §6.1 (G1-G11, approved 2026-11-30, PQ-48)
+\paragraph{Writing across databases.} Some operations write both to the global directory and to a country shard. These writes cannot share one transaction, so each flow fixes the order: the directory entry is written first and then the shard, and a reconciler repairs any half-finished write. For a new booking, the booking ID is derived from the CP's order ID. The first successful write fixes the shard, so when the CP resends the same request it reaches the same shard and cannot hold the room twice. Every database also contains an outbox table: a business change and its event are saved in one transaction, and a relay publishes the event to Kafka afterwards. As a result, no event is lost and no event is sent for a change that was rolled back.
+
+% SRC: D05 §7.1-§7.4, §7.6, §7.8 (G12, approved 2026-11-30, PQ-62); CL-02; PQ-51
+\paragraph{Full-text search.} The contract defines two search modes. \emph{ALL} matches the query as a substring of the provider name together with every filter; PostgreSQL answers it with a trigram index. \emph{ANY} (the bonus feature PP-SEARCH-M01) splits the query into terms and ranks providers by how many terms and filters they match. The lecturer confirmed by direct clarification that Elasticsearch may be used for this, provided we explain the choice. Elasticsearch holds only a derived index: PostgreSQL stays the source of truth, and an indexer rebuilds each document from PostgreSQL after every change. If Elasticsearch fails or becomes too slow, the same query runs on PostgreSQL full-text search with the same scoring. A circuit breaker switches to PostgreSQL for 30 seconds when at least half of the last 20 calls fail or take longer than 200~ms. Repeated trips, or a search index that lags behind, switch search to PostgreSQL until Elasticsearch passes a series of trial queries. A second switch within an hour stays in place until an operator clears it. Provider, branch and room names may be written in Latin or Thai script. Thai has no spaces between words, so Search splits the Thai part of the query into words with ICU4J and matches each word inside the stored name.
+
+% SRC: D05 §8.1, §8.2 (Q5)
+\paragraph{Redis cache.} Search caches result pages for 60 seconds under a key that contains a version number for each city. When a room or provider in that city changes, the version goes up and the old pages are simply no longer read; there is no need to find and delete them. The routing caches map emails, phone numbers and IDs to shards for 24 hours, and email and phone keys are hashed so they reveal no personal data. If a cache fails, the service reads the database instead and only gets slower. The one exception is the Token Revocation Store: without it, revoked tokens cannot be checked, so the Gateway rejects requests with a temporary \texttt{503} error.
+
+% SRC: D05 §3.2, §9.1, §9.5, §11 (PQ-62: budget approved, figures estimated)
+\paragraph{Capacity and failure.} Machine 6 has two vCPUs. Our estimate (not yet measured) is that it runs at about 18\% CPU in the demo and 50\% at the contract's peak load, but above 100\% in a pessimistic case. We will measure it in Milestone~2 before treating 50 searches per second as a commitment. Losing one country database stops only that country's data for that service. Losing a global database stops new accounts, rooms or bookings in both countries but leaves existing lookups that hit the cache working. Losing Machine 6 stops the whole PP, which is the main trade-off of keeping every store on one machine.
 
 \subsection{Squad Data Model (Merged CP + PP)}
 % SRC: D16 -- no walkthrough yet; Forum D01 Q4, Forum D06

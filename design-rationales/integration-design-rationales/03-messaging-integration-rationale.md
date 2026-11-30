@@ -1,14 +1,14 @@
 ---
 id: D06
 tags: [design-rationale, kafka, integration, pps]
-status: proposed
+status: approved
 date: 2026-11-25
 aliases: [D06 Rationale, Kafka Integration Rationale]
 ---
 # D06 — Rationale thiết kế Kafka
 
 > [!abstract] Quyết định đề xuất
-> D06 dùng full state compact cho bản sao đọc và log có thời hạn cho request, response và sự kiện nghiệp vụ. Đề xuất job snapshot của service nguồn cho phục hồi sau restore nguồn hoặc mất broker. Người dùng đã duyệt plan D06. Nội dung giao thức còn chờ PP qua PQ-52; phần liên team qua PQ-53/55.
+> D06 dùng full state compact cho bản sao đọc và log có thời hạn cho request, response và sự kiện nghiệp vụ. Đề xuất job snapshot của service nguồn cho phục hồi sau restore nguồn hoặc mất broker. Người dùng đã duyệt plan D06. Nội dung giao thức nội bộ team PP duyệt 2026-11-30 (PQ-52); phần liên team còn chờ PQ-53/55.
 
 **Điều hướng:** ⬆ [[design-rationales/integration-design-rationales/00-index|Integration Rationales]] · [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d06-messaging-integration/01-messaging-integration-walkthrough|D06 Walkthrough]]
 

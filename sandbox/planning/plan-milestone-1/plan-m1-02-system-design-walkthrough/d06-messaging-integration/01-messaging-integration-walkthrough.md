@@ -8,7 +8,7 @@ aliases: [D06 Walkthrough, Messaging and Integration]
 # D06 — Messaging & Integration (Kafka)
 
 > [!abstract] Tóm tắt
-> D06 quy định Kafka cho bảy service PP, CP và PMS. Broker chung CP trên Máy 4, DB từng service giữ dữ liệu nghiệp vụ. Người dùng đã duyệt plan viết D06. Giao thức chi tiết chờ PP duyệt qua PQ-52; thay đổi liên team chờ PQ-53/55 và PMS contract.
+> D06 quy định Kafka cho bảy service PP, CP và PMS. Broker chung CP trên Máy 4, DB từng service giữ dữ liệu nghiệp vụ. Người dùng đã duyệt plan viết D06. Giao thức chi tiết team PP duyệt 2026-11-30 (PQ-52); thay đổi liên team chờ PQ-53/55 và PMS contract.
 
 **Điều hướng:** ⬆ [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d06-messaging-integration/00-index|D06]] · [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/00-index|PLAN-M1-02]] · [[technical-documents/external-systems/01-pp-kafka-message-catalog|Catalog JSON]]
 
@@ -17,12 +17,12 @@ aliases: [D06 Walkthrough, Messaging and Integration]
 | Nguồn | Áp dụng |
 |---|---|
 | D03 §6, R2/R8/R13/R15 | Bảy service, Kafka nội bộ, PMS chỉ qua PMS Integration, một broker |
-| D05 §5–6, PQ-48 | Directory dẫn tới DB shard, outbox cùng transaction nghiệp vụ, inbox, parked event. Phương án mở rộng D06 ghi theo PQ-52 |
+| D05 §5–6, PQ-48 | Directory dẫn tới DB shard, outbox cùng transaction nghiệp vụ, inbox, parked event. Phương án mở rộng D06 ghi theo PQ-52 (✅ 2026-11-30) |
 | PR #3 contract `5e71144` | Bản nháp đối chiếu `00-conventions.md` §7–9, `02-kafka-topics.md`, `pp-provided/02-booking-payment.md`, `03-quality-attributes.md`. So lại trước khi gửi đề xuất |
 | PQ-12/13/32/33/41/42 | PMS sao chép listing tĩnh, chuyển tiếp booking về PP sở hữu; thanh toán đối tác theo phân công hiện có; tên/luồng liên squad vẫn đề xuất |
 | Forum D02 §1b, CL-01 | PP publish phòng lên PMS; mock khi partner trễ; giữ 🎁 escrow, FTS và event favorite |
 
-Q0–Q5 của plan giữ đủ sáu phần thiết kế, ba cặp PMS nội bộ, chính sách lỗi theo loại, user Kafka theo service và compact full state cho bản sao đọc. Chi tiết cấu hình, ACL, schema, thứ tự publish, recovery và thay đổi DB dưới đây là đề xuất PQ-52/53/54/55. Kafka xử lý giao nhận ít nhất một lần. Các thao tác DB, PayPal và nghiệp vụ dùng khóa idempotency riêng.
+Q0–Q5 của plan giữ đủ sáu phần thiết kế, ba cặp PMS nội bộ, chính sách lỗi theo loại, user Kafka theo service và compact full state cho bản sao đọc. Chi tiết cấu hình, ACL, schema, thứ tự publish, recovery và thay đổi DB dưới đây: phần nội bộ PP đã duyệt (PQ-52, 2026-11-30), phần liên team và ERD vẫn là đề xuất PQ-53/54/55. Kafka xử lý giao nhận ít nhất một lần. Các thao tác DB, PayPal và nghiệp vụ dùng khóa idempotency riêng.
 
 ## 2. Contract CP có 22 topic
 
@@ -238,7 +238,7 @@ Dùng quy tắc [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-wal
 
 ### 6.5. DB nguồn restore cũ hoặc mất Kafka
 
-> **Phạm vi M2 (D15 V11, PQ-63, 2026-11-28):** khi mất Máy 6, M2 không dựng lại Máy 6 và không chạy các bước dưới; Provider Portal dừng, dữ liệu còn ở bucket R2 ngoài GCP. Các bước giữ làm mô tả thiết kế cho DB nguồn restore cũ hoặc mất Kafka, vẫn là đề xuất PQ-52.
+> **Phạm vi M2 (D15 V11, PQ-63, 2026-11-28):** khi mất Máy 6, M2 không dựng lại Máy 6 và không chạy các bước dưới; Provider Portal dừng, dữ liệu còn ở bucket R2 ngoài GCP. Các bước giữ làm mô tả thiết kế cho DB nguồn restore cũ hoặc mất Kafka, team PP duyệt 2026-11-30 (PQ-52).
 
 - Người vận hành được PP duyệt điều phối. Cô lập phạm vi (đóng ghi/relay, fence producer cũ và dừng group), xác nhận snapshot authoritative nhất, WAL/backup còn lại, directory và hiệu ứng bên ngoài.
 - Chọn generation mới từ registry vận hành nằm ngoài DB đã restore hoặc topic/group mới có ACL riêng, cùng broker nếu còn. Ops chọn registry ngoài vùng restore để chỉ có một generation đang phục vụ; client dùng mapping cấu hình topic/group của generation đó, gồm grant mới.

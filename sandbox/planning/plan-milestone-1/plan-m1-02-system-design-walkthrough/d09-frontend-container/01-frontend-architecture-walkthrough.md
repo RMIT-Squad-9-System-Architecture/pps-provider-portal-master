@@ -40,7 +40,7 @@ created: 2026-11-25
 | D03 | `provider_web_app` là React SPA, chỉ gọi Gateway | ✅ PQ-17 |
 | [[technical-documents/sdd/01-edge-security-resilience\|SDD Edge]] (D07) | E2 nơi giữ token ✅; cookie, mã lỗi, rate limit 📝 | ✅ (PQ-61, 2026-11-28) |
 | [[design-rationales/geography-design-rationales/03-administrative-division-model\|Geo Model]] | `CountryAddressPolicy` bản TypeScript | Đề xuất S1-02 |
-| D05 §7.1, PQ-51 | Tên chữ Latin hoặc Thái | ✅ bộ chữ · 📝 luật chi tiết PQ-48 |
+| D05 §7.1, PQ-51 | Tên chữ Latin hoặc Thái | ✅ bộ chữ · ✅ luật chi tiết (PQ-48) |
 | [[design-rationales/frontend-design-rationales/01-ui-styles-rationale\|UI Styles]] | Flat Design, Bento Grid | Đề xuất |
 | [[knowledge/w3/04-frontend-architecture-styles\|W3]] | Cách thầy vẽ C4 frontend headless | Kiến thức khóa học |
 

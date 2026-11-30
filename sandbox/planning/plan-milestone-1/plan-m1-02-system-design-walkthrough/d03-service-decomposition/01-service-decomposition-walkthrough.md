@@ -150,7 +150,7 @@ Câu trả lời chuẩn bị sẵn khi bị hỏi "vì sao Gateway dùng chung 
 
 ### R8 - PMS Integration là adapter riêng
 
-PMS Integration giữ vai trò adapter (T4), kiểm quyền lợi gói (PP-PMS-S02) theo nghiệp vụ, consume `provider-changed`, `branch-changed`, `listing-changed`, giữ ba bản sao rồi publish/gỡ phòng (D18-7). Theo D06 Q2, adapter gọi Booking qua ba cặp `pp.pms.quote`, `pp.pms.booking-create`, `pp.pms.booking-cancel` với hậu tố `.request` và `.response`; Booking sở hữu tồn kho và hiệu ứng đặt/hủy. Timeout nội bộ đề xuất ≤ 2 s theo deadline còn lại (PQ-52). Topic ngoài `pms.*` do PP đề xuất (PQ-32, [[design-rationales/integration-design-rationales/02-pms-shared-design-rationale|Rationale PMS]]), chờ PMS contract hai squad.
+PMS Integration giữ vai trò adapter (T4), kiểm quyền lợi gói (PP-PMS-S02) theo nghiệp vụ, consume `provider-changed`, `branch-changed`, `listing-changed`, giữ ba bản sao rồi publish/gỡ phòng (D18-7). Theo D06 Q2, adapter gọi Booking qua ba cặp `pp.pms.quote`, `pp.pms.booking-create`, `pp.pms.booking-cancel` với hậu tố `.request` và `.response`; Booking sở hữu tồn kho và hiệu ứng đặt/hủy. Timeout nội bộ ≤ 2 s theo deadline còn lại (✅ PQ-52). Topic ngoài `pms.*` do PP đề xuất (PQ-32, [[design-rationales/integration-design-rationales/02-pms-shared-design-rationale|Rationale PMS]]), chờ PMS contract hai squad.
 
 ### R9 - G07: kho ảnh phòng và logo
 
@@ -238,7 +238,7 @@ Danh mục tóm tắt topic nội bộ theo [[sandbox/planning/plan-milestone-1/
 | `pp.account.provider-changed` | Account | Search, Booking, Event Notification, PMS Integration | `providerId` | Snapshot provider, `compact` |
 | `pp.catalogue.branch-changed` | Catalogue | Search, Booking, PMS Integration | `branchId` | Snapshot branch, `compact` |
 | `pp.catalogue.listing-changed` | Catalogue | Search, Booking, PMS Integration | `roomId` | Snapshot phòng, gồm trạng thái archive và cờ chia sẻ, `compact` |
-| `pp.booking.inventory-changed` | Booking | Search, Catalogue | `roomId` | Snapshot tồn kho theo đêm và `activeBookingCount` (đề xuất PQ-52), `compact` |
+| `pp.booking.inventory-changed` | Booking | Search, Catalogue | `roomId` | Snapshot tồn kho theo đêm và `activeBookingCount` (✅ PQ-52), `compact` |
 | `pp.booking.status-changed` | Booking | PMS Integration | `bookingId` | Sự kiện nghiệp vụ về trạng thái booking PMS, `delete` |
 | `pp.rating.summary-updated` | Rating | Search | `providerId` | Snapshot rating summary, `compact` |
 | `pp.search.top-providers.request` / `.response` | Event Notification / Search | Search / Event Notification | `cityCode` | Top 2 provider của city sự kiện |
@@ -248,7 +248,7 @@ Danh mục tóm tắt topic nội bộ theo [[sandbox/planning/plan-milestone-1/
 
 PMS Integration nghe thêm provider và branch từ 2026-11-30 (D18-7; Tran Dinh Hai sửa, chờ Tran Nhat Minh review). Nhãn trên View 2 sửa cùng ngày (`reads listing data`).
 
-Đề xuất PQ-52 dùng group `pp-<service>-<shard>` cho projection ghi shard và một group chung mỗi service cho request/response. Group Booking có hai instance và định tuyến tới shard đích. CP chờ 10 s mỗi lần gửi, tổng danh nghĩa 54 s với backoff 2/4/8 s. Chặng PMS đề xuất 3 + 1 + 3 = 7 s trong ngân sách ngoài 10 s, chặng PP nội bộ tối đa 2 s mỗi lần và bị giới hạn bởi deadline còn lại. Top providers đề xuất 10 s mỗi lần.
+PQ-52 (đã duyệt 2026-11-30) dùng group `pp-<service>-<shard>` cho projection ghi shard và một group chung mỗi service cho request/response. Group Booking có hai instance và định tuyến tới shard đích. CP chờ 10 s mỗi lần gửi, tổng danh nghĩa 54 s với backoff 2/4/8 s. Chặng PMS đề xuất 3 + 1 + 3 = 7 s trong ngân sách ngoài 10 s, chặng PP nội bộ tối đa 2 s mỗi lần và bị giới hạn bởi deadline còn lại. Top providers đề xuất 10 s mỗi lần.
 
 | Loại lỗi | Xử lý theo D06 Q4 |
 |---|---|
@@ -258,7 +258,7 @@ PMS Integration nghe thêm provider và branch từ 2026-11-30 (D18-7; Tran Dinh
 | Lỗi chưa phân loại | Tối đa 3 lần xử lý tổng cộng, tính cả lần đầu, sau đó đưa vào `<topic>.dlt` |
 | Cha chưa đến | Ghi bền `parked_event`, commit offset và xử lý khi cha tới |
 
-Commit offset nguồn sau khi DLT được ack, rồi cảnh báo. Consumer projection lưu ID đã xử lý trong cùng transaction với thay đổi. Request mutation tra kết quả theo khóa nghiệp vụ có phạm vi (đề xuất PQ-52, semantics CP chờ PQ-53).
+Commit offset nguồn sau khi DLT được ack, rồi cảnh báo. Consumer projection lưu ID đã xử lý trong cùng transaction với thay đổi. Request mutation tra kết quả theo khóa nghiệp vụ có phạm vi (✅ PQ-52, semantics CP chờ PQ-53).
 
 ## 7. Năm luồng chính qua các service
 

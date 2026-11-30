@@ -41,7 +41,7 @@ flowchart LR
 | PLAN-M1-02 PQ-22 (✅ 2026-11-25, sửa ở PQ-44) | 3 instance PostgreSQL mỗi service có shard, tổng 15, ở Máy 6 | Hết lệch; PQ-119 đóng |
 | PLAN-M1-02 PQ-27 (✅ 2026-11-25, sửa ở PQ-44) | Không standby | Không cần luồng replication giữa Máy 1 và 2 |
 | PLAN-M1-02 PQ-50 | ✅ Đóng ở D15 (2026-11-26): backup R2, biến devops, `lc_ctype` cho chữ Thái | GĐ2, GĐ3 |
-| PLAN-M1-02 PQ-62 | Ngân sách CPU Máy 6, ngưỡng ES → B1, ngưỡng vận hành và người gỡ cờ `MANUAL` | GĐ2, GĐ5 |
+| PLAN-M1-02 PQ-62 (✅ team PP duyệt 2026-11-30, số đo ở GĐ2) | Ngân sách CPU Máy 6, ngưỡng ES → B1, ngưỡng vận hành và người gỡ cờ `MANUAL` | GĐ2, GĐ5 |
 | PLAN-M1-02 PQ-31, PQ-32 (PP đề xuất 2026-11-25, chờ CP + Squad 10 qua PQ-42) | Squad 9 host Máy 5; PMS nối broker của từng squad | PQ-113, PQ-114 |
 
 ## 🔗 Liên kết kiến thức
