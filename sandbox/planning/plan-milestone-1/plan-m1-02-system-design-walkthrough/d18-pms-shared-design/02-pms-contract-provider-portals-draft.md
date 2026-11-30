@@ -21,7 +21,7 @@ created: 2026-11-28
 | 2 | `source` của envelope thêm `PMS` | `PP`, `CP`, `PMS` | Contract Squad 9 chỉ có `CP`, `PP` · ✅ Bách đồng ý 2026-11-29; `PMS` chỉ dùng trên topic `pms.*` |
 | 3 | Tên lỗi mới | `SUBSCRIPTION_INACTIVE`, `LISTING_NOT_PUBLISHED`, `STALE_LISTING_VERSION`, `BOOKING_NOT_FOUND` | Theo mẫu `<ĐỐI TƯỢNG>_NOT_FOUND` của contract Squad 9. ✅ `BOOKING_NOT_FOUND` chốt 2026-11-29 (dùng lại mã có sẵn, ở PMS tra theo `pmsBookingId`), thay cho `NOT_FOUND` của PMS plan · ✅ Bách đồng ý 2026-11-29 |
 | 4 | Quote qua PMS không có giảm giá Premium | `discount` luôn `null` | Theo PM6: PMS không mang giảm giá Premium · ✅ Bách đồng ý 2026-11-29 |
-| 5 | D18-1 → D18-4 | ✅ D18-1 (§5.1, §5.3), D18-2 (§3, §6), D18-3 (§4.1, §7) chốt 2026-11-28. D18-4 (§5.2) viết theo PQ-13, PQ-43 đã chốt từ trước | Không còn điểm để trống · ✅ Bách đồng ý 2026-11-29 (câu trả lời ghi trùng nội dung dòng 4, chờ Bách xác nhận) |
+| 5 | D18-1 → D18-4 | ✅ D18-1 (§5.1, §5.3), D18-2 (§3, §6), D18-3 (§4.1, §7) chốt 2026-11-28. D18-4 (§5.2) viết theo PQ-13, PQ-43 đã chốt từ trước | Không còn điểm để trống · ✅ Bách đồng ý cả D18-1 → D18-4, xác nhận 2026-11-30 (Tran Dinh Hai ghi lại; câu trả lời ngày 2026-11-29 ở dòng này ghi trùng nội dung dòng 4) |
 | 6 | PQ-55 | ✅ Đã đưa câu trả lời của CP vào §2, §5.2, §5.3, §5.5 | CP đồng ý 2026-11-28, Hải chấp nhận 4 điều kiện; chờ Squad 10 · ✅ Bách đã đối chiếu K81 → K85 ngày 2026-11-29: khớp |
 | 7 | Mã lỗi `BOOKING_IN_PROGRESS` | `retryable` true, dùng khi lệnh hủy tới lúc create của cùng khóa đang chạy | Theo D18-1 · ✅ Bách đồng ý 2026-11-29 |
 | 8 | Gia hạn được mở từ 30 ngày trước hạn | 30 ngày | Con số đề xuất trong D18-3, đổi được · ✅ Bách đồng ý, chốt 30 ngày 2026-11-29 |

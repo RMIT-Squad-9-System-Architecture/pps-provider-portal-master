@@ -48,7 +48,7 @@ created: 2026-11-28
 |---|---|---|
 | Xác nhận PM1 → PM13, PQ-55, bản nháp contract | Squad 10 | Cuộc họp hai squad (PMS plan 0.1 §10) |
 | Team nào của Squad 10 làm Listing Publication, Rating Sharing; mở mạng cho Máy 5; ai tạo topic trên mỗi broker | Squad 10, Squad 9 | PMS plan 0.1 §10 |
-| Duyệt 8 điểm đầu bản nháp contract (`squadCode`, `source`, tên lỗi, 30 ngày, …) | Bách, khi review PR D18 | Bách review lần 1 ngày 2026-11-29 (PR #100): đã sắp lại bảng, sửa tóm tắt, bỏ danh sách trùng (chỉ giữ ở §5), viết rõ T1, thêm D18-5, D18-6 |
+| Duyệt 8 điểm đầu bản nháp contract (`squadCode`, `source`, tên lỗi, 30 ngày, …) | Bách, khi review PR D18 | Bách review lần 1 ngày 2026-11-29 (PR #100): đã sắp lại bảng, sửa tóm tắt, bỏ danh sách trùng (chỉ giữ ở §5), viết rõ T1, thêm D18-5, D18-6 · ✅ Đủ 8 điểm: Bách đồng ý, điểm 5 xác nhận 2026-11-30 (Tran Dinh Hai ghi lại) |
 | Xác nhận outcome `CANCELLED` khi hủy nhận `BOOKING_NOT_FOUND` (D18-5) | CP (Team 18) | ✅ Team 18 xác nhận 2026-11-30 (`trandat1305`, `pms-master` PR #6) |
 | Sửa phần Booking và PMS plan theo D18-14, D18-15; đặt thời hạn giữ `pms.booking.outcome` ít nhất 7 ngày trên broker của mình | CP (Team 18); Squad 10 trên broker của họ | Danh sách gửi Lam soạn 2026-11-30; ⏳ chờ Team 18, Squad 10 |
 | Tạo alert policy từ log cho khóa treo (D18-6) trên project C | Chủ tài khoản C, CP đồng ý | Máy 5 thuộc tài khoản C (CP K79, HO-M1-11 §4); chủ tài khoản C còn chờ PQ-105 |

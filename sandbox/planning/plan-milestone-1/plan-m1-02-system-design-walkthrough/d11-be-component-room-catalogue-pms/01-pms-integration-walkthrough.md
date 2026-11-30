@@ -118,7 +118,7 @@ Squad đối tác tự thu tiền khách của họ; PP chỉ ghi nhận booking
 
 | Bước | Việc | Nguồn |
 |---|---|---|
-| 1 | Shared PMS gửi `pms.reservation.cancel.request`; Relay Service tra booking đã nhận theo định danh PMS và gửi `pp.pms.booking-cancel.request` có `cancelledBy`, `reason`. Booking kiểm mapping PMS–PP và quyền sở hữu, hủy theo SM-08 T8, xử lý lặp lại an toàn (SM-17 T6). Đã qua `checkOut` theo giờ branch thì trả `BOOKING_ENDED` (SM-08 T9) | ✅ D18-9 · 📝 D06 §7 · D10 §5 |
+| 1 | Shared PMS gửi `pms.reservation.cancel.request`; Relay Service tra booking đã nhận theo định danh PMS và gửi `pp.pms.booking-cancel.request` có `cancelledBy`, `reason`. Booking kiểm mapping PMS–PP và quyền sở hữu, hủy theo SM-08 T8, xử lý lặp lại an toàn: booking đã hủy trả kết quả đã lưu (SM-17 T6c, SM-08 T5), khóa không có booking trả `BOOKING_NOT_FOUND` (SM-17 T8b). Đã qua `checkOut` theo giờ branch thì trả `BOOKING_ENDED` (SM-08 T9) | ✅ D18-9 · 📝 D06 §7 · D10 §5 |
 | 2 | Booking đã nhận vẫn hủy được sau khi gói hết hạn (PM11) | 📝 PM11 |
 | 3 | Lễ tân duyệt hoặc hủy trên PP; Booking phát `pp.booking.status-changed` (có `cancelledBy`, `reason`) (không gửi `rs.booking.outcome`, không gọi PayPal). Booking Reply Listener (`pp-pms-status`) chuyển cho Relay Service: `CONFIRMED` (SM-17 T3) hoặc `CANCELLED` (SM-17 T4) | D10 §5 · 📝 SM-17 |
 | 4 | Relay Service ghi outbox `pms.reservation.outcome`; Outbox Relay phát cho PMS | 📝 SM-18 |

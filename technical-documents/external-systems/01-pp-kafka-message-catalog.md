@@ -455,7 +455,7 @@ Business key `(PMS, CREATE, pmsBookingId)`. Thành công đã ghi booking và gi
 
 ### PmsBookingCancelRequest
 
-Business key `(PMS, CANCEL, pmsBookingId)`. Booking tra `bookingId` rồi kiểm nó thuộc đúng `pmsBookingId` và nguồn PMS, sau đó hủy theo SM-08 T8, T9 và ghi `cancelledBy`, `reason`. Booking đang `PENDING_APPROVAL` hoặc `CONFIRMED` hủy được khi hôm nay theo giờ branch chưa qua `checkOut`; sau đó trả `BOOKING_ENDED` (D18-9). Squad đã thu tiền tự hoàn (PQ-13). Khi chưa có `bookingId`, PMS Integration xử lý theo SM-17 T6b, T8 và đối soát PQ-55.
+Business key `(PMS, CANCEL, pmsBookingId)`. Booking tra `bookingId` rồi kiểm nó thuộc đúng `pmsBookingId` và nguồn PMS, sau đó hủy theo SM-08 T8, T9 và ghi `cancelledBy`, `reason`. Booking đang `PENDING_APPROVAL` hoặc `CONFIRMED` hủy được khi hôm nay theo giờ branch chưa qua `checkOut`; sau đó trả `BOOKING_ENDED` (D18-9). Booking đã `CANCELLED` thì trả booking đã lưu (SM-08 T5). Squad đã thu tiền tự hoàn (PQ-13). Khi chưa có `bookingId`, PMS Integration xử lý theo SM-17 T6b, T8, T8b và đối soát PQ-55.
 
 ```json
 {
