@@ -8,7 +8,7 @@ created: 2026-11-24
 # 🗃️ Đã chốt - lịch sử
 
 > [!abstract] Tóm tắt
-> Lịch sử lưu 95 mục đã chốt tính đến 2026-11-29, kèm nguồn. Cột "Mã gốc" dùng để tra từ tài liệu cũ. Q0–Q5 của D06 và D14 được ghi theo từng lượt phỏng vấn. Các đề xuất cần quyết định của team hoặc partner tiếp tục theo dõi trong sổ mở.
+> Lịch sử lưu 96 mục đã chốt tính đến 2026-11-30, kèm nguồn. Cột "Mã gốc" dùng để tra từ tài liệu cũ. Q0–Q5 của D06 và D14 được ghi theo từng lượt phỏng vấn. Các đề xuất cần quyết định của team hoặc partner tiếp tục theo dõi trong sổ mở.
 
 **Điều hướng:** ⬆ [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/00-index|Pending Questions]] · ← Prev [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/03-cp-team|Team CP]] · Next → [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/05-d04-decision-analysis|Phân tích D04]]
 
@@ -111,6 +111,7 @@ created: 2026-11-24
 | PQ-01 · Q-01 · A04 · xác nhận của giảng viên | "premium membership" trong PP-PMS-S02 là gói nào | ✅ Gói PMS 200 USD/năm của provider (đúng giả định); Premium của khách không ảnh hưởng. Gói hết hạn thì mọi nền tảng trên PMS không còn truy cập phòng đó. Câu trả lời không nói về booking đã tạo trước khi hết hạn (PM11) | Giảng viên, [[assignment-requirements/forum-qna/discussion-03/03-interpretation\|Forum D03]] (trả lời 2026-11-25, ghi nhận 2026-11-29) |
 | PQ-03 · Q-03 · A09 · xác nhận của giảng viên | Làm escrow thì có cần thêm direct payment và payout riêng | ✅ Không đổi quyết định: escrow thay luồng Medium ở Milestone 2, ở Milestone 1 là tùy chọn; khi chọn escrow thì thay luồng Medium cho các booking đó (PP SRS v1.2 §2.6.3). Nhóm làm escrow | Giảng viên, [[assignment-requirements/forum-qna/discussion-03/03-interpretation\|Forum D03]] (ghi nhận 2026-11-29) |
 | PQ-64 · D11, D18-7 | Khi gói PMS vừa kích hoạt, lấy dữ liệu đăng phòng ở đâu | **PMS Integration giữ ba bản sao**: `provider_replica`, `branch_replica` (mọi bản ghi) và `listing_replica` (phòng đã bật chia sẻ). Loại: đọc lại topic khi kích hoạt; Catalogue chép dữ liệu vào event phòng. D11 chưa cập nhật (HO-M1-12 §8) | Tran Dinh Hai 2026-11-29 (Luong Chi Bach giao ERD, data model) |
+| PQ-66 · D04 SM-13 · E6 | Favorite bị rút hoặc đổi ngày trước khi publish: PP lưu thế nào | **Xóa dòng** `event_favorite_schedule` khi `REMOVED`; `ADDED` với ngày mới thì tính lại, đặt `correlation_id = NULL`, `attempt_count = 0`, áp dụng cả lịch `SKIPPED_EVENT_ENDED`, `DEAD_LETTERED`; đã publish thì bỏ qua. Loại: thêm trạng thái `CANCELLED` (sửa ERD, CP chép lại squad data model) | Tran Nhat Minh 2026-11-30 |
 
 ## 🔗 Liên kết kiến thức
 - [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d06-messaging-integration/01-messaging-integration-walkthrough|D06 Messaging & Integration]]

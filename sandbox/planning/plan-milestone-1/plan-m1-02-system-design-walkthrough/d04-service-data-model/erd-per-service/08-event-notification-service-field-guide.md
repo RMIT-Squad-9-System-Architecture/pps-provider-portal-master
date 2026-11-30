@@ -98,6 +98,8 @@ flowchart TB
 | - | `published_at` | `TIMESTAMPTZ NULL` | Thời điểm đã publish thông báo | - |
 | - | `version` | `INT` | Optimistic lock: hai instance job không xử lý trùng | - |
 
+**Favorite bị rút hoặc đổi ngày (SM-13 T8 → T10).** CP gửi `action = REMOVED` khi khách bỏ favorite, và gửi lại `ADDED` cùng `favorite_id` khi đổi ngày sự kiện. Lịch chưa publish: `REMOVED` hủy lịch, `ADDED` với ngày mới thay dữ liệu sự kiện và tính lại `due_at`, giữ `favorited_at`. Lịch đã `PUBLISHED`: bỏ qua cả hai. Hủy bằng cách **xóa dòng** (Tran Nhat Minh 2026-11-30 (PQ-66)), nên không thêm giá trị enum và ERD không đổi; xem [[design-rationales/integration-design-rationales/05-event-favorite-withdrawal-reschedule-rationale|Rationale tích hợp 05]].
+
 ### 3.2. event_suggestion
 
 | Hạng mục | Nội dung |

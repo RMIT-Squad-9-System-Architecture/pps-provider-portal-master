@@ -8,7 +8,7 @@ created: 2026-11-24
 # 🟦 Team PP (việc chờ xác nhận)
 
 > [!abstract] Tóm tắt
-> Team PP còn **1 câu mở và 7 việc chờ**; PQ-64 đã chốt 2026-11-29 (D18-7). D11 thêm PQ-65 (khóa rating snapshot từ PMS) và PQ-64 (nguồn dữ liệu phòng khi gói PMS kích hoạt) ngày 2026-11-26; PQ-65 đã đóng 2026-11-29 theo D18-2. PQ-38 (vẽ lại ERD) đã chốt 2026-11-29: hình ERD v0.2.1 merge ở PR #102, không làm bản v03 riêng. PQ-55 (đối soát booking qua PMS khi chưa biết kết quả) CP đồng ý ngày 2026-11-28 (K81 → K85), chờ Squad 10. PQ-42 (gửi đề xuất PMS cho CP) đã xong: CP viết PMS plan 0.1 từ PM1 → PM13 ngày 2026-11-25. PQ-50 (backup, `lc_ctype`, tên biến) đã chốt ở D15 ngày 2026-11-26; PQ-63 (duyệt V6 → V12 của D15) đã chốt ngày 2026-11-28. PQ-60 (API frontend) đã chốt ở D10 ngày 2026-11-26. D05 thêm PQ-62 (ngân sách CPU Máy 6, ngưỡng ES → B1), PQ-61 (D07), PQ-58 (D09), PQ-59 (D12, D13) đã chốt theo đề xuất ngày 2026-11-28; PQ-60 đã chốt ở D10. D06 thêm PQ-52 cho giao thức nội bộ, PQ-54 cho bàn giao ERD và PQ-55 cho đối soát với PMS. Quyết định phỏng vấn Q0–Q5 nằm trong [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/04-closed-history|Đã chốt]].
+> Team PP còn **1 câu mở và 7 việc chờ** (PQ-66 mở và chốt 2026-11-30); PQ-64 đã chốt 2026-11-29 (D18-7). D11 thêm PQ-65 (khóa rating snapshot từ PMS) và PQ-64 (nguồn dữ liệu phòng khi gói PMS kích hoạt) ngày 2026-11-26; PQ-65 đã đóng 2026-11-29 theo D18-2. PQ-38 (vẽ lại ERD) đã chốt 2026-11-29: hình ERD v0.2.1 merge ở PR #102, không làm bản v03 riêng. PQ-55 (đối soát booking qua PMS khi chưa biết kết quả) CP đồng ý ngày 2026-11-28 (K81 → K85), chờ Squad 10. PQ-42 (gửi đề xuất PMS cho CP) đã xong: CP viết PMS plan 0.1 từ PM1 → PM13 ngày 2026-11-25. PQ-50 (backup, `lc_ctype`, tên biến) đã chốt ở D15 ngày 2026-11-26; PQ-63 (duyệt V6 → V12 của D15) đã chốt ngày 2026-11-28. PQ-60 (API frontend) đã chốt ở D10 ngày 2026-11-26. D05 thêm PQ-62 (ngân sách CPU Máy 6, ngưỡng ES → B1), PQ-61 (D07), PQ-58 (D09), PQ-59 (D12, D13) đã chốt theo đề xuất ngày 2026-11-28; PQ-60 đã chốt ở D10. D06 thêm PQ-52 cho giao thức nội bộ, PQ-54 cho bàn giao ERD và PQ-55 cho đối soát với PMS. Quyết định phỏng vấn Q0–Q5 nằm trong [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/04-closed-history|Đã chốt]].
 
 **Điều hướng:** ⬆ [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/00-index|Pending Questions]] · ← Prev [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/01-lecturer-questions|Hỏi thầy]] · Next → [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/03-cp-team|Team CP]]
 
@@ -137,6 +137,10 @@ Nguồn: [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthroug
 | V12 | ✅ Theo đề xuất; go/no-go ở PLAN-M2-01 PQ-109 |
 
 Đã cập nhật sơ đồ (spec → sinh lại), walkthrough và Rationale 11 cùng đợt ngày 2026-11-28. Chi tiết: [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d15-deployment-view/01-deployment-view-walkthrough\|D15 Walkthrough]].
+
+## 11. PQ-66 - Favorite bị rút hoặc đổi ngày (đã chốt 2026-11-30)
+
+Chọn **xóa dòng** lịch chưa publish. Xem [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/04-closed-history#1. Danh sách|Đã chốt]] và [[design-rationales/integration-design-rationales/05-event-favorite-withdrawal-reschedule-rationale|Rationale tích hợp 05]].
 
 ## 🔗 Liên kết kiến thức
 - [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d06-messaging-integration/01-messaging-integration-walkthrough|D06 Messaging & Integration]]
