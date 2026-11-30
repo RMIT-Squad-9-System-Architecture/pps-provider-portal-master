@@ -31,7 +31,8 @@ design: D12
 |---|---|
 | File | [[technical-documents/c4/06-component-booking-components.excalidraw\|06-component-booking-components.excalidraw]] |
 | Đánh số | `04`, `05` dành cho hai backend component (D10, D11); `07` cho headless (S2-08) |
-| Màu chữ và tiêu đề | Theo D08 (Luong Chi Bach chốt 2026-11-26): chữ `#111827` trên box container và hệ thống ngoài, chữ trắng trên Person; tiêu đề dạng `[<Level> Diagram] <tên>`. Lệch bảng màu chữ của [[c4-rules/03-excalidraw-c4-drawing#2. Ký hiệu element\|C4 Rules §2]] (ghi chữ trắng), chờ team sửa rule cho khớp |
+| Màu chữ và tiêu đề | Box component nền `#1F618D`, viền `#154360`, chữ trắng, cùng màu component của D10 (Tran Dinh Hai chọn 2026-11-30). **Lệch** [[c4-rules/03-excalidraw-c4-drawing#2. Ký hiệu element\|C4 Rules §2]] (component nền `#85BBF0`, chữ `#1a1a1a`). Container giữ nền `#438DD5`, chữ trắng; tiêu đề dạng `[<Level> Diagram] <tên>` |
+| Bố cục (2026-11-30) | Xếp lại một trang dọc rộng 1200 px, chữ nhỏ nhất 16 px, khi in rộng 170 mm trong report còn khoảng 6,4 pt (bản trước khoảng 1,6 pt). Giữ nguyên element, id, chữ trong box và hai đầu của từng mũi tên (kiểm bằng script so với bản trước). Khung ghi chú luật đã bỏ khỏi hình, luật còn đủ ở [[design-rationales/frontend-design-rationales/03-booking-and-headless-components-rationale\|Rationale FE 03]] (B1 → B7); chú thích thêm dòng về box chồng. Cùng lượt này box component đổi sang nền đậm, chữ trắng. Bố cục và màu mới chưa được team review |
 | Phạm vi | Bên trong Booking Components; container khác là hộp đóng (ARCH-D04) |
 | Convention | Component Group nét đứt cho tầng UI và tầng hook; nét đứt = gọi ngược qua template được truyền |
 
@@ -120,7 +121,7 @@ Components have no instances of their own. The SPA runs once per browser. Bookin
 - [x] Excalidraw, đúng thư mục, index đã cập nhật
 - [x] Mọi component có công nghệ, mọi mũi tên có nhãn và kênh
 - [x] Tầng UI / hook / service nhận ra được; UI không gọi service (FE-L02)
-- [x] 17 element, 19 mũi tên, 0 cắt nhau, 0 chồng (script)
+- [x] 17 element, 19 mũi tên, 0 cắt nhau, 0 chồng (script, chạy lại 2026-11-30 trên bố cục mới)
 - [x] L1: không áp dụng (không phải backend); L2: không áp dụng
 - [x] MI: Booking Service x 2 vẽ hai box chồng
 - [x] Tên hàng xóm trùng frontend container

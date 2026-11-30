@@ -31,7 +31,8 @@ design: D09
 |---|---|
 | File | [[technical-documents/c4/03-container-frontend.excalidraw\|03-container-frontend.excalidraw]]; SVG do script sinh, Obsidian xuất lại khi lưu |
 | Đánh số | `02` dành cho backend container (D08) |
-| Màu chữ và tiêu đề | Theo D08 (Luong Chi Bach chốt 2026-11-26): chữ `#111827` trên box container và hệ thống ngoài, chữ trắng trên Person; tiêu đề dạng `[<Level> Diagram] <tên>`. Lệch bảng màu chữ của [[c4-rules/03-excalidraw-c4-drawing#2. Ký hiệu element\|C4 Rules §2]] (ghi chữ trắng), chờ team sửa rule cho khớp |
+| Màu chữ và tiêu đề | Chữ trắng trên Person, container và hệ thống ngoài theo [[c4-rules/03-excalidraw-c4-drawing#2. Ký hiệu element\|C4 Rules §2]] và D08 hiện tại (D08 đổi sang chữ trắng sau 2026-11-26, bản trước dùng `#111827`); chữ `#1a1a1a` trên component và nền trắng; tiêu đề dạng `[<Level> Diagram] <tên>` |
+| Bố cục (2026-11-30) | Xếp lại một trang dọc rộng 1200 px, chữ nhỏ nhất 16 px, khi in rộng 170 mm trong report còn khoảng 6,4 pt (bản trước khoảng 1,6 pt). Giữ nguyên element, id, chữ trong box và hai đầu của từng mũi tên (kiểm bằng script so với bản trước). Khung ghi chú luật đã bỏ khỏi hình, luật còn đủ ở [[design-rationales/frontend-design-rationales/02-frontend-architecture-rationale\|Rationale FE 02]] (F1 → F10); chú thích thêm dòng về box chồng. Cùng lượt này chữ trên box container và hệ thống ngoài đổi sang trắng. Bố cục và màu mới chưa được team review |
 | Convention 1 | **Mỗi nhóm module React là một container**, theo slide W3 và cùng cách với CP. Lúc chạy tất cả là một SPA. Cùng ngoại lệ C4 Rules dùng cho modular monolith |
 | Convention 2 | C4 Rules đòi một container diagram chung; ARCH-D01 đòi một BE + một FE. Theo đề bài |
 | Khung | `Provider Portal [Software System]` chứa `Provider Web App [Frontend subsystem]` và API Gateway. Backend chỉ vẽ Gateway vì là thứ duy nhất FE gọi |
@@ -134,7 +135,7 @@ All module groups run in one SPA inside each browser, so no instance count appli
 
 - [x] Vẽ bằng Excalidraw, đúng thư mục, đã cập nhật index
 - [x] Mọi container có công nghệ, mọi mũi tên có nhãn và kênh
-- [x] 24 element liên thông, 23 mũi tên, 0 cắt nhau, 0 cắt qua box, 0 nhãn chồng (script)
+- [x] 24 element liên thông, 23 mũi tên, 0 cắt nhau, 0 cắt qua box, 0 nhãn chồng (script, chạy lại 2026-11-30 trên bố cục mới)
 - [x] L1: không áp dụng (không phải backend component)
 - [x] L2: không áp dụng ở frontend; Gateway tra Discovery ở D08
 - [x] MI: không có container nhiều instance; lý do ở §5.7
