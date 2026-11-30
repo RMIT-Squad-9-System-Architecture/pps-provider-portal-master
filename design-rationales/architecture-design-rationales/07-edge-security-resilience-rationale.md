@@ -21,6 +21,7 @@ created: 2026-11-25
 | 4 | [[#4. Trade-off và rủi ro]] |
 | 5 | [[#5. Tác động tới quality attributes]] |
 | 6 | [[#6. Trạng thái phê duyệt]] |
+| 7 | [[#7. Sửa sơ đồ 2026-11-30]] |
 
 ## 1. Bối cảnh
 
@@ -118,6 +119,17 @@ Giải thích và sơ đồ: [[sandbox/planning/plan-milestone-1/plan-m1-02-syst
 | Mã `503` cho PP-API-01 | ✅ CP đồng ý 2026-11-28 (K74): `LOCATIONS_UNAVAILABLE` ở cả PP-API-01 và EXP-PP-01; contract PR #3 commit `bdbe8b7`, chờ merge |
 | Forum D04: thu hồi JWE sau SSO (PP-LOGIN-M04) | ✅ Giảng viên xác nhận đúng giả định (ghi nhận 2026-11-29). Câu về giải mã token đã logout: nhóm giữ E3, E4; cách hiểu ở [[assignment-requirements/forum-qna/discussion-04/03-interpretation\|Forum D04]] §2 (Tran Dinh Hai 2026-11-29) |
 | Prompt được Bách xem trước (DoD #78) | [CẦN ĐIỀN] |
+
+## 7. Sửa sơ đồ 2026-11-30
+
+Tran Dinh Hai sửa [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d07-edge-security-resilience/02-edge-security-view.excalidraw\|Edge Security View]] thành v2, chờ team review. Không đổi quyết định E1 → E13.
+
+| Thay đổi | Vì sao |
+|---|---|
+| Một trang dọc, chữ 16 px; bỏ khung luật E1 → E13 khỏi hình | Hình vào Phụ lục C của report: chữ còn khoảng 6,4 pt thay vì 1,8 pt. Luật đã có ở §2 |
+| Loại, công nghệ và kênh ghi như D08 | Một thứ một tên ở mọi sơ đồ (ARCH-D06). TLS mọi chặng (D15 V5) nên không còn `[HTTP]` |
+| Quota Kafka bỏ chữ "proposed" | E11 đã được CP đồng ý ngày 2026-11-28 (K75); report ghi "agreed with the CP" |
+| Nhãn quan hệ dưới 6 từ; mũi tên vào giữa cạnh hộp | C4 Level Rules §1; cùng chuẩn với D09 v2 |
 
 ## 🔗 Liên kết kiến thức
 - [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d07-edge-security-resilience/01-edge-security-resilience-walkthrough|D07 Walkthrough]]
