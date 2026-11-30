@@ -107,6 +107,14 @@ Rủi ro mở: hai câu hỏi mới phát sinh ở D11. PQ-65: khóa của `pms.
 | PQ-65 | ✅ Đóng theo D18-2 (Tran Dinh Hai 2026-11-28) |
 | Review của team cho D11 | ⏳ Chưa có |
 
+## 7. Vị trí sơ đồ (2026-11-30)
+
+**Quyết định (người dùng, 2026-11-30):** bốn view chia theo [[assignment-requirements/clarifications/03-2026-11-30-c4-diagram-views|CL-03]] ở `technical-documents/c4/` là sơ đồ nộp. [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d11-be-component-room-catalogue-pms/05-component-pms-integration-service.excalidraw|Sơ đồ đầy đủ]] chuyển sang folder planning D11 làm bản tham chiếu.
+
+- **Đã loại:** giữ sơ đồ đầy đủ trong `technical-documents/c4/` cạnh bốn view.
+- **Đổi lại:** muốn xem mọi quan hệ trong một hình phải mở folder planning; đổi component thì phải sửa cả view lẫn bản tham chiếu.
+- **Legend:** mỗi view có legend theo [[c4-rules/03-excalidraw-c4-drawing#5. Legend và trình bày|C4 Rules §5]] (người dùng yêu cầu 2026-11-30, thay lựa chọn bỏ legend ở bản view nháp).
+
 ## 🔗 Liên kết kiến thức
 
 - [[technical-documents/c4/05-component-pms-integration-service|C4 L3 - PMS Integration Service]]

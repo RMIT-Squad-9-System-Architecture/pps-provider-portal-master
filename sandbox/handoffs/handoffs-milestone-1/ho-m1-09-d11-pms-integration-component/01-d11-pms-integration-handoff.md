@@ -55,7 +55,7 @@ PQ-41 (CP thu tiền chiều ngược), PQ-42 (gửi đề xuất PMS), PQ-48 (g
 |---|---|
 | Mục lục sơ đồ C4 | [[technical-documents/c4/00-index\|C4 Index]] |
 | Đặc tả component PMS Integration Service | [[technical-documents/c4/05-component-pms-integration-service\|C4 L3 - PMS Integration Service]] |
-| Sơ đồ có thể chỉnh sửa và bản xem trước | [[technical-documents/c4/05-component-pms-integration-service.excalidraw\|Excalidraw]] · [[technical-documents/c4/05-component-pms-integration-service.excalidraw.svg\|SVG]] |
+| Sơ đồ có thể chỉnh sửa và bản xem trước | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d11-be-component-room-catalogue-pms/05-component-pms-integration-service.excalidraw\|Excalidraw]] · [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d11-be-component-room-catalogue-pms/05-component-pms-integration-service.excalidraw.svg\|SVG]] |
 | Lý do thiết kế | [[design-rationales/architecture-design-rationales/12-pms-integration-component-rationale\|Rationale 12]] |
 
 ## 🔗 Liên kết kiến thức

@@ -21,9 +21,11 @@ date: 2026-11-27
 | [[technical-documents/c4/09-sequence-feature-flows#6. S5. Shared PMS tạo booking qua PP\|S5]] | PP-PMS-S02, BE-U09, INT-U01 → U03 | Theo dõi kiểm gói, chống tạo trùng và ngân sách request/response qua hai chặng Kafka. |
 | [[technical-documents/c4/09-sequence-feature-flows#7. S6. Publish phòng lên Shared PMS\|S6]] | PP-PMS-S02, BE-U09, INT-U01 → U03 | Theo dõi đường publish bền vững từ thay đổi Catalogue đến xác nhận hoặc thử lại. |
 
-Mỗi sơ đồ thể hiện một luồng theo thời gian (N1), với lan truyền lỗi hoặc phục hồi chính nằm trong đúng một khung `alt`. M1-P02 dùng S1 làm ví dụ xuyên suốt. Trường hợp còn lại và lý do chọn mức chi tiết ở [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d14-feature-flow-traces/01-feature-flow-traces-walkthrough#7. Luồng chỉ có trong walkthrough|walkthrough §7]]. Nhãn ✅ áp dụng cho phần quyết định nêu bên cạnh. 📝 là đề xuất hoặc đặc tả đang review. 🤝 còn cần xác nhận với partner.
+Mỗi sơ đồ thể hiện một luồng theo thời gian (N1), với lan truyền lỗi hoặc phục hồi chính nằm trong đúng một khung `alt`. M1-P02 dùng S1 làm ví dụ xuyên suốt. Trường hợp còn lại và lý do chọn mức chi tiết ở [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d14-feature-flow-traces/01-feature-flow-traces-walkthrough#7. Luồng chỉ có trong walkthrough|walkthrough §7]]. Nhãn ✅ áp dụng cho phần quyết định nêu bên cạnh. 📝 là đề xuất hoặc đặc tả đang review. 🤝 còn cần xác nhận với partner. Từ 2026-11-30 sơ đồ không còn dòng liệt kê PQ đang mở (người dùng quyết định); trạng thái từng bước tra ở bảng message, danh sách PQ mở của mỗi sơ đồ ở trường `pending` của spec §8.
 
 Khi đưa S1 hoặc S6 vào report, dùng SVG trên trang ngang để giữ chữ đọc được. Liên kết SVG dưới mỗi sơ đồ cho phép phóng to khi đối chiếu các bước.
+
+Màu của sáu sơ đồ (người dùng chọn 2026-11-30, theo D08, D10, D11): mọi chữ trong box lifeline là trắng, đậm (font Lilita One); chữ ngoài box giữ màu tối. Lifeline component có nền `#1F618D`, viền `#154360`. Cách này lệch [[c4-rules/03-excalidraw-c4-drawing#2. Ký hiệu element|C4 Rules §2]] (nền `#85BBF0`, chữ `#1a1a1a`). Sinh lại sơ đồ thì giữ các màu này.
 
 ## 2. S1. CP tạo booking, lễ tân duyệt và release escrow 🎁
 
@@ -162,7 +164,7 @@ Kafka chỉ xuất hiện ở lượt `ANY` đầu. Các phase tiếp theo tập
 | 7 | Deliver search response | Kafka · `rs.search.providers.response` | PP-API-02, INT-U01, INT-U02, PP-SEARCH-U02 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d06-messaging-integration/01-messaging-integration-walkthrough\|D06]] §2 l.34 · §4 l.85 | 📝 PQ-52 | CP đối chiếu correlation và trả kết quả tìm kiếm. |
 | 8 | Match terms (slow) | HTTPS | PP-SEARCH-M01, PP-SEARCH-U01 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d05-data-storage-strategy/01-data-storage-strategy-walkthrough\|D05]] §7.8 l.554–555, 560 | 📝 PQ-62 | Ví dụ cửa sổ 20 lượt (tối thiểu 10) có ≥50% chậm hơn 200 ms. ≥50% lỗi cũng làm mở breaker. |
 | 9 | Open breaker 30 s | Resilience4j (in-process) | PP-SEARCH-U01, PP-SEARCH-M01 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d05-data-storage-strategy/01-data-storage-strategy-walkthrough\|D05]] §7.8 l.555 | 📝 PQ-62 | Mở breaker ở instance đang quan sát và chuyển các lượt `ANY` vào B1 trong 30 s. |
-| 10 | Run B1 full-text search | JDBC / PostgreSQL FTS | PP-SEARCH-M01, PP-SEARCH-U01 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d05-data-storage-strategy/01-data-storage-strategy-walkthrough\|D05]] §7.4 l.503–505 · §7.8 l.554–555 | ✅ D05 Q5 · 📝 PQ-62 | B1 dùng cùng term, bộ lọc và shard của city. Một lượt cũng tự lùi B1 khi truy vấn ES lỗi, quá 400 ms, trả kết quả thiếu hoặc vượt ngưỡng ứng viên. |
+| 10 | Run PostgreSQL search | JDBC / PostgreSQL FTS | PP-SEARCH-M01, PP-SEARCH-U01 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d05-data-storage-strategy/01-data-storage-strategy-walkthrough\|D05]] §7.4 l.503–505 · §7.8 l.554–555 | ✅ D05 Q5 · 📝 PQ-62 | B1 dùng cùng term, bộ lọc và shard của city. Một lượt cũng tự lùi B1 khi truy vấn ES lỗi, quá 400 ms, trả kết quả thiếu hoặc vượt ngưỡng ứng viên. |
 | 11 | Resume ES queries | HTTPS | PP-SEARCH-U01, PP-SEARCH-M01 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d05-data-storage-strategy/01-data-storage-strategy-walkthrough\|D05]] §7.8 l.555 | 📝 PQ-62 | Sau 30 s, breaker cho 5 lượt thử. Quay lại ES nếu dưới 3 lượt lỗi hoặc chậm. |
 | 12 | Set SLOW flag | JDBC | PP-SEARCH-U01, PP-SEARCH-M01 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d05-data-storage-strategy/01-data-storage-strategy-walkthrough\|D05]] §7.8 l.556, 563 | 📝 PQ-62 | Ghi `search_engine_flag` trên cả hai shard sau 3 lần mở trong 10 phút. Điều kiện tương đương để bật cờ: ≥20% chậm trong từng phút của 5 phút liên tiếp, mỗi phút ≥10 lượt. |
 | 13 | Send trial queries | HTTPS | PP-SEARCH-U01, PP-SEARCH-M01 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d05-data-storage-strategy/01-data-storage-strategy-walkthrough\|D05]] §7.8 l.568–573 | 📝 PQ-62 | Job lấy advisory lock, gửi truy vấn mẫu Latin/Thái mỗi 30 s. Giữ `SLOW` ít nhất 15 phút, cần 20 lượt liên tiếp <100 ms và cả hai shard không có `STALE`. |
@@ -254,7 +256,7 @@ Mỗi block tương ứng một cặp Excalidraw/SVG. Các phần tử phẳng t
   "diagram": "09-1",
   "title": "[Sequence Diagram] Provider Portal - Booking Approval and Escrow",
   "slug": "sequence-booking-approval-escrow",
-  "date": "2026-11-27",
+  "date": "2026-11-30",
   "pending": [
     "PQ-48",
     "PQ-52"
@@ -610,7 +612,7 @@ Mỗi block tương ứng một cặp Excalidraw/SVG. Các phần tử phẳng t
   "diagram": "09-2",
   "title": "[Sequence Diagram] Provider Portal - Login, Refresh and Logout",
   "slug": "sequence-login-refresh-logout",
-  "date": "2026-11-27",
+  "date": "2026-11-30",
   "pending": [
     "PQ-48"
   ],
@@ -907,7 +909,7 @@ Mỗi block tương ứng một cặp Excalidraw/SVG. Các phần tử phẳng t
   "diagram": "09-3",
   "title": "[Sequence Diagram] Provider Portal - Booking Failover",
   "slug": "sequence-booking-failover",
-  "date": "2026-11-27",
+  "date": "2026-11-30",
   "pending": [
     "PQ-48",
     "PQ-52",
@@ -1182,7 +1184,7 @@ Mỗi block tương ứng một cặp Excalidraw/SVG. Các phần tử phẳng t
   "diagram": "09-4",
   "title": "[Sequence Diagram] Provider Portal - Search with Elasticsearch Fallback",
   "slug": "sequence-search-es-fallback",
-  "date": "2026-11-27",
+  "date": "2026-11-30",
   "pending": [
     "PQ-48",
     "PQ-52",
@@ -1406,7 +1408,7 @@ Mỗi block tương ứng một cặp Excalidraw/SVG. Các phần tử phẳng t
     {
       "from": "search_service",
       "to": "search_vn",
-      "label": "Run B1 full-text search",
+      "label": "Run PostgreSQL search",
       "tech": "JDBC / PostgreSQL FTS",
       "phase": "ES slow",
       "covers": [
@@ -1488,7 +1490,7 @@ Mỗi block tương ứng một cặp Excalidraw/SVG. Các phần tử phẳng t
   "diagram": "09-5",
   "title": "[Sequence Diagram] Provider Portal - Shared PMS Creates a Booking",
   "slug": "sequence-pms-create",
-  "date": "2026-11-27",
+  "date": "2026-11-30",
   "pending": [
     "PQ-42",
     "PQ-48",

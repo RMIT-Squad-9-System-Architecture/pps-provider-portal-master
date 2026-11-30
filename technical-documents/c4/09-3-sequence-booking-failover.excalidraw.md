@@ -23,7 +23,7 @@ aliases: [S3 Booking Failover, D14 S3 Sequence]
 ## Text Elements
 [Sequence Diagram] Provider Portal - Booking Failover ^t5345189
 
-Updated: 2026-11-27 ^t35340e7
+Updated: 2026-11-30 ^t35340e7
 
 Provider Web App
 [Container: React SPA]
@@ -78,8 +78,6 @@ alt [CP resends same orderId] ^tfb41094
 11. Deliver resent request ^tea1190e
 
 12. Return stored result ^t5db8093
-
-Open proposals: PQ-48, PQ-52, PQ-53, PQ-55 ^tc5e7d13
 
 Legend: Solid = synchronous  ·  Dashed = Kafka or reply  ·  alt = conditional branch ^tbd01901
 
@@ -157,9 +155,9 @@ Container ^t8af1d22
    "y": 79,
    "width": 166,
    "height": 22,
-   "text": "Updated: 2026-11-27",
-   "originalText": "Updated: 2026-11-27",
-   "rawText": "Updated: 2026-11-27",
+   "text": "Updated: 2026-11-30",
+   "originalText": "Updated: 2026-11-30",
+   "rawText": "Updated: 2026-11-30",
    "fontSize": 17,
    "fontFamily": 2,
    "textAlign": "left",
@@ -246,7 +244,7 @@ Container ^t8af1d22
   },
   {
    "angle": 0,
-   "strokeColor": "#1a1a1a",
+   "strokeColor": "#ffffff",
    "backgroundColor": "transparent",
    "fillStyle": "solid",
    "strokeWidth": 1,
@@ -276,7 +274,7 @@ Container ^t8af1d22
    "originalText": "Provider Web App\n[Container: React SPA]\nPage → package → HttpUtil",
    "rawText": "Provider Web App\n[Container: React SPA]\nPage → package → HttpUtil",
    "fontSize": 16,
-   "fontFamily": 2,
+   "fontFamily": 7,
    "textAlign": "center",
    "verticalAlign": "top",
    "containerId": null,
@@ -361,7 +359,7 @@ Container ^t8af1d22
   },
   {
    "angle": 0,
-   "strokeColor": "#1a1a1a",
+   "strokeColor": "#ffffff",
    "backgroundColor": "transparent",
    "fillStyle": "solid",
    "strokeWidth": 1,
@@ -391,7 +389,7 @@ Container ^t8af1d22
    "originalText": "API Gateway\n[Container: Spring Cloud Gateway]\nRoutes and checks requests",
    "rawText": "API Gateway\n[Container: Spring Cloud Gateway]\nRoutes and checks requests",
    "fontSize": 13,
-   "fontFamily": 2,
+   "fontFamily": 7,
    "textAlign": "center",
    "verticalAlign": "top",
    "containerId": null,
@@ -476,7 +474,7 @@ Container ^t8af1d22
   },
   {
    "angle": 0,
-   "strokeColor": "#1a1a1a",
+   "strokeColor": "#ffffff",
    "backgroundColor": "transparent",
    "fillStyle": "solid",
    "strokeWidth": 1,
@@ -506,7 +504,7 @@ Container ^t8af1d22
    "originalText": "Booking Service (booking-1)\n[Container: Spring Boot]\nFirst booking instance",
    "rawText": "Booking Service (booking-1)\n[Container: Spring Boot]\nFirst booking instance",
    "fontSize": 16,
-   "fontFamily": 2,
+   "fontFamily": 7,
    "textAlign": "center",
    "verticalAlign": "top",
    "containerId": null,
@@ -591,7 +589,7 @@ Container ^t8af1d22
   },
   {
    "angle": 0,
-   "strokeColor": "#1a1a1a",
+   "strokeColor": "#ffffff",
    "backgroundColor": "transparent",
    "fillStyle": "solid",
    "strokeWidth": 1,
@@ -621,7 +619,7 @@ Container ^t8af1d22
    "originalText": "Booking Service (booking-2)\n[Container: Spring Boot]\nSecond booking instance",
    "rawText": "Booking Service (booking-2)\n[Container: Spring Boot]\nSecond booking instance",
    "fontSize": 16,
-   "fontFamily": 2,
+   "fontFamily": 7,
    "textAlign": "center",
    "verticalAlign": "top",
    "containerId": null,
@@ -706,7 +704,7 @@ Container ^t8af1d22
   },
   {
    "angle": 0,
-   "strokeColor": "#1a1a1a",
+   "strokeColor": "#ffffff",
    "backgroundColor": "transparent",
    "fillStyle": "solid",
    "strokeWidth": 1,
@@ -736,7 +734,7 @@ Container ^t8af1d22
    "originalText": "Kafka Broker\n[Container: Kafka KRaft]\nRoutes Kafka messages",
    "rawText": "Kafka Broker\n[Container: Kafka KRaft]\nRoutes Kafka messages",
    "fontSize": 17,
-   "fontFamily": 2,
+   "fontFamily": 7,
    "textAlign": "center",
    "verticalAlign": "top",
    "containerId": null,
@@ -821,7 +819,7 @@ Container ^t8af1d22
   },
   {
    "angle": 0,
-   "strokeColor": "#1a1a1a",
+   "strokeColor": "#ffffff",
    "backgroundColor": "transparent",
    "fillStyle": "solid",
    "strokeWidth": 1,
@@ -851,7 +849,7 @@ Container ^t8af1d22
    "originalText": "Customer Portal\n[External System: RoomScanner partner]\nSearches and books rooms",
    "rawText": "Customer Portal\n[External System: RoomScanner partner]\nSearches and books rooms",
    "fontSize": 11,
-   "fontFamily": 2,
+   "fontFamily": 7,
    "textAlign": "center",
    "verticalAlign": "top",
    "containerId": null,
@@ -2416,43 +2414,6 @@ Container ^t8af1d22
    "endBinding": null,
    "startArrowhead": null,
    "endArrowhead": null
-  },
-  {
-   "angle": 0,
-   "strokeColor": "#40556c",
-   "backgroundColor": "transparent",
-   "fillStyle": "solid",
-   "strokeWidth": 1,
-   "strokeStyle": "solid",
-   "roughness": 0,
-   "opacity": 100,
-   "groupIds": [],
-   "frameId": null,
-   "roundness": null,
-   "seed": 8364,
-   "version": 1,
-   "versionNonce": 66234516,
-   "isDeleted": false,
-   "boundElements": [],
-   "updated": 1795737600000,
-   "link": null,
-   "locked": false,
-   "id": "tc5e7d13",
-   "type": "text",
-   "x": 30,
-   "y": 1079,
-   "width": 322,
-   "height": 19,
-   "text": "Open proposals: PQ-48, PQ-52, PQ-53, PQ-55",
-   "originalText": "Open proposals: PQ-48, PQ-52, PQ-53, PQ-55",
-   "rawText": "Open proposals: PQ-48, PQ-52, PQ-53, PQ-55",
-   "fontSize": 15,
-   "fontFamily": 2,
-   "textAlign": "left",
-   "verticalAlign": "top",
-   "containerId": null,
-   "autoResize": true,
-   "lineHeight": 1.25
   },
   {
    "angle": 0,

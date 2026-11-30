@@ -1,314 +1,287 @@
 ---
 excalidraw-plugin: parsed
 excalidraw-autoexport: svg
-tags: [c4, excalidraw, component, backend, booking, pps]
-aliases: [Booking Service Component Diagram, D10 C4 Component]
+tags: [c4, excalidraw, component, backend, pms, pps]
+aliases: [PMS Integration Service Component Diagram, D11 C4 Component]
 ---
 
-# ✏️ D10 — Sơ đồ Component: Booking Service
+# ✏️ D11 — Sơ đồ Component: PMS Integration Service
 
 > [!abstract] Tóm tắt
-> Sơ đồ C4 Component của Booking Service theo bốn tầng L1, sinh bằng script từ spec JSON trong đặc tả D10 (2026-11-26). Phần lấy từ D05, D06, D07 là đề xuất chờ PQ-48, PQ-52, PQ-61; quota và kết quả chưa rõ với CP chờ PQ-53.
+> Sơ đồ C4 Component của PMS Integration Service theo bốn tầng L1, sinh bằng script từ spec JSON trong đặc tả D11 (2026-11-26). Giao thức với Shared PMS là PP đề xuất chờ CP và Squad 10 (PQ-42); phần lấy từ D05, D06, D07 chờ PQ-48, PQ-52, PQ-61.
 
-**Điều hướng:** ⬆ [[technical-documents/c4/00-index|C4 Architecture]] · [[technical-documents/c4/04-component-booking-service|Đặc tả D10]]
+**Điều hướng:** ⬆ [[technical-documents/c4/00-index|C4 Architecture]] · [[technical-documents/c4/05-component-pms-integration-service|Đặc tả D11]]
 
 ## 🔗 Liên kết kiến thức
 
-- [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d10-be-component-reservation-payment/01-booking-service-walkthrough|D10 Walkthrough]]
+- [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d11-be-component-room-catalogue-pms/01-pms-integration-walkthrough|D11 Walkthrough]]
 - [[technical-documents/c4/02-container-provider-portal|D08 Backend Container]]
+- [[technical-documents/c4/04-component-booking-service|D10 Booking Service Component]]
 
 %%
 # Excalidraw Data
 
 ## Text Elements
-Booking Service [Container: Spring Boot] x 2 instances
- ^UNA8wXoP
+PMS Integration Service [Container: Spring Boot] x 1 instance
+ ^AUE4hcRB
 
-Domain Model layer ^rRJhGPQh
+Domain Model layer ^fMB2xhXf
 
-Controller layer ^zwxxLuDK
+Controller layer ^MLqBz15G
 
-Service layer ^RfGLfKrI
+Service layer ^OgK8Q17N
 
-Repository layer ^c6g0Pfu7
+Repository layer ^ALfgxxEc
 
-Security Filter ^lRw0WUu0
+Security Filter ^JSsKTfBx
 
-[Component: Spring Security] ^Y0dRKa2d
+[Component: Spring Security] ^UbdQ3dPz
 
-Re-checks JWE; verifies
-Gateway secret on partner calls ^Qy0VjEdz
+Re-checks JWE on PMS plan requests ^rDK6Uunn
 
-Booking REST Controller ^TbFBhZMz
+PMS Subscription Controller ^Natq7Ed9
 
-[Component: Spring MVC] ^vUvNNnx8
+[Component: Spring MVC] ^X2Di9H9n
 
-Serves receptionist booking API from D12 ^CIvdxQAw
+Serves plan purchase, status,
+shared rooms, partner ratings ^l5GJxHxN
 
-Partner Booking Controller ^gfBeJgqQ
+PMS Scheduler ^VFvdjsJz
 
-[Component: Spring MVC] ^Myxa4dEc
+[Component: Spring Scheduling] ^il6qc2Ng
 
-Serves PP-API-09 booking
-status to Customer Portal ^6Y46bw8L
+Expires plans, cancels stale
+orders, retries, reconciles ^bTYpDxEV
 
-Booking Request Listener ^MZGCqm0u
+Listing Event Listener ^sL438Igs
 
-[Component: Spring Kafka] ^58eW3QGX
+[Component: Spring Kafka] ^tu9i9Ql5
 
-Consumes CP and PMS requests as one group ^IT9IaKBz
+Consumes room, branch and provider changes ^bloDe3Pz
 
-Replica Event Listener ^svWiDNfF
+Partner Event Listener ^HYYgE5ay
 
-[Component: Spring Kafka] ^VWN7M2GJ
+[Component: Spring Kafka] ^X9gIcsbb
 
-Consumes provider, branch
-and listing changes per shard ^v2QqOHHB
+Consumes PMS publish
+results and rating snapshots ^2NbG841A
 
-Booking Scheduler ^ZnDgLKkM
+Partner Request Listener ^mL4JmmzZ
 
-[Component: Spring Scheduling] ^IhgruVe0
+[Component: Spring Kafka] ^Da9rPXAC
 
-Triggers escrow release
-and reconciliation runs ^X6Y47LPf
+Consumes PMS quote,
+create and cancel requests ^OuMOTTSZ
 
-Reservation Service ^0Q6KT95a
+Booking Reply Listener ^dRbUWxFJ
 
-[Component: Spring Boot] ^tRO9l9Lt
+[Component: Spring Kafka] ^uOApu6eb
 
-Holds, approves, cancels; stores
-result in same transaction ^Xb3Jgxne
+Consumes Booking replies
+and status changes ^WDIaHdvZ
 
-Escrow Service ^Vk2IpkxQ
+Subscription Service ^rJI66ViU
 
-[Component: Spring Boot] ^ahRT9CEF
+[Component: Spring Boot] ^0XdVdB3A
 
-Holds, releases, refunds
-funds; derives funds status ^ppzBre2S
+Buys, captures and expires PMS plans ^3beaCDnn
 
-Replica Projection Service ^u5o0Gfo7
+Publication Service ^YvLGpQg2
 
-[Component: Spring Boot] ^quEJKgFq
+[Component: Spring Boot] ^IyzBl2FL
 
-Applies provider, room
-and listing replicas ^07DBgwz9
+Publishes and withdraws
+rooms; stores partner ratings ^2xd53nKS
 
-Reservation ^J1KpM8xF
+Partner Booking Relay Service ^X27kRB4F
 
-[Component: Domain Model] ^ri0Q44qv
+[Component: Spring Boot] ^agb6viVg
 
-SM-08 lifecycle, guests,
-quotes, archive, location ^Wo07SyaT
+Relays PMS bookings to
+Booking; tracks correlation ^kqjom0wO
 
-Room Night Inventory ^DWw3apBJ
+PMS Subscription ^HGm3OpPI
 
-[Component: Domain Model] ^bdG1FNDN
+[Component: Domain Model] ^d1yZC9DY
 
-SM-07 held and confirmed
-nights, room replicas ^6VXg1dmH
+PMS plan and its PayPal payment ^Y4478R0u
 
-Escrow Transaction ^VQwJntEB
+Shared Room Publication ^YGXeStNh
 
-[Component: Domain Model] ^Q6UPoQeN
+[Component: Domain Model] ^naVbuvvn
 
-SM-09 lifecycle, payee, SM-11 funds status ^roxjwkuE
+Shared room status and listing version ^cKZpmV2g
 
-Payment Operation ^UIqjLHMY
+Partner Rating Snapshot ^bBaklb3r
 
-[Component: Domain Model] ^lbOf1aa2
+[Component: Domain Model] ^ez5PC3Kw
 
-SM-10 PayPal operation
-with idempotency key ^QIN2sdng
+Partner rating summary received from PMS ^t8PGmu4W
 
-Shard Booking Repository ^0ZcUlgQ5
+Forwarded Booking ^sn3Fpug1
 
-[Component: Spring Data JDBC] ^o88aPLFV
+[Component: Domain Model] ^DmAwd3NY
 
-Maps domain to vn and th shard tables ^9DfR95j6
+PMS booking linked to a portal booking ^LwGKw6jR
 
-Booking Directory Repository ^fTRp42PQ
+PMS Integration Repository ^O3JfBUrE
 
-[Component: Spring Data JDBC] ^WuFqLBjt
+[Component: Spring Data JDBC] ^EG7NSvrX
 
-Maps booking and room locations in global ^ZkwAfUNd
+Maps domain to pms_integration tables ^TqDIMw2a
 
-Shard Routing Cache Client ^eK9O03lM
+Outbox Relay ^Ory2VOw9
 
-[Component: Lettuce] ^pBeE18SR
+[Component: Spring Kafka] ^o3tAU11H
 
-Caches booking and room shard routes ^fETNlOte
+Publishes outbox events to Kafka ^RFH88I2N
 
-Outbox Relay & Applier ^WknQRkwE
+PayPal Client ^NytrWQvD
 
-[Component: Spring Boot] ^NL1yE5sj
+[Component: Resilience4j + HTTP] ^Ky8oJkie
 
-Publishes outbox to Kafka;
-applies global room directory ^EzVYvWyL
+Calls PayPal Orders with
+breaker and idempotency key ^fBjMBKzh
 
-PayPal Client ^LJ5kpMxM
+API Gateway ^zRNleEMF
 
-[Component: Resilience4j + HTTP] ^mA6w7G8w
+[Container: Spring Cloud Gateway] ^dNOGrpy1
 
-Calls PayPal with breaker
-and idempotency key ^oZeFPEeZ
+Routes /pms requests to PMS Integration ^Oiy4Vmws
 
-API Gateway ^JKBzZdIB
+Discovery Service x 2 ^YdJZRhwl
 
-[Container: Spring Cloud Gateway] ^J3QdeUSX
+[Container: Eureka] ^m5JnElMO
 
-Routes /bookings and
-partner status to Booking ^2FWWXXCf
+One credential per service ^HGZAtcsj
 
-Discovery Service x 2 ^3lob1lni
+Kafka Broker ^s1ABh1ck
 
-[Container: Eureka] ^rL05CINX
+[Container: Kafka KRaft] ^n9PRTwEZ
 
-One credential per service ^4FxAqUZv
+Shared with CP; topic ACLs and quotas ^hvz8pz3h
 
-Kafka Broker ^f5LA4tOF
+pms_integration ^1pceRRYV
 
-[Container: Kafka KRaft] ^pWGVANfC
+[Container: PostgreSQL] ^nPeOTRZU
 
-Shared with CP; topic ACLs and quotas ^xMUrJTiu
+Plans, publications, source copies,
+forwarded bookings, ratings ^DDeUh88P
 
-booking_vn ^04yzEecS
+PayPal Sandbox ^JCZR6wzZ
 
-[Container: PostgreSQL] ^ZvfEZiVJ
+[External System: Payment gateway] ^Ys5elp3q
 
-VN booking and escrow ^NjUt69nH
+Charges the 200 USD yearly PMS plan ^wgx8JMEK
 
-booking_th ^v84aL3Ur
+Shared PMS ^rcIGJnpL
 
-[Container: PostgreSQL] ^4ewjMI7H
+[External System: Cross-squad partner] ^FQjJt4c3
 
-TH booking and escrow ^PImLvf14
+Shares rooms and bookings across squads ^7I42kWyH
 
-booking_global ^uoIQu15s
+Exchanges ^Ev6BftaT
 
-[Container: PostgreSQL] ^KS648lvJ
+Delivers ^904btR3c
 
-Booking and room directories ^OPsk1oaB
+Publishes ^VDDgf9i7
 
-Booking Routing Cache ^oL08OU7T
+Sends ^iwoHnxBF
 
-[Container: Redis] ^ZfcesTFb
+Delivers ^VmqNQbzw
 
-Maps bookings and rooms to shards ^lklsvBCB
+Delivers ^QGOIRCTD
 
-PayPal Sandbox ^c8oChcGa
+Reads / writes ^jdDVKAo1
 
-[External System: Payment gateway] ^uoaFl4IV
+Delegates ^HLaZKBLj
 
-Holds escrow, releases and refunds ^51sBM8wf
+Passes ^M7ioMzkf
 
-Customer Portal ^RCLOgf4q
+Reads / writes ^a95IBcf4
 
-[External System: RoomScanner partner] ^bYwTPljm
+Delivers ^Ro64NEnB
 
-Books rooms, pays and reads booking status ^u4SSzp8Y
+Triggers ^40QepUa4
 
-Delivers ^n499MWzh
+Applies ^zCULsnzX
 
-Delivers ^jw39ZAUa
+Calls ^xCC66H4z
 
-Triggers ^FudIux4y
+Checks ^MXJ04mYz
 
-Delegates ^cmHumVQb
+Reads ^NimnGO68
 
-Delegates ^62zfstT9
+Triggers ^DgMzrxiN
 
-Calls ^tg8xcivC
+Checks ^Sif8dbOc
 
-Delegates ^fj7JZx1R
+Calls ^75yGizLt
 
-Publishes ^oB2F575C
+Triggers ^FvzMa80c
 
-Delegates ^2TlBonBL
+Applies ^H29De2jF
 
-Writes ^Y8rUlhSt
+Creates / captures ^YQRLSA1X
 
-Writes ^HyRXcq9s
+Retries ^A0e9eaX5
 
-Reads ^qZModnnO
+Reads / writes ^LIj0sR5j
 
-Triggers ^k2Mcfs8r
+Registers ^D6ULLYLr
 
-Uses ^27XO4u17
+Checks ^Mcxfrv0W
 
-Writes ^pWQWgwEX
+Passes ^kML2gsdH
 
-Maps ^mIlnyWuG
+Reads ^SZxy97S0
 
-Reads ^XCq4qTim
+Routes ^CvAn9cmO
 
-Maps ^6mUELBFH
+Reads / writes ^cGSdWwPc
 
-Applies ^4cHVhNVq
+Uses ^r4ptSwO6
 
-Exchanges ^OjCmUNTn
+Uses ^2M3reEbm
 
-Routes ^Js8vc17o
+Uses ^7zWntDPM
 
-Maps ^Or0fXI36
+Uses ^jcmot413
 
-Applies ^CQ2IExj9
+Maps ^Ex05g13Q
 
-Maps ^s63jKKID
+Maps ^AGCnjjgp
 
-Reads ^98ydsmOv
+Maps ^hYeX1sTa
 
-Replies ^FPs5tqnj
+Maps ^HbjNNCcT
 
-Uses ^eaq2eIic
+Legend ^MYasuVca
 
-Calls ^9eefCXSg
+Component ^91wCCIOn
 
-Maps ^419gJUiC
+Container ^1WzToxoC
 
-Releases / refunds ^heaYQ5Ua
+External system ^C2iAeIKf
 
-Uses ^G9iStlMW
-
-Uses ^uUf25AxN
-
-Reads ^GjH6ivzN
-
-Maps ^f0zSfAJL
-
-Maps ^Vj4ruCop
-
-Reads / writes ^5EehfxTS
-
-Retries ^ga42hzTE
-
-Uses ^8c5VFvs5
-
-Registers ^BZ5eO5cU
-
-Uses ^SXAEUdP2
-
-Reads / writes ^WXpkPlvM
-
-Reads / writes ^05p8Rffd
-
-Writes ^qKh2yEsj
-
-Caches ^19Huz290
-
-Legend ^XzYiCp8a
-
-Component ^SXSMMPvV
-
-Container ^tSUrQXZa
-
-External system ^cADGYf2z
-
-Relationship ^kaJEWLrR
+Relationship ^VW7rOUXH
 
 Dashed frames mark the container boundary and four layers. Arrow points from caller to callee.
-Stacked boxes = number of running instances. Booking Service x 2 is the boundary (D08). ^oEYZJbh4
+Stacked boxes = number of running instances. See the specification for topic families (PQ-42). ^aPgHTlls
 
-[Component Diagram] Provider Portal - Booking Service ^title
+[Component Diagram] Provider Portal - PMS Integration Service ^t81c0eb9
+
+RoomScanner Squad 9 | Team 17 | 2026-11-30 | D11 v2 ^t377a763
+
+Listing Source Replica ^LsrcName
+
+[Component: Domain Model] ^LsrcKind
+
+Copies of providers, branches and rooms ^LsrcDesc
+
+Uses ^LsrcUsLb
+
+Maps ^LsrcMpLb
 
 ## Drawing
 ```json
@@ -329,23 +302,23 @@ Stacked boxes = number of running instances. Booking Service x 2 is the boundary
 			"groupIds": [],
 			"frameId": null,
 			"roundness": null,
-			"seed": 1000,
-			"version": 108,
-			"versionNonce": 703207603,
+			"seed": 2000,
+			"version": 103,
+			"versionNonce": 136056505,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1795747239378,
+			"updated": 1795749491794,
 			"link": null,
 			"locked": false,
-			"id": "title",
+			"id": "t81c0eb9",
 			"type": "text",
-			"x": 63.988102943232036,
-			"y": 28.021477750773556,
-			"width": 892.388671875,
+			"x": 46.48197413470098,
+			"y": 92.96831190678569,
+			"width": 1020.427734375,
 			"height": 45,
-			"text": "[Component Diagram] Provider Portal - Booking Service",
-			"originalText": "[Component Diagram] Provider Portal - Booking Service",
-			"rawText": "[Component Diagram] Provider Portal - Booking Service",
+			"text": "[Component Diagram] Provider Portal - PMS Integration Service",
+			"originalText": "[Component Diagram] Provider Portal - PMS Integration Service",
+			"rawText": "[Component Diagram] Provider Portal - PMS Integration Service",
 			"fontSize": 36,
 			"fontFamily": 2,
 			"textAlign": "left",
@@ -354,6 +327,48 @@ Stacked boxes = number of running instances. Booking Service x 2 is the boundary
 			"autoResize": true,
 			"lineHeight": 1.25,
 			"index": "a0",
+			"created": null,
+			"hasTextLink": false,
+			"labelPosition": null,
+			"baseFontSize": null
+		},
+		{
+			"angle": 0,
+			"strokeColor": "#40556c",
+			"backgroundColor": "transparent",
+			"fillStyle": "solid",
+			"strokeWidth": 1,
+			"strokeStyle": "solid",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [],
+			"frameId": null,
+			"roundness": null,
+			"seed": 58173283,
+			"version": 2,
+			"versionNonce": 58173283,
+			"isDeleted": false,
+			"boundElements": [],
+			"updated": 1795749491794,
+			"link": null,
+			"locked": false,
+			"id": "t377a763",
+			"type": "text",
+			"x": 46.48197413470098,
+			"y": 145.9683119067857,
+			"width": 471.4375,
+			"height": 23.75,
+			"text": "RoomScanner Squad 9 | Team 17 | 2026-11-30 | D11 v2",
+			"originalText": "RoomScanner Squad 9 | Team 17 | 2026-11-30 | D11 v2",
+			"rawText": "RoomScanner Squad 9 | Team 17 | 2026-11-30 | D11 v2",
+			"fontSize": 19,
+			"fontFamily": 2,
+			"textAlign": "left",
+			"verticalAlign": "top",
+			"containerId": null,
+			"autoResize": true,
+			"lineHeight": 1.25,
+			"index": "a04",
 			"created": null,
 			"hasTextLink": false,
 			"labelPosition": null,
@@ -375,22 +390,22 @@ Stacked boxes = number of running instances. Booking Service x 2 is the boundary
 				"value": 10
 			},
 			"seed": 27841,
-			"version": 9,
-			"versionNonce": 247038813,
+			"version": 3,
+			"versionNonce": 1464157171,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1795747408060,
+			"updated": 1795749481043,
 			"link": null,
 			"locked": false,
 			"id": "controller_frame",
 			"type": "rectangle",
 			"x": 180,
 			"y": 566,
-			"width": 2955,
-			"height": 755,
-			"index": "a1",
+			"width": 3450,
+			"height": 797,
 			"created": null,
-			"hasTextLink": false
+			"hasTextLink": false,
+			"index": "a08"
 		},
 		{
 			"angle": 0,
@@ -408,22 +423,22 @@ Stacked boxes = number of running instances. Booking Service x 2 is the boundary
 				"value": 10
 			},
 			"seed": 27842,
-			"version": 116,
-			"versionNonce": 1998016659,
+			"version": 3,
+			"versionNonce": 496462013,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1795693598339,
+			"updated": 1795749481043,
 			"link": null,
 			"locked": false,
 			"id": "service_frame",
 			"type": "rectangle",
-			"x": 1040,
-			"y": 1694,
-			"width": 2095,
+			"x": 582.4405,
+			"y": 1820,
+			"width": 2657.5595,
 			"height": 264,
-			"index": "a2",
 			"created": null,
-			"hasTextLink": false
+			"hasTextLink": false,
+			"index": "a0G"
 		},
 		{
 			"angle": 0,
@@ -442,21 +457,21 @@ Stacked boxes = number of running instances. Booking Service x 2 is the boundary
 			},
 			"seed": 27843,
 			"version": 3,
-			"versionNonce": 1987256829,
+			"versionNonce": 947801491,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1795749077433,
+			"updated": 1795749481043,
 			"link": null,
 			"locked": false,
 			"id": "domain_frame",
 			"type": "rectangle",
-			"x": 611.410296448084,
-			"y": 2593,
-			"width": 2095,
+			"x": 582.4405,
+			"y": 2677,
+			"width": 2657.5595,
 			"height": 264,
-			"index": "a3",
 			"created": null,
-			"hasTextLink": false
+			"hasTextLink": false,
+			"index": "a0V"
 		},
 		{
 			"angle": 0,
@@ -474,22 +489,22 @@ Stacked boxes = number of running instances. Booking Service x 2 is the boundary
 				"value": 10
 			},
 			"seed": 27844,
-			"version": 2,
-			"versionNonce": 415999165,
+			"version": 3,
+			"versionNonce": 1334135069,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1795693544942,
+			"updated": 1795749481043,
 			"link": null,
 			"locked": false,
 			"id": "repository_frame",
 			"type": "rectangle",
-			"x": 610,
-			"y": 3450,
-			"width": 1540,
+			"x": 1255,
+			"y": 3366,
+			"width": 500,
 			"height": 264,
-			"index": "a4",
 			"created": null,
-			"hasTextLink": false
+			"hasTextLink": false,
+			"index": "a0l"
 		},
 		{
 			"angle": 0,
@@ -506,29 +521,29 @@ Stacked boxes = number of running instances. Booking Service x 2 is the boundary
 				"type": 3,
 				"value": 14
 			},
-			"seed": 1002,
-			"version": 4,
-			"versionNonce": 864795123,
+			"seed": 2002,
+			"version": 65,
+			"versionNonce": 755673811,
 			"isDeleted": false,
 			"boundElements": [
 				{
-					"id": "ARp5eU0x",
+					"id": "3rtjeaAB",
 					"type": "arrow"
 				}
 			],
-			"updated": 1795747504439,
+			"updated": 1795749737799,
 			"link": null,
 			"locked": false,
-			"id": "booking_service",
+			"id": "pms_integration_service",
 			"type": "rectangle",
 			"x": 140,
 			"y": 434,
-			"width": 3035,
-			"height": 3385,
+			"width": 3530,
+			"height": 3334,
 			"customData": {
 				"legacyTextWrap": true
 			},
-			"index": "a6",
+			"index": "a2",
 			"created": null,
 			"hasTextLink": false
 		},
@@ -544,23 +559,150 @@ Stacked boxes = number of running instances. Booking Service x 2 is the boundary
 			"groupIds": [],
 			"frameId": null,
 			"roundness": null,
-			"seed": 1003,
+			"seed": 2003,
 			"version": 9,
-			"versionNonce": 208808659,
+			"versionNonce": 1835507229,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1795749426431,
+			"updated": 1795751633186,
 			"locked": false,
-			"id": "UNA8wXoP",
+			"id": "AUE4hcRB",
 			"type": "text",
 			"x": 156,
-			"y": 3785,
-			"width": 485.8203125,
+			"y": 3734,
+			"width": 546.953125,
 			"height": 50,
-			"text": "Booking Service [Container: Spring Boot] x 2 instances\n",
-			"originalText": "Booking Service [Container: Spring Boot] x 2 instances\n",
-			"rawText": "Booking Service [Container: Spring Boot] x 2 instances\n",
+			"text": "PMS Integration Service [Container: Spring Boot] x 1 instance\n",
+			"originalText": "PMS Integration Service [Container: Spring Boot] x 1 instance\n",
+			"rawText": "PMS Integration Service [Container: Spring Boot] x 1 instance\n",
 			"fontSize": 20,
+			"fontFamily": 2,
+			"textAlign": "left",
+			"verticalAlign": "top",
+			"containerId": null,
+			"autoResize": true,
+			"lineHeight": 1.25,
+			"index": "a3",
+			"created": null,
+			"hasTextLink": false,
+			"labelPosition": null,
+			"baseFontSize": null,
+			"link": null
+		},
+		{
+			"angle": 0,
+			"strokeColor": "#34495e",
+			"backgroundColor": "transparent",
+			"fillStyle": "solid",
+			"strokeWidth": 1,
+			"strokeStyle": "solid",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [],
+			"frameId": null,
+			"roundness": null,
+			"seed": 2005,
+			"version": 2,
+			"versionNonce": 1497618259,
+			"isDeleted": false,
+			"boundElements": [],
+			"updated": 1795685510941,
+			"link": null,
+			"locked": false,
+			"id": "fMB2xhXf",
+			"type": "text",
+			"x": 598.4405,
+			"y": 2691,
+			"width": 168.958984375,
+			"height": 23.75,
+			"text": "Domain Model layer",
+			"originalText": "Domain Model layer",
+			"rawText": "Domain Model layer",
+			"fontSize": 19,
+			"fontFamily": 2,
+			"textAlign": "left",
+			"verticalAlign": "top",
+			"containerId": null,
+			"autoResize": true,
+			"lineHeight": 1.25,
+			"index": "a5",
+			"created": null,
+			"hasTextLink": false,
+			"labelPosition": null,
+			"baseFontSize": null
+		},
+		{
+			"angle": 0,
+			"strokeColor": "#34495e",
+			"backgroundColor": "transparent",
+			"fillStyle": "solid",
+			"strokeWidth": 1,
+			"strokeStyle": "solid",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [],
+			"frameId": null,
+			"roundness": null,
+			"seed": 2006,
+			"version": 2,
+			"versionNonce": 788937565,
+			"isDeleted": false,
+			"boundElements": [],
+			"updated": 1795685510941,
+			"link": null,
+			"locked": false,
+			"id": "MLqBz15G",
+			"type": "text",
+			"x": 196,
+			"y": 580,
+			"width": 128.8251953125,
+			"height": 23.75,
+			"text": "Controller layer",
+			"originalText": "Controller layer",
+			"rawText": "Controller layer",
+			"fontSize": 19,
+			"fontFamily": 2,
+			"textAlign": "left",
+			"verticalAlign": "top",
+			"containerId": null,
+			"autoResize": true,
+			"lineHeight": 1.25,
+			"index": "a6",
+			"created": null,
+			"hasTextLink": false,
+			"labelPosition": null,
+			"baseFontSize": null
+		},
+		{
+			"angle": 0,
+			"strokeColor": "#34495e",
+			"backgroundColor": "transparent",
+			"fillStyle": "solid",
+			"strokeWidth": 1,
+			"strokeStyle": "solid",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [],
+			"frameId": null,
+			"roundness": null,
+			"seed": 2007,
+			"version": 2,
+			"versionNonce": 1477670131,
+			"isDeleted": false,
+			"boundElements": [],
+			"updated": 1795685510941,
+			"link": null,
+			"locked": false,
+			"id": "OgK8Q17N",
+			"type": "text",
+			"x": 598.4405,
+			"y": 1834,
+			"width": 109.81591796875,
+			"height": 23.75,
+			"text": "Service layer",
+			"originalText": "Service layer",
+			"rawText": "Service layer",
+			"fontSize": 19,
 			"fontFamily": 2,
 			"textAlign": "left",
 			"verticalAlign": "top",
@@ -585,144 +727,18 @@ Stacked boxes = number of running instances. Booking Service x 2 is the boundary
 			"groupIds": [],
 			"frameId": null,
 			"roundness": null,
-			"seed": 1005,
-			"version": 2,
-			"versionNonce": 233658749,
+			"seed": 2008,
+			"version": 67,
+			"versionNonce": 1246587933,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1795693544942,
+			"updated": 1795749663011,
 			"link": null,
 			"locked": false,
-			"id": "rRJhGPQh",
+			"id": "ALfgxxEc",
 			"type": "text",
-			"x": 626,
-			"y": 2607,
-			"width": 168.958984375,
-			"height": 23.75,
-			"text": "Domain Model layer",
-			"originalText": "Domain Model layer",
-			"rawText": "Domain Model layer",
-			"fontSize": 19,
-			"fontFamily": 2,
-			"textAlign": "left",
-			"verticalAlign": "top",
-			"containerId": null,
-			"autoResize": true,
-			"lineHeight": 1.25,
-			"index": "a8",
-			"created": null,
-			"hasTextLink": false,
-			"labelPosition": null,
-			"baseFontSize": null
-		},
-		{
-			"angle": 0,
-			"strokeColor": "#34495e",
-			"backgroundColor": "transparent",
-			"fillStyle": "solid",
-			"strokeWidth": 1,
-			"strokeStyle": "solid",
-			"roughness": 0,
-			"opacity": 100,
-			"groupIds": [],
-			"frameId": null,
-			"roundness": null,
-			"seed": 1006,
-			"version": 99,
-			"versionNonce": 174160893,
-			"isDeleted": false,
-			"boundElements": [],
-			"updated": 1795746241365,
-			"link": null,
-			"locked": false,
-			"id": "zwxxLuDK",
-			"type": "text",
-			"x": 196,
-			"y": 580,
-			"width": 128.8251953125,
-			"height": 23.75,
-			"text": "Controller layer",
-			"originalText": "Controller layer",
-			"rawText": "Controller layer",
-			"fontSize": 19,
-			"fontFamily": 2,
-			"textAlign": "left",
-			"verticalAlign": "top",
-			"containerId": null,
-			"autoResize": true,
-			"lineHeight": 1.25,
-			"index": "a9",
-			"created": null,
-			"hasTextLink": false,
-			"labelPosition": null,
-			"baseFontSize": null
-		},
-		{
-			"angle": 0,
-			"strokeColor": "#34495e",
-			"backgroundColor": "transparent",
-			"fillStyle": "solid",
-			"strokeWidth": 1,
-			"strokeStyle": "solid",
-			"roughness": 0,
-			"opacity": 100,
-			"groupIds": [],
-			"frameId": null,
-			"roundness": null,
-			"seed": 1007,
-			"version": 101,
-			"versionNonce": 624031261,
-			"isDeleted": false,
-			"boundElements": [],
-			"updated": 1795693598339,
-			"link": null,
-			"locked": false,
-			"id": "RfGLfKrI",
-			"type": "text",
-			"x": 1056,
-			"y": 1708,
-			"width": 109.81591796875,
-			"height": 23.75,
-			"text": "Service layer",
-			"originalText": "Service layer",
-			"rawText": "Service layer",
-			"fontSize": 19,
-			"fontFamily": 2,
-			"textAlign": "left",
-			"verticalAlign": "top",
-			"containerId": null,
-			"autoResize": true,
-			"lineHeight": 1.25,
-			"index": "aA",
-			"created": null,
-			"hasTextLink": false,
-			"labelPosition": null,
-			"baseFontSize": null
-		},
-		{
-			"angle": 0,
-			"strokeColor": "#34495e",
-			"backgroundColor": "transparent",
-			"fillStyle": "solid",
-			"strokeWidth": 1,
-			"strokeStyle": "solid",
-			"roughness": 0,
-			"opacity": 100,
-			"groupIds": [],
-			"frameId": null,
-			"roundness": null,
-			"seed": 1008,
-			"version": 202,
-			"versionNonce": 3465981,
-			"isDeleted": false,
-			"boundElements": [],
-			"updated": 1795748053342,
-			"link": null,
-			"locked": false,
-			"id": "c6g0Pfu7",
-			"type": "text",
-			"x": 625.0090072224555,
-			"y": 3685.9959922154317,
+			"x": 1278.6932101650386,
+			"y": 3595.409884621081,
 			"width": 137.27685546875,
 			"height": 23.75,
 			"text": "Repository layer",
@@ -735,7 +751,7 @@ Stacked boxes = number of running instances. Booking Service x 2 is the boundary
 			"containerId": null,
 			"autoResize": true,
 			"lineHeight": 1.25,
-			"index": "aB",
+			"index": "a8",
 			"created": null,
 			"hasTextLink": false,
 			"labelPosition": null,
@@ -758,25 +774,21 @@ Stacked boxes = number of running instances. Booking Service x 2 is the boundary
 				"type": 3,
 				"value": 12
 			},
-			"seed": 1009,
-			"version": 23,
-			"versionNonce": 494038237,
+			"seed": 2009,
+			"version": 7,
+			"versionNonce": 1539437789,
 			"isDeleted": false,
 			"boundElements": [
 				{
-					"id": "BpVyytN7",
+					"id": "zWjVAyjl",
 					"type": "arrow"
 				},
 				{
-					"id": "rJt8fROc",
-					"type": "arrow"
-				},
-				{
-					"id": "qdENlYyO",
+					"id": "H2qHAkf5",
 					"type": "arrow"
 				}
 			],
-			"updated": 1795747410690,
+			"updated": 1795749616826,
 			"link": null,
 			"locked": false,
 			"id": "security_filter",
@@ -788,7 +800,7 @@ Stacked boxes = number of running instances. Booking Service x 2 is the boundary
 			"customData": {
 				"legacyTextWrap": true
 			},
-			"index": "aC",
+			"index": "a9",
 			"created": null,
 			"hasTextLink": false
 		},
@@ -806,18 +818,18 @@ Stacked boxes = number of running instances. Booking Service x 2 is the boundary
 			],
 			"frameId": null,
 			"roundness": null,
-			"seed": 1010,
+			"seed": 2010,
 			"version": 2,
-			"versionNonce": 184086547,
+			"versionNonce": 1613416477,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1795693544942,
+			"updated": 1795685510941,
 			"link": null,
 			"locked": false,
-			"id": "lRw0WUu0",
+			"id": "JSsKTfBx",
 			"type": "text",
 			"x": 303.1,
-			"y": 665.5,
+			"y": 674.25,
 			"width": 163.8,
 			"height": 26.25,
 			"text": "Security Filter",
@@ -830,7 +842,7 @@ Stacked boxes = number of running instances. Booking Service x 2 is the boundary
 			"containerId": null,
 			"autoResize": true,
 			"lineHeight": 1.25,
-			"index": "aD",
+			"index": "aA",
 			"created": null,
 			"hasTextLink": false,
 			"labelPosition": null,
@@ -850,24 +862,163 @@ Stacked boxes = number of running instances. Booking Service x 2 is the boundary
 			],
 			"frameId": null,
 			"roundness": null,
-			"seed": 1011,
+			"seed": 2011,
 			"version": 2,
-			"versionNonce": 1901858461,
+			"versionNonce": 584782899,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1795693544942,
+			"updated": 1795685510941,
 			"link": null,
 			"locked": false,
-			"id": "Y0dRKa2d",
+			"id": "UbdQ3dPz",
 			"type": "text",
 			"x": 275.8,
-			"y": 695.5,
+			"y": 704.25,
 			"width": 218.4,
 			"height": 18.75,
 			"text": "[Component: Spring Security]",
 			"originalText": "[Component: Spring Security]",
 			"rawText": "[Component: Spring Security]",
 			"fontSize": 15,
+			"fontFamily": 7,
+			"textAlign": "center",
+			"verticalAlign": "top",
+			"containerId": null,
+			"autoResize": true,
+			"lineHeight": 1.25,
+			"index": "aB",
+			"created": null,
+			"hasTextLink": false,
+			"labelPosition": null,
+			"baseFontSize": null
+		},
+		{
+			"angle": 0,
+			"strokeColor": "#ffffff",
+			"backgroundColor": "transparent",
+			"fillStyle": "solid",
+			"strokeWidth": 1,
+			"strokeStyle": "solid",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [
+				"security_filter_group"
+			],
+			"frameId": null,
+			"roundness": null,
+			"seed": 2012,
+			"version": 2,
+			"versionNonce": 1530248317,
+			"isDeleted": false,
+			"boundElements": [],
+			"updated": 1795685510941,
+			"link": null,
+			"locked": false,
+			"id": "rDK6Uunn",
+			"type": "text",
+			"x": 261.24,
+			"y": 728.25,
+			"width": 247.52,
+			"height": 17.5,
+			"text": "Re-checks JWE on PMS plan requests",
+			"originalText": "Re-checks JWE on PMS plan requests",
+			"rawText": "Re-checks JWE on PMS plan requests",
+			"fontSize": 14,
+			"fontFamily": 7,
+			"textAlign": "center",
+			"verticalAlign": "top",
+			"containerId": null,
+			"autoResize": true,
+			"lineHeight": 1.25,
+			"index": "aC",
+			"created": null,
+			"hasTextLink": false,
+			"labelPosition": null,
+			"baseFontSize": null
+		},
+		{
+			"angle": 0,
+			"strokeColor": "#154360",
+			"backgroundColor": "#1F618D",
+			"fillStyle": "solid",
+			"strokeWidth": 2,
+			"strokeStyle": "solid",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [
+				"pms_subscription_controller_group"
+			],
+			"frameId": null,
+			"roundness": {
+				"type": 3,
+				"value": 12
+			},
+			"seed": 2013,
+			"version": 332,
+			"versionNonce": 647228509,
+			"isDeleted": false,
+			"boundElements": [
+				{
+					"id": "H2qHAkf5",
+					"type": "arrow"
+				},
+				{
+					"id": "EN3l79Zk",
+					"type": "arrow"
+				},
+				{
+					"id": "5QWGqqox",
+					"type": "arrow"
+				}
+			],
+			"updated": 1795749991782,
+			"link": null,
+			"locked": false,
+			"id": "pms_subscription_controller",
+			"type": "rectangle",
+			"x": 220,
+			"y": 1183,
+			"width": 330,
+			"height": 120,
+			"customData": {
+				"legacyTextWrap": true
+			},
+			"index": "aD",
+			"created": null,
+			"hasTextLink": false
+		},
+		{
+			"angle": 0,
+			"strokeColor": "#ffffff",
+			"backgroundColor": "transparent",
+			"fillStyle": "solid",
+			"strokeWidth": 1,
+			"strokeStyle": "solid",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [
+				"pms_subscription_controller_group"
+			],
+			"frameId": null,
+			"roundness": null,
+			"seed": 2014,
+			"version": 326,
+			"versionNonce": 1556026141,
+			"isDeleted": false,
+			"boundElements": [],
+			"updated": 1795685520936,
+			"link": null,
+			"locked": false,
+			"id": "Natq7Ed9",
+			"type": "text",
+			"x": 237.58,
+			"y": 1198.5,
+			"width": 294.84,
+			"height": 26.25,
+			"text": "PMS Subscription Controller",
+			"originalText": "PMS Subscription Controller",
+			"rawText": "PMS Subscription Controller",
+			"fontSize": 21,
 			"fontFamily": 7,
 			"textAlign": "center",
 			"verticalAlign": "top",
@@ -890,28 +1041,28 @@ Stacked boxes = number of running instances. Booking Service x 2 is the boundary
 			"roughness": 0,
 			"opacity": 100,
 			"groupIds": [
-				"security_filter_group"
+				"pms_subscription_controller_group"
 			],
 			"frameId": null,
 			"roundness": null,
-			"seed": 1012,
-			"version": 2,
-			"versionNonce": 1831302579,
+			"seed": 2015,
+			"version": 326,
+			"versionNonce": 549779763,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1795693544942,
+			"updated": 1795685520936,
 			"link": null,
 			"locked": false,
-			"id": "Qy0VjEdz",
+			"id": "X2Di9H9n",
 			"type": "text",
-			"x": 272.15999999999997,
-			"y": 719.5,
-			"width": 225.68,
-			"height": 35,
-			"text": "Re-checks JWE; verifies\nGateway secret on partner calls",
-			"originalText": "Re-checks JWE; verifies\nGateway secret on partner calls",
-			"rawText": "Re-checks JWE; verifies\nGateway secret on partner calls",
-			"fontSize": 14,
+			"x": 295.3,
+			"y": 1228.5,
+			"width": 179.4,
+			"height": 18.75,
+			"text": "[Component: Spring MVC]",
+			"originalText": "[Component: Spring MVC]",
+			"rawText": "[Component: Spring MVC]",
+			"fontSize": 15,
 			"fontFamily": 7,
 			"textAlign": "center",
 			"verticalAlign": "top",
@@ -919,6 +1070,50 @@ Stacked boxes = number of running instances. Booking Service x 2 is the boundary
 			"autoResize": true,
 			"lineHeight": 1.25,
 			"index": "aF",
+			"created": null,
+			"hasTextLink": false,
+			"labelPosition": null,
+			"baseFontSize": null
+		},
+		{
+			"angle": 0,
+			"strokeColor": "#ffffff",
+			"backgroundColor": "transparent",
+			"fillStyle": "solid",
+			"strokeWidth": 1,
+			"strokeStyle": "solid",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [
+				"pms_subscription_controller_group"
+			],
+			"frameId": null,
+			"roundness": null,
+			"seed": 2016,
+			"version": 326,
+			"versionNonce": 1963501437,
+			"isDeleted": false,
+			"boundElements": [],
+			"updated": 1795685520936,
+			"link": null,
+			"locked": false,
+			"id": "l5GJxHxN",
+			"type": "text",
+			"x": 279.44,
+			"y": 1252.5,
+			"width": 211.12,
+			"height": 35,
+			"text": "Serves plan purchase, status,\nshared rooms, partner ratings",
+			"originalText": "Serves plan purchase, status,\nshared rooms, partner ratings",
+			"rawText": "Serves plan purchase, status,\nshared rooms, partner ratings",
+			"fontSize": 14,
+			"fontFamily": 7,
+			"textAlign": "center",
+			"verticalAlign": "top",
+			"containerId": null,
+			"autoResize": true,
+			"lineHeight": 1.25,
+			"index": "aG",
 			"created": null,
 			"hasTextLink": false,
 			"labelPosition": null,
@@ -934,44 +1129,44 @@ Stacked boxes = number of running instances. Booking Service x 2 is the boundary
 			"roughness": 0,
 			"opacity": 100,
 			"groupIds": [
-				"booking_rest_controller_group"
+				"pms_scheduler_group"
 			],
 			"frameId": null,
 			"roundness": {
 				"type": 3,
 				"value": 12
 			},
-			"seed": 1013,
-			"version": 11,
-			"versionNonce": 1418866195,
+			"seed": 2017,
+			"version": 9,
+			"versionNonce": 1046977299,
 			"isDeleted": false,
 			"boundElements": [
 				{
-					"id": "rJt8fROc",
+					"id": "2Nb5m18P",
 					"type": "arrow"
 				},
 				{
-					"id": "uw76Y5t9",
+					"id": "g2uSpV5K",
 					"type": "arrow"
 				},
 				{
-					"id": "DblqfnXw",
+					"id": "WUxdiuGi",
 					"type": "arrow"
 				}
 			],
-			"updated": 1795748210049,
+			"updated": 1795750977073,
 			"link": null,
 			"locked": false,
-			"id": "booking_rest_controller",
+			"id": "pms_scheduler",
 			"type": "rectangle",
-			"x": 220,
-			"y": 1141,
-			"width": 330,
+			"x": 622.4405,
+			"y": 1183,
+			"width": 372.55949999999996,
 			"height": 120,
 			"customData": {
 				"legacyTextWrap": true
 			},
-			"index": "aG",
+			"index": "aH",
 			"created": null,
 			"hasTextLink": false
 		},
@@ -985,72 +1180,28 @@ Stacked boxes = number of running instances. Booking Service x 2 is the boundary
 			"roughness": 0,
 			"opacity": 100,
 			"groupIds": [
-				"booking_rest_controller_group"
+				"pms_scheduler_group"
 			],
 			"frameId": null,
 			"roundness": null,
-			"seed": 1014,
+			"seed": 2018,
 			"version": 2,
-			"versionNonce": 1052002131,
+			"versionNonce": 1757106589,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1795693544942,
+			"updated": 1795685510941,
 			"link": null,
 			"locked": false,
-			"id": "TbFBhZMz",
+			"id": "VFvdjsJz",
 			"type": "text",
-			"x": 259.42,
-			"y": 1165.25,
-			"width": 251.16,
+			"x": 737.74,
+			"y": 1198.5,
+			"width": 141.96,
 			"height": 26.25,
-			"text": "Booking REST Controller",
-			"originalText": "Booking REST Controller",
-			"rawText": "Booking REST Controller",
+			"text": "PMS Scheduler",
+			"originalText": "PMS Scheduler",
+			"rawText": "PMS Scheduler",
 			"fontSize": 21,
-			"fontFamily": 7,
-			"textAlign": "center",
-			"verticalAlign": "top",
-			"containerId": null,
-			"autoResize": true,
-			"lineHeight": 1.25,
-			"index": "aH",
-			"created": null,
-			"hasTextLink": false,
-			"labelPosition": null,
-			"baseFontSize": null
-		},
-		{
-			"angle": 0,
-			"strokeColor": "#ffffff",
-			"backgroundColor": "transparent",
-			"fillStyle": "solid",
-			"strokeWidth": 1,
-			"strokeStyle": "solid",
-			"roughness": 0,
-			"opacity": 100,
-			"groupIds": [
-				"booking_rest_controller_group"
-			],
-			"frameId": null,
-			"roundness": null,
-			"seed": 1015,
-			"version": 2,
-			"versionNonce": 1796524893,
-			"isDeleted": false,
-			"boundElements": [],
-			"updated": 1795693544942,
-			"link": null,
-			"locked": false,
-			"id": "vUvNNnx8",
-			"type": "text",
-			"x": 295.3,
-			"y": 1195.25,
-			"width": 179.4,
-			"height": 18.75,
-			"text": "[Component: Spring MVC]",
-			"originalText": "[Component: Spring MVC]",
-			"rawText": "[Component: Spring MVC]",
-			"fontSize": 15,
 			"fontFamily": 7,
 			"textAlign": "center",
 			"verticalAlign": "top",
@@ -1073,28 +1224,28 @@ Stacked boxes = number of running instances. Booking Service x 2 is the boundary
 			"roughness": 0,
 			"opacity": 100,
 			"groupIds": [
-				"booking_rest_controller_group"
+				"pms_scheduler_group"
 			],
 			"frameId": null,
 			"roundness": null,
-			"seed": 1016,
+			"seed": 2019,
 			"version": 2,
-			"versionNonce": 368436467,
+			"versionNonce": 277996211,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1795693544942,
+			"updated": 1795685510941,
 			"link": null,
 			"locked": false,
-			"id": "CIvdxQAw",
+			"id": "il6qc2Ng",
 			"type": "text",
-			"x": 239.4,
-			"y": 1219.25,
-			"width": 291.2,
-			"height": 17.5,
-			"text": "Serves receptionist booking API from D12",
-			"originalText": "Serves receptionist booking API from D12",
-			"rawText": "Serves receptionist booking API from D12",
-			"fontSize": 14,
+			"x": 691.72,
+			"y": 1228.5,
+			"width": 234.0,
+			"height": 18.75,
+			"text": "[Component: Spring Scheduling]",
+			"originalText": "[Component: Spring Scheduling]",
+			"rawText": "[Component: Spring Scheduling]",
+			"fontSize": 15,
 			"fontFamily": 7,
 			"textAlign": "center",
 			"verticalAlign": "top",
@@ -1102,6 +1253,50 @@ Stacked boxes = number of running instances. Booking Service x 2 is the boundary
 			"autoResize": true,
 			"lineHeight": 1.25,
 			"index": "aJ",
+			"created": null,
+			"hasTextLink": false,
+			"labelPosition": null,
+			"baseFontSize": null
+		},
+		{
+			"angle": 0,
+			"strokeColor": "#ffffff",
+			"backgroundColor": "transparent",
+			"fillStyle": "solid",
+			"strokeWidth": 1,
+			"strokeStyle": "solid",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [
+				"pms_scheduler_group"
+			],
+			"frameId": null,
+			"roundness": null,
+			"seed": 2020,
+			"version": 2,
+			"versionNonce": 1677268477,
+			"isDeleted": false,
+			"boundElements": [],
+			"updated": 1795685510941,
+			"link": null,
+			"locked": false,
+			"id": "bTYpDxEV",
+			"type": "text",
+			"x": 706.8,
+			"y": 1252.5,
+			"width": 203.84,
+			"height": 35,
+			"text": "Expires plans, cancels stale\norders, retries, reconciles",
+			"originalText": "Expires plans, cancels stale\norders, retries, reconciles",
+			"rawText": "Expires plans, cancels stale\norders, retries, reconciles",
+			"fontSize": 14,
+			"fontFamily": 7,
+			"textAlign": "center",
+			"verticalAlign": "top",
+			"containerId": null,
+			"autoResize": true,
+			"lineHeight": 1.25,
+			"index": "aK",
 			"created": null,
 			"hasTextLink": false,
 			"labelPosition": null,
@@ -1117,40 +1312,40 @@ Stacked boxes = number of running instances. Booking Service x 2 is the boundary
 			"roughness": 0,
 			"opacity": 100,
 			"groupIds": [
-				"partner_booking_controller_group"
+				"listing_event_listener_group"
 			],
 			"frameId": null,
 			"roundness": {
 				"type": 3,
 				"value": 12
 			},
-			"seed": 1017,
-			"version": 8,
-			"versionNonce": 2132642323,
+			"seed": 2021,
+			"version": 7,
+			"versionNonce": 78897683,
 			"isDeleted": false,
 			"boundElements": [
 				{
-					"id": "qdENlYyO",
+					"id": "SIGFtSGv",
 					"type": "arrow"
 				},
 				{
-					"id": "wXVSizgk",
+					"id": "s4JtZ8sW",
 					"type": "arrow"
 				}
 			],
-			"updated": 1795747788420,
+			"updated": 1795749929771,
 			"link": null,
 			"locked": false,
-			"id": "partner_booking_controller",
+			"id": "listing_event_listener",
 			"type": "rectangle",
-			"x": 650,
-			"y": 1141,
-			"width": 330,
+			"x": 1295.9259478602526,
+			"y": 1183,
+			"width": 420,
 			"height": 120,
 			"customData": {
 				"legacyTextWrap": true
 			},
-			"index": "aK",
+			"index": "aL",
 			"created": null,
 			"hasTextLink": false
 		},
@@ -1164,72 +1359,28 @@ Stacked boxes = number of running instances. Booking Service x 2 is the boundary
 			"roughness": 0,
 			"opacity": 100,
 			"groupIds": [
-				"partner_booking_controller_group"
+				"listing_event_listener_group"
 			],
 			"frameId": null,
 			"roundness": null,
-			"seed": 1018,
-			"version": 2,
-			"versionNonce": 2054344339,
+			"seed": 2022,
+			"version": 78,
+			"versionNonce": 1724274259,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1795693544942,
+			"updated": 1795749825375,
 			"link": null,
 			"locked": false,
-			"id": "gfBeJgqQ",
+			"id": "sL438Igs",
 			"type": "text",
-			"x": 673.04,
-			"y": 1156.5,
-			"width": 283.92,
+			"x": 1385.81,
+			"y": 1207.25,
+			"width": 240.24,
 			"height": 26.25,
-			"text": "Partner Booking Controller",
-			"originalText": "Partner Booking Controller",
-			"rawText": "Partner Booking Controller",
+			"text": "Listing Event Listener",
+			"originalText": "Listing Event Listener",
+			"rawText": "Listing Event Listener",
 			"fontSize": 21,
-			"fontFamily": 7,
-			"textAlign": "center",
-			"verticalAlign": "top",
-			"containerId": null,
-			"autoResize": true,
-			"lineHeight": 1.25,
-			"index": "aL",
-			"created": null,
-			"hasTextLink": false,
-			"labelPosition": null,
-			"baseFontSize": null
-		},
-		{
-			"angle": 0,
-			"strokeColor": "#ffffff",
-			"backgroundColor": "transparent",
-			"fillStyle": "solid",
-			"strokeWidth": 1,
-			"strokeStyle": "solid",
-			"roughness": 0,
-			"opacity": 100,
-			"groupIds": [
-				"partner_booking_controller_group"
-			],
-			"frameId": null,
-			"roundness": null,
-			"seed": 1019,
-			"version": 2,
-			"versionNonce": 903174173,
-			"isDeleted": false,
-			"boundElements": [],
-			"updated": 1795693544942,
-			"link": null,
-			"locked": false,
-			"id": "Myxa4dEc",
-			"type": "text",
-			"x": 725.3,
-			"y": 1186.5,
-			"width": 179.4,
-			"height": 18.75,
-			"text": "[Component: Spring MVC]",
-			"originalText": "[Component: Spring MVC]",
-			"rawText": "[Component: Spring MVC]",
-			"fontSize": 15,
 			"fontFamily": 7,
 			"textAlign": "center",
 			"verticalAlign": "top",
@@ -1252,28 +1403,28 @@ Stacked boxes = number of running instances. Booking Service x 2 is the boundary
 			"roughness": 0,
 			"opacity": 100,
 			"groupIds": [
-				"partner_booking_controller_group"
+				"listing_event_listener_group"
 			],
 			"frameId": null,
 			"roundness": null,
-			"seed": 1020,
-			"version": 2,
-			"versionNonce": 1054966835,
+			"seed": 2023,
+			"version": 78,
+			"versionNonce": 787354611,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1795693544942,
+			"updated": 1795749825375,
 			"link": null,
 			"locked": false,
-			"id": "6Y46bw8L",
+			"id": "tu9i9Ql5",
 			"type": "text",
-			"x": 724.0,
-			"y": 1210.5,
-			"width": 182.0,
-			"height": 35,
-			"text": "Serves PP-API-09 booking\nstatus to Customer Portal",
-			"originalText": "Serves PP-API-09 booking\nstatus to Customer Portal",
-			"rawText": "Serves PP-API-09 booking\nstatus to Customer Portal",
-			"fontSize": 14,
+			"x": 1408.43,
+			"y": 1237.25,
+			"width": 195.0,
+			"height": 18.75,
+			"text": "[Component: Spring Kafka]",
+			"originalText": "[Component: Spring Kafka]",
+			"rawText": "[Component: Spring Kafka]",
+			"fontSize": 15,
 			"fontFamily": 7,
 			"textAlign": "center",
 			"verticalAlign": "top",
@@ -1281,6 +1432,50 @@ Stacked boxes = number of running instances. Booking Service x 2 is the boundary
 			"autoResize": true,
 			"lineHeight": 1.25,
 			"index": "aN",
+			"created": null,
+			"hasTextLink": false,
+			"labelPosition": null,
+			"baseFontSize": null
+		},
+		{
+			"angle": 0,
+			"strokeColor": "#ffffff",
+			"backgroundColor": "transparent",
+			"fillStyle": "solid",
+			"strokeWidth": 1,
+			"strokeStyle": "solid",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [
+				"listing_event_listener_group"
+			],
+			"frameId": null,
+			"roundness": null,
+			"seed": 2024,
+			"version": 79,
+			"versionNonce": 1116544403,
+			"isDeleted": false,
+			"boundElements": [],
+			"updated": 1795749825375,
+			"link": null,
+			"locked": false,
+			"id": "bloDe3Pz",
+			"type": "text",
+			"x": 1353.05,
+			"y": 1261.25,
+			"width": 305.76,
+			"height": 17.5,
+			"text": "Consumes room, branch and provider changes",
+			"originalText": "Consumes room, branch and provider changes",
+			"rawText": "Consumes room, branch and provider changes",
+			"fontSize": 14,
+			"fontFamily": 7,
+			"textAlign": "center",
+			"verticalAlign": "top",
+			"containerId": null,
+			"autoResize": true,
+			"lineHeight": 1.25,
+			"index": "aO",
 			"created": null,
 			"hasTextLink": false,
 			"labelPosition": null,
@@ -1296,44 +1491,40 @@ Stacked boxes = number of running instances. Booking Service x 2 is the boundary
 			"roughness": 0,
 			"opacity": 100,
 			"groupIds": [
-				"booking_request_listener_group"
+				"partner_event_listener_group"
 			],
 			"frameId": null,
 			"roundness": {
 				"type": 3,
 				"value": 12
 			},
-			"seed": 1021,
-			"version": 11,
-			"versionNonce": 2028402643,
+			"seed": 2025,
+			"version": 6,
+			"versionNonce": 299936403,
 			"isDeleted": false,
 			"boundElements": [
 				{
-					"id": "nO68iT4A",
+					"id": "RLTiOh3B",
 					"type": "arrow"
 				},
 				{
-					"id": "IubZZhg2",
-					"type": "arrow"
-				},
-				{
-					"id": "1yVTBCgm",
+					"id": "ZIOUVGnr",
 					"type": "arrow"
 				}
 			],
-			"updated": 1795747837794,
+			"updated": 1795749806201,
 			"link": null,
 			"locked": false,
-			"id": "booking_request_listener",
+			"id": "partner_event_listener",
 			"type": "rectangle",
-			"x": 2335,
-			"y": 1141,
+			"x": 2480,
+			"y": 1183,
 			"width": 330,
 			"height": 120,
 			"customData": {
 				"legacyTextWrap": true
 			},
-			"index": "aO",
+			"index": "aP",
 			"created": null,
 			"hasTextLink": false
 		},
@@ -1347,72 +1538,28 @@ Stacked boxes = number of running instances. Booking Service x 2 is the boundary
 			"roughness": 0,
 			"opacity": 100,
 			"groupIds": [
-				"booking_request_listener_group"
+				"partner_event_listener_group"
 			],
 			"frameId": null,
 			"roundness": null,
-			"seed": 1022,
+			"seed": 2026,
 			"version": 2,
-			"versionNonce": 455640531,
+			"versionNonce": 502995741,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1795693544942,
+			"updated": 1795685510941,
 			"link": null,
 			"locked": false,
-			"id": "MZGCqm0u",
+			"id": "HYYgE5ay",
 			"type": "text",
-			"x": 2368.96,
-			"y": 1165.25,
-			"width": 262.08,
+			"x": 2524.88,
+			"y": 1198.5,
+			"width": 240.24,
 			"height": 26.25,
-			"text": "Booking Request Listener",
-			"originalText": "Booking Request Listener",
-			"rawText": "Booking Request Listener",
+			"text": "Partner Event Listener",
+			"originalText": "Partner Event Listener",
+			"rawText": "Partner Event Listener",
 			"fontSize": 21,
-			"fontFamily": 7,
-			"textAlign": "center",
-			"verticalAlign": "top",
-			"containerId": null,
-			"autoResize": true,
-			"lineHeight": 1.25,
-			"index": "aP",
-			"created": null,
-			"hasTextLink": false,
-			"labelPosition": null,
-			"baseFontSize": null
-		},
-		{
-			"angle": 0,
-			"strokeColor": "#ffffff",
-			"backgroundColor": "transparent",
-			"fillStyle": "solid",
-			"strokeWidth": 1,
-			"strokeStyle": "solid",
-			"roughness": 0,
-			"opacity": 100,
-			"groupIds": [
-				"booking_request_listener_group"
-			],
-			"frameId": null,
-			"roundness": null,
-			"seed": 1023,
-			"version": 2,
-			"versionNonce": 1844032733,
-			"isDeleted": false,
-			"boundElements": [],
-			"updated": 1795693544942,
-			"link": null,
-			"locked": false,
-			"id": "58eW3QGX",
-			"type": "text",
-			"x": 2402.5,
-			"y": 1195.25,
-			"width": 195.0,
-			"height": 18.75,
-			"text": "[Component: Spring Kafka]",
-			"originalText": "[Component: Spring Kafka]",
-			"rawText": "[Component: Spring Kafka]",
-			"fontSize": 15,
 			"fontFamily": 7,
 			"textAlign": "center",
 			"verticalAlign": "top",
@@ -1435,28 +1582,28 @@ Stacked boxes = number of running instances. Booking Service x 2 is the boundary
 			"roughness": 0,
 			"opacity": 100,
 			"groupIds": [
-				"booking_request_listener_group"
+				"partner_event_listener_group"
 			],
 			"frameId": null,
 			"roundness": null,
-			"seed": 1024,
+			"seed": 2027,
 			"version": 2,
-			"versionNonce": 106845043,
+			"versionNonce": 657289523,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1795693544942,
+			"updated": 1795685510941,
 			"link": null,
 			"locked": false,
-			"id": "IT9IaKBz",
+			"id": "X9gIcsbb",
 			"type": "text",
-			"x": 2350.76,
-			"y": 1219.25,
-			"width": 298.48,
-			"height": 17.5,
-			"text": "Consumes CP and PMS requests as one group",
-			"originalText": "Consumes CP and PMS requests as one group",
-			"rawText": "Consumes CP and PMS requests as one group",
-			"fontSize": 14,
+			"x": 2547.5,
+			"y": 1228.5,
+			"width": 195.0,
+			"height": 18.75,
+			"text": "[Component: Spring Kafka]",
+			"originalText": "[Component: Spring Kafka]",
+			"rawText": "[Component: Spring Kafka]",
+			"fontSize": 15,
 			"fontFamily": 7,
 			"textAlign": "center",
 			"verticalAlign": "top",
@@ -1464,6 +1611,50 @@ Stacked boxes = number of running instances. Booking Service x 2 is the boundary
 			"autoResize": true,
 			"lineHeight": 1.25,
 			"index": "aR",
+			"created": null,
+			"hasTextLink": false,
+			"labelPosition": null,
+			"baseFontSize": null
+		},
+		{
+			"angle": 0,
+			"strokeColor": "#ffffff",
+			"backgroundColor": "transparent",
+			"fillStyle": "solid",
+			"strokeWidth": 1,
+			"strokeStyle": "solid",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [
+				"partner_event_listener_group"
+			],
+			"frameId": null,
+			"roundness": null,
+			"seed": 2028,
+			"version": 2,
+			"versionNonce": 1099149181,
+			"isDeleted": false,
+			"boundElements": [],
+			"updated": 1795685510941,
+			"link": null,
+			"locked": false,
+			"id": "2NbG841A",
+			"type": "text",
+			"x": 2543.08,
+			"y": 1252.5,
+			"width": 203.84,
+			"height": 35,
+			"text": "Consumes PMS publish\nresults and rating snapshots",
+			"originalText": "Consumes PMS publish\nresults and rating snapshots",
+			"rawText": "Consumes PMS publish\nresults and rating snapshots",
+			"fontSize": 14,
+			"fontFamily": 7,
+			"textAlign": "center",
+			"verticalAlign": "top",
+			"containerId": null,
+			"autoResize": true,
+			"lineHeight": 1.25,
+			"index": "aS",
 			"created": null,
 			"hasTextLink": false,
 			"labelPosition": null,
@@ -1479,40 +1670,40 @@ Stacked boxes = number of running instances. Booking Service x 2 is the boundary
 			"roughness": 0,
 			"opacity": 100,
 			"groupIds": [
-				"replica_event_listener_group"
+				"partner_request_listener_group"
 			],
 			"frameId": null,
 			"roundness": {
 				"type": 3,
 				"value": 12
 			},
-			"seed": 1025,
-			"version": 10,
-			"versionNonce": 46321331,
+			"seed": 2029,
+			"version": 7,
+			"versionNonce": 1121596371,
 			"isDeleted": false,
 			"boundElements": [
 				{
-					"id": "gEWIR8GQ",
+					"id": "TQZ7apzo",
 					"type": "arrow"
 				},
 				{
-					"id": "OV29AGc0",
+					"id": "JoWz4h5P",
 					"type": "arrow"
 				}
 			],
-			"updated": 1795747678868,
+			"updated": 1795750977073,
 			"link": null,
 			"locked": false,
-			"id": "replica_event_listener",
+			"id": "partner_request_listener",
 			"type": "rectangle",
-			"x": 2765,
-			"y": 1141,
+			"x": 2870,
+			"y": 1183,
 			"width": 330,
 			"height": 120,
 			"customData": {
 				"legacyTextWrap": true
 			},
-			"index": "aS",
+			"index": "aT",
 			"created": null,
 			"hasTextLink": false
 		},
@@ -1526,72 +1717,28 @@ Stacked boxes = number of running instances. Booking Service x 2 is the boundary
 			"roughness": 0,
 			"opacity": 100,
 			"groupIds": [
-				"replica_event_listener_group"
+				"partner_request_listener_group"
 			],
 			"frameId": null,
 			"roundness": null,
-			"seed": 1026,
+			"seed": 2030,
 			"version": 2,
-			"versionNonce": 1355377939,
+			"versionNonce": 599439325,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1795693544942,
+			"updated": 1795685510941,
 			"link": null,
 			"locked": false,
-			"id": "svWiDNfF",
+			"id": "mL4JmmzZ",
 			"type": "text",
-			"x": 2809.88,
-			"y": 1156.5,
-			"width": 240.24,
+			"x": 2903.96,
+			"y": 1198.5,
+			"width": 262.08,
 			"height": 26.25,
-			"text": "Replica Event Listener",
-			"originalText": "Replica Event Listener",
-			"rawText": "Replica Event Listener",
+			"text": "Partner Request Listener",
+			"originalText": "Partner Request Listener",
+			"rawText": "Partner Request Listener",
 			"fontSize": 21,
-			"fontFamily": 7,
-			"textAlign": "center",
-			"verticalAlign": "top",
-			"containerId": null,
-			"autoResize": true,
-			"lineHeight": 1.25,
-			"index": "aT",
-			"created": null,
-			"hasTextLink": false,
-			"labelPosition": null,
-			"baseFontSize": null
-		},
-		{
-			"angle": 0,
-			"strokeColor": "#ffffff",
-			"backgroundColor": "transparent",
-			"fillStyle": "solid",
-			"strokeWidth": 1,
-			"strokeStyle": "solid",
-			"roughness": 0,
-			"opacity": 100,
-			"groupIds": [
-				"replica_event_listener_group"
-			],
-			"frameId": null,
-			"roundness": null,
-			"seed": 1027,
-			"version": 2,
-			"versionNonce": 211673501,
-			"isDeleted": false,
-			"boundElements": [],
-			"updated": 1795693544942,
-			"link": null,
-			"locked": false,
-			"id": "VWN7M2GJ",
-			"type": "text",
-			"x": 2832.5,
-			"y": 1186.5,
-			"width": 195.0,
-			"height": 18.75,
-			"text": "[Component: Spring Kafka]",
-			"originalText": "[Component: Spring Kafka]",
-			"rawText": "[Component: Spring Kafka]",
-			"fontSize": 15,
 			"fontFamily": 7,
 			"textAlign": "center",
 			"verticalAlign": "top",
@@ -1614,28 +1761,28 @@ Stacked boxes = number of running instances. Booking Service x 2 is the boundary
 			"roughness": 0,
 			"opacity": 100,
 			"groupIds": [
-				"replica_event_listener_group"
+				"partner_request_listener_group"
 			],
 			"frameId": null,
 			"roundness": null,
-			"seed": 1028,
+			"seed": 2031,
 			"version": 2,
-			"versionNonce": 2111853235,
+			"versionNonce": 340983923,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1795693544942,
+			"updated": 1795685510941,
 			"link": null,
 			"locked": false,
-			"id": "v2QqOHHB",
+			"id": "Da9rPXAC",
 			"type": "text",
-			"x": 2824.44,
-			"y": 1210.5,
-			"width": 211.12,
-			"height": 35,
-			"text": "Consumes provider, branch\nand listing changes per shard",
-			"originalText": "Consumes provider, branch\nand listing changes per shard",
-			"rawText": "Consumes provider, branch\nand listing changes per shard",
-			"fontSize": 14,
+			"x": 2937.5,
+			"y": 1228.5,
+			"width": 195.0,
+			"height": 18.75,
+			"text": "[Component: Spring Kafka]",
+			"originalText": "[Component: Spring Kafka]",
+			"rawText": "[Component: Spring Kafka]",
+			"fontSize": 15,
 			"fontFamily": 7,
 			"textAlign": "center",
 			"verticalAlign": "top",
@@ -1643,6 +1790,50 @@ Stacked boxes = number of running instances. Booking Service x 2 is the boundary
 			"autoResize": true,
 			"lineHeight": 1.25,
 			"index": "aV",
+			"created": null,
+			"hasTextLink": false,
+			"labelPosition": null,
+			"baseFontSize": null
+		},
+		{
+			"angle": 0,
+			"strokeColor": "#ffffff",
+			"backgroundColor": "transparent",
+			"fillStyle": "solid",
+			"strokeWidth": 1,
+			"strokeStyle": "solid",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [
+				"partner_request_listener_group"
+			],
+			"frameId": null,
+			"roundness": null,
+			"seed": 2032,
+			"version": 2,
+			"versionNonce": 1320268861,
+			"isDeleted": false,
+			"boundElements": [],
+			"updated": 1795685510941,
+			"link": null,
+			"locked": false,
+			"id": "OuMOTTSZ",
+			"type": "text",
+			"x": 2940.36,
+			"y": 1252.5,
+			"width": 189.28,
+			"height": 35,
+			"text": "Consumes PMS quote,\ncreate and cancel requests",
+			"originalText": "Consumes PMS quote,\ncreate and cancel requests",
+			"rawText": "Consumes PMS quote,\ncreate and cancel requests",
+			"fontSize": 14,
+			"fontFamily": 7,
+			"textAlign": "center",
+			"verticalAlign": "top",
+			"containerId": null,
+			"autoResize": true,
+			"lineHeight": 1.25,
+			"index": "aW",
 			"created": null,
 			"hasTextLink": false,
 			"labelPosition": null,
@@ -1658,40 +1849,40 @@ Stacked boxes = number of running instances. Booking Service x 2 is the boundary
 			"roughness": 0,
 			"opacity": 100,
 			"groupIds": [
-				"booking_scheduler_group"
+				"booking_reply_listener_group"
 			],
 			"frameId": null,
 			"roundness": {
 				"type": 3,
 				"value": 12
 			},
-			"seed": 1029,
-			"version": 15,
-			"versionNonce": 1719471251,
+			"seed": 2033,
+			"version": 7,
+			"versionNonce": 1662516371,
 			"isDeleted": false,
 			"boundElements": [
 				{
-					"id": "XZcykkxR",
+					"id": "7nj1Qzdp",
 					"type": "arrow"
 				},
 				{
-					"id": "EHDQNTPZ",
+					"id": "BQr1mxFd",
 					"type": "arrow"
 				}
 			],
-			"updated": 1795748210049,
+			"updated": 1795750977073,
 			"link": null,
 			"locked": false,
-			"id": "booking_scheduler",
+			"id": "booking_reply_listener",
 			"type": "rectangle",
-			"x": 1780,
-			"y": 1141,
+			"x": 3260,
+			"y": 1183,
 			"width": 330,
 			"height": 120,
 			"customData": {
 				"legacyTextWrap": true
 			},
-			"index": "aW",
+			"index": "aX",
 			"created": null,
 			"hasTextLink": false
 		},
@@ -1705,72 +1896,28 @@ Stacked boxes = number of running instances. Booking Service x 2 is the boundary
 			"roughness": 0,
 			"opacity": 100,
 			"groupIds": [
-				"booking_scheduler_group"
+				"booking_reply_listener_group"
 			],
 			"frameId": null,
 			"roundness": null,
-			"seed": 1030,
+			"seed": 2034,
 			"version": 2,
-			"versionNonce": 1581876307,
+			"versionNonce": 239740061,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1795693544942,
+			"updated": 1795685510941,
 			"link": null,
 			"locked": false,
-			"id": "ZnDgLKkM",
+			"id": "dRbUWxFJ",
 			"type": "text",
-			"x": 1852.18,
-			"y": 1156.5,
-			"width": 185.64,
+			"x": 3304.88,
+			"y": 1198.5,
+			"width": 240.24,
 			"height": 26.25,
-			"text": "Booking Scheduler",
-			"originalText": "Booking Scheduler",
-			"rawText": "Booking Scheduler",
+			"text": "Booking Reply Listener",
+			"originalText": "Booking Reply Listener",
+			"rawText": "Booking Reply Listener",
 			"fontSize": 21,
-			"fontFamily": 7,
-			"textAlign": "center",
-			"verticalAlign": "top",
-			"containerId": null,
-			"autoResize": true,
-			"lineHeight": 1.25,
-			"index": "aX",
-			"created": null,
-			"hasTextLink": false,
-			"labelPosition": null,
-			"baseFontSize": null
-		},
-		{
-			"angle": 0,
-			"strokeColor": "#ffffff",
-			"backgroundColor": "transparent",
-			"fillStyle": "solid",
-			"strokeWidth": 1,
-			"strokeStyle": "solid",
-			"roughness": 0,
-			"opacity": 100,
-			"groupIds": [
-				"booking_scheduler_group"
-			],
-			"frameId": null,
-			"roundness": null,
-			"seed": 1031,
-			"version": 2,
-			"versionNonce": 675143261,
-			"isDeleted": false,
-			"boundElements": [],
-			"updated": 1795693544942,
-			"link": null,
-			"locked": false,
-			"id": "IhgruVe0",
-			"type": "text",
-			"x": 1828.0,
-			"y": 1186.5,
-			"width": 234.0,
-			"height": 18.75,
-			"text": "[Component: Spring Scheduling]",
-			"originalText": "[Component: Spring Scheduling]",
-			"rawText": "[Component: Spring Scheduling]",
-			"fontSize": 15,
 			"fontFamily": 7,
 			"textAlign": "center",
 			"verticalAlign": "top",
@@ -1793,28 +1940,28 @@ Stacked boxes = number of running instances. Booking Service x 2 is the boundary
 			"roughness": 0,
 			"opacity": 100,
 			"groupIds": [
-				"booking_scheduler_group"
+				"booking_reply_listener_group"
 			],
 			"frameId": null,
 			"roundness": null,
-			"seed": 1032,
+			"seed": 2035,
 			"version": 2,
-			"versionNonce": 1775993331,
+			"versionNonce": 1850589107,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1795693544942,
+			"updated": 1795685510941,
 			"link": null,
 			"locked": false,
-			"id": "X6Y47LPf",
+			"id": "uOApu6eb",
 			"type": "text",
-			"x": 1861.28,
-			"y": 1210.5,
-			"width": 167.44,
-			"height": 35,
-			"text": "Triggers escrow release\nand reconciliation runs",
-			"originalText": "Triggers escrow release\nand reconciliation runs",
-			"rawText": "Triggers escrow release\nand reconciliation runs",
-			"fontSize": 14,
+			"x": 3327.5,
+			"y": 1228.5,
+			"width": 195.0,
+			"height": 18.75,
+			"text": "[Component: Spring Kafka]",
+			"originalText": "[Component: Spring Kafka]",
+			"rawText": "[Component: Spring Kafka]",
+			"fontSize": 15,
 			"fontFamily": 7,
 			"textAlign": "center",
 			"verticalAlign": "top",
@@ -1822,6 +1969,50 @@ Stacked boxes = number of running instances. Booking Service x 2 is the boundary
 			"autoResize": true,
 			"lineHeight": 1.25,
 			"index": "aZ",
+			"created": null,
+			"hasTextLink": false,
+			"labelPosition": null,
+			"baseFontSize": null
+		},
+		{
+			"angle": 0,
+			"strokeColor": "#ffffff",
+			"backgroundColor": "transparent",
+			"fillStyle": "solid",
+			"strokeWidth": 1,
+			"strokeStyle": "solid",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [
+				"booking_reply_listener_group"
+			],
+			"frameId": null,
+			"roundness": null,
+			"seed": 2036,
+			"version": 2,
+			"versionNonce": 909478141,
+			"isDeleted": false,
+			"boundElements": [],
+			"updated": 1795685510941,
+			"link": null,
+			"locked": false,
+			"id": "WDIaHdvZ",
+			"type": "text",
+			"x": 3337.64,
+			"y": 1252.5,
+			"width": 174.72,
+			"height": 35,
+			"text": "Consumes Booking replies\nand status changes",
+			"originalText": "Consumes Booking replies\nand status changes",
+			"rawText": "Consumes Booking replies\nand status changes",
+			"fontSize": 14,
+			"fontFamily": 7,
+			"textAlign": "center",
+			"verticalAlign": "top",
+			"containerId": null,
+			"autoResize": true,
+			"lineHeight": 1.25,
+			"index": "aa",
 			"created": null,
 			"hasTextLink": false,
 			"labelPosition": null,
@@ -1837,72 +2028,56 @@ Stacked boxes = number of running instances. Booking Service x 2 is the boundary
 			"roughness": 0,
 			"opacity": 100,
 			"groupIds": [
-				"reservation_service_group"
+				"subscription_service_group"
 			],
 			"frameId": null,
 			"roundness": {
 				"type": 3,
 				"value": 12
 			},
-			"seed": 1033,
-			"version": 162,
-			"versionNonce": 1049940797,
+			"seed": 2037,
+			"version": 17,
+			"versionNonce": 902378717,
 			"isDeleted": false,
 			"boundElements": [
 				{
-					"id": "uw76Y5t9",
+					"id": "EN3l79Zk",
 					"type": "arrow"
 				},
 				{
-					"id": "wXVSizgk",
+					"id": "wg11m0VH",
 					"type": "arrow"
 				},
 				{
-					"id": "XZcykkxR",
+					"id": "g2uSpV5K",
 					"type": "arrow"
 				},
 				{
-					"id": "1yVTBCgm",
+					"id": "Ss0MvmkA",
 					"type": "arrow"
 				},
 				{
-					"id": "MHoGl3Q9",
+					"id": "PaEJpoNl",
 					"type": "arrow"
 				},
 				{
-					"id": "ldmP3tJD",
-					"type": "arrow"
-				},
-				{
-					"id": "ffcoEkRp",
-					"type": "arrow"
-				},
-				{
-					"id": "b5Pwf4bi",
-					"type": "arrow"
-				},
-				{
-					"id": "nfgq0AlZ",
-					"type": "arrow"
-				},
-				{
-					"id": "X1lQxaeY",
+					"id": "knggXz96",
 					"type": "arrow"
 				}
 			],
-			"updated": 1795748452075,
+			"updated": 1795751186928,
 			"link": null,
 			"locked": false,
-			"id": "reservation_service",
+			"id": "subscription_service",
 			"type": "rectangle",
-			"x": 1080,
-			"y": 1778,
-			"width": 330,
+			"x": 622.4405,
+			"y": 1904,
+			"width": 372.55949999999996,
 			"height": 120,
 			"customData": {
 				"legacyTextWrap": true
 			},
-			"index": "aa",
+			"index": "ab",
 			"created": null,
 			"hasTextLink": false
 		},
@@ -1916,72 +2091,28 @@ Stacked boxes = number of running instances. Booking Service x 2 is the boundary
 			"roughness": 0,
 			"opacity": 100,
 			"groupIds": [
-				"reservation_service_group"
+				"subscription_service_group"
 			],
 			"frameId": null,
 			"roundness": null,
-			"seed": 1034,
-			"version": 135,
-			"versionNonce": 1293164307,
+			"seed": 2038,
+			"version": 2,
+			"versionNonce": 670392669,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1795747764229,
+			"updated": 1795685510941,
 			"link": null,
 			"locked": false,
-			"id": "0Q6KT95a",
+			"id": "rJI66ViU",
 			"type": "text",
-			"x": 1141.26,
-			"y": 1793.5,
-			"width": 207.48,
+			"x": 699.52,
+			"y": 1928.25,
+			"width": 218.4,
 			"height": 26.25,
-			"text": "Reservation Service",
-			"originalText": "Reservation Service",
-			"rawText": "Reservation Service",
+			"text": "Subscription Service",
+			"originalText": "Subscription Service",
+			"rawText": "Subscription Service",
 			"fontSize": 21,
-			"fontFamily": 7,
-			"textAlign": "center",
-			"verticalAlign": "top",
-			"containerId": null,
-			"autoResize": true,
-			"lineHeight": 1.25,
-			"index": "ab",
-			"created": null,
-			"hasTextLink": false,
-			"labelPosition": null,
-			"baseFontSize": null
-		},
-		{
-			"angle": 0,
-			"strokeColor": "#ffffff",
-			"backgroundColor": "transparent",
-			"fillStyle": "solid",
-			"strokeWidth": 1,
-			"strokeStyle": "solid",
-			"roughness": 0,
-			"opacity": 100,
-			"groupIds": [
-				"reservation_service_group"
-			],
-			"frameId": null,
-			"roundness": null,
-			"seed": 1035,
-			"version": 135,
-			"versionNonce": 1427066781,
-			"isDeleted": false,
-			"boundElements": [],
-			"updated": 1795747764229,
-			"link": null,
-			"locked": false,
-			"id": "tRO9l9Lt",
-			"type": "text",
-			"x": 1151.4,
-			"y": 1823.5,
-			"width": 187.2,
-			"height": 18.75,
-			"text": "[Component: Spring Boot]",
-			"originalText": "[Component: Spring Boot]",
-			"rawText": "[Component: Spring Boot]",
-			"fontSize": 15,
 			"fontFamily": 7,
 			"textAlign": "center",
 			"verticalAlign": "top",
@@ -2004,28 +2135,28 @@ Stacked boxes = number of running instances. Booking Service x 2 is the boundary
 			"roughness": 0,
 			"opacity": 100,
 			"groupIds": [
-				"reservation_service_group"
+				"subscription_service_group"
 			],
 			"frameId": null,
 			"roundness": null,
-			"seed": 1036,
-			"version": 135,
-			"versionNonce": 1107608755,
+			"seed": 2039,
+			"version": 2,
+			"versionNonce": 93433587,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1795747764229,
+			"updated": 1795685510941,
 			"link": null,
 			"locked": false,
-			"id": "Xb3Jgxne",
+			"id": "0XdVdB3A",
 			"type": "text",
-			"x": 1128.52,
-			"y": 1847.5,
-			"width": 232.96,
-			"height": 35,
-			"text": "Holds, approves, cancels; stores\nresult in same transaction",
-			"originalText": "Holds, approves, cancels; stores\nresult in same transaction",
-			"rawText": "Holds, approves, cancels; stores\nresult in same transaction",
-			"fontSize": 14,
+			"x": 715.12,
+			"y": 1958.25,
+			"width": 187.2,
+			"height": 18.75,
+			"text": "[Component: Spring Boot]",
+			"originalText": "[Component: Spring Boot]",
+			"rawText": "[Component: Spring Boot]",
+			"fontSize": 15,
 			"fontFamily": 7,
 			"textAlign": "center",
 			"verticalAlign": "top",
@@ -2033,6 +2164,50 @@ Stacked boxes = number of running instances. Booking Service x 2 is the boundary
 			"autoResize": true,
 			"lineHeight": 1.25,
 			"index": "ad",
+			"created": null,
+			"hasTextLink": false,
+			"labelPosition": null,
+			"baseFontSize": null
+		},
+		{
+			"angle": 0,
+			"strokeColor": "#ffffff",
+			"backgroundColor": "transparent",
+			"fillStyle": "solid",
+			"strokeWidth": 1,
+			"strokeStyle": "solid",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [
+				"subscription_service_group"
+			],
+			"frameId": null,
+			"roundness": null,
+			"seed": 2040,
+			"version": 2,
+			"versionNonce": 417017277,
+			"isDeleted": false,
+			"boundElements": [],
+			"updated": 1795685510941,
+			"link": null,
+			"locked": false,
+			"id": "3beaCDnn",
+			"type": "text",
+			"x": 677.68,
+			"y": 1982.25,
+			"width": 262.08,
+			"height": 17.5,
+			"text": "Buys, captures and expires PMS plans",
+			"originalText": "Buys, captures and expires PMS plans",
+			"rawText": "Buys, captures and expires PMS plans",
+			"fontSize": 14,
+			"fontFamily": 7,
+			"textAlign": "center",
+			"verticalAlign": "top",
+			"containerId": null,
+			"autoResize": true,
+			"lineHeight": 1.25,
+			"index": "ae",
 			"created": null,
 			"hasTextLink": false,
 			"labelPosition": null,
@@ -2048,60 +2223,68 @@ Stacked boxes = number of running instances. Booking Service x 2 is the boundary
 			"roughness": 0,
 			"opacity": 100,
 			"groupIds": [
-				"escrow_service_group"
+				"publication_service_group"
 			],
 			"frameId": null,
 			"roundness": {
 				"type": 3,
 				"value": 12
 			},
-			"seed": 1037,
-			"version": 181,
-			"versionNonce": 819271955,
+			"seed": 2041,
+			"version": 24,
+			"versionNonce": 1444905075,
 			"isDeleted": false,
 			"boundElements": [
 				{
-					"id": "DblqfnXw",
+					"id": "ZIOUVGnr",
 					"type": "arrow"
 				},
 				{
-					"id": "b5Pwf4bi",
+					"id": "s4JtZ8sW",
 					"type": "arrow"
 				},
 				{
-					"id": "EHDQNTPZ",
+					"id": "wg11m0VH",
 					"type": "arrow"
 				},
 				{
-					"id": "Et0qyH24",
+					"id": "5QWGqqox",
 					"type": "arrow"
 				},
 				{
-					"id": "alRYJHzv",
+					"id": "2Nb5m18P",
 					"type": "arrow"
 				},
 				{
-					"id": "iYLyBXND",
+					"id": "5OTCcVfP",
 					"type": "arrow"
 				},
 				{
-					"id": "Q05QaIMM",
+					"id": "VjL5pOuu",
+					"type": "arrow"
+				},
+				{
+					"id": "7X6Fcb8S",
+					"type": "arrow"
+				},
+				{
+					"id": "7hwhxYq1",
 					"type": "arrow"
 				}
 			],
-			"updated": 1795749148291,
+			"updated": 1795751715206,
 			"link": null,
 			"locked": false,
-			"id": "escrow_service",
+			"id": "publication_service",
 			"type": "rectangle",
-			"x": 1780,
-			"y": 1778,
-			"width": 330,
+			"x": 1295.803899854481,
+			"y": 1904,
+			"width": 420,
 			"height": 120,
 			"customData": {
 				"legacyTextWrap": true
 			},
-			"index": "ae",
+			"index": "af",
 			"created": null,
 			"hasTextLink": false
 		},
@@ -2115,72 +2298,28 @@ Stacked boxes = number of running instances. Booking Service x 2 is the boundary
 			"roughness": 0,
 			"opacity": 100,
 			"groupIds": [
-				"escrow_service_group"
+				"publication_service_group"
 			],
 			"frameId": null,
 			"roundness": null,
-			"seed": 1038,
-			"version": 151,
-			"versionNonce": 809536339,
+			"seed": 2042,
+			"version": 87,
+			"versionNonce": 409525245,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1795748210048,
+			"updated": 1795751721490,
 			"link": null,
 			"locked": false,
-			"id": "Vk2IpkxQ",
+			"id": "YvLGpQg2",
 			"type": "text",
-			"x": 1868.56,
-			"y": 1793.5,
-			"width": 152.88,
+			"x": 1402.06,
+			"y": 1919.5,
+			"width": 207.48,
 			"height": 26.25,
-			"text": "Escrow Service",
-			"originalText": "Escrow Service",
-			"rawText": "Escrow Service",
+			"text": "Publication Service",
+			"originalText": "Publication Service",
+			"rawText": "Publication Service",
 			"fontSize": 21,
-			"fontFamily": 7,
-			"textAlign": "center",
-			"verticalAlign": "top",
-			"containerId": null,
-			"autoResize": true,
-			"lineHeight": 1.25,
-			"index": "af",
-			"created": null,
-			"hasTextLink": false,
-			"labelPosition": null,
-			"baseFontSize": null
-		},
-		{
-			"angle": 0,
-			"strokeColor": "#ffffff",
-			"backgroundColor": "transparent",
-			"fillStyle": "solid",
-			"strokeWidth": 1,
-			"strokeStyle": "solid",
-			"roughness": 0,
-			"opacity": 100,
-			"groupIds": [
-				"escrow_service_group"
-			],
-			"frameId": null,
-			"roundness": null,
-			"seed": 1039,
-			"version": 151,
-			"versionNonce": 1516160861,
-			"isDeleted": false,
-			"boundElements": [],
-			"updated": 1795748210048,
-			"link": null,
-			"locked": false,
-			"id": "ahRT9CEF",
-			"type": "text",
-			"x": 1851.4,
-			"y": 1823.5,
-			"width": 187.2,
-			"height": 18.75,
-			"text": "[Component: Spring Boot]",
-			"originalText": "[Component: Spring Boot]",
-			"rawText": "[Component: Spring Boot]",
-			"fontSize": 15,
 			"fontFamily": 7,
 			"textAlign": "center",
 			"verticalAlign": "top",
@@ -2203,28 +2342,28 @@ Stacked boxes = number of running instances. Booking Service x 2 is the boundary
 			"roughness": 0,
 			"opacity": 100,
 			"groupIds": [
-				"escrow_service_group"
+				"publication_service_group"
 			],
 			"frameId": null,
 			"roundness": null,
-			"seed": 1040,
-			"version": 151,
-			"versionNonce": 358197491,
+			"seed": 2043,
+			"version": 87,
+			"versionNonce": 776361053,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1795748210048,
+			"updated": 1795751721490,
 			"link": null,
 			"locked": false,
-			"id": "ppzBre2S",
+			"id": "IyzBl2FL",
 			"type": "text",
-			"x": 1846.72,
-			"y": 1847.5,
-			"width": 196.56,
-			"height": 35,
-			"text": "Holds, releases, refunds\nfunds; derives funds status",
-			"originalText": "Holds, releases, refunds\nfunds; derives funds status",
-			"rawText": "Holds, releases, refunds\nfunds; derives funds status",
-			"fontSize": 14,
+			"x": 1412.2,
+			"y": 1949.5,
+			"width": 187.2,
+			"height": 18.75,
+			"text": "[Component: Spring Boot]",
+			"originalText": "[Component: Spring Boot]",
+			"rawText": "[Component: Spring Boot]",
+			"fontSize": 15,
 			"fontFamily": 7,
 			"textAlign": "center",
 			"verticalAlign": "top",
@@ -2232,6 +2371,50 @@ Stacked boxes = number of running instances. Booking Service x 2 is the boundary
 			"autoResize": true,
 			"lineHeight": 1.25,
 			"index": "ah",
+			"created": null,
+			"hasTextLink": false,
+			"labelPosition": null,
+			"baseFontSize": null
+		},
+		{
+			"angle": 0,
+			"strokeColor": "#ffffff",
+			"backgroundColor": "transparent",
+			"fillStyle": "solid",
+			"strokeWidth": 1,
+			"strokeStyle": "solid",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [
+				"publication_service_group"
+			],
+			"frameId": null,
+			"roundness": null,
+			"seed": 2044,
+			"version": 87,
+			"versionNonce": 781566141,
+			"isDeleted": false,
+			"boundElements": [],
+			"updated": 1795751721490,
+			"link": null,
+			"locked": false,
+			"id": "2xd53nKS",
+			"type": "text",
+			"x": 1400.24,
+			"y": 1973.5,
+			"width": 211.12,
+			"height": 35,
+			"text": "Publishes and withdraws\nrooms; stores partner ratings",
+			"originalText": "Publishes and withdraws\nrooms; stores partner ratings",
+			"rawText": "Publishes and withdraws\nrooms; stores partner ratings",
+			"fontSize": 14,
+			"fontFamily": 7,
+			"textAlign": "center",
+			"verticalAlign": "top",
+			"containerId": null,
+			"autoResize": true,
+			"lineHeight": 1.25,
+			"index": "ai",
 			"created": null,
 			"hasTextLink": false,
 			"labelPosition": null,
@@ -2247,48 +2430,64 @@ Stacked boxes = number of running instances. Booking Service x 2 is the boundary
 			"roughness": 0,
 			"opacity": 100,
 			"groupIds": [
-				"replica_projection_service_group"
+				"partner_booking_relay_service_group"
 			],
 			"frameId": null,
 			"roundness": {
 				"type": 3,
 				"value": 12
 			},
-			"seed": 1041,
-			"version": 118,
-			"versionNonce": 178660317,
+			"seed": 2045,
+			"version": 47,
+			"versionNonce": 881216723,
 			"isDeleted": false,
 			"boundElements": [
 				{
-					"id": "gEWIR8GQ",
+					"id": "cX94WXMf",
 					"type": "arrow"
 				},
 				{
-					"id": "o3HsLyOL",
+					"id": "BQr1mxFd",
 					"type": "arrow"
 				},
 				{
-					"id": "SfPKKPBC",
+					"id": "JoWz4h5P",
 					"type": "arrow"
 				},
 				{
-					"id": "i4cIlQcb",
+					"id": "WUxdiuGi",
+					"type": "arrow"
+				},
+				{
+					"id": "sO44bcIx",
+					"type": "arrow"
+				},
+				{
+					"id": "Ha7hnwmG",
+					"type": "arrow"
+				},
+				{
+					"id": "7zvcyE1I",
+					"type": "arrow"
+				},
+				{
+					"id": "H34YQrtj",
 					"type": "arrow"
 				}
 			],
-			"updated": 1795749032023,
+			"updated": 1795751446917,
 			"link": null,
 			"locked": false,
-			"id": "replica_projection_service",
+			"id": "partner_booking_relay_service",
 			"type": "rectangle",
-			"x": 2765,
-			"y": 1778,
+			"x": 2870,
+			"y": 1904,
 			"width": 330,
 			"height": 120,
 			"customData": {
 				"legacyTextWrap": true
 			},
-			"index": "ai",
+			"index": "aj",
 			"created": null,
 			"hasTextLink": false
 		},
@@ -2302,72 +2501,28 @@ Stacked boxes = number of running instances. Booking Service x 2 is the boundary
 			"roughness": 0,
 			"opacity": 100,
 			"groupIds": [
-				"replica_projection_service_group"
+				"partner_booking_relay_service_group"
 			],
 			"frameId": null,
 			"roundness": null,
-			"seed": 1042,
-			"version": 101,
-			"versionNonce": 2026079229,
+			"seed": 2046,
+			"version": 23,
+			"versionNonce": 978707389,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1795693598339,
+			"updated": 1795750977073,
 			"link": null,
 			"locked": false,
-			"id": "u5o0Gfo7",
+			"id": "X27kRB4F",
 			"type": "text",
-			"x": 2788.04,
-			"y": 1793.5,
-			"width": 283.92,
+			"x": 2876.66,
+			"y": 1919.5,
+			"width": 316.68,
 			"height": 26.25,
-			"text": "Replica Projection Service",
-			"originalText": "Replica Projection Service",
-			"rawText": "Replica Projection Service",
+			"text": "Partner Booking Relay Service",
+			"originalText": "Partner Booking Relay Service",
+			"rawText": "Partner Booking Relay Service",
 			"fontSize": 21,
-			"fontFamily": 7,
-			"textAlign": "center",
-			"verticalAlign": "top",
-			"containerId": null,
-			"autoResize": true,
-			"lineHeight": 1.25,
-			"index": "aj",
-			"created": null,
-			"hasTextLink": false,
-			"labelPosition": null,
-			"baseFontSize": null
-		},
-		{
-			"angle": 0,
-			"strokeColor": "#ffffff",
-			"backgroundColor": "transparent",
-			"fillStyle": "solid",
-			"strokeWidth": 1,
-			"strokeStyle": "solid",
-			"roughness": 0,
-			"opacity": 100,
-			"groupIds": [
-				"replica_projection_service_group"
-			],
-			"frameId": null,
-			"roundness": null,
-			"seed": 1043,
-			"version": 101,
-			"versionNonce": 170165843,
-			"isDeleted": false,
-			"boundElements": [],
-			"updated": 1795693598339,
-			"link": null,
-			"locked": false,
-			"id": "quEJKgFq",
-			"type": "text",
-			"x": 2836.4,
-			"y": 1823.5,
-			"width": 187.2,
-			"height": 18.75,
-			"text": "[Component: Spring Boot]",
-			"originalText": "[Component: Spring Boot]",
-			"rawText": "[Component: Spring Boot]",
-			"fontSize": 15,
 			"fontFamily": 7,
 			"textAlign": "center",
 			"verticalAlign": "top",
@@ -2390,28 +2545,28 @@ Stacked boxes = number of running instances. Booking Service x 2 is the boundary
 			"roughness": 0,
 			"opacity": 100,
 			"groupIds": [
-				"replica_projection_service_group"
+				"partner_booking_relay_service_group"
 			],
 			"frameId": null,
 			"roundness": null,
-			"seed": 1044,
-			"version": 101,
-			"versionNonce": 2097937501,
+			"seed": 2047,
+			"version": 23,
+			"versionNonce": 691602067,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1795693598339,
+			"updated": 1795750977073,
 			"link": null,
 			"locked": false,
-			"id": "07DBgwz9",
+			"id": "agb6viVg",
 			"type": "text",
-			"x": 2849.92,
-			"y": 1847.5,
-			"width": 160.16,
-			"height": 35,
-			"text": "Applies provider, room\nand listing replicas",
-			"originalText": "Applies provider, room\nand listing replicas",
-			"rawText": "Applies provider, room\nand listing replicas",
-			"fontSize": 14,
+			"x": 2941.4,
+			"y": 1949.5,
+			"width": 187.2,
+			"height": 18.75,
+			"text": "[Component: Spring Boot]",
+			"originalText": "[Component: Spring Boot]",
+			"rawText": "[Component: Spring Boot]",
+			"fontSize": 15,
 			"fontFamily": 7,
 			"textAlign": "center",
 			"verticalAlign": "top",
@@ -2419,6 +2574,50 @@ Stacked boxes = number of running instances. Booking Service x 2 is the boundary
 			"autoResize": true,
 			"lineHeight": 1.25,
 			"index": "al",
+			"created": null,
+			"hasTextLink": false,
+			"labelPosition": null,
+			"baseFontSize": null
+		},
+		{
+			"angle": 0,
+			"strokeColor": "#ffffff",
+			"backgroundColor": "transparent",
+			"fillStyle": "solid",
+			"strokeWidth": 1,
+			"strokeStyle": "solid",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [
+				"partner_booking_relay_service_group"
+			],
+			"frameId": null,
+			"roundness": null,
+			"seed": 2048,
+			"version": 23,
+			"versionNonce": 1690067997,
+			"isDeleted": false,
+			"boundElements": [],
+			"updated": 1795750977073,
+			"link": null,
+			"locked": false,
+			"id": "kqjom0wO",
+			"type": "text",
+			"x": 2936.72,
+			"y": 1973.5,
+			"width": 196.56,
+			"height": 35,
+			"text": "Relays PMS bookings to\nBooking; tracks correlation",
+			"originalText": "Relays PMS bookings to\nBooking; tracks correlation",
+			"rawText": "Relays PMS bookings to\nBooking; tracks correlation",
+			"fontSize": 14,
+			"fontFamily": 7,
+			"textAlign": "center",
+			"verticalAlign": "top",
+			"containerId": null,
+			"autoResize": true,
+			"lineHeight": 1.25,
+			"index": "am",
 			"created": null,
 			"hasTextLink": false,
 			"labelPosition": null,
@@ -2434,48 +2633,48 @@ Stacked boxes = number of running instances. Booking Service x 2 is the boundary
 			"roughness": 0,
 			"opacity": 100,
 			"groupIds": [
-				"reservation_model_group"
+				"subscription_model_group"
 			],
 			"frameId": null,
 			"roundness": {
 				"type": 3,
 				"value": 12
 			},
-			"seed": 1045,
-			"version": 17,
-			"versionNonce": 1022862781,
+			"seed": 2049,
+			"version": 60,
+			"versionNonce": 1092114355,
 			"isDeleted": false,
 			"boundElements": [
 				{
-					"id": "MHoGl3Q9",
+					"id": "PaEJpoNl",
 					"type": "arrow"
 				},
 				{
-					"id": "rFsRLEdy",
+					"id": "5OTCcVfP",
 					"type": "arrow"
 				},
 				{
-					"id": "pXYEjeKp",
+					"id": "sO44bcIx",
 					"type": "arrow"
 				},
 				{
-					"id": "GQyF57Nj",
+					"id": "4nmN3StH",
 					"type": "arrow"
 				}
 			],
-			"updated": 1795748545734,
+			"updated": 1795751145236,
 			"link": null,
 			"locked": false,
-			"id": "reservation_model",
+			"id": "subscription_model",
 			"type": "rectangle",
-			"x": 650,
-			"y": 2677,
-			"width": 330,
+			"x": 622.4405,
+			"y": 2761,
+			"width": 372.55949999999996,
 			"height": 120,
 			"customData": {
 				"legacyTextWrap": true
 			},
-			"index": "am",
+			"index": "an",
 			"created": null,
 			"hasTextLink": false
 		},
@@ -2489,72 +2688,28 @@ Stacked boxes = number of running instances. Booking Service x 2 is the boundary
 			"roughness": 0,
 			"opacity": 100,
 			"groupIds": [
-				"reservation_model_group"
+				"subscription_model_group"
 			],
 			"frameId": null,
 			"roundness": null,
-			"seed": 1046,
-			"version": 2,
-			"versionNonce": 1460781395,
+			"seed": 2050,
+			"version": 50,
+			"versionNonce": 1033291987,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1795693544942,
+			"updated": 1795751067018,
 			"link": null,
 			"locked": false,
-			"id": "J1KpM8xF",
+			"id": "HGm3OpPI",
 			"type": "text",
-			"x": 754.94,
-			"y": 2692.5,
-			"width": 120.12,
+			"x": 721.36,
+			"y": 2785.25,
+			"width": 174.72,
 			"height": 26.25,
-			"text": "Reservation",
-			"originalText": "Reservation",
-			"rawText": "Reservation",
+			"text": "PMS Subscription",
+			"originalText": "PMS Subscription",
+			"rawText": "PMS Subscription",
 			"fontSize": 21,
-			"fontFamily": 7,
-			"textAlign": "center",
-			"verticalAlign": "top",
-			"containerId": null,
-			"autoResize": true,
-			"lineHeight": 1.25,
-			"index": "an",
-			"created": null,
-			"hasTextLink": false,
-			"labelPosition": null,
-			"baseFontSize": null
-		},
-		{
-			"angle": 0,
-			"strokeColor": "#ffffff",
-			"backgroundColor": "transparent",
-			"fillStyle": "solid",
-			"strokeWidth": 1,
-			"strokeStyle": "solid",
-			"roughness": 0,
-			"opacity": 100,
-			"groupIds": [
-				"reservation_model_group"
-			],
-			"frameId": null,
-			"roundness": null,
-			"seed": 1047,
-			"version": 2,
-			"versionNonce": 753135965,
-			"isDeleted": false,
-			"boundElements": [],
-			"updated": 1795693544942,
-			"link": null,
-			"locked": false,
-			"id": "ri0Q44qv",
-			"type": "text",
-			"x": 717.5,
-			"y": 2722.5,
-			"width": 195.0,
-			"height": 18.75,
-			"text": "[Component: Domain Model]",
-			"originalText": "[Component: Domain Model]",
-			"rawText": "[Component: Domain Model]",
-			"fontSize": 15,
 			"fontFamily": 7,
 			"textAlign": "center",
 			"verticalAlign": "top",
@@ -2577,28 +2732,28 @@ Stacked boxes = number of running instances. Booking Service x 2 is the boundary
 			"roughness": 0,
 			"opacity": 100,
 			"groupIds": [
-				"reservation_model_group"
+				"subscription_model_group"
 			],
 			"frameId": null,
 			"roundness": null,
-			"seed": 1048,
-			"version": 2,
-			"versionNonce": 2022973171,
+			"seed": 2051,
+			"version": 50,
+			"versionNonce": 582296029,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1795693544942,
+			"updated": 1795751067018,
 			"link": null,
 			"locked": false,
-			"id": "Wo07SyaT",
+			"id": "d1yZC9DY",
 			"type": "text",
-			"x": 724.0,
-			"y": 2746.5,
-			"width": 182.0,
-			"height": 35,
-			"text": "SM-08 lifecycle, guests,\nquotes, archive, location",
-			"originalText": "SM-08 lifecycle, guests,\nquotes, archive, location",
-			"rawText": "SM-08 lifecycle, guests,\nquotes, archive, location",
-			"fontSize": 14,
+			"x": 711.22,
+			"y": 2815.25,
+			"width": 195.0,
+			"height": 18.75,
+			"text": "[Component: Domain Model]",
+			"originalText": "[Component: Domain Model]",
+			"rawText": "[Component: Domain Model]",
+			"fontSize": 15,
 			"fontFamily": 7,
 			"textAlign": "center",
 			"verticalAlign": "top",
@@ -2606,6 +2761,50 @@ Stacked boxes = number of running instances. Booking Service x 2 is the boundary
 			"autoResize": true,
 			"lineHeight": 1.25,
 			"index": "ap",
+			"created": null,
+			"hasTextLink": false,
+			"labelPosition": null,
+			"baseFontSize": null
+		},
+		{
+			"angle": 0,
+			"strokeColor": "#ffffff",
+			"backgroundColor": "transparent",
+			"fillStyle": "solid",
+			"strokeWidth": 1,
+			"strokeStyle": "solid",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [
+				"subscription_model_group"
+			],
+			"frameId": null,
+			"roundness": null,
+			"seed": 2052,
+			"version": 51,
+			"versionNonce": 1745638754,
+			"isDeleted": false,
+			"boundElements": [],
+			"updated": 1796033787049,
+			"link": null,
+			"locked": false,
+			"id": "Y4478R0u",
+			"type": "text",
+			"x": 707.26,
+			"y": 2839.25,
+			"width": 202.93,
+			"height": 17.5,
+			"text": "PMS plan and its PayPal payment",
+			"originalText": "PMS plan and its PayPal payment",
+			"rawText": "PMS plan and its PayPal payment",
+			"fontSize": 14,
+			"fontFamily": 7,
+			"textAlign": "center",
+			"verticalAlign": "top",
+			"containerId": null,
+			"autoResize": true,
+			"lineHeight": 1.25,
+			"index": "aq",
 			"created": null,
 			"hasTextLink": false,
 			"labelPosition": null,
@@ -2621,48 +2820,44 @@ Stacked boxes = number of running instances. Booking Service x 2 is the boundary
 			"roughness": 0,
 			"opacity": 100,
 			"groupIds": [
-				"inventory_model_group"
+				"publication_model_group"
 			],
 			"frameId": null,
 			"roundness": {
 				"type": 3,
 				"value": 12
 			},
-			"seed": 1049,
-			"version": 12,
-			"versionNonce": 1001547613,
+			"seed": 2053,
+			"version": 9,
+			"versionNonce": 686000189,
 			"isDeleted": false,
 			"boundElements": [
 				{
-					"id": "ffcoEkRp",
+					"id": "VjL5pOuu",
 					"type": "arrow"
 				},
 				{
-					"id": "BRHUf7io",
+					"id": "Ha7hnwmG",
 					"type": "arrow"
 				},
 				{
-					"id": "6t010X7h",
-					"type": "arrow"
-				},
-				{
-					"id": "o3HsLyOL",
+					"id": "MJ8dMQ07",
 					"type": "arrow"
 				}
 			],
-			"updated": 1795748746270,
+			"updated": 1795751364536,
 			"link": null,
 			"locked": false,
-			"id": "inventory_model",
+			"id": "publication_model",
 			"type": "rectangle",
-			"x": 1080,
-			"y": 2677,
-			"width": 330,
+			"x": 1295,
+			"y": 2761,
+			"width": 420,
 			"height": 120,
 			"customData": {
 				"legacyTextWrap": true
 			},
-			"index": "aq",
+			"index": "ar",
 			"created": null,
 			"hasTextLink": false
 		},
@@ -2676,72 +2871,28 @@ Stacked boxes = number of running instances. Booking Service x 2 is the boundary
 			"roughness": 0,
 			"opacity": 100,
 			"groupIds": [
-				"inventory_model_group"
+				"publication_model_group"
 			],
 			"frameId": null,
 			"roundness": null,
-			"seed": 1050,
+			"seed": 2054,
 			"version": 2,
-			"versionNonce": 557435027,
+			"versionNonce": 715682909,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1795693544942,
+			"updated": 1795685510941,
 			"link": null,
 			"locked": false,
-			"id": "DWw3apBJ",
+			"id": "YGXeStNh",
 			"type": "text",
-			"x": 1135.8,
-			"y": 2692.5,
-			"width": 218.4,
+			"x": 1379.42,
+			"y": 2785.25,
+			"width": 251.16,
 			"height": 26.25,
-			"text": "Room Night Inventory",
-			"originalText": "Room Night Inventory",
-			"rawText": "Room Night Inventory",
+			"text": "Shared Room Publication",
+			"originalText": "Shared Room Publication",
+			"rawText": "Shared Room Publication",
 			"fontSize": 21,
-			"fontFamily": 7,
-			"textAlign": "center",
-			"verticalAlign": "top",
-			"containerId": null,
-			"autoResize": true,
-			"lineHeight": 1.25,
-			"index": "ar",
-			"created": null,
-			"hasTextLink": false,
-			"labelPosition": null,
-			"baseFontSize": null
-		},
-		{
-			"angle": 0,
-			"strokeColor": "#ffffff",
-			"backgroundColor": "transparent",
-			"fillStyle": "solid",
-			"strokeWidth": 1,
-			"strokeStyle": "solid",
-			"roughness": 0,
-			"opacity": 100,
-			"groupIds": [
-				"inventory_model_group"
-			],
-			"frameId": null,
-			"roundness": null,
-			"seed": 1051,
-			"version": 2,
-			"versionNonce": 2123562525,
-			"isDeleted": false,
-			"boundElements": [],
-			"updated": 1795693544942,
-			"link": null,
-			"locked": false,
-			"id": "bdG1FNDN",
-			"type": "text",
-			"x": 1147.5,
-			"y": 2722.5,
-			"width": 195.0,
-			"height": 18.75,
-			"text": "[Component: Domain Model]",
-			"originalText": "[Component: Domain Model]",
-			"rawText": "[Component: Domain Model]",
-			"fontSize": 15,
 			"fontFamily": 7,
 			"textAlign": "center",
 			"verticalAlign": "top",
@@ -2764,28 +2915,28 @@ Stacked boxes = number of running instances. Booking Service x 2 is the boundary
 			"roughness": 0,
 			"opacity": 100,
 			"groupIds": [
-				"inventory_model_group"
+				"publication_model_group"
 			],
 			"frameId": null,
 			"roundness": null,
-			"seed": 1052,
+			"seed": 2055,
 			"version": 2,
-			"versionNonce": 649674291,
+			"versionNonce": 160254963,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1795693544942,
+			"updated": 1795685510941,
 			"link": null,
 			"locked": false,
-			"id": "6VXg1dmH",
+			"id": "naVbuvvn",
 			"type": "text",
-			"x": 1157.64,
-			"y": 2746.5,
-			"width": 174.72,
-			"height": 35,
-			"text": "SM-07 held and confirmed\nnights, room replicas",
-			"originalText": "SM-07 held and confirmed\nnights, room replicas",
-			"rawText": "SM-07 held and confirmed\nnights, room replicas",
-			"fontSize": 14,
+			"x": 1407.5,
+			"y": 2815.25,
+			"width": 195.0,
+			"height": 18.75,
+			"text": "[Component: Domain Model]",
+			"originalText": "[Component: Domain Model]",
+			"rawText": "[Component: Domain Model]",
+			"fontSize": 15,
 			"fontFamily": 7,
 			"textAlign": "center",
 			"verticalAlign": "top",
@@ -2793,6 +2944,50 @@ Stacked boxes = number of running instances. Booking Service x 2 is the boundary
 			"autoResize": true,
 			"lineHeight": 1.25,
 			"index": "at",
+			"created": null,
+			"hasTextLink": false,
+			"labelPosition": null,
+			"baseFontSize": null
+		},
+		{
+			"angle": 0,
+			"strokeColor": "#ffffff",
+			"backgroundColor": "transparent",
+			"fillStyle": "solid",
+			"strokeWidth": 1,
+			"strokeStyle": "solid",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [
+				"publication_model_group"
+			],
+			"frameId": null,
+			"roundness": null,
+			"seed": 2056,
+			"version": 3,
+			"versionNonce": 431226796,
+			"isDeleted": false,
+			"boundElements": [],
+			"updated": 1796033787049,
+			"link": null,
+			"locked": false,
+			"id": "cKZpmV2g",
+			"type": "text",
+			"x": 1389.41,
+			"y": 2839.25,
+			"width": 231.17,
+			"height": 17.5,
+			"text": "Shared room status and listing version",
+			"originalText": "Shared room status and listing version",
+			"rawText": "Shared room status and listing version",
+			"fontSize": 14,
+			"fontFamily": 7,
+			"textAlign": "center",
+			"verticalAlign": "top",
+			"containerId": null,
+			"autoResize": true,
+			"lineHeight": 1.25,
+			"index": "au",
 			"created": null,
 			"hasTextLink": false,
 			"labelPosition": null,
@@ -2808,44 +3003,40 @@ Stacked boxes = number of running instances. Booking Service x 2 is the boundary
 			"roughness": 0,
 			"opacity": 100,
 			"groupIds": [
-				"escrow_model_group"
+				"rating_snapshot_model_group"
 			],
 			"frameId": null,
 			"roundness": {
 				"type": 3,
 				"value": 12
 			},
-			"seed": 1053,
-			"version": 59,
-			"versionNonce": 1466354131,
+			"seed": 2057,
+			"version": 6,
+			"versionNonce": 1257674877,
 			"isDeleted": false,
 			"boundElements": [
 				{
-					"id": "alRYJHzv",
+					"id": "7X6Fcb8S",
 					"type": "arrow"
 				},
 				{
-					"id": "SfPKKPBC",
-					"type": "arrow"
-				},
-				{
-					"id": "CFbcNElW",
+					"id": "pDhFdrMl",
 					"type": "arrow"
 				}
 			],
-			"updated": 1795749077057,
+			"updated": 1795751335034,
 			"link": null,
 			"locked": false,
-			"id": "escrow_model",
+			"id": "rating_snapshot_model",
 			"type": "rectangle",
-			"x": 1780,
-			"y": 2677,
+			"x": 2480,
+			"y": 2761,
 			"width": 330,
 			"height": 120,
 			"customData": {
 				"legacyTextWrap": true
 			},
-			"index": "au",
+			"index": "av",
 			"created": null,
 			"hasTextLink": false
 		},
@@ -2859,72 +3050,28 @@ Stacked boxes = number of running instances. Booking Service x 2 is the boundary
 			"roughness": 0,
 			"opacity": 100,
 			"groupIds": [
-				"escrow_model_group"
+				"rating_snapshot_model_group"
 			],
 			"frameId": null,
 			"roundness": null,
-			"seed": 1054,
-			"version": 43,
-			"versionNonce": 1326024509,
+			"seed": 2058,
+			"version": 2,
+			"versionNonce": 22200605,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1795748955047,
+			"updated": 1795685510941,
 			"link": null,
 			"locked": false,
-			"id": "VQwJntEB",
+			"id": "bBaklb3r",
 			"type": "text",
-			"x": 1846.72,
-			"y": 2701.25,
-			"width": 196.56,
+			"x": 2519.42,
+			"y": 2785.25,
+			"width": 251.16,
 			"height": 26.25,
-			"text": "Escrow Transaction",
-			"originalText": "Escrow Transaction",
-			"rawText": "Escrow Transaction",
+			"text": "Partner Rating Snapshot",
+			"originalText": "Partner Rating Snapshot",
+			"rawText": "Partner Rating Snapshot",
 			"fontSize": 21,
-			"fontFamily": 7,
-			"textAlign": "center",
-			"verticalAlign": "top",
-			"containerId": null,
-			"autoResize": true,
-			"lineHeight": 1.25,
-			"index": "av",
-			"created": null,
-			"hasTextLink": false,
-			"labelPosition": null,
-			"baseFontSize": null
-		},
-		{
-			"angle": 0,
-			"strokeColor": "#ffffff",
-			"backgroundColor": "transparent",
-			"fillStyle": "solid",
-			"strokeWidth": 1,
-			"strokeStyle": "solid",
-			"roughness": 0,
-			"opacity": 100,
-			"groupIds": [
-				"escrow_model_group"
-			],
-			"frameId": null,
-			"roundness": null,
-			"seed": 1055,
-			"version": 43,
-			"versionNonce": 631461651,
-			"isDeleted": false,
-			"boundElements": [],
-			"updated": 1795748955047,
-			"link": null,
-			"locked": false,
-			"id": "Q6UPoQeN",
-			"type": "text",
-			"x": 1847.5,
-			"y": 2731.25,
-			"width": 195.0,
-			"height": 18.75,
-			"text": "[Component: Domain Model]",
-			"originalText": "[Component: Domain Model]",
-			"rawText": "[Component: Domain Model]",
-			"fontSize": 15,
 			"fontFamily": 7,
 			"textAlign": "center",
 			"verticalAlign": "top",
@@ -2947,28 +3094,28 @@ Stacked boxes = number of running instances. Booking Service x 2 is the boundary
 			"roughness": 0,
 			"opacity": 100,
 			"groupIds": [
-				"escrow_model_group"
+				"rating_snapshot_model_group"
 			],
 			"frameId": null,
 			"roundness": null,
-			"seed": 1056,
-			"version": 43,
-			"versionNonce": 2049939357,
+			"seed": 2059,
+			"version": 2,
+			"versionNonce": 51063603,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1795748955047,
+			"updated": 1795685510941,
 			"link": null,
 			"locked": false,
-			"id": "roxjwkuE",
+			"id": "ez5PC3Kw",
 			"type": "text",
-			"x": 1792.12,
-			"y": 2755.25,
-			"width": 305.76,
-			"height": 17.5,
-			"text": "SM-09 lifecycle, payee, SM-11 funds status",
-			"originalText": "SM-09 lifecycle, payee, SM-11 funds status",
-			"rawText": "SM-09 lifecycle, payee, SM-11 funds status",
-			"fontSize": 14,
+			"x": 2547.5,
+			"y": 2815.25,
+			"width": 195.0,
+			"height": 18.75,
+			"text": "[Component: Domain Model]",
+			"originalText": "[Component: Domain Model]",
+			"rawText": "[Component: Domain Model]",
+			"fontSize": 15,
 			"fontFamily": 7,
 			"textAlign": "center",
 			"verticalAlign": "top",
@@ -2976,6 +3123,50 @@ Stacked boxes = number of running instances. Booking Service x 2 is the boundary
 			"autoResize": true,
 			"lineHeight": 1.25,
 			"index": "ax",
+			"created": null,
+			"hasTextLink": false,
+			"labelPosition": null,
+			"baseFontSize": null
+		},
+		{
+			"angle": 0,
+			"strokeColor": "#ffffff",
+			"backgroundColor": "transparent",
+			"fillStyle": "solid",
+			"strokeWidth": 1,
+			"strokeStyle": "solid",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [
+				"rating_snapshot_model_group"
+			],
+			"frameId": null,
+			"roundness": null,
+			"seed": 2060,
+			"version": 2,
+			"versionNonce": 1727436157,
+			"isDeleted": false,
+			"boundElements": [],
+			"updated": 1795685510941,
+			"link": null,
+			"locked": false,
+			"id": "t8PGmu4W",
+			"type": "text",
+			"x": 2499.4,
+			"y": 2839.25,
+			"width": 291.2,
+			"height": 17.5,
+			"text": "Partner rating summary received from PMS",
+			"originalText": "Partner rating summary received from PMS",
+			"rawText": "Partner rating summary received from PMS",
+			"fontSize": 14,
+			"fontFamily": 7,
+			"textAlign": "center",
+			"verticalAlign": "top",
+			"containerId": null,
+			"autoResize": true,
+			"lineHeight": 1.25,
+			"index": "ay",
 			"created": null,
 			"hasTextLink": false,
 			"labelPosition": null,
@@ -2991,40 +3182,40 @@ Stacked boxes = number of running instances. Booking Service x 2 is the boundary
 			"roughness": 0,
 			"opacity": 100,
 			"groupIds": [
-				"payment_model_group"
+				"forwarded_booking_model_group"
 			],
 			"frameId": null,
 			"roundness": {
 				"type": 3,
 				"value": 12
 			},
-			"seed": 1057,
-			"version": 15,
-			"versionNonce": 1425389779,
+			"seed": 2061,
+			"version": 9,
+			"versionNonce": 1802358579,
 			"isDeleted": false,
 			"boundElements": [
 				{
-					"id": "Et0qyH24",
+					"id": "1uoVzhNV",
 					"type": "arrow"
 				},
 				{
-					"id": "wIjoGipc",
+					"id": "7zvcyE1I",
 					"type": "arrow"
 				}
 			],
-			"updated": 1795749092325,
+			"updated": 1795751432867,
 			"link": null,
 			"locked": false,
-			"id": "payment_model",
+			"id": "forwarded_booking_model",
 			"type": "rectangle",
-			"x": 2335,
-			"y": 2677,
+			"x": 2870,
+			"y": 2761,
 			"width": 330,
 			"height": 120,
 			"customData": {
 				"legacyTextWrap": true
 			},
-			"index": "ay",
+			"index": "az",
 			"created": null,
 			"hasTextLink": false
 		},
@@ -3038,72 +3229,28 @@ Stacked boxes = number of running instances. Booking Service x 2 is the boundary
 			"roughness": 0,
 			"opacity": 100,
 			"groupIds": [
-				"payment_model_group"
+				"forwarded_booking_model_group"
 			],
 			"frameId": null,
 			"roundness": null,
-			"seed": 1058,
+			"seed": 2062,
 			"version": 2,
-			"versionNonce": 1732470547,
+			"versionNonce": 635493853,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1795693544942,
+			"updated": 1795685510941,
 			"link": null,
 			"locked": false,
-			"id": "UIqjLHMY",
+			"id": "sn3Fpug1",
 			"type": "text",
-			"x": 2407.18,
-			"y": 2692.5,
+			"x": 2942.18,
+			"y": 2785.25,
 			"width": 185.64,
 			"height": 26.25,
-			"text": "Payment Operation",
-			"originalText": "Payment Operation",
-			"rawText": "Payment Operation",
+			"text": "Forwarded Booking",
+			"originalText": "Forwarded Booking",
+			"rawText": "Forwarded Booking",
 			"fontSize": 21,
-			"fontFamily": 7,
-			"textAlign": "center",
-			"verticalAlign": "top",
-			"containerId": null,
-			"autoResize": true,
-			"lineHeight": 1.25,
-			"index": "az",
-			"created": null,
-			"hasTextLink": false,
-			"labelPosition": null,
-			"baseFontSize": null
-		},
-		{
-			"angle": 0,
-			"strokeColor": "#ffffff",
-			"backgroundColor": "transparent",
-			"fillStyle": "solid",
-			"strokeWidth": 1,
-			"strokeStyle": "solid",
-			"roughness": 0,
-			"opacity": 100,
-			"groupIds": [
-				"payment_model_group"
-			],
-			"frameId": null,
-			"roundness": null,
-			"seed": 1059,
-			"version": 2,
-			"versionNonce": 777553821,
-			"isDeleted": false,
-			"boundElements": [],
-			"updated": 1795693544942,
-			"link": null,
-			"locked": false,
-			"id": "lbOf1aa2",
-			"type": "text",
-			"x": 2402.5,
-			"y": 2722.5,
-			"width": 195.0,
-			"height": 18.75,
-			"text": "[Component: Domain Model]",
-			"originalText": "[Component: Domain Model]",
-			"rawText": "[Component: Domain Model]",
-			"fontSize": 15,
 			"fontFamily": 7,
 			"textAlign": "center",
 			"verticalAlign": "top",
@@ -3126,28 +3273,28 @@ Stacked boxes = number of running instances. Booking Service x 2 is the boundary
 			"roughness": 0,
 			"opacity": 100,
 			"groupIds": [
-				"payment_model_group"
+				"forwarded_booking_model_group"
 			],
 			"frameId": null,
 			"roundness": null,
-			"seed": 1060,
+			"seed": 2063,
 			"version": 2,
-			"versionNonce": 1728777395,
+			"versionNonce": 1267350131,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1795693544942,
+			"updated": 1795685510941,
 			"link": null,
 			"locked": false,
-			"id": "QIN2sdng",
+			"id": "DmAwd3NY",
 			"type": "text",
-			"x": 2419.92,
-			"y": 2746.5,
-			"width": 160.16,
-			"height": 35,
-			"text": "SM-10 PayPal operation\nwith idempotency key",
-			"originalText": "SM-10 PayPal operation\nwith idempotency key",
-			"rawText": "SM-10 PayPal operation\nwith idempotency key",
-			"fontSize": 14,
+			"x": 2937.5,
+			"y": 2815.25,
+			"width": 195.0,
+			"height": 18.75,
+			"text": "[Component: Domain Model]",
+			"originalText": "[Component: Domain Model]",
+			"rawText": "[Component: Domain Model]",
+			"fontSize": 15,
 			"fontFamily": 7,
 			"textAlign": "center",
 			"verticalAlign": "top",
@@ -3155,6 +3302,50 @@ Stacked boxes = number of running instances. Booking Service x 2 is the boundary
 			"autoResize": true,
 			"lineHeight": 1.25,
 			"index": "b01",
+			"created": null,
+			"hasTextLink": false,
+			"labelPosition": null,
+			"baseFontSize": null
+		},
+		{
+			"angle": 0,
+			"strokeColor": "#ffffff",
+			"backgroundColor": "transparent",
+			"fillStyle": "solid",
+			"strokeWidth": 1,
+			"strokeStyle": "solid",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [
+				"forwarded_booking_model_group"
+			],
+			"frameId": null,
+			"roundness": null,
+			"seed": 2064,
+			"version": 3,
+			"versionNonce": 891500844,
+			"isDeleted": false,
+			"boundElements": [],
+			"updated": 1796033787049,
+			"link": null,
+			"locked": false,
+			"id": "LwGKw6jR",
+			"type": "text",
+			"x": 2917.33,
+			"y": 2839.25,
+			"width": 235.34,
+			"height": 17.5,
+			"text": "PMS booking linked to a portal booking",
+			"originalText": "PMS booking linked to a portal booking",
+			"rawText": "PMS booking linked to a portal booking",
+			"fontSize": 14,
+			"fontFamily": 7,
+			"textAlign": "center",
+			"verticalAlign": "top",
+			"containerId": null,
+			"autoResize": true,
+			"lineHeight": 1.25,
+			"index": "b02",
 			"created": null,
 			"hasTextLink": false,
 			"labelPosition": null,
@@ -3170,72 +3361,68 @@ Stacked boxes = number of running instances. Booking Service x 2 is the boundary
 			"roughness": 0,
 			"opacity": 100,
 			"groupIds": [
-				"shard_repository_group"
+				"pms_repository_group"
 			],
 			"frameId": null,
 			"roundness": {
 				"type": 3,
 				"value": 12
 			},
-			"seed": 1061,
-			"version": 32,
-			"versionNonce": 1585303453,
+			"seed": 2065,
+			"version": 25,
+			"versionNonce": 431142419,
 			"isDeleted": false,
 			"boundElements": [
 				{
-					"id": "X1lQxaeY",
+					"id": "LFQyh031",
 					"type": "arrow"
 				},
 				{
-					"id": "GQyF57Nj",
+					"id": "4nmN3StH",
 					"type": "arrow"
 				},
 				{
-					"id": "6t010X7h",
+					"id": "knggXz96",
 					"type": "arrow"
 				},
 				{
-					"id": "i4cIlQcb",
+					"id": "Gbfu0PD6",
 					"type": "arrow"
 				},
 				{
-					"id": "CFbcNElW",
+					"id": "pDhFdrMl",
 					"type": "arrow"
 				},
 				{
-					"id": "wIjoGipc",
+					"id": "1uoVzhNV",
 					"type": "arrow"
 				},
 				{
-					"id": "iYLyBXND",
+					"id": "MJ8dMQ07",
 					"type": "arrow"
 				},
 				{
-					"id": "U0Xqll2i",
+					"id": "H34YQrtj",
 					"type": "arrow"
 				},
 				{
-					"id": "NuW4FX2b",
-					"type": "arrow"
-				},
-				{
-					"id": "l1o8faRJ",
+					"id": "7hwhxYq1",
 					"type": "arrow"
 				}
 			],
-			"updated": 1795749310398,
+			"updated": 1795751578677,
 			"link": null,
 			"locked": false,
-			"id": "shard_repository",
+			"id": "pms_repository",
 			"type": "rectangle",
-			"x": 1780,
-			"y": 3534,
-			"width": 330,
+			"x": 1295,
+			"y": 3450,
+			"width": 420,
 			"height": 120,
 			"customData": {
 				"legacyTextWrap": true
 			},
-			"index": "b02",
+			"index": "b03",
 			"created": null,
 			"hasTextLink": false
 		},
@@ -3249,72 +3436,28 @@ Stacked boxes = number of running instances. Booking Service x 2 is the boundary
 			"roughness": 0,
 			"opacity": 100,
 			"groupIds": [
-				"shard_repository_group"
+				"pms_repository_group"
 			],
 			"frameId": null,
 			"roundness": null,
-			"seed": 1062,
-			"version": 2,
-			"versionNonce": 101514835,
+			"seed": 2066,
+			"version": 77,
+			"versionNonce": 838652307,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1795693544942,
+			"updated": 1795751647840,
 			"link": null,
 			"locked": false,
-			"id": "0ZcUlgQ5",
+			"id": "O3JfBUrE",
 			"type": "text",
-			"x": 1813.96,
-			"y": 3558.25,
-			"width": 262.08,
+			"x": 1363.04,
+			"y": 3474.25,
+			"width": 283.92,
 			"height": 26.25,
-			"text": "Shard Booking Repository",
-			"originalText": "Shard Booking Repository",
-			"rawText": "Shard Booking Repository",
+			"text": "PMS Integration Repository",
+			"originalText": "PMS Integration Repository",
+			"rawText": "PMS Integration Repository",
 			"fontSize": 21,
-			"fontFamily": 7,
-			"textAlign": "center",
-			"verticalAlign": "top",
-			"containerId": null,
-			"autoResize": true,
-			"lineHeight": 1.25,
-			"index": "b03",
-			"created": null,
-			"hasTextLink": false,
-			"labelPosition": null,
-			"baseFontSize": null
-		},
-		{
-			"angle": 0,
-			"strokeColor": "#ffffff",
-			"backgroundColor": "transparent",
-			"fillStyle": "solid",
-			"strokeWidth": 1,
-			"strokeStyle": "solid",
-			"roughness": 0,
-			"opacity": 100,
-			"groupIds": [
-				"shard_repository_group"
-			],
-			"frameId": null,
-			"roundness": null,
-			"seed": 1063,
-			"version": 2,
-			"versionNonce": 1812399197,
-			"isDeleted": false,
-			"boundElements": [],
-			"updated": 1795693544942,
-			"link": null,
-			"locked": false,
-			"id": "o88aPLFV",
-			"type": "text",
-			"x": 1831.9,
-			"y": 3588.25,
-			"width": 226.2,
-			"height": 18.75,
-			"text": "[Component: Spring Data JDBC]",
-			"originalText": "[Component: Spring Data JDBC]",
-			"rawText": "[Component: Spring Data JDBC]",
-			"fontSize": 15,
 			"fontFamily": 7,
 			"textAlign": "center",
 			"verticalAlign": "top",
@@ -3337,28 +3480,28 @@ Stacked boxes = number of running instances. Booking Service x 2 is the boundary
 			"roughness": 0,
 			"opacity": 100,
 			"groupIds": [
-				"shard_repository_group"
+				"pms_repository_group"
 			],
 			"frameId": null,
 			"roundness": null,
-			"seed": 1064,
-			"version": 2,
-			"versionNonce": 2132786163,
+			"seed": 2067,
+			"version": 78,
+			"versionNonce": 473114419,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1795693544942,
+			"updated": 1795751647840,
 			"link": null,
 			"locked": false,
-			"id": "9DfR95j6",
+			"id": "EG7NSvrX",
 			"type": "text",
-			"x": 1810.32,
-			"y": 3612.25,
-			"width": 269.36,
-			"height": 17.5,
-			"text": "Maps domain to vn and th shard tables",
-			"originalText": "Maps domain to vn and th shard tables",
-			"rawText": "Maps domain to vn and th shard tables",
-			"fontSize": 14,
+			"x": 1391.9,
+			"y": 3504.25,
+			"width": 226.2,
+			"height": 18.75,
+			"text": "[Component: Spring Data JDBC]",
+			"originalText": "[Component: Spring Data JDBC]",
+			"rawText": "[Component: Spring Data JDBC]",
+			"fontSize": 15,
 			"fontFamily": 7,
 			"textAlign": "center",
 			"verticalAlign": "top",
@@ -3366,6 +3509,50 @@ Stacked boxes = number of running instances. Booking Service x 2 is the boundary
 			"autoResize": true,
 			"lineHeight": 1.25,
 			"index": "b05",
+			"created": null,
+			"hasTextLink": false,
+			"labelPosition": null,
+			"baseFontSize": null
+		},
+		{
+			"angle": 0,
+			"strokeColor": "#ffffff",
+			"backgroundColor": "transparent",
+			"fillStyle": "solid",
+			"strokeWidth": 1,
+			"strokeStyle": "solid",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [
+				"pms_repository_group"
+			],
+			"frameId": null,
+			"roundness": null,
+			"seed": 2068,
+			"version": 78,
+			"versionNonce": 1145948371,
+			"isDeleted": false,
+			"boundElements": [],
+			"updated": 1795751647840,
+			"link": null,
+			"locked": false,
+			"id": "TqDIMw2a",
+			"type": "text",
+			"x": 1370.32,
+			"y": 3528.25,
+			"width": 269.36,
+			"height": 17.5,
+			"text": "Maps domain to pms_integration tables",
+			"originalText": "Maps domain to pms_integration tables",
+			"rawText": "Maps domain to pms_integration tables",
+			"fontSize": 14,
+			"fontFamily": 7,
+			"textAlign": "center",
+			"verticalAlign": "top",
+			"containerId": null,
+			"autoResize": true,
+			"lineHeight": 1.25,
+			"index": "b06",
 			"created": null,
 			"hasTextLink": false,
 			"labelPosition": null,
@@ -3381,52 +3568,40 @@ Stacked boxes = number of running instances. Booking Service x 2 is the boundary
 			"roughness": 0,
 			"opacity": 100,
 			"groupIds": [
-				"directory_repository_group"
+				"outbox_relay_group"
 			],
 			"frameId": null,
 			"roundness": {
 				"type": 3,
 				"value": 12
 			},
-			"seed": 1065,
-			"version": 18,
-			"versionNonce": 249811933,
+			"seed": 2069,
+			"version": 8,
+			"versionNonce": 1698858749,
 			"isDeleted": false,
 			"boundElements": [
 				{
-					"id": "2eMkXTOJ",
+					"id": "AencC2ng",
 					"type": "arrow"
 				},
 				{
-					"id": "pXYEjeKp",
-					"type": "arrow"
-				},
-				{
-					"id": "BRHUf7io",
-					"type": "arrow"
-				},
-				{
-					"id": "nfgq0AlZ",
-					"type": "arrow"
-				},
-				{
-					"id": "KnkoWlYO",
+					"id": "Gbfu0PD6",
 					"type": "arrow"
 				}
 			],
-			"updated": 1795749324894,
+			"updated": 1795751320535,
 			"link": null,
 			"locked": false,
-			"id": "directory_repository",
+			"id": "outbox_relay",
 			"type": "rectangle",
-			"x": 1080,
-			"y": 3534,
+			"x": 2870,
+			"y": 3450,
 			"width": 330,
 			"height": 120,
 			"customData": {
 				"legacyTextWrap": true
 			},
-			"index": "b06",
+			"index": "b07",
 			"created": null,
 			"hasTextLink": false
 		},
@@ -3440,72 +3615,28 @@ Stacked boxes = number of running instances. Booking Service x 2 is the boundary
 			"roughness": 0,
 			"opacity": 100,
 			"groupIds": [
-				"directory_repository_group"
+				"outbox_relay_group"
 			],
 			"frameId": null,
 			"roundness": null,
-			"seed": 1066,
+			"seed": 2070,
 			"version": 2,
-			"versionNonce": 1850328467,
+			"versionNonce": 1255704413,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1795693544942,
+			"updated": 1795685510941,
 			"link": null,
 			"locked": false,
-			"id": "fTRp42PQ",
+			"id": "Ory2VOw9",
 			"type": "text",
-			"x": 1092.12,
-			"y": 3558.25,
-			"width": 305.76,
+			"x": 2969.48,
+			"y": 3474.25,
+			"width": 131.04,
 			"height": 26.25,
-			"text": "Booking Directory Repository",
-			"originalText": "Booking Directory Repository",
-			"rawText": "Booking Directory Repository",
+			"text": "Outbox Relay",
+			"originalText": "Outbox Relay",
+			"rawText": "Outbox Relay",
 			"fontSize": 21,
-			"fontFamily": 7,
-			"textAlign": "center",
-			"verticalAlign": "top",
-			"containerId": null,
-			"autoResize": true,
-			"lineHeight": 1.25,
-			"index": "b07",
-			"created": null,
-			"hasTextLink": false,
-			"labelPosition": null,
-			"baseFontSize": null
-		},
-		{
-			"angle": 0,
-			"strokeColor": "#ffffff",
-			"backgroundColor": "transparent",
-			"fillStyle": "solid",
-			"strokeWidth": 1,
-			"strokeStyle": "solid",
-			"roughness": 0,
-			"opacity": 100,
-			"groupIds": [
-				"directory_repository_group"
-			],
-			"frameId": null,
-			"roundness": null,
-			"seed": 1067,
-			"version": 2,
-			"versionNonce": 1213026589,
-			"isDeleted": false,
-			"boundElements": [],
-			"updated": 1795693544942,
-			"link": null,
-			"locked": false,
-			"id": "WuFqLBjt",
-			"type": "text",
-			"x": 1131.9,
-			"y": 3588.25,
-			"width": 226.2,
-			"height": 18.75,
-			"text": "[Component: Spring Data JDBC]",
-			"originalText": "[Component: Spring Data JDBC]",
-			"rawText": "[Component: Spring Data JDBC]",
-			"fontSize": 15,
 			"fontFamily": 7,
 			"textAlign": "center",
 			"verticalAlign": "top",
@@ -3528,28 +3659,28 @@ Stacked boxes = number of running instances. Booking Service x 2 is the boundary
 			"roughness": 0,
 			"opacity": 100,
 			"groupIds": [
-				"directory_repository_group"
+				"outbox_relay_group"
 			],
 			"frameId": null,
 			"roundness": null,
-			"seed": 1068,
+			"seed": 2071,
 			"version": 2,
-			"versionNonce": 717331251,
+			"versionNonce": 1381755123,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1795693544942,
+			"updated": 1795685510941,
 			"link": null,
 			"locked": false,
-			"id": "ZkwAfUNd",
+			"id": "o3tAU11H",
 			"type": "text",
-			"x": 1095.76,
-			"y": 3612.25,
-			"width": 298.48,
-			"height": 17.5,
-			"text": "Maps booking and room locations in global",
-			"originalText": "Maps booking and room locations in global",
-			"rawText": "Maps booking and room locations in global",
-			"fontSize": 14,
+			"x": 2937.5,
+			"y": 3504.25,
+			"width": 195.0,
+			"height": 18.75,
+			"text": "[Component: Spring Kafka]",
+			"originalText": "[Component: Spring Kafka]",
+			"rawText": "[Component: Spring Kafka]",
+			"fontSize": 15,
 			"fontFamily": 7,
 			"textAlign": "center",
 			"verticalAlign": "top",
@@ -3557,6 +3688,50 @@ Stacked boxes = number of running instances. Booking Service x 2 is the boundary
 			"autoResize": true,
 			"lineHeight": 1.25,
 			"index": "b09",
+			"created": null,
+			"hasTextLink": false,
+			"labelPosition": null,
+			"baseFontSize": null
+		},
+		{
+			"angle": 0,
+			"strokeColor": "#ffffff",
+			"backgroundColor": "transparent",
+			"fillStyle": "solid",
+			"strokeWidth": 1,
+			"strokeStyle": "solid",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [
+				"outbox_relay_group"
+			],
+			"frameId": null,
+			"roundness": null,
+			"seed": 2072,
+			"version": 2,
+			"versionNonce": 6919101,
+			"isDeleted": false,
+			"boundElements": [],
+			"updated": 1795685510941,
+			"link": null,
+			"locked": false,
+			"id": "RFH88I2N",
+			"type": "text",
+			"x": 2918.52,
+			"y": 3528.25,
+			"width": 232.96,
+			"height": 17.5,
+			"text": "Publishes outbox events to Kafka",
+			"originalText": "Publishes outbox events to Kafka",
+			"rawText": "Publishes outbox events to Kafka",
+			"fontSize": 14,
+			"fontFamily": 7,
+			"textAlign": "center",
+			"verticalAlign": "top",
+			"containerId": null,
+			"autoResize": true,
+			"lineHeight": 1.25,
+			"index": "b0A",
 			"created": null,
 			"hasTextLink": false,
 			"labelPosition": null,
@@ -3572,44 +3747,40 @@ Stacked boxes = number of running instances. Booking Service x 2 is the boundary
 			"roughness": 0,
 			"opacity": 100,
 			"groupIds": [
-				"routing_cache_client_group"
+				"paypal_client_group"
 			],
 			"frameId": null,
 			"roundness": {
 				"type": 3,
 				"value": 12
 			},
-			"seed": 1069,
-			"version": 17,
-			"versionNonce": 990255389,
+			"seed": 2073,
+			"version": 6,
+			"versionNonce": 957868947,
 			"isDeleted": false,
 			"boundElements": [
 				{
-					"id": "rFsRLEdy",
+					"id": "6hZqveCs",
 					"type": "arrow"
 				},
 				{
-					"id": "Rh25ycQg",
-					"type": "arrow"
-				},
-				{
-					"id": "ldmP3tJD",
+					"id": "Ss0MvmkA",
 					"type": "arrow"
 				}
 			],
-			"updated": 1795748154337,
+			"updated": 1795751043974,
 			"link": null,
 			"locked": false,
-			"id": "routing_cache_client",
+			"id": "paypal_client",
 			"type": "rectangle",
-			"x": 650,
-			"y": 3534,
-			"width": 330,
+			"x": 622.4405,
+			"y": 3450,
+			"width": 372.55949999999996,
 			"height": 120,
 			"customData": {
 				"legacyTextWrap": true
 			},
-			"index": "b0A",
+			"index": "b0B",
 			"created": null,
 			"hasTextLink": false
 		},
@@ -3623,72 +3794,28 @@ Stacked boxes = number of running instances. Booking Service x 2 is the boundary
 			"roughness": 0,
 			"opacity": 100,
 			"groupIds": [
-				"routing_cache_client_group"
+				"paypal_client_group"
 			],
 			"frameId": null,
 			"roundness": null,
-			"seed": 1070,
-			"version": 2,
-			"versionNonce": 1626193107,
+			"seed": 2074,
+			"version": 93,
+			"versionNonce": 864375133,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1795693544942,
+			"updated": 1795751656947,
 			"link": null,
 			"locked": false,
-			"id": "eK9O03lM",
+			"id": "NytrWQvD",
 			"type": "text",
-			"x": 673.04,
-			"y": 3558.25,
-			"width": 283.92,
+			"x": 737.74,
+			"y": 3465.5,
+			"width": 141.96,
 			"height": 26.25,
-			"text": "Shard Routing Cache Client",
-			"originalText": "Shard Routing Cache Client",
-			"rawText": "Shard Routing Cache Client",
+			"text": "PayPal Client",
+			"originalText": "PayPal Client",
+			"rawText": "PayPal Client",
 			"fontSize": 21,
-			"fontFamily": 7,
-			"textAlign": "center",
-			"verticalAlign": "top",
-			"containerId": null,
-			"autoResize": true,
-			"lineHeight": 1.25,
-			"index": "b0B",
-			"created": null,
-			"hasTextLink": false,
-			"labelPosition": null,
-			"baseFontSize": null
-		},
-		{
-			"angle": 0,
-			"strokeColor": "#ffffff",
-			"backgroundColor": "transparent",
-			"fillStyle": "solid",
-			"strokeWidth": 1,
-			"strokeStyle": "solid",
-			"roughness": 0,
-			"opacity": 100,
-			"groupIds": [
-				"routing_cache_client_group"
-			],
-			"frameId": null,
-			"roundness": null,
-			"seed": 1071,
-			"version": 2,
-			"versionNonce": 997682653,
-			"isDeleted": false,
-			"boundElements": [],
-			"updated": 1795693544942,
-			"link": null,
-			"locked": false,
-			"id": "pBeE18SR",
-			"type": "text",
-			"x": 737.0,
-			"y": 3588.25,
-			"width": 156.0,
-			"height": 18.75,
-			"text": "[Component: Lettuce]",
-			"originalText": "[Component: Lettuce]",
-			"rawText": "[Component: Lettuce]",
-			"fontSize": 15,
 			"fontFamily": 7,
 			"textAlign": "center",
 			"verticalAlign": "top",
@@ -3711,28 +3838,28 @@ Stacked boxes = number of running instances. Booking Service x 2 is the boundary
 			"roughness": 0,
 			"opacity": 100,
 			"groupIds": [
-				"routing_cache_client_group"
+				"paypal_client_group"
 			],
 			"frameId": null,
 			"roundness": null,
-			"seed": 1072,
-			"version": 2,
-			"versionNonce": 1818536563,
+			"seed": 2075,
+			"version": 93,
+			"versionNonce": 216866237,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1795693544942,
+			"updated": 1795751656947,
 			"link": null,
 			"locked": false,
-			"id": "fETNlOte",
+			"id": "Ky8oJkie",
 			"type": "text",
-			"x": 683.96,
-			"y": 3612.25,
-			"width": 262.08,
-			"height": 17.5,
-			"text": "Caches booking and room shard routes",
-			"originalText": "Caches booking and room shard routes",
-			"rawText": "Caches booking and room shard routes",
-			"fontSize": 14,
+			"x": 683.92,
+			"y": 3495.5,
+			"width": 249.6,
+			"height": 18.75,
+			"text": "[Component: Resilience4j + HTTP]",
+			"originalText": "[Component: Resilience4j + HTTP]",
+			"rawText": "[Component: Resilience4j + HTTP]",
+			"fontSize": 15,
 			"fontFamily": 7,
 			"textAlign": "center",
 			"verticalAlign": "top",
@@ -3747,52 +3874,88 @@ Stacked boxes = number of running instances. Booking Service x 2 is the boundary
 		},
 		{
 			"angle": 0,
-			"strokeColor": "#154360",
-			"backgroundColor": "#1F618D",
+			"strokeColor": "#ffffff",
+			"backgroundColor": "transparent",
+			"fillStyle": "solid",
+			"strokeWidth": 1,
+			"strokeStyle": "solid",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [
+				"paypal_client_group"
+			],
+			"frameId": null,
+			"roundness": null,
+			"seed": 2076,
+			"version": 93,
+			"versionNonce": 341597725,
+			"isDeleted": false,
+			"boundElements": [],
+			"updated": 1795751656947,
+			"link": null,
+			"locked": false,
+			"id": "fBjMBKzh",
+			"type": "text",
+			"x": 710.44,
+			"y": 3519.5,
+			"width": 196.56,
+			"height": 35,
+			"text": "Calls PayPal Orders with\nbreaker and idempotency key",
+			"originalText": "Calls PayPal Orders with\nbreaker and idempotency key",
+			"rawText": "Calls PayPal Orders with\nbreaker and idempotency key",
+			"fontSize": 14,
+			"fontFamily": 7,
+			"textAlign": "center",
+			"verticalAlign": "top",
+			"containerId": null,
+			"autoResize": true,
+			"lineHeight": 1.25,
+			"index": "b0E",
+			"created": null,
+			"hasTextLink": false,
+			"labelPosition": null,
+			"baseFontSize": null
+		},
+		{
+			"angle": 0,
+			"strokeColor": "#2E6295",
+			"backgroundColor": "#438DD5",
 			"fillStyle": "solid",
 			"strokeWidth": 2,
 			"strokeStyle": "solid",
 			"roughness": 0,
 			"opacity": 100,
 			"groupIds": [
-				"outbox_relay_group"
+				"api_gateway_group"
 			],
 			"frameId": null,
 			"roundness": {
 				"type": 3,
 				"value": 12
 			},
-			"seed": 1073,
-			"version": 12,
-			"versionNonce": 1429003005,
+			"seed": 2077,
+			"version": 4,
+			"versionNonce": 1591520563,
 			"isDeleted": false,
 			"boundElements": [
 				{
-					"id": "puJlq7e2",
-					"type": "arrow"
-				},
-				{
-					"id": "U0Xqll2i",
-					"type": "arrow"
-				},
-				{
-					"id": "KnkoWlYO",
+					"id": "zWjVAyjl",
 					"type": "arrow"
 				}
 			],
-			"updated": 1795749323131,
+			"updated": 1795749497381,
 			"link": null,
 			"locked": false,
-			"id": "outbox_relay",
+			"id": "api_gateway",
 			"type": "rectangle",
-			"x": 2335,
-			"y": 3534,
+			"x": 220,
+			"y": 190,
 			"width": 330,
 			"height": 120,
 			"customData": {
 				"legacyTextWrap": true
 			},
-			"index": "b0E",
+			"index": "b0F",
 			"created": null,
 			"hasTextLink": false
 		},
@@ -3806,72 +3969,28 @@ Stacked boxes = number of running instances. Booking Service x 2 is the boundary
 			"roughness": 0,
 			"opacity": 100,
 			"groupIds": [
-				"outbox_relay_group"
+				"api_gateway_group"
 			],
 			"frameId": null,
 			"roundness": null,
-			"seed": 1074,
+			"seed": 2078,
 			"version": 2,
-			"versionNonce": 1911350291,
+			"versionNonce": 535785693,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1795693544942,
+			"updated": 1795685510941,
 			"link": null,
 			"locked": false,
-			"id": "WknQRkwE",
+			"id": "zRNleEMF",
 			"type": "text",
-			"x": 2379.88,
-			"y": 3549.5,
-			"width": 240.24,
+			"x": 324.94,
+			"y": 202,
+			"width": 120.12,
 			"height": 26.25,
-			"text": "Outbox Relay & Applier",
-			"originalText": "Outbox Relay & Applier",
-			"rawText": "Outbox Relay & Applier",
+			"text": "API Gateway",
+			"originalText": "API Gateway",
+			"rawText": "API Gateway",
 			"fontSize": 21,
-			"fontFamily": 7,
-			"textAlign": "center",
-			"verticalAlign": "top",
-			"containerId": null,
-			"autoResize": true,
-			"lineHeight": 1.25,
-			"index": "b0F",
-			"created": null,
-			"hasTextLink": false,
-			"labelPosition": null,
-			"baseFontSize": null
-		},
-		{
-			"angle": 0,
-			"strokeColor": "#ffffff",
-			"backgroundColor": "transparent",
-			"fillStyle": "solid",
-			"strokeWidth": 1,
-			"strokeStyle": "solid",
-			"roughness": 0,
-			"opacity": 100,
-			"groupIds": [
-				"outbox_relay_group"
-			],
-			"frameId": null,
-			"roundness": null,
-			"seed": 1075,
-			"version": 2,
-			"versionNonce": 449927837,
-			"isDeleted": false,
-			"boundElements": [],
-			"updated": 1795693544942,
-			"link": null,
-			"locked": false,
-			"id": "NL1yE5sj",
-			"type": "text",
-			"x": 2406.4,
-			"y": 3579.5,
-			"width": 187.2,
-			"height": 18.75,
-			"text": "[Component: Spring Boot]",
-			"originalText": "[Component: Spring Boot]",
-			"rawText": "[Component: Spring Boot]",
-			"fontSize": 15,
 			"fontFamily": 7,
 			"textAlign": "center",
 			"verticalAlign": "top",
@@ -3894,333 +4013,19 @@ Stacked boxes = number of running instances. Booking Service x 2 is the boundary
 			"roughness": 0,
 			"opacity": 100,
 			"groupIds": [
-				"outbox_relay_group"
-			],
-			"frameId": null,
-			"roundness": null,
-			"seed": 1076,
-			"version": 2,
-			"versionNonce": 964487603,
-			"isDeleted": false,
-			"boundElements": [],
-			"updated": 1795693544942,
-			"link": null,
-			"locked": false,
-			"id": "EzVYvWyL",
-			"type": "text",
-			"x": 2394.44,
-			"y": 3603.5,
-			"width": 211.12,
-			"height": 35,
-			"text": "Publishes outbox to Kafka;\napplies global room directory",
-			"originalText": "Publishes outbox to Kafka;\napplies global room directory",
-			"rawText": "Publishes outbox to Kafka;\napplies global room directory",
-			"fontSize": 14,
-			"fontFamily": 7,
-			"textAlign": "center",
-			"verticalAlign": "top",
-			"containerId": null,
-			"autoResize": true,
-			"lineHeight": 1.25,
-			"index": "b0H",
-			"created": null,
-			"hasTextLink": false,
-			"labelPosition": null,
-			"baseFontSize": null
-		},
-		{
-			"angle": 0,
-			"strokeColor": "#154360",
-			"backgroundColor": "#1F618D",
-			"fillStyle": "solid",
-			"strokeWidth": 2,
-			"strokeStyle": "solid",
-			"roughness": 0,
-			"opacity": 100,
-			"groupIds": [
-				"paypal_client_group"
-			],
-			"frameId": null,
-			"roundness": {
-				"type": 3,
-				"value": 12
-			},
-			"seed": 1077,
-			"version": 11,
-			"versionNonce": 419335955,
-			"isDeleted": false,
-			"boundElements": [
-				{
-					"id": "Q05QaIMM",
-					"type": "arrow"
-				},
-				{
-					"id": "7Kq7UBEy",
-					"type": "arrow"
-				}
-			],
-			"updated": 1795749188842,
-			"link": null,
-			"locked": false,
-			"id": "paypal_client",
-			"type": "rectangle",
-			"x": 2765,
-			"y": 2677,
-			"width": 330,
-			"height": 120,
-			"customData": {
-				"legacyTextWrap": true
-			},
-			"index": "b0I",
-			"created": null,
-			"hasTextLink": false
-		},
-		{
-			"angle": 0,
-			"strokeColor": "#ffffff",
-			"backgroundColor": "transparent",
-			"fillStyle": "solid",
-			"strokeWidth": 1,
-			"strokeStyle": "solid",
-			"roughness": 0,
-			"opacity": 100,
-			"groupIds": [
-				"paypal_client_group"
-			],
-			"frameId": null,
-			"roundness": null,
-			"seed": 1078,
-			"version": 2,
-			"versionNonce": 1211841363,
-			"isDeleted": false,
-			"boundElements": [],
-			"updated": 1795693544942,
-			"link": null,
-			"locked": false,
-			"id": "LJ5kpMxM",
-			"type": "text",
-			"x": 2859.02,
-			"y": 2692.5,
-			"width": 141.96,
-			"height": 26.25,
-			"text": "PayPal Client",
-			"originalText": "PayPal Client",
-			"rawText": "PayPal Client",
-			"fontSize": 21,
-			"fontFamily": 7,
-			"textAlign": "center",
-			"verticalAlign": "top",
-			"containerId": null,
-			"autoResize": true,
-			"lineHeight": 1.25,
-			"index": "b0J",
-			"created": null,
-			"hasTextLink": false,
-			"labelPosition": null,
-			"baseFontSize": null
-		},
-		{
-			"angle": 0,
-			"strokeColor": "#ffffff",
-			"backgroundColor": "transparent",
-			"fillStyle": "solid",
-			"strokeWidth": 1,
-			"strokeStyle": "solid",
-			"roughness": 0,
-			"opacity": 100,
-			"groupIds": [
-				"paypal_client_group"
-			],
-			"frameId": null,
-			"roundness": null,
-			"seed": 1079,
-			"version": 2,
-			"versionNonce": 1487345501,
-			"isDeleted": false,
-			"boundElements": [],
-			"updated": 1795693544942,
-			"link": null,
-			"locked": false,
-			"id": "mA6w7G8w",
-			"type": "text",
-			"x": 2805.2,
-			"y": 2722.5,
-			"width": 249.6,
-			"height": 18.75,
-			"text": "[Component: Resilience4j + HTTP]",
-			"originalText": "[Component: Resilience4j + HTTP]",
-			"rawText": "[Component: Resilience4j + HTTP]",
-			"fontSize": 15,
-			"fontFamily": 7,
-			"textAlign": "center",
-			"verticalAlign": "top",
-			"containerId": null,
-			"autoResize": true,
-			"lineHeight": 1.25,
-			"index": "b0K",
-			"created": null,
-			"hasTextLink": false,
-			"labelPosition": null,
-			"baseFontSize": null
-		},
-		{
-			"angle": 0,
-			"strokeColor": "#ffffff",
-			"backgroundColor": "transparent",
-			"fillStyle": "solid",
-			"strokeWidth": 1,
-			"strokeStyle": "solid",
-			"roughness": 0,
-			"opacity": 100,
-			"groupIds": [
-				"paypal_client_group"
-			],
-			"frameId": null,
-			"roundness": null,
-			"seed": 1080,
-			"version": 2,
-			"versionNonce": 981358835,
-			"isDeleted": false,
-			"boundElements": [],
-			"updated": 1795693544942,
-			"link": null,
-			"locked": false,
-			"id": "oZeFPEeZ",
-			"type": "text",
-			"x": 2839.0,
-			"y": 2746.5,
-			"width": 182.0,
-			"height": 35,
-			"text": "Calls PayPal with breaker\nand idempotency key",
-			"originalText": "Calls PayPal with breaker\nand idempotency key",
-			"rawText": "Calls PayPal with breaker\nand idempotency key",
-			"fontSize": 14,
-			"fontFamily": 7,
-			"textAlign": "center",
-			"verticalAlign": "top",
-			"containerId": null,
-			"autoResize": true,
-			"lineHeight": 1.25,
-			"index": "b0L",
-			"created": null,
-			"hasTextLink": false,
-			"labelPosition": null,
-			"baseFontSize": null
-		},
-		{
-			"angle": 0,
-			"strokeColor": "#2E6295",
-			"backgroundColor": "#438DD5",
-			"fillStyle": "solid",
-			"strokeWidth": 2,
-			"strokeStyle": "solid",
-			"roughness": 0,
-			"opacity": 100,
-			"groupIds": [
-				"api_gateway_group"
-			],
-			"frameId": null,
-			"roundness": {
-				"type": 3,
-				"value": 12
-			},
-			"seed": 1081,
-			"version": 13,
-			"versionNonce": 885227347,
-			"isDeleted": false,
-			"boundElements": [
-				{
-					"id": "BpVyytN7",
-					"type": "arrow"
-				},
-				{
-					"id": "9KDx1DJW",
-					"type": "arrow"
-				}
-			],
-			"updated": 1795747496020,
-			"link": null,
-			"locked": false,
-			"id": "api_gateway",
-			"type": "rectangle",
-			"x": 220,
-			"y": 190,
-			"width": 330,
-			"height": 120,
-			"customData": {
-				"legacyTextWrap": true
-			},
-			"index": "b0M",
-			"created": null,
-			"hasTextLink": false
-		},
-		{
-			"angle": 0,
-			"strokeColor": "#ffffff",
-			"backgroundColor": "transparent",
-			"fillStyle": "solid",
-			"strokeWidth": 1,
-			"strokeStyle": "solid",
-			"roughness": 0,
-			"opacity": 100,
-			"groupIds": [
 				"api_gateway_group"
 			],
 			"frameId": null,
 			"roundness": null,
-			"seed": 1082,
+			"seed": 2079,
 			"version": 2,
-			"versionNonce": 1573700243,
+			"versionNonce": 765613939,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1795693544942,
+			"updated": 1795685510941,
 			"link": null,
 			"locked": false,
-			"id": "JKBzZdIB",
-			"type": "text",
-			"x": 324.94,
-			"y": 202,
-			"width": 120.12,
-			"height": 26.25,
-			"text": "API Gateway",
-			"originalText": "API Gateway",
-			"rawText": "API Gateway",
-			"fontSize": 21,
-			"fontFamily": 7,
-			"textAlign": "center",
-			"verticalAlign": "top",
-			"containerId": null,
-			"autoResize": true,
-			"lineHeight": 1.25,
-			"index": "b0N",
-			"created": null,
-			"hasTextLink": false,
-			"labelPosition": null,
-			"baseFontSize": null
-		},
-		{
-			"angle": 0,
-			"strokeColor": "#ffffff",
-			"backgroundColor": "transparent",
-			"fillStyle": "solid",
-			"strokeWidth": 1,
-			"strokeStyle": "solid",
-			"roughness": 0,
-			"opacity": 100,
-			"groupIds": [
-				"api_gateway_group"
-			],
-			"frameId": null,
-			"roundness": null,
-			"seed": 1083,
-			"version": 2,
-			"versionNonce": 1145349149,
-			"isDeleted": false,
-			"boundElements": [],
-			"updated": 1795693544942,
-			"link": null,
-			"locked": false,
-			"id": "J3QdeUSX",
+			"id": "dNOGrpy1",
 			"type": "text",
 			"x": 256.3,
 			"y": 232,
@@ -4236,7 +4041,7 @@ Stacked boxes = number of running instances. Booking Service x 2 is the boundary
 			"containerId": null,
 			"autoResize": true,
 			"lineHeight": 1.25,
-			"index": "b0O",
+			"index": "b0H",
 			"created": null,
 			"hasTextLink": false,
 			"labelPosition": null,
@@ -4256,23 +4061,23 @@ Stacked boxes = number of running instances. Booking Service x 2 is the boundary
 			],
 			"frameId": null,
 			"roundness": null,
-			"seed": 1084,
+			"seed": 2080,
 			"version": 2,
-			"versionNonce": 182253619,
+			"versionNonce": 904351037,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1795693544942,
+			"updated": 1795685510941,
 			"link": null,
 			"locked": false,
-			"id": "2FWWXXCf",
+			"id": "Oiy4Vmws",
 			"type": "text",
-			"x": 294.0,
+			"x": 243.04,
 			"y": 256,
-			"width": 182.0,
-			"height": 35,
-			"text": "Routes /bookings and\npartner status to Booking",
-			"originalText": "Routes /bookings and\npartner status to Booking",
-			"rawText": "Routes /bookings and\npartner status to Booking",
+			"width": 283.92,
+			"height": 17.5,
+			"text": "Routes /pms requests to PMS Integration",
+			"originalText": "Routes /pms requests to PMS Integration",
+			"rawText": "Routes /pms requests to PMS Integration",
 			"fontSize": 14,
 			"fontFamily": 7,
 			"textAlign": "center",
@@ -4280,7 +4085,7 @@ Stacked boxes = number of running instances. Booking Service x 2 is the boundary
 			"containerId": null,
 			"autoResize": true,
 			"lineHeight": 1.25,
-			"index": "b0P",
+			"index": "b0I",
 			"created": null,
 			"hasTextLink": false,
 			"labelPosition": null,
@@ -4303,26 +4108,26 @@ Stacked boxes = number of running instances. Booking Service x 2 is the boundary
 				"type": 3,
 				"value": 12
 			},
-			"seed": 1085,
-			"version": 3,
-			"versionNonce": 1667885267,
+			"seed": 2081,
+			"version": 4,
+			"versionNonce": 2120769501,
 			"isDeleted": false,
 			"boundElements": [
 				{
-					"id": "ARp5eU0x",
+					"id": "3rtjeaAB",
 					"type": "arrow"
 				}
 			],
-			"updated": 1795747507382,
+			"updated": 1795749737799,
 			"link": null,
 			"locked": false,
 			"id": "discovery_service__stack1",
 			"type": "rectangle",
-			"x": 2345,
+			"x": 2880,
 			"y": 200,
 			"width": 330,
 			"height": 120,
-			"index": "b0Q",
+			"index": "b0J",
 			"created": null,
 			"hasTextLink": false
 		},
@@ -4343,24 +4148,24 @@ Stacked boxes = number of running instances. Booking Service x 2 is the boundary
 				"type": 3,
 				"value": 12
 			},
-			"seed": 1086,
+			"seed": 2082,
 			"version": 3,
-			"versionNonce": 871009139,
+			"versionNonce": 1114289907,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1795747501598,
+			"updated": 1795749517130,
 			"link": null,
 			"locked": false,
 			"id": "discovery_service",
 			"type": "rectangle",
-			"x": 2335,
+			"x": 2870,
 			"y": 190,
 			"width": 330,
 			"height": 120,
 			"customData": {
 				"legacyTextWrap": true
 			},
-			"index": "b0R",
+			"index": "b0K",
 			"created": null,
 			"hasTextLink": false
 		},
@@ -4378,17 +4183,17 @@ Stacked boxes = number of running instances. Booking Service x 2 is the boundary
 			],
 			"frameId": null,
 			"roundness": null,
-			"seed": 1087,
+			"seed": 2083,
 			"version": 2,
-			"versionNonce": 1240858845,
+			"versionNonce": 1593005747,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1795693544942,
+			"updated": 1795685510941,
 			"link": null,
 			"locked": false,
-			"id": "3lob1lni",
+			"id": "YdJZRhwl",
 			"type": "text",
-			"x": 2385.34,
+			"x": 2920.34,
 			"y": 202,
 			"width": 229.32,
 			"height": 26.25,
@@ -4402,7 +4207,7 @@ Stacked boxes = number of running instances. Booking Service x 2 is the boundary
 			"containerId": null,
 			"autoResize": true,
 			"lineHeight": 1.25,
-			"index": "b0S",
+			"index": "b0L",
 			"created": null,
 			"hasTextLink": false,
 			"labelPosition": null,
@@ -4422,17 +4227,17 @@ Stacked boxes = number of running instances. Booking Service x 2 is the boundary
 			],
 			"frameId": null,
 			"roundness": null,
-			"seed": 1088,
+			"seed": 2084,
 			"version": 2,
-			"versionNonce": 2030880627,
+			"versionNonce": 1033429501,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1795693544942,
+			"updated": 1795685510941,
 			"link": null,
 			"locked": false,
-			"id": "rL05CINX",
+			"id": "m5JnElMO",
 			"type": "text",
-			"x": 2425.9,
+			"x": 2960.9,
 			"y": 232,
 			"width": 148.2,
 			"height": 18.75,
@@ -4446,7 +4251,7 @@ Stacked boxes = number of running instances. Booking Service x 2 is the boundary
 			"containerId": null,
 			"autoResize": true,
 			"lineHeight": 1.25,
-			"index": "b0T",
+			"index": "b0M",
 			"created": null,
 			"hasTextLink": false,
 			"labelPosition": null,
@@ -4466,17 +4271,17 @@ Stacked boxes = number of running instances. Booking Service x 2 is the boundary
 			],
 			"frameId": null,
 			"roundness": null,
-			"seed": 1089,
+			"seed": 2085,
 			"version": 2,
-			"versionNonce": 10214717,
+			"versionNonce": 777783379,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1795693544942,
+			"updated": 1795685510941,
 			"link": null,
 			"locked": false,
-			"id": "4FxAqUZv",
+			"id": "HGZAtcsj",
 			"type": "text",
-			"x": 2405.36,
+			"x": 2940.36,
 			"y": 256,
 			"width": 189.28,
 			"height": 17.5,
@@ -4490,7 +4295,7 @@ Stacked boxes = number of running instances. Booking Service x 2 is the boundary
 			"containerId": null,
 			"autoResize": true,
 			"lineHeight": 1.25,
-			"index": "b0U",
+			"index": "b0N",
 			"created": null,
 			"hasTextLink": false,
 			"labelPosition": null,
@@ -4513,45 +4318,53 @@ Stacked boxes = number of running instances. Booking Service x 2 is the boundary
 				"type": 3,
 				"value": 60
 			},
-			"seed": 1090,
-			"version": 16,
-			"versionNonce": 1563219123,
+			"seed": 2086,
+			"version": 20,
+			"versionNonce": 1715862877,
 			"isDeleted": false,
 			"boundElements": [
 				{
-					"id": "3e3KTTc3",
+					"id": "Nc4sv3ay",
 					"type": "arrow"
 				},
 				{
-					"id": "nO68iT4A",
+					"id": "AencC2ng",
 					"type": "arrow"
 				},
 				{
-					"id": "IubZZhg2",
+					"id": "7nj1Qzdp",
 					"type": "arrow"
 				},
 				{
-					"id": "OV29AGc0",
+					"id": "TQZ7apzo",
 					"type": "arrow"
 				},
 				{
-					"id": "puJlq7e2",
+					"id": "RLTiOh3B",
+					"type": "arrow"
+				},
+				{
+					"id": "SIGFtSGv",
+					"type": "arrow"
+				},
+				{
+					"id": "cX94WXMf",
 					"type": "arrow"
 				}
 			],
-			"updated": 1795749203196,
+			"updated": 1795750977073,
 			"link": null,
 			"locked": false,
 			"id": "kafka_broker",
 			"type": "rectangle",
-			"x": 3731,
-			"y": 1078.1186,
+			"x": 4030,
+			"y": 1123.5755,
 			"width": 300,
-			"height": 662,
+			"height": 746,
 			"customData": {
 				"legacyTextWrap": true
 			},
-			"index": "b0V",
+			"index": "b0O",
 			"created": null,
 			"hasTextLink": false
 		},
@@ -4569,18 +4382,18 @@ Stacked boxes = number of running instances. Booking Service x 2 is the boundary
 			],
 			"frameId": null,
 			"roundness": null,
-			"seed": 1091,
+			"seed": 2087,
 			"version": 2,
-			"versionNonce": 856108445,
+			"versionNonce": 486376947,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1795693544942,
+			"updated": 1795685510941,
 			"link": null,
 			"locked": false,
-			"id": "f5LA4tOF",
+			"id": "s1ABh1ck",
 			"type": "text",
-			"x": 3815.48,
-			"y": 1369.1186,
+			"x": 4114.48,
+			"y": 1456.5755,
 			"width": 131.04,
 			"height": 26.25,
 			"text": "Kafka Broker",
@@ -4593,7 +4406,7 @@ Stacked boxes = number of running instances. Booking Service x 2 is the boundary
 			"containerId": null,
 			"autoResize": true,
 			"lineHeight": 1.25,
-			"index": "b0W",
+			"index": "b0P",
 			"created": null,
 			"hasTextLink": false,
 			"labelPosition": null,
@@ -4613,24 +4426,312 @@ Stacked boxes = number of running instances. Booking Service x 2 is the boundary
 			],
 			"frameId": null,
 			"roundness": null,
-			"seed": 1092,
+			"seed": 2088,
 			"version": 2,
-			"versionNonce": 1182910131,
+			"versionNonce": 1610368701,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1795693544942,
+			"updated": 1795685510941,
 			"link": null,
 			"locked": false,
-			"id": "pWGVANfC",
+			"id": "n9PRTwEZ",
 			"type": "text",
-			"x": 3787.4,
-			"y": 1399.1186,
+			"x": 4086.4,
+			"y": 1486.5755,
 			"width": 187.2,
 			"height": 18.75,
 			"text": "[Container: Kafka KRaft]",
 			"originalText": "[Container: Kafka KRaft]",
 			"rawText": "[Container: Kafka KRaft]",
 			"fontSize": 15,
+			"fontFamily": 7,
+			"textAlign": "center",
+			"verticalAlign": "top",
+			"containerId": null,
+			"autoResize": true,
+			"lineHeight": 1.25,
+			"index": "b0Q",
+			"created": null,
+			"hasTextLink": false,
+			"labelPosition": null,
+			"baseFontSize": null
+		},
+		{
+			"angle": 0,
+			"strokeColor": "#ffffff",
+			"backgroundColor": "transparent",
+			"fillStyle": "solid",
+			"strokeWidth": 1,
+			"strokeStyle": "solid",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [
+				"kafka_broker_group"
+			],
+			"frameId": null,
+			"roundness": null,
+			"seed": 2089,
+			"version": 2,
+			"versionNonce": 1641959315,
+			"isDeleted": false,
+			"boundElements": [],
+			"updated": 1795685510941,
+			"link": null,
+			"locked": false,
+			"id": "hvz8pz3h",
+			"type": "text",
+			"x": 4045.32,
+			"y": 1510.5755,
+			"width": 269.36,
+			"height": 17.5,
+			"text": "Shared with CP; topic ACLs and quotas",
+			"originalText": "Shared with CP; topic ACLs and quotas",
+			"rawText": "Shared with CP; topic ACLs and quotas",
+			"fontSize": 14,
+			"fontFamily": 7,
+			"textAlign": "center",
+			"verticalAlign": "top",
+			"containerId": null,
+			"autoResize": true,
+			"lineHeight": 1.25,
+			"index": "b0R",
+			"created": null,
+			"hasTextLink": false,
+			"labelPosition": null,
+			"baseFontSize": null
+		},
+		{
+			"angle": 0,
+			"strokeColor": "#2E6295",
+			"backgroundColor": "#438DD5",
+			"fillStyle": "solid",
+			"strokeWidth": 2,
+			"strokeStyle": "solid",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [
+				"pms_integration_group"
+			],
+			"frameId": null,
+			"roundness": null,
+			"seed": 2090,
+			"version": 2,
+			"versionNonce": 1839097629,
+			"isDeleted": false,
+			"boundElements": [],
+			"updated": 1795685510941,
+			"link": null,
+			"locked": false,
+			"id": "pms_integration__bottom",
+			"type": "ellipse",
+			"x": 1295,
+			"y": 4036,
+			"width": 420,
+			"height": 28,
+			"index": "b0S",
+			"created": null,
+			"hasTextLink": false
+		},
+		{
+			"angle": 0,
+			"strokeColor": "transparent",
+			"backgroundColor": "#438DD5",
+			"fillStyle": "solid",
+			"strokeWidth": 2,
+			"strokeStyle": "solid",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [
+				"pms_integration_group"
+			],
+			"frameId": null,
+			"roundness": null,
+			"seed": 2091,
+			"version": 3,
+			"versionNonce": 1939502515,
+			"isDeleted": false,
+			"boundElements": [],
+			"updated": 1795749653631,
+			"link": null,
+			"locked": false,
+			"id": "pms_integration",
+			"type": "rectangle",
+			"x": 1295,
+			"y": 3930,
+			"width": 420,
+			"height": 120,
+			"customData": {
+				"legacyTextWrap": true
+			},
+			"index": "b0T",
+			"created": null,
+			"hasTextLink": false
+		},
+		{
+			"angle": 0,
+			"strokeColor": "#2E6295",
+			"backgroundColor": "transparent",
+			"fillStyle": "solid",
+			"strokeWidth": 2,
+			"strokeStyle": "solid",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [
+				"pms_integration_group"
+			],
+			"frameId": null,
+			"roundness": null,
+			"seed": 2092,
+			"version": 2,
+			"versionNonce": 1457355645,
+			"isDeleted": false,
+			"boundElements": [],
+			"updated": 1795685510941,
+			"link": null,
+			"locked": false,
+			"id": "pms_integration__left",
+			"type": "line",
+			"x": 1295,
+			"y": 3930,
+			"width": 0,
+			"height": 120,
+			"points": [
+				[
+					0,
+					0
+				],
+				[
+					0,
+					120
+				]
+			],
+			"lastCommittedPoint": null,
+			"startBinding": null,
+			"endBinding": null,
+			"startArrowhead": null,
+			"endArrowhead": null,
+			"index": "b0U",
+			"created": null,
+			"hasTextLink": false,
+			"polygon": false
+		},
+		{
+			"angle": 0,
+			"strokeColor": "#2E6295",
+			"backgroundColor": "transparent",
+			"fillStyle": "solid",
+			"strokeWidth": 2,
+			"strokeStyle": "solid",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [
+				"pms_integration_group"
+			],
+			"frameId": null,
+			"roundness": null,
+			"seed": 2093,
+			"version": 2,
+			"versionNonce": 744998611,
+			"isDeleted": false,
+			"boundElements": [],
+			"updated": 1795685510941,
+			"link": null,
+			"locked": false,
+			"id": "pms_integration__right",
+			"type": "line",
+			"x": 1715,
+			"y": 3930,
+			"width": 0,
+			"height": 120,
+			"points": [
+				[
+					0,
+					0
+				],
+				[
+					0,
+					120
+				]
+			],
+			"lastCommittedPoint": null,
+			"startBinding": null,
+			"endBinding": null,
+			"startArrowhead": null,
+			"endArrowhead": null,
+			"index": "b0V",
+			"created": null,
+			"hasTextLink": false,
+			"polygon": false
+		},
+		{
+			"angle": 0,
+			"strokeColor": "#2E6295",
+			"backgroundColor": "#438DD5",
+			"fillStyle": "solid",
+			"strokeWidth": 2,
+			"strokeStyle": "solid",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [
+				"pms_integration_group"
+			],
+			"frameId": null,
+			"roundness": null,
+			"seed": 2094,
+			"version": 3,
+			"versionNonce": 2097491795,
+			"isDeleted": false,
+			"boundElements": [
+				{
+					"id": "LFQyh031",
+					"type": "arrow"
+				}
+			],
+			"updated": 1795749656839,
+			"link": null,
+			"locked": false,
+			"id": "pms_integration__top",
+			"type": "ellipse",
+			"x": 1295,
+			"y": 3916,
+			"width": 420,
+			"height": 28,
+			"index": "b0W",
+			"created": null,
+			"hasTextLink": false
+		},
+		{
+			"angle": 0,
+			"strokeColor": "#ffffff",
+			"backgroundColor": "transparent",
+			"fillStyle": "solid",
+			"strokeWidth": 1,
+			"strokeStyle": "solid",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [
+				"pms_integration_group"
+			],
+			"frameId": null,
+			"roundness": null,
+			"seed": 2095,
+			"version": 82,
+			"versionNonce": 1999207699,
+			"isDeleted": false,
+			"boundElements": [],
+			"updated": 1795751668633,
+			"link": null,
+			"locked": false,
+			"id": "1pceRRYV",
+			"type": "text",
+			"x": 1437.82,
+			"y": 3956.4058996083695,
+			"width": 148.2,
+			"height": 23.75,
+			"text": "pms_integration",
+			"originalText": "pms_integration",
+			"rawText": "pms_integration",
+			"fontSize": 19,
 			"fontFamily": 7,
 			"textAlign": "center",
 			"verticalAlign": "top",
@@ -4653,28 +4754,28 @@ Stacked boxes = number of running instances. Booking Service x 2 is the boundary
 			"roughness": 0,
 			"opacity": 100,
 			"groupIds": [
-				"kafka_broker_group"
+				"pms_integration_group"
 			],
 			"frameId": null,
 			"roundness": null,
-			"seed": 1093,
-			"version": 2,
-			"versionNonce": 812216829,
+			"seed": 2096,
+			"version": 82,
+			"versionNonce": 2109629107,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1795693544942,
+			"updated": 1795751668633,
 			"link": null,
 			"locked": false,
-			"id": "xMUrJTiu",
+			"id": "nPeOTRZU",
 			"type": "text",
-			"x": 3746.32,
-			"y": 1423.1186,
-			"width": 269.36,
-			"height": 17.5,
-			"text": "Shared with CP; topic ACLs and quotas",
-			"originalText": "Shared with CP; topic ACLs and quotas",
-			"rawText": "Shared with CP; topic ACLs and quotas",
-			"fontSize": 14,
+			"x": 1422.22,
+			"y": 3986.4058996083695,
+			"width": 179.4,
+			"height": 18.75,
+			"text": "[Container: PostgreSQL]",
+			"originalText": "[Container: PostgreSQL]",
+			"rawText": "[Container: PostgreSQL]",
+			"fontSize": 15,
 			"fontFamily": 7,
 			"textAlign": "center",
 			"verticalAlign": "top",
@@ -4689,201 +4790,88 @@ Stacked boxes = number of running instances. Booking Service x 2 is the boundary
 		},
 		{
 			"angle": 0,
-			"strokeColor": "#2E6295",
-			"backgroundColor": "#438DD5",
+			"strokeColor": "#ffffff",
+			"backgroundColor": "transparent",
 			"fillStyle": "solid",
-			"strokeWidth": 2,
+			"strokeWidth": 1,
 			"strokeStyle": "solid",
 			"roughness": 0,
 			"opacity": 100,
 			"groupIds": [
-				"booking_vn_group"
+				"pms_integration_group"
 			],
 			"frameId": null,
 			"roundness": null,
-			"seed": 1094,
-			"version": 2,
-			"versionNonce": 2057074771,
+			"seed": 2097,
+			"version": 83,
+			"versionNonce": 1474663507,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1795693544942,
+			"updated": 1795751668633,
 			"link": null,
 			"locked": false,
-			"id": "booking_vn__bottom",
-			"type": "ellipse",
-			"x": 1780,
-			"y": 4240,
-			"width": 330,
-			"height": 28,
+			"id": "DDeUh88P",
+			"type": "text",
+			"x": 1384.52,
+			"y": 4010.4058996083695,
+			"width": 254.8,
+			"height": 35,
+			"text": "Plans, publications, source copies,\nforwarded bookings, ratings",
+			"originalText": "Plans, publications, source copies,\nforwarded bookings, ratings",
+			"rawText": "Plans, publications, source copies,\nforwarded bookings, ratings",
+			"fontSize": 14,
+			"fontFamily": 7,
+			"textAlign": "center",
+			"verticalAlign": "top",
+			"containerId": null,
+			"autoResize": true,
+			"lineHeight": 1.25,
 			"index": "b0Z",
 			"created": null,
-			"hasTextLink": false
+			"hasTextLink": false,
+			"labelPosition": null,
+			"baseFontSize": null
 		},
 		{
 			"angle": 0,
-			"strokeColor": "transparent",
-			"backgroundColor": "#438DD5",
+			"strokeColor": "#6B6B6B",
+			"backgroundColor": "#999999",
 			"fillStyle": "solid",
 			"strokeWidth": 2,
 			"strokeStyle": "solid",
 			"roughness": 0,
 			"opacity": 100,
 			"groupIds": [
-				"booking_vn_group"
+				"payment_gateway_group"
 			],
 			"frameId": null,
-			"roundness": null,
-			"seed": 1095,
-			"version": 3,
-			"versionNonce": 791568435,
+			"roundness": {
+				"type": 3,
+				"value": 12
+			},
+			"seed": 2098,
+			"version": 4,
+			"versionNonce": 1741067763,
 			"isDeleted": false,
-			"boundElements": [],
-			"updated": 1795749298492,
+			"boundElements": [
+				{
+					"id": "6hZqveCs",
+					"type": "arrow"
+				}
+			],
+			"updated": 1795749670164,
 			"link": null,
 			"locked": false,
-			"id": "booking_vn",
+			"id": "payment_gateway",
 			"type": "rectangle",
-			"x": 1780,
-			"y": 4134,
-			"width": 330,
+			"x": 622.4405,
+			"y": 3930,
+			"width": 372.55949999999996,
 			"height": 120,
 			"customData": {
 				"legacyTextWrap": true
 			},
 			"index": "b0a",
-			"created": null,
-			"hasTextLink": false
-		},
-		{
-			"angle": 0,
-			"strokeColor": "#2E6295",
-			"backgroundColor": "transparent",
-			"fillStyle": "solid",
-			"strokeWidth": 2,
-			"strokeStyle": "solid",
-			"roughness": 0,
-			"opacity": 100,
-			"groupIds": [
-				"booking_vn_group"
-			],
-			"frameId": null,
-			"roundness": null,
-			"seed": 1096,
-			"version": 2,
-			"versionNonce": 1739585011,
-			"isDeleted": false,
-			"boundElements": [],
-			"updated": 1795693544942,
-			"link": null,
-			"locked": false,
-			"id": "booking_vn__left",
-			"type": "line",
-			"x": 1780,
-			"y": 4134,
-			"width": 0,
-			"height": 120,
-			"points": [
-				[
-					0,
-					0
-				],
-				[
-					0,
-					120
-				]
-			],
-			"lastCommittedPoint": null,
-			"startBinding": null,
-			"endBinding": null,
-			"startArrowhead": null,
-			"endArrowhead": null,
-			"index": "b0b",
-			"created": null,
-			"hasTextLink": false,
-			"polygon": false
-		},
-		{
-			"angle": 0,
-			"strokeColor": "#2E6295",
-			"backgroundColor": "transparent",
-			"fillStyle": "solid",
-			"strokeWidth": 2,
-			"strokeStyle": "solid",
-			"roughness": 0,
-			"opacity": 100,
-			"groupIds": [
-				"booking_vn_group"
-			],
-			"frameId": null,
-			"roundness": null,
-			"seed": 1097,
-			"version": 2,
-			"versionNonce": 602461885,
-			"isDeleted": false,
-			"boundElements": [],
-			"updated": 1795693544942,
-			"link": null,
-			"locked": false,
-			"id": "booking_vn__right",
-			"type": "line",
-			"x": 2110,
-			"y": 4134,
-			"width": 0,
-			"height": 120,
-			"points": [
-				[
-					0,
-					0
-				],
-				[
-					0,
-					120
-				]
-			],
-			"lastCommittedPoint": null,
-			"startBinding": null,
-			"endBinding": null,
-			"startArrowhead": null,
-			"endArrowhead": null,
-			"index": "b0c",
-			"created": null,
-			"hasTextLink": false,
-			"polygon": false
-		},
-		{
-			"angle": 0,
-			"strokeColor": "#2E6295",
-			"backgroundColor": "#438DD5",
-			"fillStyle": "solid",
-			"strokeWidth": 2,
-			"strokeStyle": "solid",
-			"roughness": 0,
-			"opacity": 100,
-			"groupIds": [
-				"booking_vn_group"
-			],
-			"frameId": null,
-			"roundness": null,
-			"seed": 1098,
-			"version": 3,
-			"versionNonce": 1820386035,
-			"isDeleted": false,
-			"boundElements": [
-				{
-					"id": "NuW4FX2b",
-					"type": "arrow"
-				}
-			],
-			"updated": 1795749301232,
-			"link": null,
-			"locked": false,
-			"id": "booking_vn__top",
-			"type": "ellipse",
-			"x": 1780,
-			"y": 4120,
-			"width": 330,
-			"height": 28,
-			"index": "b0d",
 			"created": null,
 			"hasTextLink": false
 		},
@@ -4897,35 +4885,35 @@ Stacked boxes = number of running instances. Booking Service x 2 is the boundary
 			"roughness": 0,
 			"opacity": 100,
 			"groupIds": [
-				"booking_vn_group"
+				"payment_gateway_group"
 			],
 			"frameId": null,
 			"roundness": null,
-			"seed": 1099,
-			"version": 2,
-			"versionNonce": 628684573,
+			"seed": 2099,
+			"version": 44,
+			"versionNonce": 389167251,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1795693544942,
+			"updated": 1795751663917,
 			"link": null,
 			"locked": false,
-			"id": "04yzEecS",
+			"id": "JCZR6wzZ",
 			"type": "text",
-			"x": 1895.6,
-			"y": 4152,
-			"width": 98.8,
-			"height": 23.75,
-			"text": "booking_vn",
-			"originalText": "booking_vn",
-			"rawText": "booking_vn",
-			"fontSize": 19,
+			"x": 738.73,
+			"y": 3954.856089742743,
+			"width": 152.88,
+			"height": 26.25,
+			"text": "PayPal Sandbox",
+			"originalText": "PayPal Sandbox",
+			"rawText": "PayPal Sandbox",
+			"fontSize": 21,
 			"fontFamily": 7,
 			"textAlign": "center",
 			"verticalAlign": "top",
 			"containerId": null,
 			"autoResize": true,
 			"lineHeight": 1.25,
-			"index": "b0e",
+			"index": "b0b",
 			"created": null,
 			"hasTextLink": false,
 			"labelPosition": null,
@@ -4941,28 +4929,159 @@ Stacked boxes = number of running instances. Booking Service x 2 is the boundary
 			"roughness": 0,
 			"opacity": 100,
 			"groupIds": [
-				"booking_vn_group"
+				"payment_gateway_group"
 			],
 			"frameId": null,
 			"roundness": null,
-			"seed": 1100,
-			"version": 2,
-			"versionNonce": 1141593395,
+			"seed": 2100,
+			"version": 44,
+			"versionNonce": 606318131,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1795693544942,
+			"updated": 1795751663917,
 			"link": null,
 			"locked": false,
-			"id": "ZvfEZiVJ",
+			"id": "Ys5elp3q",
 			"type": "text",
-			"x": 1855.3,
-			"y": 4182,
-			"width": 179.4,
+			"x": 682.57,
+			"y": 3984.856089742743,
+			"width": 265.2,
 			"height": 18.75,
-			"text": "[Container: PostgreSQL]",
-			"originalText": "[Container: PostgreSQL]",
-			"rawText": "[Container: PostgreSQL]",
+			"text": "[External System: Payment gateway]",
+			"originalText": "[External System: Payment gateway]",
+			"rawText": "[External System: Payment gateway]",
 			"fontSize": 15,
+			"fontFamily": 7,
+			"textAlign": "center",
+			"verticalAlign": "top",
+			"containerId": null,
+			"autoResize": true,
+			"lineHeight": 1.25,
+			"index": "b0c",
+			"created": null,
+			"hasTextLink": false,
+			"labelPosition": null,
+			"baseFontSize": null
+		},
+		{
+			"angle": 0,
+			"strokeColor": "#ffffff",
+			"backgroundColor": "transparent",
+			"fillStyle": "solid",
+			"strokeWidth": 1,
+			"strokeStyle": "solid",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [
+				"payment_gateway_group"
+			],
+			"frameId": null,
+			"roundness": null,
+			"seed": 2101,
+			"version": 44,
+			"versionNonce": 714436563,
+			"isDeleted": false,
+			"boundElements": [],
+			"updated": 1795751663917,
+			"link": null,
+			"locked": false,
+			"id": "wgx8JMEK",
+			"type": "text",
+			"x": 687.77,
+			"y": 4008.856089742743,
+			"width": 254.8,
+			"height": 17.5,
+			"text": "Charges the 200 USD yearly PMS plan",
+			"originalText": "Charges the 200 USD yearly PMS plan",
+			"rawText": "Charges the 200 USD yearly PMS plan",
+			"fontSize": 14,
+			"fontFamily": 7,
+			"textAlign": "center",
+			"verticalAlign": "top",
+			"containerId": null,
+			"autoResize": true,
+			"lineHeight": 1.25,
+			"index": "b0d",
+			"created": null,
+			"hasTextLink": false,
+			"labelPosition": null,
+			"baseFontSize": null
+		},
+		{
+			"angle": 0,
+			"strokeColor": "#6B6B6B",
+			"backgroundColor": "#999999",
+			"fillStyle": "solid",
+			"strokeWidth": 2,
+			"strokeStyle": "solid",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [
+				"shared_pms_group"
+			],
+			"frameId": null,
+			"roundness": {
+				"type": 3,
+				"value": 12
+			},
+			"seed": 2102,
+			"version": 170,
+			"versionNonce": 17059539,
+			"isDeleted": false,
+			"boundElements": [
+				{
+					"id": "Nc4sv3ay",
+					"type": "arrow"
+				}
+			],
+			"updated": 1795749542944,
+			"link": null,
+			"locked": false,
+			"id": "shared_pms",
+			"type": "rectangle",
+			"x": 4931.950667199663,
+			"y": 1433.8683882492705,
+			"width": 360,
+			"height": 120,
+			"customData": {
+				"legacyTextWrap": true
+			},
+			"index": "b0e",
+			"created": null,
+			"hasTextLink": false
+		},
+		{
+			"angle": 0,
+			"strokeColor": "#ffffff",
+			"backgroundColor": "transparent",
+			"fillStyle": "solid",
+			"strokeWidth": 1,
+			"strokeStyle": "solid",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [
+				"shared_pms_group"
+			],
+			"frameId": null,
+			"roundness": null,
+			"seed": 2103,
+			"version": 168,
+			"versionNonce": 654767635,
+			"isDeleted": false,
+			"boundElements": [],
+			"updated": 1795749542945,
+			"link": null,
+			"locked": false,
+			"id": "rcIGJnpL",
+			"type": "text",
+			"x": 5057.35,
+			"y": 1445.8683882492705,
+			"width": 109.2,
+			"height": 26.25,
+			"text": "Shared PMS",
+			"originalText": "Shared PMS",
+			"rawText": "Shared PMS",
+			"fontSize": 21,
 			"fontFamily": 7,
 			"textAlign": "center",
 			"verticalAlign": "top",
@@ -4985,28 +5104,28 @@ Stacked boxes = number of running instances. Booking Service x 2 is the boundary
 			"roughness": 0,
 			"opacity": 100,
 			"groupIds": [
-				"booking_vn_group"
+				"shared_pms_group"
 			],
 			"frameId": null,
 			"roundness": null,
-			"seed": 1101,
-			"version": 2,
-			"versionNonce": 1424362365,
+			"seed": 2104,
+			"version": 168,
+			"versionNonce": 629455795,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1795693544942,
+			"updated": 1795749542945,
 			"link": null,
 			"locked": false,
-			"id": "NjUt69nH",
+			"id": "FQjJt4c3",
 			"type": "text",
-			"x": 1868.56,
-			"y": 4206,
-			"width": 152.88,
-			"height": 17.5,
-			"text": "VN booking and escrow",
-			"originalText": "VN booking and escrow",
-			"rawText": "VN booking and escrow",
-			"fontSize": 14,
+			"x": 4963.75,
+			"y": 1475.8683882492705,
+			"width": 296.4,
+			"height": 18.75,
+			"text": "[External System: Cross-squad partner]",
+			"originalText": "[External System: Cross-squad partner]",
+			"rawText": "[External System: Cross-squad partner]",
+			"fontSize": 15,
 			"fontFamily": 7,
 			"textAlign": "center",
 			"verticalAlign": "top",
@@ -5021,1193 +5140,44 @@ Stacked boxes = number of running instances. Booking Service x 2 is the boundary
 		},
 		{
 			"angle": 0,
-			"strokeColor": "#2E6295",
-			"backgroundColor": "#438DD5",
+			"strokeColor": "#ffffff",
+			"backgroundColor": "transparent",
 			"fillStyle": "solid",
-			"strokeWidth": 2,
+			"strokeWidth": 1,
 			"strokeStyle": "solid",
 			"roughness": 0,
 			"opacity": 100,
 			"groupIds": [
-				"booking_th_group"
+				"shared_pms_group"
 			],
 			"frameId": null,
 			"roundness": null,
-			"seed": 1102,
-			"version": 2,
-			"versionNonce": 1559246547,
+			"seed": 2105,
+			"version": 168,
+			"versionNonce": 1199099219,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1795693544942,
+			"updated": 1795749542945,
 			"link": null,
 			"locked": false,
-			"id": "booking_th__bottom",
-			"type": "ellipse",
-			"x": 2335,
-			"y": 4240,
-			"width": 330,
-			"height": 28,
+			"id": "7I42kWyH",
+			"type": "text",
+			"x": 4969.99,
+			"y": 1499.8683882492705,
+			"width": 283.92,
+			"height": 17.5,
+			"text": "Shares rooms and bookings across squads",
+			"originalText": "Shares rooms and bookings across squads",
+			"rawText": "Shares rooms and bookings across squads",
+			"fontSize": 14,
+			"fontFamily": 7,
+			"textAlign": "center",
+			"verticalAlign": "top",
+			"containerId": null,
+			"autoResize": true,
+			"lineHeight": 1.25,
 			"index": "b0h",
 			"created": null,
-			"hasTextLink": false
-		},
-		{
-			"angle": 0,
-			"strokeColor": "transparent",
-			"backgroundColor": "#438DD5",
-			"fillStyle": "solid",
-			"strokeWidth": 2,
-			"strokeStyle": "solid",
-			"roughness": 0,
-			"opacity": 100,
-			"groupIds": [
-				"booking_th_group"
-			],
-			"frameId": null,
-			"roundness": null,
-			"seed": 1103,
-			"version": 3,
-			"versionNonce": 27018781,
-			"isDeleted": false,
-			"boundElements": [],
-			"updated": 1795749306265,
-			"link": null,
-			"locked": false,
-			"id": "booking_th",
-			"type": "rectangle",
-			"x": 2335,
-			"y": 4134,
-			"width": 330,
-			"height": 120,
-			"customData": {
-				"legacyTextWrap": true
-			},
-			"index": "b0i",
-			"created": null,
-			"hasTextLink": false
-		},
-		{
-			"angle": 0,
-			"strokeColor": "#2E6295",
-			"backgroundColor": "transparent",
-			"fillStyle": "solid",
-			"strokeWidth": 2,
-			"strokeStyle": "solid",
-			"roughness": 0,
-			"opacity": 100,
-			"groupIds": [
-				"booking_th_group"
-			],
-			"frameId": null,
-			"roundness": null,
-			"seed": 1104,
-			"version": 2,
-			"versionNonce": 1980228723,
-			"isDeleted": false,
-			"boundElements": [],
-			"updated": 1795693544942,
-			"link": null,
-			"locked": false,
-			"id": "booking_th__left",
-			"type": "line",
-			"x": 2335,
-			"y": 4134,
-			"width": 0,
-			"height": 120,
-			"points": [
-				[
-					0,
-					0
-				],
-				[
-					0,
-					120
-				]
-			],
-			"lastCommittedPoint": null,
-			"startBinding": null,
-			"endBinding": null,
-			"startArrowhead": null,
-			"endArrowhead": null,
-			"index": "b0j",
-			"created": null,
-			"hasTextLink": false,
-			"polygon": false
-		},
-		{
-			"angle": 0,
-			"strokeColor": "#2E6295",
-			"backgroundColor": "transparent",
-			"fillStyle": "solid",
-			"strokeWidth": 2,
-			"strokeStyle": "solid",
-			"roughness": 0,
-			"opacity": 100,
-			"groupIds": [
-				"booking_th_group"
-			],
-			"frameId": null,
-			"roundness": null,
-			"seed": 1105,
-			"version": 2,
-			"versionNonce": 976031805,
-			"isDeleted": false,
-			"boundElements": [],
-			"updated": 1795693544942,
-			"link": null,
-			"locked": false,
-			"id": "booking_th__right",
-			"type": "line",
-			"x": 2665,
-			"y": 4134,
-			"width": 0,
-			"height": 120,
-			"points": [
-				[
-					0,
-					0
-				],
-				[
-					0,
-					120
-				]
-			],
-			"lastCommittedPoint": null,
-			"startBinding": null,
-			"endBinding": null,
-			"startArrowhead": null,
-			"endArrowhead": null,
-			"index": "b0k",
-			"created": null,
-			"hasTextLink": false,
-			"polygon": false
-		},
-		{
-			"angle": 0,
-			"strokeColor": "#2E6295",
-			"backgroundColor": "#438DD5",
-			"fillStyle": "solid",
-			"strokeWidth": 2,
-			"strokeStyle": "solid",
-			"roughness": 0,
-			"opacity": 100,
-			"groupIds": [
-				"booking_th_group"
-			],
-			"frameId": null,
-			"roundness": null,
-			"seed": 1106,
-			"version": 3,
-			"versionNonce": 186763357,
-			"isDeleted": false,
-			"boundElements": [
-				{
-					"id": "l1o8faRJ",
-					"type": "arrow"
-				}
-			],
-			"updated": 1795749312633,
-			"link": null,
-			"locked": false,
-			"id": "booking_th__top",
-			"type": "ellipse",
-			"x": 2335,
-			"y": 4120,
-			"width": 330,
-			"height": 28,
-			"index": "b0l",
-			"created": null,
-			"hasTextLink": false
-		},
-		{
-			"angle": 0,
-			"strokeColor": "#ffffff",
-			"backgroundColor": "transparent",
-			"fillStyle": "solid",
-			"strokeWidth": 1,
-			"strokeStyle": "solid",
-			"roughness": 0,
-			"opacity": 100,
-			"groupIds": [
-				"booking_th_group"
-			],
-			"frameId": null,
-			"roundness": null,
-			"seed": 1107,
-			"version": 2,
-			"versionNonce": 704250013,
-			"isDeleted": false,
-			"boundElements": [],
-			"updated": 1795693544942,
-			"link": null,
-			"locked": false,
-			"id": "v84aL3Ur",
-			"type": "text",
-			"x": 2450.6,
-			"y": 4152,
-			"width": 98.8,
-			"height": 23.75,
-			"text": "booking_th",
-			"originalText": "booking_th",
-			"rawText": "booking_th",
-			"fontSize": 19,
-			"fontFamily": 7,
-			"textAlign": "center",
-			"verticalAlign": "top",
-			"containerId": null,
-			"autoResize": true,
-			"lineHeight": 1.25,
-			"index": "b0m",
-			"created": null,
-			"hasTextLink": false,
-			"labelPosition": null,
-			"baseFontSize": null
-		},
-		{
-			"angle": 0,
-			"strokeColor": "#ffffff",
-			"backgroundColor": "transparent",
-			"fillStyle": "solid",
-			"strokeWidth": 1,
-			"strokeStyle": "solid",
-			"roughness": 0,
-			"opacity": 100,
-			"groupIds": [
-				"booking_th_group"
-			],
-			"frameId": null,
-			"roundness": null,
-			"seed": 1108,
-			"version": 2,
-			"versionNonce": 186229683,
-			"isDeleted": false,
-			"boundElements": [],
-			"updated": 1795693544942,
-			"link": null,
-			"locked": false,
-			"id": "4ewjMI7H",
-			"type": "text",
-			"x": 2410.3,
-			"y": 4182,
-			"width": 179.4,
-			"height": 18.75,
-			"text": "[Container: PostgreSQL]",
-			"originalText": "[Container: PostgreSQL]",
-			"rawText": "[Container: PostgreSQL]",
-			"fontSize": 15,
-			"fontFamily": 7,
-			"textAlign": "center",
-			"verticalAlign": "top",
-			"containerId": null,
-			"autoResize": true,
-			"lineHeight": 1.25,
-			"index": "b0n",
-			"created": null,
-			"hasTextLink": false,
-			"labelPosition": null,
-			"baseFontSize": null
-		},
-		{
-			"angle": 0,
-			"strokeColor": "#ffffff",
-			"backgroundColor": "transparent",
-			"fillStyle": "solid",
-			"strokeWidth": 1,
-			"strokeStyle": "solid",
-			"roughness": 0,
-			"opacity": 100,
-			"groupIds": [
-				"booking_th_group"
-			],
-			"frameId": null,
-			"roundness": null,
-			"seed": 1109,
-			"version": 2,
-			"versionNonce": 126477565,
-			"isDeleted": false,
-			"boundElements": [],
-			"updated": 1795693544942,
-			"link": null,
-			"locked": false,
-			"id": "PImLvf14",
-			"type": "text",
-			"x": 2423.56,
-			"y": 4206,
-			"width": 152.88,
-			"height": 17.5,
-			"text": "TH booking and escrow",
-			"originalText": "TH booking and escrow",
-			"rawText": "TH booking and escrow",
-			"fontSize": 14,
-			"fontFamily": 7,
-			"textAlign": "center",
-			"verticalAlign": "top",
-			"containerId": null,
-			"autoResize": true,
-			"lineHeight": 1.25,
-			"index": "b0o",
-			"created": null,
-			"hasTextLink": false,
-			"labelPosition": null,
-			"baseFontSize": null
-		},
-		{
-			"angle": 0,
-			"strokeColor": "#2E6295",
-			"backgroundColor": "#438DD5",
-			"fillStyle": "solid",
-			"strokeWidth": 2,
-			"strokeStyle": "solid",
-			"roughness": 0,
-			"opacity": 100,
-			"groupIds": [
-				"booking_global_group"
-			],
-			"frameId": null,
-			"roundness": null,
-			"seed": 1110,
-			"version": 2,
-			"versionNonce": 2050012499,
-			"isDeleted": false,
-			"boundElements": [],
-			"updated": 1795693544942,
-			"link": null,
-			"locked": false,
-			"id": "booking_global__bottom",
-			"type": "ellipse",
-			"x": 1080,
-			"y": 4240,
-			"width": 330,
-			"height": 28,
-			"index": "b0p",
-			"created": null,
-			"hasTextLink": false
-		},
-		{
-			"angle": 0,
-			"strokeColor": "transparent",
-			"backgroundColor": "#438DD5",
-			"fillStyle": "solid",
-			"strokeWidth": 2,
-			"strokeStyle": "solid",
-			"roughness": 0,
-			"opacity": 100,
-			"groupIds": [
-				"booking_global_group"
-			],
-			"frameId": null,
-			"roundness": null,
-			"seed": 1111,
-			"version": 3,
-			"versionNonce": 942218269,
-			"isDeleted": false,
-			"boundElements": [],
-			"updated": 1795748072176,
-			"link": null,
-			"locked": false,
-			"id": "booking_global",
-			"type": "rectangle",
-			"x": 1080,
-			"y": 4134,
-			"width": 330,
-			"height": 120,
-			"customData": {
-				"legacyTextWrap": true
-			},
-			"index": "b0q",
-			"created": null,
-			"hasTextLink": false
-		},
-		{
-			"angle": 0,
-			"strokeColor": "#2E6295",
-			"backgroundColor": "transparent",
-			"fillStyle": "solid",
-			"strokeWidth": 2,
-			"strokeStyle": "solid",
-			"roughness": 0,
-			"opacity": 100,
-			"groupIds": [
-				"booking_global_group"
-			],
-			"frameId": null,
-			"roundness": null,
-			"seed": 1112,
-			"version": 2,
-			"versionNonce": 1135907571,
-			"isDeleted": false,
-			"boundElements": [],
-			"updated": 1795693544942,
-			"link": null,
-			"locked": false,
-			"id": "booking_global__left",
-			"type": "line",
-			"x": 1080,
-			"y": 4134,
-			"width": 0,
-			"height": 120,
-			"points": [
-				[
-					0,
-					0
-				],
-				[
-					0,
-					120
-				]
-			],
-			"lastCommittedPoint": null,
-			"startBinding": null,
-			"endBinding": null,
-			"startArrowhead": null,
-			"endArrowhead": null,
-			"index": "b0r",
-			"created": null,
-			"hasTextLink": false,
-			"polygon": false
-		},
-		{
-			"angle": 0,
-			"strokeColor": "#2E6295",
-			"backgroundColor": "transparent",
-			"fillStyle": "solid",
-			"strokeWidth": 2,
-			"strokeStyle": "solid",
-			"roughness": 0,
-			"opacity": 100,
-			"groupIds": [
-				"booking_global_group"
-			],
-			"frameId": null,
-			"roundness": null,
-			"seed": 1113,
-			"version": 2,
-			"versionNonce": 1841859005,
-			"isDeleted": false,
-			"boundElements": [],
-			"updated": 1795693544942,
-			"link": null,
-			"locked": false,
-			"id": "booking_global__right",
-			"type": "line",
-			"x": 1410,
-			"y": 4134,
-			"width": 0,
-			"height": 120,
-			"points": [
-				[
-					0,
-					0
-				],
-				[
-					0,
-					120
-				]
-			],
-			"lastCommittedPoint": null,
-			"startBinding": null,
-			"endBinding": null,
-			"startArrowhead": null,
-			"endArrowhead": null,
-			"index": "b0s",
-			"created": null,
-			"hasTextLink": false,
-			"polygon": false
-		},
-		{
-			"angle": 0,
-			"strokeColor": "#2E6295",
-			"backgroundColor": "#438DD5",
-			"fillStyle": "solid",
-			"strokeWidth": 2,
-			"strokeStyle": "solid",
-			"roughness": 0,
-			"opacity": 100,
-			"groupIds": [
-				"booking_global_group"
-			],
-			"frameId": null,
-			"roundness": null,
-			"seed": 1114,
-			"version": 5,
-			"versionNonce": 1485104189,
-			"isDeleted": false,
-			"boundElements": [
-				{
-					"id": "2eMkXTOJ",
-					"type": "arrow"
-				}
-			],
-			"updated": 1795748099025,
-			"link": null,
-			"locked": false,
-			"id": "booking_global__top",
-			"type": "ellipse",
-			"x": 1080,
-			"y": 4120,
-			"width": 330,
-			"height": 28,
-			"index": "b0t",
-			"created": null,
-			"hasTextLink": false
-		},
-		{
-			"angle": 0,
-			"strokeColor": "#ffffff",
-			"backgroundColor": "transparent",
-			"fillStyle": "solid",
-			"strokeWidth": 1,
-			"strokeStyle": "solid",
-			"roughness": 0,
-			"opacity": 100,
-			"groupIds": [
-				"booking_global_group"
-			],
-			"frameId": null,
-			"roundness": null,
-			"seed": 1115,
-			"version": 2,
-			"versionNonce": 518670877,
-			"isDeleted": false,
-			"boundElements": [],
-			"updated": 1795693544942,
-			"link": null,
-			"locked": false,
-			"id": "uoIQu15s",
-			"type": "text",
-			"x": 1175.84,
-			"y": 4152,
-			"width": 138.32,
-			"height": 23.75,
-			"text": "booking_global",
-			"originalText": "booking_global",
-			"rawText": "booking_global",
-			"fontSize": 19,
-			"fontFamily": 7,
-			"textAlign": "center",
-			"verticalAlign": "top",
-			"containerId": null,
-			"autoResize": true,
-			"lineHeight": 1.25,
-			"index": "b0u",
-			"created": null,
-			"hasTextLink": false,
-			"labelPosition": null,
-			"baseFontSize": null
-		},
-		{
-			"angle": 0,
-			"strokeColor": "#ffffff",
-			"backgroundColor": "transparent",
-			"fillStyle": "solid",
-			"strokeWidth": 1,
-			"strokeStyle": "solid",
-			"roughness": 0,
-			"opacity": 100,
-			"groupIds": [
-				"booking_global_group"
-			],
-			"frameId": null,
-			"roundness": null,
-			"seed": 1116,
-			"version": 2,
-			"versionNonce": 1397535283,
-			"isDeleted": false,
-			"boundElements": [],
-			"updated": 1795693544942,
-			"link": null,
-			"locked": false,
-			"id": "KS648lvJ",
-			"type": "text",
-			"x": 1155.3,
-			"y": 4182,
-			"width": 179.4,
-			"height": 18.75,
-			"text": "[Container: PostgreSQL]",
-			"originalText": "[Container: PostgreSQL]",
-			"rawText": "[Container: PostgreSQL]",
-			"fontSize": 15,
-			"fontFamily": 7,
-			"textAlign": "center",
-			"verticalAlign": "top",
-			"containerId": null,
-			"autoResize": true,
-			"lineHeight": 1.25,
-			"index": "b0v",
-			"created": null,
-			"hasTextLink": false,
-			"labelPosition": null,
-			"baseFontSize": null
-		},
-		{
-			"angle": 0,
-			"strokeColor": "#ffffff",
-			"backgroundColor": "transparent",
-			"fillStyle": "solid",
-			"strokeWidth": 1,
-			"strokeStyle": "solid",
-			"roughness": 0,
-			"opacity": 100,
-			"groupIds": [
-				"booking_global_group"
-			],
-			"frameId": null,
-			"roundness": null,
-			"seed": 1117,
-			"version": 2,
-			"versionNonce": 1521811069,
-			"isDeleted": false,
-			"boundElements": [],
-			"updated": 1795693544942,
-			"link": null,
-			"locked": false,
-			"id": "OPsk1oaB",
-			"type": "text",
-			"x": 1143.08,
-			"y": 4206,
-			"width": 203.84,
-			"height": 17.5,
-			"text": "Booking and room directories",
-			"originalText": "Booking and room directories",
-			"rawText": "Booking and room directories",
-			"fontSize": 14,
-			"fontFamily": 7,
-			"textAlign": "center",
-			"verticalAlign": "top",
-			"containerId": null,
-			"autoResize": true,
-			"lineHeight": 1.25,
-			"index": "b0w",
-			"created": null,
-			"hasTextLink": false,
-			"labelPosition": null,
-			"baseFontSize": null
-		},
-		{
-			"angle": 0,
-			"strokeColor": "#2E6295",
-			"backgroundColor": "#438DD5",
-			"fillStyle": "solid",
-			"strokeWidth": 2,
-			"strokeStyle": "solid",
-			"roughness": 0,
-			"opacity": 100,
-			"groupIds": [
-				"booking_routing_cache_group"
-			],
-			"frameId": null,
-			"roundness": {
-				"type": 3,
-				"value": 12
-			},
-			"seed": 1118,
-			"version": 6,
-			"versionNonce": 378721939,
-			"isDeleted": false,
-			"boundElements": [
-				{
-					"id": "Rh25ycQg",
-					"type": "arrow"
-				}
-			],
-			"updated": 1795748068854,
-			"link": null,
-			"locked": false,
-			"id": "booking_routing_cache",
-			"type": "rectangle",
-			"x": 650,
-			"y": 4134,
-			"width": 330,
-			"height": 120,
-			"customData": {
-				"legacyTextWrap": true
-			},
-			"index": "b0x",
-			"created": null,
-			"hasTextLink": false
-		},
-		{
-			"angle": 0,
-			"strokeColor": "#ffffff",
-			"backgroundColor": "transparent",
-			"fillStyle": "solid",
-			"strokeWidth": 1,
-			"strokeStyle": "solid",
-			"roughness": 0,
-			"opacity": 100,
-			"groupIds": [
-				"booking_routing_cache_group"
-			],
-			"frameId": null,
-			"roundness": null,
-			"seed": 1119,
-			"version": 2,
-			"versionNonce": 1206527709,
-			"isDeleted": false,
-			"boundElements": [],
-			"updated": 1795693544942,
-			"link": null,
-			"locked": false,
-			"id": "oL08OU7T",
-			"type": "text",
-			"x": 700.34,
-			"y": 4146,
-			"width": 229.32,
-			"height": 26.25,
-			"text": "Booking Routing Cache",
-			"originalText": "Booking Routing Cache",
-			"rawText": "Booking Routing Cache",
-			"fontSize": 21,
-			"fontFamily": 7,
-			"textAlign": "center",
-			"verticalAlign": "top",
-			"containerId": null,
-			"autoResize": true,
-			"lineHeight": 1.25,
-			"index": "b0y",
-			"created": null,
-			"hasTextLink": false,
-			"labelPosition": null,
-			"baseFontSize": null
-		},
-		{
-			"angle": 0,
-			"strokeColor": "#ffffff",
-			"backgroundColor": "transparent",
-			"fillStyle": "solid",
-			"strokeWidth": 1,
-			"strokeStyle": "solid",
-			"roughness": 0,
-			"opacity": 100,
-			"groupIds": [
-				"booking_routing_cache_group"
-			],
-			"frameId": null,
-			"roundness": null,
-			"seed": 1120,
-			"version": 2,
-			"versionNonce": 542507379,
-			"isDeleted": false,
-			"boundElements": [],
-			"updated": 1795693544942,
-			"link": null,
-			"locked": false,
-			"id": "ZfcesTFb",
-			"type": "text",
-			"x": 744.8,
-			"y": 4176,
-			"width": 140.4,
-			"height": 18.75,
-			"text": "[Container: Redis]",
-			"originalText": "[Container: Redis]",
-			"rawText": "[Container: Redis]",
-			"fontSize": 15,
-			"fontFamily": 7,
-			"textAlign": "center",
-			"verticalAlign": "top",
-			"containerId": null,
-			"autoResize": true,
-			"lineHeight": 1.25,
-			"index": "b0z",
-			"created": null,
-			"hasTextLink": false,
-			"labelPosition": null,
-			"baseFontSize": null
-		},
-		{
-			"angle": 0,
-			"strokeColor": "#ffffff",
-			"backgroundColor": "transparent",
-			"fillStyle": "solid",
-			"strokeWidth": 1,
-			"strokeStyle": "solid",
-			"roughness": 0,
-			"opacity": 100,
-			"groupIds": [
-				"booking_routing_cache_group"
-			],
-			"frameId": null,
-			"roundness": null,
-			"seed": 1121,
-			"version": 2,
-			"versionNonce": 958087997,
-			"isDeleted": false,
-			"boundElements": [],
-			"updated": 1795693544942,
-			"link": null,
-			"locked": false,
-			"id": "lklsvBCB",
-			"type": "text",
-			"x": 694.88,
-			"y": 4200,
-			"width": 240.24,
-			"height": 17.5,
-			"text": "Maps bookings and rooms to shards",
-			"originalText": "Maps bookings and rooms to shards",
-			"rawText": "Maps bookings and rooms to shards",
-			"fontSize": 14,
-			"fontFamily": 7,
-			"textAlign": "center",
-			"verticalAlign": "top",
-			"containerId": null,
-			"autoResize": true,
-			"lineHeight": 1.25,
-			"index": "b10",
-			"created": null,
-			"hasTextLink": false,
-			"labelPosition": null,
-			"baseFontSize": null
-		},
-		{
-			"angle": 0,
-			"strokeColor": "#6B6B6B",
-			"backgroundColor": "#999999",
-			"fillStyle": "solid",
-			"strokeWidth": 2,
-			"strokeStyle": "solid",
-			"roughness": 0,
-			"opacity": 100,
-			"groupIds": [
-				"payment_gateway_group"
-			],
-			"frameId": null,
-			"roundness": {
-				"type": 3,
-				"value": 12
-			},
-			"seed": 1122,
-			"version": 4,
-			"versionNonce": 238946355,
-			"isDeleted": false,
-			"boundElements": [
-				{
-					"id": "7Kq7UBEy",
-					"type": "arrow"
-				}
-			],
-			"updated": 1795749190247,
-			"link": null,
-			"locked": false,
-			"id": "payment_gateway",
-			"type": "rectangle",
-			"x": 4151,
-			"y": 2677,
-			"width": 360,
-			"height": 120,
-			"customData": {
-				"legacyTextWrap": true
-			},
-			"index": "b11",
-			"created": null,
-			"hasTextLink": false
-		},
-		{
-			"angle": 0,
-			"strokeColor": "#ffffff",
-			"backgroundColor": "transparent",
-			"fillStyle": "solid",
-			"strokeWidth": 1,
-			"strokeStyle": "solid",
-			"roughness": 0,
-			"opacity": 100,
-			"groupIds": [
-				"payment_gateway_group"
-			],
-			"frameId": null,
-			"roundness": null,
-			"seed": 1123,
-			"version": 2,
-			"versionNonce": 849990557,
-			"isDeleted": false,
-			"boundElements": [],
-			"updated": 1795693544942,
-			"link": null,
-			"locked": false,
-			"id": "c8oChcGa",
-			"type": "text",
-			"x": 4254.56,
-			"y": 2689,
-			"width": 152.88,
-			"height": 26.25,
-			"text": "PayPal Sandbox",
-			"originalText": "PayPal Sandbox",
-			"rawText": "PayPal Sandbox",
-			"fontSize": 21,
-			"fontFamily": 7,
-			"textAlign": "center",
-			"verticalAlign": "top",
-			"containerId": null,
-			"autoResize": true,
-			"lineHeight": 1.25,
-			"index": "b12",
-			"created": null,
-			"hasTextLink": false,
-			"labelPosition": null,
-			"baseFontSize": null
-		},
-		{
-			"angle": 0,
-			"strokeColor": "#ffffff",
-			"backgroundColor": "transparent",
-			"fillStyle": "solid",
-			"strokeWidth": 1,
-			"strokeStyle": "solid",
-			"roughness": 0,
-			"opacity": 100,
-			"groupIds": [
-				"payment_gateway_group"
-			],
-			"frameId": null,
-			"roundness": null,
-			"seed": 1124,
-			"version": 2,
-			"versionNonce": 71598259,
-			"isDeleted": false,
-			"boundElements": [],
-			"updated": 1795693544942,
-			"link": null,
-			"locked": false,
-			"id": "uoaFl4IV",
-			"type": "text",
-			"x": 4198.4,
-			"y": 2719,
-			"width": 265.2,
-			"height": 18.75,
-			"text": "[External System: Payment gateway]",
-			"originalText": "[External System: Payment gateway]",
-			"rawText": "[External System: Payment gateway]",
-			"fontSize": 15,
-			"fontFamily": 7,
-			"textAlign": "center",
-			"verticalAlign": "top",
-			"containerId": null,
-			"autoResize": true,
-			"lineHeight": 1.25,
-			"index": "b13",
-			"created": null,
-			"hasTextLink": false,
-			"labelPosition": null,
-			"baseFontSize": null
-		},
-		{
-			"angle": 0,
-			"strokeColor": "#ffffff",
-			"backgroundColor": "transparent",
-			"fillStyle": "solid",
-			"strokeWidth": 1,
-			"strokeStyle": "solid",
-			"roughness": 0,
-			"opacity": 100,
-			"groupIds": [
-				"payment_gateway_group"
-			],
-			"frameId": null,
-			"roundness": null,
-			"seed": 1125,
-			"version": 2,
-			"versionNonce": 818370557,
-			"isDeleted": false,
-			"boundElements": [],
-			"updated": 1795693544942,
-			"link": null,
-			"locked": false,
-			"id": "51sBM8wf",
-			"type": "text",
-			"x": 4207.24,
-			"y": 2743,
-			"width": 247.52,
-			"height": 17.5,
-			"text": "Holds escrow, releases and refunds",
-			"originalText": "Holds escrow, releases and refunds",
-			"rawText": "Holds escrow, releases and refunds",
-			"fontSize": 14,
-			"fontFamily": 7,
-			"textAlign": "center",
-			"verticalAlign": "top",
-			"containerId": null,
-			"autoResize": true,
-			"lineHeight": 1.25,
-			"index": "b14",
-			"created": null,
-			"hasTextLink": false,
-			"labelPosition": null,
-			"baseFontSize": null
-		},
-		{
-			"angle": 0,
-			"strokeColor": "#6B6B6B",
-			"backgroundColor": "#999999",
-			"fillStyle": "solid",
-			"strokeWidth": 2,
-			"strokeStyle": "solid",
-			"roughness": 0,
-			"opacity": 100,
-			"groupIds": [
-				"customer_portal_group"
-			],
-			"frameId": null,
-			"roundness": {
-				"type": 3,
-				"value": 12
-			},
-			"seed": 1126,
-			"version": 6,
-			"versionNonce": 843524637,
-			"isDeleted": false,
-			"boundElements": [
-				{
-					"id": "9KDx1DJW",
-					"type": "arrow"
-				},
-				{
-					"id": "3e3KTTc3",
-					"type": "arrow"
-				}
-			],
-			"updated": 1795747523010,
-			"link": null,
-			"locked": false,
-			"id": "customer_portal",
-			"type": "rectangle",
-			"x": 4151,
-			"y": 190,
-			"width": 360,
-			"height": 120,
-			"customData": {
-				"legacyTextWrap": true
-			},
-			"index": "b15",
-			"created": null,
-			"hasTextLink": false
-		},
-		{
-			"angle": 0,
-			"strokeColor": "#ffffff",
-			"backgroundColor": "transparent",
-			"fillStyle": "solid",
-			"strokeWidth": 1,
-			"strokeStyle": "solid",
-			"roughness": 0,
-			"opacity": 100,
-			"groupIds": [
-				"customer_portal_group"
-			],
-			"frameId": null,
-			"roundness": null,
-			"seed": 1127,
-			"version": 2,
-			"versionNonce": 762663005,
-			"isDeleted": false,
-			"boundElements": [],
-			"updated": 1795693544942,
-			"link": null,
-			"locked": false,
-			"id": "RCLOgf4q",
-			"type": "text",
-			"x": 4249.1,
-			"y": 202,
-			"width": 163.8,
-			"height": 26.25,
-			"text": "Customer Portal",
-			"originalText": "Customer Portal",
-			"rawText": "Customer Portal",
-			"fontSize": 21,
-			"fontFamily": 7,
-			"textAlign": "center",
-			"verticalAlign": "top",
-			"containerId": null,
-			"autoResize": true,
-			"lineHeight": 1.25,
-			"index": "b16",
-			"created": null,
-			"hasTextLink": false,
-			"labelPosition": null,
-			"baseFontSize": null
-		},
-		{
-			"angle": 0,
-			"strokeColor": "#ffffff",
-			"backgroundColor": "transparent",
-			"fillStyle": "solid",
-			"strokeWidth": 1,
-			"strokeStyle": "solid",
-			"roughness": 0,
-			"opacity": 100,
-			"groupIds": [
-				"customer_portal_group"
-			],
-			"frameId": null,
-			"roundness": null,
-			"seed": 1128,
-			"version": 2,
-			"versionNonce": 193736691,
-			"isDeleted": false,
-			"boundElements": [],
-			"updated": 1795693544942,
-			"link": null,
-			"locked": false,
-			"id": "bYwTPljm",
-			"type": "text",
-			"x": 4182.8,
-			"y": 232,
-			"width": 296.4,
-			"height": 18.75,
-			"text": "[External System: RoomScanner partner]",
-			"originalText": "[External System: RoomScanner partner]",
-			"rawText": "[External System: RoomScanner partner]",
-			"fontSize": 15,
-			"fontFamily": 7,
-			"textAlign": "center",
-			"verticalAlign": "top",
-			"containerId": null,
-			"autoResize": true,
-			"lineHeight": 1.25,
-			"index": "b17",
-			"created": null,
-			"hasTextLink": false,
-			"labelPosition": null,
-			"baseFontSize": null
-		},
-		{
-			"angle": 0,
-			"strokeColor": "#ffffff",
-			"backgroundColor": "transparent",
-			"fillStyle": "solid",
-			"strokeWidth": 1,
-			"strokeStyle": "solid",
-			"roughness": 0,
-			"opacity": 100,
-			"groupIds": [
-				"customer_portal_group"
-			],
-			"frameId": null,
-			"roundness": null,
-			"seed": 1129,
-			"version": 2,
-			"versionNonce": 1720007869,
-			"isDeleted": false,
-			"boundElements": [],
-			"updated": 1795693544942,
-			"link": null,
-			"locked": false,
-			"id": "u4SSzp8Y",
-			"type": "text",
-			"x": 4178.12,
-			"y": 256,
-			"width": 305.76,
-			"height": 17.5,
-			"text": "Books rooms, pays and reads booking status",
-			"originalText": "Books rooms, pays and reads booking status",
-			"rawText": "Books rooms, pays and reads booking status",
-			"fontSize": 14,
-			"fontFamily": 7,
-			"textAlign": "center",
-			"verticalAlign": "top",
-			"containerId": null,
-			"autoResize": true,
-			"lineHeight": 1.25,
-			"index": "b18",
-			"created": null,
 			"hasTextLink": false,
 			"labelPosition": null,
 			"baseFontSize": null
@@ -6224,816 +5194,18 @@ Stacked boxes = number of running instances. Booking Service x 2 is the boundary
 			"groupIds": [],
 			"frameId": null,
 			"roundness": null,
-			"seed": 1175,
-			"version": 340,
-			"versionNonce": 1299411421,
+			"seed": 2145,
+			"version": 102,
+			"versionNonce": 1346375485,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1795747658119,
+			"updated": 1795749545156,
 			"link": null,
 			"locked": false,
-			"id": "n499MWzh",
+			"id": "Ev6BftaT",
 			"type": "text",
-			"x": 3244.5684572809273,
-			"y": 806.4720286260052,
-			"width": 65.0126953125,
-			"height": 22.5,
-			"text": "Delivers",
-			"originalText": "Delivers",
-			"rawText": "Delivers",
-			"fontSize": 18,
-			"fontFamily": 2,
-			"textAlign": "left",
-			"verticalAlign": "top",
-			"containerId": null,
-			"autoResize": true,
-			"lineHeight": 1.25,
-			"index": "b1s",
-			"created": null,
-			"hasTextLink": false,
-			"labelPosition": null,
-			"baseFontSize": null
-		},
-		{
-			"angle": 0,
-			"strokeColor": "#1a1a1a",
-			"backgroundColor": "transparent",
-			"fillStyle": "solid",
-			"strokeWidth": 1,
-			"strokeStyle": "solid",
-			"roughness": 0,
-			"opacity": 100,
-			"groupIds": [],
-			"frameId": null,
-			"roundness": null,
-			"seed": 1177,
-			"version": 234,
-			"versionNonce": 1790772477,
-			"isDeleted": false,
-			"boundElements": [],
-			"updated": 1795748494382,
-			"link": null,
-			"locked": false,
-			"id": "jw39ZAUa",
-			"type": "text",
-			"x": 3348.2303332262204,
-			"y": 1374.8987305942783,
-			"width": 65.0126953125,
-			"height": 22.5,
-			"text": "Delivers",
-			"originalText": "Delivers",
-			"rawText": "Delivers",
-			"fontSize": 18,
-			"fontFamily": 2,
-			"textAlign": "left",
-			"verticalAlign": "top",
-			"containerId": null,
-			"autoResize": true,
-			"lineHeight": 1.25,
-			"index": "b1u",
-			"created": null,
-			"hasTextLink": false,
-			"labelPosition": null,
-			"baseFontSize": null
-		},
-		{
-			"angle": 0,
-			"strokeColor": "#1a1a1a",
-			"backgroundColor": "transparent",
-			"fillStyle": "solid",
-			"strokeWidth": 1,
-			"strokeStyle": "solid",
-			"roughness": 0,
-			"opacity": 100,
-			"groupIds": [],
-			"frameId": null,
-			"roundness": null,
-			"seed": 1179,
-			"version": 264,
-			"versionNonce": 902139827,
-			"isDeleted": false,
-			"boundElements": [],
-			"updated": 1795748630078,
-			"link": null,
-			"locked": false,
-			"id": "FudIux4y",
-			"type": "text",
-			"x": 2241.6014466020792,
-			"y": 1449.0332856813948,
-			"width": 65.3466796875,
-			"height": 22.5,
-			"text": "Triggers",
-			"originalText": "Triggers",
-			"rawText": "Triggers",
-			"fontSize": 18,
-			"fontFamily": 2,
-			"textAlign": "left",
-			"verticalAlign": "top",
-			"containerId": null,
-			"autoResize": true,
-			"lineHeight": 1.25,
-			"index": "b1w",
-			"created": null,
-			"hasTextLink": false,
-			"labelPosition": null,
-			"baseFontSize": null
-		},
-		{
-			"angle": 0,
-			"strokeColor": "#1a1a1a",
-			"backgroundColor": "transparent",
-			"fillStyle": "solid",
-			"strokeWidth": 1,
-			"strokeStyle": "solid",
-			"roughness": 0,
-			"opacity": 100,
-			"groupIds": [],
-			"frameId": null,
-			"roundness": null,
-			"seed": 1181,
-			"version": 254,
-			"versionNonce": 139850077,
-			"isDeleted": false,
-			"boundElements": [],
-			"updated": 1795747939489,
-			"link": null,
-			"locked": false,
-			"id": "cmHumVQb",
-			"type": "text",
-			"x": 2381.9716704008747,
-			"y": 1487.3951209958468,
-			"width": 81.052734375,
-			"height": 22.5,
-			"text": "Delegates",
-			"originalText": "Delegates",
-			"rawText": "Delegates",
-			"fontSize": 18,
-			"fontFamily": 2,
-			"textAlign": "left",
-			"verticalAlign": "top",
-			"containerId": null,
-			"autoResize": true,
-			"lineHeight": 1.25,
-			"index": "b1y",
-			"created": null,
-			"hasTextLink": false,
-			"labelPosition": null,
-			"baseFontSize": null
-		},
-		{
-			"angle": 0,
-			"strokeColor": "#1a1a1a",
-			"backgroundColor": "transparent",
-			"fillStyle": "solid",
-			"strokeWidth": 1,
-			"strokeStyle": "solid",
-			"roughness": 0,
-			"opacity": 100,
-			"groupIds": [],
-			"frameId": null,
-			"roundness": null,
-			"seed": 1183,
-			"version": 81,
-			"versionNonce": 161736627,
-			"isDeleted": false,
-			"boundElements": [],
-			"updated": 1795747342023,
-			"link": null,
-			"locked": false,
-			"id": "62zfstT9",
-			"type": "text",
-			"x": 283.3662641376847,
-			"y": 930.8994888416032,
-			"width": 81.052734375,
-			"height": 22.5,
-			"text": "Delegates",
-			"originalText": "Delegates",
-			"rawText": "Delegates",
-			"fontSize": 18,
-			"fontFamily": 2,
-			"textAlign": "left",
-			"verticalAlign": "top",
-			"containerId": null,
-			"autoResize": true,
-			"lineHeight": 1.25,
-			"index": "b20",
-			"created": null,
-			"hasTextLink": false,
-			"labelPosition": null,
-			"baseFontSize": null
-		},
-		{
-			"angle": 0,
-			"strokeColor": "#1a1a1a",
-			"backgroundColor": "transparent",
-			"fillStyle": "solid",
-			"strokeWidth": 1,
-			"strokeStyle": "solid",
-			"roughness": 0,
-			"opacity": 100,
-			"groupIds": [],
-			"frameId": null,
-			"roundness": null,
-			"seed": 1185,
-			"version": 50,
-			"versionNonce": 849207027,
-			"isDeleted": false,
-			"boundElements": [],
-			"updated": 1795747705096,
-			"link": null,
-			"locked": false,
-			"id": "tg8xcivC",
-			"type": "text",
-			"x": 622.3535682323272,
-			"y": 1807.271811703751,
-			"width": 40.0078125,
-			"height": 22.5,
-			"text": "Calls",
-			"originalText": "Calls",
-			"rawText": "Calls",
-			"fontSize": 18,
-			"fontFamily": 2,
-			"textAlign": "left",
-			"verticalAlign": "top",
-			"containerId": null,
-			"autoResize": true,
-			"lineHeight": 1.25,
-			"index": "b22",
-			"created": null,
-			"hasTextLink": false,
-			"labelPosition": null,
-			"baseFontSize": null
-		},
-		{
-			"angle": 0,
-			"strokeColor": "#1a1a1a",
-			"backgroundColor": "transparent",
-			"fillStyle": "solid",
-			"strokeWidth": 1,
-			"strokeStyle": "solid",
-			"roughness": 0,
-			"opacity": 100,
-			"groupIds": [],
-			"frameId": null,
-			"roundness": null,
-			"seed": 1187,
-			"version": 196,
-			"versionNonce": 1045628147,
-			"isDeleted": false,
-			"boundElements": [],
-			"updated": 1795748214308,
-			"link": null,
-			"locked": false,
-			"id": "fj7JZx1R",
-			"type": "text",
-			"x": 1555.3103046077617,
-			"y": 1762.3932706621933,
-			"width": 81.052734375,
-			"height": 22.5,
-			"text": "Delegates",
-			"originalText": "Delegates",
-			"rawText": "Delegates",
-			"fontSize": 18,
-			"fontFamily": 2,
-			"textAlign": "left",
-			"verticalAlign": "top",
-			"containerId": null,
-			"autoResize": true,
-			"lineHeight": 1.25,
-			"index": "b24",
-			"created": null,
-			"hasTextLink": false,
-			"labelPosition": null,
-			"baseFontSize": null
-		},
-		{
-			"angle": 0,
-			"strokeColor": "#1a1a1a",
-			"backgroundColor": "transparent",
-			"fillStyle": "solid",
-			"strokeWidth": 1,
-			"strokeStyle": "solid",
-			"roughness": 0,
-			"opacity": 100,
-			"groupIds": [],
-			"frameId": null,
-			"roundness": null,
-			"seed": 1189,
-			"version": 2,
-			"versionNonce": 115287037,
-			"isDeleted": false,
-			"boundElements": [],
-			"updated": 1795693544942,
-			"link": null,
-			"locked": false,
-			"id": "oB2F575C",
-			"type": "text",
-			"x": 3093,
-			"y": 3566.5,
-			"width": 78.046875,
-			"height": 22.5,
-			"text": "Publishes",
-			"originalText": "Publishes",
-			"rawText": "Publishes",
-			"fontSize": 18,
-			"fontFamily": 2,
-			"textAlign": "left",
-			"verticalAlign": "top",
-			"containerId": null,
-			"autoResize": true,
-			"lineHeight": 1.25,
-			"index": "b26",
-			"created": null,
-			"hasTextLink": false,
-			"labelPosition": null,
-			"baseFontSize": null
-		},
-		{
-			"angle": 0,
-			"strokeColor": "#1a1a1a",
-			"backgroundColor": "transparent",
-			"fillStyle": "solid",
-			"strokeWidth": 1,
-			"strokeStyle": "solid",
-			"roughness": 0,
-			"opacity": 100,
-			"groupIds": [],
-			"frameId": null,
-			"roundness": null,
-			"seed": 1191,
-			"version": 93,
-			"versionNonce": 1219274461,
-			"isDeleted": false,
-			"boundElements": [],
-			"updated": 1795747418126,
-			"link": null,
-			"locked": false,
-			"id": "2TlBonBL",
-			"type": "text",
-			"x": 826.0622622620946,
-			"y": 929.1820327559873,
-			"width": 81.052734375,
-			"height": 22.5,
-			"text": "Delegates",
-			"originalText": "Delegates",
-			"rawText": "Delegates",
-			"fontSize": 18,
-			"fontFamily": 2,
-			"textAlign": "left",
-			"verticalAlign": "top",
-			"containerId": null,
-			"autoResize": true,
-			"lineHeight": 1.25,
-			"index": "b28",
-			"created": null,
-			"hasTextLink": false,
-			"labelPosition": null,
-			"baseFontSize": null
-		},
-		{
-			"angle": 0,
-			"strokeColor": "#1a1a1a",
-			"backgroundColor": "transparent",
-			"fillStyle": "solid",
-			"strokeWidth": 1,
-			"strokeStyle": "solid",
-			"roughness": 0,
-			"opacity": 100,
-			"groupIds": [],
-			"frameId": null,
-			"roundness": null,
-			"seed": 1193,
-			"version": 358,
-			"versionNonce": 1219547667,
-			"isDeleted": false,
-			"boundElements": [],
-			"updated": 1795749138267,
-			"link": null,
-			"locked": false,
-			"id": "Y8rUlhSt",
-			"type": "text",
-			"x": 2074.3220411612147,
-			"y": 3131.801444114528,
-			"width": 50.6689453125,
-			"height": 22.5,
-			"text": "Writes",
-			"originalText": "Writes",
-			"rawText": "Writes",
-			"fontSize": 18,
-			"fontFamily": 2,
-			"textAlign": "left",
-			"verticalAlign": "top",
-			"containerId": null,
-			"autoResize": true,
-			"lineHeight": 1.25,
-			"index": "b2A",
-			"created": null,
-			"hasTextLink": false,
-			"labelPosition": null,
-			"baseFontSize": null
-		},
-		{
-			"angle": 0,
-			"strokeColor": "#1a1a1a",
-			"backgroundColor": "transparent",
-			"fillStyle": "solid",
-			"strokeWidth": 1,
-			"strokeStyle": "solid",
-			"roughness": 0,
-			"opacity": 100,
-			"groupIds": [],
-			"frameId": null,
-			"roundness": null,
-			"seed": 1195,
-			"version": 271,
-			"versionNonce": 649829907,
-			"isDeleted": false,
-			"boundElements": [],
-			"updated": 1795748766381,
-			"link": null,
-			"locked": false,
-			"id": "HyRXcq9s",
-			"type": "text",
-			"x": 1692.4663327710355,
-			"y": 2362.0531558880207,
-			"width": 50.6689453125,
-			"height": 22.5,
-			"text": "Writes",
-			"originalText": "Writes",
-			"rawText": "Writes",
-			"fontSize": 18,
-			"fontFamily": 2,
-			"textAlign": "left",
-			"verticalAlign": "top",
-			"containerId": null,
-			"autoResize": true,
-			"lineHeight": 1.25,
-			"index": "b2C",
-			"created": null,
-			"hasTextLink": false,
-			"labelPosition": null,
-			"baseFontSize": null
-		},
-		{
-			"angle": 0,
-			"strokeColor": "#1a1a1a",
-			"backgroundColor": "transparent",
-			"fillStyle": "solid",
-			"strokeWidth": 1,
-			"strokeStyle": "solid",
-			"roughness": 0,
-			"opacity": 100,
-			"groupIds": [],
-			"frameId": null,
-			"roundness": null,
-			"seed": 1197,
-			"version": 2,
-			"versionNonce": 1374862717,
-			"isDeleted": false,
-			"boundElements": [],
-			"updated": 1795693544942,
-			"link": null,
-			"locked": false,
-			"id": "qZModnnO",
-			"type": "text",
-			"x": 2422,
-			"y": 116.5,
-			"width": 52.03125,
-			"height": 22.5,
-			"text": "Reads",
-			"originalText": "Reads",
-			"rawText": "Reads",
-			"fontSize": 18,
-			"fontFamily": 2,
-			"textAlign": "left",
-			"verticalAlign": "top",
-			"containerId": null,
-			"autoResize": true,
-			"lineHeight": 1.25,
-			"index": "b2E",
-			"created": null,
-			"hasTextLink": false,
-			"labelPosition": null,
-			"baseFontSize": null
-		},
-		{
-			"angle": 0,
-			"strokeColor": "#1a1a1a",
-			"backgroundColor": "transparent",
-			"fillStyle": "solid",
-			"strokeWidth": 1,
-			"strokeStyle": "solid",
-			"roughness": 0,
-			"opacity": 100,
-			"groupIds": [],
-			"frameId": null,
-			"roundness": null,
-			"seed": 1199,
-			"version": 223,
-			"versionNonce": 1200017373,
-			"isDeleted": false,
-			"boundElements": [],
-			"updated": 1795747825505,
-			"link": null,
-			"locked": false,
-			"id": "k2Mcfs8r",
-			"type": "text",
-			"x": 1491.8468217800967,
-			"y": 1165.2493475627928,
-			"width": 65.3466796875,
-			"height": 22.5,
-			"text": "Triggers",
-			"originalText": "Triggers",
-			"rawText": "Triggers",
-			"fontSize": 18,
-			"fontFamily": 2,
-			"textAlign": "left",
-			"verticalAlign": "top",
-			"containerId": null,
-			"autoResize": true,
-			"lineHeight": 1.25,
-			"index": "b2G",
-			"created": null,
-			"hasTextLink": false,
-			"labelPosition": null,
-			"baseFontSize": null
-		},
-		{
-			"angle": 0,
-			"strokeColor": "#1a1a1a",
-			"backgroundColor": "transparent",
-			"fillStyle": "solid",
-			"strokeWidth": 1,
-			"strokeStyle": "solid",
-			"roughness": 0,
-			"opacity": 100,
-			"groupIds": [],
-			"frameId": null,
-			"roundness": null,
-			"seed": 1201,
-			"version": 356,
-			"versionNonce": 530134899,
-			"isDeleted": false,
-			"boundElements": [],
-			"updated": 1795749006504,
-			"link": null,
-			"locked": false,
-			"id": "27XO4u17",
-			"type": "text",
-			"x": 2302.0373191049653,
-			"y": 1809.8762752285968,
-			"width": 41.009765625,
-			"height": 22.5,
-			"text": "Uses",
-			"originalText": "Uses",
-			"rawText": "Uses",
-			"fontSize": 18,
-			"fontFamily": 2,
-			"textAlign": "left",
-			"verticalAlign": "top",
-			"containerId": null,
-			"autoResize": true,
-			"lineHeight": 1.25,
-			"index": "b2I",
-			"created": null,
-			"hasTextLink": false,
-			"labelPosition": null,
-			"baseFontSize": null
-		},
-		{
-			"angle": 0,
-			"strokeColor": "#1a1a1a",
-			"backgroundColor": "transparent",
-			"fillStyle": "solid",
-			"strokeWidth": 1,
-			"strokeStyle": "solid",
-			"roughness": 0,
-			"opacity": 100,
-			"groupIds": [],
-			"frameId": null,
-			"roundness": null,
-			"seed": 1203,
-			"version": 440,
-			"versionNonce": 227603027,
-			"isDeleted": false,
-			"boundElements": [],
-			"updated": 1795749379135,
-			"link": null,
-			"locked": false,
-			"id": "pWQWgwEX",
-			"type": "text",
-			"x": 1514.351691721906,
-			"y": 2368.5763618591695,
-			"width": 50.6689453125,
-			"height": 22.5,
-			"text": "Writes",
-			"originalText": "Writes",
-			"rawText": "Writes",
-			"fontSize": 18,
-			"fontFamily": 2,
-			"textAlign": "left",
-			"verticalAlign": "top",
-			"containerId": null,
-			"autoResize": true,
-			"lineHeight": 1.25,
-			"index": "b2K",
-			"created": null,
-			"hasTextLink": false,
-			"labelPosition": null,
-			"baseFontSize": null
-		},
-		{
-			"angle": 0,
-			"strokeColor": "#1a1a1a",
-			"backgroundColor": "transparent",
-			"fillStyle": "solid",
-			"strokeWidth": 1,
-			"strokeStyle": "solid",
-			"roughness": 0,
-			"opacity": 100,
-			"groupIds": [],
-			"frameId": null,
-			"roundness": null,
-			"seed": 1205,
-			"version": 80,
-			"versionNonce": 853362803,
-			"isDeleted": false,
-			"boundElements": [],
-			"updated": 1795749094362,
-			"link": null,
-			"locked": false,
-			"id": "mIlnyWuG",
-			"type": "text",
-			"x": 2239.1389336979173,
-			"y": 3088.2679134863197,
-			"width": 44.015625,
-			"height": 22.5,
-			"text": "Maps",
-			"originalText": "Maps",
-			"rawText": "Maps",
-			"fontSize": 18,
-			"fontFamily": 2,
-			"textAlign": "left",
-			"verticalAlign": "top",
-			"containerId": null,
-			"autoResize": true,
-			"lineHeight": 1.25,
-			"index": "b2M",
-			"created": null,
-			"hasTextLink": false,
-			"labelPosition": null,
-			"baseFontSize": null
-		},
-		{
-			"angle": 0,
-			"strokeColor": "#1a1a1a",
-			"backgroundColor": "transparent",
-			"fillStyle": "solid",
-			"strokeWidth": 1,
-			"strokeStyle": "solid",
-			"roughness": 0,
-			"opacity": 100,
-			"groupIds": [],
-			"frameId": null,
-			"roundness": null,
-			"seed": 1207,
-			"version": 117,
-			"versionNonce": 184390483,
-			"isDeleted": false,
-			"boundElements": [],
-			"updated": 1795747796603,
-			"link": null,
-			"locked": false,
-			"id": "XCq4qTim",
-			"type": "text",
-			"x": 1046.8257698539987,
-			"y": 1166.4909958019412,
-			"width": 52.03125,
-			"height": 22.5,
-			"text": "Reads",
-			"originalText": "Reads",
-			"rawText": "Reads",
-			"fontSize": 18,
-			"fontFamily": 2,
-			"textAlign": "left",
-			"verticalAlign": "top",
-			"containerId": null,
-			"autoResize": true,
-			"lineHeight": 1.25,
-			"index": "b2O",
-			"created": null,
-			"hasTextLink": false,
-			"labelPosition": null,
-			"baseFontSize": null
-		},
-		{
-			"angle": 0,
-			"strokeColor": "#1a1a1a",
-			"backgroundColor": "transparent",
-			"fillStyle": "solid",
-			"strokeWidth": 1,
-			"strokeStyle": "solid",
-			"roughness": 0,
-			"opacity": 100,
-			"groupIds": [],
-			"frameId": null,
-			"roundness": null,
-			"seed": 1209,
-			"version": 187,
-			"versionNonce": 1591011635,
-			"isDeleted": false,
-			"boundElements": [],
-			"updated": 1795748559211,
-			"link": null,
-			"locked": false,
-			"id": "6mUELBFH",
-			"type": "text",
-			"x": 951.4425400174632,
-			"y": 3137.7331451648533,
-			"width": 44.015625,
-			"height": 22.5,
-			"text": "Maps",
-			"originalText": "Maps",
-			"rawText": "Maps",
-			"fontSize": 18,
-			"fontFamily": 2,
-			"textAlign": "left",
-			"verticalAlign": "top",
-			"containerId": null,
-			"autoResize": true,
-			"lineHeight": 1.25,
-			"index": "b2Q",
-			"created": null,
-			"hasTextLink": false,
-			"labelPosition": null,
-			"baseFontSize": null
-		},
-		{
-			"angle": 0,
-			"strokeColor": "#1a1a1a",
-			"backgroundColor": "transparent",
-			"fillStyle": "solid",
-			"strokeWidth": 1,
-			"strokeStyle": "solid",
-			"roughness": 0,
-			"opacity": 100,
-			"groupIds": [],
-			"frameId": null,
-			"roundness": null,
-			"seed": 1211,
-			"version": 174,
-			"versionNonce": 395384637,
-			"isDeleted": false,
-			"boundElements": [],
-			"updated": 1795749335792,
-			"link": null,
-			"locked": false,
-			"id": "4cHVhNVq",
-			"type": "text",
-			"x": 1530.3762887825,
-			"y": 3753.8580118010445,
-			"width": 59.0361328125,
-			"height": 22.5,
-			"text": "Applies",
-			"originalText": "Applies",
-			"rawText": "Applies",
-			"fontSize": 18,
-			"fontFamily": 2,
-			"textAlign": "left",
-			"verticalAlign": "top",
-			"containerId": null,
-			"autoResize": true,
-			"lineHeight": 1.25,
-			"index": "b2S",
-			"created": null,
-			"hasTextLink": false,
-			"labelPosition": null,
-			"baseFontSize": null
-		},
-		{
-			"angle": 0,
-			"strokeColor": "#1a1a1a",
-			"backgroundColor": "transparent",
-			"fillStyle": "solid",
-			"strokeWidth": 1,
-			"strokeStyle": "solid",
-			"roughness": 0,
-			"opacity": 100,
-			"groupIds": [],
-			"frameId": null,
-			"roundness": null,
-			"seed": 1213,
-			"version": 130,
-			"versionNonce": 492783069,
-			"isDeleted": false,
-			"boundElements": [],
-			"updated": 1795747529048,
-			"link": null,
-			"locked": false,
-			"id": "OjCmUNTn",
-			"type": "text",
-			"x": 4374.997139510788,
-			"y": 870.3047147694751,
+			"x": 4629.853594590063,
+			"y": 1466.3683882492703,
 			"width": 89.0595703125,
 			"height": 22.5,
 			"text": "Exchanges",
@@ -7046,7 +5218,7 @@ Stacked boxes = number of running instances. Booking Service x 2 is the boundary
 			"containerId": null,
 			"autoResize": true,
 			"lineHeight": 1.25,
-			"index": "b2U",
+			"index": "b1L",
 			"created": null,
 			"hasTextLink": false,
 			"labelPosition": null,
@@ -7064,23 +5236,23 @@ Stacked boxes = number of running instances. Booking Service x 2 is the boundary
 			"groupIds": [],
 			"frameId": null,
 			"roundness": null,
-			"seed": 1215,
-			"version": 202,
-			"versionNonce": 579735027,
+			"seed": 2147,
+			"version": 70,
+			"versionNonce": 1880316979,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1795747319810,
+			"updated": 1795749756755,
 			"link": null,
 			"locked": false,
-			"id": "Js8vc17o",
+			"id": "904btR3c",
 			"type": "text",
-			"x": 403.41070569837416,
-			"y": 477.02271839028367,
-			"width": 57.0322265625,
+			"x": 3341.5026694911344,
+			"y": 834.2866603174732,
+			"width": 65.0126953125,
 			"height": 22.5,
-			"text": "Routes",
-			"originalText": "Routes",
-			"rawText": "Routes",
+			"text": "Delivers",
+			"originalText": "Delivers",
+			"rawText": "Delivers",
 			"fontSize": 18,
 			"fontFamily": 2,
 			"textAlign": "left",
@@ -7088,7 +5260,7 @@ Stacked boxes = number of running instances. Booking Service x 2 is the boundary
 			"containerId": null,
 			"autoResize": true,
 			"lineHeight": 1.25,
-			"index": "b2W",
+			"index": "b1N",
 			"created": null,
 			"hasTextLink": false,
 			"labelPosition": null,
@@ -7106,23 +5278,23 @@ Stacked boxes = number of running instances. Booking Service x 2 is the boundary
 			"groupIds": [],
 			"frameId": null,
 			"roundness": null,
-			"seed": 1217,
-			"version": 201,
-			"versionNonce": 1411701725,
+			"seed": 2149,
+			"version": 31,
+			"versionNonce": 510202589,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1795748552762,
+			"updated": 1795749634556,
 			"link": null,
 			"locked": false,
-			"id": "Or0fXI36",
+			"id": "VDDgf9i7",
 			"type": "text",
-			"x": 1025.5485219628506,
-			"y": 3029.2823532781417,
-			"width": 44.015625,
+			"x": 3704.031483568913,
+			"y": 3477.0937032862175,
+			"width": 78.046875,
 			"height": 22.5,
-			"text": "Maps",
-			"originalText": "Maps",
-			"rawText": "Maps",
+			"text": "Publishes",
+			"originalText": "Publishes",
+			"rawText": "Publishes",
 			"fontSize": 18,
 			"fontFamily": 2,
 			"textAlign": "left",
@@ -7130,7 +5302,7 @@ Stacked boxes = number of running instances. Booking Service x 2 is the boundary
 			"containerId": null,
 			"autoResize": true,
 			"lineHeight": 1.25,
-			"index": "b2Y",
+			"index": "b1P",
 			"created": null,
 			"hasTextLink": false,
 			"labelPosition": null,
@@ -7148,18 +5320,396 @@ Stacked boxes = number of running instances. Booking Service x 2 is the boundary
 			"groupIds": [],
 			"frameId": null,
 			"roundness": null,
-			"seed": 1219,
-			"version": 88,
-			"versionNonce": 1249070237,
+			"seed": 2151,
+			"version": 102,
+			"versionNonce": 1398889917,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1795747609592,
+			"updated": 1795749778104,
 			"link": null,
 			"locked": false,
-			"id": "CQ2IExj9",
+			"id": "iwoHnxBF",
 			"type": "text",
-			"x": 2857.492268861879,
-			"y": 1642.9029911257262,
+			"x": 3611.806856482119,
+			"y": 2011.3618483938085,
+			"width": 51.0380859375,
+			"height": 22.5,
+			"text": "Sends",
+			"originalText": "Sends",
+			"rawText": "Sends",
+			"fontSize": 18,
+			"fontFamily": 2,
+			"textAlign": "left",
+			"verticalAlign": "top",
+			"containerId": null,
+			"autoResize": true,
+			"lineHeight": 1.25,
+			"index": "b1R",
+			"created": null,
+			"hasTextLink": false,
+			"labelPosition": null,
+			"baseFontSize": null
+		},
+		{
+			"angle": 0,
+			"strokeColor": "#1a1a1a",
+			"backgroundColor": "transparent",
+			"fillStyle": "solid",
+			"strokeWidth": 1,
+			"strokeStyle": "solid",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [],
+			"frameId": null,
+			"roundness": null,
+			"seed": 2153,
+			"version": 108,
+			"versionNonce": 972320595,
+			"isDeleted": false,
+			"boundElements": [],
+			"updated": 1795749705641,
+			"link": null,
+			"locked": false,
+			"id": "VmqNQbzw",
+			"type": "text",
+			"x": 3785.233034694956,
+			"y": 1214.8484106251801,
+			"width": 65.0126953125,
+			"height": 22.5,
+			"text": "Delivers",
+			"originalText": "Delivers",
+			"rawText": "Delivers",
+			"fontSize": 18,
+			"fontFamily": 2,
+			"textAlign": "left",
+			"verticalAlign": "top",
+			"containerId": null,
+			"autoResize": true,
+			"lineHeight": 1.25,
+			"index": "b1T",
+			"created": null,
+			"hasTextLink": false,
+			"labelPosition": null,
+			"baseFontSize": null
+		},
+		{
+			"angle": 0,
+			"strokeColor": "#1a1a1a",
+			"backgroundColor": "transparent",
+			"fillStyle": "solid",
+			"strokeWidth": 1,
+			"strokeStyle": "solid",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [],
+			"frameId": null,
+			"roundness": null,
+			"seed": 2155,
+			"version": 79,
+			"versionNonce": 2051074867,
+			"isDeleted": false,
+			"boundElements": [],
+			"updated": 1795749740008,
+			"link": null,
+			"locked": false,
+			"id": "QGOIRCTD",
+			"type": "text",
+			"x": 3448.1324071934673,
+			"y": 964.1900715752038,
+			"width": 65.0126953125,
+			"height": 22.5,
+			"text": "Delivers",
+			"originalText": "Delivers",
+			"rawText": "Delivers",
+			"fontSize": 18,
+			"fontFamily": 2,
+			"textAlign": "left",
+			"verticalAlign": "top",
+			"containerId": null,
+			"autoResize": true,
+			"lineHeight": 1.25,
+			"index": "b1V",
+			"created": null,
+			"hasTextLink": false,
+			"labelPosition": null,
+			"baseFontSize": null
+		},
+		{
+			"angle": 0,
+			"strokeColor": "#1a1a1a",
+			"backgroundColor": "transparent",
+			"fillStyle": "solid",
+			"strokeWidth": 1,
+			"strokeStyle": "solid",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [],
+			"frameId": null,
+			"roundness": null,
+			"seed": 2157,
+			"version": 429,
+			"versionNonce": 1952087645,
+			"isDeleted": false,
+			"boundElements": [],
+			"updated": 1795751622544,
+			"link": null,
+			"locked": false,
+			"id": "jdDVKAo1",
+			"type": "text",
+			"x": 650.6146301724546,
+			"y": 3285.7484568211767,
+			"width": 114.0380859375,
+			"height": 22.5,
+			"text": "Reads / writes",
+			"originalText": "Reads / writes",
+			"rawText": "Reads / writes",
+			"fontSize": 18,
+			"fontFamily": 2,
+			"textAlign": "left",
+			"verticalAlign": "top",
+			"containerId": null,
+			"autoResize": true,
+			"lineHeight": 1.25,
+			"index": "b1X",
+			"created": null,
+			"hasTextLink": false,
+			"labelPosition": null,
+			"baseFontSize": null
+		},
+		{
+			"angle": 0,
+			"strokeColor": "#1a1a1a",
+			"backgroundColor": "transparent",
+			"fillStyle": "solid",
+			"strokeWidth": 1,
+			"strokeStyle": "solid",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [],
+			"frameId": null,
+			"roundness": null,
+			"seed": 2159,
+			"version": 62,
+			"versionNonce": 1429761565,
+			"isDeleted": false,
+			"boundElements": [],
+			"updated": 1795749619403,
+			"link": null,
+			"locked": false,
+			"id": "HLaZKBLj",
+			"type": "text",
+			"x": 266.8141688322863,
+			"y": 970.2589569674395,
+			"width": 81.052734375,
+			"height": 22.5,
+			"text": "Delegates",
+			"originalText": "Delegates",
+			"rawText": "Delegates",
+			"fontSize": 18,
+			"fontFamily": 2,
+			"textAlign": "left",
+			"verticalAlign": "top",
+			"containerId": null,
+			"autoResize": true,
+			"lineHeight": 1.25,
+			"index": "b1Z",
+			"created": null,
+			"hasTextLink": false,
+			"labelPosition": null,
+			"baseFontSize": null
+		},
+		{
+			"angle": 0,
+			"strokeColor": "#1a1a1a",
+			"backgroundColor": "transparent",
+			"fillStyle": "solid",
+			"strokeWidth": 1,
+			"strokeStyle": "solid",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [],
+			"frameId": null,
+			"roundness": null,
+			"seed": 2161,
+			"version": 70,
+			"versionNonce": 1172082099,
+			"isDeleted": false,
+			"boundElements": [],
+			"updated": 1795749786019,
+			"link": null,
+			"locked": false,
+			"id": "M7ioMzkf",
+			"type": "text",
+			"x": 3429.4940704797464,
+			"y": 1717.9410404773141,
+			"width": 59.02734375,
+			"height": 22.5,
+			"text": "Passes",
+			"originalText": "Passes",
+			"rawText": "Passes",
+			"fontSize": 18,
+			"fontFamily": 2,
+			"textAlign": "left",
+			"verticalAlign": "top",
+			"containerId": null,
+			"autoResize": true,
+			"lineHeight": 1.25,
+			"index": "b1b",
+			"created": null,
+			"hasTextLink": false,
+			"labelPosition": null,
+			"baseFontSize": null
+		},
+		{
+			"angle": 0,
+			"strokeColor": "#1a1a1a",
+			"backgroundColor": "transparent",
+			"fillStyle": "solid",
+			"strokeWidth": 1,
+			"strokeStyle": "solid",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [],
+			"frameId": null,
+			"roundness": null,
+			"seed": 2163,
+			"version": 103,
+			"versionNonce": 1419569629,
+			"isDeleted": false,
+			"boundElements": [],
+			"updated": 1795751487498,
+			"link": null,
+			"locked": false,
+			"id": "a95IBcf4",
+			"type": "text",
+			"x": 3387.011112854135,
+			"y": 2699.4290143012886,
+			"width": 114.0380859375,
+			"height": 22.5,
+			"text": "Reads / writes",
+			"originalText": "Reads / writes",
+			"rawText": "Reads / writes",
+			"fontSize": 18,
+			"fontFamily": 2,
+			"textAlign": "left",
+			"verticalAlign": "top",
+			"containerId": null,
+			"autoResize": true,
+			"lineHeight": 1.25,
+			"index": "b1d",
+			"created": null,
+			"hasTextLink": false,
+			"labelPosition": null,
+			"baseFontSize": null
+		},
+		{
+			"angle": 0,
+			"strokeColor": "#1a1a1a",
+			"backgroundColor": "transparent",
+			"fillStyle": "solid",
+			"strokeWidth": 1,
+			"strokeStyle": "solid",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [],
+			"frameId": null,
+			"roundness": null,
+			"seed": 2165,
+			"version": 103,
+			"versionNonce": 374743197,
+			"isDeleted": false,
+			"boundElements": [],
+			"updated": 1795749718375,
+			"link": null,
+			"locked": false,
+			"id": "Ro64NEnB",
+			"type": "text",
+			"x": 3513.1048349352986,
+			"y": 1056.1232359363175,
+			"width": 65.0126953125,
+			"height": 22.5,
+			"text": "Delivers",
+			"originalText": "Delivers",
+			"rawText": "Delivers",
+			"fontSize": 18,
+			"fontFamily": 2,
+			"textAlign": "left",
+			"verticalAlign": "top",
+			"containerId": null,
+			"autoResize": true,
+			"lineHeight": 1.25,
+			"index": "b1f",
+			"created": null,
+			"hasTextLink": false,
+			"labelPosition": null,
+			"baseFontSize": null
+		},
+		{
+			"angle": 0,
+			"strokeColor": "#1a1a1a",
+			"backgroundColor": "transparent",
+			"fillStyle": "solid",
+			"strokeWidth": 1,
+			"strokeStyle": "solid",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [],
+			"frameId": null,
+			"roundness": null,
+			"seed": 2167,
+			"version": 102,
+			"versionNonce": 715939837,
+			"isDeleted": false,
+			"boundElements": [],
+			"updated": 1795750944515,
+			"link": null,
+			"locked": false,
+			"id": "40QepUa4",
+			"type": "text",
+			"x": 724.277569083068,
+			"y": 1490.3267706357049,
+			"width": 65.3466796875,
+			"height": 22.5,
+			"text": "Triggers",
+			"originalText": "Triggers",
+			"rawText": "Triggers",
+			"fontSize": 18,
+			"fontFamily": 2,
+			"textAlign": "left",
+			"verticalAlign": "top",
+			"containerId": null,
+			"autoResize": true,
+			"lineHeight": 1.25,
+			"index": "b1h",
+			"created": null,
+			"hasTextLink": false,
+			"labelPosition": null,
+			"baseFontSize": null
+		},
+		{
+			"angle": 0,
+			"strokeColor": "#1a1a1a",
+			"backgroundColor": "transparent",
+			"fillStyle": "solid",
+			"strokeWidth": 1,
+			"strokeStyle": "solid",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [],
+			"frameId": null,
+			"roundness": null,
+			"seed": 2169,
+			"version": 67,
+			"versionNonce": 1830852115,
+			"isDeleted": false,
+			"boundElements": [],
+			"updated": 1795749810497,
+			"link": null,
+			"locked": false,
+			"id": "zCULsnzX",
+			"type": "text",
+			"x": 2655.7583462960083,
+			"y": 1689.2670334185527,
 			"width": 59.0361328125,
 			"height": 22.5,
 			"text": "Applies",
@@ -7172,7 +5722,7 @@ Stacked boxes = number of running instances. Booking Service x 2 is the boundary
 			"containerId": null,
 			"autoResize": true,
 			"lineHeight": 1.25,
-			"index": "b2a",
+			"index": "b1j",
 			"created": null,
 			"hasTextLink": false,
 			"labelPosition": null,
@@ -7190,186 +5740,18 @@ Stacked boxes = number of running instances. Booking Service x 2 is the boundary
 			"groupIds": [],
 			"frameId": null,
 			"roundness": null,
-			"seed": 1221,
+			"seed": 2171,
 			"version": 100,
-			"versionNonce": 1619073811,
+			"versionNonce": 2105264957,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1795748589796,
+			"updated": 1795750997503,
 			"link": null,
 			"locked": false,
-			"id": "s63jKKID",
+			"id": "xCC66H4z",
 			"type": "text",
-			"x": 1559.0074563997548,
-			"y": 3140.141329923537,
-			"width": 44.015625,
-			"height": 22.5,
-			"text": "Maps",
-			"originalText": "Maps",
-			"rawText": "Maps",
-			"fontSize": 18,
-			"fontFamily": 2,
-			"textAlign": "left",
-			"verticalAlign": "top",
-			"containerId": null,
-			"autoResize": true,
-			"lineHeight": 1.25,
-			"index": "b2c",
-			"created": null,
-			"hasTextLink": false,
-			"labelPosition": null,
-			"baseFontSize": null
-		},
-		{
-			"angle": 0,
-			"strokeColor": "#1a1a1a",
-			"backgroundColor": "transparent",
-			"fillStyle": "solid",
-			"strokeWidth": 1,
-			"strokeStyle": "solid",
-			"roughness": 0,
-			"opacity": 100,
-			"groupIds": [],
-			"frameId": null,
-			"roundness": null,
-			"seed": 1223,
-			"version": 158,
-			"versionNonce": 1678083549,
-			"isDeleted": false,
-			"boundElements": [],
-			"updated": 1795749284096,
-			"link": null,
-			"locked": false,
-			"id": "98ydsmOv",
-			"type": "text",
-			"x": 2198.024321398962,
-			"y": 3632.9348233670016,
-			"width": 52.03125,
-			"height": 22.5,
-			"text": "Reads",
-			"originalText": "Reads",
-			"rawText": "Reads",
-			"fontSize": 18,
-			"fontFamily": 2,
-			"textAlign": "left",
-			"verticalAlign": "top",
-			"containerId": null,
-			"autoResize": true,
-			"lineHeight": 1.25,
-			"index": "b2e",
-			"created": null,
-			"hasTextLink": false,
-			"labelPosition": null,
-			"baseFontSize": null
-		},
-		{
-			"angle": 0,
-			"strokeColor": "#1a1a1a",
-			"backgroundColor": "transparent",
-			"fillStyle": "solid",
-			"strokeWidth": 1,
-			"strokeStyle": "solid",
-			"roughness": 0,
-			"opacity": 100,
-			"groupIds": [],
-			"frameId": null,
-			"roundness": null,
-			"seed": 1225,
-			"version": 115,
-			"versionNonce": 1208388659,
-			"isDeleted": false,
-			"boundElements": [],
-			"updated": 1795747674856,
-			"link": null,
-			"locked": false,
-			"id": "FPs5tqnj",
-			"type": "text",
-			"x": 3245.2896479071724,
-			"y": 946.9544528191219,
-			"width": 60.029296875,
-			"height": 22.5,
-			"text": "Replies",
-			"originalText": "Replies",
-			"rawText": "Replies",
-			"fontSize": 18,
-			"fontFamily": 2,
-			"textAlign": "left",
-			"verticalAlign": "top",
-			"containerId": null,
-			"autoResize": true,
-			"lineHeight": 1.25,
-			"index": "b2g",
-			"created": null,
-			"hasTextLink": false,
-			"labelPosition": null,
-			"baseFontSize": null
-		},
-		{
-			"angle": 0,
-			"strokeColor": "#1a1a1a",
-			"backgroundColor": "transparent",
-			"fillStyle": "solid",
-			"strokeWidth": 1,
-			"strokeStyle": "solid",
-			"roughness": 0,
-			"opacity": 100,
-			"groupIds": [],
-			"frameId": null,
-			"roundness": null,
-			"seed": 1227,
-			"version": 37,
-			"versionNonce": 945360371,
-			"isDeleted": false,
-			"boundElements": [],
-			"updated": 1795748847937,
-			"link": null,
-			"locked": false,
-			"id": "eaq2eIic",
-			"type": "text",
-			"x": 2423.9646410303762,
-			"y": 2267.6169005641395,
-			"width": 41.009765625,
-			"height": 22.5,
-			"text": "Uses",
-			"originalText": "Uses",
-			"rawText": "Uses",
-			"fontSize": 18,
-			"fontFamily": 2,
-			"textAlign": "left",
-			"verticalAlign": "top",
-			"containerId": null,
-			"autoResize": true,
-			"lineHeight": 1.25,
-			"index": "b2i",
-			"created": null,
-			"hasTextLink": false,
-			"labelPosition": null,
-			"baseFontSize": null
-		},
-		{
-			"angle": 0,
-			"strokeColor": "#1a1a1a",
-			"backgroundColor": "transparent",
-			"fillStyle": "solid",
-			"strokeWidth": 1,
-			"strokeStyle": "solid",
-			"roughness": 0,
-			"opacity": 100,
-			"groupIds": [],
-			"frameId": null,
-			"roundness": null,
-			"seed": 1229,
-			"version": 490,
-			"versionNonce": 1851788445,
-			"isDeleted": false,
-			"boundElements": [],
-			"updated": 1795749164671,
-			"link": null,
-			"locked": false,
-			"id": "9eefCXSg",
-			"type": "text",
-			"x": 1331.3559399537871,
-			"y": 2307.041965958801,
+			"x": 360.8886595935858,
+			"y": 1901.1823772023113,
 			"width": 40.0078125,
 			"height": 22.5,
 			"text": "Calls",
@@ -7382,7 +5764,7 @@ Stacked boxes = number of running instances. Booking Service x 2 is the boundary
 			"containerId": null,
 			"autoResize": true,
 			"lineHeight": 1.25,
-			"index": "b2k",
+			"index": "b1l",
 			"created": null,
 			"hasTextLink": false,
 			"labelPosition": null,
@@ -7400,23 +5782,23 @@ Stacked boxes = number of running instances. Booking Service x 2 is the boundary
 			"groupIds": [],
 			"frameId": null,
 			"roundness": null,
-			"seed": 1231,
-			"version": 71,
-			"versionNonce": 1987108541,
+			"seed": 2173,
+			"version": 101,
+			"versionNonce": 1554345811,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1795748275725,
+			"updated": 1795751519971,
 			"link": null,
 			"locked": false,
-			"id": "419gJUiC",
+			"id": "MXJ04mYz",
 			"type": "text",
-			"x": 1256.6878814006557,
-			"y": 3286.078824602154,
-			"width": 44.015625,
+			"x": 990.9894019658493,
+			"y": 2365.056486482809,
+			"width": 60.0205078125,
 			"height": 22.5,
-			"text": "Maps",
-			"originalText": "Maps",
-			"rawText": "Maps",
+			"text": "Checks",
+			"originalText": "Checks",
+			"rawText": "Checks",
 			"fontSize": 18,
 			"fontFamily": 2,
 			"textAlign": "left",
@@ -7424,7 +5806,7 @@ Stacked boxes = number of running instances. Booking Service x 2 is the boundary
 			"containerId": null,
 			"autoResize": true,
 			"lineHeight": 1.25,
-			"index": "b2m",
+			"index": "b1n",
 			"created": null,
 			"hasTextLink": false,
 			"labelPosition": null,
@@ -7442,144 +5824,18 @@ Stacked boxes = number of running instances. Booking Service x 2 is the boundary
 			"groupIds": [],
 			"frameId": null,
 			"roundness": null,
-			"seed": 1233,
-			"version": 29,
-			"versionNonce": 20665181,
+			"seed": 2175,
+			"version": 170,
+			"versionNonce": 533089373,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1795749191268,
+			"updated": 1795750001026,
 			"link": null,
 			"locked": false,
-			"id": "heaYQ5Ua",
+			"id": "NimnGO68",
 			"type": "text",
-			"x": 3604.153516966109,
-			"y": 2710.9104255724606,
-			"width": 150.08203125,
-			"height": 22.5,
-			"text": "Releases / refunds",
-			"originalText": "Releases / refunds",
-			"rawText": "Releases / refunds",
-			"fontSize": 18,
-			"fontFamily": 2,
-			"textAlign": "left",
-			"verticalAlign": "top",
-			"containerId": null,
-			"autoResize": true,
-			"lineHeight": 1.25,
-			"index": "b2o",
-			"created": null,
-			"hasTextLink": false,
-			"labelPosition": null,
-			"baseFontSize": null
-		},
-		{
-			"angle": 0,
-			"strokeColor": "#1a1a1a",
-			"backgroundColor": "transparent",
-			"fillStyle": "solid",
-			"strokeWidth": 1,
-			"strokeStyle": "solid",
-			"roughness": 0,
-			"opacity": 100,
-			"groupIds": [],
-			"frameId": null,
-			"roundness": null,
-			"seed": 1235,
-			"version": 190,
-			"versionNonce": 942282707,
-			"isDeleted": false,
-			"boundElements": [],
-			"updated": 1795748124279,
-			"link": null,
-			"locked": false,
-			"id": "G9iStlMW",
-			"type": "text",
-			"x": 1058.4029804686838,
-			"y": 2145.182711301997,
-			"width": 41.009765625,
-			"height": 22.5,
-			"text": "Uses",
-			"originalText": "Uses",
-			"rawText": "Uses",
-			"fontSize": 18,
-			"fontFamily": 2,
-			"textAlign": "left",
-			"verticalAlign": "top",
-			"containerId": null,
-			"autoResize": true,
-			"lineHeight": 1.25,
-			"index": "b2q",
-			"created": null,
-			"hasTextLink": false,
-			"labelPosition": null,
-			"baseFontSize": null
-		},
-		{
-			"angle": 0,
-			"strokeColor": "#1a1a1a",
-			"backgroundColor": "transparent",
-			"fillStyle": "solid",
-			"strokeWidth": 1,
-			"strokeStyle": "solid",
-			"roughness": 0,
-			"opacity": 100,
-			"groupIds": [],
-			"frameId": null,
-			"roundness": null,
-			"seed": 1237,
-			"version": 89,
-			"versionNonce": 991330099,
-			"isDeleted": false,
-			"boundElements": [],
-			"updated": 1795749156597,
-			"link": null,
-			"locked": false,
-			"id": "uUf25AxN",
-			"type": "text",
-			"x": 2536.7982934062748,
-			"y": 2156.28472160075,
-			"width": 41.009765625,
-			"height": 22.5,
-			"text": "Uses",
-			"originalText": "Uses",
-			"rawText": "Uses",
-			"fontSize": 18,
-			"fontFamily": 2,
-			"textAlign": "left",
-			"verticalAlign": "top",
-			"containerId": null,
-			"autoResize": true,
-			"lineHeight": 1.25,
-			"index": "b2s",
-			"created": null,
-			"hasTextLink": false,
-			"labelPosition": null,
-			"baseFontSize": null
-		},
-		{
-			"angle": 0,
-			"strokeColor": "#1a1a1a",
-			"backgroundColor": "transparent",
-			"fillStyle": "solid",
-			"strokeWidth": 1,
-			"strokeStyle": "solid",
-			"roughness": 0,
-			"opacity": 100,
-			"groupIds": [],
-			"frameId": null,
-			"roundness": null,
-			"seed": 1239,
-			"version": 240,
-			"versionNonce": 547057235,
-			"isDeleted": false,
-			"boundElements": [],
-			"updated": 1795748157841,
-			"link": null,
-			"locked": false,
-			"id": "GjH6ivzN",
-			"type": "text",
-			"x": 435.2617261908444,
-			"y": 2755.2624150263723,
+			"x": 490.42477063337765,
+			"y": 1576.7485205322075,
 			"width": 52.03125,
 			"height": 22.5,
 			"text": "Reads",
@@ -7592,7 +5848,7 @@ Stacked boxes = number of running instances. Booking Service x 2 is the boundary
 			"containerId": null,
 			"autoResize": true,
 			"lineHeight": 1.25,
-			"index": "b2u",
+			"index": "b1p",
 			"created": null,
 			"hasTextLink": false,
 			"labelPosition": null,
@@ -7610,23 +5866,23 @@ Stacked boxes = number of running instances. Booking Service x 2 is the boundary
 			"groupIds": [],
 			"frameId": null,
 			"roundness": null,
-			"seed": 1241,
-			"version": 95,
-			"versionNonce": 618262845,
+			"seed": 2177,
+			"version": 57,
+			"versionNonce": 891876371,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1795749079438,
+			"updated": 1795750980387,
 			"link": null,
 			"locked": false,
-			"id": "f0zSfAJL",
+			"id": "DgMzrxiN",
 			"type": "text",
-			"x": 1961.231147593006,
-			"y": 3017.6321979506038,
-			"width": 44.015625,
+			"x": 1723.8049767474702,
+			"y": 1508.4630514113794,
+			"width": 65.3466796875,
 			"height": 22.5,
-			"text": "Maps",
-			"originalText": "Maps",
-			"rawText": "Maps",
+			"text": "Triggers",
+			"originalText": "Triggers",
+			"rawText": "Triggers",
 			"fontSize": 18,
 			"fontFamily": 2,
 			"textAlign": "left",
@@ -7634,7 +5890,7 @@ Stacked boxes = number of running instances. Booking Service x 2 is the boundary
 			"containerId": null,
 			"autoResize": true,
 			"lineHeight": 1.25,
-			"index": "b2w",
+			"index": "b1r",
 			"created": null,
 			"hasTextLink": false,
 			"labelPosition": null,
@@ -7652,23 +5908,23 @@ Stacked boxes = number of running instances. Booking Service x 2 is the boundary
 			"groupIds": [],
 			"frameId": null,
 			"roundness": null,
-			"seed": 1243,
-			"version": 156,
-			"versionNonce": 1139184701,
+			"seed": 2179,
+			"version": 247,
+			"versionNonce": 714405459,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1795748046260,
+			"updated": 1795751302493,
 			"link": null,
 			"locked": false,
-			"id": "Vj4ruCop",
+			"id": "Sif8dbOc",
 			"type": "text",
-			"x": 659.2156781800732,
-			"y": 3147.4950912957497,
-			"width": 44.015625,
+			"x": 2506.5473022500164,
+			"y": 2267.6764232432342,
+			"width": 60.0205078125,
 			"height": 22.5,
-			"text": "Maps",
-			"originalText": "Maps",
-			"rawText": "Maps",
+			"text": "Checks",
+			"originalText": "Checks",
+			"rawText": "Checks",
 			"fontSize": 18,
 			"fontFamily": 2,
 			"textAlign": "left",
@@ -7676,7 +5932,7 @@ Stacked boxes = number of running instances. Booking Service x 2 is the boundary
 			"containerId": null,
 			"autoResize": true,
 			"lineHeight": 1.25,
-			"index": "b2y",
+			"index": "b1t",
 			"created": null,
 			"hasTextLink": false,
 			"labelPosition": null,
@@ -7694,23 +5950,23 @@ Stacked boxes = number of running instances. Booking Service x 2 is the boundary
 			"groupIds": [],
 			"frameId": null,
 			"roundness": null,
-			"seed": 1245,
-			"version": 128,
-			"versionNonce": 1225258429,
+			"seed": 2181,
+			"version": 230,
+			"versionNonce": 660646429,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1795748100398,
+			"updated": 1795751507946,
 			"link": null,
 			"locked": false,
-			"id": "5EehfxTS",
+			"id": "75yGizLt",
 			"type": "text",
-			"x": 1122.02693093373,
-			"y": 3895.9632413649456,
-			"width": 114.0380859375,
+			"x": 214.6170404341658,
+			"y": 2737.8662108551935,
+			"width": 40.0078125,
 			"height": 22.5,
-			"text": "Reads / writes",
-			"originalText": "Reads / writes",
-			"rawText": "Reads / writes",
+			"text": "Calls",
+			"originalText": "Calls",
+			"rawText": "Calls",
 			"fontSize": 18,
 			"fontFamily": 2,
 			"textAlign": "left",
@@ -7718,7 +5974,7 @@ Stacked boxes = number of running instances. Booking Service x 2 is the boundary
 			"containerId": null,
 			"autoResize": true,
 			"lineHeight": 1.25,
-			"index": "b30",
+			"index": "b1v",
 			"created": null,
 			"hasTextLink": false,
 			"labelPosition": null,
@@ -7736,18 +5992,144 @@ Stacked boxes = number of running instances. Booking Service x 2 is the boundary
 			"groupIds": [],
 			"frameId": null,
 			"roundness": null,
-			"seed": 1247,
-			"version": 261,
-			"versionNonce": 1276122461,
+			"seed": 2183,
+			"version": 131,
+			"versionNonce": 621392637,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1795747883362,
+			"updated": 1795751180968,
 			"link": null,
 			"locked": false,
-			"id": "ga42hzTE",
+			"id": "FvzMa80c",
 			"type": "text",
-			"x": 1086.7334970368745,
-			"y": 1395.6359576988043,
+			"x": 1102.5475124901714,
+			"y": 1893.2650851240096,
+			"width": 73.66014099121094,
+			"height": 25.370261289873724,
+			"text": "Triggers",
+			"originalText": "Triggers",
+			"rawText": "Triggers",
+			"fontSize": 20.29620903189898,
+			"fontFamily": 2,
+			"textAlign": "left",
+			"verticalAlign": "top",
+			"containerId": null,
+			"autoResize": true,
+			"lineHeight": 1.25,
+			"index": "b1x",
+			"created": null,
+			"hasTextLink": false,
+			"labelPosition": null,
+			"baseFontSize": null
+		},
+		{
+			"angle": 0,
+			"strokeColor": "#1a1a1a",
+			"backgroundColor": "transparent",
+			"fillStyle": "solid",
+			"strokeWidth": 1,
+			"strokeStyle": "solid",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [],
+			"frameId": null,
+			"roundness": null,
+			"seed": 2185,
+			"version": 79,
+			"versionNonce": 322964179,
+			"isDeleted": false,
+			"boundElements": [],
+			"updated": 1795749933022,
+			"link": null,
+			"locked": false,
+			"id": "H29De2jF",
+			"type": "text",
+			"x": 1520.5091474701678,
+			"y": 1671.0071612721385,
+			"width": 59.0361328125,
+			"height": 22.5,
+			"text": "Applies",
+			"originalText": "Applies",
+			"rawText": "Applies",
+			"fontSize": 18,
+			"fontFamily": 2,
+			"textAlign": "left",
+			"verticalAlign": "top",
+			"containerId": null,
+			"autoResize": true,
+			"lineHeight": 1.25,
+			"index": "b1z",
+			"created": null,
+			"hasTextLink": false,
+			"labelPosition": null,
+			"baseFontSize": null
+		},
+		{
+			"angle": 0,
+			"strokeColor": "#1a1a1a",
+			"backgroundColor": "transparent",
+			"fillStyle": "solid",
+			"strokeWidth": 1,
+			"strokeStyle": "solid",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [],
+			"frameId": null,
+			"roundness": null,
+			"seed": 2187,
+			"version": 68,
+			"versionNonce": 1253271059,
+			"isDeleted": false,
+			"boundElements": [],
+			"updated": 1795749671796,
+			"link": null,
+			"locked": false,
+			"id": "YQRLSA1X",
+			"type": "text",
+			"x": 828.4135101650386,
+			"y": 3729.3887523118697,
+			"width": 147.0673828125,
+			"height": 22.5,
+			"text": "Creates / captures",
+			"originalText": "Creates / captures",
+			"rawText": "Creates / captures",
+			"fontSize": 18,
+			"fontFamily": 2,
+			"textAlign": "left",
+			"verticalAlign": "top",
+			"containerId": null,
+			"autoResize": true,
+			"lineHeight": 1.25,
+			"index": "b21",
+			"created": null,
+			"hasTextLink": false,
+			"labelPosition": null,
+			"baseFontSize": null
+		},
+		{
+			"angle": 0,
+			"strokeColor": "#1a1a1a",
+			"backgroundColor": "transparent",
+			"fillStyle": "solid",
+			"strokeWidth": 1,
+			"strokeStyle": "solid",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [],
+			"frameId": null,
+			"roundness": null,
+			"seed": 2189,
+			"version": 81,
+			"versionNonce": 1945123453,
+			"isDeleted": false,
+			"boundElements": [],
+			"updated": 1795750919161,
+			"link": null,
+			"locked": false,
+			"id": "A0e9eaX5",
+			"type": "text",
+			"x": 1199.9733373907088,
+			"y": 1418.9566977273157,
 			"width": 57.0146484375,
 			"height": 22.5,
 			"text": "Retries",
@@ -7760,7 +6142,7 @@ Stacked boxes = number of running instances. Booking Service x 2 is the boundary
 			"containerId": null,
 			"autoResize": true,
 			"lineHeight": 1.25,
-			"index": "b32",
+			"index": "b23",
 			"created": null,
 			"hasTextLink": false,
 			"labelPosition": null,
@@ -7778,23 +6160,23 @@ Stacked boxes = number of running instances. Booking Service x 2 is the boundary
 			"groupIds": [],
 			"frameId": null,
 			"roundness": null,
-			"seed": 1249,
-			"version": 65,
-			"versionNonce": 118021907,
+			"seed": 2191,
+			"version": 62,
+			"versionNonce": 2078195261,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1795748618980,
+			"updated": 1795751194054,
 			"link": null,
 			"locked": false,
-			"id": "8c5VFvs5",
+			"id": "LIj0sR5j",
 			"type": "text",
-			"x": 1803.8103663783154,
-			"y": 2305.6746757803403,
-			"width": 41.009765625,
+			"x": 1155.117311913495,
+			"y": 2554.2399078465864,
+			"width": 114.0380859375,
 			"height": 22.5,
-			"text": "Uses",
-			"originalText": "Uses",
-			"rawText": "Uses",
+			"text": "Reads / writes",
+			"originalText": "Reads / writes",
+			"rawText": "Reads / writes",
 			"fontSize": 18,
 			"fontFamily": 2,
 			"textAlign": "left",
@@ -7802,7 +6184,7 @@ Stacked boxes = number of running instances. Booking Service x 2 is the boundary
 			"containerId": null,
 			"autoResize": true,
 			"lineHeight": 1.25,
-			"index": "b34",
+			"index": "b25",
 			"created": null,
 			"hasTextLink": false,
 			"labelPosition": null,
@@ -7820,18 +6202,18 @@ Stacked boxes = number of running instances. Booking Service x 2 is the boundary
 			"groupIds": [],
 			"frameId": null,
 			"roundness": null,
-			"seed": 1251,
-			"version": 44,
-			"versionNonce": 675395261,
+			"seed": 2193,
+			"version": 45,
+			"versionNonce": 700052253,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1795747510063,
+			"updated": 1795749525315,
 			"link": null,
 			"locked": false,
-			"id": "BZ5eO5cU",
+			"id": "D6ULLYLr",
 			"type": "text",
-			"x": 2531.3329293397924,
-			"y": 369.34124154436006,
+			"x": 3065.392094158326,
+			"y": 373.11585121287965,
 			"width": 76.025390625,
 			"height": 22.5,
 			"text": "Registers",
@@ -7844,7 +6226,7 @@ Stacked boxes = number of running instances. Booking Service x 2 is the boundary
 			"containerId": null,
 			"autoResize": true,
 			"lineHeight": 1.25,
-			"index": "b36",
+			"index": "b27",
 			"created": null,
 			"hasTextLink": false,
 			"labelPosition": null,
@@ -7862,18 +6244,228 @@ Stacked boxes = number of running instances. Booking Service x 2 is the boundary
 			"groupIds": [],
 			"frameId": null,
 			"roundness": null,
-			"seed": 1253,
-			"version": 93,
-			"versionNonce": 212639827,
+			"seed": 2195,
+			"version": 242,
+			"versionNonce": 135348349,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1795748188396,
+			"updated": 1795751515707,
 			"link": null,
 			"locked": false,
-			"id": "SXAEUdP2",
+			"id": "Mcxfrv0W",
 			"type": "text",
-			"x": 1193.4152151571607,
-			"y": 2297.1032770238107,
+			"x": 930.2208365285372,
+			"y": 2268.341904893139,
+			"width": 60.0205078125,
+			"height": 22.5,
+			"text": "Checks",
+			"originalText": "Checks",
+			"rawText": "Checks",
+			"fontSize": 18,
+			"fontFamily": 2,
+			"textAlign": "left",
+			"verticalAlign": "top",
+			"containerId": null,
+			"autoResize": true,
+			"lineHeight": 1.25,
+			"index": "b29",
+			"created": null,
+			"hasTextLink": false,
+			"labelPosition": null,
+			"baseFontSize": null
+		},
+		{
+			"angle": 0,
+			"strokeColor": "#1a1a1a",
+			"backgroundColor": "transparent",
+			"fillStyle": "solid",
+			"strokeWidth": 1,
+			"strokeStyle": "solid",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [],
+			"frameId": null,
+			"roundness": null,
+			"seed": 2197,
+			"version": 79,
+			"versionNonce": 1254469011,
+			"isDeleted": false,
+			"boundElements": [],
+			"updated": 1795749794189,
+			"link": null,
+			"locked": false,
+			"id": "kML2gsdH",
+			"type": "text",
+			"x": 3044.6604969594337,
+			"y": 1641.2418846372702,
+			"width": 59.02734375,
+			"height": 22.5,
+			"text": "Passes",
+			"originalText": "Passes",
+			"rawText": "Passes",
+			"fontSize": 18,
+			"fontFamily": 2,
+			"textAlign": "left",
+			"verticalAlign": "top",
+			"containerId": null,
+			"autoResize": true,
+			"lineHeight": 1.25,
+			"index": "b2B",
+			"created": null,
+			"hasTextLink": false,
+			"labelPosition": null,
+			"baseFontSize": null
+		},
+		{
+			"angle": 0,
+			"strokeColor": "#1a1a1a",
+			"backgroundColor": "transparent",
+			"fillStyle": "solid",
+			"strokeWidth": 1,
+			"strokeStyle": "solid",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [],
+			"frameId": null,
+			"roundness": null,
+			"seed": 2199,
+			"version": 133,
+			"versionNonce": 1380117171,
+			"isDeleted": false,
+			"boundElements": [],
+			"updated": 1795751325125,
+			"link": null,
+			"locked": false,
+			"id": "SZxy97S0",
+			"type": "text",
+			"x": 2575.7282359288192,
+			"y": 3640.4860819270807,
+			"width": 52.03125,
+			"height": 22.5,
+			"text": "Reads",
+			"originalText": "Reads",
+			"rawText": "Reads",
+			"fontSize": 18,
+			"fontFamily": 2,
+			"textAlign": "left",
+			"verticalAlign": "top",
+			"containerId": null,
+			"autoResize": true,
+			"lineHeight": 1.25,
+			"index": "b2D",
+			"created": null,
+			"hasTextLink": false,
+			"labelPosition": null,
+			"baseFontSize": null
+		},
+		{
+			"angle": 0,
+			"strokeColor": "#1a1a1a",
+			"backgroundColor": "transparent",
+			"fillStyle": "solid",
+			"strokeWidth": 1,
+			"strokeStyle": "solid",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [],
+			"frameId": null,
+			"roundness": null,
+			"seed": 2201,
+			"version": 115,
+			"versionNonce": 521859229,
+			"isDeleted": false,
+			"boundElements": [],
+			"updated": 1795749500551,
+			"link": null,
+			"locked": false,
+			"id": "CvAn9cmO",
+			"type": "text",
+			"x": 312.2431766265539,
+			"y": 471.5347330716065,
+			"width": 57.0322265625,
+			"height": 22.5,
+			"text": "Routes",
+			"originalText": "Routes",
+			"rawText": "Routes",
+			"fontSize": 18,
+			"fontFamily": 2,
+			"textAlign": "left",
+			"verticalAlign": "top",
+			"containerId": null,
+			"autoResize": true,
+			"lineHeight": 1.25,
+			"index": "b2F",
+			"created": null,
+			"hasTextLink": false,
+			"labelPosition": null,
+			"baseFontSize": null
+		},
+		{
+			"angle": 0,
+			"strokeColor": "#1a1a1a",
+			"backgroundColor": "transparent",
+			"fillStyle": "solid",
+			"strokeWidth": 1,
+			"strokeStyle": "solid",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [],
+			"frameId": null,
+			"roundness": null,
+			"seed": 2203,
+			"version": 95,
+			"versionNonce": 306842451,
+			"isDeleted": false,
+			"boundElements": [],
+			"updated": 1795749660537,
+			"link": null,
+			"locked": false,
+			"id": "cGSdWwPc",
+			"type": "text",
+			"x": 1370.8959378828577,
+			"y": 3720.413418712039,
+			"width": 114.0380859375,
+			"height": 22.5,
+			"text": "Reads / writes",
+			"originalText": "Reads / writes",
+			"rawText": "Reads / writes",
+			"fontSize": 18,
+			"fontFamily": 2,
+			"textAlign": "left",
+			"verticalAlign": "top",
+			"containerId": null,
+			"autoResize": true,
+			"lineHeight": 1.25,
+			"index": "b2H",
+			"created": null,
+			"hasTextLink": false,
+			"labelPosition": null,
+			"baseFontSize": null
+		},
+		{
+			"angle": 0,
+			"strokeColor": "#1a1a1a",
+			"backgroundColor": "transparent",
+			"fillStyle": "solid",
+			"strokeWidth": 1,
+			"strokeStyle": "solid",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [],
+			"frameId": null,
+			"roundness": null,
+			"seed": 2205,
+			"version": 147,
+			"versionNonce": 1770471827,
+			"isDeleted": false,
+			"boundElements": [],
+			"updated": 1795751510538,
+			"link": null,
+			"locked": false,
+			"id": "r4ptSwO6",
+			"type": "text",
+			"x": 761.5225767126351,
+			"y": 2404.1335191332764,
 			"width": 41.009765625,
 			"height": 22.5,
 			"text": "Uses",
@@ -7886,7 +6478,7 @@ Stacked boxes = number of running instances. Booking Service x 2 is the boundary
 			"containerId": null,
 			"autoResize": true,
 			"lineHeight": 1.25,
-			"index": "b38",
+			"index": "b2J",
 			"created": null,
 			"hasTextLink": false,
 			"labelPosition": null,
@@ -7904,23 +6496,23 @@ Stacked boxes = number of running instances. Booking Service x 2 is the boundary
 			"groupIds": [],
 			"frameId": null,
 			"roundness": null,
-			"seed": 1255,
-			"version": 29,
-			"versionNonce": 546793395,
+			"seed": 2207,
+			"version": 50,
+			"versionNonce": 1375519965,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1795749302778,
+			"updated": 1795751212851,
 			"link": null,
 			"locked": false,
-			"id": "WXpkPlvM",
+			"id": "2M3reEbm",
 			"type": "text",
-			"x": 1822.2118968659915,
-			"y": 3889.407071793925,
-			"width": 114.0380859375,
+			"x": 1457.7481608835378,
+			"y": 2279.568449451212,
+			"width": 41.009765625,
 			"height": 22.5,
-			"text": "Reads / writes",
-			"originalText": "Reads / writes",
-			"rawText": "Reads / writes",
+			"text": "Uses",
+			"originalText": "Uses",
+			"rawText": "Uses",
 			"fontSize": 18,
 			"fontFamily": 2,
 			"textAlign": "left",
@@ -7928,7 +6520,7 @@ Stacked boxes = number of running instances. Booking Service x 2 is the boundary
 			"containerId": null,
 			"autoResize": true,
 			"lineHeight": 1.25,
-			"index": "b3A",
+			"index": "b2L",
 			"created": null,
 			"hasTextLink": false,
 			"labelPosition": null,
@@ -7946,23 +6538,23 @@ Stacked boxes = number of running instances. Booking Service x 2 is the boundary
 			"groupIds": [],
 			"frameId": null,
 			"roundness": null,
-			"seed": 1257,
-			"version": 63,
-			"versionNonce": 81125971,
+			"seed": 2209,
+			"version": 229,
+			"versionNonce": 414525075,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1795749314005,
+			"updated": 1795751281276,
 			"link": null,
 			"locked": false,
-			"id": "05p8Rffd",
+			"id": "7zWntDPM",
 			"type": "text",
-			"x": 2233.0585042622874,
-			"y": 3857.198952137467,
-			"width": 114.0380859375,
+			"x": 2659.4304613974923,
+			"y": 2500.393290492916,
+			"width": 41.009765625,
 			"height": 22.5,
-			"text": "Reads / writes",
-			"originalText": "Reads / writes",
-			"rawText": "Reads / writes",
+			"text": "Uses",
+			"originalText": "Uses",
+			"rawText": "Uses",
 			"fontSize": 18,
 			"fontFamily": 2,
 			"textAlign": "left",
@@ -7970,7 +6562,7 @@ Stacked boxes = number of running instances. Booking Service x 2 is the boundary
 			"containerId": null,
 			"autoResize": true,
 			"lineHeight": 1.25,
-			"index": "b3C",
+			"index": "b2N",
 			"created": null,
 			"hasTextLink": false,
 			"labelPosition": null,
@@ -7988,23 +6580,23 @@ Stacked boxes = number of running instances. Booking Service x 2 is the boundary
 			"groupIds": [],
 			"frameId": null,
 			"roundness": null,
-			"seed": 1259,
-			"version": 2,
-			"versionNonce": 94319901,
+			"seed": 2211,
+			"version": 86,
+			"versionNonce": 541481107,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1795693544942,
+			"updated": 1795751435315,
 			"link": null,
 			"locked": false,
-			"id": "qKh2yEsj",
+			"id": "jcmot413",
 			"type": "text",
-			"x": 2955.5,
-			"y": 2553.0765,
-			"width": 50.6689453125,
+			"x": 2982.8961760297802,
+			"y": 2448.8532096408107,
+			"width": 41.009765625,
 			"height": 22.5,
-			"text": "Writes",
-			"originalText": "Writes",
-			"rawText": "Writes",
+			"text": "Uses",
+			"originalText": "Uses",
+			"rawText": "Uses",
 			"fontSize": 18,
 			"fontFamily": 2,
 			"textAlign": "left",
@@ -8012,7 +6604,7 @@ Stacked boxes = number of running instances. Booking Service x 2 is the boundary
 			"containerId": null,
 			"autoResize": true,
 			"lineHeight": 1.25,
-			"index": "b3E",
+			"index": "b2P",
 			"created": null,
 			"hasTextLink": false,
 			"labelPosition": null,
@@ -8030,23 +6622,23 @@ Stacked boxes = number of running instances. Booking Service x 2 is the boundary
 			"groupIds": [],
 			"frameId": null,
 			"roundness": null,
-			"seed": 1261,
-			"version": 26,
-			"versionNonce": 1049211507,
+			"seed": 2213,
+			"version": 65,
+			"versionNonce": 1681560061,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1795748069800,
+			"updated": 1795751151246,
 			"link": null,
 			"locked": false,
-			"id": "19Huz290",
+			"id": "Ex05g13Q",
 			"type": "text",
-			"x": 743.0446731777319,
-			"y": 3901.0258382539514,
-			"width": 61.03125,
+			"x": 913.2765999960442,
+			"y": 3027.9814884585144,
+			"width": 44.015625,
 			"height": 22.5,
-			"text": "Caches",
-			"originalText": "Caches",
-			"rawText": "Caches",
+			"text": "Maps",
+			"originalText": "Maps",
+			"rawText": "Maps",
 			"fontSize": 18,
 			"fontFamily": 2,
 			"textAlign": "left",
@@ -8054,7 +6646,133 @@ Stacked boxes = number of running instances. Booking Service x 2 is the boundary
 			"containerId": null,
 			"autoResize": true,
 			"lineHeight": 1.25,
-			"index": "b3G",
+			"index": "b2R",
+			"created": null,
+			"hasTextLink": false,
+			"labelPosition": null,
+			"baseFontSize": null
+		},
+		{
+			"angle": 0,
+			"strokeColor": "#1a1a1a",
+			"backgroundColor": "transparent",
+			"fillStyle": "solid",
+			"strokeWidth": 1,
+			"strokeStyle": "solid",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [],
+			"frameId": null,
+			"roundness": null,
+			"seed": 2215,
+			"version": 81,
+			"versionNonce": 1702448563,
+			"isDeleted": false,
+			"boundElements": [],
+			"updated": 1795751366168,
+			"link": null,
+			"locked": false,
+			"id": "AGCnjjgp",
+			"type": "text",
+			"x": 1519.312115735382,
+			"y": 3206.1297022460617,
+			"width": 44.015625,
+			"height": 22.5,
+			"text": "Maps",
+			"originalText": "Maps",
+			"rawText": "Maps",
+			"fontSize": 18,
+			"fontFamily": 2,
+			"textAlign": "left",
+			"verticalAlign": "top",
+			"containerId": null,
+			"autoResize": true,
+			"lineHeight": 1.25,
+			"index": "b2T",
+			"created": null,
+			"hasTextLink": false,
+			"labelPosition": null,
+			"baseFontSize": null
+		},
+		{
+			"angle": 0,
+			"strokeColor": "#1a1a1a",
+			"backgroundColor": "transparent",
+			"fillStyle": "solid",
+			"strokeWidth": 1,
+			"strokeStyle": "solid",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [],
+			"frameId": null,
+			"roundness": null,
+			"seed": 2217,
+			"version": 62,
+			"versionNonce": 429271699,
+			"isDeleted": false,
+			"boundElements": [],
+			"updated": 1795751336542,
+			"link": null,
+			"locked": false,
+			"id": "hYeX1sTa",
+			"type": "text",
+			"x": 2418.804692640543,
+			"y": 3476.9109311818847,
+			"width": 44.015625,
+			"height": 22.5,
+			"text": "Maps",
+			"originalText": "Maps",
+			"rawText": "Maps",
+			"fontSize": 18,
+			"fontFamily": 2,
+			"textAlign": "left",
+			"verticalAlign": "top",
+			"containerId": null,
+			"autoResize": true,
+			"lineHeight": 1.25,
+			"index": "b2V",
+			"created": null,
+			"hasTextLink": false,
+			"labelPosition": null,
+			"baseFontSize": null
+		},
+		{
+			"angle": 0,
+			"strokeColor": "#1a1a1a",
+			"backgroundColor": "transparent",
+			"fillStyle": "solid",
+			"strokeWidth": 1,
+			"strokeStyle": "solid",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [],
+			"frameId": null,
+			"roundness": null,
+			"seed": 2219,
+			"version": 111,
+			"versionNonce": 83463219,
+			"isDeleted": false,
+			"boundElements": [],
+			"updated": 1795751349121,
+			"link": null,
+			"locked": false,
+			"id": "HbjNNCcT",
+			"type": "text",
+			"x": 2824.6288743464866,
+			"y": 3141.8605578835145,
+			"width": 44.015625,
+			"height": 22.5,
+			"text": "Maps",
+			"originalText": "Maps",
+			"rawText": "Maps",
+			"fontSize": 18,
+			"fontFamily": 2,
+			"textAlign": "left",
+			"verticalAlign": "top",
+			"containerId": null,
+			"autoResize": true,
+			"lineHeight": 1.25,
+			"index": "b2X",
 			"created": null,
 			"hasTextLink": false,
 			"labelPosition": null,
@@ -8075,21 +6793,21 @@ Stacked boxes = number of running instances. Booking Service x 2 is the boundary
 				"type": 3,
 				"value": 8
 			},
-			"seed": 1262,
+			"seed": 2220,
 			"version": 2,
-			"versionNonce": 1727043795,
+			"versionNonce": 1593906045,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1795693544942,
+			"updated": 1795685510941,
 			"link": null,
 			"locked": false,
 			"id": "legend",
 			"type": "rectangle",
-			"x": 3655,
-			"y": 4104,
+			"x": 4150,
+			"y": 3894,
 			"width": 620,
 			"height": 200,
-			"index": "b3H",
+			"index": "b2Y",
 			"created": null,
 			"hasTextLink": false
 		},
@@ -8105,18 +6823,18 @@ Stacked boxes = number of running instances. Booking Service x 2 is the boundary
 			"groupIds": [],
 			"frameId": null,
 			"roundness": null,
-			"seed": 1263,
+			"seed": 2221,
 			"version": 2,
-			"versionNonce": 815813085,
+			"versionNonce": 1542041299,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1795693544942,
+			"updated": 1795685510941,
 			"link": null,
 			"locked": false,
-			"id": "XzYiCp8a",
+			"id": "MYasuVca",
 			"type": "text",
-			"x": 3671,
-			"y": 4114,
+			"x": 4166,
+			"y": 3904,
 			"width": 66.73828125,
 			"height": 25,
 			"text": "Legend",
@@ -8129,7 +6847,7 @@ Stacked boxes = number of running instances. Booking Service x 2 is the boundary
 			"containerId": null,
 			"autoResize": true,
 			"lineHeight": 1.25,
-			"index": "b3I",
+			"index": "b2Z",
 			"created": null,
 			"hasTextLink": false,
 			"labelPosition": null,
@@ -8150,21 +6868,21 @@ Stacked boxes = number of running instances. Booking Service x 2 is the boundary
 				"type": 3,
 				"value": 4
 			},
-			"seed": 1264,
+			"seed": 2222,
 			"version": 2,
-			"versionNonce": 1705772659,
+			"versionNonce": 1944820701,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1795693544942,
+			"updated": 1795685510941,
 			"link": null,
 			"locked": false,
 			"id": "legend_sw_0",
 			"type": "rectangle",
-			"x": 3671,
-			"y": 4154,
+			"x": 4166,
+			"y": 3944,
 			"width": 26,
 			"height": 18,
-			"index": "b3J",
+			"index": "b2a",
 			"created": null,
 			"hasTextLink": false
 		},
@@ -8180,18 +6898,18 @@ Stacked boxes = number of running instances. Booking Service x 2 is the boundary
 			"groupIds": [],
 			"frameId": null,
 			"roundness": null,
-			"seed": 1265,
+			"seed": 2223,
 			"version": 2,
-			"versionNonce": 533990973,
+			"versionNonce": 1192385651,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1795693544942,
+			"updated": 1795685510941,
 			"link": null,
 			"locked": false,
-			"id": "SXSMMPvV",
+			"id": "91wCCIOn",
 			"type": "text",
-			"x": 3705,
-			"y": 4154,
+			"x": 4200,
+			"y": 3944,
 			"width": 77.548828125,
 			"height": 18.75,
 			"text": "Component",
@@ -8204,7 +6922,7 @@ Stacked boxes = number of running instances. Booking Service x 2 is the boundary
 			"containerId": null,
 			"autoResize": true,
 			"lineHeight": 1.25,
-			"index": "b3K",
+			"index": "b2b",
 			"created": null,
 			"hasTextLink": false,
 			"labelPosition": null,
@@ -8225,21 +6943,21 @@ Stacked boxes = number of running instances. Booking Service x 2 is the boundary
 				"type": 3,
 				"value": 4
 			},
-			"seed": 1266,
+			"seed": 2224,
 			"version": 2,
-			"versionNonce": 32030739,
+			"versionNonce": 791025725,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1795693544942,
+			"updated": 1795685510941,
 			"link": null,
 			"locked": false,
 			"id": "legend_sw_1",
 			"type": "rectangle",
-			"x": 3871,
-			"y": 4154,
+			"x": 4366,
+			"y": 3944,
 			"width": 26,
 			"height": 18,
-			"index": "b3L",
+			"index": "b2c",
 			"created": null,
 			"hasTextLink": false
 		},
@@ -8255,18 +6973,18 @@ Stacked boxes = number of running instances. Booking Service x 2 is the boundary
 			"groupIds": [],
 			"frameId": null,
 			"roundness": null,
-			"seed": 1267,
+			"seed": 2225,
 			"version": 2,
-			"versionNonce": 2115059357,
+			"versionNonce": 1343510035,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1795693544942,
+			"updated": 1795685510941,
 			"link": null,
 			"locked": false,
-			"id": "tSUrQXZa",
+			"id": "1WzToxoC",
 			"type": "text",
-			"x": 3905,
-			"y": 4154,
+			"x": 4400,
+			"y": 3944,
 			"width": 65.0390625,
 			"height": 18.75,
 			"text": "Container",
@@ -8279,7 +6997,7 @@ Stacked boxes = number of running instances. Booking Service x 2 is the boundary
 			"containerId": null,
 			"autoResize": true,
 			"lineHeight": 1.25,
-			"index": "b3M",
+			"index": "b2d",
 			"created": null,
 			"hasTextLink": false,
 			"labelPosition": null,
@@ -8300,21 +7018,21 @@ Stacked boxes = number of running instances. Booking Service x 2 is the boundary
 				"type": 3,
 				"value": 4
 			},
-			"seed": 1268,
+			"seed": 2226,
 			"version": 2,
-			"versionNonce": 362628531,
+			"versionNonce": 714213533,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1795693544942,
+			"updated": 1795685510941,
 			"link": null,
 			"locked": false,
 			"id": "legend_sw_2",
 			"type": "rectangle",
-			"x": 4071,
-			"y": 4154,
+			"x": 4566,
+			"y": 3944,
 			"width": 26,
 			"height": 18,
-			"index": "b3N",
+			"index": "b2e",
 			"created": null,
 			"hasTextLink": false
 		},
@@ -8330,18 +7048,18 @@ Stacked boxes = number of running instances. Booking Service x 2 is the boundary
 			"groupIds": [],
 			"frameId": null,
 			"roundness": null,
-			"seed": 1269,
+			"seed": 2227,
 			"version": 2,
-			"versionNonce": 302605053,
+			"versionNonce": 98966451,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1795693544942,
+			"updated": 1795685510941,
 			"link": null,
 			"locked": false,
-			"id": "cADGYf2z",
+			"id": "C2iAeIKf",
 			"type": "text",
-			"x": 4105,
-			"y": 4154,
+			"x": 4600,
+			"y": 3944,
 			"width": 106.69921875,
 			"height": 18.75,
 			"text": "External system",
@@ -8354,7 +7072,7 @@ Stacked boxes = number of running instances. Booking Service x 2 is the boundary
 			"containerId": null,
 			"autoResize": true,
 			"lineHeight": 1.25,
-			"index": "b3O",
+			"index": "b2f",
 			"created": null,
 			"hasTextLink": false,
 			"labelPosition": null,
@@ -8372,18 +7090,18 @@ Stacked boxes = number of running instances. Booking Service x 2 is the boundary
 			"groupIds": [],
 			"frameId": null,
 			"roundness": null,
-			"seed": 1270,
+			"seed": 2228,
 			"version": 2,
-			"versionNonce": 2012223315,
+			"versionNonce": 1205923069,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1795693544942,
+			"updated": 1795685510941,
 			"link": null,
 			"locked": false,
 			"id": "legend_sync",
 			"type": "arrow",
-			"x": 3671,
-			"y": 4204,
+			"x": 4166,
+			"y": 3994,
 			"width": 60,
 			"height": 0,
 			"points": [
@@ -8405,7 +7123,7 @@ Stacked boxes = number of running instances. Booking Service x 2 is the boundary
 			"customData": {
 				"legend": true
 			},
-			"index": "b3P",
+			"index": "b2g",
 			"created": null,
 			"hasTextLink": false
 		},
@@ -8421,18 +7139,18 @@ Stacked boxes = number of running instances. Booking Service x 2 is the boundary
 			"groupIds": [],
 			"frameId": null,
 			"roundness": null,
-			"seed": 1271,
+			"seed": 2229,
 			"version": 2,
-			"versionNonce": 1346239325,
+			"versionNonce": 1420701011,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1795693544942,
+			"updated": 1795685510941,
 			"link": null,
 			"locked": false,
-			"id": "kaJEWLrR",
+			"id": "VW7rOUXH",
 			"type": "text",
-			"x": 3745,
-			"y": 4195,
+			"x": 4240,
+			"y": 3985,
 			"width": 82.55126953125,
 			"height": 18.75,
 			"text": "Relationship",
@@ -8445,7 +7163,7 @@ Stacked boxes = number of running instances. Booking Service x 2 is the boundary
 			"containerId": null,
 			"autoResize": true,
 			"lineHeight": 1.25,
-			"index": "b3Q",
+			"index": "b2h",
 			"created": null,
 			"hasTextLink": false,
 			"labelPosition": null,
@@ -8463,23 +7181,23 @@ Stacked boxes = number of running instances. Booking Service x 2 is the boundary
 			"groupIds": [],
 			"frameId": null,
 			"roundness": null,
-			"seed": 1274,
+			"seed": 2232,
 			"version": 2,
-			"versionNonce": 1392156307,
+			"versionNonce": 972919229,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1795693544942,
+			"updated": 1795685510941,
 			"link": null,
 			"locked": false,
-			"id": "oEYZJbh4",
+			"id": "aPgHTlls",
 			"type": "text",
-			"x": 3671,
-			"y": 4256,
+			"x": 4166,
+			"y": 4046,
 			"width": 546.25390625,
 			"height": 32.5,
-			"text": "Dashed frames mark the container boundary and four layers. Arrow points from caller to callee.\nStacked boxes = number of running instances. Booking Service x 2 is the boundary (D08).",
-			"originalText": "Dashed frames mark the container boundary and four layers. Arrow points from caller to callee.\nStacked boxes = number of running instances. Booking Service x 2 is the boundary (D08).",
-			"rawText": "Dashed frames mark the container boundary and four layers. Arrow points from caller to callee.\nStacked boxes = number of running instances. Booking Service x 2 is the boundary (D08).",
+			"text": "Dashed frames mark the container boundary and four layers. Arrow points from caller to callee.\nStacked boxes = number of running instances. See the specification for topic families (PQ-42).",
+			"originalText": "Dashed frames mark the container boundary and four layers. Arrow points from caller to callee.\nStacked boxes = number of running instances. See the specification for topic families (PQ-42).",
+			"rawText": "Dashed frames mark the container boundary and four layers. Arrow points from caller to callee.\nStacked boxes = number of running instances. See the specification for topic families (PQ-42).",
 			"fontSize": 13,
 			"fontFamily": 2,
 			"textAlign": "left",
@@ -8487,14 +7205,14 @@ Stacked boxes = number of running instances. Booking Service x 2 is the boundary
 			"containerId": null,
 			"autoResize": true,
 			"lineHeight": 1.25,
-			"index": "b3T",
+			"index": "b2k",
 			"created": null,
 			"hasTextLink": false,
 			"labelPosition": null,
 			"baseFontSize": null
 		},
 		{
-			"id": "BpVyytN7",
+			"id": "zWjVAyjl",
 			"type": "arrow",
 			"x": 385.033,
 			"y": 316,
@@ -8510,17 +7228,17 @@ Stacked boxes = number of running instances. Booking Service x 2 is the boundary
 			"opacity": 100,
 			"groupIds": [],
 			"frameId": null,
-			"index": "b3X",
+			"index": "b2l",
 			"roundness": {
 				"type": 2
 			},
-			"seed": 1831093757,
-			"version": 123,
-			"versionNonce": 1569925053,
+			"seed": 695128147,
+			"version": 115,
+			"versionNonce": 380497299,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1795747314742,
-			"created": 1795747313305,
+			"updated": 1795749498883,
+			"created": 1795749497380,
 			"link": null,
 			"locked": false,
 			"points": [
@@ -8555,208 +7273,11 @@ Stacked boxes = number of running instances. Booking Service x 2 is the boundary
 			"hasTextLink": false
 		},
 		{
-			"id": "rJt8fROc",
+			"id": "3rtjeaAB",
 			"type": "arrow",
-			"x": 385.033,
-			"y": 776,
-			"width": 0,
-			"height": 359,
-			"angle": 0,
-			"strokeColor": "#1e1e1e",
-			"backgroundColor": "transparent",
-			"fillStyle": "solid",
-			"strokeWidth": 2,
-			"strokeStyle": "solid",
-			"roughness": 1,
-			"opacity": 100,
-			"groupIds": [],
-			"frameId": null,
-			"index": "b3Y",
-			"roundness": {
-				"type": 2
-			},
-			"seed": 1277687315,
-			"version": 144,
-			"versionNonce": 226690675,
-			"isDeleted": false,
-			"boundElements": [],
-			"updated": 1795747338487,
-			"created": 1795747335613,
-			"link": null,
-			"locked": false,
-			"points": [
-				[
-					0,
-					0
-				],
-				[
-					0,
-					359
-				]
-			],
-			"startBinding": {
-				"elementId": "security_filter",
-				"mode": "orbit",
-				"fixedPoint": [
-					0.5001,
-					1
-				]
-			},
-			"endBinding": {
-				"elementId": "booking_rest_controller",
-				"mode": "orbit",
-				"fixedPoint": [
-					0.5001,
-					0
-				]
-			},
-			"startArrowhead": null,
-			"endArrowhead": "arrow",
-			"elbowed": false,
-			"hasTextLink": false
-		},
-		{
-			"id": "qdENlYyO",
-			"type": "arrow",
-			"x": 556,
-			"y": 710.012,
-			"width": 259.033,
-			"height": 424.98800000000006,
-			"angle": 0,
-			"strokeColor": "#1e1e1e",
-			"backgroundColor": "transparent",
-			"fillStyle": "solid",
-			"strokeWidth": 2,
-			"strokeStyle": "solid",
-			"roughness": 1,
-			"opacity": 100,
-			"groupIds": [],
-			"frameId": null,
-			"index": "b3d",
-			"roundness": null,
-			"seed": 382406589,
-			"version": 150,
-			"versionNonce": 20083709,
-			"isDeleted": false,
-			"boundElements": [],
-			"updated": 1795747414253,
-			"created": 1795747410688,
-			"link": null,
-			"locked": false,
-			"points": [
-				[
-					0,
-					0
-				],
-				[
-					259.033,
-					0
-				],
-				[
-					259.033,
-					424.98800000000006
-				]
-			],
-			"startBinding": {
-				"elementId": "security_filter",
-				"mode": "orbit",
-				"fixedPoint": [
-					1.018181818181818,
-					0.5001
-				]
-			},
-			"endBinding": {
-				"elementId": "partner_booking_controller",
-				"mode": "orbit",
-				"fixedPoint": [
-					0.5001,
-					-0.05
-				]
-			},
-			"startArrowhead": null,
-			"endArrowhead": "arrow",
-			"elbowed": true,
-			"fixedSegments": null,
-			"startIsSpecial": null,
-			"endIsSpecial": null,
-			"hasTextLink": false
-		},
-		{
-			"id": "9KDx1DJW",
-			"type": "arrow",
-			"x": 4331.036,
-			"y": 184,
-			"width": 3946.003,
-			"height": 40,
-			"angle": 0,
-			"strokeColor": "#1e1e1e",
-			"backgroundColor": "transparent",
-			"fillStyle": "solid",
-			"strokeWidth": 2,
-			"strokeStyle": "solid",
-			"roughness": 1,
-			"opacity": 100,
-			"groupIds": [],
-			"frameId": null,
-			"index": "b3e",
-			"roundness": null,
-			"seed": 505843507,
-			"version": 134,
-			"versionNonce": 1969102067,
-			"isDeleted": false,
-			"boundElements": [],
-			"updated": 1795747496020,
-			"created": 1795747493345,
-			"link": null,
-			"locked": false,
-			"points": [
-				[
-					0,
-					0
-				],
-				[
-					0,
-					-40
-				],
-				[
-					-3946.003,
-					-40
-				],
-				[
-					-3946.003,
-					0
-				]
-			],
-			"startBinding": {
-				"elementId": "customer_portal",
-				"mode": "orbit",
-				"fixedPoint": [
-					0.5001,
-					-0.05
-				]
-			},
-			"endBinding": {
-				"elementId": "api_gateway",
-				"mode": "orbit",
-				"fixedPoint": [
-					0.5001,
-					-0.05
-				]
-			},
-			"startArrowhead": null,
-			"endArrowhead": "arrow",
-			"elbowed": true,
-			"fixedSegments": null,
-			"startIsSpecial": null,
-			"endIsSpecial": null,
-			"hasTextLink": false
-		},
-		{
-			"id": "ARp5eU0x",
-			"type": "arrow",
-			"x": 2510.654292028385,
+			"x": 3045.945177939256,
 			"y": 428,
-			"width": 0.6212920283851417,
+			"width": 0.8615013870748953,
 			"height": 102,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
@@ -8768,15 +7289,17 @@ Stacked boxes = number of running instances. Booking Service x 2 is the boundary
 			"opacity": 100,
 			"groupIds": [],
 			"frameId": null,
-			"index": "b3f",
-			"roundness": null,
-			"seed": 1880007955,
-			"version": 55,
-			"versionNonce": 645617267,
+			"index": "b2n",
+			"roundness": {
+				"type": 2
+			},
+			"seed": 612196499,
+			"version": 257,
+			"versionNonce": 1148371741,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1795747507382,
-			"created": 1795747504438,
+			"updated": 1795749737799,
+			"created": 1795749518971,
 			"link": null,
 			"locked": false,
 			"points": [
@@ -8785,16 +7308,16 @@ Stacked boxes = number of running instances. Booking Service x 2 is the boundary
 					0
 				],
 				[
-					-0.6212920283851417,
+					-0.8615013870748953,
 					-102
 				]
 			],
 			"startBinding": {
-				"elementId": "booking_service",
+				"elementId": "pms_integration_service",
 				"mode": "orbit",
 				"fixedPoint": [
-					0.7811052033042455,
-					-0.0017725258493353029
+					0.7918709150711253,
+					0.20812908492887497
 				]
 			},
 			"endBinding": {
@@ -8802,7 +7325,131 @@ Stacked boxes = number of running instances. Booking Service x 2 is the boundary
 				"mode": "orbit",
 				"fixedPoint": [
 					0.5001,
-					1.05
+					1
+				]
+			},
+			"startArrowhead": null,
+			"endArrowhead": "arrow",
+			"elbowed": false,
+			"hasTextLink": false
+		},
+		{
+			"id": "Nc4sv3ay",
+			"type": "arrow",
+			"x": 4925.950667199663,
+			"y": 1493.907995612149,
+			"width": 589.9506671996633,
+			"height": 2.714497024972161,
+			"angle": 0,
+			"strokeColor": "#1e1e1e",
+			"backgroundColor": "transparent",
+			"fillStyle": "solid",
+			"strokeWidth": 2,
+			"strokeStyle": "solid",
+			"roughness": 1,
+			"opacity": 100,
+			"groupIds": [],
+			"frameId": null,
+			"index": "b2o",
+			"roundness": {
+				"type": 2
+			},
+			"seed": 369640691,
+			"version": 129,
+			"versionNonce": 802749555,
+			"isDeleted": false,
+			"boundElements": [],
+			"updated": 1795749542945,
+			"created": 1795749538363,
+			"link": null,
+			"locked": false,
+			"points": [
+				[
+					0,
+					0
+				],
+				[
+					-589.9506671996633,
+					2.714497024972161
+				]
+			],
+			"startBinding": {
+				"elementId": "shared_pms",
+				"mode": "orbit",
+				"fixedPoint": [
+					0,
+					0.5001
+				]
+			},
+			"endBinding": {
+				"elementId": "kafka_broker",
+				"mode": "orbit",
+				"fixedPoint": [
+					1,
+					0.5001
+				]
+			},
+			"startArrowhead": null,
+			"endArrowhead": "arrow",
+			"elbowed": false,
+			"hasTextLink": false
+		},
+		{
+			"id": "cX94WXMf",
+			"type": "arrow",
+			"x": 3206,
+			"y": 2003.7822666014479,
+			"width": 906.8983311837965,
+			"height": 128.20676660144795,
+			"angle": 0,
+			"strokeColor": "#1e1e1e",
+			"backgroundColor": "transparent",
+			"fillStyle": "solid",
+			"strokeWidth": 2,
+			"strokeStyle": "solid",
+			"roughness": 1,
+			"opacity": 100,
+			"groupIds": [],
+			"frameId": null,
+			"index": "b2r",
+			"roundness": null,
+			"seed": 1328143571,
+			"version": 472,
+			"versionNonce": 283182963,
+			"isDeleted": false,
+			"boundElements": [],
+			"updated": 1795750977073,
+			"created": 1795749597705,
+			"link": null,
+			"locked": false,
+			"points": [
+				[
+					0,
+					0
+				],
+				[
+					906.8983311837965,
+					0
+				],
+				[
+					906.8983311837965,
+					-128.20676660144795
+				]
+			],
+			"startBinding": {
+				"elementId": "partner_booking_relay_service",
+				"mode": "orbit",
+				"fixedPoint": [
+					1.018181818181818,
+					0.8315188883453989
+				]
+			},
+			"endBinding": {
+				"elementId": "kafka_broker",
+				"mode": "orbit",
+				"fixedPoint": [
+					0.2763277706126564,
+					1.0080428954423593
 				]
 			},
 			"startArrowhead": null,
@@ -8814,12 +7461,12 @@ Stacked boxes = number of running instances. Booking Service x 2 is the boundary
 			"hasTextLink": false
 		},
 		{
-			"id": "3e3KTTc3",
+			"id": "H2qHAkf5",
 			"type": "arrow",
-			"x": 4331.036,
-			"y": 316,
-			"width": 294.03600000000006,
-			"height": 1093.1848,
+			"x": 385.033,
+			"y": 776,
+			"width": 0,
+			"height": 401,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
 			"backgroundColor": "transparent",
@@ -8830,15 +7477,15 @@ Stacked boxes = number of running instances. Booking Service x 2 is the boundary
 			"opacity": 100,
 			"groupIds": [],
 			"frameId": null,
-			"index": "b3g",
+			"index": "b2s",
 			"roundness": null,
-			"seed": 1807402237,
-			"version": 171,
-			"versionNonce": 1279129885,
+			"seed": 2070779837,
+			"version": 83,
+			"versionNonce": 252097245,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1795747525121,
-			"created": 1795747523009,
+			"updated": 1795749618116,
+			"created": 1795749616826,
 			"link": null,
 			"locked": false,
 			"points": [
@@ -8848,15 +7495,11 @@ Stacked boxes = number of running instances. Booking Service x 2 is the boundary
 				],
 				[
 					0,
-					1093.1848
-				],
-				[
-					-294.03600000000006,
-					1093.1848
+					401
 				]
 			],
 			"startBinding": {
-				"elementId": "customer_portal",
+				"elementId": "security_filter",
 				"mode": "orbit",
 				"fixedPoint": [
 					0.5001,
@@ -8864,11 +7507,11 @@ Stacked boxes = number of running instances. Booking Service x 2 is the boundary
 				]
 			},
 			"endBinding": {
-				"elementId": "kafka_broker",
+				"elementId": "pms_subscription_controller",
 				"mode": "orbit",
 				"fixedPoint": [
-					1.02,
-					0.5001
+					0.5001,
+					-0.05
 				]
 			},
 			"startArrowhead": null,
@@ -8880,12 +7523,12 @@ Stacked boxes = number of running instances. Booking Service x 2 is the boundary
 			"hasTextLink": false
 		},
 		{
-			"id": "OV29AGc0",
+			"id": "AencC2ng",
 			"type": "arrow",
-			"x": 3725,
-			"y": 1409.1848,
-			"width": 717.351100241694,
-			"height": 142.1848,
+			"x": 3206,
+			"y": 3503.696820719876,
+			"width": 974.0300000000007,
+			"height": 1628.1213207198762,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
 			"backgroundColor": "transparent",
@@ -8896,15 +7539,15 @@ Stacked boxes = number of running instances. Booking Service x 2 is the boundary
 			"opacity": 100,
 			"groupIds": [],
 			"frameId": null,
-			"index": "b3i",
+			"index": "b2t",
 			"roundness": null,
-			"seed": 114017725,
-			"version": 201,
-			"versionNonce": 600842163,
+			"seed": 1311151485,
+			"version": 154,
+			"versionNonce": 1845617469,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1795747680346,
-			"created": 1795747568588,
+			"updated": 1795749632132,
+			"created": 1795749630338,
 			"link": null,
 			"locked": false,
 			"points": [
@@ -8913,12 +7556,198 @@ Stacked boxes = number of running instances. Booking Service x 2 is the boundary
 					0
 				],
 				[
-					-717.351100241694,
+					974.0300000000007,
 					0
 				],
 				[
-					-717.351100241694,
-					-142.1848
+					974.0300000000007,
+					-1628.1213207198762
+				]
+			],
+			"startBinding": {
+				"elementId": "outbox_relay",
+				"mode": "orbit",
+				"fixedPoint": [
+					1.018181818181818,
+					0.4474735059989674
+				]
+			},
+			"endBinding": {
+				"elementId": "kafka_broker",
+				"mode": "orbit",
+				"fixedPoint": [
+					0.5001,
+					1.0080428954423593
+				]
+			},
+			"startArrowhead": null,
+			"endArrowhead": "arrow",
+			"elbowed": true,
+			"fixedSegments": null,
+			"startIsSpecial": null,
+			"endIsSpecial": null,
+			"hasTextLink": false
+		},
+		{
+			"id": "LFQyh031",
+			"type": "arrow",
+			"x": 1505.042,
+			"y": 3576,
+			"width": 0,
+			"height": 334,
+			"angle": 0,
+			"strokeColor": "#1e1e1e",
+			"backgroundColor": "transparent",
+			"fillStyle": "solid",
+			"strokeWidth": 2,
+			"strokeStyle": "solid",
+			"roughness": 1,
+			"opacity": 100,
+			"groupIds": [],
+			"frameId": null,
+			"index": "b2w",
+			"roundness": null,
+			"seed": 2126989139,
+			"version": 65,
+			"versionNonce": 703188211,
+			"isDeleted": false,
+			"boundElements": [],
+			"updated": 1795749656839,
+			"created": 1795749655058,
+			"link": null,
+			"locked": false,
+			"points": [
+				[
+					0,
+					0
+				],
+				[
+					0,
+					334
+				]
+			],
+			"startBinding": {
+				"elementId": "pms_repository",
+				"mode": "orbit",
+				"fixedPoint": [
+					0.5001,
+					1.05
+				]
+			},
+			"endBinding": {
+				"elementId": "pms_integration__top",
+				"mode": "orbit",
+				"fixedPoint": [
+					0.5001,
+					-0.21428571428571427
+				]
+			},
+			"startArrowhead": null,
+			"endArrowhead": "arrow",
+			"elbowed": true,
+			"fixedSegments": null,
+			"startIsSpecial": null,
+			"endIsSpecial": null,
+			"hasTextLink": false
+		},
+		{
+			"id": "6hZqveCs",
+			"type": "arrow",
+			"x": 808.75750595,
+			"y": 3576,
+			"width": 0,
+			"height": 348,
+			"angle": 0,
+			"strokeColor": "#1e1e1e",
+			"backgroundColor": "transparent",
+			"fillStyle": "solid",
+			"strokeWidth": 2,
+			"strokeStyle": "solid",
+			"roughness": 1,
+			"opacity": 100,
+			"groupIds": [],
+			"frameId": null,
+			"index": "b2x",
+			"roundness": null,
+			"seed": 2058190515,
+			"version": 67,
+			"versionNonce": 285564819,
+			"isDeleted": false,
+			"boundElements": [],
+			"updated": 1795749670164,
+			"created": 1795749667516,
+			"link": null,
+			"locked": false,
+			"points": [
+				[
+					0,
+					0
+				],
+				[
+					0,
+					348
+				]
+			],
+			"startBinding": {
+				"elementId": "paypal_client",
+				"mode": "orbit",
+				"fixedPoint": [
+					0.5001,
+					1.05
+				]
+			},
+			"endBinding": {
+				"elementId": "payment_gateway",
+				"mode": "orbit",
+				"fixedPoint": [
+					0.5001,
+					-0.05
+				]
+			},
+			"startArrowhead": null,
+			"endArrowhead": "arrow",
+			"elbowed": true,
+			"fixedSegments": null,
+			"startIsSpecial": null,
+			"endIsSpecial": null,
+			"hasTextLink": false
+		},
+		{
+			"id": "7nj1Qzdp",
+			"type": "arrow",
+			"x": 4024,
+			"y": 1243.3948451915087,
+			"width": 428,
+			"height": 0.38284519150874985,
+			"angle": 0,
+			"strokeColor": "#1e1e1e",
+			"backgroundColor": "transparent",
+			"fillStyle": "solid",
+			"strokeWidth": 2,
+			"strokeStyle": "solid",
+			"roughness": 1,
+			"opacity": 100,
+			"groupIds": [],
+			"frameId": null,
+			"index": "b2y",
+			"roundness": null,
+			"seed": 1175616467,
+			"version": 95,
+			"versionNonce": 274662109,
+			"isDeleted": false,
+			"boundElements": [],
+			"updated": 1795749703852,
+			"created": 1795749699388,
+			"link": null,
+			"locked": false,
+			"points": [
+				[
+					0,
+					0
+				],
+				[
+					-428,
+					-0.38284519150874985
 				]
 			],
 			"startBinding": {
@@ -8926,375 +7755,17 @@ Stacked boxes = number of running instances. Booking Service x 2 is the boundary
 				"mode": "orbit",
 				"fixedPoint": [
 					-0.02,
-					0.5001
+					0.16061574422454258
 				]
 			},
 			"endBinding": {
-				"elementId": "replica_event_listener",
-				"mode": "orbit",
-				"fixedPoint": [
-					0.735299696237291,
-					1.05
-				]
-			},
-			"startArrowhead": null,
-			"endArrowhead": "arrow",
-			"elbowed": true,
-			"fixedSegments": null,
-			"startIsSpecial": null,
-			"endIsSpecial": null,
-			"hasTextLink": false
-		},
-		{
-			"id": "gEWIR8GQ",
-			"type": "arrow",
-			"x": 2930.033,
-			"y": 1267,
-			"width": 0,
-			"height": 505,
-			"angle": 0,
-			"strokeColor": "#1e1e1e",
-			"backgroundColor": "transparent",
-			"fillStyle": "solid",
-			"strokeWidth": 2,
-			"strokeStyle": "solid",
-			"roughness": 1,
-			"opacity": 100,
-			"groupIds": [],
-			"frameId": null,
-			"index": "b3j",
-			"roundness": null,
-			"seed": 695629309,
-			"version": 106,
-			"versionNonce": 465760701,
-			"isDeleted": false,
-			"boundElements": [],
-			"updated": 1795747581991,
-			"created": 1795747579227,
-			"link": null,
-			"locked": false,
-			"points": [
-				[
-					0,
-					0
-				],
-				[
-					0,
-					505
-				]
-			],
-			"startBinding": {
-				"elementId": "replica_event_listener",
-				"mode": "orbit",
-				"fixedPoint": [
-					0.5001,
-					1.05
-				]
-			},
-			"endBinding": {
-				"elementId": "replica_projection_service",
-				"mode": "orbit",
-				"fixedPoint": [
-					0.5001,
-					-0.05
-				]
-			},
-			"startArrowhead": null,
-			"endArrowhead": "arrow",
-			"elbowed": true,
-			"fixedSegments": null,
-			"startIsSpecial": null,
-			"endIsSpecial": null,
-			"hasTextLink": false
-		},
-		{
-			"id": "nO68iT4A",
-			"type": "arrow",
-			"x": 3965.735161125,
-			"y": 1072.1186,
-			"width": 1564.651298978653,
-			"height": 299.171154631725,
-			"angle": 0,
-			"strokeColor": "#1e1e1e",
-			"backgroundColor": "transparent",
-			"fillStyle": "solid",
-			"strokeWidth": 2,
-			"strokeStyle": "solid",
-			"roughness": 1,
-			"opacity": 100,
-			"groupIds": [],
-			"frameId": null,
-			"index": "b3k",
-			"roundness": null,
-			"seed": 1674741757,
-			"version": 368,
-			"versionNonce": 845035699,
-			"isDeleted": false,
-			"boundElements": [],
-			"updated": 1795747764232,
-			"created": 1795747628001,
-			"link": null,
-			"locked": false,
-			"points": [
-				[
-					0,
-					0
-				],
-				[
-					0,
-					-236.28975463172503
-				],
-				[
-					-1564.651298978653,
-					-236.28975463172503
-				],
-				[
-					-1564.651298978653,
-					62.881399999999985
-				]
-			],
-			"startBinding": {
-				"elementId": "kafka_broker",
-				"mode": "orbit",
-				"fixedPoint": [
-					0.7824505370833337,
-					-0.00906344410876133
-				]
-			},
-			"endBinding": {
-				"elementId": "booking_request_listener",
-				"mode": "orbit",
-				"fixedPoint": [
-					0.20025412771620363,
-					-0.05
-				]
-			},
-			"startArrowhead": null,
-			"endArrowhead": "arrow",
-			"elbowed": true,
-			"fixedSegments": [
-				{
-					"index": 2,
-					"start": [
-						0,
-						-236.28975463172503
-					],
-					"end": [
-						-1564.651298978653,
-						-236.28975463172503
-					]
-				}
-			],
-			"startIsSpecial": false,
-			"endIsSpecial": false,
-			"hasTextLink": false
-		},
-		{
-			"id": "IubZZhg2",
-			"type": "arrow",
-			"x": 2603.988588278818,
-			"y": 1135,
-			"width": 1221.148297909464,
-			"height": 155.9859830277892,
-			"angle": 0,
-			"strokeColor": "#1e1e1e",
-			"backgroundColor": "transparent",
-			"fillStyle": "solid",
-			"strokeWidth": 2,
-			"strokeStyle": "solid",
-			"roughness": 1,
-			"opacity": 100,
-			"groupIds": [],
-			"frameId": null,
-			"index": "b3l",
-			"roundness": null,
-			"seed": 1164969267,
-			"version": 326,
-			"versionNonce": 1444588115,
-			"isDeleted": false,
-			"boundElements": [],
-			"updated": 1795747764232,
-			"created": 1795747664497,
-			"link": null,
-			"locked": false,
-			"points": [
-				[
-					0,
-					0
-				],
-				[
-					0,
-					-155.9859830277892
-				],
-				[
-					1221.148297909464,
-					-155.9859830277892
-				],
-				[
-					1221.148297909464,
-					-62.881399999999985
-				]
-			],
-			"startBinding": {
-				"elementId": "booking_request_listener",
-				"mode": "orbit",
-				"fixedPoint": [
-					0.8151169341782365,
-					-0.05
-				]
-			},
-			"endBinding": {
-				"elementId": "kafka_broker",
-				"mode": "orbit",
-				"fixedPoint": [
-					0.3137896206276067,
-					-0.00906344410876133
-				]
-			},
-			"startArrowhead": null,
-			"endArrowhead": "arrow",
-			"elbowed": true,
-			"fixedSegments": [
-				{
-					"index": 2,
-					"start": [
-						0,
-						-155.9859830277892
-					],
-					"end": [
-						1221.148297909464,
-						-155.9859830277892
-					]
-				}
-			],
-			"startIsSpecial": false,
-			"endIsSpecial": false,
-			"hasTextLink": false
-		},
-		{
-			"id": "uw76Y5t9",
-			"type": "arrow",
-			"x": 292.04191624727855,
-			"y": 1267,
-			"width": 781.9580837527214,
-			"height": 534.3420326732191,
-			"angle": 0,
-			"strokeColor": "#1e1e1e",
-			"backgroundColor": "transparent",
-			"fillStyle": "solid",
-			"strokeWidth": 2,
-			"strokeStyle": "solid",
-			"roughness": 1,
-			"opacity": 100,
-			"groupIds": [],
-			"frameId": null,
-			"index": "b3m",
-			"roundness": null,
-			"seed": 19328979,
-			"version": 133,
-			"versionNonce": 320506205,
-			"isDeleted": false,
-			"boundElements": [],
-			"updated": 1795747969647,
-			"created": 1795747700660,
-			"link": null,
-			"locked": false,
-			"points": [
-				[
-					0,
-					0
-				],
-				[
-					0,
-					534.3420326732191
-				],
-				[
-					781.9580837527214,
-					534.3420326732191
-				]
-			],
-			"startBinding": {
-				"elementId": "booking_rest_controller",
-				"mode": "orbit",
-				"fixedPoint": [
-					0.2183088371129653,
-					1.05
-				]
-			},
-			"endBinding": {
-				"elementId": "reservation_service",
-				"mode": "orbit",
-				"fixedPoint": [
-					-0.01818181818181818,
-					0.1945169389434928
-				]
-			},
-			"startArrowhead": null,
-			"endArrowhead": "arrow",
-			"elbowed": true,
-			"fixedSegments": null,
-			"startIsSpecial": null,
-			"endIsSpecial": null,
-			"hasTextLink": false
-		},
-		{
-			"id": "wXVSizgk",
-			"type": "arrow",
-			"x": 986,
-			"y": 1201.012,
-			"width": 196.4514838197365,
-			"height": 570.988,
-			"angle": 0,
-			"strokeColor": "#1e1e1e",
-			"backgroundColor": "transparent",
-			"fillStyle": "solid",
-			"strokeWidth": 2,
-			"strokeStyle": "solid",
-			"roughness": 1,
-			"opacity": 100,
-			"groupIds": [],
-			"frameId": null,
-			"index": "b3p",
-			"roundness": null,
-			"seed": 814776627,
-			"version": 94,
-			"versionNonce": 1725791731,
-			"isDeleted": false,
-			"boundElements": [],
-			"updated": 1795747790580,
-			"created": 1795747788420,
-			"link": null,
-			"locked": false,
-			"points": [
-				[
-					0,
-					0
-				],
-				[
-					196.4514838197365,
-					0
-				],
-				[
-					196.4514838197365,
-					570.988
-				]
-			],
-			"startBinding": {
-				"elementId": "partner_booking_controller",
+				"elementId": "booking_reply_listener",
 				"mode": "orbit",
 				"fixedPoint": [
 					1.018181818181818,
 					0.5001
 				]
 			},
-			"endBinding": {
-				"elementId": "reservation_service",
-				"mode": "orbit",
-				"fixedPoint": [
-					0.3104590418779894,
-					-0.05
-				]
-			},
 			"startArrowhead": null,
 			"endArrowhead": "arrow",
 			"elbowed": true,
@@ -9304,12 +7775,12 @@ Stacked boxes = number of running instances. Booking Service x 2 is the boundary
 			"hasTextLink": false
 		},
 		{
-			"id": "XZcykkxR",
+			"id": "TQZ7apzo",
 			"type": "arrow",
-			"x": 1774,
-			"y": 1201.012,
-			"width": 528.9670000000001,
-			"height": 570.988,
+			"x": 4125.991362934836,
+			"y": 1117.5755,
+			"width": 1090.9583629348358,
+			"height": 95.42450000000008,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
 			"backgroundColor": "transparent",
@@ -9320,15 +7791,15 @@ Stacked boxes = number of running instances. Booking Service x 2 is the boundary
 			"opacity": 100,
 			"groupIds": [],
 			"frameId": null,
-			"index": "b3q",
+			"index": "b30",
 			"roundness": null,
-			"seed": 1498547517,
-			"version": 107,
-			"versionNonce": 1101810013,
+			"seed": 482430749,
+			"version": 127,
+			"versionNonce": 1742583325,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1795747822702,
-			"created": 1795747821275,
+			"updated": 1795749727242,
+			"created": 1795749715031,
 			"link": null,
 			"locked": false,
 			"points": [
@@ -9337,24 +7808,28 @@ Stacked boxes = number of running instances. Booking Service x 2 is the boundary
 					0
 				],
 				[
-					-528.9670000000001,
-					0
+					0,
+					-36
 				],
 				[
-					-528.9670000000001,
-					570.988
+					-1090.9583629348358,
+					-36
+				],
+				[
+					-1090.9583629348358,
+					59.42450000000008
 				]
 			],
 			"startBinding": {
-				"elementId": "booking_scheduler",
+				"elementId": "kafka_broker",
 				"mode": "orbit",
 				"fixedPoint": [
-					-0.01818181818181818,
-					0.5001
+					0.3199712097827857,
+					-0.00804289544235925
 				]
 			},
 			"endBinding": {
-				"elementId": "reservation_service",
+				"elementId": "partner_request_listener",
 				"mode": "orbit",
 				"fixedPoint": [
 					0.5001,
@@ -9370,12 +7845,12 @@ Stacked boxes = number of running instances. Booking Service x 2 is the boundary
 			"hasTextLink": false
 		},
 		{
-			"id": "1yVTBCgm",
+			"id": "RLTiOh3B",
 			"type": "arrow",
-			"x": 2500.033,
-			"y": 1267,
-			"width": 1182.1853097015833,
-			"height": 505,
+			"x": 4180.030000000001,
+			"y": 1117.5755,
+			"width": 1534.9970000000008,
+			"height": 182.00423062574896,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
 			"backgroundColor": "transparent",
@@ -9386,15 +7861,15 @@ Stacked boxes = number of running instances. Booking Service x 2 is the boundary
 			"opacity": 100,
 			"groupIds": [],
 			"frameId": null,
-			"index": "b3r",
+			"index": "b31",
 			"roundness": null,
-			"seed": 1983846131,
-			"version": 199,
-			"versionNonce": 1481682515,
+			"seed": 1005042781,
+			"version": 122,
+			"versionNonce": 1989062589,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1795747845576,
-			"created": 1795747837794,
+			"updated": 1795750977076,
+			"created": 1795749731654,
 			"link": null,
 			"locked": false,
 			"points": [
@@ -9404,19 +7879,179 @@ Stacked boxes = number of running instances. Booking Service x 2 is the boundary
 				],
 				[
 					0,
-					252.5
+					-122.57973062574888
 				],
 				[
-					-1182.1853097015833,
-					252.5
+					-1534.9970000000008,
+					-122.57973062574888
 				],
 				[
-					-1182.1853097015833,
-					505
+					-1534.9970000000008,
+					59.42450000000008
 				]
 			],
 			"startBinding": {
-				"elementId": "booking_request_listener",
+				"elementId": "kafka_broker",
+				"mode": "orbit",
+				"fixedPoint": [
+					0.5001,
+					-0.00804289544235925
+				]
+			},
+			"endBinding": {
+				"elementId": "partner_event_listener",
+				"mode": "orbit",
+				"fixedPoint": [
+					0.5001,
+					-0.05
+				]
+			},
+			"startArrowhead": null,
+			"endArrowhead": "arrow",
+			"elbowed": true,
+			"fixedSegments": [
+				{
+					"index": 2,
+					"start": [
+						0,
+						-122.57973062574888
+					],
+					"end": [
+						-1534.9970000000003,
+						-122.57973062574888
+					]
+				}
+			],
+			"startIsSpecial": false,
+			"endIsSpecial": false,
+			"hasTextLink": false
+		},
+		{
+			"id": "SIGFtSGv",
+			"type": "arrow",
+			"x": 4263.7548347090915,
+			"y": 1117.5755,
+			"width": 2757.786886848839,
+			"height": 311.5164715059128,
+			"angle": 0,
+			"strokeColor": "#1e1e1e",
+			"backgroundColor": "transparent",
+			"fillStyle": "solid",
+			"strokeWidth": 2,
+			"strokeStyle": "solid",
+			"roughness": 1,
+			"opacity": 100,
+			"groupIds": [],
+			"frameId": null,
+			"index": "b32",
+			"roundness": null,
+			"seed": 1447143667,
+			"version": 221,
+			"versionNonce": 939241501,
+			"isDeleted": false,
+			"boundElements": [],
+			"updated": 1795750977076,
+			"created": 1795749749383,
+			"link": null,
+			"locked": false,
+			"points": [
+				[
+					0,
+					0
+				],
+				[
+					0,
+					-252.09197150591274
+				],
+				[
+					-2757.786886848839,
+					-252.09197150591274
+				],
+				[
+					-2757.786886848839,
+					59.42450000000008
+				]
+			],
+			"startBinding": {
+				"elementId": "kafka_broker",
+				"mode": "orbit",
+				"fixedPoint": [
+					0.7791827823636382,
+					-0.00804289544235925
+				]
+			},
+			"endBinding": {
+				"elementId": "listing_event_listener",
+				"mode": "orbit",
+				"fixedPoint": [
+					0.5001,
+					-0.05
+				]
+			},
+			"startArrowhead": null,
+			"endArrowhead": "arrow",
+			"elbowed": true,
+			"fixedSegments": [
+				{
+					"index": 2,
+					"start": [
+						0,
+						-252.09197150591274
+					],
+					"end": [
+						-2197.786886848839,
+						-252.09197150591274
+					]
+				}
+			],
+			"startIsSpecial": false,
+			"endIsSpecial": false,
+			"hasTextLink": false
+		},
+		{
+			"id": "BQr1mxFd",
+			"type": "arrow",
+			"x": 3425.033,
+			"y": 1309,
+			"width": 219.0329999999999,
+			"height": 623.8203130196935,
+			"angle": 0,
+			"strokeColor": "#1e1e1e",
+			"backgroundColor": "transparent",
+			"fillStyle": "solid",
+			"strokeWidth": 2,
+			"strokeStyle": "solid",
+			"roughness": 1,
+			"opacity": 100,
+			"groupIds": [],
+			"frameId": null,
+			"index": "b33",
+			"roundness": null,
+			"seed": 655607571,
+			"version": 156,
+			"versionNonce": 1829056083,
+			"isDeleted": false,
+			"boundElements": [],
+			"updated": 1795751462638,
+			"created": 1795749783192,
+			"link": null,
+			"locked": false,
+			"points": [
+				[
+					0,
+					0
+				],
+				[
+					0,
+					623.8203130196935
+				],
+				[
+					-219.0329999999999,
+					623.8203130196935
+				]
+			],
+			"startBinding": {
+				"elementId": "booking_reply_listener",
 				"mode": "orbit",
 				"fixedPoint": [
 					0.5001,
@@ -9424,10 +8059,72 @@ Stacked boxes = number of running instances. Booking Service x 2 is the boundary
 				]
 			},
 			"endBinding": {
-				"elementId": "reservation_service",
+				"elementId": "partner_booking_relay_service",
 				"mode": "orbit",
 				"fixedPoint": [
-					0.7207505766618686,
+					1.018181818181818,
+					0.24016927516411216
+				]
+			},
+			"startArrowhead": null,
+			"endArrowhead": "arrow",
+			"elbowed": true,
+			"fixedSegments": null,
+			"startIsSpecial": null,
+			"endIsSpecial": null,
+			"hasTextLink": false
+		},
+		{
+			"id": "JoWz4h5P",
+			"type": "arrow",
+			"x": 3035.033,
+			"y": 1309,
+			"width": 0,
+			"height": 589,
+			"angle": 0,
+			"strokeColor": "#1e1e1e",
+			"backgroundColor": "transparent",
+			"fillStyle": "solid",
+			"strokeWidth": 2,
+			"strokeStyle": "solid",
+			"roughness": 1,
+			"opacity": 100,
+			"groupIds": [],
+			"frameId": null,
+			"index": "b34",
+			"roundness": null,
+			"seed": 1739496915,
+			"version": 92,
+			"versionNonce": 1624613139,
+			"isDeleted": false,
+			"boundElements": [],
+			"updated": 1795750977073,
+			"created": 1795749791743,
+			"link": null,
+			"locked": false,
+			"points": [
+				[
+					0,
+					0
+				],
+				[
+					0,
+					589
+				]
+			],
+			"startBinding": {
+				"elementId": "partner_request_listener",
+				"mode": "orbit",
+				"fixedPoint": [
+					0.5001,
+					1.05
+				]
+			},
+			"endBinding": {
+				"elementId": "partner_booking_relay_service",
+				"mode": "orbit",
+				"fixedPoint": [
+					0.5001,
 					-0.05
 				]
 			},
@@ -9440,12 +8137,284 @@ Stacked boxes = number of running instances. Booking Service x 2 is the boundary
 			"hasTextLink": false
 		},
 		{
-			"id": "DblqfnXw",
+			"id": "ZIOUVGnr",
+			"type": "arrow",
+			"x": 2645.033,
+			"y": 1309,
+			"width": 923.2291001455189,
+			"height": 620.3355717207892,
+			"angle": 0,
+			"strokeColor": "#1e1e1e",
+			"backgroundColor": "transparent",
+			"fillStyle": "solid",
+			"strokeWidth": 2,
+			"strokeStyle": "solid",
+			"roughness": 1,
+			"opacity": 100,
+			"groupIds": [],
+			"frameId": null,
+			"index": "b35",
+			"roundness": null,
+			"seed": 1132974515,
+			"version": 117,
+			"versionNonce": 1239218707,
+			"isDeleted": false,
+			"boundElements": [],
+			"updated": 1795751715206,
+			"created": 1795749806199,
+			"link": null,
+			"locked": false,
+			"points": [
+				[
+					0,
+					0
+				],
+				[
+					0,
+					620.3355717207892
+				],
+				[
+					-923.2291001455189,
+					620.3355717207892
+				]
+			],
+			"startBinding": {
+				"elementId": "partner_event_listener",
+				"mode": "orbit",
+				"fixedPoint": [
+					0.5001,
+					1.05
+				]
+			},
+			"endBinding": {
+				"elementId": "publication_service",
+				"mode": "orbit",
+				"fixedPoint": [
+					1.0142857142857142,
+					0.2111297643399098
+				]
+			},
+			"startArrowhead": null,
+			"endArrowhead": "arrow",
+			"elbowed": true,
+			"fixedSegments": null,
+			"startIsSpecial": null,
+			"endIsSpecial": null,
+			"hasTextLink": false
+		},
+		{
+			"id": "EN3l79Zk",
+			"type": "arrow",
+			"x": 214,
+			"y": 1243.012,
+			"width": 455.9520198994638,
+			"height": 688.4888058047256,
+			"angle": 0,
+			"strokeColor": "#1e1e1e",
+			"backgroundColor": "transparent",
+			"fillStyle": "solid",
+			"strokeWidth": 2,
+			"strokeStyle": "solid",
+			"roughness": 1,
+			"opacity": 100,
+			"groupIds": [],
+			"frameId": null,
+			"index": "b36",
+			"roundness": null,
+			"seed": 482050717,
+			"version": 215,
+			"versionNonce": 1073824467,
+			"isDeleted": false,
+			"boundElements": [],
+			"updated": 1795751067025,
+			"created": 1795749848651,
+			"link": null,
+			"locked": false,
+			"points": [
+				[
+					0,
+					0
+				],
+				[
+					-53.511519899463735,
+					0
+				],
+				[
+					-53.511519899463735,
+					688.4888058047256
+				],
+				[
+					402.44050000000004,
+					688.4888058047256
+				]
+			],
+			"startBinding": {
+				"elementId": "pms_subscription_controller",
+				"mode": "orbit",
+				"fixedPoint": [
+					-0.01818181818181818,
+					0.5001
+				]
+			},
+			"endBinding": {
+				"elementId": "subscription_service",
+				"mode": "orbit",
+				"fixedPoint": [
+					-0.01610481010415786,
+					0.22917338170604656
+				]
+			},
+			"startArrowhead": null,
+			"endArrowhead": "arrow",
+			"elbowed": true,
+			"fixedSegments": [
+				{
+					"index": 2,
+					"start": [
+						-53.511519899463735,
+						0
+					],
+					"end": [
+						-53.511519899463735,
+						688.4888058047256
+					]
+				}
+			],
+			"startIsSpecial": false,
+			"endIsSpecial": false,
+			"hasTextLink": false
+		},
+		{
+			"id": "s4JtZ8sW",
+			"type": "arrow",
+			"x": 1505.9679478602525,
+			"y": 1309,
+			"width": 0.12204800577160313,
+			"height": 589,
+			"angle": 0,
+			"strokeColor": "#1e1e1e",
+			"backgroundColor": "transparent",
+			"fillStyle": "solid",
+			"strokeWidth": 2,
+			"strokeStyle": "solid",
+			"roughness": 1,
+			"opacity": 100,
+			"groupIds": [],
+			"frameId": null,
+			"index": "b37",
+			"roundness": null,
+			"seed": 604494131,
+			"version": 51,
+			"versionNonce": 117063603,
+			"isDeleted": false,
+			"boundElements": [],
+			"updated": 1795751715206,
+			"created": 1795749929770,
+			"link": null,
+			"locked": false,
+			"points": [
+				[
+					0,
+					0
+				],
+				[
+					-0.12204800577160313,
+					589
+				]
+			],
+			"startBinding": {
+				"elementId": "listing_event_listener",
+				"mode": "orbit",
+				"fixedPoint": [
+					0.5001,
+					1.05
+				]
+			},
+			"endBinding": {
+				"elementId": "publication_service",
+				"mode": "orbit",
+				"fixedPoint": [
+					0.5001,
+					-0.05
+				]
+			},
+			"startArrowhead": null,
+			"endArrowhead": "arrow",
+			"elbowed": true,
+			"fixedSegments": null,
+			"startIsSpecial": null,
+			"endIsSpecial": null,
+			"hasTextLink": false
+		},
+		{
+			"id": "wg11m0VH",
+			"type": "arrow",
+			"x": 1001,
+			"y": 1926.5748522575186,
+			"width": 288.80389985448096,
+			"height": 0.9852177684304024,
+			"angle": 0,
+			"strokeColor": "#1e1e1e",
+			"backgroundColor": "transparent",
+			"fillStyle": "solid",
+			"strokeWidth": 2,
+			"strokeStyle": "solid",
+			"roughness": 1,
+			"opacity": 100,
+			"groupIds": [],
+			"frameId": null,
+			"index": "b38",
+			"roundness": null,
+			"seed": 1844213181,
+			"version": 130,
+			"versionNonce": 1738395987,
+			"isDeleted": false,
+			"boundElements": [],
+			"updated": 1795751715206,
+			"created": 1795749971266,
+			"link": null,
+			"locked": false,
+			"points": [
+				[
+					0,
+					0
+				],
+				[
+					288.80389985448096,
+					0.9852177684304024
+				]
+			],
+			"startBinding": {
+				"elementId": "subscription_service",
+				"mode": "orbit",
+				"fixedPoint": [
+					1.0161048101041577,
+					0.1881237688126551
+				]
+			},
+			"endBinding": {
+				"elementId": "publication_service",
+				"mode": "orbit",
+				"fixedPoint": [
+					-0.014285714285714285,
+					0.19633391688290847
+				]
+			},
+			"startArrowhead": null,
+			"endArrowhead": "arrow",
+			"elbowed": true,
+			"fixedSegments": null,
+			"startIsSpecial": null,
+			"endIsSpecial": null,
+			"hasTextLink": false
+		},
+		{
+			"id": "5QWGqqox",
 			"type": "arrow",
 			"x": 385.033,
-			"y": 1267,
-			"width": 1560,
-			"height": 505,
+			"y": 1309,
+			"width": 979.0056040530184,
+			"height": 589,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
 			"backgroundColor": "transparent",
@@ -9456,15 +8425,15 @@ Stacked boxes = number of running instances. Booking Service x 2 is the boundary
 			"opacity": 100,
 			"groupIds": [],
 			"frameId": null,
-			"index": "b3s",
+			"index": "b39",
 			"roundness": null,
-			"seed": 1903886173,
-			"version": 455,
-			"versionNonce": 303839741,
+			"seed": 527720253,
+			"version": 90,
+			"versionNonce": 1025388275,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1795749148291,
-			"created": 1795747854221,
+			"updated": 1795751715206,
+			"created": 1795749991780,
 			"link": null,
 			"locked": false,
 			"points": [
@@ -9474,19 +8443,19 @@ Stacked boxes = number of running instances. Booking Service x 2 is the boundary
 				],
 				[
 					0,
-					161.00924470011773
+					294.5
 				],
 				[
-					1560,
-					161.00924470011773
+					979.0056040530184,
+					294.5
 				],
 				[
-					1560,
-					505
+					979.0056040530184,
+					589
 				]
 			],
 			"startBinding": {
-				"elementId": "booking_rest_controller",
+				"elementId": "pms_subscription_controller",
 				"mode": "orbit",
 				"fixedPoint": [
 					0.5001,
@@ -9494,10 +8463,228 @@ Stacked boxes = number of running instances. Booking Service x 2 is the boundary
 				]
 			},
 			"endBinding": {
-				"elementId": "escrow_service",
+				"elementId": "publication_service",
+				"mode": "orbit",
+				"fixedPoint": [
+					0.16246358142508913,
+					-0.05
+				]
+			},
+			"startArrowhead": null,
+			"endArrowhead": "arrow",
+			"elbowed": true,
+			"fixedSegments": null,
+			"startIsSpecial": null,
+			"endIsSpecial": null,
+			"hasTextLink": false
+		},
+		{
+			"id": "2Nb5m18P",
+			"type": "arrow",
+			"x": 1001,
+			"y": 1243.012,
+			"width": 433.4969906008539,
+			"height": 654.988,
+			"angle": 0,
+			"strokeColor": "#1e1e1e",
+			"backgroundColor": "transparent",
+			"fillStyle": "solid",
+			"strokeWidth": 2,
+			"strokeStyle": "solid",
+			"roughness": 1,
+			"opacity": 100,
+			"groupIds": [],
+			"frameId": null,
+			"index": "b3A",
+			"roundness": null,
+			"seed": 1686081779,
+			"version": 244,
+			"versionNonce": 1778505875,
+			"isDeleted": false,
+			"boundElements": [],
+			"updated": 1795751715206,
+			"created": 1795750458229,
+			"link": null,
+			"locked": false,
+			"points": [
+				[
+					0,
+					0
+				],
+				[
+					40,
+					0
+				],
+				[
+					40,
+					200.81980068383632
+				],
+				[
+					433.4969906008539,
+					200.81980068383632
+				],
+				[
+					433.4969906008539,
+					654.988
+				]
+			],
+			"startBinding": {
+				"elementId": "pms_scheduler",
+				"mode": "orbit",
+				"fixedPoint": [
+					1.0161048101041577,
+					0.5001
+				]
+			},
+			"endBinding": {
+				"elementId": "publication_service",
+				"mode": "orbit",
+				"fixedPoint": [
+					0.3302216446342213,
+					-0.05
+				]
+			},
+			"startArrowhead": null,
+			"endArrowhead": "arrow",
+			"elbowed": true,
+			"fixedSegments": [
+				{
+					"index": 3,
+					"start": [
+						40,
+						200.81980068383632
+					],
+					"end": [
+						433.4969906008539,
+						200.81980068383632
+					]
+				}
+			],
+			"startIsSpecial": false,
+			"endIsSpecial": false,
+			"hasTextLink": false
+		},
+		{
+			"id": "g2uSpV5K",
+			"type": "arrow",
+			"x": 808.75750595,
+			"y": 1309,
+			"width": 0,
+			"height": 589,
+			"angle": 0,
+			"strokeColor": "#1e1e1e",
+			"backgroundColor": "transparent",
+			"fillStyle": "solid",
+			"strokeWidth": 2,
+			"strokeStyle": "solid",
+			"roughness": 1,
+			"opacity": 100,
+			"groupIds": [],
+			"frameId": null,
+			"index": "b3B",
+			"roundness": null,
+			"seed": 458483165,
+			"version": 88,
+			"versionNonce": 1836529373,
+			"isDeleted": false,
+			"boundElements": [],
+			"updated": 1795750893654,
+			"created": 1795750892210,
+			"link": null,
+			"locked": false,
+			"points": [
+				[
+					0,
+					0
+				],
+				[
+					0,
+					589
+				]
+			],
+			"startBinding": {
+				"elementId": "pms_scheduler",
 				"mode": "orbit",
 				"fixedPoint": [
 					0.5001,
+					1.05
+				]
+			},
+			"endBinding": {
+				"elementId": "subscription_service",
+				"mode": "orbit",
+				"fixedPoint": [
+					0.5001,
+					-0.05
+				]
+			},
+			"startArrowhead": null,
+			"endArrowhead": "arrow",
+			"elbowed": true,
+			"fixedSegments": null,
+			"startIsSpecial": null,
+			"endIsSpecial": null,
+			"hasTextLink": false
+		},
+		{
+			"id": "WUxdiuGi",
+			"type": "arrow",
+			"x": 911.9627913593706,
+			"y": 1309,
+			"width": 2027.9832110329291,
+			"height": 589,
+			"angle": 0,
+			"strokeColor": "#1e1e1e",
+			"backgroundColor": "transparent",
+			"fillStyle": "solid",
+			"strokeWidth": 2,
+			"strokeStyle": "solid",
+			"roughness": 1,
+			"opacity": 100,
+			"groupIds": [],
+			"frameId": null,
+			"index": "b3C",
+			"roundness": null,
+			"seed": 1360144595,
+			"version": 615,
+			"versionNonce": 997307069,
+			"isDeleted": false,
+			"boundElements": [],
+			"updated": 1795751428341,
+			"created": 1795750957791,
+			"link": null,
+			"locked": false,
+			"points": [
+				[
+					0,
+					0
+				],
+				[
+					0,
+					229.76430367421244
+				],
+				[
+					2027.9832110329291,
+					229.76430367421244
+				],
+				[
+					2027.9832110329291,
+					589
+				]
+			],
+			"startBinding": {
+				"elementId": "pms_scheduler",
+				"mode": "orbit",
+				"fixedPoint": [
+					0.7771169205438879,
+					1.05
+				]
+			},
+			"endBinding": {
+				"elementId": "partner_booking_relay_service",
+				"mode": "orbit",
+				"fixedPoint": [
+					0.21195758300696896,
 					-0.05
 				]
 			},
@@ -9509,11 +8696,11 @@ Stacked boxes = number of running instances. Booking Service x 2 is the boundary
 					"index": 2,
 					"start": [
 						0,
-						161.00924470011773
+						229.76430367421244
 					],
 					"end": [
-						1560,
-						161.00924470011773
+						1467.9832110329291,
+						229.76430367421244
 					]
 				}
 			],
@@ -9522,288 +8709,12 @@ Stacked boxes = number of running instances. Booking Service x 2 is the boundary
 			"hasTextLink": false
 		},
 		{
-			"id": "b5Pwf4bi",
+			"id": "PaEJpoNl",
 			"type": "arrow",
-			"x": 1416,
-			"y": 1793.442466081527,
-			"width": 358,
-			"height": 0.8103794425796877,
-			"angle": 0,
-			"strokeColor": "#1e1e1e",
-			"backgroundColor": "transparent",
-			"fillStyle": "solid",
-			"strokeWidth": 2,
-			"strokeStyle": "solid",
-			"roughness": 1,
-			"opacity": 100,
-			"groupIds": [],
-			"frameId": null,
-			"index": "b3t",
-			"roundness": null,
-			"seed": 1010411891,
-			"version": 134,
-			"versionNonce": 244294301,
-			"isDeleted": false,
-			"boundElements": [],
-			"updated": 1795748212600,
-			"created": 1795747900724,
-			"link": null,
-			"locked": false,
-			"points": [
-				[
-					0,
-					0
-				],
-				[
-					358,
-					0.8103794425796877
-				]
-			],
-			"startBinding": {
-				"elementId": "reservation_service",
-				"mode": "orbit",
-				"fixedPoint": [
-					1.018181818181818,
-					0.12868721734605895
-				]
-			},
-			"endBinding": {
-				"elementId": "escrow_service",
-				"mode": "orbit",
-				"fixedPoint": [
-					-0.01818181818181818,
-					0.13544037936755635
-				]
-			},
-			"startArrowhead": null,
-			"endArrowhead": "arrow",
-			"elbowed": true,
-			"fixedSegments": null,
-			"startIsSpecial": null,
-			"endIsSpecial": null,
-			"hasTextLink": false
-		},
-		{
-			"id": "EHDQNTPZ",
-			"type": "arrow",
-			"x": 2116,
-			"y": 1201.012,
-			"width": 109.10444662124337,
-			"height": 602.7397504262037,
-			"angle": 0,
-			"strokeColor": "#1e1e1e",
-			"backgroundColor": "transparent",
-			"fillStyle": "solid",
-			"strokeWidth": 2,
-			"strokeStyle": "solid",
-			"roughness": 1,
-			"opacity": 100,
-			"groupIds": [],
-			"frameId": null,
-			"index": "b3u",
-			"roundness": null,
-			"seed": 168197949,
-			"version": 221,
-			"versionNonce": 366867037,
-			"isDeleted": false,
-			"boundElements": [],
-			"updated": 1795749148292,
-			"created": 1795747923085,
-			"link": null,
-			"locked": false,
-			"points": [
-				[
-					0,
-					0
-				],
-				[
-					109.10444662124337,
-					0
-				],
-				[
-					109.10444662124337,
-					602.7397504262037
-				],
-				[
-					0,
-					602.7397504262037
-				]
-			],
-			"startBinding": {
-				"elementId": "booking_scheduler",
-				"mode": "orbit",
-				"fixedPoint": [
-					1.018181818181818,
-					0.5001
-				]
-			},
-			"endBinding": {
-				"elementId": "escrow_service",
-				"mode": "orbit",
-				"fixedPoint": [
-					1.018181818181818,
-					0.21459792021836394
-				]
-			},
-			"startArrowhead": null,
-			"endArrowhead": "arrow",
-			"elbowed": true,
-			"fixedSegments": [
-				{
-					"index": 2,
-					"start": [
-						109.10444662124337,
-						0
-					],
-					"end": [
-						109.10444662124337,
-						602.7397504262037
-					]
-				}
-			],
-			"startIsSpecial": false,
-			"endIsSpecial": false,
-			"hasTextLink": false
-		},
-		{
-			"id": "MHoGl3Q9",
-			"type": "arrow",
-			"x": 1109.330865525908,
-			"y": 1904,
-			"width": 294.2978655259079,
-			"height": 767,
-			"angle": 0,
-			"strokeColor": "#1e1e1e",
-			"backgroundColor": "transparent",
-			"fillStyle": "solid",
-			"strokeWidth": 2,
-			"strokeStyle": "solid",
-			"roughness": 1,
-			"opacity": 100,
-			"groupIds": [],
-			"frameId": null,
-			"index": "b3v",
-			"roundness": null,
-			"seed": 521228051,
-			"version": 133,
-			"versionNonce": 1639978045,
-			"isDeleted": false,
-			"boundElements": [],
-			"updated": 1795748122701,
-			"created": 1795747975710,
-			"link": null,
-			"locked": false,
-			"points": [
-				[
-					0,
-					0
-				],
-				[
-					0,
-					383.5
-				],
-				[
-					-294.2978655259079,
-					383.5
-				],
-				[
-					-294.2978655259079,
-					767
-				]
-			],
-			"startBinding": {
-				"elementId": "reservation_service",
-				"mode": "orbit",
-				"fixedPoint": [
-					0.0888814106845695,
-					1.05
-				]
-			},
-			"endBinding": {
-				"elementId": "reservation_model",
-				"mode": "orbit",
-				"fixedPoint": [
-					0.5001,
-					-0.05
-				]
-			},
-			"startArrowhead": null,
-			"endArrowhead": "arrow",
-			"elbowed": true,
-			"fixedSegments": null,
-			"startIsSpecial": null,
-			"endIsSpecial": null,
-			"hasTextLink": false
-		},
-		{
-			"id": "rFsRLEdy",
-			"type": "arrow",
-			"x": 718.1434781729736,
-			"y": 3528,
-			"width": 0.99117424481733,
-			"height": 725,
-			"angle": 0,
-			"strokeColor": "#1e1e1e",
-			"backgroundColor": "transparent",
-			"fillStyle": "solid",
-			"strokeWidth": 2,
-			"strokeStyle": "solid",
-			"roughness": 1,
-			"opacity": 100,
-			"groupIds": [],
-			"frameId": null,
-			"index": "b3y",
-			"roundness": null,
-			"seed": 1047485917,
-			"version": 158,
-			"versionNonce": 602561725,
-			"isDeleted": false,
-			"boundElements": [],
-			"updated": 1795748044413,
-			"created": 1795748040182,
-			"link": null,
-			"locked": false,
-			"points": [
-				[
-					0,
-					0
-				],
-				[
-					0.99117424481733,
-					-725
-				]
-			],
-			"startBinding": {
-				"elementId": "routing_cache_client",
-				"mode": "orbit",
-				"fixedPoint": [
-					0.20649538840295023,
-					-0.05
-				]
-			},
-			"endBinding": {
-				"elementId": "reservation_model",
-				"mode": "orbit",
-				"fixedPoint": [
-					0.2094989467205785,
-					1.05
-				]
-			},
-			"startArrowhead": null,
-			"endArrowhead": "arrow",
-			"elbowed": true,
-			"fixedSegments": null,
-			"startIsSpecial": null,
-			"endIsSpecial": null,
-			"hasTextLink": false
-		},
-		{
-			"id": "Rh25ycQg",
-			"type": "arrow",
-			"x": 815.033,
-			"y": 3660,
+			"x": 808.75750595,
+			"y": 2030,
 			"width": 0,
-			"height": 468,
+			"height": 724.9999999999995,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
 			"backgroundColor": "transparent",
@@ -9814,15 +8725,15 @@ Stacked boxes = number of running instances. Booking Service x 2 is the boundary
 			"opacity": 100,
 			"groupIds": [],
 			"frameId": null,
-			"index": "b41",
+			"index": "b3D",
 			"roundness": null,
-			"seed": 1075325907,
-			"version": 79,
-			"versionNonce": 1774226483,
+			"seed": 1425147699,
+			"version": 518,
+			"versionNonce": 1970885683,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1795748068854,
-			"created": 1795748067383,
+			"updated": 1795751071753,
+			"created": 1795751002608,
 			"link": null,
 			"locked": false,
 			"points": [
@@ -9832,11 +8743,11 @@ Stacked boxes = number of running instances. Booking Service x 2 is the boundary
 				],
 				[
 					0,
-					468
+					724.9999999999995
 				]
 			],
 			"startBinding": {
-				"elementId": "routing_cache_client",
+				"elementId": "subscription_service",
 				"mode": "orbit",
 				"fixedPoint": [
 					0.5001,
@@ -9844,11 +8755,11 @@ Stacked boxes = number of running instances. Booking Service x 2 is the boundary
 				]
 			},
 			"endBinding": {
-				"elementId": "booking_routing_cache",
+				"elementId": "subscription_model",
 				"mode": "orbit",
 				"fixedPoint": [
 					0.5001,
-					-0.05
+					-0.05000000000000379
 				]
 			},
 			"startArrowhead": null,
@@ -9860,12 +8771,12 @@ Stacked boxes = number of running instances. Booking Service x 2 is the boundary
 			"hasTextLink": false
 		},
 		{
-			"id": "2eMkXTOJ",
+			"id": "Ss0MvmkA",
 			"type": "arrow",
-			"x": 1245.033,
-			"y": 3660,
-			"width": 0,
-			"height": 454,
+			"x": 616.4405,
+			"y": 1964.012,
+			"width": 337.6832810553836,
+			"height": 1546.0000000000002,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
 			"backgroundColor": "transparent",
@@ -9876,15 +8787,15 @@ Stacked boxes = number of running instances. Booking Service x 2 is the boundary
 			"opacity": 100,
 			"groupIds": [],
 			"frameId": null,
-			"index": "b43",
+			"index": "b3E",
 			"roundness": null,
-			"seed": 116310109,
-			"version": 86,
-			"versionNonce": 1446466717,
+			"seed": 288452339,
+			"version": 282,
+			"versionNonce": 756793075,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1795748099025,
-			"created": 1795748097999,
+			"updated": 1795751506331,
+			"created": 1795751042442,
 			"link": null,
 			"locked": false,
 			"points": [
@@ -9893,748 +8804,32 @@ Stacked boxes = number of running instances. Booking Service x 2 is the boundary
 					0
 				],
 				[
-					0,
-					454
-				]
-			],
-			"startBinding": {
-				"elementId": "directory_repository",
-				"mode": "orbit",
-				"fixedPoint": [
-					0.5001,
-					1.05
-				]
-			},
-			"endBinding": {
-				"elementId": "booking_global__top",
-				"mode": "orbit",
-				"fixedPoint": [
-					0.5001,
-					-0.21428571428571427
-				]
-			},
-			"startArrowhead": null,
-			"endArrowhead": "arrow",
-			"elbowed": true,
-			"fixedSegments": null,
-			"startIsSpecial": null,
-			"endIsSpecial": null,
-			"hasTextLink": false
-		},
-		{
-			"id": "ldmP3tJD",
-			"type": "arrow",
-			"x": 1074,
-			"y": 1872.930074049295,
-			"width": 572.3565141050512,
-			"height": 1721.0819259507052,
-			"angle": 0,
-			"strokeColor": "#1e1e1e",
-			"backgroundColor": "transparent",
-			"fillStyle": "solid",
-			"strokeWidth": 2,
-			"strokeStyle": "solid",
-			"roughness": 1,
-			"opacity": 100,
-			"groupIds": [],
-			"frameId": null,
-			"index": "b44",
-			"roundness": null,
-			"seed": 1919106397,
-			"version": 207,
-			"versionNonce": 1524409245,
-			"isDeleted": false,
-			"boundElements": [],
-			"updated": 1795748401009,
-			"created": 1795748148084,
-			"link": null,
-			"locked": false,
-			"points": [
-				[
-					0,
+					-337.6832810553836,
 					0
 				],
 				[
-					-572.3565141050512,
-					0
+					-337.6832810553836,
+					1546.0000000000002
 				],
 				[
-					-572.3565141050512,
-					1721.0819259507052
-				],
-				[
-					-430,
-					1721.0819259507052
+					0,
+					1546.0000000000002
 				]
 			],
 			"startBinding": {
-				"elementId": "reservation_service",
+				"elementId": "subscription_service",
 				"mode": "orbit",
 				"fixedPoint": [
-					-0.01818181818181818,
-					0.7910839504107912
-				]
-			},
-			"endBinding": {
-				"elementId": "routing_cache_client",
-				"mode": "orbit",
-				"fixedPoint": [
-					-0.01818181818181818,
+					-0.01610481010415786,
 					0.5001
-				]
-			},
-			"startArrowhead": null,
-			"endArrowhead": "arrow",
-			"elbowed": true,
-			"fixedSegments": [
-				{
-					"index": 2,
-					"start": [
-						-572.3565141050512,
-						0
-					],
-					"end": [
-						-572.3565141050512,
-						1721.0819259507052
-					]
-				}
-			],
-			"startIsSpecial": false,
-			"endIsSpecial": false,
-			"hasTextLink": false
-		},
-		{
-			"id": "ffcoEkRp",
-			"type": "arrow",
-			"x": 1245.033,
-			"y": 1904,
-			"width": 0,
-			"height": 767,
-			"angle": 0,
-			"strokeColor": "#1e1e1e",
-			"backgroundColor": "transparent",
-			"fillStyle": "solid",
-			"strokeWidth": 2,
-			"strokeStyle": "solid",
-			"roughness": 1,
-			"opacity": 100,
-			"groupIds": [],
-			"frameId": null,
-			"index": "b45",
-			"roundness": null,
-			"seed": 1877809779,
-			"version": 110,
-			"versionNonce": 1741037875,
-			"isDeleted": false,
-			"boundElements": [],
-			"updated": 1795748185833,
-			"created": 1795748184271,
-			"link": null,
-			"locked": false,
-			"points": [
-				[
-					0,
-					0
-				],
-				[
-					0,
-					767
-				]
-			],
-			"startBinding": {
-				"elementId": "reservation_service",
-				"mode": "orbit",
-				"fixedPoint": [
-					0.5001,
-					1.05
-				]
-			},
-			"endBinding": {
-				"elementId": "inventory_model",
-				"mode": "orbit",
-				"fixedPoint": [
-					0.5001,
-					-0.05
-				]
-			},
-			"startArrowhead": null,
-			"endArrowhead": "arrow",
-			"elbowed": true,
-			"fixedSegments": null,
-			"startIsSpecial": null,
-			"endIsSpecial": null,
-			"hasTextLink": false
-		},
-		{
-			"id": "pXYEjeKp",
-			"type": "arrow",
-			"x": 1137.0611561228127,
-			"y": 3528,
-			"width": 322.0281561228127,
-			"height": 725,
-			"angle": 0,
-			"strokeColor": "#1e1e1e",
-			"backgroundColor": "transparent",
-			"fillStyle": "solid",
-			"strokeWidth": 2,
-			"strokeStyle": "solid",
-			"roughness": 1,
-			"opacity": 100,
-			"groupIds": [],
-			"frameId": null,
-			"index": "b46",
-			"roundness": null,
-			"seed": 682271827,
-			"version": 123,
-			"versionNonce": 797209651,
-			"isDeleted": false,
-			"boundElements": [],
-			"updated": 1795748251452,
-			"created": 1795748249545,
-			"link": null,
-			"locked": false,
-			"points": [
-				[
-					0,
-					0
-				],
-				[
-					0,
-					-362.5
-				],
-				[
-					-322.0281561228127,
-					-362.5
-				],
-				[
-					-322.0281561228127,
-					-725
-				]
-			],
-			"startBinding": {
-				"elementId": "directory_repository",
-				"mode": "orbit",
-				"fixedPoint": [
-					0.17291259431155362,
-					-0.05
-				]
-			},
-			"endBinding": {
-				"elementId": "reservation_model",
-				"mode": "orbit",
-				"fixedPoint": [
-					0.5001,
-					1.05
-				]
-			},
-			"startArrowhead": null,
-			"endArrowhead": "arrow",
-			"elbowed": true,
-			"fixedSegments": null,
-			"startIsSpecial": null,
-			"endIsSpecial": null,
-			"hasTextLink": false
-		},
-		{
-			"id": "BRHUf7io",
-			"type": "arrow",
-			"x": 1245.033,
-			"y": 3528,
-			"width": 0,
-			"height": 725,
-			"angle": 0,
-			"strokeColor": "#1e1e1e",
-			"backgroundColor": "transparent",
-			"fillStyle": "solid",
-			"strokeWidth": 2,
-			"strokeStyle": "solid",
-			"roughness": 1,
-			"opacity": 100,
-			"groupIds": [],
-			"frameId": null,
-			"index": "b47",
-			"roundness": null,
-			"seed": 6805661,
-			"version": 52,
-			"versionNonce": 1631917085,
-			"isDeleted": false,
-			"boundElements": [],
-			"updated": 1795748273967,
-			"created": 1795748272738,
-			"link": null,
-			"locked": false,
-			"points": [
-				[
-					0,
-					0
-				],
-				[
-					0,
-					-725
-				]
-			],
-			"startBinding": {
-				"elementId": "directory_repository",
-				"mode": "orbit",
-				"fixedPoint": [
-					0.5001,
-					-0.05
-				]
-			},
-			"endBinding": {
-				"elementId": "inventory_model",
-				"mode": "orbit",
-				"fixedPoint": [
-					0.5001,
-					1.05
-				]
-			},
-			"startArrowhead": null,
-			"endArrowhead": "arrow",
-			"elbowed": true,
-			"fixedSegments": null,
-			"startIsSpecial": null,
-			"endIsSpecial": null,
-			"hasTextLink": false
-		},
-		{
-			"id": "nfgq0AlZ",
-			"type": "arrow",
-			"x": 1416,
-			"y": 1838.012,
-			"width": 85.32480351100298,
-			"height": 1756.0000000000002,
-			"angle": 0,
-			"strokeColor": "#1e1e1e",
-			"backgroundColor": "transparent",
-			"fillStyle": "solid",
-			"strokeWidth": 2,
-			"strokeStyle": "solid",
-			"roughness": 1,
-			"opacity": 100,
-			"groupIds": [],
-			"frameId": null,
-			"index": "b48",
-			"roundness": null,
-			"seed": 901427517,
-			"version": 563,
-			"versionNonce": 1220345597,
-			"isDeleted": false,
-			"boundElements": [],
-			"updated": 1795749377724,
-			"created": 1795748396552,
-			"link": null,
-			"locked": false,
-			"points": [
-				[
-					0,
-					0
-				],
-				[
-					85.32480351100298,
-					0
-				],
-				[
-					85.32480351100298,
-					1756.0000000000002
-				],
-				[
-					0,
-					1756.0000000000002
-				]
-			],
-			"startBinding": {
-				"elementId": "reservation_service",
-				"mode": "orbit",
-				"fixedPoint": [
-					1.018181818181818,
-					0.5001
-				]
-			},
-			"endBinding": {
-				"elementId": "directory_repository",
-				"mode": "orbit",
-				"fixedPoint": [
-					1.018181818181818,
-					0.5001
-				]
-			},
-			"startArrowhead": null,
-			"endArrowhead": "arrow",
-			"elbowed": true,
-			"fixedSegments": [
-				{
-					"index": 2,
-					"start": [
-						85.32480351100298,
-						0
-					],
-					"end": [
-						85.32480351100298,
-						1756.0000000000002
-					]
-				}
-			],
-			"startIsSpecial": false,
-			"endIsSpecial": false,
-			"hasTextLink": false
-		},
-		{
-			"id": "X1lQxaeY",
-			"type": "arrow",
-			"x": 1416,
-			"y": 1873.9279727312637,
-			"width": 358,
-			"height": 1720.0840272687365,
-			"angle": 0,
-			"strokeColor": "#1e1e1e",
-			"backgroundColor": "transparent",
-			"fillStyle": "solid",
-			"strokeWidth": 2,
-			"strokeStyle": "solid",
-			"roughness": 1,
-			"opacity": 100,
-			"groupIds": [],
-			"frameId": null,
-			"index": "b49",
-			"roundness": null,
-			"seed": 1794759197,
-			"version": 191,
-			"versionNonce": 850644381,
-			"isDeleted": false,
-			"boundElements": [],
-			"updated": 1795749365927,
-			"created": 1795748452074,
-			"link": null,
-			"locked": false,
-			"points": [
-				[
-					0,
-					0
-				],
-				[
-					270.2767795144971,
-					0
-				],
-				[
-					270.2767795144971,
-					1720.0840272687365
-				],
-				[
-					358,
-					1720.0840272687365
-				]
-			],
-			"startBinding": {
-				"elementId": "reservation_service",
-				"mode": "orbit",
-				"fixedPoint": [
-					1.018181818181818,
-					0.7993997727605309
-				]
-			},
-			"endBinding": {
-				"elementId": "shard_repository",
-				"mode": "orbit",
-				"fixedPoint": [
-					-0.01818181818181818,
-					0.5001
-				]
-			},
-			"startArrowhead": null,
-			"endArrowhead": "arrow",
-			"elbowed": true,
-			"fixedSegments": [
-				{
-					"index": 2,
-					"start": [
-						270.2767795144971,
-						0
-					],
-					"end": [
-						270.2767795144971,
-						1720.0840272687365
-					]
-				}
-			],
-			"startIsSpecial": false,
-			"endIsSpecial": false,
-			"hasTextLink": false
-		},
-		{
-			"id": "GQyF57Nj",
-			"type": "arrow",
-			"x": 1806.5947818850584,
-			"y": 3528,
-			"width": 889.6954318796827,
-			"height": 725,
-			"angle": 0,
-			"strokeColor": "#1e1e1e",
-			"backgroundColor": "transparent",
-			"fillStyle": "solid",
-			"strokeWidth": 2,
-			"strokeStyle": "solid",
-			"roughness": 1,
-			"opacity": 100,
-			"groupIds": [],
-			"frameId": null,
-			"index": "b4A",
-			"roundness": null,
-			"seed": 657016541,
-			"version": 283,
-			"versionNonce": 282104115,
-			"isDeleted": false,
-			"boundElements": [],
-			"updated": 1795749269107,
-			"created": 1795748542353,
-			"link": null,
-			"locked": false,
-			"points": [
-				[
-					0,
-					0
-				],
-				[
-					0,
-					-470.89632063013005
-				],
-				[
-					-889.6954318796827,
-					-470.89632063013005
-				],
-				[
-					-889.6954318796827,
-					-725
-				]
-			],
-			"startBinding": {
-				"elementId": "shard_repository",
-				"mode": "orbit",
-				"fixedPoint": [
-					0.08059024813654063,
-					-0.05
-				]
-			},
-			"endBinding": {
-				"elementId": "reservation_model",
-				"mode": "orbit",
-				"fixedPoint": [
-					0.8087859091071992,
-					1.05
-				]
-			},
-			"startArrowhead": null,
-			"endArrowhead": "arrow",
-			"elbowed": true,
-			"fixedSegments": [
-				{
-					"index": 2,
-					"start": [
-						0,
-						-470.89632063013005
-					],
-					"end": [
-						-889.6954318796827,
-						-470.89632063013005
-					]
-				}
-			],
-			"startIsSpecial": false,
-			"endIsSpecial": false,
-			"hasTextLink": false
-		},
-		{
-			"id": "6t010X7h",
-			"type": "arrow",
-			"x": 1872.973951109115,
-			"y": 3528,
-			"width": 536.3867766206026,
-			"height": 725,
-			"angle": 0,
-			"strokeColor": "#1e1e1e",
-			"backgroundColor": "transparent",
-			"fillStyle": "solid",
-			"strokeWidth": 2,
-			"strokeStyle": "solid",
-			"roughness": 1,
-			"opacity": 100,
-			"groupIds": [],
-			"frameId": null,
-			"index": "b4B",
-			"roundness": null,
-			"seed": 1954278973,
-			"version": 84,
-			"versionNonce": 1533385053,
-			"isDeleted": false,
-			"boundElements": [],
-			"updated": 1795748586563,
-			"created": 1795748581926,
-			"link": null,
-			"locked": false,
-			"points": [
-				[
-					0,
-					0
-				],
-				[
-					0,
-					-362.5
-				],
-				[
-					-536.3867766206026,
-					-362.5
-				],
-				[
-					-536.3867766206026,
-					-725
-				]
-			],
-			"startBinding": {
-				"elementId": "shard_repository",
-				"mode": "orbit",
-				"fixedPoint": [
-					0.2817392457851969,
-					-0.05
-				]
-			},
-			"endBinding": {
-				"elementId": "inventory_model",
-				"mode": "orbit",
-				"fixedPoint": [
-					0.7775368923894314,
-					1.05
-				]
-			},
-			"startArrowhead": null,
-			"endArrowhead": "arrow",
-			"elbowed": true,
-			"fixedSegments": null,
-			"startIsSpecial": null,
-			"endIsSpecial": null,
-			"hasTextLink": false
-		},
-		{
-			"id": "alRYJHzv",
-			"type": "arrow",
-			"x": 1857.5037567666302,
-			"y": 1904,
-			"width": 0,
-			"height": 767,
-			"angle": 0,
-			"strokeColor": "#1e1e1e",
-			"backgroundColor": "transparent",
-			"fillStyle": "solid",
-			"strokeWidth": 2,
-			"strokeStyle": "solid",
-			"roughness": 1,
-			"opacity": 100,
-			"groupIds": [],
-			"frameId": null,
-			"index": "b4C",
-			"roundness": null,
-			"seed": 1955112531,
-			"version": 128,
-			"versionNonce": 183802877,
-			"isDeleted": false,
-			"boundElements": [],
-			"updated": 1795748955047,
-			"created": 1795748614526,
-			"link": null,
-			"locked": false,
-			"points": [
-				[
-					0,
-					0
-				],
-				[
-					0,
-					767
-				]
-			],
-			"startBinding": {
-				"elementId": "escrow_service",
-				"mode": "orbit",
-				"fixedPoint": [
-					0.2348598689897885,
-					1.05
-				]
-			},
-			"endBinding": {
-				"elementId": "escrow_model",
-				"mode": "orbit",
-				"fixedPoint": [
-					0.2348598689897885,
-					-0.05
-				]
-			},
-			"startArrowhead": null,
-			"endArrowhead": "arrow",
-			"elbowed": true,
-			"fixedSegments": null,
-			"startIsSpecial": null,
-			"endIsSpecial": null,
-			"hasTextLink": false
-		},
-		{
-			"id": "Q05QaIMM",
-			"type": "arrow",
-			"x": 2046.626241090973,
-			"y": 1904,
-			"width": 883.4067589090268,
-			"height": 767,
-			"angle": 0,
-			"strokeColor": "#1e1e1e",
-			"backgroundColor": "transparent",
-			"fillStyle": "solid",
-			"strokeWidth": 2,
-			"strokeStyle": "solid",
-			"roughness": 1,
-			"opacity": 100,
-			"groupIds": [],
-			"frameId": null,
-			"index": "b4D",
-			"roundness": null,
-			"seed": 907414131,
-			"version": 687,
-			"versionNonce": 2083626013,
-			"isDeleted": false,
-			"boundElements": [],
-			"updated": 1795749154176,
-			"created": 1795748650787,
-			"link": null,
-			"locked": false,
-			"points": [
-				[
-					0,
-					0
-				],
-				[
-					0,
-					279.6866997805223
-				],
-				[
-					883.4067589090268,
-					279.6866997805223
-				],
-				[
-					883.4067589090268,
-					767
-				]
-			],
-			"startBinding": {
-				"elementId": "escrow_service",
-				"mode": "orbit",
-				"fixedPoint": [
-					0.807958306336282,
-					1.05
 				]
 			},
 			"endBinding": {
 				"elementId": "paypal_client",
 				"mode": "orbit",
 				"fixedPoint": [
-					0.5001,
-					-0.05
+					-0.01610481010415786,
+					0.5001
 				]
 			},
 			"startArrowhead": null,
@@ -10644,12 +8839,12 @@ Stacked boxes = number of running instances. Booking Service x 2 is the boundary
 				{
 					"index": 2,
 					"start": [
-						-0.44305867098273666,
-						279.6866997805223
+						-337.6832810553836,
+						0
 					],
 					"end": [
-						883.4067589090268,
-						279.6866997805223
+						-337.6832810553836,
+						1546.0000000000002
 					]
 				}
 			],
@@ -10658,12 +8853,12 @@ Stacked boxes = number of running instances. Booking Service x 2 is the boundary
 			"hasTextLink": false
 		},
 		{
-			"id": "Et0qyH24",
+			"id": "5OTCcVfP",
 			"type": "arrow",
-			"x": 2116,
-			"y": 1838.012,
-			"width": 384.0329999999999,
-			"height": 832.988,
+			"x": 1422.2635191484806,
+			"y": 2030,
+			"width": 535.0360218230654,
+			"height": 724.9999999999995,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
 			"backgroundColor": "transparent",
@@ -10674,15 +8869,15 @@ Stacked boxes = number of running instances. Booking Service x 2 is the boundary
 			"opacity": 100,
 			"groupIds": [],
 			"frameId": null,
-			"index": "b4E",
+			"index": "b3F",
 			"roundness": null,
-			"seed": 674370717,
-			"version": 707,
-			"versionNonce": 800682995,
+			"seed": 8312317,
+			"version": 256,
+			"versionNonce": 1006587443,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1795749001065,
-			"created": 1795748682410,
+			"updated": 1795751715206,
+			"created": 1795751080486,
 			"link": null,
 			"locked": false,
 			"points": [
@@ -10691,24 +8886,351 @@ Stacked boxes = number of running instances. Booking Service x 2 is the boundary
 					0
 				],
 				[
-					384.0329999999999,
-					0
+					0,
+					270.45773858406665
 				],
 				[
-					384.0329999999999,
-					832.988
+					-535.0360218230654,
+					270.45773858406665
+				],
+				[
+					-535.0360218230654,
+					724.9999999999995
 				]
 			],
 			"startBinding": {
-				"elementId": "escrow_service",
+				"elementId": "publication_service",
 				"mode": "orbit",
 				"fixedPoint": [
-					1.018181818181818,
-					0.5001
+					0.30109433165238,
+					1.05
 				]
 			},
 			"endBinding": {
-				"elementId": "payment_model",
+				"elementId": "subscription_model",
+				"mode": "orbit",
+				"fixedPoint": [
+					0.710724051662661,
+					-0.05000000000000379
+				]
+			},
+			"startArrowhead": null,
+			"endArrowhead": "arrow",
+			"elbowed": true,
+			"fixedSegments": [
+				{
+					"index": 2,
+					"start": [
+						0,
+						270.45773858406665
+					],
+					"end": [
+						-535.0360218230654,
+						270.45773858406665
+					]
+				}
+			],
+			"startIsSpecial": false,
+			"endIsSpecial": false,
+			"hasTextLink": false
+		},
+		{
+			"id": "sO44bcIx",
+			"type": "arrow",
+			"x": 2930.1614790552785,
+			"y": 2030,
+			"width": 1973.8156965153503,
+			"height": 724.9999999999995,
+			"angle": 0,
+			"strokeColor": "#1e1e1e",
+			"backgroundColor": "transparent",
+			"fillStyle": "solid",
+			"strokeWidth": 2,
+			"strokeStyle": "solid",
+			"roughness": 1,
+			"opacity": 100,
+			"groupIds": [],
+			"frameId": null,
+			"index": "b3G",
+			"roundness": null,
+			"seed": 2037045213,
+			"version": 95,
+			"versionNonce": 739057437,
+			"isDeleted": false,
+			"boundElements": [],
+			"updated": 1795751109301,
+			"created": 1795751105851,
+			"link": null,
+			"locked": false,
+			"points": [
+				[
+					0,
+					0
+				],
+				[
+					0,
+					362.5
+				],
+				[
+					-1973.8156965153503,
+					362.5
+				],
+				[
+					-1973.8156965153503,
+					724.9999999999995
+				]
+			],
+			"startBinding": {
+				"elementId": "partner_booking_relay_service",
+				"mode": "orbit",
+				"fixedPoint": [
+					0.18230751228872275,
+					1.05
+				]
+			},
+			"endBinding": {
+				"elementId": "subscription_model",
+				"mode": "orbit",
+				"fixedPoint": [
+					0.8962468613467868,
+					-0.05000000000000379
+				]
+			},
+			"startArrowhead": null,
+			"endArrowhead": "arrow",
+			"elbowed": true,
+			"fixedSegments": null,
+			"startIsSpecial": null,
+			"endIsSpecial": null,
+			"hasTextLink": false
+		},
+		{
+			"id": "4nmN3StH",
+			"type": "arrow",
+			"x": 1289,
+			"y": 3550.4359943006607,
+			"width": 480.24249405,
+			"height": 663.4359943006607,
+			"angle": 0,
+			"strokeColor": "#1e1e1e",
+			"backgroundColor": "transparent",
+			"fillStyle": "solid",
+			"strokeWidth": 2,
+			"strokeStyle": "solid",
+			"roughness": 1,
+			"opacity": 100,
+			"groupIds": [],
+			"frameId": null,
+			"index": "b3H",
+			"roundness": null,
+			"seed": 1947428659,
+			"version": 271,
+			"versionNonce": 1931056275,
+			"isDeleted": false,
+			"boundElements": [],
+			"updated": 1795751578679,
+			"created": 1795751144033,
+			"link": null,
+			"locked": false,
+			"points": [
+				[
+					0,
+					0
+				],
+				[
+					-256.38343303571537,
+					0
+				],
+				[
+					-256.38343303571537,
+					-497.22233134946373
+				],
+				[
+					-480.24249405,
+					-497.22233134946373
+				],
+				[
+					-480.24249405,
+					-663.4359943006607
+				]
+			],
+			"startBinding": {
+				"elementId": "pms_repository",
+				"mode": "orbit",
+				"fixedPoint": [
+					-0.014285714285714285,
+					0.8369666191721724
+				]
+			},
+			"endBinding": {
+				"elementId": "subscription_model",
+				"mode": "orbit",
+				"fixedPoint": [
+					0.5001,
+					1.05
+				]
+			},
+			"startArrowhead": null,
+			"endArrowhead": "arrow",
+			"elbowed": true,
+			"fixedSegments": [
+				{
+					"index": 2,
+					"start": [
+						-256.38343303571537,
+						0
+					],
+					"end": [
+						-256.38343303571537,
+						-497.22233134946373
+					]
+				},
+				{
+					"index": 3,
+					"start": [
+						-256.38343303571537,
+						-497.22233134946373
+					],
+					"end": [
+						-480.24249405,
+						-497.22233134946373
+					]
+				}
+			],
+			"startIsSpecial": false,
+			"endIsSpecial": false,
+			"hasTextLink": false
+		},
+		{
+			"id": "knggXz96",
+			"type": "arrow",
+			"x": 1001,
+			"y": 1995.581460001659,
+			"width": 288,
+			"height": 1479.2684713932242,
+			"angle": 0,
+			"strokeColor": "#1e1e1e",
+			"backgroundColor": "transparent",
+			"fillStyle": "solid",
+			"strokeWidth": 2,
+			"strokeStyle": "solid",
+			"roughness": 1,
+			"opacity": 100,
+			"groupIds": [],
+			"frameId": null,
+			"index": "b3I",
+			"roundness": null,
+			"seed": 204265405,
+			"version": 274,
+			"versionNonce": 1119849011,
+			"isDeleted": false,
+			"boundElements": [],
+			"updated": 1795751578679,
+			"created": 1795751186927,
+			"link": null,
+			"locked": false,
+			"points": [
+				[
+					0,
+					0
+				],
+				[
+					141.69695646290143,
+					0
+				],
+				[
+					141.69695646290143,
+					1479.2684713932242
+				],
+				[
+					288,
+					1479.2684713932242
+				]
+			],
+			"startBinding": {
+				"elementId": "subscription_service",
+				"mode": "orbit",
+				"fixedPoint": [
+					1.0161048101041577,
+					0.7631788333471585
+				]
+			},
+			"endBinding": {
+				"elementId": "pms_repository",
+				"mode": "orbit",
+				"fixedPoint": [
+					-0.014285714285714285,
+					0.20708276162402703
+				]
+			},
+			"startArrowhead": null,
+			"endArrowhead": "arrow",
+			"elbowed": true,
+			"fixedSegments": [
+				{
+					"index": 2,
+					"start": [
+						141.69695646290143,
+						0
+					],
+					"end": [
+						141.69695646290143,
+						1479.2684713932242
+					]
+				}
+			],
+			"startIsSpecial": false,
+			"endIsSpecial": false,
+			"hasTextLink": false
+		},
+		{
+			"id": "VjL5pOuu",
+			"type": "arrow",
+			"x": 1505.8458998544809,
+			"y": 2030,
+			"width": 0.8038998544809601,
+			"height": 725,
+			"angle": 0,
+			"strokeColor": "#1e1e1e",
+			"backgroundColor": "transparent",
+			"fillStyle": "solid",
+			"strokeWidth": 2,
+			"strokeStyle": "solid",
+			"roughness": 1,
+			"opacity": 100,
+			"groupIds": [],
+			"frameId": null,
+			"index": "b3J",
+			"roundness": null,
+			"seed": 2079695923,
+			"version": 81,
+			"versionNonce": 100470739,
+			"isDeleted": false,
+			"boundElements": [],
+			"updated": 1795751715206,
+			"created": 1795751209728,
+			"link": null,
+			"locked": false,
+			"points": [
+				[
+					0,
+					0
+				],
+				[
+					-0.8038998544809601,
+					725
+				]
+			],
+			"startBinding": {
+				"elementId": "publication_service",
+				"mode": "orbit",
+				"fixedPoint": [
+					0.5001,
+					1.05
+				]
+			},
+			"endBinding": {
+				"elementId": "publication_model",
 				"mode": "orbit",
 				"fixedPoint": [
 					0.5001,
@@ -10724,12 +9246,12 @@ Stacked boxes = number of running instances. Booking Service x 2 is the boundary
 			"hasTextLink": false
 		},
 		{
-			"id": "o3HsLyOL",
+			"id": "7X6Fcb8S",
 			"type": "arrow",
-			"x": 2930.033,
-			"y": 1904,
-			"width": 1611.0572517581918,
-			"height": 767,
+			"x": 1722,
+			"y": 1964,
+			"width": 923,
+			"height": 791,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
 			"backgroundColor": "transparent",
@@ -10740,15 +9262,81 @@ Stacked boxes = number of running instances. Booking Service x 2 is the boundary
 			"opacity": 100,
 			"groupIds": [],
 			"frameId": null,
-			"index": "b4F",
+			"index": "b3K",
 			"roundness": null,
-			"seed": 565050717,
-			"version": 1051,
-			"versionNonce": 494048435,
+			"seed": 1651887837,
+			"version": 106,
+			"versionNonce": 2047974771,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1795749469947,
-			"created": 1795748737576,
+			"updated": 1795751715206,
+			"created": 1795751228354,
+			"link": null,
+			"locked": false,
+			"points": [
+				[
+					0,
+					0
+				],
+				[
+					923,
+					0
+				],
+				[
+					923,
+					791
+				]
+			],
+			"startBinding": {
+				"elementId": "publication_service",
+				"mode": "orbit",
+				"fixedPoint": [
+					1.0142857142857142,
+					0.7620461996206491
+				]
+			},
+			"endBinding": {
+				"elementId": "rating_snapshot_model",
+				"mode": "orbit",
+				"fixedPoint": [
+					0.5001,
+					-0.05
+				]
+			},
+			"startArrowhead": null,
+			"endArrowhead": "arrow",
+			"elbowed": true,
+			"fixedSegments": null,
+			"startIsSpecial": null,
+			"endIsSpecial": null,
+			"hasTextLink": false
+		},
+		{
+			"id": "Ha7hnwmG",
+			"type": "arrow",
+			"x": 2991.2583957156303,
+			"y": 2030,
+			"width": 1368.5202451955286,
+			"height": 725,
+			"angle": 0,
+			"strokeColor": "#1e1e1e",
+			"backgroundColor": "transparent",
+			"fillStyle": "solid",
+			"strokeWidth": 2,
+			"strokeStyle": "solid",
+			"roughness": 1,
+			"opacity": 100,
+			"groupIds": [],
+			"frameId": null,
+			"index": "b3L",
+			"roundness": null,
+			"seed": 1926623315,
+			"version": 655,
+			"versionNonce": 260461341,
+			"isDeleted": false,
+			"boundElements": [],
+			"updated": 1795751428341,
+			"created": 1795751256173,
 			"link": null,
 			"locked": false,
 			"points": [
@@ -10758,30 +9346,30 @@ Stacked boxes = number of running instances. Booking Service x 2 is the boundary
 				],
 				[
 					0,
-					165.58637237253652
+					264.37849148842906
 				],
 				[
-					-1611.0572517581918,
-					165.58637237253652
+					-1368.5202451955286,
+					264.37849148842906
 				],
 				[
-					-1611.0572517581918,
-					767
+					-1368.5202451955286,
+					725
 				]
 			],
 			"startBinding": {
-				"elementId": "replica_projection_service",
+				"elementId": "partner_booking_relay_service",
 				"mode": "orbit",
 				"fixedPoint": [
-					0.5001,
+					0.3674496839867584,
 					1.05
 				]
 			},
 			"endBinding": {
-				"elementId": "inventory_model",
+				"elementId": "publication_model",
 				"mode": "orbit",
 				"fixedPoint": [
-					0.7241689340660852,
+					0.780328929809766,
 					-0.05
 				]
 			},
@@ -10793,11 +9381,11 @@ Stacked boxes = number of running instances. Booking Service x 2 is the boundary
 					"index": 2,
 					"start": [
 						0,
-						165.58637237253652
+						264.37849148842906
 					],
 					"end": [
-						-1611.0572517581918,
-						165.58637237253652
+						-808.5202451955286,
+						264.37849148842906
 					]
 				}
 			],
@@ -10806,12 +9394,12 @@ Stacked boxes = number of running instances. Booking Service x 2 is the boundary
 			"hasTextLink": false
 		},
 		{
-			"id": "SfPKKPBC",
+			"id": "Gbfu0PD6",
 			"type": "arrow",
-			"x": 3048.0268279886845,
-			"y": 1904,
-			"width": 1102.9938279886846,
-			"height": 767,
+			"x": 3035.033,
+			"y": 3576,
+			"width": 1429.174732602879,
+			"height": 91.73332684191473,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
 			"backgroundColor": "transparent",
@@ -10822,15 +9410,15 @@ Stacked boxes = number of running instances. Booking Service x 2 is the boundary
 			"opacity": 100,
 			"groupIds": [],
 			"frameId": null,
-			"index": "b4G",
+			"index": "b3M",
 			"roundness": null,
-			"seed": 1946011069,
-			"version": 1169,
-			"versionNonce": 1728179133,
+			"seed": 864482781,
+			"version": 165,
+			"versionNonce": 1096141779,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1795749464343,
-			"created": 1795748828279,
+			"updated": 1795751578679,
+			"created": 1795751320534,
 			"link": null,
 			"locked": false,
 			"points": [
@@ -10840,31 +9428,31 @@ Stacked boxes = number of running instances. Booking Service x 2 is the boundary
 				],
 				[
 					0,
-					392.4524343522321
+					91.73332684191473
 				],
 				[
-					-1102.9938279886846,
-					392.4524343522321
+					-1429.174732602879,
+					91.73332684191473
 				],
 				[
-					-1102.9938279886846,
-					767
+					-1429.174732602879,
+					0
 				]
 			],
 			"startBinding": {
-				"elementId": "replica_projection_service",
+				"elementId": "outbox_relay",
 				"mode": "orbit",
 				"fixedPoint": [
-					0.8576570545111653,
+					0.5001,
 					1.05
 				]
 			},
 			"endBinding": {
-				"elementId": "escrow_model",
+				"elementId": "pms_repository",
 				"mode": "orbit",
 				"fixedPoint": [
-					0.5001,
-					-0.05
+					0.740138731897907,
+					1.05
 				]
 			},
 			"startArrowhead": null,
@@ -10875,11 +9463,11 @@ Stacked boxes = number of running instances. Booking Service x 2 is the boundary
 					"index": 2,
 					"start": [
 						0,
-						392.4524343522321
+						91.73332684191473
 					],
 					"end": [
-						-1102.9938279886846,
-						392.4524343522321
+						-869.174732602879,
+						91.73332684191473
 					]
 				}
 			],
@@ -10888,12 +9476,12 @@ Stacked boxes = number of running instances. Booking Service x 2 is the boundary
 			"hasTextLink": false
 		},
 		{
-			"id": "i4cIlQcb",
+			"id": "pDhFdrMl",
 			"type": "arrow",
-			"x": 3101,
-			"y": 1838.012,
-			"width": 1338.4530649623293,
-			"height": 1689.988,
+			"x": 1721,
+			"y": 3510.012,
+			"width": 924.0329999999999,
+			"height": 623.0120000000002,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
 			"backgroundColor": "transparent",
@@ -10904,15 +9492,15 @@ Stacked boxes = number of running instances. Booking Service x 2 is the boundary
 			"opacity": 100,
 			"groupIds": [],
 			"frameId": null,
-			"index": "b4H",
+			"index": "b3N",
 			"roundness": null,
-			"seed": 1490249405,
-			"version": 660,
-			"versionNonce": 1437463251,
+			"seed": 911421405,
+			"version": 88,
+			"versionNonce": 820543709,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1795749269108,
-			"created": 1795749032021,
+			"updated": 1795751335034,
+			"created": 1795751333921,
 			"link": null,
 			"locked": false,
 			"points": [
@@ -10921,36 +9509,98 @@ Stacked boxes = number of running instances. Booking Service x 2 is the boundary
 					0
 				],
 				[
-					315.52905139475115,
+					924.0329999999999,
 					0
 				],
 				[
-					315.52905139475115,
-					1554.3728086187036
-				],
-				[
-					-1022.9240135675782,
-					1554.3728086187036
-				],
-				[
-					-1022.9240135675782,
-					1689.988
+					924.0329999999999,
+					-623.0120000000002
 				]
 			],
 			"startBinding": {
-				"elementId": "replica_projection_service",
+				"elementId": "pms_repository",
 				"mode": "orbit",
 				"fixedPoint": [
-					1.018181818181818,
+					1.0142857142857142,
 					0.5001
 				]
 			},
 			"endBinding": {
-				"elementId": "shard_repository",
+				"elementId": "rating_snapshot_model",
 				"mode": "orbit",
 				"fixedPoint": [
-					0.9032605649467328,
+					0.5001,
+					1.05
+				]
+			},
+			"startArrowhead": null,
+			"endArrowhead": "arrow",
+			"elbowed": true,
+			"fixedSegments": null,
+			"startIsSpecial": null,
+			"endIsSpecial": null,
+			"hasTextLink": false
+		},
+		{
+			"id": "1uoVzhNV",
+			"type": "arrow",
+			"x": 1677.5316326163595,
+			"y": 3444,
+			"width": 1357.5013673836404,
+			"height": 557,
+			"angle": 0,
+			"strokeColor": "#1e1e1e",
+			"backgroundColor": "transparent",
+			"fillStyle": "solid",
+			"strokeWidth": 2,
+			"strokeStyle": "solid",
+			"roughness": 1,
+			"opacity": 100,
+			"groupIds": [],
+			"frameId": null,
+			"index": "b3O",
+			"roundness": null,
+			"seed": 2005652413,
+			"version": 109,
+			"versionNonce": 1123211635,
+			"isDeleted": false,
+			"boundElements": [],
+			"updated": 1795751578679,
+			"created": 1795751344924,
+			"link": null,
+			"locked": false,
+			"points": [
+				[
+					0,
+					0
+				],
+				[
+					0,
+					-274.5124265192544
+				],
+				[
+					1357.5013673836404,
+					-274.5124265192544
+				],
+				[
+					1357.5013673836404,
+					-557
+				]
+			],
+			"startBinding": {
+				"elementId": "pms_repository",
+				"mode": "orbit",
+				"fixedPoint": [
+					0.9107896014675226,
 					-0.05
+				]
+			},
+			"endBinding": {
+				"elementId": "forwarded_booking_model",
+				"mode": "orbit",
+				"fixedPoint": [
+					0.5001,
+					1.05
 				]
 			},
 			"startArrowhead": null,
@@ -10960,23 +9610,12 @@ Stacked boxes = number of running instances. Booking Service x 2 is the boundary
 				{
 					"index": 2,
 					"start": [
-						315.52905139475115,
-						0
+						0,
+						-274.5124265192544
 					],
 					"end": [
-						315.52905139475115,
-						1554.3728086187036
-					]
-				},
-				{
-					"index": 3,
-					"start": [
-						315.52905139475115,
-						1554.3728086187036
-					],
-					"end": [
-						-1022.9240135675782,
-						1554.3728086187036
+						797.5013673836404,
+						-274.5124265192544
 					]
 				}
 			],
@@ -10985,10 +9624,72 @@ Stacked boxes = number of running instances. Booking Service x 2 is the boundary
 			"hasTextLink": false
 		},
 		{
-			"id": "CFbcNElW",
+			"id": "MJ8dMQ07",
 			"type": "arrow",
-			"x": 1945.033,
-			"y": 3528,
+			"x": 1505.042,
+			"y": 3444,
+			"width": 0,
+			"height": 557,
+			"angle": 0,
+			"strokeColor": "#1e1e1e",
+			"backgroundColor": "transparent",
+			"fillStyle": "solid",
+			"strokeWidth": 2,
+			"strokeStyle": "solid",
+			"roughness": 1,
+			"opacity": 100,
+			"groupIds": [],
+			"frameId": null,
+			"index": "b3P",
+			"roundness": null,
+			"seed": 1952062973,
+			"version": 39,
+			"versionNonce": 1797355677,
+			"isDeleted": false,
+			"boundElements": [],
+			"updated": 1795751364536,
+			"created": 1795751363614,
+			"link": null,
+			"locked": false,
+			"points": [
+				[
+					0,
+					0
+				],
+				[
+					0,
+					-557
+				]
+			],
+			"startBinding": {
+				"elementId": "pms_repository",
+				"mode": "orbit",
+				"fixedPoint": [
+					0.5001,
+					-0.05
+				]
+			},
+			"endBinding": {
+				"elementId": "publication_model",
+				"mode": "orbit",
+				"fixedPoint": [
+					0.5001,
+					1.05
+				]
+			},
+			"startArrowhead": null,
+			"endArrowhead": "arrow",
+			"elbowed": true,
+			"fixedSegments": null,
+			"startIsSpecial": null,
+			"endIsSpecial": null,
+			"hasTextLink": false
+		},
+		{
+			"id": "7zvcyE1I",
+			"type": "arrow",
+			"x": 3035.033,
+			"y": 2030,
 			"width": 0,
 			"height": 725,
 			"angle": 0,
@@ -11001,15 +9702,15 @@ Stacked boxes = number of running instances. Booking Service x 2 is the boundary
 			"opacity": 100,
 			"groupIds": [],
 			"frameId": null,
-			"index": "b4I",
+			"index": "b3Q",
 			"roundness": null,
-			"seed": 1417800179,
-			"version": 92,
-			"versionNonce": 708056947,
+			"seed": 2144208819,
+			"version": 109,
+			"versionNonce": 636711123,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1795749077057,
-			"created": 1795749075525,
+			"updated": 1795751432867,
+			"created": 1795751431212,
 			"link": null,
 			"locked": false,
 			"points": [
@@ -11019,25 +9720,25 @@ Stacked boxes = number of running instances. Booking Service x 2 is the boundary
 				],
 				[
 					0,
-					-725
+					725
 				]
 			],
 			"startBinding": {
-				"elementId": "shard_repository",
+				"elementId": "partner_booking_relay_service",
+				"mode": "orbit",
+				"fixedPoint": [
+					0.5001,
+					1.05
+				]
+			},
+			"endBinding": {
+				"elementId": "forwarded_booking_model",
 				"mode": "orbit",
 				"fixedPoint": [
 					0.5001,
 					-0.05
 				]
 			},
-			"endBinding": {
-				"elementId": "escrow_model",
-				"mode": "orbit",
-				"fixedPoint": [
-					0.5001,
-					1.05
-				]
-			},
 			"startArrowhead": null,
 			"endArrowhead": "arrow",
 			"elbowed": true,
@@ -11047,12 +9748,12 @@ Stacked boxes = number of running instances. Booking Service x 2 is the boundary
 			"hasTextLink": false
 		},
 		{
-			"id": "wIjoGipc",
+			"id": "H34YQrtj",
 			"type": "arrow",
-			"x": 2116,
-			"y": 3555.4692376081002,
-			"width": 213,
-			"height": 818.4572376081001,
+			"x": 3206,
+			"y": 1964.012,
+			"width": 1779.9592049073206,
+			"height": 1479.988,
 			"angle": 0,
 			"strokeColor": "#1e1e1e",
 			"backgroundColor": "transparent",
@@ -11063,15 +9764,15 @@ Stacked boxes = number of running instances. Booking Service x 2 is the boundary
 			"opacity": 100,
 			"groupIds": [],
 			"frameId": null,
-			"index": "b4J",
+			"index": "b3R",
 			"roundness": null,
-			"seed": 606727059,
-			"version": 144,
-			"versionNonce": 2074480637,
+			"seed": 1424903155,
+			"version": 402,
+			"versionNonce": 1423782675,
 			"isDeleted": false,
 			"boundElements": [],
-			"updated": 1795749259518,
-			"created": 1795749088278,
+			"updated": 1795751578679,
+			"created": 1795751446916,
 			"link": null,
 			"locked": false,
 			"points": [
@@ -11080,109 +9781,35 @@ Stacked boxes = number of running instances. Booking Service x 2 is the boundary
 					0
 				],
 				[
-					106.5,
+					171.0943750939914,
 					0
 				],
 				[
-					106.5,
-					-818.4572376081001
+					171.0943750939914,
+					1345.0101625960194
 				],
 				[
-					213,
-					-818.4572376081001
+					-1608.8648298133292,
+					1345.0101625960194
+				],
+				[
+					-1608.8648298133292,
+					1479.988
 				]
 			],
 			"startBinding": {
-				"elementId": "shard_repository",
+				"elementId": "partner_booking_relay_service",
 				"mode": "orbit",
 				"fixedPoint": [
 					1.018181818181818,
-					0.17891031340083524
-				]
-			},
-			"endBinding": {
-				"elementId": "payment_model",
-				"mode": "orbit",
-				"fixedPoint": [
-					-0.01818181818181818,
 					0.5001
 				]
 			},
-			"startArrowhead": null,
-			"endArrowhead": "arrow",
-			"elbowed": true,
-			"fixedSegments": null,
-			"startIsSpecial": null,
-			"endIsSpecial": null,
-			"hasTextLink": false
-		},
-		{
-			"id": "iYLyBXND",
-			"type": "arrow",
-			"x": 1945.033,
-			"y": 1904,
-			"width": 237.41150893386884,
-			"height": 1624,
-			"angle": 0,
-			"strokeColor": "#1e1e1e",
-			"backgroundColor": "transparent",
-			"fillStyle": "solid",
-			"strokeWidth": 2,
-			"strokeStyle": "solid",
-			"roughness": 1,
-			"opacity": 100,
-			"groupIds": [],
-			"frameId": null,
-			"index": "b4K",
-			"roundness": null,
-			"seed": 350619571,
-			"version": 519,
-			"versionNonce": 128852083,
-			"isDeleted": false,
-			"boundElements": [],
-			"updated": 1795749269109,
-			"created": 1795749117504,
-			"link": null,
-			"locked": false,
-			"points": [
-				[
-					0,
-					0
-				],
-				[
-					0,
-					40
-				],
-				[
-					237.41150893386884,
-					40
-				],
-				[
-					237.41150893386884,
-					1261.313005920082
-				],
-				[
-					56.88258800707581,
-					1261.313005920082
-				],
-				[
-					56.88258800707581,
-					1624
-				]
-			],
-			"startBinding": {
-				"elementId": "escrow_service",
-				"mode": "orbit",
-				"fixedPoint": [
-					0.5001,
-					1.05
-				]
-			},
 			"endBinding": {
-				"elementId": "shard_repository",
+				"elementId": "pms_repository",
 				"mode": "orbit",
 				"fixedPoint": [
-					0.6724714788093203,
+					0.7193694528254068,
 					-0.05
 				]
 			},
@@ -11191,435 +9818,557 @@ Stacked boxes = number of running instances. Booking Service x 2 is the boundary
 			"elbowed": true,
 			"fixedSegments": [
 				{
-					"index": 3,
+					"index": 2,
 					"start": [
-						237.41150893386884,
-						40
+						171.0943750939914,
+						0
 					],
 					"end": [
-						237.41150893386884,
-						1261.313005920082
+						171.0943750939914,
+						1345.0101625960194
+					]
+				},
+				{
+					"index": 3,
+					"start": [
+						171.0943750939914,
+						1345.0101625960194
+					],
+					"end": [
+						-1048.8648298133292,
+						1345.0101625960194
+					]
+				}
+			],
+			"startIsSpecial": false,
+			"endIsSpecial": false,
+			"hasTextLink": false
+		},
+		{
+			"id": "7hwhxYq1",
+			"type": "arrow",
+			"x": 1340.4462076264845,
+			"y": 2030,
+			"width": 908.3861260461292,
+			"height": 1480.0120000000002,
+			"angle": 0,
+			"strokeColor": "#1e1e1e",
+			"backgroundColor": "transparent",
+			"fillStyle": "solid",
+			"strokeWidth": 2,
+			"strokeStyle": "solid",
+			"roughness": 1,
+			"opacity": 100,
+			"groupIds": [],
+			"frameId": null,
+			"index": "b3S",
+			"roundness": null,
+			"seed": 975888317,
+			"version": 622,
+			"versionNonce": 1132689171,
+			"isDeleted": false,
+			"boundElements": [],
+			"updated": 1795751715206,
+			"created": 1795751554110,
+			"link": null,
+			"locked": false,
+			"points": [
+				[
+					0,
+					0
+				],
+				[
+					0,
+					173.9492483837921
+				],
+				[
+					-908.3861260461292,
+					173.9492483837921
+				],
+				[
+					-908.3861260461292,
+					1285.3847961661613
+				],
+				[
+					-241.17071277941795,
+					1285.3847961661613
+				],
+				[
+					-241.17071277941795,
+					1480.0120000000002
+				],
+				[
+					-51.446207626484465,
+					1480.0120000000002
+				]
+			],
+			"startBinding": {
+				"elementId": "publication_service",
+				"mode": "orbit",
+				"fixedPoint": [
+					0.10629120898096073,
+					1.05
+				]
+			},
+			"endBinding": {
+				"elementId": "pms_repository",
+				"mode": "orbit",
+				"fixedPoint": [
+					-0.014285714285714285,
+					0.5001
+				]
+			},
+			"startArrowhead": null,
+			"endArrowhead": "arrow",
+			"elbowed": true,
+			"fixedSegments": [
+				{
+					"index": 2,
+					"start": [
+						0,
+						173.9492483837921
+					],
+					"end": [
+						-908.3861260461292,
+						173.9492483837921
+					]
+				},
+				{
+					"index": 3,
+					"start": [
+						-908.3861260461292,
+						173.9492483837921
+					],
+					"end": [
+						-908.3861260461292,
+						1285.3847961661613
 					]
 				},
 				{
 					"index": 4,
 					"start": [
-						237.41150893386884,
-						1261.313005920082
+						-908.3861260461292,
+						1285.3847961661613
 					],
 					"end": [
-						56.88258800707581,
-						1261.313005920082
+						-241.17071277941795,
+						1285.3847961661613
 					]
-				}
-			],
-			"startIsSpecial": false,
-			"endIsSpecial": false,
-			"hasTextLink": false
-		},
-		{
-			"id": "7Kq7UBEy",
-			"type": "arrow",
-			"x": 3101,
-			"y": 2737.012,
-			"width": 1044,
-			"height": 0,
-			"angle": 0,
-			"strokeColor": "#1e1e1e",
-			"backgroundColor": "transparent",
-			"fillStyle": "solid",
-			"strokeWidth": 2,
-			"strokeStyle": "solid",
-			"roughness": 1,
-			"opacity": 100,
-			"groupIds": [],
-			"frameId": null,
-			"index": "b4L",
-			"roundness": null,
-			"seed": 1092838963,
-			"version": 81,
-			"versionNonce": 1414826451,
-			"isDeleted": false,
-			"boundElements": [],
-			"updated": 1795749190247,
-			"created": 1795749188841,
-			"link": null,
-			"locked": false,
-			"points": [
-				[
-					0,
-					0
-				],
-				[
-					1044,
-					0
-				]
-			],
-			"startBinding": {
-				"elementId": "paypal_client",
-				"mode": "orbit",
-				"fixedPoint": [
-					1.018181818181818,
-					0.5001
-				]
-			},
-			"endBinding": {
-				"elementId": "payment_gateway",
-				"mode": "orbit",
-				"fixedPoint": [
-					-0.016666666666666666,
-					0.5001
-				]
-			},
-			"startArrowhead": null,
-			"endArrowhead": "arrow",
-			"elbowed": true,
-			"fixedSegments": null,
-			"startIsSpecial": null,
-			"endIsSpecial": null,
-			"hasTextLink": false
-		},
-		{
-			"id": "puJlq7e2",
-			"type": "arrow",
-			"x": 2671,
-			"y": 3594.012,
-			"width": 1210.0300000000002,
-			"height": 1847.8934000000004,
-			"angle": 0,
-			"strokeColor": "#1e1e1e",
-			"backgroundColor": "transparent",
-			"fillStyle": "solid",
-			"strokeWidth": 2,
-			"strokeStyle": "solid",
-			"roughness": 1,
-			"opacity": 100,
-			"groupIds": [],
-			"frameId": null,
-			"index": "b4M",
-			"roundness": null,
-			"seed": 1165255955,
-			"version": 146,
-			"versionNonce": 1689634387,
-			"isDeleted": false,
-			"boundElements": [],
-			"updated": 1795749203196,
-			"created": 1795749201177,
-			"link": null,
-			"locked": false,
-			"points": [
-				[
-					0,
-					0
-				],
-				[
-					1210.0300000000002,
-					0
-				],
-				[
-					1210.0300000000002,
-					-1847.8934000000004
-				]
-			],
-			"startBinding": {
-				"elementId": "outbox_relay",
-				"mode": "orbit",
-				"fixedPoint": [
-					1.018181818181818,
-					0.5001
-				]
-			},
-			"endBinding": {
-				"elementId": "kafka_broker",
-				"mode": "orbit",
-				"fixedPoint": [
-					0.5001,
-					1.009063444108761
-				]
-			},
-			"startArrowhead": null,
-			"endArrowhead": "arrow",
-			"elbowed": true,
-			"fixedSegments": null,
-			"startIsSpecial": null,
-			"endIsSpecial": null,
-			"hasTextLink": false
-		},
-		{
-			"id": "U0Xqll2i",
-			"type": "arrow",
-			"x": 2329,
-			"y": 3624.434568504513,
-			"width": 213,
-			"height": 0,
-			"angle": 0,
-			"strokeColor": "#1e1e1e",
-			"backgroundColor": "transparent",
-			"fillStyle": "solid",
-			"strokeWidth": 2,
-			"strokeStyle": "solid",
-			"roughness": 1,
-			"opacity": 100,
-			"groupIds": [],
-			"frameId": null,
-			"index": "b4O",
-			"roundness": null,
-			"seed": 1831699069,
-			"version": 42,
-			"versionNonce": 1468795357,
-			"isDeleted": false,
-			"boundElements": [],
-			"updated": 1795749278022,
-			"created": 1795749275163,
-			"link": null,
-			"locked": false,
-			"points": [
-				[
-					0,
-					0
-				],
-				[
-					-213,
-					0
-				]
-			],
-			"startBinding": {
-				"elementId": "outbox_relay",
-				"mode": "orbit",
-				"fixedPoint": [
-					-0.01818181818181818,
-					0.7536214042042767
-				]
-			},
-			"endBinding": {
-				"elementId": "shard_repository",
-				"mode": "orbit",
-				"fixedPoint": [
-					1.018181818181818,
-					0.7536214042042767
-				]
-			},
-			"startArrowhead": null,
-			"endArrowhead": "arrow",
-			"elbowed": true,
-			"fixedSegments": null,
-			"startIsSpecial": null,
-			"endIsSpecial": null,
-			"hasTextLink": false
-		},
-		{
-			"id": "NuW4FX2b",
-			"type": "arrow",
-			"x": 1945.033,
-			"y": 3660,
-			"width": 0,
-			"height": 454,
-			"angle": 0,
-			"strokeColor": "#1e1e1e",
-			"backgroundColor": "transparent",
-			"fillStyle": "solid",
-			"strokeWidth": 2,
-			"strokeStyle": "solid",
-			"roughness": 1,
-			"opacity": 100,
-			"groupIds": [],
-			"frameId": null,
-			"index": "b4P",
-			"roundness": null,
-			"seed": 628744659,
-			"version": 78,
-			"versionNonce": 49155219,
-			"isDeleted": false,
-			"boundElements": [],
-			"updated": 1795749301232,
-			"created": 1795749300236,
-			"link": null,
-			"locked": false,
-			"points": [
-				[
-					0,
-					0
-				],
-				[
-					0,
-					454
-				]
-			],
-			"startBinding": {
-				"elementId": "shard_repository",
-				"mode": "orbit",
-				"fixedPoint": [
-					0.5001,
-					1.05
-				]
-			},
-			"endBinding": {
-				"elementId": "booking_vn__top",
-				"mode": "orbit",
-				"fixedPoint": [
-					0.5001,
-					-0.21428571428571427
-				]
-			},
-			"startArrowhead": null,
-			"endArrowhead": "arrow",
-			"elbowed": true,
-			"fixedSegments": null,
-			"startIsSpecial": null,
-			"endIsSpecial": null,
-			"hasTextLink": false
-		},
-		{
-			"id": "l1o8faRJ",
-			"type": "arrow",
-			"x": 2048.8633807684373,
-			"y": 3660,
-			"width": 451.1696192315626,
-			"height": 454,
-			"angle": 0,
-			"strokeColor": "#1e1e1e",
-			"backgroundColor": "transparent",
-			"fillStyle": "solid",
-			"strokeWidth": 2,
-			"strokeStyle": "solid",
-			"roughness": 1,
-			"opacity": 100,
-			"groupIds": [],
-			"frameId": null,
-			"index": "b4Q",
-			"roundness": null,
-			"seed": 231176829,
-			"version": 166,
-			"versionNonce": 1206039741,
-			"isDeleted": false,
-			"boundElements": [],
-			"updated": 1795749312633,
-			"created": 1795749310398,
-			"link": null,
-			"locked": false,
-			"points": [
-				[
-					0,
-					0
-				],
-				[
-					0,
-					227
-				],
-				[
-					451.1696192315626,
-					227
-				],
-				[
-					451.1696192315626,
-					454
-				]
-			],
-			"startBinding": {
-				"elementId": "shard_repository",
-				"mode": "orbit",
-				"fixedPoint": [
-					0.814737517480113,
-					1.05
-				]
-			},
-			"endBinding": {
-				"elementId": "booking_th__top",
-				"mode": "orbit",
-				"fixedPoint": [
-					0.5001,
-					-0.21428571428571427
-				]
-			},
-			"startArrowhead": null,
-			"endArrowhead": "arrow",
-			"elbowed": true,
-			"fixedSegments": null,
-			"startIsSpecial": null,
-			"endIsSpecial": null,
-			"hasTextLink": false
-		},
-		{
-			"id": "KnkoWlYO",
-			"type": "arrow",
-			"x": 2500.033,
-			"y": 3660,
-			"width": 1172.207340363328,
-			"height": 122.14668737142301,
-			"angle": 0,
-			"strokeColor": "#1e1e1e",
-			"backgroundColor": "transparent",
-			"fillStyle": "solid",
-			"strokeWidth": 2,
-			"strokeStyle": "solid",
-			"roughness": 1,
-			"opacity": 100,
-			"groupIds": [],
-			"frameId": null,
-			"index": "b4R",
-			"roundness": null,
-			"seed": 143706589,
-			"version": 168,
-			"versionNonce": 38646451,
-			"isDeleted": false,
-			"boundElements": [],
-			"updated": 1795749333647,
-			"created": 1795749323129,
-			"link": null,
-			"locked": false,
-			"points": [
-				[
-					0,
-					0
-				],
-				[
-					0,
-					122.14668737142301
-				],
-				[
-					-1172.207340363328,
-					122.14668737142301
-				],
-				[
-					-1172.207340363328,
-					0
-				]
-			],
-			"startBinding": {
-				"elementId": "outbox_relay",
-				"mode": "orbit",
-				"fixedPoint": [
-					0.5001,
-					1.05
-				]
-			},
-			"endBinding": {
-				"elementId": "directory_repository",
-				"mode": "orbit",
-				"fixedPoint": [
-					0.7509868473838541,
-					1.05
-				]
-			},
-			"startArrowhead": null,
-			"endArrowhead": "arrow",
-			"elbowed": true,
-			"fixedSegments": [
+				},
 				{
-					"index": 2,
+					"index": 5,
 					"start": [
-						0,
-						122.14668737142301
+						-241.17071277941795,
+						1285.3847961661613
 					],
 					"end": [
-						-1172.207340363328,
-						122.14668737142301
+						-241.17071277941795,
+						1480.0120000000002
 					]
 				}
 			],
 			"startIsSpecial": false,
 			"endIsSpecial": false,
 			"hasTextLink": false
+		},
+		{
+			"angle": 0,
+			"strokeColor": "#154360",
+			"backgroundColor": "#1F618D",
+			"fillStyle": "solid",
+			"strokeWidth": 2,
+			"strokeStyle": "solid",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [
+				"listing_source_model_group"
+			],
+			"frameId": null,
+			"roundness": {
+				"type": 3,
+				"value": 12
+			},
+			"seed": 90101,
+			"version": 1,
+			"versionNonce": 630707,
+			"isDeleted": false,
+			"boundElements": [
+				{
+					"id": "7X6Fcb8S",
+					"type": "arrow"
+				},
+				{
+					"id": "pDhFdrMl",
+					"type": "arrow"
+				}
+			],
+			"updated": 1795751335034,
+			"link": null,
+			"locked": false,
+			"id": "listing_source_model",
+			"type": "rectangle",
+			"x": 1888,
+			"y": 2761,
+			"width": 420,
+			"height": 120,
+			"customData": {
+				"legacyTextWrap": true
+			},
+			"index": "b3T",
+			"created": null,
+			"hasTextLink": false
+		},
+		{
+			"angle": 0,
+			"strokeColor": "#ffffff",
+			"backgroundColor": "transparent",
+			"fillStyle": "solid",
+			"strokeWidth": 1,
+			"strokeStyle": "solid",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [
+				"listing_source_model_group"
+			],
+			"frameId": null,
+			"roundness": null,
+			"seed": 90102,
+			"version": 1,
+			"versionNonce": 630714,
+			"isDeleted": false,
+			"boundElements": [],
+			"updated": 1795685510941,
+			"link": null,
+			"locked": false,
+			"id": "LsrcName",
+			"type": "text",
+			"x": 1977.88,
+			"y": 2785.25,
+			"width": 240.24,
+			"height": 26.25,
+			"text": "Listing Source Replica",
+			"originalText": "Listing Source Replica",
+			"rawText": "Listing Source Replica",
+			"fontSize": 21,
+			"fontFamily": 7,
+			"textAlign": "center",
+			"verticalAlign": "top",
+			"containerId": null,
+			"autoResize": true,
+			"lineHeight": 1.25,
+			"index": "b3U",
+			"created": null,
+			"hasTextLink": false,
+			"labelPosition": null,
+			"baseFontSize": null
+		},
+		{
+			"angle": 0,
+			"strokeColor": "#ffffff",
+			"backgroundColor": "transparent",
+			"fillStyle": "solid",
+			"strokeWidth": 1,
+			"strokeStyle": "solid",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [
+				"listing_source_model_group"
+			],
+			"frameId": null,
+			"roundness": null,
+			"seed": 90103,
+			"version": 1,
+			"versionNonce": 630721,
+			"isDeleted": false,
+			"boundElements": [],
+			"updated": 1795685510941,
+			"link": null,
+			"locked": false,
+			"id": "LsrcKind",
+			"type": "text",
+			"x": 2000.5,
+			"y": 2815.25,
+			"width": 195.0,
+			"height": 18.75,
+			"text": "[Component: Domain Model]",
+			"originalText": "[Component: Domain Model]",
+			"rawText": "[Component: Domain Model]",
+			"fontSize": 15,
+			"fontFamily": 7,
+			"textAlign": "center",
+			"verticalAlign": "top",
+			"containerId": null,
+			"autoResize": true,
+			"lineHeight": 1.25,
+			"index": "b3V",
+			"created": null,
+			"hasTextLink": false,
+			"labelPosition": null,
+			"baseFontSize": null
+		},
+		{
+			"angle": 0,
+			"strokeColor": "#ffffff",
+			"backgroundColor": "transparent",
+			"fillStyle": "solid",
+			"strokeWidth": 1,
+			"strokeStyle": "solid",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [
+				"listing_source_model_group"
+			],
+			"frameId": null,
+			"roundness": null,
+			"seed": 90104,
+			"version": 1,
+			"versionNonce": 630728,
+			"isDeleted": false,
+			"boundElements": [],
+			"updated": 1795685510941,
+			"link": null,
+			"locked": false,
+			"id": "LsrcDesc",
+			"type": "text",
+			"x": 1956.04,
+			"y": 2839.25,
+			"width": 283.92,
+			"height": 17.5,
+			"text": "Copies of providers, branches and rooms",
+			"originalText": "Copies of providers, branches and rooms",
+			"rawText": "Copies of providers, branches and rooms",
+			"fontSize": 14,
+			"fontFamily": 7,
+			"textAlign": "center",
+			"verticalAlign": "top",
+			"containerId": null,
+			"autoResize": true,
+			"lineHeight": 1.25,
+			"index": "b3W",
+			"created": null,
+			"hasTextLink": false,
+			"labelPosition": null,
+			"baseFontSize": null
+		},
+		{
+			"id": "LsrcUses",
+			"type": "arrow",
+			"x": 1722,
+			"y": 1996,
+			"width": 376,
+			"height": 759,
+			"angle": 0,
+			"strokeColor": "#1e1e1e",
+			"backgroundColor": "transparent",
+			"fillStyle": "solid",
+			"strokeWidth": 2,
+			"strokeStyle": "solid",
+			"roughness": 1,
+			"opacity": 100,
+			"groupIds": [],
+			"frameId": null,
+			"index": "b3X",
+			"roundness": null,
+			"seed": 90105,
+			"version": 1,
+			"versionNonce": 630735,
+			"isDeleted": false,
+			"boundElements": [],
+			"updated": 1795751715206,
+			"created": 1795751228354,
+			"link": null,
+			"locked": false,
+			"points": [
+				[
+					0,
+					0
+				],
+				[
+					376,
+					0
+				],
+				[
+					376,
+					759
+				]
+			],
+			"startBinding": {
+				"elementId": "publication_service",
+				"mode": "orbit",
+				"fixedPoint": [
+					1.0142857142857142,
+					0.7620461996206491
+				]
+			},
+			"endBinding": {
+				"elementId": "rating_snapshot_model",
+				"mode": "orbit",
+				"fixedPoint": [
+					0.5001,
+					-0.05
+				]
+			},
+			"startArrowhead": null,
+			"endArrowhead": "arrow",
+			"elbowed": true,
+			"fixedSegments": null,
+			"startIsSpecial": null,
+			"endIsSpecial": null,
+			"hasTextLink": false
+		},
+		{
+			"id": "LsrcMaps",
+			"type": "arrow",
+			"x": 1640,
+			"y": 3444,
+			"width": 458,
+			"height": 557,
+			"angle": 0,
+			"strokeColor": "#1e1e1e",
+			"backgroundColor": "transparent",
+			"fillStyle": "solid",
+			"strokeWidth": 2,
+			"strokeStyle": "solid",
+			"roughness": 1,
+			"opacity": 100,
+			"groupIds": [],
+			"frameId": null,
+			"index": "b3Y",
+			"roundness": null,
+			"seed": 90106,
+			"version": 1,
+			"versionNonce": 630742,
+			"isDeleted": false,
+			"boundElements": [],
+			"updated": 1795751335034,
+			"created": 1795751333921,
+			"link": null,
+			"locked": false,
+			"points": [
+				[
+					0,
+					0
+				],
+				[
+					0,
+					-424
+				],
+				[
+					458,
+					-424
+				],
+				[
+					458,
+					-557
+				]
+			],
+			"startBinding": {
+				"elementId": "pms_repository",
+				"mode": "orbit",
+				"fixedPoint": [
+					1.0142857142857142,
+					0.5001
+				]
+			},
+			"endBinding": {
+				"elementId": "rating_snapshot_model",
+				"mode": "orbit",
+				"fixedPoint": [
+					0.5001,
+					1.05
+				]
+			},
+			"startArrowhead": null,
+			"endArrowhead": "arrow",
+			"elbowed": true,
+			"fixedSegments": null,
+			"startIsSpecial": null,
+			"endIsSpecial": null,
+			"hasTextLink": false
+		},
+		{
+			"angle": 0,
+			"strokeColor": "#1a1a1a",
+			"backgroundColor": "transparent",
+			"fillStyle": "solid",
+			"strokeWidth": 1,
+			"strokeStyle": "solid",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [],
+			"frameId": null,
+			"roundness": null,
+			"seed": 90107,
+			"version": 1,
+			"versionNonce": 630749,
+			"isDeleted": false,
+			"boundElements": [],
+			"updated": 1795751281276,
+			"link": null,
+			"locked": false,
+			"id": "LsrcUsLb",
+			"type": "text",
+			"x": 2112,
+			"y": 2500,
+			"width": 41.009765625,
+			"height": 22.5,
+			"text": "Uses",
+			"originalText": "Uses",
+			"rawText": "Uses",
+			"fontSize": 18,
+			"fontFamily": 2,
+			"textAlign": "left",
+			"verticalAlign": "top",
+			"containerId": null,
+			"autoResize": true,
+			"lineHeight": 1.25,
+			"index": "b3Z",
+			"created": null,
+			"hasTextLink": false,
+			"labelPosition": null,
+			"baseFontSize": null
+		},
+		{
+			"angle": 0,
+			"strokeColor": "#1a1a1a",
+			"backgroundColor": "transparent",
+			"fillStyle": "solid",
+			"strokeWidth": 1,
+			"strokeStyle": "solid",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [],
+			"frameId": null,
+			"roundness": null,
+			"seed": 90108,
+			"version": 1,
+			"versionNonce": 630756,
+			"isDeleted": false,
+			"boundElements": [],
+			"updated": 1795751366168,
+			"link": null,
+			"locked": false,
+			"id": "LsrcMpLb",
+			"type": "text",
+			"x": 1830,
+			"y": 2992,
+			"width": 44.015625,
+			"height": 22.5,
+			"text": "Maps",
+			"originalText": "Maps",
+			"rawText": "Maps",
+			"fontSize": 18,
+			"fontFamily": 2,
+			"textAlign": "left",
+			"verticalAlign": "top",
+			"containerId": null,
+			"autoResize": true,
+			"lineHeight": 1.25,
+			"index": "b3a",
+			"created": null,
+			"hasTextLink": false,
+			"labelPosition": null,
+			"baseFontSize": null
 		}
 	],
 	"appState": {
@@ -11641,10 +10390,10 @@ Stacked boxes = number of running instances. Booking Service x 2 is the boundary
 		"currentItemEndArrowhead": "arrow",
 		"currentItemArrowType": "elbow",
 		"currentItemFrameRole": null,
-		"scrollX": 592.3563466934643,
-		"scrollY": -305.33552700722623,
+		"scrollX": 123.06747710889451,
+		"scrollY": -91.38375303618216,
 		"zoom": {
-			"value": 0.209035
+			"value": 0.22213
 		},
 		"currentItemRoundness": "round",
 		"gridSize": 20,
@@ -11673,7 +10422,7 @@ Stacked boxes = number of running instances. Booking Service x 2 is the boundary
 		},
 		"objectsSnapModeEnabled": false,
 		"activeTool": {
-			"type": "selection",
+			"type": "hand",
 			"customType": null,
 			"locked": false,
 			"fromSelection": false,
