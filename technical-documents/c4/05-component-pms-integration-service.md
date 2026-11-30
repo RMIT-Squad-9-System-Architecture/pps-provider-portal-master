@@ -40,6 +40,21 @@ Sơ đồ và SVG lấy các quan hệ từ spec §5. Bốn khung nét đứt ph
 
 Màu (người dùng chọn 2026-11-30, theo D08 và D10): mọi chữ trong box có nền màu là trắng, đậm (font Lilita One); chữ ngoài box giữ màu tối. Component có nền `#1F618D`, viền `#154360`, theo cặp nền đậm - chữ trắng của [[obsidian-skills/obsidian-skills/03-mermaid-guidelines|Mermaid Guidelines]]. Cách này lệch [[c4-rules/03-excalidraw-c4-drawing#2. Ký hiệu element|C4 Rules §2]] (nền `#85BBF0`, chữ `#1a1a1a`). Spec ở §5 không chứa màu, nên sinh lại sơ đồ thì giữ các màu này.
 
+### View chia theo CL-03
+
+Người dùng duyệt bốn view ngày 2026-11-30 ([[assignment-requirements/clarifications/03-2026-11-30-c4-diagram-views|CL-03]]). Sơ đồ đầy đủ ở trên giữ nguyên.
+
+| View | Nội dung |
+|---|---|
+| [[technical-documents/c4/05-pms-integration-view-0-overview.excalidraw\|View 0]] ([SVG](05-pms-integration-view-0-overview.excalidraw.svg)) | Tổng quan |
+| [[technical-documents/c4/05-pms-integration-view-1-plan.excalidraw\|View 1]] ([SVG](05-pms-integration-view-1-plan.excalidraw.svg)) | Gói PMS |
+| [[technical-documents/c4/05-pms-integration-view-2-publication.excalidraw\|View 2]] ([SVG](05-pms-integration-view-2-publication.excalidraw.svg)) | Publish phòng |
+| [[technical-documents/c4/05-pms-integration-view-3-relay.excalidraw\|View 3]] ([SVG](05-pms-integration-view-3-relay.excalidraw.svg)) | Chuyển tiếp booking đối tác |
+
+Quy ước trên view: nhãn mũi tên in đậm, gồm động từ và đối tượng; mũi tên ra ngoài process ghi thêm `[công nghệ]` ở dòng dưới, mũi tên không ghi là lời gọi trong process. Khung đứt là ranh giới container và các layer; box xếp chồng là số instance.
+
+Hai điểm còn lệch: view không có legend, trong khi [[c4-rules/03-excalidraw-c4-drawing#5. Legend và trình bày|C4 Rules §5]] bắt buộc; nhãn mũi tên của view chi tiết hơn nhãn trên sơ đồ đầy đủ (bốn view dùng cùng một bộ nhãn).
+
 ## 2. Element
 
 Cột "Trạng thái" cho biết căn cứ của trách nhiệm: ✅ là đã chốt, 📝 là đề xuất kèm mã PQ, 🤝 là chờ đối tác. State machine SM-14 → SM-18 ở HO-M1-03 vẫn là đề xuất của D04.

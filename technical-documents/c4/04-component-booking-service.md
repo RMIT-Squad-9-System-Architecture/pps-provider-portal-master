@@ -38,6 +38,21 @@ Sơ đồ và SVG lấy các quan hệ từ spec ở §5. Bên trong ranh giới
 
 Màu (người dùng chọn 2026-11-29): mọi chữ trong box có nền màu là trắng, đậm (font Lilita One); chữ ngoài box giữ màu tối. Component có nền `#1F618D`, viền `#154360`, theo cặp nền đậm - chữ trắng của [[obsidian-skills/obsidian-skills/03-mermaid-guidelines|Mermaid Guidelines]]. Cách này lệch [[c4-rules/03-excalidraw-c4-drawing#2. Ký hiệu element|C4 Rules §2]] (nền `#85BBF0`, chữ `#1a1a1a`). Spec ở §5 không chứa màu, nên sinh lại sơ đồ thì giữ các màu này.
 
+### View chia theo CL-03
+
+Người dùng duyệt bốn view ngày 2026-11-30 ([[assignment-requirements/clarifications/03-2026-11-30-c4-diagram-views|CL-03]]). Sơ đồ đầy đủ ở trên giữ nguyên.
+
+| View | Nội dung |
+|---|---|
+| [[technical-documents/c4/04-booking-service-view-0-overview.excalidraw\|View 0]] ([SVG](04-booking-service-view-0-overview.excalidraw.svg)) | Tổng quan |
+| [[technical-documents/c4/04-booking-service-view-1-lifecycle.excalidraw\|View 1]] ([SVG](04-booking-service-view-1-lifecycle.excalidraw.svg)) | Vòng đời booking |
+| [[technical-documents/c4/04-booking-service-view-2-escrow.excalidraw\|View 2]] ([SVG](04-booking-service-view-2-escrow.excalidraw.svg)) | Escrow và thanh toán |
+| [[technical-documents/c4/04-booking-service-view-3-sync.excalidraw\|View 3]] ([SVG](04-booking-service-view-3-sync.excalidraw.svg)) | Đồng bộ bản sao và outbox |
+
+Quy ước trên view: nhãn mũi tên in đậm, gồm động từ và đối tượng; mũi tên ra ngoài process ghi thêm `[công nghệ]` ở dòng dưới, mũi tên không ghi là lời gọi trong process. Khung đứt là ranh giới container và các layer; box xếp chồng là số instance.
+
+Hai điểm còn lệch: view không có legend, trong khi [[c4-rules/03-excalidraw-c4-drawing#5. Legend và trình bày|C4 Rules §5]] bắt buộc; nhãn mũi tên của view chi tiết hơn nhãn trên sơ đồ đầy đủ (bốn view dùng cùng một bộ nhãn).
+
 ## 2. Element
 
 Cột "Trạng thái" cho biết căn cứ của trách nhiệm đó: ✅ là đã chốt, 📝 là đề xuất kèm mã PQ. State machine SM-07 → SM-11, SM-18 ở HO-M1-03 vẫn là đề xuất chờ team review, nên chỉ ghi ✅ cho phần có nguồn đã chốt (R13 qua Q-D04-3, PQ-13, PQ-37, PQ-43, PQ-44, PQ-119, PQ-60, Q-03).
