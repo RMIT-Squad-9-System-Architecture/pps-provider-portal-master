@@ -42,6 +42,9 @@ created: 2026-11-28
 | D18-14 | Create quá `deadlineAt` mà chưa có dòng: lưu dòng khóa đã đóng rồi mới trả `BOOKING_NOT_FOUND`; SM-17, field guide 05 §3.4, D11 §4, §5 đã sửa, chờ Luong Chi Bach và Minh review | Tran Dinh Hai 2026-11-30 |
 | D18-15 | `pms.booking.outcome` giữ tin ít nhất 7 ngày; Booking Relay lưu outcome đã gửi (không giữ chữ tự do) và gửi lại cùng `outcomeId` khi bên đặt yêu cầu | Tran Dinh Hai 2026-11-30 |
 | D18-16 | Một đơn mua gói chờ trả tiền cho mỗi provider; bấm mua lại mở lại đơn đó. SM-14, field guide 05 §3.1, D11, D14 đã sửa, chờ Luong Chi Bach và Minh review | Tran Dinh Hai 2026-11-30 |
+| D18-17 | `deadlineAt` gửi cho chủ phòng = `sentAt` + 30 s, dung sai lệch giờ 5 s; PMS vẫn chỉ chuyển lần gửi còn trong 10 s. Bản nháp contract, walkthrough §4, §7, Rationale tích hợp 04 đã sửa; SM-17 và D11 chờ owner (§5) | Tran Dinh Hai 2026-11-30 (đồng ý đề xuất của Team 18) |
+| D18-18 | `BOOKING_NOT_FOUND` chỉ là kết quả cuối khi chủ phòng bảo đảm không create nào còn commit được: PP Squad 9 có (D18-14), với PP Squad 10 thì đối soát tiếp | Tran Dinh Hai 2026-11-30 (theo K90 của Team 18) |
+| D18-19 | Gửi lại outcome bằng tay tra theo `squadCode` và `orderId`; không thấy thì báo rõ một trong ba trường hợp, không câu nào làm bên đặt tự hoàn tiền | Tran Dinh Hai 2026-11-30 (trường hợp thứ ba theo Team 19) |
 
 ## 3. Còn chờ
 
@@ -80,6 +83,8 @@ D18 không sửa tài liệu của Minh, Bách. Các chỗ dưới đây đang l
 | D11 §5 "Commit muộn" (Minh, PR #92) | ✅ Đã làm ở PR #92 (vào `main` 2026-11-29). Đoạn "chờ CP và Squad 10 thống nhất ở D18" đổi thành trỏ tới kết quả PQ-55 | PQ-55 |
 | [[design-rationales/architecture-design-rationales/09-gcp-observability-rationale\|Rationale 09]] (Minh) | ✅ 2026-11-30 (chờ Minh review). Thêm nguồn cảnh báo từ log thứ ba bên cạnh DLT và outbox: dòng log hỏi lại của Booking Relay có thời gian chờ quá 30 phút | D18-6 |
 | Sổ PQ trong PR #92 (Minh) | ✅ Đã làm ở PR #92 (vào `main` 2026-11-29). PQ-65 (trước là PQ-63) chuyển sang Đã chốt theo D18-2 | D18-2 |
+| SM-17 T1 (Bách) | ✅ Tran Dinh Hai sửa 2026-11-30 trong PR #121 (Luong Chi Bach giao toàn quyền phần PMS cho Tran Dinh Hai), chờ Bách review: guard "chưa qua `deadlineAt`" đổi dung sai lệch đồng hồ từ 2 s thành 5 s; `deadlineAt` từ PMS nay là `sentAt` + 30 s. Không đổi bước chuyển hay bảng | D18-17 |
+| D11 §4 dòng "Create tới khi đã qua `deadlineAt`" (Minh) | ✅ Tran Dinh Hai sửa 2026-11-30 trong PR #121, chờ Tran Nhat Minh review: "dung sai lệch đồng hồ 2 s" thành 5 s. Không đổi component hay sơ đồ | D18-17 |
 
 ### 5.1. SM-17: đề nghị chi tiết
 
@@ -87,7 +92,7 @@ D18 không sửa tài liệu của Minh, Bách. Các chỗ dưới đây đang l
 
 | # | Từ | Sự kiện | Guard | Đến | Hành động | Nguồn |
 |---|---|---|---|---|---|---|
-| T1 (thêm guard) | `[*]` | Create request từ PMS | Chưa có dòng cho `pms_booking_id`, chưa qua `deadlineAt` (dung sai lệch đồng hồ 2 s), cùng các guard T1 hiện có | `RECEIVED` | Như T1 hiện có | PQ-55 |
+| T1 (thêm guard) | `[*]` | Create request từ PMS | Chưa có dòng cho `pms_booking_id`, chưa qua `deadlineAt` (dung sai lệch đồng hồ 5 s, D18-17; trước là 2 s), cùng các guard T1 hiện có | `RECEIVED` | Như T1 hiện có | PQ-55 |
 | T1c | `[*]` | Create request từ PMS | Chưa có dòng cho `pms_booking_id` và đã qua `deadlineAt` | Không tạo dòng | Không tạo booking; trả `BOOKING_NOT_FOUND` (`retryable` false) | PQ-55 |
 | T1d | Trạng thái hiện có của dòng | Create request từ PMS với khóa đã có dòng (gửi lại) | Dòng đã có cho `pms_booking_id` | Giữ trạng thái | Không tạo booking thứ hai. Dòng `CANCELLED` từ T8 (`booking_id` `NULL`): trả `BOOKING_NOT_FOUND`. Dòng còn `RECEIVED`: xử lý như T7. Trạng thái khác: trả kết quả đã lưu | PQ-55 |
 | T6b | `RECEIVED` | Cancel request từ PMS | Create của cùng `pms_booking_id` chưa có kết quả | Giữ `RECEIVED` | Trả `BOOKING_IN_PROGRESS`, `retryable` true | D18-1 |
