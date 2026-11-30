@@ -109,7 +109,8 @@ Rating statistics
 and reviews ^b633d36d
 
 Utility
-[Container: TypeScript]
+[Container:
+TypeScript]
 Validation, address
 policy, money, dates ^35cc3a54
 
@@ -131,9 +132,9 @@ dialogs ^c91965bf
 
 HttpUtil
 [Container: Axios]
-REST helper class: token
-header, errors, one safe
-retry ^c5768c4e
+REST helper class:
+token header, errors,
+one safe retry ^c5768c4e
 
 URL Config
 [Container: JSON]
@@ -145,19 +146,19 @@ API Gateway
 Single REST entry of the backend ^97aad6bb
 
 Google Identity
-[External System: OIDC
-provider]
-Provider sign-in page ^25abe19a
+[External System:
+OIDC provider]
+Provider sign-in
+page ^25abe19a
 
 PayPal Sandbox
 [External System:
 Payment gateway]
-Approval page of the
-PMS fee ^d189003f
+Approval page of
+the PMS fee ^d189003f
 
 Cloudflare R2
-[External System: S3 object
-storage]
+[External System: S3 object storage]
 Public room images, logos ^29256640
 
 Uses in browser
@@ -188,7 +189,8 @@ Stores session
 Supplies token, sends
 refresh, logout [function call] ^7dd87f41
 
-Renders feature
+Renders
+feature
 components
 [props] ^35ceb11b
 
@@ -235,8 +237,7 @@ Loads logo
 [HTTPS] ^75de6167
 
 Loads room
-images
-[HTTPS] ^cdf92f56
+images [HTTPS] ^cdf92f56
 
 Legend ^632cf1c4
 
@@ -354,7 +355,7 @@ None here: one SPA, served as static files by one nginx. ^ca14484a
    "x": 0,
    "y": 206,
    "width": 1180,
-   "height": 1130,
+   "height": 1080,
    "angle": 0,
    "strokeColor": "#444444",
    "backgroundColor": "transparent",
@@ -384,7 +385,7 @@ None here: one SPA, served as static files by one nginx. ^ca14484a
    "id": "d80ceac2",
    "type": "text",
    "x": 28,
-   "y": 1311.6,
+   "y": 1261.6,
    "width": 260.0,
    "height": 18.4,
    "angle": 0,
@@ -426,9 +427,9 @@ None here: one SPA, served as static files by one nginx. ^ca14484a
    "id": "web_boundary",
    "type": "rectangle",
    "x": 8,
-   "y": 366,
+   "y": 358,
    "width": 1164,
-   "height": 938,
+   "height": 896,
    "angle": 0,
    "strokeColor": "#444444",
    "backgroundColor": "transparent",
@@ -458,7 +459,7 @@ None here: one SPA, served as static files by one nginx. ^ca14484a
    "id": "e606cf1c",
    "type": "text",
    "x": 36,
-   "y": 1279.6,
+   "y": 1229.6,
    "width": 300.0,
    "height": 18.4,
    "angle": 0,
@@ -618,7 +619,7 @@ None here: one SPA, served as static files by one nginx. ^ca14484a
    "id": "main",
    "type": "rectangle",
    "x": 30,
-   "y": 396,
+   "y": 382,
    "width": 230,
    "height": 86,
    "angle": 0,
@@ -664,7 +665,7 @@ None here: one SPA, served as static files by one nginx. ^ca14484a
    "id": "d5374663",
    "type": "text",
    "x": 52.5,
-   "y": 402.2,
+   "y": 388.2,
    "width": 185.0,
    "height": 73.6,
    "angle": 0,
@@ -708,9 +709,9 @@ None here: one SPA, served as static files by one nginx. ^ca14484a
    "id": "browser_router",
    "type": "rectangle",
    "x": 30,
-   "y": 540,
+   "y": 514,
    "width": 230,
-   "height": 190,
+   "height": 178,
    "angle": 0,
    "strokeColor": "#2E6295",
    "backgroundColor": "#438DD5",
@@ -762,7 +763,7 @@ None here: one SPA, served as static files by one nginx. ^ca14484a
    "id": "0a295c67",
    "type": "text",
    "x": 39.0,
-   "y": 598.2,
+   "y": 566.2,
    "width": 212.0,
    "height": 73.6,
    "angle": 0,
@@ -806,9 +807,9 @@ None here: one SPA, served as static files by one nginx. ^ca14484a
    "id": "security",
    "type": "rectangle",
    "x": 396,
-   "y": 540,
+   "y": 514,
    "width": 204,
-   "height": 90,
+   "height": 84,
    "angle": 0,
    "strokeColor": "#2E6295",
    "backgroundColor": "#438DD5",
@@ -856,7 +857,7 @@ None here: one SPA, served as static files by one nginx. ^ca14484a
    "id": "d4342728",
    "type": "text",
    "x": 404.0,
-   "y": 548.2,
+   "y": 519.2,
    "width": 188.0,
    "height": 73.6,
    "angle": 0,
@@ -900,9 +901,9 @@ None here: one SPA, served as static files by one nginx. ^ca14484a
    "id": "layout",
    "type": "rectangle",
    "x": 396,
-   "y": 646,
+   "y": 608,
    "width": 204,
-   "height": 86,
+   "height": 84,
    "angle": 0,
    "strokeColor": "#2E6295",
    "backgroundColor": "#438DD5",
@@ -950,7 +951,7 @@ None here: one SPA, served as static files by one nginx. ^ca14484a
    "id": "3fdfd8fc",
    "type": "text",
    "x": 410.5,
-   "y": 652.2,
+   "y": 613.2,
    "width": 175.0,
    "height": 73.6,
    "angle": 0,
@@ -993,10 +994,10 @@ None here: one SPA, served as static files by one nginx. ^ca14484a
   {
    "id": "state_management",
    "type": "rectangle",
-   "x": 750,
-   "y": 540,
-   "width": 180,
-   "height": 190,
+   "x": 780,
+   "y": 514,
+   "width": 170,
+   "height": 178,
    "angle": 0,
    "strokeColor": "#2E6295",
    "backgroundColor": "#438DD5",
@@ -1043,8 +1044,8 @@ None here: one SPA, served as static files by one nginx. ^ca14484a
   {
    "id": "7d1f0088",
    "type": "text",
-   "x": 767.5,
-   "y": 570.6,
+   "x": 792.5,
+   "y": 538.6,
    "width": 145.0,
    "height": 128.8,
    "angle": 0,
@@ -1088,7 +1089,7 @@ None here: one SPA, served as static files by one nginx. ^ca14484a
    "id": "page",
    "type": "rectangle",
    "x": 30,
-   "y": 780,
+   "y": 740,
    "width": 230,
    "height": 84,
    "angle": 0,
@@ -1134,7 +1135,7 @@ None here: one SPA, served as static files by one nginx. ^ca14484a
    "id": "5d60f2bb",
    "type": "text",
    "x": 61.5,
-   "y": 785.2,
+   "y": 745.2,
    "width": 167.0,
    "height": 73.6,
    "angle": 0,
@@ -1178,7 +1179,7 @@ None here: one SPA, served as static files by one nginx. ^ca14484a
    "id": "assets",
    "type": "rectangle",
    "x": 396,
-   "y": 780,
+   "y": 740,
    "width": 204,
    "height": 84,
    "angle": 0,
@@ -1224,7 +1225,7 @@ None here: one SPA, served as static files by one nginx. ^ca14484a
    "id": "4d112d6c",
    "type": "text",
    "x": 408.5,
-   "y": 794.4,
+   "y": 754.4,
    "width": 179.0,
    "height": 55.2,
    "angle": 0,
@@ -1268,7 +1269,7 @@ None here: one SPA, served as static files by one nginx. ^ca14484a
    "id": "business_components",
    "type": "rectangle",
    "x": 36,
-   "y": 1100,
+   "y": 1050,
    "width": 1124,
    "height": 168,
    "angle": 0,
@@ -1332,7 +1333,7 @@ None here: one SPA, served as static files by one nginx. ^ca14484a
    "id": "a1e0baca",
    "type": "text",
    "x": 40,
-   "y": 1243.6,
+   "y": 1193.6,
    "width": 300.0,
    "height": 18.4,
    "angle": 0,
@@ -1373,8 +1374,8 @@ None here: one SPA, served as static files by one nginx. ^ca14484a
   {
    "id": "auth_components",
    "type": "rectangle",
-   "x": 42,
-   "y": 1110,
+   "x": 362,
+   "y": 1060,
    "width": 151,
    "height": 124,
    "angle": 0,
@@ -1415,8 +1416,8 @@ None here: one SPA, served as static files by one nginx. ^ca14484a
   {
    "id": "52445a14",
    "type": "text",
-   "x": 48.5,
-   "y": 1126.0,
+   "x": 368.5,
+   "y": 1076.0,
    "width": 138.0,
    "height": 92.0,
    "angle": 0,
@@ -1459,8 +1460,8 @@ None here: one SPA, served as static files by one nginx. ^ca14484a
   {
    "id": "pms_components",
    "type": "rectangle",
-   "x": 202,
-   "y": 1110,
+   "x": 522,
+   "y": 1060,
    "width": 151,
    "height": 124,
    "angle": 0,
@@ -1501,8 +1502,8 @@ None here: one SPA, served as static files by one nginx. ^ca14484a
   {
    "id": "1718ab31",
    "type": "text",
-   "x": 208.5,
-   "y": 1126.0,
+   "x": 528.5,
+   "y": 1076.0,
    "width": 138.0,
    "height": 92.0,
    "angle": 0,
@@ -1545,8 +1546,8 @@ None here: one SPA, served as static files by one nginx. ^ca14484a
   {
    "id": "profile_components",
    "type": "rectangle",
-   "x": 362,
-   "y": 1110,
+   "x": 682,
+   "y": 1060,
    "width": 151,
    "height": 124,
    "angle": 0,
@@ -1587,8 +1588,8 @@ None here: one SPA, served as static files by one nginx. ^ca14484a
   {
    "id": "5ea5973e",
    "type": "text",
-   "x": 368.5,
-   "y": 1126.0,
+   "x": 688.5,
+   "y": 1076.0,
    "width": 138.0,
    "height": 92.0,
    "angle": 0,
@@ -1631,8 +1632,8 @@ None here: one SPA, served as static files by one nginx. ^ca14484a
   {
    "id": "property_components",
    "type": "rectangle",
-   "x": 522,
-   "y": 1110,
+   "x": 842,
+   "y": 1060,
    "width": 151,
    "height": 124,
    "angle": 0,
@@ -1673,8 +1674,8 @@ None here: one SPA, served as static files by one nginx. ^ca14484a
   {
    "id": "0160c2ae",
    "type": "text",
-   "x": 528.5,
-   "y": 1126.0,
+   "x": 848.5,
+   "y": 1076.0,
    "width": 138.0,
    "height": 92.0,
    "angle": 0,
@@ -1717,8 +1718,8 @@ None here: one SPA, served as static files by one nginx. ^ca14484a
   {
    "id": "discount_components",
    "type": "rectangle",
-   "x": 682,
-   "y": 1110,
+   "x": 42,
+   "y": 1060,
    "width": 151,
    "height": 124,
    "angle": 0,
@@ -1754,8 +1755,8 @@ None here: one SPA, served as static files by one nginx. ^ca14484a
   {
    "id": "50dfcab1",
    "type": "text",
-   "x": 688.5,
-   "y": 1126.0,
+   "x": 48.5,
+   "y": 1076.0,
    "width": 138.0,
    "height": 92.0,
    "angle": 0,
@@ -1798,8 +1799,8 @@ None here: one SPA, served as static files by one nginx. ^ca14484a
   {
    "id": "booking_components",
    "type": "rectangle",
-   "x": 842,
-   "y": 1110,
+   "x": 202,
+   "y": 1060,
    "width": 151,
    "height": 124,
    "angle": 0,
@@ -1835,8 +1836,8 @@ None here: one SPA, served as static files by one nginx. ^ca14484a
   {
    "id": "8dda9048",
    "type": "text",
-   "x": 848.5,
-   "y": 1116.8,
+   "x": 208.5,
+   "y": 1066.8,
    "width": 138.0,
    "height": 110.4,
    "angle": 0,
@@ -1880,7 +1881,7 @@ None here: one SPA, served as static files by one nginx. ^ca14484a
    "id": "rating_components",
    "type": "rectangle",
    "x": 1002,
-   "y": 1110,
+   "y": 1060,
    "width": 151,
    "height": 124,
    "angle": 0,
@@ -1917,7 +1918,7 @@ None here: one SPA, served as static files by one nginx. ^ca14484a
    "id": "b633d36d",
    "type": "text",
    "x": 1008.5,
-   "y": 1126.0,
+   "y": 1076.0,
    "width": 138.0,
    "height": 92.0,
    "angle": 0,
@@ -1960,9 +1961,9 @@ None here: one SPA, served as static files by one nginx. ^ca14484a
   {
    "id": "utility",
    "type": "rectangle",
-   "x": 864,
-   "y": 912,
-   "width": 196,
+   "x": 890,
+   "y": 864,
+   "width": 180,
    "height": 104,
    "angle": 0,
    "strokeColor": "#2E6295",
@@ -2002,10 +2003,10 @@ None here: one SPA, served as static files by one nginx. ^ca14484a
   {
    "id": "35cc3a54",
    "type": "text",
-   "x": 873.0,
-   "y": 927.2,
-   "width": 178.0,
-   "height": 73.6,
+   "x": 902.5,
+   "y": 870.0,
+   "width": 155.0,
+   "height": 92.0,
    "angle": 0,
    "strokeColor": "#ffffff",
    "backgroundColor": "transparent",
@@ -2027,9 +2028,9 @@ None here: one SPA, served as static files by one nginx. ^ca14484a
    "updated": 1795602261034,
    "link": null,
    "locked": false,
-   "text": "Utility\n[Container: TypeScript]\nValidation, address\npolicy, money, dates",
-   "originalText": "Utility\n[Container: TypeScript]\nValidation, address\npolicy, money, dates",
-   "rawText": "Utility\n[Container: TypeScript]\nValidation, address\npolicy, money, dates",
+   "text": "Utility\n[Container:\nTypeScript]\nValidation, address\npolicy, money, dates",
+   "originalText": "Utility\n[Container:\nTypeScript]\nValidation, address\npolicy, money, dates",
+   "rawText": "Utility\n[Container:\nTypeScript]\nValidation, address\npolicy, money, dates",
    "fontSize": 16,
    "fontFamily": 7,
    "textAlign": "center",
@@ -2046,8 +2047,8 @@ None here: one SPA, served as static files by one nginx. ^ca14484a
   {
    "id": "headless_components",
    "type": "rectangle",
-   "x": 330,
-   "y": 912,
+   "x": 310,
+   "y": 864,
    "width": 176,
    "height": 140,
    "angle": 0,
@@ -2092,8 +2093,8 @@ None here: one SPA, served as static files by one nginx. ^ca14484a
   {
    "id": "04fd5b94",
    "type": "text",
-   "x": 340.0,
-   "y": 917.6,
+   "x": 320.0,
+   "y": 869.6,
    "width": 156.0,
    "height": 128.8,
    "angle": 0,
@@ -2136,8 +2137,8 @@ None here: one SPA, served as static files by one nginx. ^ca14484a
   {
    "id": "reusable_components",
    "type": "rectangle",
-   "x": 646,
-   "y": 912,
+   "x": 642,
+   "y": 864,
    "width": 142,
    "height": 140,
    "angle": 0,
@@ -2182,8 +2183,8 @@ None here: one SPA, served as static files by one nginx. ^ca14484a
   {
    "id": "c91965bf",
    "type": "text",
-   "x": 658.0,
-   "y": 917.6,
+   "x": 654.0,
+   "y": 869.6,
    "width": 118.0,
    "height": 128.8,
    "angle": 0,
@@ -2226,10 +2227,10 @@ None here: one SPA, served as static files by one nginx. ^ca14484a
   {
    "id": "http_util",
    "type": "rectangle",
-   "x": 932,
-   "y": 396,
-   "width": 232,
-   "height": 110,
+   "x": 946,
+   "y": 372,
+   "width": 176,
+   "height": 120,
    "angle": 0,
    "strokeColor": "#2E6295",
    "backgroundColor": "#438DD5",
@@ -2280,9 +2281,9 @@ None here: one SPA, served as static files by one nginx. ^ca14484a
   {
    "id": "c5768c4e",
    "type": "text",
-   "x": 958.0,
-   "y": 405.0,
-   "width": 180.0,
+   "x": 954.5,
+   "y": 386.0,
+   "width": 159.0,
    "height": 92.0,
    "angle": 0,
    "strokeColor": "#ffffff",
@@ -2305,9 +2306,9 @@ None here: one SPA, served as static files by one nginx. ^ca14484a
    "updated": 1795602261034,
    "link": null,
    "locked": false,
-   "text": "HttpUtil\n[Container: Axios]\nREST helper class: token\nheader, errors, one safe\nretry",
-   "originalText": "HttpUtil\n[Container: Axios]\nREST helper class: token\nheader, errors, one safe\nretry",
-   "rawText": "HttpUtil\n[Container: Axios]\nREST helper class: token\nheader, errors, one safe\nretry",
+   "text": "HttpUtil\n[Container: Axios]\nREST helper class:\ntoken header, errors,\none safe retry",
+   "originalText": "HttpUtil\n[Container: Axios]\nREST helper class:\ntoken header, errors,\none safe retry",
+   "rawText": "HttpUtil\n[Container: Axios]\nREST helper class:\ntoken header, errors,\none safe retry",
    "fontSize": 16,
    "fontFamily": 7,
    "textAlign": "center",
@@ -2324,8 +2325,8 @@ None here: one SPA, served as static files by one nginx. ^ca14484a
   {
    "id": "url_config",
    "type": "rectangle",
-   "x": 950,
-   "y": 570,
+   "x": 959,
+   "y": 556,
    "width": 150,
    "height": 100,
    "angle": 0,
@@ -2366,8 +2367,8 @@ None here: one SPA, served as static files by one nginx. ^ca14484a
   {
    "id": "cf299cee",
    "type": "text",
-   "x": 958.0,
-   "y": 583.2,
+   "x": 967.0,
+   "y": 569.2,
    "width": 134.0,
    "height": 73.6,
    "angle": 0,
@@ -2410,8 +2411,8 @@ None here: one SPA, served as static files by one nginx. ^ca14484a
   {
    "id": "api_gateway",
    "type": "rectangle",
-   "x": 884,
-   "y": 222,
+   "x": 888,
+   "y": 214,
    "width": 280,
    "height": 78,
    "angle": 0,
@@ -2452,8 +2453,8 @@ None here: one SPA, served as static files by one nginx. ^ca14484a
   {
    "id": "97aad6bb",
    "type": "text",
-   "x": 894.0,
-   "y": 233.4,
+   "x": 898.0,
+   "y": 225.4,
    "width": 260.0,
    "height": 55.2,
    "angle": 0,
@@ -2496,10 +2497,10 @@ None here: one SPA, served as static files by one nginx. ^ca14484a
   {
    "id": "google_identity",
    "type": "rectangle",
-   "x": 0,
-   "y": 1406,
-   "width": 190,
-   "height": 108,
+   "x": 360,
+   "y": 1354,
+   "width": 152,
+   "height": 104,
    "angle": 0,
    "strokeColor": "#6B6B6B",
    "backgroundColor": "#999999",
@@ -2538,10 +2539,10 @@ None here: one SPA, served as static files by one nginx. ^ca14484a
   {
    "id": "25abe19a",
    "type": "text",
-   "x": 7.5,
-   "y": 1423.2,
-   "width": 175.0,
-   "height": 73.6,
+   "x": 369.5,
+   "y": 1360.0,
+   "width": 133.0,
+   "height": 92.0,
    "angle": 0,
    "strokeColor": "#ffffff",
    "backgroundColor": "transparent",
@@ -2563,9 +2564,9 @@ None here: one SPA, served as static files by one nginx. ^ca14484a
    "updated": 1795602261123,
    "link": null,
    "locked": false,
-   "text": "Google Identity\n[External System: OIDC\nprovider]\nProvider sign-in page",
-   "originalText": "Google Identity\n[External System: OIDC\nprovider]\nProvider sign-in page",
-   "rawText": "Google Identity\n[External System: OIDC\nprovider]\nProvider sign-in page",
+   "text": "Google Identity\n[External System:\nOIDC provider]\nProvider sign-in\npage",
+   "originalText": "Google Identity\n[External System:\nOIDC provider]\nProvider sign-in\npage",
+   "rawText": "Google Identity\n[External System:\nOIDC provider]\nProvider sign-in\npage",
    "fontSize": 16,
    "fontFamily": 7,
    "textAlign": "center",
@@ -2582,10 +2583,10 @@ None here: one SPA, served as static files by one nginx. ^ca14484a
   {
    "id": "payment_gateway",
    "type": "rectangle",
-   "x": 202,
-   "y": 1406,
-   "width": 188,
-   "height": 108,
+   "x": 521,
+   "y": 1354,
+   "width": 152,
+   "height": 104,
    "angle": 0,
    "strokeColor": "#6B6B6B",
    "backgroundColor": "#999999",
@@ -2624,9 +2625,9 @@ None here: one SPA, served as static files by one nginx. ^ca14484a
   {
    "id": "d189003f",
    "type": "text",
-   "x": 217.5,
-   "y": 1414.0,
-   "width": 157.0,
+   "x": 526.0,
+   "y": 1360.0,
+   "width": 142.0,
    "height": 92.0,
    "angle": 0,
    "strokeColor": "#ffffff",
@@ -2649,9 +2650,9 @@ None here: one SPA, served as static files by one nginx. ^ca14484a
    "updated": 1795602261123,
    "link": null,
    "locked": false,
-   "text": "PayPal Sandbox\n[External System:\nPayment gateway]\nApproval page of the\nPMS fee",
-   "originalText": "PayPal Sandbox\n[External System:\nPayment gateway]\nApproval page of the\nPMS fee",
-   "rawText": "PayPal Sandbox\n[External System:\nPayment gateway]\nApproval page of the\nPMS fee",
+   "text": "PayPal Sandbox\n[External System:\nPayment gateway]\nApproval page of\nthe PMS fee",
+   "originalText": "PayPal Sandbox\n[External System:\nPayment gateway]\nApproval page of\nthe PMS fee",
+   "rawText": "PayPal Sandbox\n[External System:\nPayment gateway]\nApproval page of\nthe PMS fee",
    "fontSize": 16,
    "fontFamily": 7,
    "textAlign": "center",
@@ -2668,10 +2669,10 @@ None here: one SPA, served as static files by one nginx. ^ca14484a
   {
    "id": "object_storage",
    "type": "rectangle",
-   "x": 402,
-   "y": 1406,
-   "width": 232,
-   "height": 108,
+   "x": 687,
+   "y": 1354,
+   "width": 301,
+   "height": 104,
    "angle": 0,
    "strokeColor": "#6B6B6B",
    "backgroundColor": "#999999",
@@ -2714,10 +2715,10 @@ None here: one SPA, served as static files by one nginx. ^ca14484a
   {
    "id": "29256640",
    "type": "text",
-   "x": 416.0,
-   "y": 1423.2,
-   "width": 204.0,
-   "height": 73.6,
+   "x": 701.0,
+   "y": 1378.4,
+   "width": 273.0,
+   "height": 55.2,
    "angle": 0,
    "strokeColor": "#ffffff",
    "backgroundColor": "transparent",
@@ -2739,9 +2740,9 @@ None here: one SPA, served as static files by one nginx. ^ca14484a
    "updated": 1795602261034,
    "link": null,
    "locked": false,
-   "text": "Cloudflare R2\n[External System: S3 object\nstorage]\nPublic room images, logos",
-   "originalText": "Cloudflare R2\n[External System: S3 object\nstorage]\nPublic room images, logos",
-   "rawText": "Cloudflare R2\n[External System: S3 object\nstorage]\nPublic room images, logos",
+   "text": "Cloudflare R2\n[External System: S3 object storage]\nPublic room images, logos",
+   "originalText": "Cloudflare R2\n[External System: S3 object storage]\nPublic room images, logos",
+   "rawText": "Cloudflare R2\n[External System: S3 object storage]\nPublic room images, logos",
    "fontSize": 16,
    "fontFamily": 7,
    "textAlign": "center",
@@ -2761,7 +2762,7 @@ None here: one SPA, served as static files by one nginx. ^ca14484a
    "x": 145,
    "y": 200,
    "width": 0,
-   "height": 190,
+   "height": 176,
    "angle": 0,
    "strokeColor": "#555555",
    "backgroundColor": "transparent",
@@ -2788,7 +2789,7 @@ None here: one SPA, served as static files by one nginx. ^ca14484a
     ],
     [
      0,
-     190
+     176
     ]
    ],
    "lastCommittedPoint": null,
@@ -2864,9 +2865,9 @@ None here: one SPA, served as static files by one nginx. ^ca14484a
    "id": "r_main_router",
    "type": "arrow",
    "x": 145,
-   "y": 488,
+   "y": 474,
    "width": 0,
-   "height": 46,
+   "height": 34,
    "angle": 0,
    "strokeColor": "#555555",
    "backgroundColor": "transparent",
@@ -2893,7 +2894,7 @@ None here: one SPA, served as static files by one nginx. ^ca14484a
     ],
     [
      0,
-     46
+     34
     ]
    ],
    "lastCommittedPoint": null,
@@ -2927,7 +2928,7 @@ None here: one SPA, served as static files by one nginx. ^ca14484a
    "id": "c98ed741",
    "type": "text",
    "x": 153,
-   "y": 492,
+   "y": 473,
    "width": 116.0,
    "height": 36.8,
    "angle": 0,
@@ -2969,7 +2970,7 @@ None here: one SPA, served as static files by one nginx. ^ca14484a
    "id": "r_router_sec",
    "type": "arrow",
    "x": 266,
-   "y": 585,
+   "y": 556,
    "width": 124,
    "height": 0,
    "angle": 0,
@@ -3010,7 +3011,7 @@ None here: one SPA, served as static files by one nginx. ^ca14484a
     "mode": "orbit",
     "fixedPoint": [
      1,
-     0.2368
+     0.236
     ]
    },
    "endBinding": {
@@ -3032,7 +3033,7 @@ None here: one SPA, served as static files by one nginx. ^ca14484a
    "id": "dc44ff75",
    "type": "text",
    "x": 270.0,
-   "y": 542,
+   "y": 513,
    "width": 116.0,
    "height": 36.8,
    "angle": 0,
@@ -3074,7 +3075,7 @@ None here: one SPA, served as static files by one nginx. ^ca14484a
    "id": "r_router_layout",
    "type": "arrow",
    "x": 266,
-   "y": 690,
+   "y": 650,
    "width": 124,
    "height": 0,
    "angle": 0,
@@ -3115,7 +3116,7 @@ None here: one SPA, served as static files by one nginx. ^ca14484a
     "mode": "orbit",
     "fixedPoint": [
      1,
-     0.7895
+     0.764
     ]
    },
    "endBinding": {
@@ -3123,7 +3124,7 @@ None here: one SPA, served as static files by one nginx. ^ca14484a
     "mode": "orbit",
     "fixedPoint": [
      0,
-     0.5116
+     0.5001
     ]
    },
    "customData": {
@@ -3137,7 +3138,7 @@ None here: one SPA, served as static files by one nginx. ^ca14484a
    "id": "dad7693e",
    "type": "text",
    "x": 278.5,
-   "y": 647,
+   "y": 607,
    "width": 99.0,
    "height": 36.8,
    "angle": 0,
@@ -3179,9 +3180,9 @@ None here: one SPA, served as static files by one nginx. ^ca14484a
    "id": "r_router_page",
    "type": "arrow",
    "x": 145,
-   "y": 736,
+   "y": 698,
    "width": 0,
-   "height": 38,
+   "height": 36,
    "angle": 0,
    "strokeColor": "#555555",
    "backgroundColor": "transparent",
@@ -3208,7 +3209,7 @@ None here: one SPA, served as static files by one nginx. ^ca14484a
     ],
     [
      0,
-     38
+     36
     ]
    ],
    "lastCommittedPoint": null,
@@ -3242,7 +3243,7 @@ None here: one SPA, served as static files by one nginx. ^ca14484a
    "id": "99e2c6d1",
    "type": "text",
    "x": 153,
-   "y": 737,
+   "y": 698,
    "width": 130.0,
    "height": 36.8,
    "angle": 0,
@@ -3284,7 +3285,7 @@ None here: one SPA, served as static files by one nginx. ^ca14484a
    "id": "r_layout_assets",
    "type": "arrow",
    "x": 498,
-   "y": 738,
+   "y": 698,
    "width": 0,
    "height": 36,
    "angle": 0,
@@ -3347,7 +3348,7 @@ None here: one SPA, served as static files by one nginx. ^ca14484a
    "id": "0476b6f1",
    "type": "text",
    "x": 506,
-   "y": 737,
+   "y": 698,
    "width": 133.0,
    "height": 36.8,
    "angle": 0,
@@ -3389,8 +3390,8 @@ None here: one SPA, served as static files by one nginx. ^ca14484a
    "id": "r_layout_state",
    "type": "arrow",
    "x": 606,
-   "y": 690,
-   "width": 138,
+   "y": 650,
+   "width": 168,
    "height": 0,
    "angle": 0,
    "strokeColor": "#555555",
@@ -3417,7 +3418,7 @@ None here: one SPA, served as static files by one nginx. ^ca14484a
      0
     ],
     [
-     138,
+     168,
      0
     ]
    ],
@@ -3430,7 +3431,7 @@ None here: one SPA, served as static files by one nginx. ^ca14484a
     "mode": "orbit",
     "fixedPoint": [
      1,
-     0.5116
+     0.5001
     ]
    },
    "endBinding": {
@@ -3438,7 +3439,7 @@ None here: one SPA, served as static files by one nginx. ^ca14484a
     "mode": "orbit",
     "fixedPoint": [
      0,
-     0.7895
+     0.764
     ]
    },
    "customData": {
@@ -3451,8 +3452,8 @@ None here: one SPA, served as static files by one nginx. ^ca14484a
   {
    "id": "f2f65ab8",
    "type": "text",
-   "x": 608.5,
-   "y": 628,
+   "x": 623.5,
+   "y": 588,
    "width": 133.0,
    "height": 55.2,
    "angle": 0,
@@ -3494,8 +3495,8 @@ None here: one SPA, served as static files by one nginx. ^ca14484a
    "id": "r_sec_state",
    "type": "arrow",
    "x": 606,
-   "y": 585,
-   "width": 138,
+   "y": 556,
+   "width": 168,
    "height": 0,
    "angle": 0,
    "strokeColor": "#555555",
@@ -3522,7 +3523,7 @@ None here: one SPA, served as static files by one nginx. ^ca14484a
      0
     ],
     [
-     138,
+     168,
      0
     ]
    ],
@@ -3543,7 +3544,7 @@ None here: one SPA, served as static files by one nginx. ^ca14484a
     "mode": "orbit",
     "fixedPoint": [
      0,
-     0.2368
+     0.236
     ]
    },
    "customData": {
@@ -3556,8 +3557,8 @@ None here: one SPA, served as static files by one nginx. ^ca14484a
   {
    "id": "7f84eeb1",
    "type": "text",
-   "x": 621.0,
-   "y": 542,
+   "x": 636.0,
+   "y": 513,
    "width": 108.0,
    "height": 36.8,
    "angle": 0,
@@ -3599,9 +3600,9 @@ None here: one SPA, served as static files by one nginx. ^ca14484a
    "id": "r_sec_http",
    "type": "arrow",
    "x": 498,
-   "y": 534,
-   "width": 428,
-   "height": 86,
+   "y": 508,
+   "width": 442,
+   "height": 76,
    "angle": 0,
    "strokeColor": "#555555",
    "backgroundColor": "transparent",
@@ -3628,11 +3629,11 @@ None here: one SPA, served as static files by one nginx. ^ca14484a
     ],
     [
      0,
-     -86
+     -76
     ],
     [
-     428,
-     -86
+     442,
+     -76
     ]
    ],
    "lastCommittedPoint": null,
@@ -3652,7 +3653,7 @@ None here: one SPA, served as static files by one nginx. ^ca14484a
     "mode": "orbit",
     "fixedPoint": [
      0,
-     0.4727
+     0.5001
     ]
    },
    "customData": {
@@ -3665,8 +3666,8 @@ None here: one SPA, served as static files by one nginx. ^ca14484a
   {
    "id": "7dd87f41",
    "type": "text",
-   "x": 605.0,
-   "y": 405,
+   "x": 611.0,
+   "y": 388,
    "width": 222.0,
    "height": 36.8,
    "angle": 0,
@@ -3708,9 +3709,9 @@ None here: one SPA, served as static files by one nginx. ^ca14484a
    "id": "r_page_biz",
    "type": "arrow",
    "x": 145,
-   "y": 870,
+   "y": 830,
    "width": 0,
-   "height": 224,
+   "height": 214,
    "angle": 0,
    "strokeColor": "#555555",
    "backgroundColor": "transparent",
@@ -3737,7 +3738,7 @@ None here: one SPA, served as static files by one nginx. ^ca14484a
     ],
     [
      0,
-     224
+     214
     ]
    ],
    "lastCommittedPoint": null,
@@ -3771,9 +3772,9 @@ None here: one SPA, served as static files by one nginx. ^ca14484a
    "id": "35ceb11b",
    "type": "text",
    "x": 153,
-   "y": 962,
-   "width": 124.0,
-   "height": 55.2,
+   "y": 900,
+   "width": 90.0,
+   "height": 73.6,
    "angle": 0,
    "strokeColor": "#1a1a1a",
    "backgroundColor": "transparent",
@@ -3793,9 +3794,9 @@ None here: one SPA, served as static files by one nginx. ^ca14484a
    "updated": 1795602261034,
    "link": null,
    "locked": false,
-   "text": "Renders feature\ncomponents\n[props]",
-   "originalText": "Renders feature\ncomponents\n[props]",
-   "rawText": "Renders feature\ncomponents\n[props]",
+   "text": "Renders\nfeature\ncomponents\n[props]",
+   "originalText": "Renders\nfeature\ncomponents\n[props]",
+   "rawText": "Renders\nfeature\ncomponents\n[props]",
    "fontSize": 16,
    "fontFamily": 7,
    "textAlign": "left",
@@ -3812,10 +3813,10 @@ None here: one SPA, served as static files by one nginx. ^ca14484a
   {
    "id": "r_biz_assets",
    "type": "arrow",
-   "x": 300,
-   "y": 1094,
-   "width": 90,
-   "height": 272,
+   "x": 290,
+   "y": 1044,
+   "width": 100,
+   "height": 262,
    "angle": 0,
    "strokeColor": "#555555",
    "backgroundColor": "transparent",
@@ -3842,11 +3843,11 @@ None here: one SPA, served as static files by one nginx. ^ca14484a
     ],
     [
      0,
-     -272
+     -262
     ],
     [
-     90,
-     -272
+     100,
+     -262
     ]
    ],
    "lastCommittedPoint": null,
@@ -3857,7 +3858,7 @@ None here: one SPA, served as static files by one nginx. ^ca14484a
     "elementId": "business_components",
     "mode": "orbit",
     "fixedPoint": [
-     0.2349,
+     0.226,
      0
     ]
    },
@@ -3879,8 +3880,8 @@ None here: one SPA, served as static files by one nginx. ^ca14484a
   {
    "id": "bb75070f",
    "type": "text",
-   "x": 308,
-   "y": 868,
+   "x": 176.0,
+   "y": 832,
    "width": 106.0,
    "height": 36.8,
    "angle": 0,
@@ -3907,7 +3908,7 @@ None here: one SPA, served as static files by one nginx. ^ca14484a
    "rawText": "Loads images,\nicons [import]",
    "fontSize": 16,
    "fontFamily": 7,
-   "textAlign": "left",
+   "textAlign": "right",
    "verticalAlign": "top",
    "containerId": null,
    "lineHeight": 1.15,
@@ -3921,10 +3922,10 @@ None here: one SPA, served as static files by one nginx. ^ca14484a
   {
    "id": "r_biz_state",
    "type": "arrow",
-   "x": 808,
-   "y": 1094,
+   "x": 865,
+   "y": 1044,
    "width": 0,
-   "height": 358,
+   "height": 346,
    "angle": 0,
    "strokeColor": "#555555",
    "backgroundColor": "transparent",
@@ -3951,7 +3952,7 @@ None here: one SPA, served as static files by one nginx. ^ca14484a
     ],
     [
      0,
-     -358
+     -346
     ]
    ],
    "lastCommittedPoint": null,
@@ -3962,7 +3963,7 @@ None here: one SPA, served as static files by one nginx. ^ca14484a
     "elementId": "business_components",
     "mode": "orbit",
     "fixedPoint": [
-     0.6868,
+     0.7375,
      0
     ]
    },
@@ -3970,7 +3971,7 @@ None here: one SPA, served as static files by one nginx. ^ca14484a
     "elementId": "state_management",
     "mode": "orbit",
     "fixedPoint": [
-     0.3222,
+     0.5001,
      1
     ]
    },
@@ -3984,8 +3985,8 @@ None here: one SPA, served as static files by one nginx. ^ca14484a
   {
    "id": "d0f3d1a5",
    "type": "text",
-   "x": 816,
-   "y": 764,
+   "x": 873,
+   "y": 704,
    "width": 175.0,
    "height": 55.2,
    "angle": 0,
@@ -4026,10 +4027,10 @@ None here: one SPA, served as static files by one nginx. ^ca14484a
   {
    "id": "r_biz_http",
    "type": "arrow",
-   "x": 1138,
-   "y": 1094,
-   "width": 0,
-   "height": 582,
+   "x": 1154,
+   "y": 1044,
+   "width": 26,
+   "height": 612,
    "angle": 0,
    "strokeColor": "#555555",
    "backgroundColor": "transparent",
@@ -4056,7 +4057,11 @@ None here: one SPA, served as static files by one nginx. ^ca14484a
     ],
     [
      0,
-     -582
+     -612
+    ],
+    [
+     -26,
+     -612
     ]
    ],
    "lastCommittedPoint": null,
@@ -4067,7 +4072,7 @@ None here: one SPA, served as static files by one nginx. ^ca14484a
     "elementId": "business_components",
     "mode": "orbit",
     "fixedPoint": [
-     0.9804,
+     0.9947,
      0
     ]
    },
@@ -4075,8 +4080,8 @@ None here: one SPA, served as static files by one nginx. ^ca14484a
     "elementId": "http_util",
     "mode": "orbit",
     "fixedPoint": [
-     0.8879,
-     1
+     1,
+     0.5001
     ]
    },
    "customData": {
@@ -4089,8 +4094,8 @@ None here: one SPA, served as static files by one nginx. ^ca14484a
   {
    "id": "4db895cd",
    "type": "text",
-   "x": 953.0,
-   "y": 826,
+   "x": 969.0,
+   "y": 790,
    "width": 177.0,
    "height": 36.8,
    "angle": 0,
@@ -4131,8 +4136,8 @@ None here: one SPA, served as static files by one nginx. ^ca14484a
   {
    "id": "r_http_url",
    "type": "arrow",
-   "x": 1008,
-   "y": 512,
+   "x": 1034,
+   "y": 498,
    "width": 0,
    "height": 52,
    "angle": 0,
@@ -4172,7 +4177,7 @@ None here: one SPA, served as static files by one nginx. ^ca14484a
     "elementId": "http_util",
     "mode": "orbit",
     "fixedPoint": [
-     0.3276,
+     0.5001,
      1
     ]
    },
@@ -4180,7 +4185,7 @@ None here: one SPA, served as static files by one nginx. ^ca14484a
     "elementId": "url_config",
     "mode": "orbit",
     "fixedPoint": [
-     0.3867,
+     0.5001,
      0
     ]
    },
@@ -4194,8 +4199,8 @@ None here: one SPA, served as static files by one nginx. ^ca14484a
   {
    "id": "9f06fbd0",
    "type": "text",
-   "x": 1016,
-   "y": 510,
+   "x": 1042,
+   "y": 496.5,
    "width": 94.0,
    "height": 55.2,
    "angle": 0,
@@ -4236,10 +4241,10 @@ None here: one SPA, served as static files by one nginx. ^ca14484a
   {
    "id": "r_http_gw",
    "type": "arrow",
-   "x": 1048,
-   "y": 390,
+   "x": 1034,
+   "y": 366,
    "width": 0,
-   "height": 84,
+   "height": 68,
    "angle": 0,
    "strokeColor": "#555555",
    "backgroundColor": "transparent",
@@ -4266,7 +4271,7 @@ None here: one SPA, served as static files by one nginx. ^ca14484a
     ],
     [
      0,
-     -84
+     -68
     ]
    ],
    "lastCommittedPoint": null,
@@ -4285,7 +4290,7 @@ None here: one SPA, served as static files by one nginx. ^ca14484a
     "elementId": "api_gateway",
     "mode": "orbit",
     "fixedPoint": [
-     0.5857,
+     0.5214,
      1
     ]
    },
@@ -4299,8 +4304,8 @@ None here: one SPA, served as static files by one nginx. ^ca14484a
   {
    "id": "10dfd83b",
    "type": "text",
-   "x": 886.0,
-   "y": 306,
+   "x": 872.0,
+   "y": 297,
    "width": 154.0,
    "height": 55.2,
    "angle": 0,
@@ -4341,10 +4346,10 @@ None here: one SPA, served as static files by one nginx. ^ca14484a
   {
    "id": "r_biz_util",
    "type": "arrow",
-   "x": 962,
-   "y": 1094,
+   "x": 980,
+   "y": 1044,
    "width": 0,
-   "height": 72,
+   "height": 70,
    "angle": 0,
    "strokeColor": "#555555",
    "backgroundColor": "transparent",
@@ -4371,7 +4376,7 @@ None here: one SPA, served as static files by one nginx. ^ca14484a
     ],
     [
      0,
-     -72
+     -70
     ]
    ],
    "lastCommittedPoint": null,
@@ -4382,7 +4387,7 @@ None here: one SPA, served as static files by one nginx. ^ca14484a
     "elementId": "business_components",
     "mode": "orbit",
     "fixedPoint": [
-     0.8238,
+     0.8399,
      0
     ]
    },
@@ -4404,8 +4409,8 @@ None here: one SPA, served as static files by one nginx. ^ca14484a
   {
    "id": "ebc42bd7",
    "type": "text",
-   "x": 970,
-   "y": 1036,
+   "x": 988,
+   "y": 990,
    "width": 129.0,
    "height": 36.8,
    "angle": 0,
@@ -4446,10 +4451,10 @@ None here: one SPA, served as static files by one nginx. ^ca14484a
   {
    "id": "r_biz_headless",
    "type": "arrow",
-   "x": 433,
-   "y": 1094,
+   "x": 398,
+   "y": 1044,
    "width": 0,
-   "height": 36,
+   "height": 34,
    "angle": 0,
    "strokeColor": "#555555",
    "backgroundColor": "transparent",
@@ -4476,7 +4481,7 @@ None here: one SPA, served as static files by one nginx. ^ca14484a
     ],
     [
      0,
-     -36
+     -34
     ]
    ],
    "lastCommittedPoint": null,
@@ -4487,7 +4492,7 @@ None here: one SPA, served as static files by one nginx. ^ca14484a
     "elementId": "business_components",
     "mode": "orbit",
     "fixedPoint": [
-     0.3532,
+     0.3221,
      0
     ]
    },
@@ -4495,7 +4500,7 @@ None here: one SPA, served as static files by one nginx. ^ca14484a
     "elementId": "headless_components",
     "mode": "orbit",
     "fixedPoint": [
-     0.5852,
+     0.5001,
      1
     ]
    },
@@ -4509,8 +4514,8 @@ None here: one SPA, served as static files by one nginx. ^ca14484a
   {
    "id": "cf8daa90",
    "type": "text",
-   "x": 441,
-   "y": 1057,
+   "x": 406,
+   "y": 1008.5,
    "width": 170.0,
    "height": 36.8,
    "angle": 0,
@@ -4551,10 +4556,10 @@ None here: one SPA, served as static files by one nginx. ^ca14484a
   {
    "id": "r_biz_reuse",
    "type": "arrow",
-   "x": 656,
-   "y": 1094,
+   "x": 713,
+   "y": 1044,
    "width": 0,
-   "height": 36,
+   "height": 34,
    "angle": 0,
    "strokeColor": "#555555",
    "backgroundColor": "transparent",
@@ -4581,7 +4586,7 @@ None here: one SPA, served as static files by one nginx. ^ca14484a
     ],
     [
      0,
-     -36
+     -34
     ]
    ],
    "lastCommittedPoint": null,
@@ -4592,7 +4597,7 @@ None here: one SPA, served as static files by one nginx. ^ca14484a
     "elementId": "business_components",
     "mode": "orbit",
     "fixedPoint": [
-     0.5516,
+     0.6023,
      0
     ]
    },
@@ -4600,7 +4605,7 @@ None here: one SPA, served as static files by one nginx. ^ca14484a
     "elementId": "reusable_components",
     "mode": "orbit",
     "fixedPoint": [
-     0.0704,
+     0.5001,
      1
     ]
    },
@@ -4614,8 +4619,8 @@ None here: one SPA, served as static files by one nginx. ^ca14484a
   {
    "id": "3cb353d6",
    "type": "text",
-   "x": 664,
-   "y": 1057,
+   "x": 721,
+   "y": 1008.5,
    "width": 128.0,
    "height": 36.8,
    "angle": 0,
@@ -4656,9 +4661,9 @@ None here: one SPA, served as static files by one nginx. ^ca14484a
   {
    "id": "r_reuse_headless",
    "type": "arrow",
-   "x": 640,
-   "y": 990,
-   "width": 128,
+   "x": 636,
+   "y": 934,
+   "width": 144,
    "height": 0,
    "angle": 0,
    "strokeColor": "#555555",
@@ -4685,7 +4690,7 @@ None here: one SPA, served as static files by one nginx. ^ca14484a
      0
     ],
     [
-     -128,
+     -144,
      0
     ]
    ],
@@ -4698,7 +4703,7 @@ None here: one SPA, served as static files by one nginx. ^ca14484a
     "mode": "orbit",
     "fixedPoint": [
      0,
-     0.5571
+     0.5001
     ]
    },
    "endBinding": {
@@ -4706,7 +4711,7 @@ None here: one SPA, served as static files by one nginx. ^ca14484a
     "mode": "orbit",
     "fixedPoint": [
      1,
-     0.5571
+     0.5001
     ]
    },
    "customData": {
@@ -4719,8 +4724,8 @@ None here: one SPA, served as static files by one nginx. ^ca14484a
   {
    "id": "ca605590",
    "type": "text",
-   "x": 528.0,
-   "y": 910,
+   "x": 516.0,
+   "y": 852,
    "width": 96.0,
    "height": 73.6,
    "angle": 0,
@@ -4761,10 +4766,10 @@ None here: one SPA, served as static files by one nginx. ^ca14484a
   {
    "id": "r_auth_google",
    "type": "arrow",
-   "x": 42,
-   "y": 1171,
-   "width": 20,
-   "height": 229,
+   "x": 437.5,
+   "y": 1190,
+   "width": 0.0,
+   "height": 158,
    "angle": 0,
    "strokeColor": "#555555",
    "backgroundColor": "transparent",
@@ -4786,16 +4791,12 @@ None here: one SPA, served as static files by one nginx. ^ca14484a
    "locked": false,
    "points": [
     [
-     0,
+     0.0,
      0
     ],
     [
-     -20,
-     0
-    ],
-    [
-     -20,
-     229
+     0.0,
+     158
     ]
    ],
    "lastCommittedPoint": null,
@@ -4806,15 +4807,15 @@ None here: one SPA, served as static files by one nginx. ^ca14484a
     "elementId": "auth_components",
     "mode": "orbit",
     "fixedPoint": [
-     0,
-     0.4919
+     0.5001,
+     1
     ]
    },
    "endBinding": {
     "elementId": "google_identity",
     "mode": "orbit",
     "fixedPoint": [
-     0.1158,
+     0.5099,
      0
     ]
    },
@@ -4828,8 +4829,8 @@ None here: one SPA, served as static files by one nginx. ^ca14484a
   {
    "id": "6e42e82b",
    "type": "text",
-   "x": 30,
-   "y": 1343,
+   "x": 286.0,
+   "y": 1292,
    "width": 143.0,
    "height": 36.8,
    "angle": 0,
@@ -4856,7 +4857,7 @@ None here: one SPA, served as static files by one nginx. ^ca14484a
    "rawText": "Redirects to sign in\n[HTTPS, OIDC]",
    "fontSize": 16,
    "fontFamily": 7,
-   "textAlign": "left",
+   "textAlign": "right",
    "verticalAlign": "top",
    "containerId": null,
    "lineHeight": 1.15,
@@ -4870,10 +4871,10 @@ None here: one SPA, served as static files by one nginx. ^ca14484a
   {
    "id": "r_pms_paypal",
    "type": "arrow",
-   "x": 347,
-   "y": 1240,
-   "width": 0,
-   "height": 160,
+   "x": 597.5,
+   "y": 1190,
+   "width": 0.0,
+   "height": 158,
    "angle": 0,
    "strokeColor": "#555555",
    "backgroundColor": "transparent",
@@ -4895,12 +4896,12 @@ None here: one SPA, served as static files by one nginx. ^ca14484a
    "locked": false,
    "points": [
     [
-     0,
+     0.0,
      0
     ],
     [
-     0,
-     160
+     0.0,
+     158
     ]
    ],
    "lastCommittedPoint": null,
@@ -4911,7 +4912,7 @@ None here: one SPA, served as static files by one nginx. ^ca14484a
     "elementId": "pms_components",
     "mode": "orbit",
     "fixedPoint": [
-     0.9603,
+     0.5001,
      1
     ]
    },
@@ -4919,7 +4920,7 @@ None here: one SPA, served as static files by one nginx. ^ca14484a
     "elementId": "payment_gateway",
     "mode": "orbit",
     "fixedPoint": [
-     0.7713,
+     0.5033,
      0
     ]
    },
@@ -4933,8 +4934,8 @@ None here: one SPA, served as static files by one nginx. ^ca14484a
   {
    "id": "cb56a5b3",
    "type": "text",
-   "x": 355,
-   "y": 1343,
+   "x": 606,
+   "y": 1292,
    "width": 94.0,
    "height": 55.2,
    "angle": 0,
@@ -4975,10 +4976,10 @@ None here: one SPA, served as static files by one nginx. ^ca14484a
   {
    "id": "r_profile_r2",
    "type": "arrow",
-   "x": 474,
-   "y": 1240,
-   "width": 0,
-   "height": 160,
+   "x": 757.5,
+   "y": 1190,
+   "width": 0.0,
+   "height": 158,
    "angle": 0,
    "strokeColor": "#555555",
    "backgroundColor": "transparent",
@@ -5000,12 +5001,12 @@ None here: one SPA, served as static files by one nginx. ^ca14484a
    "locked": false,
    "points": [
     [
-     0,
+     0.0,
      0
     ],
     [
-     0,
-     160
+     0.0,
+     158
     ]
    ],
    "lastCommittedPoint": null,
@@ -5016,7 +5017,7 @@ None here: one SPA, served as static files by one nginx. ^ca14484a
     "elementId": "profile_components",
     "mode": "orbit",
     "fixedPoint": [
-     0.7417,
+     0.5001,
      1
     ]
    },
@@ -5024,7 +5025,7 @@ None here: one SPA, served as static files by one nginx. ^ca14484a
     "elementId": "object_storage",
     "mode": "orbit",
     "fixedPoint": [
-     0.3103,
+     0.2342,
      0
     ]
    },
@@ -5038,8 +5039,8 @@ None here: one SPA, served as static files by one nginx. ^ca14484a
   {
    "id": "75de6167",
    "type": "text",
-   "x": 482,
-   "y": 1343,
+   "x": 766,
+   "y": 1292,
    "width": 79.0,
    "height": 36.8,
    "angle": 0,
@@ -5080,10 +5081,10 @@ None here: one SPA, served as static files by one nginx. ^ca14484a
   {
    "id": "r_property_r2",
    "type": "arrow",
-   "x": 580,
-   "y": 1240,
-   "width": 0,
-   "height": 160,
+   "x": 917.5,
+   "y": 1190,
+   "width": 0.0,
+   "height": 158,
    "angle": 0,
    "strokeColor": "#555555",
    "backgroundColor": "transparent",
@@ -5105,12 +5106,12 @@ None here: one SPA, served as static files by one nginx. ^ca14484a
    "locked": false,
    "points": [
     [
-     0,
+     0.0,
      0
     ],
     [
-     0,
-     160
+     0.0,
+     158
     ]
    ],
    "lastCommittedPoint": null,
@@ -5121,7 +5122,7 @@ None here: one SPA, served as static files by one nginx. ^ca14484a
     "elementId": "property_components",
     "mode": "orbit",
     "fixedPoint": [
-     0.3841,
+     0.5001,
      1
     ]
    },
@@ -5129,7 +5130,7 @@ None here: one SPA, served as static files by one nginx. ^ca14484a
     "elementId": "object_storage",
     "mode": "orbit",
     "fixedPoint": [
-     0.7672,
+     0.7658,
      0
     ]
    },
@@ -5143,10 +5144,10 @@ None here: one SPA, served as static files by one nginx. ^ca14484a
   {
    "id": "cdf92f56",
    "type": "text",
-   "x": 588,
-   "y": 1343,
-   "width": 85.0,
-   "height": 55.2,
+   "x": 926,
+   "y": 1292,
+   "width": 118.0,
+   "height": 36.8,
    "angle": 0,
    "strokeColor": "#1a1a1a",
    "backgroundColor": "transparent",
@@ -5166,9 +5167,9 @@ None here: one SPA, served as static files by one nginx. ^ca14484a
    "updated": 1795602261034,
    "link": null,
    "locked": false,
-   "text": "Loads room\nimages\n[HTTPS]",
-   "originalText": "Loads room\nimages\n[HTTPS]",
-   "rawText": "Loads room\nimages\n[HTTPS]",
+   "text": "Loads room\nimages [HTTPS]",
+   "originalText": "Loads room\nimages [HTTPS]",
+   "rawText": "Loads room\nimages [HTTPS]",
    "fontSize": 16,
    "fontFamily": 7,
    "textAlign": "left",
@@ -5185,10 +5186,10 @@ None here: one SPA, served as static files by one nginx. ^ca14484a
   {
    "id": "legend-frame",
    "type": "rectangle",
-   "x": 704,
-   "y": 1342,
-   "width": 476,
-   "height": 224,
+   "x": 30,
+   "y": 1466,
+   "width": 1150,
+   "height": 100,
    "angle": 0,
    "strokeColor": "#444444",
    "backgroundColor": "transparent",
@@ -5217,8 +5218,8 @@ None here: one SPA, served as static files by one nginx. ^ca14484a
   {
    "id": "632cf1c4",
    "type": "text",
-   "x": 716,
-   "y": 1347,
+   "x": 44,
+   "y": 1470,
    "width": 59.0,
    "height": 20.7,
    "angle": 0,
@@ -5259,8 +5260,8 @@ None here: one SPA, served as static files by one nginx. ^ca14484a
   {
    "id": "legend-box0",
    "type": "rectangle",
-   "x": 716,
-   "y": 1440,
+   "x": 446,
+   "y": 1498,
    "width": 46,
    "height": 15,
    "angle": 0,
@@ -5291,8 +5292,8 @@ None here: one SPA, served as static files by one nginx. ^ca14484a
   {
    "id": "0b015861",
    "type": "text",
-   "x": 772,
-   "y": 1438,
+   "x": 502,
+   "y": 1496,
    "width": 50.0,
    "height": 18.4,
    "angle": 0,
@@ -5333,8 +5334,8 @@ None here: one SPA, served as static files by one nginx. ^ca14484a
   {
    "id": "legend-box1",
    "type": "rectangle",
-   "x": 716,
-   "y": 1374,
+   "x": 44,
+   "y": 1498,
    "width": 46,
    "height": 15,
    "angle": 0,
@@ -5365,8 +5366,8 @@ None here: one SPA, served as static files by one nginx. ^ca14484a
   {
    "id": "dd8f09a0",
    "type": "text",
-   "x": 772,
-   "y": 1372,
+   "x": 100,
+   "y": 1496,
    "width": 306.0,
    "height": 18.4,
    "angle": 0,
@@ -5407,8 +5408,8 @@ None here: one SPA, served as static files by one nginx. ^ca14484a
   {
    "id": "legend-box2",
    "type": "rectangle",
-   "x": 716,
-   "y": 1396,
+   "x": 44,
+   "y": 1520,
    "width": 46,
    "height": 15,
    "angle": 0,
@@ -5439,8 +5440,8 @@ None here: one SPA, served as static files by one nginx. ^ca14484a
   {
    "id": "0873f9cb",
    "type": "text",
-   "x": 772,
-   "y": 1394,
+   "x": 100,
+   "y": 1518,
    "width": 251.0,
    "height": 18.4,
    "angle": 0,
@@ -5481,8 +5482,8 @@ None here: one SPA, served as static files by one nginx. ^ca14484a
   {
    "id": "legend-bnd",
    "type": "rectangle",
-   "x": 716,
-   "y": 1418,
+   "x": 44,
+   "y": 1542,
    "width": 46,
    "height": 15,
    "angle": 0,
@@ -5513,8 +5514,8 @@ None here: one SPA, served as static files by one nginx. ^ca14484a
   {
    "id": "2dbfddf3",
    "type": "text",
-   "x": 772,
-   "y": 1416,
+   "x": 100,
+   "y": 1540,
    "width": 262.0,
    "height": 18.4,
    "angle": 0,
@@ -5555,8 +5556,8 @@ None here: one SPA, served as static files by one nginx. ^ca14484a
   {
    "id": "legend-ar0",
    "type": "arrow",
-   "x": 892,
-   "y": 1447,
+   "x": 446,
+   "y": 1527,
    "width": 46,
    "height": 0,
    "angle": 0,
@@ -5601,8 +5602,8 @@ None here: one SPA, served as static files by one nginx. ^ca14484a
   {
    "id": "2f2837f1",
    "type": "text",
-   "x": 950,
-   "y": 1438,
+   "x": 502,
+   "y": 1518,
    "width": 173.0,
    "height": 18.4,
    "angle": 0,
@@ -5643,8 +5644,8 @@ None here: one SPA, served as static files by one nginx. ^ca14484a
   {
    "id": "ca14484a",
    "type": "text",
-   "x": 716,
-   "y": 1464,
+   "x": 734,
+   "y": 1470,
    "width": 400.0,
    "height": 92.0,
    "angle": 0,

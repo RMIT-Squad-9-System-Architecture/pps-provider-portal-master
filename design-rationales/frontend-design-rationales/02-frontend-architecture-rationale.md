@@ -111,6 +111,7 @@ Tran Dinh Hai chốt, chờ team review. Không đổi các quyết định đã
 | Loại của ba hệ thống ngoài ghi như D08 | Một thứ một tên ở mọi sơ đồ (ARCH-D06) |
 | Reusable → Headless là `[props]`, có cả hộp thoại | Khớp C4 07: Reusable đi qua component headless, component đó mới gọi hook |
 | Nhãn quan hệ dưới 6 từ | C4 Level Rules §1 |
+| Xếp lại để mũi tên vào giữa cạnh hộp; mỗi hệ thống ngoài đứng dưới gói gọi nó | Nhiều mũi tên chạm sát góc hộp nên khó đọc (Tran Dinh Hai xem sơ đồ). Đổi thứ tự bảy gói trên hình, không đổi gói hay quan hệ |
 
 ## 🔗 Liên kết kiến thức
 - [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d09-frontend-container/01-frontend-architecture-walkthrough|D09 Walkthrough]]

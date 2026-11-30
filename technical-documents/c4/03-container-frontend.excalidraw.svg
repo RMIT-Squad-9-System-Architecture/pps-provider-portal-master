@@ -4,267 +4,268 @@
 <text x="0.00" y="25.62" font-family="'Lilita One'" font-size="28" fill="#1a1a1a" text-anchor="start" xml:space="preserve">[Container Diagram] Provider Web App</text>
 <text x="0.00" y="54.64" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="start" xml:space="preserve">Provider Portal, Team 17. v2, 2026-11-30 (S2-10, aligned with the other diagrams), not yet reviewed; v1 approved (PQ-58).</text>
 <text x="0.00" y="73.04" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="start" xml:space="preserve">Course convention: each React module group is drawn as a container. All of them run in one browser SPA.</text>
-<rect x="0.00" y="206.00" width="1180.00" height="1130.00" rx="14.0" fill="none" stroke="#444444" stroke-width="2" stroke-dasharray="8 6"/>
-<text x="28.00" y="1326.24" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="start" xml:space="preserve">Provider Portal [Software System]</text>
-<rect x="8.00" y="366.00" width="1164.00" height="938.00" rx="14.0" fill="none" stroke="#444444" stroke-width="2" stroke-dasharray="8 6"/>
-<text x="36.00" y="1294.24" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="start" xml:space="preserve">Provider Web App [Frontend subsystem]</text>
+<rect x="0.00" y="206.00" width="1180.00" height="1080.00" rx="14.0" fill="none" stroke="#444444" stroke-width="2" stroke-dasharray="8 6"/>
+<text x="28.00" y="1276.24" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="start" xml:space="preserve">Provider Portal [Software System]</text>
+<rect x="8.00" y="358.00" width="1164.00" height="896.00" rx="14.0" fill="none" stroke="#444444" stroke-width="2" stroke-dasharray="8 6"/>
+<text x="36.00" y="1244.24" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="start" xml:space="preserve">Provider Web App [Frontend subsystem]</text>
 <ellipse cx="145.00" cy="100.00" rx="18.00" ry="18.00" fill="#08427B" stroke="#052E56" stroke-width="2"/>
 <rect x="40.00" y="114.00" width="210.00" height="86.00" rx="14.0" fill="#08427B" stroke="#052E56" stroke-width="2"/>
 <text x="145.00" y="134.84" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">Accommodation Provider</text>
 <text x="145.00" y="153.24" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">[Person]</text>
 <text x="145.00" y="171.64" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">Provider account, also</text>
 <text x="145.00" y="190.04" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">used by the receptionist</text>
-<rect x="30.00" y="396.00" width="230.00" height="86.00" rx="14.0" fill="#438DD5" stroke="#2E6295" stroke-width="2"/>
-<text x="145.00" y="416.84" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">Main</text>
-<text x="145.00" y="435.24" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">[Container: React]</text>
-<text x="145.00" y="453.64" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">Root component; mounts</text>
-<text x="145.00" y="472.04" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">store and router</text>
-<rect x="30.00" y="540.00" width="230.00" height="190.00" rx="14.0" fill="#438DD5" stroke="#2E6295" stroke-width="2"/>
-<text x="145.00" y="612.84" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">Browser Router</text>
-<text x="145.00" y="631.24" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">[Container: React Router]</text>
-<text x="145.00" y="649.64" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">Maps each URL to a guarded</text>
-<text x="145.00" y="668.04" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">page</text>
-<rect x="396.00" y="540.00" width="204.00" height="90.00" rx="14.0" fill="#438DD5" stroke="#2E6295" stroke-width="2"/>
-<text x="498.00" y="562.84" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">Security</text>
-<text x="498.00" y="581.24" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">[Container: React]</text>
-<text x="498.00" y="599.64" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">Page guard, session</text>
-<text x="498.00" y="618.04" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">start, refresh and logout</text>
-<rect x="396.00" y="646.00" width="204.00" height="86.00" rx="14.0" fill="#438DD5" stroke="#2E6295" stroke-width="2"/>
-<text x="498.00" y="666.84" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">Layout</text>
-<text x="498.00" y="685.24" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">[Container: React]</text>
-<text x="498.00" y="703.64" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">Navigation, header and</text>
-<text x="498.00" y="722.04" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">notice area</text>
-<rect x="750.00" y="540.00" width="180.00" height="190.00" rx="14.0" fill="#438DD5" stroke="#2E6295" stroke-width="2"/>
-<text x="840.00" y="585.24" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">State Management</text>
-<text x="840.00" y="603.64" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">[Container: Redux</text>
-<text x="840.00" y="622.04" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">Toolkit]</text>
-<text x="840.00" y="640.44" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">Session, provider</text>
-<text x="840.00" y="658.84" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">summary, cities,</text>
-<text x="840.00" y="677.24" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">notices; in memory</text>
-<text x="840.00" y="695.64" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">only</text>
-<rect x="30.00" y="780.00" width="230.00" height="84.00" rx="14.0" fill="#438DD5" stroke="#2E6295" stroke-width="2"/>
-<text x="145.00" y="799.84" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">Page</text>
-<text x="145.00" y="818.24" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">[Container: React]</text>
-<text x="145.00" y="836.64" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">One page per screen,</text>
-<text x="145.00" y="855.04" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">composes components</text>
-<rect x="396.00" y="780.00" width="204.00" height="84.00" rx="14.0" fill="#438DD5" stroke="#2E6295" stroke-width="2"/>
-<text x="498.00" y="809.04" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">Assets</text>
-<text x="498.00" y="827.44" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">[Container: Static Files]</text>
-<text x="498.00" y="845.84" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">Icons, images, fonts</text>
-<rect x="36.00" y="1100.00" width="1124.00" height="168.00" rx="14.0" fill="none" stroke="#444444" stroke-width="2" stroke-dasharray="8 6"/>
-<text x="40.00" y="1258.24" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="start" xml:space="preserve">Business Components [Container Group]</text>
-<rect x="42.00" y="1110.00" width="151.00" height="124.00" rx="14.0" fill="#438DD5" stroke="#2E6295" stroke-width="2"/>
-<text x="117.50" y="1140.64" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">Auth Components</text>
-<text x="117.50" y="1159.04" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">[Container: React]</text>
-<text x="117.50" y="1177.44" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">Register,</text>
-<text x="117.50" y="1195.84" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">activate, log in,</text>
-<text x="117.50" y="1214.24" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">Google sign-in</text>
-<rect x="202.00" y="1110.00" width="151.00" height="124.00" rx="14.0" fill="#438DD5" stroke="#2E6295" stroke-width="2"/>
-<text x="277.50" y="1140.64" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">PMS Components</text>
-<text x="277.50" y="1159.04" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">[Container: React]</text>
-<text x="277.50" y="1177.44" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">Subscription,</text>
-<text x="277.50" y="1195.84" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">sharing, partner</text>
-<text x="277.50" y="1214.24" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">ratings</text>
-<rect x="362.00" y="1110.00" width="151.00" height="124.00" rx="14.0" fill="#438DD5" stroke="#2E6295" stroke-width="2"/>
-<text x="437.50" y="1140.64" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">Profile</text>
-<text x="437.50" y="1159.04" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">Components</text>
-<text x="437.50" y="1177.44" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">[Container: React]</text>
-<text x="437.50" y="1195.84" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">Profile, logo, PMS</text>
-<text x="437.50" y="1214.24" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">status</text>
-<rect x="522.00" y="1110.00" width="151.00" height="124.00" rx="14.0" fill="#438DD5" stroke="#2E6295" stroke-width="2"/>
-<text x="597.50" y="1140.64" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">Property</text>
-<text x="597.50" y="1159.04" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">Components</text>
-<text x="597.50" y="1177.44" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">[Container: React]</text>
-<text x="597.50" y="1195.84" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">Branches, rooms,</text>
-<text x="597.50" y="1214.24" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">images, amenities</text>
-<rect x="682.00" y="1110.00" width="151.00" height="124.00" rx="14.0" fill="#438DD5" stroke="#2E6295" stroke-width="2"/>
-<text x="757.50" y="1140.64" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">Discount</text>
-<text x="757.50" y="1159.04" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">Components</text>
-<text x="757.50" y="1177.44" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">[Container: React]</text>
-<text x="757.50" y="1195.84" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">Packages and</text>
-<text x="757.50" y="1214.24" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">room policies</text>
-<rect x="842.00" y="1110.00" width="151.00" height="124.00" rx="14.0" fill="#438DD5" stroke="#2E6295" stroke-width="2"/>
-<text x="917.50" y="1131.44" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">Booking</text>
-<text x="917.50" y="1149.84" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">Components</text>
-<text x="917.50" y="1168.24" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">[Container: React]</text>
-<text x="917.50" y="1186.64" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">Workflow lists,</text>
-<text x="917.50" y="1205.04" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">approve, cancel,</text>
-<text x="917.50" y="1223.44" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">archive</text>
-<rect x="1002.00" y="1110.00" width="151.00" height="124.00" rx="14.0" fill="#438DD5" stroke="#2E6295" stroke-width="2"/>
-<text x="1077.50" y="1140.64" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">Rating</text>
-<text x="1077.50" y="1159.04" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">Components</text>
-<text x="1077.50" y="1177.44" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">[Container: React]</text>
-<text x="1077.50" y="1195.84" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">Rating statistics</text>
-<text x="1077.50" y="1214.24" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">and reviews</text>
-<rect x="864.00" y="912.00" width="196.00" height="104.00" rx="14.0" fill="#438DD5" stroke="#2E6295" stroke-width="2"/>
-<text x="962.00" y="941.84" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">Utility</text>
-<text x="962.00" y="960.24" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">[Container: TypeScript]</text>
-<text x="962.00" y="978.64" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">Validation, address</text>
-<text x="962.00" y="997.04" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">policy, money, dates</text>
-<rect x="330.00" y="912.00" width="176.00" height="140.00" rx="14.0" fill="#438DD5" stroke="#2E6295" stroke-width="2"/>
-<text x="418.00" y="932.24" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">Headless</text>
-<text x="418.00" y="950.64" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">Components</text>
-<text x="418.00" y="969.04" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">[Container: React</text>
-<text x="418.00" y="987.44" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">hooks]</text>
-<text x="418.00" y="1005.84" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">Shared behaviour; no</text>
-<text x="418.00" y="1024.24" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">service, no business</text>
-<text x="418.00" y="1042.64" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">terms</text>
-<rect x="646.00" y="912.00" width="142.00" height="140.00" rx="14.0" fill="#438DD5" stroke="#2E6295" stroke-width="2"/>
-<text x="717.00" y="932.24" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">Reusable</text>
-<text x="717.00" y="950.64" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">Components</text>
-<text x="717.00" y="969.04" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">[Container:</text>
-<text x="717.00" y="987.44" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">React, CSS]</text>
-<text x="717.00" y="1005.84" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">Styled buttons,</text>
-<text x="717.00" y="1024.24" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">fields, tables,</text>
-<text x="717.00" y="1042.64" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">dialogs</text>
-<rect x="932.00" y="396.00" width="232.00" height="110.00" rx="14.0" fill="#438DD5" stroke="#2E6295" stroke-width="2"/>
-<text x="1048.00" y="419.64" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">HttpUtil</text>
-<text x="1048.00" y="438.04" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">[Container: Axios]</text>
-<text x="1048.00" y="456.44" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">REST helper class: token</text>
-<text x="1048.00" y="474.84" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">header, errors, one safe</text>
-<text x="1048.00" y="493.24" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">retry</text>
-<rect x="950.00" y="570.00" width="150.00" height="100.00" rx="14.0" fill="#438DD5" stroke="#2E6295" stroke-width="2"/>
-<text x="1025.00" y="597.84" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">URL Config</text>
-<text x="1025.00" y="616.24" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">[Container: JSON]</text>
-<text x="1025.00" y="634.64" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">Backend URL read</text>
-<text x="1025.00" y="653.04" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">at start-up</text>
-<rect x="884.00" y="222.00" width="280.00" height="78.00" rx="14.0" fill="#438DD5" stroke="#2E6295" stroke-width="2"/>
-<text x="1024.00" y="248.04" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">API Gateway</text>
-<text x="1024.00" y="266.44" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">[Container: Spring Cloud Gateway]</text>
-<text x="1024.00" y="284.84" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">Single REST entry of the backend</text>
-<rect x="0.00" y="1406.00" width="190.00" height="108.00" rx="14.0" fill="#999999" stroke="#6B6B6B" stroke-width="2"/>
-<text x="95.00" y="1437.84" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">Google Identity</text>
-<text x="95.00" y="1456.24" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">[External System: OIDC</text>
-<text x="95.00" y="1474.64" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">provider]</text>
-<text x="95.00" y="1493.04" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">Provider sign-in page</text>
-<rect x="202.00" y="1406.00" width="188.00" height="108.00" rx="14.0" fill="#999999" stroke="#6B6B6B" stroke-width="2"/>
-<text x="296.00" y="1428.64" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">PayPal Sandbox</text>
-<text x="296.00" y="1447.04" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">[External System:</text>
-<text x="296.00" y="1465.44" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">Payment gateway]</text>
-<text x="296.00" y="1483.84" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">Approval page of the</text>
-<text x="296.00" y="1502.24" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">PMS fee</text>
-<rect x="402.00" y="1406.00" width="232.00" height="108.00" rx="14.0" fill="#999999" stroke="#6B6B6B" stroke-width="2"/>
-<text x="518.00" y="1437.84" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">Cloudflare R2</text>
-<text x="518.00" y="1456.24" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">[External System: S3 object</text>
-<text x="518.00" y="1474.64" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">storage]</text>
-<text x="518.00" y="1493.04" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">Public room images, logos</text>
-<polyline points="145.00,200.00 145.00,390.00" fill="none" stroke="#555555" stroke-width="2"/>
-<polyline points="140.00,379.00 145.00,390.00 150.00,379.00" fill="none" stroke="#555555" stroke-width="2"/>
+<rect x="30.00" y="382.00" width="230.00" height="86.00" rx="14.0" fill="#438DD5" stroke="#2E6295" stroke-width="2"/>
+<text x="145.00" y="402.84" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">Main</text>
+<text x="145.00" y="421.24" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">[Container: React]</text>
+<text x="145.00" y="439.64" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">Root component; mounts</text>
+<text x="145.00" y="458.04" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">store and router</text>
+<rect x="30.00" y="514.00" width="230.00" height="178.00" rx="14.0" fill="#438DD5" stroke="#2E6295" stroke-width="2"/>
+<text x="145.00" y="580.84" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">Browser Router</text>
+<text x="145.00" y="599.24" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">[Container: React Router]</text>
+<text x="145.00" y="617.64" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">Maps each URL to a guarded</text>
+<text x="145.00" y="636.04" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">page</text>
+<rect x="396.00" y="514.00" width="204.00" height="84.00" rx="14.0" fill="#438DD5" stroke="#2E6295" stroke-width="2"/>
+<text x="498.00" y="533.84" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">Security</text>
+<text x="498.00" y="552.24" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">[Container: React]</text>
+<text x="498.00" y="570.64" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">Page guard, session</text>
+<text x="498.00" y="589.04" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">start, refresh and logout</text>
+<rect x="396.00" y="608.00" width="204.00" height="84.00" rx="14.0" fill="#438DD5" stroke="#2E6295" stroke-width="2"/>
+<text x="498.00" y="627.84" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">Layout</text>
+<text x="498.00" y="646.24" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">[Container: React]</text>
+<text x="498.00" y="664.64" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">Navigation, header and</text>
+<text x="498.00" y="683.04" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">notice area</text>
+<rect x="780.00" y="514.00" width="170.00" height="178.00" rx="14.0" fill="#438DD5" stroke="#2E6295" stroke-width="2"/>
+<text x="865.00" y="553.24" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">State Management</text>
+<text x="865.00" y="571.64" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">[Container: Redux</text>
+<text x="865.00" y="590.04" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">Toolkit]</text>
+<text x="865.00" y="608.44" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">Session, provider</text>
+<text x="865.00" y="626.84" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">summary, cities,</text>
+<text x="865.00" y="645.24" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">notices; in memory</text>
+<text x="865.00" y="663.64" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">only</text>
+<rect x="30.00" y="740.00" width="230.00" height="84.00" rx="14.0" fill="#438DD5" stroke="#2E6295" stroke-width="2"/>
+<text x="145.00" y="759.84" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">Page</text>
+<text x="145.00" y="778.24" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">[Container: React]</text>
+<text x="145.00" y="796.64" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">One page per screen,</text>
+<text x="145.00" y="815.04" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">composes components</text>
+<rect x="396.00" y="740.00" width="204.00" height="84.00" rx="14.0" fill="#438DD5" stroke="#2E6295" stroke-width="2"/>
+<text x="498.00" y="769.04" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">Assets</text>
+<text x="498.00" y="787.44" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">[Container: Static Files]</text>
+<text x="498.00" y="805.84" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">Icons, images, fonts</text>
+<rect x="36.00" y="1050.00" width="1124.00" height="168.00" rx="14.0" fill="none" stroke="#444444" stroke-width="2" stroke-dasharray="8 6"/>
+<text x="40.00" y="1208.24" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="start" xml:space="preserve">Business Components [Container Group]</text>
+<rect x="362.00" y="1060.00" width="151.00" height="124.00" rx="14.0" fill="#438DD5" stroke="#2E6295" stroke-width="2"/>
+<text x="437.50" y="1090.64" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">Auth Components</text>
+<text x="437.50" y="1109.04" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">[Container: React]</text>
+<text x="437.50" y="1127.44" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">Register,</text>
+<text x="437.50" y="1145.84" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">activate, log in,</text>
+<text x="437.50" y="1164.24" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">Google sign-in</text>
+<rect x="522.00" y="1060.00" width="151.00" height="124.00" rx="14.0" fill="#438DD5" stroke="#2E6295" stroke-width="2"/>
+<text x="597.50" y="1090.64" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">PMS Components</text>
+<text x="597.50" y="1109.04" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">[Container: React]</text>
+<text x="597.50" y="1127.44" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">Subscription,</text>
+<text x="597.50" y="1145.84" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">sharing, partner</text>
+<text x="597.50" y="1164.24" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">ratings</text>
+<rect x="682.00" y="1060.00" width="151.00" height="124.00" rx="14.0" fill="#438DD5" stroke="#2E6295" stroke-width="2"/>
+<text x="757.50" y="1090.64" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">Profile</text>
+<text x="757.50" y="1109.04" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">Components</text>
+<text x="757.50" y="1127.44" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">[Container: React]</text>
+<text x="757.50" y="1145.84" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">Profile, logo, PMS</text>
+<text x="757.50" y="1164.24" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">status</text>
+<rect x="842.00" y="1060.00" width="151.00" height="124.00" rx="14.0" fill="#438DD5" stroke="#2E6295" stroke-width="2"/>
+<text x="917.50" y="1090.64" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">Property</text>
+<text x="917.50" y="1109.04" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">Components</text>
+<text x="917.50" y="1127.44" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">[Container: React]</text>
+<text x="917.50" y="1145.84" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">Branches, rooms,</text>
+<text x="917.50" y="1164.24" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">images, amenities</text>
+<rect x="42.00" y="1060.00" width="151.00" height="124.00" rx="14.0" fill="#438DD5" stroke="#2E6295" stroke-width="2"/>
+<text x="117.50" y="1090.64" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">Discount</text>
+<text x="117.50" y="1109.04" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">Components</text>
+<text x="117.50" y="1127.44" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">[Container: React]</text>
+<text x="117.50" y="1145.84" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">Packages and</text>
+<text x="117.50" y="1164.24" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">room policies</text>
+<rect x="202.00" y="1060.00" width="151.00" height="124.00" rx="14.0" fill="#438DD5" stroke="#2E6295" stroke-width="2"/>
+<text x="277.50" y="1081.44" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">Booking</text>
+<text x="277.50" y="1099.84" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">Components</text>
+<text x="277.50" y="1118.24" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">[Container: React]</text>
+<text x="277.50" y="1136.64" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">Workflow lists,</text>
+<text x="277.50" y="1155.04" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">approve, cancel,</text>
+<text x="277.50" y="1173.44" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">archive</text>
+<rect x="1002.00" y="1060.00" width="151.00" height="124.00" rx="14.0" fill="#438DD5" stroke="#2E6295" stroke-width="2"/>
+<text x="1077.50" y="1090.64" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">Rating</text>
+<text x="1077.50" y="1109.04" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">Components</text>
+<text x="1077.50" y="1127.44" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">[Container: React]</text>
+<text x="1077.50" y="1145.84" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">Rating statistics</text>
+<text x="1077.50" y="1164.24" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">and reviews</text>
+<rect x="890.00" y="864.00" width="180.00" height="104.00" rx="14.0" fill="#438DD5" stroke="#2E6295" stroke-width="2"/>
+<text x="980.00" y="884.64" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">Utility</text>
+<text x="980.00" y="903.04" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">[Container:</text>
+<text x="980.00" y="921.44" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">TypeScript]</text>
+<text x="980.00" y="939.84" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">Validation, address</text>
+<text x="980.00" y="958.24" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">policy, money, dates</text>
+<rect x="310.00" y="864.00" width="176.00" height="140.00" rx="14.0" fill="#438DD5" stroke="#2E6295" stroke-width="2"/>
+<text x="398.00" y="884.24" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">Headless</text>
+<text x="398.00" y="902.64" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">Components</text>
+<text x="398.00" y="921.04" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">[Container: React</text>
+<text x="398.00" y="939.44" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">hooks]</text>
+<text x="398.00" y="957.84" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">Shared behaviour; no</text>
+<text x="398.00" y="976.24" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">service, no business</text>
+<text x="398.00" y="994.64" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">terms</text>
+<rect x="642.00" y="864.00" width="142.00" height="140.00" rx="14.0" fill="#438DD5" stroke="#2E6295" stroke-width="2"/>
+<text x="713.00" y="884.24" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">Reusable</text>
+<text x="713.00" y="902.64" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">Components</text>
+<text x="713.00" y="921.04" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">[Container:</text>
+<text x="713.00" y="939.44" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">React, CSS]</text>
+<text x="713.00" y="957.84" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">Styled buttons,</text>
+<text x="713.00" y="976.24" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">fields, tables,</text>
+<text x="713.00" y="994.64" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">dialogs</text>
+<rect x="946.00" y="372.00" width="176.00" height="120.00" rx="14.0" fill="#438DD5" stroke="#2E6295" stroke-width="2"/>
+<text x="1034.00" y="400.64" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">HttpUtil</text>
+<text x="1034.00" y="419.04" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">[Container: Axios]</text>
+<text x="1034.00" y="437.44" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">REST helper class:</text>
+<text x="1034.00" y="455.84" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">token header, errors,</text>
+<text x="1034.00" y="474.24" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">one safe retry</text>
+<rect x="959.00" y="556.00" width="150.00" height="100.00" rx="14.0" fill="#438DD5" stroke="#2E6295" stroke-width="2"/>
+<text x="1034.00" y="583.84" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">URL Config</text>
+<text x="1034.00" y="602.24" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">[Container: JSON]</text>
+<text x="1034.00" y="620.64" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">Backend URL read</text>
+<text x="1034.00" y="639.04" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">at start-up</text>
+<rect x="888.00" y="214.00" width="280.00" height="78.00" rx="14.0" fill="#438DD5" stroke="#2E6295" stroke-width="2"/>
+<text x="1028.00" y="240.04" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">API Gateway</text>
+<text x="1028.00" y="258.44" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">[Container: Spring Cloud Gateway]</text>
+<text x="1028.00" y="276.84" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">Single REST entry of the backend</text>
+<rect x="360.00" y="1354.00" width="152.00" height="104.00" rx="14.0" fill="#999999" stroke="#6B6B6B" stroke-width="2"/>
+<text x="436.00" y="1374.64" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">Google Identity</text>
+<text x="436.00" y="1393.04" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">[External System:</text>
+<text x="436.00" y="1411.44" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">OIDC provider]</text>
+<text x="436.00" y="1429.84" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">Provider sign-in</text>
+<text x="436.00" y="1448.24" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">page</text>
+<rect x="521.00" y="1354.00" width="152.00" height="104.00" rx="14.0" fill="#999999" stroke="#6B6B6B" stroke-width="2"/>
+<text x="597.00" y="1374.64" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">PayPal Sandbox</text>
+<text x="597.00" y="1393.04" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">[External System:</text>
+<text x="597.00" y="1411.44" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">Payment gateway]</text>
+<text x="597.00" y="1429.84" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">Approval page of</text>
+<text x="597.00" y="1448.24" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">the PMS fee</text>
+<rect x="687.00" y="1354.00" width="301.00" height="104.00" rx="14.0" fill="#999999" stroke="#6B6B6B" stroke-width="2"/>
+<text x="837.50" y="1393.04" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">Cloudflare R2</text>
+<text x="837.50" y="1411.44" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">[External System: S3 object storage]</text>
+<text x="837.50" y="1429.84" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">Public room images, logos</text>
+<polyline points="145.00,200.00 145.00,376.00" fill="none" stroke="#555555" stroke-width="2"/>
+<polyline points="140.00,365.00 145.00,376.00 150.00,365.00" fill="none" stroke="#555555" stroke-width="2"/>
 <text x="153.00" y="276.64" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="start" xml:space="preserve">Uses in browser</text>
 <text x="153.00" y="295.04" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="start" xml:space="preserve">[HTTPS]</text>
-<polyline points="145.00,488.00 145.00,534.00" fill="none" stroke="#555555" stroke-width="2"/>
-<polyline points="140.00,523.00 145.00,534.00 150.00,523.00" fill="none" stroke="#555555" stroke-width="2"/>
-<text x="153.00" y="506.64" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="start" xml:space="preserve">Sets up routing</text>
-<text x="153.00" y="525.04" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="start" xml:space="preserve">[render]</text>
-<polyline points="266.00,585.00 390.00,585.00" fill="none" stroke="#555555" stroke-width="2"/>
-<polyline points="379.00,590.00 390.00,585.00 379.00,580.00" fill="none" stroke="#555555" stroke-width="2"/>
-<text x="328.00" y="556.64" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="middle" xml:space="preserve">Checks page</text>
-<text x="328.00" y="575.04" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="middle" xml:space="preserve">access [render]</text>
-<polyline points="266.00,690.00 390.00,690.00" fill="none" stroke="#555555" stroke-width="2"/>
-<polyline points="379.00,695.00 390.00,690.00 379.00,685.00" fill="none" stroke="#555555" stroke-width="2"/>
-<text x="328.00" y="661.64" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="middle" xml:space="preserve">Wraps pages</text>
-<text x="328.00" y="680.04" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="middle" xml:space="preserve">[render]</text>
-<polyline points="145.00,736.00 145.00,774.00" fill="none" stroke="#555555" stroke-width="2"/>
-<polyline points="140.00,763.00 145.00,774.00 150.00,763.00" fill="none" stroke="#555555" stroke-width="2"/>
-<text x="153.00" y="751.64" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="start" xml:space="preserve">Renders matched</text>
-<text x="153.00" y="770.04" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="start" xml:space="preserve">page [render]</text>
-<polyline points="498.00,738.00 498.00,774.00" fill="none" stroke="#555555" stroke-width="2"/>
-<polyline points="493.00,763.00 498.00,774.00 503.00,763.00" fill="none" stroke="#555555" stroke-width="2"/>
-<text x="506.00" y="751.64" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="start" xml:space="preserve">Loads icons, fonts</text>
-<text x="506.00" y="770.04" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="start" xml:space="preserve">[import]</text>
-<polyline points="606.00,690.00 744.00,690.00" fill="none" stroke="#555555" stroke-width="2"/>
-<polyline points="733.00,695.00 744.00,690.00 733.00,685.00" fill="none" stroke="#555555" stroke-width="2"/>
-<text x="675.00" y="642.64" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="middle" xml:space="preserve">Hook reads</text>
-<text x="675.00" y="661.04" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="middle" xml:space="preserve">session and</text>
-<text x="675.00" y="679.44" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="middle" xml:space="preserve">notices [selector]</text>
-<polyline points="606.00,585.00 744.00,585.00" fill="none" stroke="#555555" stroke-width="2"/>
-<polyline points="733.00,590.00 744.00,585.00 733.00,580.00" fill="none" stroke="#555555" stroke-width="2"/>
-<text x="675.00" y="556.64" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="middle" xml:space="preserve">Stores session</text>
-<text x="675.00" y="575.04" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="middle" xml:space="preserve">[dispatch]</text>
-<polyline points="498.00,534.00 498.00,448.00 926.00,448.00" fill="none" stroke="#555555" stroke-width="2"/>
-<polyline points="915.00,453.00 926.00,448.00 915.00,443.00" fill="none" stroke="#555555" stroke-width="2"/>
-<text x="716.00" y="419.64" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="middle" xml:space="preserve">Supplies token, sends</text>
-<text x="716.00" y="438.04" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="middle" xml:space="preserve">refresh, logout [function call]</text>
-<polyline points="145.00,870.00 145.00,1094.00" fill="none" stroke="#555555" stroke-width="2"/>
-<polyline points="140.00,1083.00 145.00,1094.00 150.00,1083.00" fill="none" stroke="#555555" stroke-width="2"/>
-<text x="153.00" y="976.64" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="start" xml:space="preserve">Renders feature</text>
-<text x="153.00" y="995.04" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="start" xml:space="preserve">components</text>
-<text x="153.00" y="1013.44" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="start" xml:space="preserve">[props]</text>
-<polyline points="300.00,1094.00 300.00,822.00 390.00,822.00" fill="none" stroke="#555555" stroke-width="2"/>
-<polyline points="379.00,827.00 390.00,822.00 379.00,817.00" fill="none" stroke="#555555" stroke-width="2"/>
-<text x="308.00" y="882.64" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="start" xml:space="preserve">Loads images,</text>
-<text x="308.00" y="901.04" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="start" xml:space="preserve">icons [import]</text>
-<polyline points="808.00,1094.00 808.00,736.00" fill="none" stroke="#555555" stroke-width="2"/>
-<polyline points="813.00,747.00 808.00,736.00 803.00,747.00" fill="none" stroke="#555555" stroke-width="2"/>
-<text x="816.00" y="778.64" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="start" xml:space="preserve">Hooks read, update</text>
-<text x="816.00" y="797.04" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="start" xml:space="preserve">shared state [selector,</text>
-<text x="816.00" y="815.44" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="start" xml:space="preserve">dispatch]</text>
-<polyline points="1138.00,1094.00 1138.00,512.00" fill="none" stroke="#555555" stroke-width="2"/>
-<polyline points="1143.00,523.00 1138.00,512.00 1133.00,523.00" fill="none" stroke="#555555" stroke-width="2"/>
-<text x="1130.00" y="840.64" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="end" xml:space="preserve">Services send REST</text>
-<text x="1130.00" y="859.04" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="end" xml:space="preserve">requests [function call]</text>
-<polyline points="1008.00,512.00 1008.00,564.00" fill="none" stroke="#555555" stroke-width="2"/>
-<polyline points="1003.00,553.00 1008.00,564.00 1013.00,553.00" fill="none" stroke="#555555" stroke-width="2"/>
-<text x="1016.00" y="524.64" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="start" xml:space="preserve">Reads</text>
-<text x="1016.00" y="543.04" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="start" xml:space="preserve">backend URL</text>
-<text x="1016.00" y="561.44" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="start" xml:space="preserve">[import]</text>
-<polyline points="1048.00,390.00 1048.00,306.00" fill="none" stroke="#555555" stroke-width="2"/>
-<polyline points="1053.00,317.00 1048.00,306.00 1043.00,317.00" fill="none" stroke="#555555" stroke-width="2"/>
-<text x="1040.00" y="320.64" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="end" xml:space="preserve">Calls /api/v1 with</text>
-<text x="1040.00" y="339.04" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="end" xml:space="preserve">JWE, cookie</text>
-<text x="1040.00" y="357.44" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="end" xml:space="preserve">[REST/HTTPS, JSON]</text>
-<polyline points="962.00,1094.00 962.00,1022.00" fill="none" stroke="#555555" stroke-width="2"/>
-<polyline points="967.00,1033.00 962.00,1022.00 957.00,1033.00" fill="none" stroke="#555555" stroke-width="2"/>
-<text x="970.00" y="1050.64" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="start" xml:space="preserve">Validates and</text>
-<text x="970.00" y="1069.04" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="start" xml:space="preserve">formats [import]</text>
-<polyline points="433.00,1094.00 433.00,1058.00" fill="none" stroke="#555555" stroke-width="2"/>
-<polyline points="438.00,1069.00 433.00,1058.00 428.00,1069.00" fill="none" stroke="#555555" stroke-width="2"/>
-<text x="441.00" y="1071.64" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="start" xml:space="preserve">Passes loader, actions</text>
-<text x="441.00" y="1090.04" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="start" xml:space="preserve">and templates [props]</text>
-<polyline points="656.00,1094.00 656.00,1058.00" fill="none" stroke="#555555" stroke-width="2"/>
-<polyline points="661.00,1069.00 656.00,1058.00 651.00,1069.00" fill="none" stroke="#555555" stroke-width="2"/>
-<text x="664.00" y="1071.64" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="start" xml:space="preserve">Uses styled</text>
-<text x="664.00" y="1090.04" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="start" xml:space="preserve">elements [props]</text>
-<polyline points="640.00,990.00 512.00,990.00" fill="none" stroke="#555555" stroke-width="2"/>
-<polyline points="523.00,985.00 512.00,990.00 523.00,995.00" fill="none" stroke="#555555" stroke-width="2"/>
-<text x="576.00" y="924.64" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="middle" xml:space="preserve">Uses button,</text>
-<text x="576.00" y="943.04" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="middle" xml:space="preserve">field, dialog</text>
-<text x="576.00" y="961.44" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="middle" xml:space="preserve">behaviour</text>
-<text x="576.00" y="979.84" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="middle" xml:space="preserve">[props]</text>
-<polyline points="42.00,1171.00 22.00,1171.00 22.00,1400.00" fill="none" stroke="#555555" stroke-width="2"/>
-<polyline points="17.00,1389.00 22.00,1400.00 27.00,1389.00" fill="none" stroke="#555555" stroke-width="2"/>
-<text x="30.00" y="1357.64" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="start" xml:space="preserve">Redirects to sign in</text>
-<text x="30.00" y="1376.04" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="start" xml:space="preserve">[HTTPS, OIDC]</text>
-<polyline points="347.00,1240.00 347.00,1400.00" fill="none" stroke="#555555" stroke-width="2"/>
-<polyline points="342.00,1389.00 347.00,1400.00 352.00,1389.00" fill="none" stroke="#555555" stroke-width="2"/>
-<text x="355.00" y="1357.64" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="start" xml:space="preserve">Redirects to</text>
-<text x="355.00" y="1376.04" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="start" xml:space="preserve">approve fee</text>
-<text x="355.00" y="1394.44" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="start" xml:space="preserve">[HTTPS]</text>
-<polyline points="474.00,1240.00 474.00,1400.00" fill="none" stroke="#555555" stroke-width="2"/>
-<polyline points="469.00,1389.00 474.00,1400.00 479.00,1389.00" fill="none" stroke="#555555" stroke-width="2"/>
-<text x="482.00" y="1357.64" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="start" xml:space="preserve">Loads logo</text>
-<text x="482.00" y="1376.04" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="start" xml:space="preserve">[HTTPS]</text>
-<polyline points="580.00,1240.00 580.00,1400.00" fill="none" stroke="#555555" stroke-width="2"/>
-<polyline points="575.00,1389.00 580.00,1400.00 585.00,1389.00" fill="none" stroke="#555555" stroke-width="2"/>
-<text x="588.00" y="1357.64" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="start" xml:space="preserve">Loads room</text>
-<text x="588.00" y="1376.04" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="start" xml:space="preserve">images</text>
-<text x="588.00" y="1394.44" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="start" xml:space="preserve">[HTTPS]</text>
-<rect x="704.00" y="1342.00" width="476.00" height="224.00" rx="14.0" fill="none" stroke="#444444" stroke-width="2"/>
-<text x="716.00" y="1363.47" font-family="'Lilita One'" font-size="18" fill="#1a1a1a" text-anchor="start" xml:space="preserve">Legend</text>
-<rect x="716.00" y="1440.00" width="46.00" height="15.00" rx="3.0" fill="#08427B" stroke="#052E56" stroke-width="2"/>
-<text x="772.00" y="1452.64" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="start" xml:space="preserve">Person</text>
-<rect x="716.00" y="1374.00" width="46.00" height="15.00" rx="3.0" fill="#438DD5" stroke="#2E6295" stroke-width="2"/>
-<text x="772.00" y="1386.64" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="start" xml:space="preserve">Container (module group or application)</text>
-<rect x="716.00" y="1396.00" width="46.00" height="15.00" rx="3.0" fill="#999999" stroke="#6B6B6B" stroke-width="2"/>
-<text x="772.00" y="1408.64" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="start" xml:space="preserve">External / other software system</text>
-<rect x="716.00" y="1418.00" width="46.00" height="15.00" rx="3.0" fill="none" stroke="#444444" stroke-width="2" stroke-dasharray="8 6"/>
-<text x="772.00" y="1430.64" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="start" xml:space="preserve">Boundary or group (dashed frame)</text>
-<polyline points="892.00,1447.00 938.00,1447.00" fill="none" stroke="#555555" stroke-width="2"/>
-<polyline points="927.00,1452.00 938.00,1447.00 927.00,1442.00" fill="none" stroke="#555555" stroke-width="2"/>
-<text x="950.00" y="1452.64" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="start" xml:space="preserve">Call, render or redirect</text>
-<text x="716.00" y="1478.64" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="start" xml:space="preserve">Text in [brackets] on an arrow is the channel.</text>
-<text x="716.00" y="1497.04" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="start" xml:space="preserve">Arrow points from caller to callee.</text>
-<text x="716.00" y="1515.44" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="start" xml:space="preserve">Arrow on the group = every package in it.</text>
-<text x="716.00" y="1533.84" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="start" xml:space="preserve">Stacked boxes = number of running instances.</text>
-<text x="716.00" y="1552.24" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="start" xml:space="preserve">None here: one SPA, served as static files by one nginx.</text>
+<polyline points="145.00,474.00 145.00,508.00" fill="none" stroke="#555555" stroke-width="2"/>
+<polyline points="140.00,497.00 145.00,508.00 150.00,497.00" fill="none" stroke="#555555" stroke-width="2"/>
+<text x="153.00" y="487.64" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="start" xml:space="preserve">Sets up routing</text>
+<text x="153.00" y="506.04" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="start" xml:space="preserve">[render]</text>
+<polyline points="266.00,556.00 390.00,556.00" fill="none" stroke="#555555" stroke-width="2"/>
+<polyline points="379.00,561.00 390.00,556.00 379.00,551.00" fill="none" stroke="#555555" stroke-width="2"/>
+<text x="328.00" y="527.64" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="middle" xml:space="preserve">Checks page</text>
+<text x="328.00" y="546.04" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="middle" xml:space="preserve">access [render]</text>
+<polyline points="266.00,650.00 390.00,650.00" fill="none" stroke="#555555" stroke-width="2"/>
+<polyline points="379.00,655.00 390.00,650.00 379.00,645.00" fill="none" stroke="#555555" stroke-width="2"/>
+<text x="328.00" y="621.64" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="middle" xml:space="preserve">Wraps pages</text>
+<text x="328.00" y="640.04" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="middle" xml:space="preserve">[render]</text>
+<polyline points="145.00,698.00 145.00,734.00" fill="none" stroke="#555555" stroke-width="2"/>
+<polyline points="140.00,723.00 145.00,734.00 150.00,723.00" fill="none" stroke="#555555" stroke-width="2"/>
+<text x="153.00" y="712.64" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="start" xml:space="preserve">Renders matched</text>
+<text x="153.00" y="731.04" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="start" xml:space="preserve">page [render]</text>
+<polyline points="498.00,698.00 498.00,734.00" fill="none" stroke="#555555" stroke-width="2"/>
+<polyline points="493.00,723.00 498.00,734.00 503.00,723.00" fill="none" stroke="#555555" stroke-width="2"/>
+<text x="506.00" y="712.64" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="start" xml:space="preserve">Loads icons, fonts</text>
+<text x="506.00" y="731.04" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="start" xml:space="preserve">[import]</text>
+<polyline points="606.00,650.00 774.00,650.00" fill="none" stroke="#555555" stroke-width="2"/>
+<polyline points="763.00,655.00 774.00,650.00 763.00,645.00" fill="none" stroke="#555555" stroke-width="2"/>
+<text x="690.00" y="602.64" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="middle" xml:space="preserve">Hook reads</text>
+<text x="690.00" y="621.04" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="middle" xml:space="preserve">session and</text>
+<text x="690.00" y="639.44" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="middle" xml:space="preserve">notices [selector]</text>
+<polyline points="606.00,556.00 774.00,556.00" fill="none" stroke="#555555" stroke-width="2"/>
+<polyline points="763.00,561.00 774.00,556.00 763.00,551.00" fill="none" stroke="#555555" stroke-width="2"/>
+<text x="690.00" y="527.64" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="middle" xml:space="preserve">Stores session</text>
+<text x="690.00" y="546.04" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="middle" xml:space="preserve">[dispatch]</text>
+<polyline points="498.00,508.00 498.00,432.00 940.00,432.00" fill="none" stroke="#555555" stroke-width="2"/>
+<polyline points="929.00,437.00 940.00,432.00 929.00,427.00" fill="none" stroke="#555555" stroke-width="2"/>
+<text x="722.00" y="402.64" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="middle" xml:space="preserve">Supplies token, sends</text>
+<text x="722.00" y="421.04" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="middle" xml:space="preserve">refresh, logout [function call]</text>
+<polyline points="145.00,830.00 145.00,1044.00" fill="none" stroke="#555555" stroke-width="2"/>
+<polyline points="140.00,1033.00 145.00,1044.00 150.00,1033.00" fill="none" stroke="#555555" stroke-width="2"/>
+<text x="153.00" y="914.64" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="start" xml:space="preserve">Renders</text>
+<text x="153.00" y="933.04" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="start" xml:space="preserve">feature</text>
+<text x="153.00" y="951.44" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="start" xml:space="preserve">components</text>
+<text x="153.00" y="969.84" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="start" xml:space="preserve">[props]</text>
+<polyline points="290.00,1044.00 290.00,782.00 390.00,782.00" fill="none" stroke="#555555" stroke-width="2"/>
+<polyline points="379.00,787.00 390.00,782.00 379.00,777.00" fill="none" stroke="#555555" stroke-width="2"/>
+<text x="282.00" y="846.64" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="end" xml:space="preserve">Loads images,</text>
+<text x="282.00" y="865.04" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="end" xml:space="preserve">icons [import]</text>
+<polyline points="865.00,1044.00 865.00,698.00" fill="none" stroke="#555555" stroke-width="2"/>
+<polyline points="870.00,709.00 865.00,698.00 860.00,709.00" fill="none" stroke="#555555" stroke-width="2"/>
+<text x="873.00" y="718.64" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="start" xml:space="preserve">Hooks read, update</text>
+<text x="873.00" y="737.04" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="start" xml:space="preserve">shared state [selector,</text>
+<text x="873.00" y="755.44" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="start" xml:space="preserve">dispatch]</text>
+<polyline points="1154.00,1044.00 1154.00,432.00 1128.00,432.00" fill="none" stroke="#555555" stroke-width="2"/>
+<polyline points="1139.00,427.00 1128.00,432.00 1139.00,437.00" fill="none" stroke="#555555" stroke-width="2"/>
+<text x="1146.00" y="804.64" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="end" xml:space="preserve">Services send REST</text>
+<text x="1146.00" y="823.04" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="end" xml:space="preserve">requests [function call]</text>
+<polyline points="1034.00,498.00 1034.00,550.00" fill="none" stroke="#555555" stroke-width="2"/>
+<polyline points="1029.00,539.00 1034.00,550.00 1039.00,539.00" fill="none" stroke="#555555" stroke-width="2"/>
+<text x="1042.00" y="511.14" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="start" xml:space="preserve">Reads</text>
+<text x="1042.00" y="529.54" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="start" xml:space="preserve">backend URL</text>
+<text x="1042.00" y="547.94" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="start" xml:space="preserve">[import]</text>
+<polyline points="1034.00,366.00 1034.00,298.00" fill="none" stroke="#555555" stroke-width="2"/>
+<polyline points="1039.00,309.00 1034.00,298.00 1029.00,309.00" fill="none" stroke="#555555" stroke-width="2"/>
+<text x="1026.00" y="311.64" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="end" xml:space="preserve">Calls /api/v1 with</text>
+<text x="1026.00" y="330.04" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="end" xml:space="preserve">JWE, cookie</text>
+<text x="1026.00" y="348.44" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="end" xml:space="preserve">[REST/HTTPS, JSON]</text>
+<polyline points="980.00,1044.00 980.00,974.00" fill="none" stroke="#555555" stroke-width="2"/>
+<polyline points="985.00,985.00 980.00,974.00 975.00,985.00" fill="none" stroke="#555555" stroke-width="2"/>
+<text x="988.00" y="1004.64" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="start" xml:space="preserve">Validates and</text>
+<text x="988.00" y="1023.04" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="start" xml:space="preserve">formats [import]</text>
+<polyline points="398.00,1044.00 398.00,1010.00" fill="none" stroke="#555555" stroke-width="2"/>
+<polyline points="403.00,1021.00 398.00,1010.00 393.00,1021.00" fill="none" stroke="#555555" stroke-width="2"/>
+<text x="406.00" y="1023.14" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="start" xml:space="preserve">Passes loader, actions</text>
+<text x="406.00" y="1041.54" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="start" xml:space="preserve">and templates [props]</text>
+<polyline points="713.00,1044.00 713.00,1010.00" fill="none" stroke="#555555" stroke-width="2"/>
+<polyline points="718.00,1021.00 713.00,1010.00 708.00,1021.00" fill="none" stroke="#555555" stroke-width="2"/>
+<text x="721.00" y="1023.14" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="start" xml:space="preserve">Uses styled</text>
+<text x="721.00" y="1041.54" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="start" xml:space="preserve">elements [props]</text>
+<polyline points="636.00,934.00 492.00,934.00" fill="none" stroke="#555555" stroke-width="2"/>
+<polyline points="503.00,929.00 492.00,934.00 503.00,939.00" fill="none" stroke="#555555" stroke-width="2"/>
+<text x="564.00" y="866.64" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="middle" xml:space="preserve">Uses button,</text>
+<text x="564.00" y="885.04" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="middle" xml:space="preserve">field, dialog</text>
+<text x="564.00" y="903.44" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="middle" xml:space="preserve">behaviour</text>
+<text x="564.00" y="921.84" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="middle" xml:space="preserve">[props]</text>
+<polyline points="437.50,1190.00 437.50,1348.00" fill="none" stroke="#555555" stroke-width="2"/>
+<polyline points="432.50,1337.00 437.50,1348.00 442.50,1337.00" fill="none" stroke="#555555" stroke-width="2"/>
+<text x="429.00" y="1306.64" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="end" xml:space="preserve">Redirects to sign in</text>
+<text x="429.00" y="1325.04" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="end" xml:space="preserve">[HTTPS, OIDC]</text>
+<polyline points="597.50,1190.00 597.50,1348.00" fill="none" stroke="#555555" stroke-width="2"/>
+<polyline points="592.50,1337.00 597.50,1348.00 602.50,1337.00" fill="none" stroke="#555555" stroke-width="2"/>
+<text x="606.00" y="1306.64" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="start" xml:space="preserve">Redirects to</text>
+<text x="606.00" y="1325.04" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="start" xml:space="preserve">approve fee</text>
+<text x="606.00" y="1343.44" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="start" xml:space="preserve">[HTTPS]</text>
+<polyline points="757.50,1190.00 757.50,1348.00" fill="none" stroke="#555555" stroke-width="2"/>
+<polyline points="752.50,1337.00 757.50,1348.00 762.50,1337.00" fill="none" stroke="#555555" stroke-width="2"/>
+<text x="766.00" y="1306.64" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="start" xml:space="preserve">Loads logo</text>
+<text x="766.00" y="1325.04" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="start" xml:space="preserve">[HTTPS]</text>
+<polyline points="917.50,1190.00 917.50,1348.00" fill="none" stroke="#555555" stroke-width="2"/>
+<polyline points="912.50,1337.00 917.50,1348.00 922.50,1337.00" fill="none" stroke="#555555" stroke-width="2"/>
+<text x="926.00" y="1306.64" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="start" xml:space="preserve">Loads room</text>
+<text x="926.00" y="1325.04" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="start" xml:space="preserve">images [HTTPS]</text>
+<rect x="30.00" y="1466.00" width="1150.00" height="100.00" rx="14.0" fill="none" stroke="#444444" stroke-width="2"/>
+<text x="44.00" y="1486.47" font-family="'Lilita One'" font-size="18" fill="#1a1a1a" text-anchor="start" xml:space="preserve">Legend</text>
+<rect x="446.00" y="1498.00" width="46.00" height="15.00" rx="3.0" fill="#08427B" stroke="#052E56" stroke-width="2"/>
+<text x="502.00" y="1510.64" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="start" xml:space="preserve">Person</text>
+<rect x="44.00" y="1498.00" width="46.00" height="15.00" rx="3.0" fill="#438DD5" stroke="#2E6295" stroke-width="2"/>
+<text x="100.00" y="1510.64" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="start" xml:space="preserve">Container (module group or application)</text>
+<rect x="44.00" y="1520.00" width="46.00" height="15.00" rx="3.0" fill="#999999" stroke="#6B6B6B" stroke-width="2"/>
+<text x="100.00" y="1532.64" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="start" xml:space="preserve">External / other software system</text>
+<rect x="44.00" y="1542.00" width="46.00" height="15.00" rx="3.0" fill="none" stroke="#444444" stroke-width="2" stroke-dasharray="8 6"/>
+<text x="100.00" y="1554.64" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="start" xml:space="preserve">Boundary or group (dashed frame)</text>
+<polyline points="446.00,1527.00 492.00,1527.00" fill="none" stroke="#555555" stroke-width="2"/>
+<polyline points="481.00,1532.00 492.00,1527.00 481.00,1522.00" fill="none" stroke="#555555" stroke-width="2"/>
+<text x="502.00" y="1532.64" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="start" xml:space="preserve">Call, render or redirect</text>
+<text x="734.00" y="1484.64" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="start" xml:space="preserve">Text in [brackets] on an arrow is the channel.</text>
+<text x="734.00" y="1503.04" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="start" xml:space="preserve">Arrow points from caller to callee.</text>
+<text x="734.00" y="1521.44" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="start" xml:space="preserve">Arrow on the group = every package in it.</text>
+<text x="734.00" y="1539.84" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="start" xml:space="preserve">Stacked boxes = number of running instances.</text>
+<text x="734.00" y="1558.24" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="start" xml:space="preserve">None here: one SPA, served as static files by one nginx.</text>
 </svg>
