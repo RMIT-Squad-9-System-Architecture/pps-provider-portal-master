@@ -96,7 +96,7 @@ Danh sách 12 topic giữa PP và PMS ở [[sandbox/planning/plan-milestone-1/pl
 
 **Dữ liệu đăng phòng lấy ở đâu (D18-7).** `pp.catalogue.listing-changed` chỉ chở `providerId`, `branchId`. PMS Integration vì vậy giữ ba bản sao: `provider_replica` (mọi provider, từ `pp.account.provider-changed`, không lưu thông tin nhận tiền), `branch_replica` (mọi branch, từ `pp.catalogue.branch-changed`) và `listing_replica` (phòng đã bật chia sẻ). Khi gói kích hoạt, đã có sẵn dữ liệu để đăng. Provider hoặc branch đổi thì gửi lại phòng đang chia sẻ; bị khóa, xóa hoặc lưu trữ thì gỡ (SM-16).
 
-1. Provider bật chia sẻ một phòng khi gói PMS còn hiệu lực (PP-PMS-S02). PMS Integration Service ghi publication `PENDING_PUBLISH` cùng outbox trong một giao dịch (SM-16, D11 §1).
+1. Provider bật chia sẻ một phòng khi gói PMS còn hiệu lực (PP-PMS-S02). PMS Integration Service ghi publication `PENDING_PUBLISH` cùng outbox trong một giao dịch (SM-16, D11 §1). Phòng chưa có ảnh thì chưa đăng; có ảnh đầu tiên thì đăng (R16).
 2. PP gửi `pms.listing.publish.request` với bản ghi tĩnh đầy đủ và `listingVersion` mới.
 3. Listing Publication giữ version cao nhất, bỏ version cũ hơn (`STALE_LISTING_VERSION`), trả `pmsListingId`. PP ghi `PUBLISHED`.
 4. Mỗi lần phòng đổi, PP gửi lại toàn bộ bản ghi với version cao hơn. PMS không cần ghép từng trường.

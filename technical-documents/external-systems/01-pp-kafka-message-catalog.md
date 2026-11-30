@@ -125,7 +125,7 @@ Dùng cho tên, loại, logo và trang chi tiết của Search, tên/logo thông
 
 ### ListingChanged
 
-`discountPolicy` là gói Premium đang có hiệu lực (`null` khi gỡ). `imageObjectKeys` giữ thứ tự hiển thị. Khi `status=ARCHIVED`, Booking từ chối quote mới, Search loại listing và PMS Integration xử lý gỡ phòng nếu trước đó đã công bố. `sharedToPms` là lựa chọn chia sẻ, PMS Integration vẫn kiểm quyền gói theo PP-PMS-S02 trước khi gửi và giữ bản sao các phòng đã bật chia sẻ, có gói hay chưa (D18-7). Đường hợp nhất trạng thái phát/gỡ phòng tại SM-16.
+`discountPolicy` là gói Premium đang có hiệu lực (`null` khi gỡ). `imageObjectKeys` giữ thứ tự hiển thị, có tối đa 10 phần tử; rỗng khi phòng chưa tải ảnh, lúc đó Search không trả phòng cho khách và PMS Integration chưa đăng (R16). Khi `status=ARCHIVED`, Booking từ chối quote mới, Search loại listing và PMS Integration xử lý gỡ phòng nếu trước đó đã công bố. `sharedToPms` là lựa chọn chia sẻ, PMS Integration vẫn kiểm quyền gói theo PP-PMS-S02 trước khi gửi và giữ bản sao các phòng đã bật chia sẻ, có gói hay chưa (D18-7). Đường hợp nhất trạng thái phát/gỡ phòng tại SM-16.
 
 ```json
 {

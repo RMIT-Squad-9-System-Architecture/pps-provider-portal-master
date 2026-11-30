@@ -129,7 +129,7 @@ The PP sends a room only while its provider's PMS subscription is active (PP-PMS
 | `description` | string | yes | Room description, up to 2,000 characters, empty string when none. UTF-8; names may be in Thai or another local script (PQ-51) |
 | `maxGuests` | integer | yes | Adults plus children one room can hold |
 | `amenities` | array of `Amenity` | yes | |
-| `imageUrls` | array of string | yes | 1 to 10 public URLs that do not expire; the first is the cover |
+| `imageUrls` | array of string | yes | 1 to 10 public URLs that do not expire; the first is the cover. The owning PP does not publish a room that has no image yet |
 | `basePricePerNight` | `Money` | yes | Base price, without any discount |
 | `totalRooms` | integer | yes | Total rooms of this type; not availability for a stay (PM6) |
 | `subscriptionValidTo` | date | yes | Last day of the provider's paid PMS subscriptions, so the PMS can check it on every operation (PM10). When the provider has already paid the next year (§7), it is the last day of that next year. An ISO-8601 date, read in the time zone of `branch.city.timeZone`: the subscription covers the whole day and ends at 00:00 the next day |

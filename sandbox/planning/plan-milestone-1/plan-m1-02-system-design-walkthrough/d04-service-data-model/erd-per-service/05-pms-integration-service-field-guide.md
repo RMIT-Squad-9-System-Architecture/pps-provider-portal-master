@@ -283,7 +283,7 @@ Nghĩa là 9 cột bắt buộc có giá trị khi `status` khác `CANCELLED` ho
 | - | `quantity` | `SMALLINT` | Tổng số phòng | PM6 |
 | - | `price_per_night` | `NUMERIC(10,2)` | Giá gốc mỗi đêm | PM6 |
 | - | `currency` | `CHAR(3)` | `USD` | - |
-| - | `image_object_keys` | `JSONB` | Key ảnh theo thứ tự, ảnh đầu là ảnh bìa; URL ghép khi gửi | contract §4.1 |
+| - | `image_object_keys` | `JSONB` | Key ảnh theo thứ tự, ảnh đầu là ảnh bìa; URL ghép khi gửi. 0 → 10 phần tử; chỉ đăng phòng khi có từ 1 (SM-16 T1, R16) | contract §4.1 |
 | - | `source_version` | `BIGINT` | Version event nguồn; bỏ event cũ hơn | D05 |
 
 ## 4. Quan hệ
