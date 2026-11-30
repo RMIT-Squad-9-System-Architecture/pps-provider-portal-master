@@ -56,7 +56,7 @@ Each service reads and writes only its own PostgreSQL and shares state through K
 \label{sec:edge}
 % SRC: D07 01-edge-security-resilience-walkthrough §2-§10; D15 V6 (breaker for single-instance services, PQ-63) (E1-E13; team approved 2026-11-28, E4 kept as proposed by Tran Dinh Hai, closed-history PQ-61;
 %      Kafka quota split agreed with CP 2026-11-28); synced 2026-11-30 from commit 326b79d
-The PP has two entry points: REST calls pass through the API Gateway, Kafka messages from the CP and the PMS go straight to the broker, so each has its own protection. Table~\ref{tab:edge} lists the decisions; \hyperref[sec:appendix-edge]{Appendix~C} shows both entry points in one view, and sequences S2 and S3 (Section~\ref{sec:flows}) walk through sign-in, logout and failover. Thresholds and timeouts are defaults, to be measured in Milestone~2.
+The PP has two entry points: REST calls pass through the API Gateway, Kafka messages from the CP and the PMS go straight to the broker, so each has its own protection. Table~\ref{tab:edge} lists the decisions; \textbf{\hyperref[sec:appendix-edge]{Appendix~C} shows both entry points in one view}, and sequences S2 and S3 (Section~\ref{sec:flows}) walk through sign-in, logout and failover. Thresholds and timeouts are defaults, to be measured in Milestone~2.
 
 \begin{table}[H]
 \centering
