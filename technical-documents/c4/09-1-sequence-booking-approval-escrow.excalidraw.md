@@ -23,7 +23,7 @@ aliases: [S1 Booking Approval and Escrow, D14 S1 Sequence]
 ## Text Elements
 [Sequence Diagram] Provider Portal - Booking Approval and Escrow ^t5345189
 
-Updated: 2026-11-27 ^t35340e7
+Updated: 2026-11-30 ^t35340e7
 
 Customer Portal
 [External System: RoomScanner partner]
@@ -103,8 +103,6 @@ alt [reply in time] ^tfb41094
 
 14. Release escrow payment ^t44d37ff
 
-Open proposals: PQ-48, PQ-52 ^tc5e7d13
-
 Legend: Solid = synchronous  ·  Dashed = Kafka or reply  ·  alt = conditional branch ^tbd01901
 
 Component ^t9acc987
@@ -183,9 +181,9 @@ External System ^t3a00f42
    "y": 79,
    "width": 166,
    "height": 22,
-   "text": "Updated: 2026-11-27",
-   "originalText": "Updated: 2026-11-27",
-   "rawText": "Updated: 2026-11-27",
+   "text": "Updated: 2026-11-30",
+   "originalText": "Updated: 2026-11-30",
+   "rawText": "Updated: 2026-11-30",
    "fontSize": 17,
    "fontFamily": 2,
    "textAlign": "left",
@@ -3289,43 +3287,6 @@ External System ^t3a00f42
    "endBinding": null,
    "startArrowhead": null,
    "endArrowhead": null
-  },
-  {
-   "angle": 0,
-   "strokeColor": "#40556c",
-   "backgroundColor": "transparent",
-   "fillStyle": "solid",
-   "strokeWidth": 1,
-   "strokeStyle": "solid",
-   "roughness": 0,
-   "opacity": 100,
-   "groupIds": [],
-   "frameId": null,
-   "roundness": null,
-   "seed": 8387,
-   "version": 1,
-   "versionNonce": 66416653,
-   "isDeleted": false,
-   "boundElements": [],
-   "updated": 1795737600000,
-   "link": null,
-   "locked": false,
-   "id": "tc5e7d13",
-   "type": "text",
-   "x": 30,
-   "y": 1261,
-   "width": 215,
-   "height": 19,
-   "text": "Open proposals: PQ-48, PQ-52",
-   "originalText": "Open proposals: PQ-48, PQ-52",
-   "rawText": "Open proposals: PQ-48, PQ-52",
-   "fontSize": 15,
-   "fontFamily": 2,
-   "textAlign": "left",
-   "verticalAlign": "top",
-   "containerId": null,
-   "autoResize": true,
-   "lineHeight": 1.25
   },
   {
    "angle": 0,

@@ -23,7 +23,7 @@ aliases: [S3 Booking Failover, D14 S3 Sequence]
 ## Text Elements
 [Sequence Diagram] Provider Portal - Booking Failover ^t5345189
 
-Updated: 2026-11-27 ^t35340e7
+Updated: 2026-11-30 ^t35340e7
 
 Provider Web App
 [Container: React SPA]
@@ -78,8 +78,6 @@ alt [CP resends same orderId] ^tfb41094
 11. Deliver resent request ^tea1190e
 
 12. Return stored result ^t5db8093
-
-Open proposals: PQ-48, PQ-52, PQ-53, PQ-55 ^tc5e7d13
 
 Legend: Solid = synchronous  ·  Dashed = Kafka or reply  ·  alt = conditional branch ^tbd01901
 
@@ -157,9 +155,9 @@ Container ^t8af1d22
    "y": 79,
    "width": 166,
    "height": 22,
-   "text": "Updated: 2026-11-27",
-   "originalText": "Updated: 2026-11-27",
-   "rawText": "Updated: 2026-11-27",
+   "text": "Updated: 2026-11-30",
+   "originalText": "Updated: 2026-11-30",
+   "rawText": "Updated: 2026-11-30",
    "fontSize": 17,
    "fontFamily": 2,
    "textAlign": "left",
@@ -2416,43 +2414,6 @@ Container ^t8af1d22
    "endBinding": null,
    "startArrowhead": null,
    "endArrowhead": null
-  },
-  {
-   "angle": 0,
-   "strokeColor": "#40556c",
-   "backgroundColor": "transparent",
-   "fillStyle": "solid",
-   "strokeWidth": 1,
-   "strokeStyle": "solid",
-   "roughness": 0,
-   "opacity": 100,
-   "groupIds": [],
-   "frameId": null,
-   "roundness": null,
-   "seed": 8364,
-   "version": 1,
-   "versionNonce": 66234516,
-   "isDeleted": false,
-   "boundElements": [],
-   "updated": 1795737600000,
-   "link": null,
-   "locked": false,
-   "id": "tc5e7d13",
-   "type": "text",
-   "x": 30,
-   "y": 1079,
-   "width": 322,
-   "height": 19,
-   "text": "Open proposals: PQ-48, PQ-52, PQ-53, PQ-55",
-   "originalText": "Open proposals: PQ-48, PQ-52, PQ-53, PQ-55",
-   "rawText": "Open proposals: PQ-48, PQ-52, PQ-53, PQ-55",
-   "fontSize": 15,
-   "fontFamily": 2,
-   "textAlign": "left",
-   "verticalAlign": "top",
-   "containerId": null,
-   "autoResize": true,
-   "lineHeight": 1.25
   },
   {
    "angle": 0,

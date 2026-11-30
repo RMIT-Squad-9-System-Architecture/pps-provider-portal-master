@@ -89,8 +89,6 @@ alt [PMS accepts] ^tfb41094
 
 12. Mark failed for retry ^t5db8093
 
-Open proposals: PQ-42, PQ-48, PQ-52 ^tc5e7d13
-
 Legend: Solid = synchronous  ·  Dashed = Kafka or reply  ·  alt = conditional branch ^tbd01901
 
 External System ^t3a00f42
@@ -2756,43 +2754,6 @@ Container ^t8af1d22
    "endBinding": null,
    "startArrowhead": null,
    "endArrowhead": null
-  },
-  {
-   "angle": 0,
-   "strokeColor": "#40556c",
-   "backgroundColor": "transparent",
-   "fillStyle": "solid",
-   "strokeWidth": 1,
-   "strokeStyle": "solid",
-   "roughness": 0,
-   "opacity": 100,
-   "groupIds": [],
-   "frameId": null,
-   "roundness": null,
-   "seed": 8373,
-   "version": 1,
-   "versionNonce": 66305787,
-   "isDeleted": false,
-   "boundElements": [],
-   "updated": 1795737600000,
-   "link": null,
-   "locked": false,
-   "id": "tc5e7d13",
-   "type": "text",
-   "x": 30,
-   "y": 1105,
-   "width": 323,
-   "height": 19,
-   "text": "Open proposals: PQ-42, PQ-48, PQ-52",
-   "originalText": "Open proposals: PQ-42, PQ-48, PQ-52",
-   "rawText": "Open proposals: PQ-42, PQ-48, PQ-52",
-   "fontSize": 15,
-   "fontFamily": 2,
-   "textAlign": "left",
-   "verticalAlign": "top",
-   "containerId": null,
-   "autoResize": true,
-   "lineHeight": 1.25
   },
   {
    "angle": 0,

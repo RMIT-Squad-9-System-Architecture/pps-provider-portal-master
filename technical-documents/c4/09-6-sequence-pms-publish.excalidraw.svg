@@ -75,7 +75,6 @@
 <rect id="m12_label_paper" x="1025.5" y="1005" width="191" height="24" rx="0" fill="#ffffff" stroke="none" stroke-width="1"/>
 <text id="t5db8093" xml:space="preserve" font-family="Helvetica, Arial, sans-serif" font-size="17" fill="#1a1a1a" text-anchor="middle"><tspan x="1121" y="1023">12. Mark failed for retry</tspan></text>
 <polyline id="footer_rule" points="30,1093 1968,1093" fill="none" stroke="#d3dde7" stroke-width="1"/>
-<text id="tc5e7d13" xml:space="preserve" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#40556c" text-anchor="start"><tspan x="30" y="1120">Open proposals: PQ-42, PQ-48, PQ-52</tspan></text>
 <text id="tbd01901" xml:space="preserve" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#40556c" text-anchor="end"><tspan x="1968" y="1150">Legend: Solid = synchronous  ·  Dashed = Kafka or reply  ·  alt = conditional branch</tspan></text>
 <text id="t3a00f42" xml:space="preserve" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#40556c" text-anchor="end"><tspan x="1968" y="1177">External System</tspan></text>
 <rect id="legend_system_swatch" x="1830" y="1164" width="17" height="13" rx="3" fill="#999999" stroke="#6B6B6B" stroke-width="1"/>

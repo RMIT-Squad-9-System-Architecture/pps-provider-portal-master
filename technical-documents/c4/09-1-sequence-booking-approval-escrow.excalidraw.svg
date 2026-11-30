@@ -3,7 +3,7 @@
 <defs><marker id="message_arrowhead" viewBox="0 0 11 10" refX="11" refY="5" markerWidth="11" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L11 5L0 10z" fill="#555555"/></marker></defs>
 <rect width="2486" height="1355" fill="#ffffff"/>
 <text id="t5345189" xml:space="preserve" font-family="Helvetica, Arial, sans-serif" font-size="33" fill="#1a1a1a" text-anchor="start"><tspan x="30" y="60">[Sequence Diagram] Provider Portal - Booking Approval and Escrow</tspan></text>
-<text id="t35340e7" xml:space="preserve" font-family="Helvetica, Arial, sans-serif" font-size="17" fill="#40556c" text-anchor="start"><tspan x="30" y="96">Updated: 2026-11-27</tspan></text>
+<text id="t35340e7" xml:space="preserve" font-family="Helvetica, Arial, sans-serif" font-size="17" fill="#40556c" text-anchor="start"><tspan x="30" y="96">Updated: 2026-11-30</tspan></text>
 <polyline id="customer_portal_lifeline" points="145,210 145,1238" fill="none" stroke="#a3b3c4" stroke-width="1" stroke-dasharray="8 6"/>
 <rect id="customer_portal" x="30" y="120" width="230" height="90" rx="10" fill="#999999" stroke="#6B6B6B" stroke-width="1.5"/>
 <text font-weight="700" id="tf7d91bd" xml:space="preserve" font-family="'Lilita One', 'Segoe UI', Arial, sans-serif" font-size="11" fill="#ffffff" text-anchor="middle"><tspan x="145" y="155.375">Customer Portal</tspan><tspan x="145" y="169.125">[External System: RoomScanner partner]</tspan><tspan x="145" y="182.875">Searches and books rooms</tspan></text>
@@ -89,7 +89,6 @@
 <rect id="m14_label_paper" x="1369" y="1183" width="236" height="24" rx="0" fill="#ffffff" stroke="none" stroke-width="1"/>
 <text id="t44d37ff" xml:space="preserve" font-family="Helvetica, Arial, sans-serif" font-size="17" fill="#1a1a1a" text-anchor="middle"><tspan x="1487" y="1201">14. Release escrow payment</tspan></text>
 <polyline id="footer_rule" points="30,1249 2456,1249" fill="none" stroke="#d3dde7" stroke-width="1"/>
-<text id="tc5e7d13" xml:space="preserve" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#40556c" text-anchor="start"><tspan x="30" y="1276">Open proposals: PQ-48, PQ-52</tspan></text>
 <text id="tbd01901" xml:space="preserve" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#40556c" text-anchor="end"><tspan x="2456" y="1306">Legend: Solid = synchronous  ·  Dashed = Kafka or reply  ·  alt = conditional branch</tspan></text>
 <text id="t9acc987" xml:space="preserve" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#40556c" text-anchor="end"><tspan x="2456" y="1333">Component</tspan></text>
 <rect id="legend_component_swatch" x="2351" y="1320" width="17" height="13" rx="3" fill="#1F618D" stroke="#154360" stroke-width="1"/>
