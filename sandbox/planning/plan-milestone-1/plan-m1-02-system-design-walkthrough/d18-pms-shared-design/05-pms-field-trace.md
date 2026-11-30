@@ -58,7 +58,7 @@ Cột **Đường đi**: ✅ message trong catalog đã chở đủ · 🔁 Book
 |---|---|---|---|
 | Lễ tân duyệt hoặc từ chối | Booking, `pp.booking.status-changed` | `pms_forwarded_booking.status`, `decided_at` | ✅ |
 | Khách đối tác hủy | `pp.pms.booking-cancel.request` | `reservation` (SM-08 T8, T9) | ✅ |
-| Hủy trước khi có booking | PMS Integration | Dòng `CANCELLED` (SM-17 T8) | ✅ |
+| Hủy trước khi có booking, hoặc create quá hạn | PMS Integration | Dòng `CANCELLED` không có `booking_id` (SM-17 T8, T1c) | ✅ |
 | Tóm tắt rating đối tác | `pms.rating.snapshot` | `partner_rating_snapshot` | ✅ |
 | Gia hạn gói | SM-14 T2 → SM-16 T3 | `pms_subscription` | ✅ |
 
@@ -69,6 +69,7 @@ Cột **Đường đi**: ✅ message trong catalog đã chở đủ · 🔁 Book
 | Booking Relay xóa thông tin khách sau kết quả cuối (D18-11) | Contract §2 |
 | Bản ghi thanh toán giữa hai squad (D18-12) | Contract §8 |
 | Đối soát, log và cảnh báo (D18-6) | Contract §5.5 |
+| Lưu mỗi outcome đã gửi (không giữ chữ tự do) và gửi lại khi bên đặt yêu cầu (D18-15) | Contract §5.5 |
 
 ## 6. Còn chờ ngoài PP
 

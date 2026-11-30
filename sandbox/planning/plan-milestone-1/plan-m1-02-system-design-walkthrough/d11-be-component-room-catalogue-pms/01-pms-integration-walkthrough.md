@@ -105,7 +105,7 @@ Quyết định của Tran Nhat Minh ngày 2026-11-26 (spec deep interview, plan
 |---|---|---|
 | 1 | Shared PMS gửi `pms.reservation.create.request` có định danh booking của PMS | 📝 D06 §7 (PQ-42) |
 | 2 | Relay Service **tra `pms_booking_id` trước** khi chuyển tiếp: đã có thì trả lại kết quả đã lưu với `correlationId` hiện tại, không tạo lần hai | 📝 khóa chính ERD 05 (Draft) · 📝 D06 §4.6 |
-| 3 | Kiểm phòng `PUBLISHED`, provider có gói đang hiệu lực (SM-14) (SM-17 T1, PM10). Create mới còn phải chưa qua `deadlineAt` và khóa chưa bị hủy (§5). Sai thì `REJECTED` và trả lỗi (SM-17 T1b) | 📝 SM-17 · 📝 PQ-55 |
+| 3 | Kiểm phòng `PUBLISHED`, provider có gói đang hiệu lực (SM-14) (SM-17 T1, PM10). Create mới đã qua `deadlineAt` thì không kiểm tiếp: ghi dòng khóa đã đóng rồi trả `BOOKING_NOT_FOUND` (SM-17 T1c, D18-14); khóa đã đóng thì cũng trả `BOOKING_NOT_FOUND` (§5). Phòng hoặc gói sai thì `REJECTED` và trả lỗi (SM-17 T1b) | 📝 SM-17 · 📝 PQ-55 · ✅ D18-14 |
 | 4 | Ghi `pms_forwarded_booking` `RECEIVED` với `guest_snapshot` gồm bốn trường khách (PM7), cùng request chờ, rồi gửi `pp.pms.booking-create.request` mang ngày, số phòng, số khách, thông tin khách và `payment` có `capturedAt`. Mã squad đối tác ở lại `partner_squad_code`. Booking dùng `bookingId = UUIDv5(pmsBookingId)` nên gửi lại cùng khóa an toàn | ✅ D18-8 · 📝 PM7, D05 §5.3 (PQ-48) |
 | 5 | Booking dùng **giá đã lưu** của `quoteId`, kiểm phòng, ngày, số phòng, số khách và số tiền đã thu; nhận báo giá hết hạn sau lúc đã capture; kiểm lại tồn kho rồi giữ phòng một lần, tạo booking `PARTNER_COLLECTED` có `quote_id`, **không** tạo escrow; trả `pp.pms.booking-create.response`. Mã lỗi ở catalog Kafka §6 | ✅ PQ-13, PQ-43, D18-8 · D10 §5 |
 | 6 | Booking Reply Listener chuyển kết quả: `FORWARDED`, lưu `booking_id` (SM-17 T2), hoặc `REJECTED` (SM-17 T2b). Relay Service trả PMS **sau khi commit**; không chờ lễ tân duyệt | 📝 D06 §4.6 |
@@ -131,14 +131,14 @@ Vòng đối soát với chủ phòng do module Booking Relay **trong PMS** ch�
 | Tình huống | PP xử lý | Nguồn |
 |---|---|---|
 | PMS chưa có kết quả create | Booking Relay gửi lại cùng `pmsBookingId` mỗi phút trong 30 phút, sau đó khoảng 10 phút một lần. PP trả kết quả đã lưu, không tạo lần hai | 📝 PQ-55 (K82, K83) |
-| Create tới khi đã qua `deadlineAt` | Không tạo booking (dung sai lệch đồng hồ 2 s). Khóa đã có kết quả thì vẫn trả kết quả đó | 📝 PQ-55 (K85) |
+| Create tới khi đã qua `deadlineAt` | Không tạo booking (dung sai lệch đồng hồ 2 s). Khóa chưa có dòng thì lưu dòng khóa đã đóng trước khi trả lời (SM-17 T1c). Khóa đã có kết quả thì vẫn trả kết quả đó | 📝 PQ-55 (K85) · ✅ D18-14 |
 | Hỏi lại khóa chưa từng tạo | Trả `BOOKING_NOT_FOUND`. Đã trả sau `deadlineAt` thì không bao giờ tạo booking cho khóa đó | 📝 PQ-55 (K83); tên mã lỗi theo D18 |
 | Cancel tới khi chưa có booking | Ghi khóa là đã hủy (`CANCELLED`, `booking_id` `NULL`), trả `BOOKING_NOT_FOUND`; create đến muộn không tạo gì | 📝 PQ-55 (K84); SM-17 T8 đề xuất ở D18 |
 | Cancel tới khi create đang chạy | Trả `BOOKING_IN_PROGRESS` (`retryable` true), không đổi gì; PMS gửi lại sau | 📝 D18-1; SM-17 T6b đề xuất ở D18 |
 
 Chặng nội bộ PMS Integration → Booking giữ nguyên: request `pp.pms.*` chưa có phản hồi thì PMS Scheduler cho Relay Service gửi lại cùng khóa, outcome vẫn đi qua outbox (📝 D06 §4.6, §4.7, PQ-52).
 
-**Việc của module Booking Relay trên Shared PMS** không nằm trong service này: xóa thông tin khách khi có kết quả cuối (D18-11), bản ghi thanh toán giữa hai squad (D18-12) và kết thúc mỗi lượt tạo bằng một `CREATE_RESOLVED` (D18-13). Quy tắc ở [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d18-pms-shared-design/02-pms-contract-provider-portals-draft|contract PP]] §2, §5.5, §8.
+**Việc của module Booking Relay trên Shared PMS** không nằm trong service này: xóa thông tin khách khi có kết quả cuối (D18-11), bản ghi thanh toán giữa hai squad (D18-12), kết thúc mỗi lượt tạo bằng một `CREATE_RESOLVED` (D18-13) và lưu outcome đã gửi để gửi lại khi bên đặt cần (D18-15). Quy tắc ở [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d18-pms-shared-design/02-pms-contract-provider-portals-draft|contract PP]] §2, §5.5, §8.
 
 ## 6. Rating đối tác
 

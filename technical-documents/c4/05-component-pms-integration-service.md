@@ -167,7 +167,7 @@ Cột "Trạng thái" cho biết căn cứ của trách nhiệm: ✅ là đã ch
 | SM-17 | T6 cancel từ PMS | Partner Request Listener, rồi Booking Reply Listener | Partner Booking Relay Service | Forwarded Booking | Gửi `pp.pms.booking-cancel.request`; booking đã nhận vẫn hủy được sau khi gói hết hạn (PM11) |
 | SM-17 | T7 hết thời gian hoặc phản hồi muộn | PMS Scheduler, Booking Reply Listener | Partner Booking Relay Service | Forwarded Booking | Gửi lại cùng khóa; đối soát theo PQ-55 |
 | SM-17 | T6b cancel khi create đang chạy → giữ `RECEIVED` (D18-1) | Partner Request Listener | Partner Booking Relay Service | Forwarded Booking | Trả `BOOKING_IN_PROGRESS`, `retryable` true (D18-1) |
-| SM-17 | T8 cancel khi chưa có dòng → `CANCELLED` (PQ-55) | Partner Request Listener | Partner Booking Relay Service | Forwarded Booking | Ghi khóa đã hủy, trả `BOOKING_NOT_FOUND`; create đến muộn không tạo gì (PQ-55) |
+| SM-17 | T8 cancel khi chưa có dòng, T1c create quá hạn → `CANCELLED` (PQ-55, D18-14) | Partner Request Listener | Partner Booking Relay Service | Forwarded Booking | Ghi khóa đã đóng, trả `BOOKING_NOT_FOUND`; create đến muộn không tạo gì (PQ-55, D18-14) |
 
 Các dòng về gia hạn (job hết hạn gói, domain model PMS Subscription, SM-14 T2, T4, T5, SM-16 T3, T4) sửa ngày 2026-11-30 theo D18-3 (Tran Dinh Hai sửa, chờ Tran Nhat Minh review). Cùng ngày sửa thêm theo D18-7: các dòng SM-16 T1 → T4, T3b, SM-17 T6b, T8, bảng topic §4 và ghi chú bản sao (cùng người sửa, cùng chờ review). Sơ đồ và spec thêm domain model Listing Source Replica, hai mũi tên `publication_source`, `repo_map_source` cùng ngày (D11-10).
 

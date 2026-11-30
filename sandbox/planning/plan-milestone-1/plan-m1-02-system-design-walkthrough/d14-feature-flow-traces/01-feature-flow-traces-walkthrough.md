@@ -112,7 +112,7 @@ CL-02 xác nhận công nghệ FTS. Ngưỡng, B1 và cờ vận hành là 📝 
 
 | Message | Diễn giải |
 |---|---|
-| 1–4 | Shared PMS gửi `pms.reservation.create.request`. Relay tra `pms_booking_id` trước, kiểm publication `PUBLISHED` và gói `ACTIVE` còn hạn cho yêu cầu mới (yêu cầu mới còn phải chưa qua `deadlineAt` và khóa chưa bị hủy, 📝 PQ-55), rồi ghi `RECEIVED` và request chờ. |
+| 1–4 | Shared PMS gửi `pms.reservation.create.request`. Relay tra `pms_booking_id` trước, kiểm publication `PUBLISHED` và gói `ACTIVE` còn hạn cho yêu cầu mới (yêu cầu mới còn phải chưa qua `deadlineAt` và khóa chưa bị đóng, 📝 PQ-55; yêu cầu quá hạn thì lưu dòng khóa đã đóng rồi trả `BOOKING_NOT_FOUND`, ✅ D18-14), rồi ghi `RECEIVED` và request chờ. |
 | 5–6 | Relay gửi `pp.pms.booking-create.request` tới Booking, giữ nguyên `correlationId` của chặng Shared PMS. Booking dùng khóa nguồn để xác định shard và UUIDv5 như WT-11. |
 | 7–12 | Booking tạo booking có `payment_mode = PARTNER_COLLECTED` và trả `pp.pms.booking-create.response`. Booking Reply Listener chuyển kết quả. Relay ghi `FORWARDED` và `booking_id`, commit, rồi trả PMS qua Kafka với cùng `correlationId`. |
 | 13–14 | Booking hết ngân sách chặng nội bộ thì Relay trả retryable nếu còn đường trả. Shared PMS dự kiến gửi lại một lần sau 1 s với cùng khóa. |
