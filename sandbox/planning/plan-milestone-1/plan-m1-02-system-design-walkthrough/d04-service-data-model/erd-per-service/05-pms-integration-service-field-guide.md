@@ -98,7 +98,7 @@ flowchart TB
 | Hạng mục | Nội dung |
 |---|---|
 | Vị trí | single database |
-| Mục đích | Gói PMS **200 USD/năm** của provider. Còn hạn mới được thao tác liên nền tảng (publish phòng, nhận booking squad đối tác). Khác Premium của khách. Được mua trước gói nối tiếp trong 30 ngày cuối; mỗi provider có tối đa một gói nối tiếp chưa tới ngày hiệu lực (D18-3). |
+| Mục đích | Gói PMS **200 USD/năm** của provider. Còn hạn mới được thao tác liên nền tảng (publish phòng, nhận booking squad đối tác). Khác Premium của khách. Được mua trước gói nối tiếp trong 30 ngày cuối; mỗi provider có tối đa một gói nối tiếp chưa tới ngày hiệu lực (D18-3). Mỗi provider cũng có **tối đa một gói `PENDING_PAYMENT`**, giữ bằng unique index một phần trên `provider_id` khi `status = PENDING_PAYMENT` (SM-14 T1, T1b, D18-16); hình ERD không vẽ index này. |
 | Requirement | PP-PMS-S01, PP-PMS-S02, A04 |
 | State machine | [[sandbox/handoffs/handoffs-milestone-1/ho-m1-03-d04-data-model-erd-conventions/04-state-machines#SM-14 PMS subscription\|SM-14]] |
 

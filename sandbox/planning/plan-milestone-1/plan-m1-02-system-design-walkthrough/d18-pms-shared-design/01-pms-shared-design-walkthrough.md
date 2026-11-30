@@ -48,6 +48,7 @@ created: 2026-11-28
 | D18-13 | Mỗi lượt tạo booking kết thúc bằng đúng một `CREATE_RESOLVED` (K88 của CP) | ✅ Tran Dinh Hai 2026-11-30 · ⏳ Squad 10 |
 | D18-14 | Create quá `deadlineAt` mà chưa có dòng: lưu dòng khóa đã đóng rồi mới trả `BOOKING_NOT_FOUND` | ✅ Tran Dinh Hai 2026-11-30 · ⏳ Luong Chi Bach, Minh review · ⏳ Squad 10 |
 | D18-15 | `pms.booking.outcome` giữ tin ít nhất 7 ngày; Booking Relay lưu outcome đã gửi và gửi lại khi bên đặt yêu cầu | ✅ Tran Dinh Hai 2026-11-30 · ⏳ Luong Chi Bach, Minh review · ⏳ Team 18, Squad 10 |
+| D18-16 | Mỗi provider chỉ có một đơn mua gói đang chờ trả tiền; bấm mua lại thì mở lại đơn đó | ✅ Tran Dinh Hai 2026-11-30 · ⏳ Luong Chi Bach, Minh review |
 | D06 §7, D11, D14 (PR #92), ERD 05, SM-14 → SM-17 | Phía trong PP: PMS Integration Service, bảng, state machine | D06 trên `main`; D11, D14 vào `main` 2026-11-29 (PR #92); ERD và SM của D04 |
 
 ## 2. PMS gồm gì, ai làm, chạy ở đâu

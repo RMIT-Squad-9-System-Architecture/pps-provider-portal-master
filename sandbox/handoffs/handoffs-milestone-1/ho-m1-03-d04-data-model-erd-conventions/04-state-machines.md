@@ -284,7 +284,8 @@ Không lưu thành cột riêng; Booking tính khi tạo `BookingOutcome` (`Fund
 
 | # | Từ | Sự kiện | Guard | Đến | Hành động | Kích hoạt |
 |---|---|---|---|---|---|---|
-| T1 | `[*]` | Provider bấm mua gói | Không có gói `ACTIVE` khác; **hoặc** gói đang hiệu lực còn 30 ngày hoặc ít hơn và chưa có gói nối tiếp (D18-3) | `PENDING_PAYMENT` | `annual_fee = 200.00 USD` | [[#SM-15 PMS subscription payment\|SM-15]] T1 |
+| T1 | `[*]` | Provider bấm mua gói | Provider **không có gói `PENDING_PAYMENT`** (D18-16), và: không có gói `ACTIVE` khác; **hoặc** gói đang hiệu lực còn 30 ngày hoặc ít hơn và chưa có gói nối tiếp (D18-3) | `PENDING_PAYMENT` | `annual_fee = 200.00 USD` | [[#SM-15 PMS subscription payment\|SM-15]] T1 |
+| T1b | `PENDING_PAYMENT` | Provider bấm mua gói khi đã có gói đang chờ | - | `PENDING_PAYMENT` | Không tạo gói mới và không tạo order thứ hai (D18-16). Payment `CREATED`: mở lại trang duyệt PayPal của `paypal_order_id` đã lưu, provider trả tiếp hoặc hủy ở đó. Payment `APPROVED`: báo đang xử lý. Chưa có payment (lần gọi PayPal trước lỗi): tạo order cho chính gói này, khóa idempotency suy từ `subscription_id` | Chưa có payment: [[#SM-15 PMS subscription payment\|SM-15]] T1 |
 | T2 | `PENDING_PAYMENT` | [[#SM-15 PMS subscription payment\|SM-15]] `CAPTURED` | - | `ACTIVE` | Mua khi không còn gói đang hiệu lực: `valid_from = hôm nay`, `valid_to = +1 năm`. Gói nối tiếp (còn gói đang hiệu lực): `valid_from = valid_to` cũ + 1 ngày, `valid_to = +1 năm` (D18-3) | [[#SM-16 Shared room publication\|SM-16]] T1 cho phòng `shared_to_pms`. Gói nối tiếp: [[#SM-16 Shared room publication\|SM-16]] T3 gửi lại mọi phòng đang chia sẻ với `subscriptionValidTo` mới; phòng đã `WITHDRAWN` thì đi T1 |
 | T3 | `PENDING_PAYMENT` | Payment `CANCELLED` / `FAILED` | - | `CANCELLED` | - | - |
 | T4 | `ACTIVE` | Job **mỗi phút** (PQ-34, trước là hằng ngày); mọi thao tác liên nền tảng cũng tự kiểm `valid_to`, không chờ job | `valid_to < hôm nay` | `EXPIRED` | - | Provider **không** có gói nối tiếp: [[#SM-16 Shared room publication\|SM-16]] T4 cho mọi phòng; [[#SM-17 PMS forwarded booking\|SM-17]] từ chối booking **mới**. Có gói nối tiếp: giữ phòng, vẫn nhận booking mới (D18-3). Cả hai trường hợp: booking đã nhận xử lý tiếp tới khi xong (PQ-34) |
@@ -293,6 +294,8 @@ Không lưu thành cột riêng; Booking tính khi tạo `BookingOutcome` (`Fund
 **Gói đang hiệu lực** là gói `ACTIVE` có hôm nay nằm trong `valid_from` → `valid_to`. **Gói nối tiếp** là gói đã trả tiền (`ACTIVE`) có `valid_from` sau hôm nay. Điều kiện "gói `ACTIVE`" ở SM-16 và SM-17 hiểu là gói đang hiệu lực. T5 dùng khi gói đã hết hạn rồi mới mua lại.
 
 T1, T2, T4, hai định nghĩa trên và SM-16 T3 sửa ngày 2026-11-29 theo D18-3 (SM-16 T4 bổ sung ngày 2026-11-30, vì PR #105 sót dòng này); Luong Chi Bach (owner D04) nhờ Tran Dinh Hai sửa ngày 2026-11-29; chờ Bach review PR.
+
+**Một gói chờ trả tiền mỗi provider (D18-16).** Trước đây T1 chỉ tính gói đã trả tiền, nên provider tạo được hai đơn và trả cả hai. Ràng buộc: unique index một phần trên `pms_subscription(provider_id)` khi `status = PENDING_PAYMENT` (field guide 05 §3.1); hai lần bấm cùng lúc thì lần ghi trùng đi T1b. Gói chờ rời `PENDING_PAYMENT` khi trả xong (T2) hoặc khi payment hủy hay lỗi (T3). Gói chờ chưa có order không khóa provider, vì T1b tạo order cho chính nó. T1, T1b và đoạn này sửa ngày 2026-11-30 (Tran Dinh Hai chốt), chờ Luong Chi Bach review.
 
 Trang hồ sơ FE đọc `status`, `valid_from`, `valid_to` qua `/pms` (PP-PMS-S01).
 

@@ -41,6 +41,7 @@ created: 2026-11-28
 | D18-13 | Mỗi lượt tạo booking kết thúc bằng đúng một `CREATE_RESOLVED` (đồng ý K88 của CP); cần trả lời trên `pms-master` PR #6 | Tran Dinh Hai 2026-11-30 |
 | D18-14 | Create quá `deadlineAt` mà chưa có dòng: lưu dòng khóa đã đóng rồi mới trả `BOOKING_NOT_FOUND`; SM-17, field guide 05 §3.4, D11 §4, §5 đã sửa, chờ Luong Chi Bach và Minh review | Tran Dinh Hai 2026-11-30 |
 | D18-15 | `pms.booking.outcome` giữ tin ít nhất 7 ngày; Booking Relay lưu outcome đã gửi (không giữ chữ tự do) và gửi lại cùng `outcomeId` khi bên đặt yêu cầu | Tran Dinh Hai 2026-11-30 |
+| D18-16 | Một đơn mua gói chờ trả tiền cho mỗi provider; bấm mua lại mở lại đơn đó. SM-14, field guide 05 §3.1, D11, D14 đã sửa, chờ Luong Chi Bach và Minh review | Tran Dinh Hai 2026-11-30 |
 
 ## 3. Còn chờ
 

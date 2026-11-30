@@ -58,13 +58,13 @@ Quyết định của Tran Nhat Minh ngày 2026-11-26 (spec deep interview, plan
 | Bước | Việc | Nguồn |
 |---|---|---|
 | 1 | Provider bấm mua gói. Security Filter kiểm lại JWE và role; Controller gọi Subscription Service | ✅ D07 E3 (PQ-61) |
-| 2 | Subscription Service kiểm provider được mua: chưa có gói `ACTIVE`, hoặc gói đang hiệu lực còn 30 ngày hoặc ít hơn và chưa có gói nối tiếp. Đạt thì tạo `pms_subscription` `PENDING_PAYMENT` với 200.00 USD (SM-14 T1) | ✅ PP-PMS-S01 · ✅ D18-3 · 📝 SM-14 |
+| 2 | Subscription Service kiểm provider được mua: không có gói `PENDING_PAYMENT` (đã có thì không tạo gói mới, đi SM-14 T1b, xem "Hủy và lỗi"); và chưa có gói `ACTIVE`, hoặc gói đang hiệu lực còn 30 ngày hoặc ít hơn và chưa có gói nối tiếp. Đạt thì tạo `pms_subscription` `PENDING_PAYMENT` với 200.00 USD (SM-14 T1) | ✅ PP-PMS-S01 · ✅ D18-3, D18-16 · 📝 SM-14 |
 | 3 | PayPal Client tạo order PayPal với khóa idempotency; lưu `paypal_order_id` (duy nhất) và payment `CREATED` (SM-15 T1). Frontend chuyển provider sang trang duyệt của PayPal | 📝 SM-15 · redirect vẽ ở D09 |
 | 4 | Provider duyệt; frontend quay về và gọi Controller; payment `APPROVED` (SM-15 T2), rồi PayPal Client capture; payment `CAPTURED` (SM-15 T3) | 📝 SM-15 |
 | 5 | Gói thành `ACTIVE` (SM-14 T2). Không còn gói đang hiệu lực: `valid_from` hôm nay, `valid_to` sau một năm; Subscription Service gọi Publication Service để đưa các phòng đang bật chia sẻ trong `listing_replica` vào hàng chờ publish (SM-16 T1, xem §2). Gói nối tiếp: `valid_from` là `valid_to` cũ cộng 1 ngày, `valid_to` sau đó một năm; Publication Service gửi lại mọi phòng đang chia sẻ với `subscriptionValidTo` mới và `listingVersion` cao hơn (SM-16 T3), phòng đã `WITHDRAWN` đi SM-16 T1 | ✅ D18-3 · 📝 SM-14 T2 → SM-16 T1, T3 |
 | 6 | Trang hồ sơ đọc trạng thái, `valid_from`, `valid_to` qua `/pms` | ✅ PP-PMS-S01 (lưu và hiển thị) |
 
-**Hủy và lỗi.** Provider hủy trên PayPal, hoặc order quá 3 giờ chưa xong, thì PMS Scheduler đưa payment về `CANCELLED` và gói về `CANCELLED` (SM-15 T4, SM-14 T3). Capture lỗi thì payment `FAILED` (SM-15 T5). Bấm mua lần nữa dùng lại khóa idempotency nên PayPal không tạo hai order cho cùng một lần thanh toán.
+**Hủy và lỗi.** Provider hủy trên PayPal, hoặc order quá 3 giờ chưa xong, thì PMS Scheduler đưa payment về `CANCELLED` và gói về `CANCELLED` (SM-15 T4, SM-14 T3). Capture lỗi thì payment `FAILED` (SM-15 T5). Mỗi provider chỉ có một gói `PENDING_PAYMENT` (D18-16). Bấm mua lần nữa lúc đó không tạo gói mới (SM-14 T1b): payment `CREATED` thì mở lại trang duyệt PayPal của order đã tạo, ở đó provider trả tiếp hoặc hủy; payment `APPROVED` thì báo đang xử lý; chưa có order vì lần gọi PayPal trước lỗi thì tạo order cho chính gói đó. Khóa idempotency suy từ gói nên PayPal không tạo hai order cho cùng một lần thanh toán.
 
 ## 2. Publish, cập nhật và gỡ phòng
 
@@ -178,7 +178,7 @@ PM11 là cách hiểu của nhóm, có thể bị đọc chặt hơn từ "only 
 |---|---|---|---|
 | Kafka broker tạm dừng | Outbox giữ `pms.listing.*` và outcome chưa ack; request tới Booking nằm trong bảng chờ; listener đọc tiếp từ offset đã commit khi broker lên lại | Publication `PENDING_*`, forwarded booking `RECEIVED` | 📝 D06 §5.6 |
 | Shared PMS không trả lời | Publish/withdraw chờ 10 s, backoff 2/4/8 s, rồi `FAILED` và thử lại theo lịch; outcome đã được Kafka ack dù PMS chưa đọc | Publication `FAILED`, outbox đã gửi | 📝 D06 §4.1, §5.6 |
-| PayPal lỗi hoặc breaker mở | Breaker mở: lời gọi bị từ chối ngay, trạng thái không đổi, provider thử lại sau; order treo quá 3 giờ bị dọn. Lỗi capture thật từ PayPal thì payment `FAILED` | Gói `PENDING_PAYMENT`; payment `CREATED`/`APPROVED` (breaker mở) hoặc `FAILED` (capture lỗi) | 📝 mẫu R13a, SM-15 T4, T5 |
+| PayPal lỗi hoặc breaker mở | Breaker mở: lời gọi bị từ chối ngay, trạng thái không đổi, provider thử lại sau; order treo quá 3 giờ bị dọn. Lỗi ngay lúc tạo order thì chưa có payment; bấm mua lại tạo order cho gói đó (SM-14 T1b). Lỗi capture thật từ PayPal thì payment `FAILED` | Gói `PENDING_PAYMENT`; payment `CREATED`/`APPROVED` (breaker mở) hoặc `FAILED` (capture lỗi) | 📝 mẫu R13a, SM-15 T4, T5 |
 | Booking không phản hồi | Hết 2 s thì trả PMS `BOOKING_UNAVAILABLE` (retryable) nếu còn đường trả; lần PMS gửi lại dùng cùng khóa; job đối soát gửi lại khi cần | Forwarded booking `RECEIVED`, request chờ còn mở | 📝 D06 §4.1, §4.7, PQ-55 |
 | Dữ liệu provider hoặc branch tới sau dữ liệu phòng | Phòng chưa được gửi; khi event còn thiếu tới thì đăng | Chưa có publication | ✅ D18-7 · SM-16 T1 |
 | `pms_integration` chết | Không nhận thao tác mới: REST trả lỗi phụ thuộc, listener tạm dừng và không commit offset; readiness không gồm DB nên Gateway không loại instance | Message nằm lại trên Kafka | ✅ D07 §7 (PQ-61) · D05 |
