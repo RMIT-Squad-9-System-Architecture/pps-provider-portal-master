@@ -70,6 +70,8 @@ Cũng khớp tên task S2-07. A11 đặt màn hình PP-ROOM-M02 cạnh chỗ duy
 
 **B1, B2:** UI chỉ gọi hook; hook gọi service; service là nơi **duy nhất** biết URL (FE-L02 → L04). Gói không có store riêng: dữ liệu danh sách nằm trong hook, chỉ phiên, city và thông báo lấy từ State Management (FE-L05).
 
+**Ảnh và icon:** như mọi gói tính năng (D09), tầng UI của Booking Components tải icon và ảnh từ container `Assets` (C4 06 v2).
+
 ## 4. Bốn danh sách quy trình
 
 PP-ROOM-M02 đòi danh sách quy trình đã định nghĩa, pending mới nhận lên đầu, và archive khỏi quy trình.
