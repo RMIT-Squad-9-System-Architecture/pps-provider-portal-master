@@ -157,7 +157,7 @@ Cột "Trạng thái" cho biết căn cứ của trách nhiệm: ✅ là đã ch
 
 | SM | Chuyển | Điểm vào | Service | Domain Model | Ghi chú |
 |---|---|---|---|---|---|
-| SM-14 | T1 mua gói → `PENDING_PAYMENT` | PMS Subscription Controller | Subscription Service | PMS Subscription | Kèm SM-15 T1 |
+| SM-14 | T1 mua gói → `PENDING_PAYMENT`; T1b bấm mua lại khi đang chờ | PMS Subscription Controller | Subscription Service | PMS Subscription | Kèm SM-15 T1. Mỗi provider một gói chờ; bấm mua lại không tạo gói mới (D18-16) |
 | SM-14 | T2 `CAPTURED` → `ACTIVE` | PMS Subscription Controller | Subscription Service | PMS Subscription | `subscription_publication` kích hoạt SM-16 T1; gói nối tiếp thì SM-16 T3 cho phòng đang chia sẻ, phòng `WITHDRAWN` đi T1 (D18-3) |
 | SM-14 | T3 thanh toán hủy hoặc lỗi → `CANCELLED` | Controller hoặc PMS Scheduler | Subscription Service | PMS Subscription | Theo SM-15 T4, T5 |
 | SM-14 | T4 hết hạn → `EXPIRED` | PMS Scheduler | Subscription Service | PMS Subscription | Không có gói nối tiếp thì `subscription_publication` kích hoạt SM-16 T4 (D18-3); mọi thao tác liên nền tảng cũng tự kiểm `valid_to` |
@@ -167,7 +167,7 @@ Cột "Trạng thái" cho biết căn cứ của trách nhiệm: ✅ là đã ch
 | SM-15 | T3 capture → `CAPTURED` | PMS Subscription Controller | Subscription Service → PayPal Client | PMS Subscription | Kích hoạt SM-14 T2 |
 | SM-15 | T4 provider hủy hoặc quá 3 giờ → `CANCELLED` | Controller hoặc PMS Scheduler | Subscription Service | PMS Subscription | Kích hoạt SM-14 T3 |
 | SM-15 | T5 capture lỗi → `FAILED` | PMS Subscription Controller | Subscription Service → PayPal Client | PMS Subscription | Lỗi capture thật từ PayPal; breaker mở thì từ chối ngay và giữ trạng thái (xem §6 Resilience) |
-| SM-16 | T1 → `PENDING_PUBLISH` | Listing Event Listener, hoặc Subscription Service khi gói kích hoạt | Publication Service | Listing Source Replica, Shared Room Publication, PMS Subscription | Kiểm gói đang hiệu lực và đủ ba bản sao (D18-7), ghi outbox để gửi `pms.listing.publish.request`. Dữ liệu còn thiếu tới sau thì đăng lúc đó |
+| SM-16 | T1 → `PENDING_PUBLISH` | Listing Event Listener, hoặc Subscription Service khi gói kích hoạt | Publication Service | Listing Source Replica, Shared Room Publication, PMS Subscription | Kiểm gói đang hiệu lực, đủ ba bản sao (D18-7) và phòng có ít nhất 1 ảnh (R16), ghi outbox để gửi `pms.listing.publish.request`. Dữ liệu còn thiếu tới sau thì đăng lúc đó |
 | SM-16 | T2 PMS xác nhận → `PUBLISHED` | Partner Event Listener | Publication Service | Shared Room Publication | Lưu `pms_listing_id`; chỉ áp dụng phản hồi của request mới nhất |
 | SM-16 | T3 listing, provider hoặc branch đổi, hoặc gói nối tiếp được trả → `PENDING_PUBLISH` | Listing Event Listener, hoặc Subscription Service khi gói nối tiếp được trả | Publication Service | Listing Source Replica, Shared Room Publication, PMS Subscription | Event: chỉ khi mới hơn bản đã xử lý. Gói nối tiếp: gửi lại với `listingVersion` cao hơn (D18-3) |
 | SM-16 | T3b đổi dữ liệu khi đang `PENDING_PUBLISH` | Như T3 | Publication Service | Listing Source Replica, Shared Room Publication, PMS Subscription | Gửi bản mới với `listingVersion` cao hơn; bỏ phản hồi của bản cũ |
@@ -181,10 +181,10 @@ Cột "Trạng thái" cho biết căn cứ của trách nhiệm: ✅ là đã ch
 | SM-17 | T3 lễ tân duyệt → `CONFIRMED` | Booking Reply Listener (`pp.booking.status-changed`) | Partner Booking Relay Service | Forwarded Booking | Event đến trước liên kết thì park (PQ-52); outbox `pms.reservation.outcome` |
 | SM-17 | T4 hủy → `CANCELLED` | Booking Reply Listener | Partner Booking Relay Service | Forwarded Booking | Như T3 |
 | SM-17 | T5 quote | Partner Request Listener, rồi Booking Reply Listener | Partner Booking Relay Service | Shared Room Publication, PMS Subscription | Giữ trạng thái; gửi `pp.pms.quote.request` |
-| SM-17 | T6 cancel từ PMS | Partner Request Listener, rồi Booking Reply Listener | Partner Booking Relay Service | Forwarded Booking | Gửi `pp.pms.booking-cancel.request`; booking đã nhận vẫn hủy được sau khi gói hết hạn (PM11) |
+| SM-17 | T6, T6c cancel từ PMS | Partner Request Listener, rồi Booking Reply Listener | Partner Booking Relay Service | Forwarded Booking | Gửi `pp.pms.booking-cancel.request`; booking đã nhận vẫn hủy được sau khi gói hết hạn (PM11); booking đã hủy thì Booking trả kết quả đã lưu (T6c) |
 | SM-17 | T7 hết thời gian hoặc phản hồi muộn | PMS Scheduler, Booking Reply Listener | Partner Booking Relay Service | Forwarded Booking | Gửi lại cùng khóa; đối soát theo PQ-55 |
 | SM-17 | T6b cancel khi create đang chạy → giữ `RECEIVED` (D18-1) | Partner Request Listener | Partner Booking Relay Service | Forwarded Booking | Trả `BOOKING_IN_PROGRESS`, `retryable` true (D18-1) |
-| SM-17 | T8 cancel khi chưa có dòng → `CANCELLED` (PQ-55) | Partner Request Listener | Partner Booking Relay Service | Forwarded Booking | Ghi khóa đã hủy, trả `BOOKING_NOT_FOUND`; create đến muộn không tạo gì (PQ-55) |
+| SM-17 | T8 cancel khi chưa có dòng, T1c create quá hạn → `CANCELLED` (PQ-55, D18-14) | Partner Request Listener | Partner Booking Relay Service | Forwarded Booking | Ghi khóa đã đóng, trả `BOOKING_NOT_FOUND`; create đến muộn không tạo gì (PQ-55, D18-14). Cancel cho khóa đã đóng hoặc create đã bị từ chối cũng trả `BOOKING_NOT_FOUND` (T8b) |
 
 Các dòng về gia hạn (job hết hạn gói, domain model PMS Subscription, SM-14 T2, T4, T5, SM-16 T3, T4) sửa ngày 2026-11-30 theo D18-3 (Tran Dinh Hai sửa, chờ Tran Nhat Minh review). Cùng ngày sửa thêm theo D18-7: các dòng SM-16 T1 → T4, T3b, SM-17 T6b, T8, bảng topic §4 và ghi chú bản sao (cùng người sửa, cùng chờ review). Sơ đồ và spec thêm domain model Listing Source Replica, hai mũi tên `publication_source`, `repo_map_source` cùng ngày (D11-10).
 

@@ -98,7 +98,7 @@ flowchart TB
 | Hạng mục | Nội dung |
 |---|---|
 | Vị trí | single database |
-| Mục đích | Gói PMS **200 USD/năm** của provider. Còn hạn mới được thao tác liên nền tảng (publish phòng, nhận booking squad đối tác). Khác Premium của khách. Được mua trước gói nối tiếp trong 30 ngày cuối; mỗi provider có tối đa một gói nối tiếp chưa tới ngày hiệu lực (D18-3). |
+| Mục đích | Gói PMS **200 USD/năm** của provider. Còn hạn mới được thao tác liên nền tảng (publish phòng, nhận booking squad đối tác). Khác Premium của khách. Được mua trước gói nối tiếp trong 30 ngày cuối; mỗi provider có tối đa một gói nối tiếp chưa tới ngày hiệu lực (D18-3). Mỗi provider cũng có **tối đa một gói `PENDING_PAYMENT`**, giữ bằng unique index một phần trên `provider_id` khi `status = PENDING_PAYMENT` (SM-14 T1, T1b, D18-16); hình ERD không vẽ index này. |
 | Requirement | PP-PMS-S01, PP-PMS-S02, A04 |
 | State machine | [[sandbox/handoffs/handoffs-milestone-1/ho-m1-03-d04-data-model-erd-conventions/04-state-machines#SM-14 PMS subscription\|SM-14]] |
 
@@ -171,7 +171,7 @@ flowchart TB
 | Khóa | Cột | Kiểu | Mục đích | Requirement / ghi chú |
 |---|---|---|---|---|
 | PK | `pms_booking_id` | `VARCHAR(64)` | ID booking do PMS cấp; khóa chính nên nhận trùng không tạo hai lần; **proposed, waiting for Squad 10** | - |
-| FK | `publication_id` | `UUID NULL` | Phòng đã publish được đặt; `NULL` chỉ ở dòng khóa đã hủy trước khi có booking (SM-17 T8) | FK; ràng buộc `CHECK` bên dưới |
+| FK | `publication_id` | `UUID NULL` | Phòng đã publish được đặt; `NULL` chỉ ở dòng khóa đã đóng không có booking (SM-17 T1c, T8) | FK; ràng buộc `CHECK` bên dưới |
 | RF,UK | `booking_id` | `UUID NULL` | Reservation tạo ở Booking; `NULL` trước khi chuyển | `RF` tới Booking |
 | - | `partner_squad_code` | `VARCHAR(10)` | Squad đối tác gửi booking; giá trị dạng `SQUAD-<n>` (`SQUAD-9`, `SQUAD-10`); **proposed, waiting for Squad 10** | - |
 | - | `guest_snapshot` | `JSONB NULL` | Thông tin khách theo trường hai squad đã thống nhất | PMS contract (S1-16) |
@@ -186,7 +186,7 @@ flowchart TB
 | - | `received_at` | `TIMESTAMPTZ` | Thời điểm nhận | - |
 | - | `decided_at` | `TIMESTAMPTZ NULL` | Thời điểm lễ tân quyết định | - |
 
-**Dòng khóa đã hủy (SM-17 T8, PQ-55).** Lệnh hủy từ PMS có thể tới trước khi có booking cho `pms_booking_id`. PP ghi một dòng `CANCELLED` chỉ có khóa, `partner_squad_code`, `status`, `received_at`, để create đến muộn không tạo được booking. Vì vậy 9 cột `publication_id`, `guest_snapshot`, `check_in`, `check_out`, `quantity`, `adults`, `children`, `total_amount`, `currency` cho `NULL`, kèm ràng buộc:
+**Dòng khóa đã đóng (SM-17 T1c, T8; PQ-55, D18-14).** PP đóng một `pms_booking_id` mà không có booking trong hai trường hợp: lệnh hủy từ PMS tới trước khi có booking (T8), hoặc create tới khi đã qua `deadlineAt` mà chưa có dòng (T1c, D18-14). PP ghi một dòng `CANCELLED` chỉ có khóa, `partner_squad_code`, `status`, `received_at` và commit trước khi trả `BOOKING_NOT_FOUND`, để create đến muộn không tạo được booking. Khóa chính `pms_booking_id` bảo đảm mỗi khóa chỉ có một dòng, nên không thể vừa từ chối vừa tạo booking. Với dòng này, `CANCELLED` nghĩa là khóa đã đóng, không chỉ là có người hủy. Vì vậy 9 cột `publication_id`, `guest_snapshot`, `check_in`, `check_out`, `quantity`, `adults`, `children`, `total_amount`, `currency` cho `NULL`, kèm ràng buộc:
 
 ```sql
 CHECK (
@@ -283,7 +283,7 @@ Nghĩa là 9 cột bắt buộc có giá trị khi `status` khác `CANCELLED` ho
 | - | `quantity` | `SMALLINT` | Tổng số phòng | PM6 |
 | - | `price_per_night` | `NUMERIC(10,2)` | Giá gốc mỗi đêm | PM6 |
 | - | `currency` | `CHAR(3)` | `USD` | - |
-| - | `image_object_keys` | `JSONB` | Key ảnh theo thứ tự, ảnh đầu là ảnh bìa; URL ghép khi gửi | contract §4.1 |
+| - | `image_object_keys` | `JSONB` | Key ảnh theo thứ tự, ảnh đầu là ảnh bìa; URL ghép khi gửi. 0 → 10 phần tử; chỉ đăng phòng khi có từ 1 (SM-16 T1, R16) | contract §4.1 |
 | - | `source_version` | `BIGINT` | Version event nguồn; bỏ event cũ hơn | D05 |
 
 ## 4. Quan hệ
@@ -294,7 +294,7 @@ Nghĩa là 9 cột bắt buộc có giá trị khi `status` khác `CANCELLED` ho
 | m2 | `pms_subscription` | `pms_subscription_payment` | 1 : 0..N | Nét liền (FK) | `subscription_id` | Mỗi gói có các lần thanh toán |
 | m3 | `pms_subscription` | `shared_room_publication` | 1 : 0..N | Nét liền (FK) | `subscription_id` | Gói cho phép publish nhiều phòng |
 | m4 | `room_listing` (stub) | `shared_room_publication` | 1 : 0..1 | Nét đứt (`RF`) | `room_id` | Mỗi phòng tối đa một publication |
-| m5 | `shared_room_publication` | `pms_forwarded_booking` | 1 : 0..N | Nét liền (FK) | `publication_id` | Phòng đã publish nhận nhiều booking từ PMS; dòng khóa đã hủy (T8) để `publication_id` `NULL` |
+| m5 | `shared_room_publication` | `pms_forwarded_booking` | 1 : 0..N | Nét liền (FK) | `publication_id` | Phòng đã publish nhận nhiều booking từ PMS; dòng khóa đã đóng (T1c, T8) để `publication_id` `NULL` |
 | m6 | `reservation` (stub) | `pms_forwarded_booking` | 1 : 0..1 | Nét đứt (`RF`) | `booking_id` | Mỗi reservation ứng tối đa một booking PMS |
 | m7 | `provider_account` (stub) | `partner_rating_snapshot` | 1 : 0..N | Nét đứt (`RF`) | `provider_id` | Provider có một bản tóm tắt rating cho mỗi squad đối tác (D18-2) |
 | m8 | `provider_account` (stub) | `provider_replica` | 1 : 0..1 | Nét đứt (`RF`) | `provider_id` | Một bản sao hồ sơ cho mỗi provider (D18-7) |
