@@ -18,7 +18,7 @@ aliases: [HO-M1-09, D11 PMS Integration Component Handoff]
 
 ## 📦 Output
 
-- [[technical-documents/c4/00-index|Mục lục C4]] · [[technical-documents/c4/05-component-pms-integration-service|Đặc tả D11]] · [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d11-be-component-room-catalogue-pms/05-component-pms-integration-service.excalidraw|Excalidraw]] · [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d11-be-component-room-catalogue-pms/05-component-pms-integration-service.excalidraw.svg|SVG]]
+- [[technical-documents/c4/00-index|Mục lục C4]] · [[technical-documents/c4/05-component-pms-integration-service|Đặc tả D11]] · [[technical-documents/c4/05-component-pms-integration-service.excalidraw|Excalidraw]] · [[technical-documents/c4/05-component-pms-integration-service.excalidraw.svg|SVG]]
 - [[design-rationales/architecture-design-rationales/00-index|Mục lục rationale kiến trúc]] · [[design-rationales/architecture-design-rationales/12-pms-integration-component-rationale|Rationale 12]]
 
 ## 🔗 Liên kết kiến thức

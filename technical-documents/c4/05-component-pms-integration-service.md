@@ -28,7 +28,7 @@ created: 2026-11-26
 
 ![[technical-documents/c4/05-pms-integration-view-0-overview.excalidraw]]
 
-Hình trên là View 0 (tổng quan). Bốn view ở [[#View chia theo CL-03]] là sơ đồ nộp. Sơ đồ đầy đủ là bản tham chiếu, nằm ở folder planning D11: [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d11-be-component-room-catalogue-pms/05-component-pms-integration-service.excalidraw|Excalidraw]] · [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d11-be-component-room-catalogue-pms/05-component-pms-integration-service.excalidraw.svg|SVG]]. Các đoạn dưới đây tả sơ đồ đầy đủ.
+Hình trên là View 0 (tổng quan). Bốn view ở [[#View chia theo CL-03]] là sơ đồ nộp. Sơ đồ đầy đủ là bản tham chiếu, cùng thư mục: [[technical-documents/c4/05-component-pms-integration-service.excalidraw|Excalidraw]] · [[technical-documents/c4/05-component-pms-integration-service.excalidraw.svg|SVG]]. Các đoạn dưới đây tả sơ đồ đầy đủ.
 
 Sơ đồ đầy đủ đọc từ trên xuống theo L1. API Gateway gọi vào Security Filter và Kafka Broker giao message cho bốn listener. Điểm vào gọi Service. Service dùng Domain Model và gọi Repository để ánh xạ Domain Model và đọc ghi `pms_integration`. Khung nét đứt bao ngoài là ranh giới của một instance PMS Integration Service. `Discovery Service x 2` vẽ hai box chồng lệch theo D08 (MI-1 → MI-3).
 
@@ -42,7 +42,7 @@ Màu (người dùng chọn 2026-11-30, theo D08 và D10): mọi chữ trong box
 
 ### View chia theo CL-03
 
-Người dùng duyệt bốn view ngày 2026-11-30 ([[assignment-requirements/clarifications/03-2026-11-30-c4-diagram-views|CL-03]]). Cùng ngày, người dùng quyết định bốn view là sơ đồ nộp và chuyển sơ đồ đầy đủ khỏi `technical-documents/c4/` sang folder planning D11 làm bản tham chiếu.
+Người dùng duyệt bốn view ngày 2026-11-30 ([[assignment-requirements/clarifications/03-2026-11-30-c4-diagram-views|CL-03]]). Cùng ngày, người dùng quyết định bốn view là sơ đồ nộp và sơ đồ đầy đủ là bản tham chiếu. Bản tham chiếu có lúc nằm ở folder planning D11; người dùng đưa lại `technical-documents/c4/` cũng trong ngày.
 
 | View | Nội dung |
 |---|---|

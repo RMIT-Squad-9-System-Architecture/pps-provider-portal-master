@@ -95,10 +95,10 @@ Rủi ro mở: D05, D06 chưa duyệt (PQ-48, PQ-52); D07 đã duyệt (PQ-61). 
 
 ## 7. Vị trí sơ đồ (2026-11-30)
 
-**Quyết định (người dùng, 2026-11-30):** bốn view chia theo [[assignment-requirements/clarifications/03-2026-11-30-c4-diagram-views|CL-03]] ở `technical-documents/c4/` là sơ đồ nộp. [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d10-be-component-reservation-payment/04-component-booking-service.excalidraw|Sơ đồ đầy đủ]] chuyển sang folder planning D10 làm bản tham chiếu.
+**Quyết định (người dùng, 2026-11-30):** bốn view chia theo [[assignment-requirements/clarifications/03-2026-11-30-c4-diagram-views|CL-03]] ở `technical-documents/c4/` là sơ đồ nộp. [[technical-documents/c4/04-component-booking-service.excalidraw|Sơ đồ đầy đủ]] làm bản tham chiếu, ở `technical-documents/c4/`.
 
-- **Đã loại:** giữ sơ đồ đầy đủ trong `technical-documents/c4/` cạnh bốn view.
-- **Đổi lại:** muốn xem mọi quan hệ trong một hình phải mở folder planning; đổi component thì phải sửa cả view lẫn bản tham chiếu.
+- **Thay đổi cùng ngày:** ban đầu sơ đồ đầy đủ chuyển sang folder planning D10; sau đó người dùng đưa nó trở lại `technical-documents/c4/`, cạnh bốn view.
+- **Đổi lại:** thư mục sơ đồ nộp có cả bản tham chiếu không nộp, nên phải ghi rõ bản nào nộp; đổi component thì phải sửa cả view lẫn bản tham chiếu.
 - **Legend:** mỗi view có legend theo [[c4-rules/03-excalidraw-c4-drawing#5. Legend và trình bày|C4 Rules §5]] (người dùng yêu cầu 2026-11-30, thay lựa chọn bỏ legend ở bản view nháp).
 
 ## 🔗 Liên kết kiến thức
