@@ -268,7 +268,7 @@ Commit offset nguồn sau khi DLT được ack, rồi cảnh báo. Consumer proj
 | Tạo phòng → search + PMS | Provider tạo phòng qua Gateway → Catalogue → `pp.catalogue.listing-changed` → Search cập nhật document (PostgreSQL rồi Elasticsearch, D05 §7.6); PMS Integration kiểm gói còn hạn, ghép thông tin provider và branch từ bản sao (D18-7) rồi publish phòng chia sẻ lên PMS | PP-ROOM-S02, PP-SEARCH-S01, PP-PMS-S02, BE-U09 |
 | Thống kê rating | Provider mở trang rating → Gateway → Rating gửi `rs.rating.statistics.request` (giữ `correlationId`) → CP trả trên `.response` → Rating ghép và trả; timeout thì resend | PP-RATING-S01, M01, U01, U02 |
 | Thông báo sự kiện | CP publish `rs.event.favorite` → Event lưu lịch (ngay hoặc mốc 60 ngày) → đến hạn hỏi Search top 2 → publish `rs.event.notification` đúng một lần | PP-EVENT-S01, S02, U01, U02 |
-| Upload ảnh phòng | Provider chọn ảnh → Gateway → Catalogue kiểm định dạng, resize + nén → `PutObject` lên R2 → lưu `RoomImage` (object key) → `listing-changed` → Search cập nhật URL thumbnail; CP và FE hiển thị ảnh bằng URL công khai tải thẳng từ R2 (CP được cache, CP P1) | PP-ROOM-S05, PP-PROFILE-M01 (cùng luồng cho logo qua Account) |
+| Upload ảnh phòng | Provider chọn ảnh → Gateway → Catalogue kiểm phòng còn dưới 10 ảnh (R16), kiểm định dạng, resize + nén → `PutObject` lên R2 → lưu `RoomImage` (object key) → `listing-changed` → Search cập nhật URL thumbnail; CP và FE hiển thị ảnh bằng URL công khai tải thẳng từ R2 (CP được cache, CP P1) | PP-ROOM-S05, PP-PROFILE-M01 (cùng luồng cho logo qua Account) |
 
 ## 8. Sơ đồ Service Decomposition View
 

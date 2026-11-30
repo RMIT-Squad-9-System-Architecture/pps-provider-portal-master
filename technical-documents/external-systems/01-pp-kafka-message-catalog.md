@@ -125,7 +125,7 @@ Dùng cho tên, loại, logo và trang chi tiết của Search, tên/logo thông
 
 ### ListingChanged
 
-`discountPolicy` là gói Premium đang có hiệu lực (`null` khi gỡ). `imageObjectKeys` giữ thứ tự hiển thị. Khi `status=ARCHIVED`, Booking từ chối quote mới, Search loại listing và PMS Integration xử lý gỡ phòng nếu trước đó đã công bố. `sharedToPms` là lựa chọn chia sẻ, PMS Integration vẫn kiểm quyền gói theo PP-PMS-S02 trước khi gửi và giữ bản sao các phòng đã bật chia sẻ, có gói hay chưa (D18-7). Đường hợp nhất trạng thái phát/gỡ phòng tại SM-16.
+`discountPolicy` là gói Premium đang có hiệu lực (`null` khi gỡ). `imageObjectKeys` giữ thứ tự hiển thị, có tối đa 10 phần tử; rỗng khi phòng chưa tải ảnh, lúc đó Search không trả phòng cho khách và PMS Integration chưa đăng (R16). Khi `status=ARCHIVED`, Booking từ chối quote mới, Search loại listing và PMS Integration xử lý gỡ phòng nếu trước đó đã công bố. `sharedToPms` là lựa chọn chia sẻ, PMS Integration vẫn kiểm quyền gói theo PP-PMS-S02 trước khi gửi và giữ bản sao các phòng đã bật chia sẻ, có gói hay chưa (D18-7). Đường hợp nhất trạng thái phát/gỡ phòng tại SM-16.
 
 ```json
 {
@@ -455,7 +455,7 @@ Business key `(PMS, CREATE, pmsBookingId)`. Thành công đã ghi booking và gi
 
 ### PmsBookingCancelRequest
 
-Business key `(PMS, CANCEL, pmsBookingId)`. Booking tra `bookingId` rồi kiểm nó thuộc đúng `pmsBookingId` và nguồn PMS, sau đó hủy theo SM-08 T8, T9 và ghi `cancelledBy`, `reason`. Booking đang `PENDING_APPROVAL` hoặc `CONFIRMED` hủy được khi hôm nay theo giờ branch chưa qua `checkOut`; sau đó trả `BOOKING_ENDED` (D18-9). Squad đã thu tiền tự hoàn (PQ-13). Khi chưa có `bookingId`, PMS Integration xử lý theo SM-17 T6b, T8 và đối soát PQ-55.
+Business key `(PMS, CANCEL, pmsBookingId)`. Booking tra `bookingId` rồi kiểm nó thuộc đúng `pmsBookingId` và nguồn PMS, sau đó hủy theo SM-08 T8, T9 và ghi `cancelledBy`, `reason`. Booking đang `PENDING_APPROVAL` hoặc `CONFIRMED` hủy được khi hôm nay theo giờ branch chưa qua `checkOut`; sau đó trả `BOOKING_ENDED` (D18-9). Booking đã `CANCELLED` thì trả booking đã lưu (SM-08 T5). Squad đã thu tiền tự hoàn (PQ-13). Khi chưa có `bookingId`, PMS Integration xử lý theo SM-17 T6b, T8, T8b và đối soát PQ-55.
 
 ```json
 {
@@ -522,7 +522,7 @@ Mã lỗi của ba cặp `pp.pms.*` theo contract PP §5. `BOOKING_UNAVAILABLE` 
 |---|---|---|
 | Quote | `ROOM_NOT_FOUND`, `INVALID_DATE_RANGE`, `INVALID_QUANTITY`, `NOT_ENOUGH_ROOMS`, `BOOKING_UNAVAILABLE` | `LISTING_NOT_PUBLISHED`, `SUBSCRIPTION_INACTIVE` |
 | Create | `QUOTE_NOT_FOUND`, `QUOTE_EXPIRED`, `QUOTE_MISMATCH`, `QUANTITY_EXCEEDS_GUESTS`, `PAYMENT_NOT_COMPLETED`, `PAYMENT_AMOUNT_MISMATCH`, `NOT_ENOUGH_ROOMS`, `BOOKING_UNAVAILABLE` | `LISTING_NOT_PUBLISHED`, `SUBSCRIPTION_INACTIVE` (SM-17 T1b), `BOOKING_NOT_FOUND` (SM-17 T1c) |
-| Cancel | `BOOKING_ENDED`, `BOOKING_NOT_FOUND`, `BOOKING_UNAVAILABLE` | `BOOKING_IN_PROGRESS` (SM-17 T6b), `BOOKING_NOT_FOUND` (SM-17 T8) |
+| Cancel | `BOOKING_ENDED`, `BOOKING_NOT_FOUND`, `BOOKING_UNAVAILABLE` | `BOOKING_IN_PROGRESS` (SM-17 T6b), `BOOKING_NOT_FOUND` (SM-17 T8, T8b) |
 
 ```json
 {

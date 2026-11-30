@@ -43,9 +43,12 @@ created: 2026-11-28
 | Điều kiện của Team 18 (PMS plan 0.1 §5, §7) | User Kafka của PMS chỉ có ACL trên `pms.*` và chỉ nhận từ Máy 5; module dự phòng trong mock; CP hoàn tiền booking đối tác | ✅ Team 17 đồng ý (2026-11-28) |
 | PQ-55 | Booking qua PMS khi chưa biết kết quả | ✅ CP đồng ý 2026-11-28, Tran Dinh Hai chấp nhận 4 điều kiện · ⏳ Squad 10 |
 | D18-1 → D18-4 | Hủy khi create đang chạy, rating theo provider, gia hạn trước, `PARTNER_COLLECTED` | ✅ Tran Dinh Hai 2026-11-28 |
-| D18-5, D18-6 | Outcome khi hủy nhận `BOOKING_NOT_FOUND`, cảnh báo từ log cho khóa treo | ✅ Tran Dinh Hai 2026-11-29 (review của Bách ở PR #100) · ⏳ CP xác nhận D18-5 |
+| D18-5, D18-6 | Outcome khi hủy nhận `BOOKING_NOT_FOUND`, cảnh báo từ log cho khóa treo | ✅ Tran Dinh Hai 2026-11-29 (review của Bách ở PR #100) · ✅ Team 18 xác nhận D18-5 2026-11-30 (`trandat1305`, `pms-master` PR #6) |
 | D18-7 → D18-12 | Nguồn dữ liệu đăng phòng (PQ-64), lưu báo giá đối tác, hủy sau khi trả phòng, tên mã lỗi, xóa thông tin khách ở PMS, bản ghi thanh toán | ✅ Tran Dinh Hai 2026-11-29 · ⏳ CP, Squad 10 |
 | D18-13 | Mỗi lượt tạo booking kết thúc bằng đúng một `CREATE_RESOLVED` (K88 của CP) | ✅ Tran Dinh Hai 2026-11-30 · ⏳ Squad 10 |
+| D18-14 | Create quá `deadlineAt` mà chưa có dòng: lưu dòng khóa đã đóng rồi mới trả `BOOKING_NOT_FOUND` | ✅ Tran Dinh Hai 2026-11-30 · ⏳ Luong Chi Bach, Minh review · ⏳ Squad 10 |
+| D18-15 | `pms.booking.outcome` giữ tin ít nhất 7 ngày; Booking Relay lưu outcome đã gửi và gửi lại khi bên đặt yêu cầu | ✅ Tran Dinh Hai 2026-11-30 · ⏳ Luong Chi Bach, Minh review · ⏳ Team 18, Squad 10 |
+| D18-16 | Mỗi provider chỉ có một đơn mua gói đang chờ trả tiền; bấm mua lại thì mở lại đơn đó | ✅ Tran Dinh Hai 2026-11-30 · ⏳ Luong Chi Bach, Minh review |
 | D06 §7, D11, D14 (PR #92), ERD 05, SM-14 → SM-17 | Phía trong PP: PMS Integration Service, bảng, state machine | D06 trên `main`; D11, D14 vào `main` 2026-11-29 (PR #92); ERD và SM của D04 |
 
 ## 2. PMS gồm gì, ai làm, chạy ở đâu
@@ -71,7 +74,7 @@ Mỗi portal chỉ nối broker của squad mình. PMS là client của cả hai
 |---|---|---|---|
 | Phòng chia sẻ | Chỉ **thông tin tĩnh**: tên, loại, mô tả, thành phố, địa chỉ, ảnh public, tiện nghi, giá gốc USD, tổng số phòng, `listingVersion`, hạn gói (PM6, D18-3) | PP chủ phòng | Còn phòng hay không và giá cuối luôn hỏi PP chủ phòng lúc báo giá |
 | Khách | Không giữ lâu dài. Booking chỉ chở `fullName`, `email`, `phone`, `countryCode`, số khách, ngày ở (PM7). Booking Relay giữ tạm khi còn có thể phải gửi lại create, có kết quả cuối thì xóa (D18-11) | CP squad đặt | Không bao giờ có mật khẩu, passport, ngày sinh, thẻ, tài khoản PayPal, giảm giá Premium |
-| Booking | Bản ghi định tuyến: PMS booking reference, squad chủ phòng, squad đặt, trạng thái | PMS | Giữ một năm |
+| Booking | Bản ghi định tuyến: PMS booking reference, squad chủ phòng, squad đặt, trạng thái, số liệu thanh toán (D18-12), và các outcome đã gửi, không giữ chữ tự do (D18-15) | PMS | Booking còn mở thì ở bảng đang dùng, xong thì chuyển sang bảng lưu trữ, không xóa (PMS plan §3) |
 | Rating | Tóm tắt và review mới nhất của provider có phòng chia sẻ (PM8) | CP chủ provider | PMS gửi tóm tắt cho PP chủ phòng theo provider (D18-2, §9) |
 
 `cityCode` dùng chung mẫu `^[A-Z]{2}-[A-Z]{3}$` cho cả hai squad (`VN-SGN`, `KR-SEL`), luôn kèm `name`, `countryCode`, `timeZone` (PM12). Tên phòng và mô tả có thể là chữ Thái (UTF-8, PQ-51).
@@ -94,7 +97,7 @@ Danh sách 12 topic giữa PP và PMS ở [[sandbox/planning/plan-milestone-1/pl
 
 **Dữ liệu đăng phòng lấy ở đâu (D18-7).** `pp.catalogue.listing-changed` chỉ chở `providerId`, `branchId`. PMS Integration vì vậy giữ ba bản sao: `provider_replica` (mọi provider, từ `pp.account.provider-changed`, không lưu thông tin nhận tiền), `branch_replica` (mọi branch, từ `pp.catalogue.branch-changed`) và `listing_replica` (phòng đã bật chia sẻ). Khi gói kích hoạt, đã có sẵn dữ liệu để đăng. Provider hoặc branch đổi thì gửi lại phòng đang chia sẻ; bị khóa, xóa hoặc lưu trữ thì gỡ (SM-16).
 
-1. Provider bật chia sẻ một phòng khi gói PMS còn hiệu lực (PP-PMS-S02). PMS Integration Service ghi publication `PENDING_PUBLISH` cùng outbox trong một giao dịch (SM-16, D11 §1).
+1. Provider bật chia sẻ một phòng khi gói PMS còn hiệu lực (PP-PMS-S02). PMS Integration Service ghi publication `PENDING_PUBLISH` cùng outbox trong một giao dịch (SM-16, D11 §1). Phòng chưa có ảnh thì chưa đăng; có ảnh đầu tiên thì đăng (R16).
 2. PP gửi `pms.listing.publish.request` với bản ghi tĩnh đầy đủ và `listingVersion` mới.
 3. Listing Publication giữ version cao nhất, bỏ version cũ hơn (`STALE_LISTING_VERSION`), trả `pmsListingId`. PP ghi `PUBLISHED`.
 4. Mỗi lần phòng đổi, PP gửi lại toàn bộ bản ghi với version cao hơn. PMS không cần ghép từng trường.
@@ -130,6 +133,7 @@ Trường hợp hiếm: PP chủ phòng đã tạo booking ngay sát hạn, như
 | 3 | Booking Relay hỏi lại chủ phòng bằng cùng `pmsBookingId` mỗi phút trong 30 phút, sau đó khoảng 10 phút một lần cho tới khi có trả lời, cho cả create và cancel. Mỗi lần hỏi lại ghi log khóa, số lần, thời gian đã chờ; Cloud Logging cảnh báo khi một khóa đã chờ quá 30 phút (D18-6) |
 | 4 | Create: có booking → outcome `CREATED`; `BOOKING_NOT_FOUND` sau `deadlineAt` → `FAILED`. Cancel: hủy được → `CANCELLED`; `BOOKING_NOT_FOUND` (chưa có booking, khóa đã ghi là đã hủy) → `CANCELLED`, `bookingId` `null` (D18-5) |
 | 5 | Khách tự quyết chờ hay hủy; sau 30 phút CP hiện "Chủ phòng chưa phản hồi. Bạn có thể tiếp tục chờ hoặc hủy để được hoàn tiền". CP chỉ hoàn tiền khi nhận `CANCELLED` hoặc `FAILED` |
+| 6 | Bên đặt mất outcome (ngừng lâu hơn thời hạn giữ tin, ít nhất 7 ngày, hoặc mất dữ liệu) thì báo cho Team 17; người vận hành cho Booking Relay gửi lại outcome đã lưu, cùng `outcomeId`. Bên đặt bỏ `outcomeId` trùng, nên không đặt hay hoàn tiền hai lần (D18-15) |
 
 Booking Relay do Team 17 làm, nên vòng đối soát này là việc của PP Squad 9. Quy tắc áp cho **cả hai chiều**: khi khách Squad 9 đặt phòng Squad 10 thì PP Squad 10 là chủ phòng và phải xử lý `deadlineAt`, `BOOKING_NOT_FOUND`, hủy theo khóa.
 
@@ -158,7 +162,7 @@ Rating và review mà khách squad đối tác viết cho provider của PP:
 | Sự kiện | Xử lý | Nguồn |
 |---|---|---|
 | Mua gói | 200 USD/năm, PP mỗi squad tự thu qua PayPal của squad mình | PM9, PP-PMS-S01, SM-14, SM-15 |
-| Mỗi thao tác liên nền tảng | PMS kiểm `subscriptionValidTo`; PP kiểm `valid_to` phía mình | PM10 |
+| Tìm kiếm, báo giá, tạo booking | Listing Search bỏ phòng hết hạn. Booking Relay kiểm `subscriptionValidTo` khi đọc request báo giá hoặc tạo mới, trả `ROOM_NOT_FOUND`; không kiểm lệnh hủy, outcome và lượt hỏi lại. PP chủ phòng kiểm `valid_to` phía mình cho báo giá và booking mới | PM10, PM11 |
 | Hết hạn | Job mỗi phút gỡ phòng; chặn booking **mới**; booking đang chờ và đã duyệt đi tiếp tới khi xong | PM10, PM11 |
 | Gia hạn | Trong **30 ngày cuối** được mua gói năm sau; gói mới bắt đầu ngày sau khi gói cũ hết; thanh toán xong PP gửi lại listing với `subscriptionValidTo` mới, nên phòng không bị gỡ và `pmsListingId` giữ nguyên | D18-3 |
 | Gia hạn sau khi đã hết | Mua gói mới; phòng đã bị gỡ ở ngày hết hạn được publish lại sau khi trả tiền | SM-14 T5 |

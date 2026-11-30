@@ -244,7 +244,7 @@ flowchart TB
 | Hạng mục | Nội dung |
 |---|---|
 | Vị trí | shard: vn \| th |
-| Mục đích | Ảnh của phòng (nhiều ảnh mỗi phòng). File nằm ở R2; DB chỉ giữ object key của bản lớn và thumbnail cùng metadata. |
+| Mục đích | Ảnh của phòng (nhiều ảnh mỗi phòng). File nằm ở R2; DB chỉ giữ object key của bản lớn và thumbnail cùng metadata. Mỗi phòng **tối đa 10 ảnh** chưa xóa, kiểm khi tải lên trong cùng transaction (SM-05 T5); phòng cần **ít nhất 1 ảnh** mới hiện cho khách (R16). |
 | Requirement | PP-ROOM-S05, PP-SEARCH-S03 |
 | State machine | [[sandbox/handoffs/handoffs-milestone-1/ho-m1-03-d04-data-model-erd-conventions/04-state-machines#SM-05 Branch room image lifecycle\|SM-05]] T4 |
 
@@ -288,7 +288,7 @@ flowchart TB
 | c5 | `city` | `branch` | 1 : 0..N | Nét liền (FK) | `city_code` | City có nhiều branch |
 | c6 | `branch` | `room_listing` | 1 : 0..N | Nét liền (FK) | `branch_id` | Branch có nhiều listing phòng |
 | c7 | `branch` | `archived_room_listing` | 1 : 0..N | Nét liền (FK) | `branch_id` | Branch giữ các phòng đã archive |
-| c8 | `room_listing` | `room_image` | 1 : 0..N | Nét liền (FK) | `room_id` | Phòng có nhiều ảnh |
+| c8 | `room_listing` | `room_image` | 1 : 0..N | Nét liền (FK) | `room_id` | Phòng có nhiều ảnh, tối đa 10 (R16); 0 ảnh chỉ khi phòng chưa tải ảnh, và phòng đó chưa hiện cho khách |
 | c9 | `room_listing` | `room_amenity` | 1 : 0..N | Nét liền (FK) | `room_id` | Phòng gán nhiều tiện nghi |
 | c10 | `room_listing` | `room_directory` | 1 : 1 | Nét đứt (`RF`) | `room_id` | Mỗi phòng có đúng một dòng tra cứu global |
 | c11 | `room_image` | Cloudflare R2 bucket: pp-room-images | 1 : 1..N | Nét đứt (`RF`) | `object_key` → object key | Mỗi ảnh ứng với object bản lớn và thumbnail trong R2 |
