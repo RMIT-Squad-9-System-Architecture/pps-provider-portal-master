@@ -44,7 +44,7 @@ created: 2026-11-28
 | D18-16 | Một đơn mua gói chờ trả tiền cho mỗi provider; bấm mua lại mở lại đơn đó. SM-14, field guide 05 §3.1, D11, D14 đã sửa, chờ Luong Chi Bach và Minh review | Tran Dinh Hai 2026-11-30 |
 | D18-17 | `deadlineAt` gửi cho chủ phòng = `sentAt` + 30 s, dung sai lệch giờ 5 s; PMS vẫn chỉ chuyển lần gửi còn trong 10 s. Bản nháp contract, walkthrough §4, §7, Rationale tích hợp 04 đã sửa; SM-17 và D11 chờ owner (§5) | Tran Dinh Hai 2026-11-30 (đồng ý đề xuất của Team 18) |
 | D18-18 | `BOOKING_NOT_FOUND` chỉ là kết quả cuối khi chủ phòng bảo đảm không create nào còn commit được: PP Squad 9 có (D18-14), với PP Squad 10 thì đối soát tiếp | Tran Dinh Hai 2026-11-30 (theo K90 của Team 18) |
-| D18-19 | Gửi lại outcome bằng tay tra theo `squadCode` và `orderId`; không thấy thì báo rõ một trong hai trường hợp | Tran Dinh Hai 2026-11-30 |
+| D18-19 | Gửi lại outcome bằng tay tra theo `squadCode` và `orderId`; không thấy thì báo rõ một trong ba trường hợp, không câu nào làm bên đặt tự hoàn tiền | Tran Dinh Hai 2026-11-30 (trường hợp thứ ba theo Team 19) |
 
 ## 3. Còn chờ
 
@@ -83,8 +83,8 @@ D18 không sửa tài liệu của Minh, Bách. Các chỗ dưới đây đang l
 | D11 §5 "Commit muộn" (Minh, PR #92) | ✅ Đã làm ở PR #92 (vào `main` 2026-11-29). Đoạn "chờ CP và Squad 10 thống nhất ở D18" đổi thành trỏ tới kết quả PQ-55 | PQ-55 |
 | [[design-rationales/architecture-design-rationales/09-gcp-observability-rationale\|Rationale 09]] (Minh) | ✅ 2026-11-30 (chờ Minh review). Thêm nguồn cảnh báo từ log thứ ba bên cạnh DLT và outbox: dòng log hỏi lại của Booking Relay có thời gian chờ quá 30 phút | D18-6 |
 | Sổ PQ trong PR #92 (Minh) | ✅ Đã làm ở PR #92 (vào `main` 2026-11-29). PQ-65 (trước là PQ-63) chuyển sang Đã chốt theo D18-2 | D18-2 |
-| SM-17 T1 (Bách) | ⏳ Đề nghị 2026-11-30: guard "chưa qua `deadlineAt`" đổi dung sai lệch đồng hồ từ 2 s thành 5 s; `deadlineAt` từ PMS nay là `sentAt` + 30 s. Không đổi bước chuyển hay bảng | D18-17 |
-| D11 §4 dòng "Create tới khi đã qua `deadlineAt`" (Minh) | ⏳ Đề nghị 2026-11-30: "dung sai lệch đồng hồ 2 s" thành 5 s. Không đổi component hay sơ đồ | D18-17 |
+| SM-17 T1 (Bách) | ✅ Tran Dinh Hai sửa 2026-11-30 trong PR #121 (Luong Chi Bach giao toàn quyền phần PMS cho Tran Dinh Hai), chờ Bách review: guard "chưa qua `deadlineAt`" đổi dung sai lệch đồng hồ từ 2 s thành 5 s; `deadlineAt` từ PMS nay là `sentAt` + 30 s. Không đổi bước chuyển hay bảng | D18-17 |
+| D11 §4 dòng "Create tới khi đã qua `deadlineAt`" (Minh) | ✅ Tran Dinh Hai sửa 2026-11-30 trong PR #121, chờ Tran Nhat Minh review: "dung sai lệch đồng hồ 2 s" thành 5 s. Không đổi component hay sơ đồ | D18-17 |
 
 ### 5.1. SM-17: đề nghị chi tiết
 

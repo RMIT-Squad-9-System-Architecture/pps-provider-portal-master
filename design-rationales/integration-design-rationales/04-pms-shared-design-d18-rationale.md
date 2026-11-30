@@ -57,7 +57,7 @@ created: 2026-11-28
 | D18-16 | Mỗi provider chỉ có một gói `PENDING_PAYMENT` (guard SM-14 T1 và unique index một phần); bấm mua lại thì mở lại order đang chờ, hoặc tạo order cho chính gói đó nếu lần gọi PayPal trước lỗi (SM-14 T1b) | Tran Dinh Hai 2026-11-30 |
 | D18-17 | `deadlineAt` gửi cho chủ phòng = `sentAt` của lần gửi + 30 s, chủ phòng cho phép lệch giờ 5 s; PMS vẫn chỉ chuyển lần gửi còn trong 10 s kể từ `sentAt` | Team 18 đề xuất ở `pms-master` PR #6 (2026-11-30) theo yêu cầu của Squad 10; Tran Dinh Hai đồng ý |
 | D18-18 | `BOOKING_NOT_FOUND` chỉ là kết quả cuối khi chủ phòng bảo đảm không create nào còn commit được cho khóa: PP Squad 9 có dòng khóa đã đóng (D18-14) nên Booking Relay báo `FAILED` `NOT_CREATED`; với `BOOKING_NOT_FOUND` trơn của PP Squad 10, Booking Relay giữ `OUTCOME_UNKNOWN` và hỏi lại với `deadlineAt` cũ tới khi có `CREATED` hoặc `CANCELLED` | K90 của Team 18; Tran Dinh Hai xác nhận 2026-11-30 |
-| D18-19 | Gửi lại outcome bằng tay tra theo `squadCode` và `orderId` của bên đặt (cả bảng lưu trữ); không thấy thì báo rõ: create chưa có kết quả cuối, hoặc Booking Relay chưa từng nhận đơn đó | Mục 10 phần Booking của Đạt; Tran Dinh Hai xác nhận 2026-11-30 |
+| D18-19 | Gửi lại outcome bằng tay tra theo `squadCode` và `orderId` của bên đặt (cả bảng lưu trữ); không thấy thì báo rõ một trong ba: create chưa có kết quả cuối, Booking Relay xác minh được là chưa từng nhận đơn đó, hoặc dữ liệu không chứng minh được bên nào (Team 19 thêm trường hợp thứ ba 2026-11-30). Không câu nào là kết quả cuối hay làm bên đặt tự hoàn tiền | Mục 10 phần Booking của Đạt; Tran Dinh Hai xác nhận 2026-11-30 |
 
 ## 3. Lựa chọn thay thế đã cân nhắc
 

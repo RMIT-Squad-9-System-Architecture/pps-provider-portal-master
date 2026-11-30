@@ -131,7 +131,7 @@ Vòng đối soát với chủ phòng do module Booking Relay **trong PMS** ch�
 | Tình huống | PP xử lý | Nguồn |
 |---|---|---|
 | PMS chưa có kết quả create | Booking Relay gửi lại cùng `pmsBookingId` mỗi phút trong 30 phút, sau đó khoảng 10 phút một lần. PP trả kết quả đã lưu, không tạo lần hai | 📝 PQ-55 (K82, K83) |
-| Create tới khi đã qua `deadlineAt` | Không tạo booking (dung sai lệch đồng hồ 2 s). Khóa chưa có dòng thì lưu dòng khóa đã đóng trước khi trả lời (SM-17 T1c). Khóa đã có kết quả thì vẫn trả kết quả đó | 📝 PQ-55 (K85) · ✅ D18-14 |
+| Create tới khi đã qua `deadlineAt` | Không tạo booking (dung sai lệch đồng hồ 5 s, D18-17; trước là 2 s). Khóa chưa có dòng thì lưu dòng khóa đã đóng trước khi trả lời (SM-17 T1c). Khóa đã có kết quả thì vẫn trả kết quả đó | 📝 PQ-55 (K85) · ✅ D18-14 |
 | Hỏi lại khóa chưa từng tạo | Trả `BOOKING_NOT_FOUND`. Đã trả sau `deadlineAt` thì không bao giờ tạo booking cho khóa đó | 📝 PQ-55 (K83); tên mã lỗi theo D18 |
 | Cancel tới khi chưa có booking | Ghi khóa là đã hủy (`CANCELLED`, `booking_id` `NULL`), trả `BOOKING_NOT_FOUND`; create đến muộn không tạo gì | 📝 PQ-55 (K84); SM-17 T8 đề xuất ở D18 |
 | Cancel tới khi create đang chạy | Trả `BOOKING_IN_PROGRESS` (`retryable` true), không đổi gì; PMS gửi lại sau | 📝 D18-1; SM-17 T6b đề xuất ở D18 |
