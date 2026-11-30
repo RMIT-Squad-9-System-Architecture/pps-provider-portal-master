@@ -21,6 +21,20 @@ Provider Web App là điểm vào ở cấp ứng dụng của sơ đồ backend
 
 Đường liền thể hiện lời gọi đồng bộ. Mũi tên đứt thể hiện phụ thuộc producer/consumer vào Kafka. Hướng dữ liệu của từng luồng được ghi ở §2. Các giao cắt không có nút nối. Mỗi PostgreSQL là một hình trụ riêng; ba kho `vn`, `th`, `global` khác vai trò và cùng thuộc service của cột đó. Các box chồng lệch 10 px đánh dấu nhiều instance của **cùng** container. Rate limit, kiểm JWE, kiểm partner key và breaker theo từng instance là chính sách bên trong API Gateway nên được ghi trong mô tả của box, không vẽ thành container riêng. Bộ đếm rate limit nằm trong bộ nhớ Gateway nên sơ đồ không có Redis thứ năm (D07 E6 ✅ PQ-61). Sơ đồ giữ màu nền và viền của bộ quy tắc C4. Người dùng chọn ngày 2026-11-29: mọi chữ trong box có nền màu là trắng, đậm (font Lilita One), khớp bảng màu chữ của [[c4-rules/03-excalidraw-c4-drawing#2. Ký hiệu element|C4 Rules §2]]; chữ ngoài box giữ màu tối. Riêng sơ đồ này thay cách dùng chữ tối `#111827` trên nền xanh và xám có từ PR #86.
 
+### View chia theo CL-03
+
+Người dùng duyệt năm view ngày 2026-11-30 ([[assignment-requirements/clarifications/03-2026-11-30-c4-diagram-views|CL-03]]). Sơ đồ đầy đủ ở trên vẫn là sơ đồ nộp: ARCH-D01 yêu cầu đúng một backend container diagram, còn CL-03 trả lời với ví dụ ở mức Component ([[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/01-lecturer-questions|PQ-67]], chưa gửi).
+
+| View | Nội dung |
+|---|---|
+| [[technical-documents/c4/02-container-view-0-overview.excalidraw\|View 0]] ([SVG](02-container-view-0-overview.excalidraw.svg)) | Tổng quan |
+| [[technical-documents/c4/02-container-view-1-identity.excalidraw\|View 1]] ([SVG](02-container-view-1-identity.excalidraw.svg)) | Truy cập và danh tính |
+| [[technical-documents/c4/02-container-view-2-catalogue-search.excalidraw\|View 2]] ([SVG](02-container-view-2-catalogue-search.excalidraw.svg)) | Phòng và tìm kiếm |
+| [[technical-documents/c4/02-container-view-3-booking-pms.excalidraw\|View 3]] ([SVG](02-container-view-3-booking-pms.excalidraw.svg)) | Booking, thanh toán và PMS |
+| [[technical-documents/c4/02-container-view-4-rating-notification.excalidraw\|View 4]] ([SVG](02-container-view-4-rating-notification.excalidraw.svg)) | Đánh giá và thông báo |
+
+Tên container, mô tả và nhãn quan hệ lấy từ spec ở §3. Cách đặt hộp và lý do chia ở [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d08-backend-container/01-backend-container-walkthrough#3. Chia view|Walkthrough §3]].
+
 ## 2. Truy vết qua các container
 
 | Luồng | Đường đi trên sơ đồ | Requirement và nguồn |
