@@ -18,7 +18,8 @@ aliases: [PLAN-M1-02 D07, Edge, Security & Resilience]
 | # | Note | Nội dung |
 |---|---|---|
 | 01 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d07-edge-security-resilience/01-edge-security-resilience-walkthrough\|Walkthrough]] | Đường đi của request, Discovery, rate limit, token, login breaker, booking failover, hành vi khi hỏng, vấn đáp |
-| 02 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d07-edge-security-resilience/02-edge-security-view.excalidraw\|Edge Security View]] | Sơ đồ Excalidraw (bản làm việc, đầu vào D08): hai cửa REST và Kafka, Discovery, Token Revocation Store, breaker, quy tắc E1 → E13 |
+| 02 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d07-edge-security-resilience/02-edge-security-view.excalidraw\|Edge Security View]] | Sơ đồ Excalidraw (bản làm việc, đầu vào D08): hai cửa REST và Kafka, Discovery, Token Revocation Store, breaker. v2 ngày 2026-11-30, chờ review; quy tắc E1 → E13 ở Rationale 07 §2 |
+| 02 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d07-edge-security-resilience/02-edge-security-view-for-report.png\|02-edge-security-view-for-report.png]] | Hình PNG cho report (Phụ lục C): bỏ tiêu đề và phụ đề; sinh từ file SVG cùng tên, không sửa hộp, mũi tên hay nhãn |
 
 Đầu ra chính thức: [[technical-documents/sdd/01-edge-security-resilience|SDD Edge]] (bảng tra cấu hình) · [[design-rationales/architecture-design-rationales/07-edge-security-resilience-rationale|Rationale 07]] (lý do) · [[sandbox/handoffs/handoffs-milestone-1/ho-m1-06-s1-29-edge-frontend-design/00-index|HO-M1-06]] (bàn giao).
 

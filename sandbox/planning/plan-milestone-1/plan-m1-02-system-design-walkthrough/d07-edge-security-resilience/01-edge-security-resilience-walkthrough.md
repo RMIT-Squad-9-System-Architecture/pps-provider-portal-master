@@ -82,11 +82,13 @@ Sơ đồ Mermaid trên là bản rút gọn để đọc nhanh. Bản đầy đ
 |---|---|
 | File | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d07-edge-security-resilience/02-edge-security-view.excalidraw\|02-edge-security-view]] |
 | Vai trò | **Bản làm việc** của D07, ký hiệu C4 level Container, đầu vào cho D08. Không nộp như container diagram thứ hai (ARCH-D01) nên để trong sandbox, cùng cách với D03 §8 |
-| Phạm vi | Hai cửa vào (REST, Kafka), Discovery, Token Revocation Store. Không vẽ database, 3 Redis còn lại, Google, Email, PayPal, R2 và Kafka của Account, Catalogue, Rating: xem D03 View 1, View 2 |
+| Phạm vi | Hai cửa vào (REST, Kafka), Discovery, Token Revocation Store. Không vẽ database, 3 Redis còn lại, Google, Email, PayPal, R2 và Kafka của Account, Catalogue, Rating: xem D08 và D03 View 1, View 2 |
 | L1 (4 layer) | Không áp dụng (không có component diagram) |
 | L2 (Discovery) | ✅ `Discovery Service x 2`; 7 service "Registers / sends heartbeat"; Gateway "Resolves service instances" |
 | Multi-instance | ✅ Account, Booking, Search, Discovery vẽ 2 box chồng lệch phải + xuống, nhãn `x 2` (MI-1 → MI-3) |
-| Kết nối | ✅ Script kiểm: 15 element đều có quan hệ, 24 mũi tên, 0 cắt nhau, 0 cắt qua box, 0 nhãn chồng |
+| Kết nối | ✅ Script kiểm (v2, 2026-11-30): 15 element thành một khối liền, 24 mũi tên giữ đúng hai đầu như v0.1, 24 nhãn nằm cạnh đúng mũi tên, 0 cắt nhau, 0 cắt qua box, 0 nhãn chồng |
+| Bố cục và v2 (2026-11-30) | Một trang dọc rộng 1200 px, chữ nhỏ nhất 16 px: in rộng 170 mm còn khoảng 6,4 pt (v0.1 khoảng 1,8 pt). Khung luật E1 → E13 bỏ khỏi hình, luật còn đủ ở [[design-rationales/architecture-design-rationales/07-edge-security-resilience-rationale#2. Quyết định và đề xuất\|Rationale 07 §2]]. Loại và kênh theo D08 và D15 V5: Kafka `Kafka KRaft`, Discovery `Eureka`, Customer Portal và Shared PMS là `External System`; Gateway → service và đăng ký Discovery `[HTTPS]` (v0.1 ghi `[REST]`, `[HTTP]`), Redis `[RESP]`, Kafka với CP và PMS `[Kafka, SASL_SSL]`. Quota 5 MiB/s bỏ chữ "proposed" vì CP đã đồng ý (K75, 2026-11-28). Bốn nhãn rút còn dưới 6 từ (`cookie` là refresh cookie trên `/auth`, E2). Mũi tên vào giữa cạnh hộp, cạnh có hai mũi tên thì chia đều; trừ ba thanh dài API Gateway, Discovery, Kafka. Hộp và quan hệ giữ như v0.1. Tran Dinh Hai sửa, chờ review |
+| Hình cho report | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d07-edge-security-resilience/02-edge-security-view-for-report.png\|02-edge-security-view-for-report.png]]: bản PNG cho Phụ lục C của report, bỏ tiêu đề và phụ đề (phiên bản, ngày, mã PQ, D07, D08) vì người chấm không biết các mã này; chú thích của hình không có mã nội bộ. Build thử report: hình rộng hết trang, cao 226 mm, vừa một trang cùng caption. Sửa sơ đồ thì xuất lại hình này |
 | SVG | Sinh cùng lúc bằng script để xem trên GitHub; Obsidian tự xuất lại khi mở và lưu file |
 
 Search và Event Notification **không có** route REST nên không nằm sau Gateway.
