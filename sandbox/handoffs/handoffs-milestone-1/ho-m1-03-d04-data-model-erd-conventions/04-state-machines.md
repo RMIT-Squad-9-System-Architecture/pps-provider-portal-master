@@ -270,13 +270,18 @@ Không lưu thành cột riêng; Booking tính khi tạo `BookingOutcome` (`Fund
 
 | # | Từ | Sự kiện | Guard | Đến | Hành động | Kích hoạt |
 |---|---|---|---|---|---|---|
-| T1 | `[*]` | `rs.event.favorite` | `favorite_id` chưa có (PK) | `SCHEDULED` | Sự kiện đang diễn ra hoặc bắt đầu trong ≤ 60 ngày → `IMMEDIATE`, `due_at = now`; còn lại → `TWO_MONTHS_BEFORE`, `due_at = start_date - 60 ngày` | - |
+| T1 | `[*]` | `rs.event.favorite` | `action = ADDED` và `favorite_id` chưa có (PK) | `SCHEDULED` | Sự kiện đang diễn ra hoặc bắt đầu trong ≤ 60 ngày → `IMMEDIATE`, `due_at = now`; còn lại → `TWO_MONTHS_BEFORE`, `due_at = start_date - 60 ngày` | - |
 | T2 | `SCHEDULED` | Job tới `due_at` | `end_date >= hôm nay` | `AWAITING_TOP_PROVIDERS` | Lưu request chờ, `correlation_id` và deadline 10 s đề xuất, cùng outbox `pp.search.top-providers.request`. Job tiếp tục từ DB sau restart (PQ-52) | Search trả top 2 |
 | T3 | `SCHEDULED` | Job tới `due_at` | `end_date < hôm nay` | `SKIPPED_EVENT_ENDED` | - | - |
 | T4 | `AWAITING_TOP_PROVIDERS` | `pp.search.top-providers.response` thành công | `correlation_id` khớp request đang chờ, trong deadline và `end_date >= hôm nay` | `PUBLISHED` | Một transaction: `event_suggestion` (UK `favorite_id` → đúng một lần) + `suggested_provider` + outbox `rs.event.notification`; response trùng, muộn hoặc sai ID ghi log và bỏ | [[#SM-18 Outbox message\|SM-18]] T1 |
 | T5 | `AWAITING_TOP_PROVIDERS` | Timeout hoặc lỗi retryable | `attempt_count < 3` và `end_date >= hôm nay` | `SCHEDULED` | `due_at = now + 1 phút`; đóng correlation cũ | - |
 | T6 | `AWAITING_TOP_PROVIDERS` | Hết 3 lần tổng cộng hoặc lỗi terminal | `end_date >= hôm nay` | `DEAD_LETTERED` | Ghi outbox chuyển message gốc sang `rs.event.favorite.dlt` và cảnh báo | - |
 | T7 | `AWAITING_TOP_PROVIDERS` | Job kiểm hạn hoặc xử lý response | `end_date < hôm nay` | `SKIPPED_EVENT_ENDED` | Đóng request chờ | - |
+| T8 | `SCHEDULED`, `AWAITING_TOP_PROVIDERS`, `SKIPPED_EVENT_ENDED`, `DEAD_LETTERED` | `rs.event.favorite` | `action = ADDED`, `favorite_id` đã có và ngày sự kiện đổi | `SCHEDULED` | Thay `start_date`, `end_date`, `event_snapshot`, `search_link`; giữ `favorited_at`; tính lại `notify_rule`, `due_at` như T1 theo ngày mới; `correlation_id = NULL`, `attempt_count = 0` | - |
+| T9 | `SCHEDULED`, `AWAITING_TOP_PROVIDERS`, `SKIPPED_EVENT_ENDED`, `DEAD_LETTERED` | `rs.event.favorite` | `action = REMOVED` | `[*]` | Xóa dòng, hủy lịch chưa publish | - |
+| T10 | `PUBLISHED` | `rs.event.favorite` | `ADDED` hoặc `REMOVED` | `PUBLISHED` | Bỏ qua, chỉ ghi `processed_message`: mỗi favorite chỉ một thông báo | - |
+
+T8 → T10 thêm ngày 2026-11-30 theo contract 1.0.0 (CP-API-05, EXP-PP-11): `REMOVED` hủy thông báo chưa publish, `ADDED` gửi lại với ngày mới tính lại giờ publish, đã publish thì bỏ qua. Phát hiện khi rà E6 của squad data model (CP PR #126). Hai trường hợp không đổi trạng thái: `REMOVED` cho `favorite_id` chưa có, và `ADDED` gửi lại với ngày không đổi; cả hai chỉ ghi `processed_message`. Mỗi message có `messageId` mới nên inbox không chặn message gửi lại. T4 loại response Search của lịch cũ vì `correlation_id` không còn khớp. Cách hủy bằng xóa dòng và việc tính lại cả từ `SKIPPED_EVENT_ENDED`, `DEAD_LETTERED` do Tran Nhat Minh 2026-11-30 (PQ-66) chốt, xem [[design-rationales/integration-design-rationales/05-event-favorite-withdrawal-reschedule-rationale|Rationale tích hợp 05]].
 
 ## SM-14 PMS subscription
 

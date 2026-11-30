@@ -56,6 +56,7 @@ created: 2026-11-24
 | 6 | Sau khi duyệt: chuyển ERD sang `technical-documents/sdd/`, xuất ảnh cho report (S2-17) và gộp với CP (D16, S2-04) | Team PP |
 
 ## 🔗 Liên kết kiến thức
+- [[design-rationales/integration-design-rationales/05-event-favorite-withdrawal-reschedule-rationale|Rationale tích hợp 05]] - favorite bị rút hoặc đổi ngày, SM-13 T8 → T10 (2026-11-30, PQ-66 chốt: xóa dòng)
 - [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d04-service-data-model/00-index|D04 Index]]
 - [[assignment-requirements/forum-qna/discussion-01/03-interpretation|Forum D01 Interpretation]]
 - [[sandbox/handoffs/handoffs-milestone-1/ho-m1-01-api-contract-pp-side/00-index|HO-M1-01 API Contract]]
