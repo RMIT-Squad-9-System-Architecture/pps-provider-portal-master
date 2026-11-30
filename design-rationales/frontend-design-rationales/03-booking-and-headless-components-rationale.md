@@ -95,7 +95,7 @@ created: 2026-11-25
 | B1 → B7, H1 → H7 | ✅ Team PP 2026-11-28 (PQ-59): theo đề xuất; chi tiết API của B7 đã chốt ở PQ-60 |
 | B7 API frontend | ✅ Tran Nhat Minh xác nhận ở D10, 2026-11-26 (PQ-60), xem [[technical-documents/c4/04-component-booking-service#4. API REST cho frontend (PQ-60)\|C4 L3 Booking Service §4]] |
 | Sơ đồ D12 v1 | 📝 Chờ review (S2-07) |
-| Sơ đồ D13 chính thức | ⚪ S2-08, Tran Nhat Minh |
+| Sơ đồ D13 chính thức | 🟡 [[technical-documents/c4/07-component-headless\|C4 07]] v1, Tran Dinh Hai vẽ 2026-11-30, chờ review (S2-08) |
 
 ## 🔗 Liên kết kiến thức
 - [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d12-fe-component-business/01-booking-components-walkthrough|D12 Walkthrough]]

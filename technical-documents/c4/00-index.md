@@ -28,6 +28,9 @@ aliases: [C4 Architecture Documents]
 | 05 | [[technical-documents/c4/05-component-pms-integration-service.excalidraw.svg\|05-component-pms-integration-service.excalidraw.svg]] | Bản SVG nền sáng |
 | 06 | [[technical-documents/c4/06-component-booking-components\|C4 L3 - Booking Components]] | Frontend component 1/2 (ARCH-D03): element, traceability, spec, 7 mục discussion, checklist (v1, D12, team duyệt 2026-11-28, PQ-59). Số 04, 05 dành cho D10, D11; 07 cho S2-08 |
 | 06 | [[technical-documents/c4/06-component-booking-components.excalidraw\|06-component-booking-components.excalidraw]] | Sơ đồ Excalidraw Booking Components |
+| 07 | [[technical-documents/c4/07-component-headless\|C4 L3 - Headless Components]] | Frontend component 2/2 (ARCH-D03): headless component của Booking Components; element, traceability, spec, 7 mục discussion, checklist (v1, D13, 2026-11-30, chờ review) |
+| 07 | [[technical-documents/c4/07-component-headless.excalidraw\|07-component-headless.excalidraw]] | Sơ đồ Excalidraw Headless Components |
+| 07 | [[technical-documents/c4/07-component-headless.excalidraw.svg\|07-component-headless.excalidraw.svg]] | Bản SVG nền sáng |
 | 08 | [[technical-documents/c4/08-deployment-provider-portal\|C4 Deployment - Provider Portal]] | Sơ đồ deploy chính thức cho M2 (D15, Draft v1): node, instance, traceability, spec, 7 mục discussion, checklist. V1 → V5 đã chốt, V6 → V12 duyệt 2026-11-28 (PQ-63). Số 05 dành cho D11, 07 cho S2-08 |
 | 08 | [[technical-documents/c4/08-deployment-provider-portal.excalidraw\|08-deployment-provider-portal.excalidraw]] | Sơ đồ Excalidraw deployment (sinh từ spec) |
 | 08 | [[technical-documents/c4/08-deployment-provider-portal.excalidraw.svg\|08-deployment-provider-portal.excalidraw.svg]] | Bản SVG nền sáng |
