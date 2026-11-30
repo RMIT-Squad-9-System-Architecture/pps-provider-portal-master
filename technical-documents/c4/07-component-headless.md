@@ -30,6 +30,7 @@ design: D13
 | Hạng mục | Nội dung |
 |---|---|
 | File | [[technical-documents/c4/07-component-headless.excalidraw\|07-component-headless.excalidraw]]; SVG do script sinh, Obsidian xuất lại khi lưu |
+| Hình cho report | [[technical-documents/c4/07-component-headless-for-report.png\|07-component-headless-for-report.png]]: bản PNG đưa vào report M1, bỏ tiêu đề, phụ đề (phiên bản, ngày, mã PQ, S2) và mã nội bộ trong chú thích (`ARCH-D04`, `H2`), vì người chấm không biết các mã này. Hộp, mũi tên, nhãn giữ nguyên. Sửa sơ đồ thì xuất lại hình này. Chú thích bị bỏ phải nằm ở caption hoặc Explanatory note của report: đây là sơ đồ 2/2, headless component của Booking Components (C4 06) |
 | Người vẽ | Tran Dinh Hai, 2026-11-30, từ bản làm việc D13 (S2-08) |
 | Màu | Component nền `#1F618D`, chữ trắng, như C4 06 và D10; lệch [[c4-rules/03-excalidraw-c4-drawing#2. Ký hiệu element\|C4 Rules §2]] (nền `#85BBF0`, chữ `#1a1a1a`) |
 | Phạm vi | Bên trong Headless Components; Booking, Property, Reusable Components là hộp đóng (ARCH-D04) |
