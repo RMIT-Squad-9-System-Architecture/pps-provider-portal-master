@@ -19,6 +19,18 @@ aliases: [PLAN-M1-02 D08, Backend Container Diagram]
 |---|---|---|
 | 01 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d08-backend-container/01-backend-container-walkthrough\|Backend Container Walkthrough]] | Căn cứ thiết kế, cách đưa D07 vào (v2) và bàn giao cho D10, D11, D14, D15 |
 
+### View chia theo CL-03
+
+Người dùng duyệt ngày 2026-11-30; file ở `technical-documents/c4/`. Việc nộp thay sơ đồ đầy đủ chờ PQ-67. Xem [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d08-backend-container/01-backend-container-walkthrough#3. Chia view|Walkthrough §3]].
+
+| Sơ đồ | Nội dung |
+|---|---|
+| [[technical-documents/c4/02-container-view-0-overview.excalidraw\|View 0]] ([SVG](../../../../../technical-documents/c4/02-container-view-0-overview.excalidraw.svg)) | View: tổng quan |
+| [[technical-documents/c4/02-container-view-1-identity.excalidraw\|View 1]] ([SVG](../../../../../technical-documents/c4/02-container-view-1-identity.excalidraw.svg)) | View: truy cập và danh tính |
+| [[technical-documents/c4/02-container-view-2-catalogue-search.excalidraw\|View 2]] ([SVG](../../../../../technical-documents/c4/02-container-view-2-catalogue-search.excalidraw.svg)) | View: phòng và tìm kiếm |
+| [[technical-documents/c4/02-container-view-3-booking-pms.excalidraw\|View 3]] ([SVG](../../../../../technical-documents/c4/02-container-view-3-booking-pms.excalidraw.svg)) | View: booking, thanh toán và PMS |
+| [[technical-documents/c4/02-container-view-4-rating-notification.excalidraw\|View 4]] ([SVG](../../../../../technical-documents/c4/02-container-view-4-rating-notification.excalidraw.svg)) | View: đánh giá và thông báo |
+
 ## 📥 Đầu vào thiết kế
 
 | PQ / nguồn | Nội dung | Trạng thái |
