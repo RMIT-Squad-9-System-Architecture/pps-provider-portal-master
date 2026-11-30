@@ -6,28 +6,28 @@
 <text id="t35340e7" xml:space="preserve" font-family="Helvetica, Arial, sans-serif" font-size="17" fill="#40556c" text-anchor="start"><tspan x="30" y="96">Updated: 2026-11-30</tspan></text>
 <polyline id="catalogue_service_lifeline" points="145,210 145,1082" fill="none" stroke="#a3b3c4" stroke-width="1" stroke-dasharray="8 6"/>
 <rect id="catalogue_service" x="30" y="120" width="230" height="90" rx="10" fill="#438DD5" stroke="#2E6295" stroke-width="1.5"/>
-<text id="t9ca50bd" xml:space="preserve" font-family="Helvetica, Arial, sans-serif" font-size="17" fill="#1a1a1a" text-anchor="middle"><tspan x="145" y="150.125">Catalogue Service</tspan><tspan x="145" y="171.375">[Container: Spring Boot]</tspan><tspan x="145" y="192.625">Publishes listing changes</tspan></text>
+<text font-weight="700" id="t9ca50bd" xml:space="preserve" font-family="'Lilita One', 'Segoe UI', Arial, sans-serif" font-size="17" fill="#ffffff" text-anchor="middle"><tspan x="145" y="150.125">Catalogue Service</tspan><tspan x="145" y="171.375">[Container: Spring Boot]</tspan><tspan x="145" y="192.625">Publishes listing changes</tspan></text>
 <polyline id="kafka_broker_lifeline" points="389,210 389,1082" fill="none" stroke="#a3b3c4" stroke-width="1" stroke-dasharray="8 6"/>
 <rect id="kafka_broker" x="274" y="120" width="230" height="90" rx="10" fill="#438DD5" stroke="#2E6295" stroke-width="1.5"/>
-<text id="t994cb12" xml:space="preserve" font-family="Helvetica, Arial, sans-serif" font-size="17" fill="#1a1a1a" text-anchor="middle"><tspan x="389" y="150.125">Kafka Broker</tspan><tspan x="389" y="171.375">[Container: Kafka KRaft]</tspan><tspan x="389" y="192.625">Routes Kafka messages</tspan></text>
+<text font-weight="700" id="t994cb12" xml:space="preserve" font-family="'Lilita One', 'Segoe UI', Arial, sans-serif" font-size="17" fill="#ffffff" text-anchor="middle"><tspan x="389" y="150.125">Kafka Broker</tspan><tspan x="389" y="171.375">[Container: Kafka KRaft]</tspan><tspan x="389" y="192.625">Routes Kafka messages</tspan></text>
 <polyline id="listing_event_listener_lifeline" points="633,210 633,1082" fill="none" stroke="#a3b3c4" stroke-width="1" stroke-dasharray="8 6"/>
-<rect id="listing_event_listener" x="518" y="120" width="230" height="90" rx="10" fill="#85BBF0" stroke="#5D82A8" stroke-width="1.5"/>
-<text id="t4312631" xml:space="preserve" font-family="Helvetica, Arial, sans-serif" font-size="16" fill="#1a1a1a" text-anchor="middle"><tspan x="633" y="151">Listing Event Listener</tspan><tspan x="633" y="171">[Component: Spring Kafka]</tspan><tspan x="633" y="191">Reads listing source changes</tspan></text>
+<rect id="listing_event_listener" x="518" y="120" width="230" height="90" rx="10" fill="#1F618D" stroke="#154360" stroke-width="1.5"/>
+<text font-weight="700" id="t4312631" xml:space="preserve" font-family="'Lilita One', 'Segoe UI', Arial, sans-serif" font-size="16" fill="#ffffff" text-anchor="middle"><tspan x="633" y="151">Listing Event Listener</tspan><tspan x="633" y="171">[Component: Spring Kafka]</tspan><tspan x="633" y="191">Reads listing source changes</tspan></text>
 <polyline id="publication_service_lifeline" points="877,210 877,1082" fill="none" stroke="#a3b3c4" stroke-width="1" stroke-dasharray="8 6"/>
-<rect id="publication_service" x="762" y="120" width="230" height="90" rx="10" fill="#85BBF0" stroke="#5D82A8" stroke-width="1.5"/>
-<text id="t764746c" xml:space="preserve" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#1a1a1a" text-anchor="middle"><tspan x="877" y="152.75">Publication Service</tspan><tspan x="877" y="170.25">[Component: Spring Boot]</tspan><tspan x="877" y="187.75">Manages room publication state</tspan></text>
+<rect id="publication_service" x="762" y="120" width="230" height="90" rx="10" fill="#1F618D" stroke="#154360" stroke-width="1.5"/>
+<text font-weight="700" id="t764746c" xml:space="preserve" font-family="'Lilita One', 'Segoe UI', Arial, sans-serif" font-size="14" fill="#ffffff" text-anchor="middle"><tspan x="877" y="152.75">Publication Service</tspan><tspan x="877" y="170.25">[Component: Spring Boot]</tspan><tspan x="877" y="187.75">Manages room publication state</tspan></text>
 <polyline id="outbox_relay_lifeline" points="1121,210 1121,1082" fill="none" stroke="#a3b3c4" stroke-width="1" stroke-dasharray="8 6"/>
-<rect id="outbox_relay" x="1006" y="120" width="230" height="90" rx="10" fill="#85BBF0" stroke="#5D82A8" stroke-width="1.5"/>
-<text id="tb9b93f0" xml:space="preserve" font-family="Helvetica, Arial, sans-serif" font-size="16" fill="#1a1a1a" text-anchor="middle"><tspan x="1121" y="151">Outbox Relay</tspan><tspan x="1121" y="171">[Component: Spring Kafka]</tspan><tspan x="1121" y="191">Publishes outbox messages</tspan></text>
+<rect id="outbox_relay" x="1006" y="120" width="230" height="90" rx="10" fill="#1F618D" stroke="#154360" stroke-width="1.5"/>
+<text font-weight="700" id="tb9b93f0" xml:space="preserve" font-family="'Lilita One', 'Segoe UI', Arial, sans-serif" font-size="16" fill="#ffffff" text-anchor="middle"><tspan x="1121" y="151">Outbox Relay</tspan><tspan x="1121" y="171">[Component: Spring Kafka]</tspan><tspan x="1121" y="191">Publishes outbox messages</tspan></text>
 <polyline id="pms_integration_lifeline" points="1365,210 1365,1082" fill="none" stroke="#a3b3c4" stroke-width="1" stroke-dasharray="8 6"/>
 <rect id="pms_integration" x="1250" y="120" width="230" height="90" rx="10" fill="#438DD5" stroke="#2E6295" stroke-width="1.5"/>
-<text id="t26c2902" xml:space="preserve" font-family="Helvetica, Arial, sans-serif" font-size="17" fill="#1a1a1a" text-anchor="middle"><tspan x="1365" y="150.125">pms_integration</tspan><tspan x="1365" y="171.375">[Container: PostgreSQL]</tspan><tspan x="1365" y="192.625">Stores PMS state</tspan></text>
+<text font-weight="700" id="t26c2902" xml:space="preserve" font-family="'Lilita One', 'Segoe UI', Arial, sans-serif" font-size="17" fill="#ffffff" text-anchor="middle"><tspan x="1365" y="150.125">pms_integration</tspan><tspan x="1365" y="171.375">[Container: PostgreSQL]</tspan><tspan x="1365" y="192.625">Stores PMS state</tspan></text>
 <polyline id="partner_event_listener_lifeline" points="1609,210 1609,1082" fill="none" stroke="#a3b3c4" stroke-width="1" stroke-dasharray="8 6"/>
-<rect id="partner_event_listener" x="1494" y="120" width="230" height="90" rx="10" fill="#85BBF0" stroke="#5D82A8" stroke-width="1.5"/>
-<text id="t14d448c" xml:space="preserve" font-family="Helvetica, Arial, sans-serif" font-size="17" fill="#1a1a1a" text-anchor="middle"><tspan x="1609" y="150.125">Partner Event Listener</tspan><tspan x="1609" y="171.375">[Component: Spring Kafka]</tspan><tspan x="1609" y="192.625">Reads Shared PMS results</tspan></text>
+<rect id="partner_event_listener" x="1494" y="120" width="230" height="90" rx="10" fill="#1F618D" stroke="#154360" stroke-width="1.5"/>
+<text font-weight="700" id="t14d448c" xml:space="preserve" font-family="'Lilita One', 'Segoe UI', Arial, sans-serif" font-size="17" fill="#ffffff" text-anchor="middle"><tspan x="1609" y="150.125">Partner Event Listener</tspan><tspan x="1609" y="171.375">[Component: Spring Kafka]</tspan><tspan x="1609" y="192.625">Reads Shared PMS results</tspan></text>
 <polyline id="shared_pms_lifeline" points="1853,210 1853,1082" fill="none" stroke="#a3b3c4" stroke-width="1" stroke-dasharray="8 6"/>
 <rect id="shared_pms" x="1738" y="120" width="230" height="90" rx="10" fill="#999999" stroke="#6B6B6B" stroke-width="1.5"/>
-<text id="tcfc4229" xml:space="preserve" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#1a1a1a" text-anchor="middle"><tspan x="1853" y="155.375">Shared PMS</tspan><tspan x="1853" y="169.125">[External System: Cross-squad partner]</tspan><tspan x="1853" y="182.875">Shares rooms across squads</tspan></text>
+<text font-weight="700" id="tcfc4229" xml:space="preserve" font-family="'Lilita One', 'Segoe UI', Arial, sans-serif" font-size="11" fill="#ffffff" text-anchor="middle"><tspan x="1853" y="155.375">Shared PMS</tspan><tspan x="1853" y="169.125">[External System: Cross-squad partner]</tspan><tspan x="1853" y="182.875">Shares rooms across squads</tspan></text>
 <rect id="phase_01_band" x="30" y="228" width="1938" height="32" rx="5" fill="#eaf2fa" stroke="#c5d9ee" stroke-width="1"/>
 <text id="tf77f872" xml:space="preserve" font-family="Helvetica, Arial, sans-serif" font-size="16" fill="#40556c" text-anchor="start"><tspan x="43" y="250">Listing change</tspan></text>
 <rect id="phase_02_band" x="30" y="674" width="1938" height="32" rx="5" fill="#eaf2fa" stroke="#c5d9ee" stroke-width="1"/>
@@ -80,7 +80,7 @@
 <text id="t3a00f42" xml:space="preserve" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#40556c" text-anchor="end"><tspan x="1968" y="1177">External System</tspan></text>
 <rect id="legend_system_swatch" x="1830" y="1164" width="17" height="13" rx="3" fill="#999999" stroke="#6B6B6B" stroke-width="1"/>
 <text id="t9acc987" xml:space="preserve" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#40556c" text-anchor="end"><tspan x="1810" y="1177">Component</tspan></text>
-<rect id="legend_component_swatch" x="1705" y="1164" width="17" height="13" rx="3" fill="#85BBF0" stroke="#5D82A8" stroke-width="1"/>
+<rect id="legend_component_swatch" x="1705" y="1164" width="17" height="13" rx="3" fill="#1F618D" stroke="#154360" stroke-width="1"/>
 <text id="t8af1d22" xml:space="preserve" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#40556c" text-anchor="end"><tspan x="1685" y="1177">Container</tspan></text>
 <rect id="legend_container_swatch" x="1593" y="1164" width="17" height="13" rx="3" fill="#438DD5" stroke="#2E6295" stroke-width="1"/>
 </svg>

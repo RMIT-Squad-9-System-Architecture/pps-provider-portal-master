@@ -25,6 +25,8 @@ Mỗi sơ đồ thể hiện một luồng theo thời gian (N1), với lan truy
 
 Khi đưa S1 hoặc S6 vào report, dùng SVG trên trang ngang để giữ chữ đọc được. Liên kết SVG dưới mỗi sơ đồ cho phép phóng to khi đối chiếu các bước.
 
+Màu của sáu sơ đồ (người dùng chọn 2026-11-30, theo D08, D10, D11): mọi chữ trong box lifeline là trắng, đậm (font Lilita One); chữ ngoài box giữ màu tối. Lifeline component có nền `#1F618D`, viền `#154360`. Cách này lệch [[c4-rules/03-excalidraw-c4-drawing#2. Ký hiệu element|C4 Rules §2]] (nền `#85BBF0`, chữ `#1a1a1a`). Sinh lại sơ đồ thì giữ các màu này.
+
 ## 2. S1. CP tạo booking, lễ tân duyệt và release escrow 🎁
 
 ![[technical-documents/c4/09-1-sequence-booking-approval-escrow.excalidraw]]

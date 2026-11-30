@@ -38,6 +38,8 @@ Theo Q4 và quy ước trình bày đã chốt ngày 2026-11-27, mọi mũi tên
 
 Sơ đồ và SVG lấy các quan hệ từ spec §5. Bốn khung nét đứt phân nhóm Controller, Service, Domain Model và Repository. Hai component hạ tầng có box riêng trong ranh giới service. Bản Excalidraw giữ `json` thường và xuống dòng LF để plugin đọc đúng tiêu đề, ngày cập nhật và các nhãn khi lưu lại.
 
+Màu (người dùng chọn 2026-11-30, theo D08 và D10): mọi chữ trong box có nền màu là trắng, đậm (font Lilita One); chữ ngoài box giữ màu tối. Component có nền `#1F618D`, viền `#154360`, theo cặp nền đậm - chữ trắng của [[obsidian-skills/obsidian-skills/03-mermaid-guidelines|Mermaid Guidelines]]. Cách này lệch [[c4-rules/03-excalidraw-c4-drawing#2. Ký hiệu element|C4 Rules §2]] (nền `#85BBF0`, chữ `#1a1a1a`). Spec ở §5 không chứa màu, nên sinh lại sơ đồ thì giữ các màu này.
+
 ## 2. Element
 
 Cột "Trạng thái" cho biết căn cứ của trách nhiệm: ✅ là đã chốt, 📝 là đề xuất kèm mã PQ, 🤝 là chờ đối tác. State machine SM-14 → SM-18 ở HO-M1-03 vẫn là đề xuất của D04.
