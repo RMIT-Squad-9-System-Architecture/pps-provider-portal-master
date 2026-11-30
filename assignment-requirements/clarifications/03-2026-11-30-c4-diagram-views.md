@@ -56,7 +56,7 @@ Liên quan tới các sơ đồ C4 nộp ở Milestone 1, trước hết là Com
 | Tài liệu hoặc bước | Áp dụng |
 |---|---|
 | [[c4-rules/03-excalidraw-c4-drawing#5b. Chia sơ đồ phức tạp thành nhiều view (CL-03)\|Excalidraw C4 §5b]] | Thêm quy tắc chia view |
-| [[technical-documents/c4/04-component-booking-service\|C4 L3 Booking Service]], [[technical-documents/c4/05-component-pms-integration-service\|C4 L3 PMS Integration Service]] | Mỗi sơ đồ chia bốn view; view là sơ đồ nộp, sơ đồ đầy đủ chuyển sang folder planning D10, D11 làm bản tham chiếu (2026-11-30) |
+| [[technical-documents/c4/04-component-booking-service\|C4 L3 Booking Service]], [[technical-documents/c4/05-component-pms-integration-service\|C4 L3 PMS Integration Service]] | Mỗi sơ đồ chia bốn view; view là sơ đồ nộp, sơ đồ đầy đủ giữ làm bản tham chiếu trong `technical-documents/c4/` (2026-11-30) |
 | [[sandbox/planning/plan-milestone-1/plan-m1-04-m1-report/00-index\|PLAN-M1-04 Report]] | Nếu chia thì thêm mã hình cho từng view và đặt hình tổng quan trước |
 
 ## 🔗 Liên kết kiến thức
