@@ -182,10 +182,12 @@ Không có cột `status`; "trạng thái" là cặp bộ đếm của từng (`
 | T6 | `CONFIRMED` | Khách hủy | Hôm nay ≥ `check_in` | `CONFIRMED` (không đổi) | Từ chối `422 CHECK_IN_REACHED` (lỗi đã có của PP-API-08); không nhả phòng | - |
 | T7 | `CONFIRMED` | Lễ tân hủy (PP FE) | PQ-37: `ESCROW` và escrow `RELEASE_PENDING` / `RELEASED` (đã tới ngày check-in) | `CONFIRMED` (không đổi) | PP FE khóa nút "Hủy"; BE trả lỗi nội bộ `FUNDS_RELEASED`; không nhả phòng, không tạo `payment_operation` | [[#SM-09 Escrow transaction\|SM-09]] T8 |
 | T5 | `CANCELLED` | Khách gửi lại yêu cầu hủy | Cùng khách | `CANCELLED` | Trả `Booking` đã lưu (idempotent, contract PP-API-08) | - |
+| T8 | `PENDING_APPROVAL`, `CONFIRMED` | `pp.pms.booking-cancel.request` (khách squad đối tác hủy) | Booking `PMS_PARTNER` có `pms_booking_id` khớp; hôm nay (giờ branch) **chưa qua** `check_out` (D18-9). Luật hủy của khách là của squad thu tiền, nên không áp T6 | `CANCELLED` | `cancelled_by = CUSTOMER`, `cancellation_reason`; nhả phòng; không gọi PayPal; trả `pp.pms.booking-cancel.response` | [[#SM-07 Room night inventory\|SM-07]] T3 hoặc T4 · [[#SM-17 PMS forwarded booking\|SM-17]] T4 |
+| T9 | `PENDING_APPROVAL`, `CONFIRMED` | `pp.pms.booking-cancel.request` | Hôm nay (giờ branch) đã qua `check_out` | (không đổi) | Từ chối `BOOKING_ENDED` (D18-9); không nhả phòng | - |
 
-**Booking từ PMS (`PARTNER_COLLECTED`, PQ-13, PQ-43):** T1 không có quote CP và không kiểm `captured_at`; không tạo escrow. T2 → T4 không gọi PayPal và không gửi `rs.booking.outcome`, chỉ outbox `pp.booking.status-changed`; hoàn tiền do squad đã thu thực hiện. T7 không áp dụng. Luồng khách đối tác hủy qua `pms.reservation.cancel` do D18 bổ sung.
+**Booking từ PMS (`PARTNER_COLLECTED`, PQ-13, PQ-43):** T1 **dùng báo giá đã lưu** theo `quote_id` (D18-8): phòng, ngày và số phòng phải khớp báo giá; báo giá còn hạn hoặc `captured_at <= expires_at`, như booking CP; số tiền squad đối tác đã thu phải bằng `total` của báo giá. Booking ghi `reservation.quote_id`, `captured_at`, `reservation_guest` (không có `customer_id` và hạng thành viên). Không tạo escrow. T2 → T4 không gọi PayPal và không gửi `rs.booking.outcome`, chỉ outbox `pp.booking.status-changed`; hoàn tiền do squad đã thu thực hiện. T7 không áp dụng. Khách đối tác hủy đi theo T8, T9.
 
-Với booking `PMS_PARTNER`, `pp.pms.booking-cancel.request` đi vào T3/T4 theo quyền và định danh booking của partner, chờ chính sách hủy ở D18. Booking commit kết quả và hiệu ứng rồi trả `pp.pms.booking-cancel.response`. Thay đổi trạng thái phát thêm `pp.booking.status-changed` qua outbox cho SM-17.
+Với booking `PMS_PARTNER`, lễ tân hủy đi theo T3, T4; khách đối tác hủy đi theo T8, T9. Booking commit kết quả và hiệu ứng rồi trả `pp.pms.booking-cancel.response`. Thay đổi trạng thái phát thêm `pp.booking.status-changed` qua outbox cho SM-17. T8, T9 và đoạn báo giá đối tác sửa ngày 2026-11-29 theo D18-8, D18-9 (Luong Chi Bach giao ERD, data model cho Tran Dinh Hai); chờ Bach review.
 
 **Archive quy trình (PP-ROOM-M02)** là trục độc lập với `status`: thêm dòng `workflow_archive` = ẩn khỏi danh sách quy trình active; xóa dòng = khôi phục. Đề xuất chỉ cho archive khi `status` là `CONFIRMED` hoặc `CANCELLED` để booking chờ duyệt không bị ẩn. Archive **không** đổi `status`, không nhả phòng, khác hủy booking và khác archive phòng ([[#SM-05 Branch room image lifecycle|SM-05]] T2).
 
@@ -287,7 +289,7 @@ Không lưu thành cột riêng; Booking tính khi tạo `BookingOutcome` (`Fund
 
 **Gói đang hiệu lực** là gói `ACTIVE` có hôm nay nằm trong `valid_from` → `valid_to`. **Gói nối tiếp** là gói đã trả tiền (`ACTIVE`) có `valid_from` sau hôm nay. Điều kiện "gói `ACTIVE`" ở SM-16 và SM-17 hiểu là gói đang hiệu lực. T5 dùng khi gói đã hết hạn rồi mới mua lại.
 
-T1, T2, T4, hai định nghĩa trên và SM-16 T3 sửa ngày 2026-11-29 theo D18-3; Luong Chi Bach (owner D04) nhờ Tran Dinh Hai sửa ngày 2026-11-29; chờ Bach review PR.
+T1, T2, T4, hai định nghĩa trên và SM-16 T3 sửa ngày 2026-11-29 theo D18-3 (SM-16 T4 bổ sung ngày 2026-11-30, vì PR #105 sót dòng này); Luong Chi Bach (owner D04) nhờ Tran Dinh Hai sửa ngày 2026-11-29; chờ Bach review PR.
 
 Trang hồ sơ FE đọc `status`, `valid_from`, `valid_to` qua `/pms` (PP-PMS-S01).
 
@@ -309,12 +311,17 @@ Trang hồ sơ FE đọc `status`, `valid_from`, `valid_to` qua `/pms` (PP-PMS-S
 
 | # | Từ | Sự kiện | Guard | Đến | Hành động | Kích hoạt |
 |---|---|---|---|---|---|---|
-| T1 | `[*]`, `WITHDRAWN` | listing-changed `shared_to_pms = true` hoặc [[#SM-14 PMS subscription\|SM-14]] T2 | Gói `ACTIVE` | `PENDING_PUBLISH` | `listing_snapshot` (không kèm rating, PQ-33 - chờ CP đồng ý); outbox `pms.listing.publish.request` (PQ-32, đề xuất) | [[#SM-18 Outbox message\|SM-18]] T1 |
-| T2 | `PENDING_PUBLISH` | PMS xác nhận | - | `PUBLISHED` | Lưu `pms_listing_id`, `published_at` | - |
-| T3 | `PUBLISHED` | listing-changed (giá, số lượng...), hoặc [[#SM-14 PMS subscription\|SM-14]] T2 của gói nối tiếp | Gói đang hiệu lực; với listing-changed, event phải mới hơn bản đã gửi. Gói nối tiếp không cần phòng thay đổi | `PENDING_PUBLISH` | Gửi bản cập nhật; khi do gói nối tiếp thì bản gửi mang `subscriptionValidTo` mới và `listingVersion` cao hơn để Shared PMS nhận (D18-3) | - |
-| T4 | `PUBLISHED`, `PENDING_PUBLISH` | Gói `EXPIRED`, phòng archive, hoặc bỏ cờ chia sẻ | - | `PENDING_WITHDRAW` | Outbox lệnh gỡ khỏi PMS (trong 1 lần chạy scheduler, 1 phút) | - |
-| T5 | `PENDING_WITHDRAW` | PMS xác nhận | - | `WITHDRAWN` | `withdrawn_at` | - |
-| T6 | `PENDING_*` | PMS từ chối / hết lần thử | - | `FAILED` | Cảnh báo; job thử lại đưa về `PENDING_*` | - |
+| T1 | `[*]`, `WITHDRAWN` | listing-changed `shared_to_pms = true`, hoặc [[#SM-14 PMS subscription\|SM-14]] T2, hoặc provider-changed, branch-changed làm phòng còn chia sẻ đủ điều kiện đăng (D18-7) | Gói đang hiệu lực; đủ ba bản sao; phòng, provider và branch đều `ACTIVE`; phòng còn `shared_to_pms` | `PENDING_PUBLISH` | `listing_snapshot` (không kèm rating, PQ-33 - chờ CP đồng ý); outbox `pms.listing.publish.request` (PQ-32, đề xuất) | [[#SM-18 Outbox message\|SM-18]] T1 |
+| T2 | `PENDING_PUBLISH` | PMS xác nhận | Phản hồi thuộc request mới nhất của phòng (`listingVersion` bằng `listing_version`) | `PUBLISHED` | Lưu `pms_listing_id`, `published_at` | - |
+| T3 | `PUBLISHED` | listing-changed (giá, số lượng...); provider-changed hoặc branch-changed của phòng đang chia sẻ (D18-7); hoặc [[#SM-14 PMS subscription\|SM-14]] T2 của gói nối tiếp | Gói đang hiệu lực; event nguồn phải mới hơn `source_version` của bản sao tương ứng (listing, provider, branch). Gói nối tiếp không cần event nguồn | `PENDING_PUBLISH` | Tăng `listing_version` rồi gửi bản cập nhật, để Shared PMS nhận cả khi phòng không đổi; khi do gói nối tiếp thì bản gửi mang `subscriptionValidTo` mới (D18-3) | - |
+| T3b | `PENDING_PUBLISH` | Mọi sự kiện của T3 tới khi Shared PMS chưa trả lời | Như T3 | `PENDING_PUBLISH` | Cập nhật `listing_snapshot`, tăng `listing_version`, ghi outbox request mới; phản hồi của bản cũ bị bỏ | - |
+| T4 | `PUBLISHED`, `PENDING_PUBLISH`, `FAILED` | Gói `EXPIRED` khi provider không có gói nối tiếp (D18-3), phòng archive, bỏ cờ chia sẻ, branch `ARCHIVED`, hoặc provider `DISABLED` / `DELETED` | - | `PENDING_WITHDRAW` | Outbox lệnh gỡ khỏi PMS (trong 1 lần chạy scheduler, 1 phút) | - |
+| T5 | `PENDING_WITHDRAW` | PMS xác nhận | Phản hồi thuộc request mới nhất | `WITHDRAWN` | `withdrawn_at`. Lúc này phòng lại đủ điều kiện của T1 (ví dụ được chia sẻ lại trong lúc chờ gỡ) thì đi T1 ngay | - |
+| T6 | `PENDING_*` | PMS từ chối / hết lần thử | Thuộc request mới nhất; phản hồi của bản cũ, kể cả `STALE_LISTING_VERSION`, bị bỏ | `FAILED` | Cảnh báo; job thử lại ghép lại `listing_snapshot` từ ba bản sao, tăng `listing_version`, rồi đưa về `PENDING_PUBLISH` hoặc `PENDING_WITHDRAW` theo điều kiện lúc thử | - |
+
+**Nguồn của `listing_snapshot` (D18-7, đóng PQ-64).** PMS Integration ghép từ ba bản sao của mình: `listing_replica` (phòng đã bật chia sẻ), `provider_replica` và `branch_replica`. T1 do SM-14 T2 chỉ lấy phòng trong `listing_replica` còn `shared_to_pms`. Thiếu bản sao provider hoặc branch thì chưa gửi; khi event còn thiếu tới, T1 đăng phòng. Sửa ngày 2026-11-29, chờ review.
+
+T1 (sự kiện provider, branch), T2, T3b, T4 (`FAILED`), T5, T6 bổ sung ngày 2026-11-30: trước đó phòng có thể không bao giờ được đăng khi dữ liệu provider, branch tới sau, và thay đổi trong lúc chờ Shared PMS có thể bị mất. Chờ Luong Chi Bach review.
 
 ## SM-17 PMS forwarded booking
 
@@ -322,7 +329,7 @@ Trang hồ sơ FE đọc `status`, `valid_from`, `valid_to` qua `/pms` (PP-PMS-S
 
 | # | Từ | Sự kiện | Guard | Đến | Hành động | Kích hoạt |
 |---|---|---|---|---|---|---|
-| T1 | `[*]` | Create request từ PMS | Booking mới: chưa có dòng cho `pms_booking_id` và chưa qua `deadlineAt` (dung sai lệch đồng hồ 2 s, PQ-55); publication `PUBLISHED`; gói `ACTIVE` và `valid_to` chưa qua (PP-PMS-S02, PQ-34) | `RECEIVED` | Lưu `guest_snapshot` theo trường sẽ chốt với partner, ghi request chờ rồi gửi thẳng `pp.pms.booking-create.request` (Q2 ngoại lệ request/response, D06 §4.2; D11). Lặp lại tra request và kết quả đã lưu theo khóa nghiệp vụ có phạm vi (PQ-52) | [[#SM-08 Reservation status\|SM-08]] T1 (`source = PMS_PARTNER`) |
+| T1 | `[*]` | Create request từ PMS | Booking mới: chưa có dòng cho `pms_booking_id` và chưa qua `deadlineAt` (dung sai lệch đồng hồ 2 s, PQ-55); publication `PUBLISHED`; gói `ACTIVE` và `valid_to` chưa qua (PP-PMS-S02, PQ-34) | `RECEIVED` | Lưu `guest_snapshot` (`fullName`, `email`, `phone`, `countryCode`); request nội bộ chở đủ trường của contract §5.2, gồm `quoteId` và `capturedAt` (D18-8), ghi request chờ rồi gửi thẳng `pp.pms.booking-create.request` (Q2 ngoại lệ request/response, D06 §4.2; D11). Lặp lại tra request và kết quả đã lưu theo khóa nghiệp vụ có phạm vi (PQ-52) | [[#SM-08 Reservation status\|SM-08]] T1 (`source = PMS_PARTNER`) |
 | T1b | `[*]` | Create request từ PMS | Guard sai cho booking mới | `REJECTED` | Trả lỗi cho PMS | - |
 | T1c | `[*]` | Create request từ PMS | Chưa có dòng cho `pms_booking_id` và đã qua `deadlineAt` | Không tạo dòng | Không tạo booking; trả `BOOKING_NOT_FOUND` (`retryable` false) | - |
 | T1d | Trạng thái hiện có | Create request từ PMS với khóa đã có dòng (gửi lại) | Đã có dòng cho `pms_booking_id` | Giữ trạng thái | Không tạo booking thứ hai. Dòng `CANCELLED` từ T8 (`booking_id` `NULL`): trả `BOOKING_NOT_FOUND`. Dòng còn `RECEIVED`: xử lý như T7. Trạng thái khác: trả kết quả đã lưu | - |
@@ -330,8 +337,8 @@ Trang hồ sơ FE đọc `status`, `valid_from`, `valid_to` qua `/pms` (PP-PMS-S
 | T2b | `RECEIVED` | Create response terminal từ Booking | `correlationId` khớp và nghiệp vụ đã từ chối | `REJECTED` | Lưu kết quả và gửi lỗi nghiệp vụ cho PMS | - |
 | T3 | `FORWARDED` | `pp.booking.status-changed` = `CONFIRMED` | Có liên kết `booking_id`; nếu event đến trước T2 thì park đến khi liên kết được ghi (đề xuất PQ-52) | `CONFIRMED` | Báo PMS | - |
 | T4 | `FORWARDED`, `CONFIRMED` | `pp.booking.status-changed` = `CANCELLED` | Có liên kết `booking_id`; nếu event đến trước T2 thì park (đề xuất PQ-52) | `CANCELLED` | Báo PMS | - |
-| T5 | Giữ trạng thái | Quote request từ PMS | Phòng được chia sẻ theo gói còn hiệu lực | Giữ trạng thái | Gửi `pp.pms.quote.request`, nhận `pp.pms.quote.response` rồi trả kết quả cho PMS | - |
-| T6 | `FORWARDED`, `CONFIRMED` | Cancel request từ PMS | Tra booking đã nhận và áp dụng guard ở Booking; booking đã nhận vẫn được xử lý sau khi gói hết hạn (PQ-34) | Theo T4 khi có event | Gửi `pp.pms.booking-cancel.request`; nhận `pp.pms.booking-cancel.response` rồi trả kết quả cho PMS | [[#SM-08 Reservation status\|SM-08]] T3/T4 |
+| T5 | Giữ trạng thái | Quote request từ PMS | Phòng được chia sẻ theo gói còn hiệu lực | Giữ trạng thái | Gửi `pp.pms.quote.request`; Booking tính giá, **lưu báo giá** (D18-8) và trả `pp.pms.quote.response`; PMS Integration không tạo dòng forwarded booking | - |
+| T6 | `FORWARDED`, `CONFIRMED` | Cancel request từ PMS | Tra booking đã nhận và áp dụng [[#SM-08 Reservation status\|SM-08]] T8, T9; booking đã nhận vẫn được xử lý sau khi gói hết hạn (PQ-34) | Theo T4 khi có event | Gửi `pp.pms.booking-cancel.request`; nhận `pp.pms.booking-cancel.response` rồi trả kết quả cho PMS. `BOOKING_ENDED` thì giữ trạng thái và trả lỗi (D18-9) | [[#SM-08 Reservation status\|SM-08]] T3/T4 |
 | T6b | `RECEIVED` | Cancel request từ PMS | Create của cùng `pms_booking_id` chưa có kết quả | Giữ `RECEIVED` | Trả `BOOKING_IN_PROGRESS` (`retryable` true); PMS gửi lại (D18-1) | - |
 | T7 | Giữ trạng thái | Timeout/lỗi retryable hoặc response muộn | Đối chiếu request chờ và deadline | Giữ trạng thái | Nếu kênh ngoài hoạt động, trả lỗi retryable theo đề xuất; không đưa create sang `REJECTED` vì có thể Booking đã commit. Đối soát response muộn và trạng thái chưa xác định theo PQ-55 | - |
 | T8 | `[*]` | Cancel request từ PMS | Chưa có dòng nào cho `pms_booking_id` | `CANCELLED` (`booking_id` `NULL`) | Ghi dòng chỉ có khóa, `partner_squad_code`, `status`, `received_at` (9 cột dữ liệu booking để `NULL`, ràng buộc `CHECK` ở field guide 05 §3.4); trả `BOOKING_NOT_FOUND`. Create đến muộn rơi vào T1d (PQ-55) | - |

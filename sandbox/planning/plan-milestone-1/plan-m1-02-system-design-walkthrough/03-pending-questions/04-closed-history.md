@@ -8,7 +8,7 @@ created: 2026-11-24
 # 🗃️ Đã chốt - lịch sử
 
 > [!abstract] Tóm tắt
-> Lịch sử lưu 94 mục đã chốt tính đến 2026-11-29, kèm nguồn. Cột "Mã gốc" dùng để tra từ tài liệu cũ. Q0–Q5 của D06 và D14 được ghi theo từng lượt phỏng vấn. Các đề xuất cần quyết định của team hoặc partner tiếp tục theo dõi trong sổ mở.
+> Lịch sử lưu 95 mục đã chốt tính đến 2026-11-29, kèm nguồn. Cột "Mã gốc" dùng để tra từ tài liệu cũ. Q0–Q5 của D06 và D14 được ghi theo từng lượt phỏng vấn. Các đề xuất cần quyết định của team hoặc partner tiếp tục theo dõi trong sổ mở.
 
 **Điều hướng:** ⬆ [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/00-index|Pending Questions]] · ← Prev [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/03-cp-team|Team CP]] · Next → [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/05-d04-decision-analysis|Phân tích D04]]
 
@@ -38,7 +38,7 @@ created: 2026-11-24
 | A09 (phần "optional") | Escrow có bắt buộc không | Là bonus | [[assignment-requirements/clarifications/01-2026-11-24-bonus-feature-announcement\|CL-01]] |
 | Q-D04-3 cạnh `RELEASE_PENDING → REFUND_PENDING` | Đang release có hủy được không | Bỏ cạnh (vẫn đúng với phương án A: release chỉ chạy từ ngày check-in, khi khách đã không hủy được) | Theo phương án B, giữ ở A |
 | PQ-12 · Overview Q3 · D02 N4 · D18 P1 | PMS lưu bản sao hay forward | **Phòng: PMS lưu bản sao** (CP của squad đối tác đọc được phòng mà không phụ thuộc PP đang chạy). **Booking: PMS chỉ forward** về PP, PP vẫn là nơi quyết định booking (C7). Khớp CP K37 | Người dùng 2026-11-24 (PP + CP tự chốt, không chờ squad đối tác) |
-| PQ-13 · Q-D04-4 · D3 · D18 P3 | `payment_mode` của booking `source = PMS_PARTNER` | Thêm giá trị **`PARTNER_COLLECTED`**: squad đối tác tự thu tiền, PP chỉ ghi nhận booking, không escrow (escrow chỉ chạy với tài khoản PayPal platform của squad mình). Luật hủy theo bên đã thu tiền | Người dùng 2026-11-24 (PP + CP tự chốt) |
+| PQ-13 · Q-D04-4 · D3 · D18 P3 | `payment_mode` của booking `source = PMS_PARTNER` | Thêm giá trị **`PARTNER_COLLECTED`**: squad đối tác tự thu tiền, PP chỉ ghi nhận booking, không escrow (escrow chỉ chạy với tài khoản PayPal platform của squad mình). Luật hủy theo bên đã thu tiền Bổ sung 2026-11-29 (D18-9): chủ phòng vẫn từ chối hủy kỳ ở đã qua `checkOut` | Người dùng 2026-11-24 (PP + CP tự chốt) |
 | PQ-06 · Overview Q4 · A05 · A06 | Danh mục phân loại và tiện nghi chung với CP | 7 `Amenity`, `ProviderCategory` (4 giá trị), `RoomType` theo contract 0.2.0; tên trong tài liệu PP thống nhất `providerCategory` / `provider_category` | CP 2026-11-24 (CP A10, CP Alignment §2) |
 | PQ-07 · Q-D04-1 · D4 · S1-14 | CP đồng ý bộ ký hiệu ERD | CP nhận toàn bộ HO-M1-03 (K45); cả squad dùng Excalidraw (K46); bản gộp: Dat (CP T05) ghép, Bach review, S2-04 cùng PR | CP C1, C3 (2026-11-24) |
 | PQ-08 · Q-D04-3 (việc kèm) | Báo CP thêm lỗi `409 CANCELLATION_NOT_ALLOWED` | ⚫ Bỏ - D2 đổi sang phương án A nên không cần lỗi mới | CP C4 + người dùng 2026-11-24 |
@@ -110,6 +110,7 @@ created: 2026-11-24
 | PQ-04 · Q-04 · A10 · xác nhận của giảng viên | BE-M07 (shard), BE-M08 (Redis cache) còn bắt buộc ở microservices | ✅ **Còn** (đúng giả định): đây là yêu cầu sharding và caching, không phải yêu cầu kiến trúc module | Giảng viên, [[assignment-requirements/forum-qna/discussion-04/03-interpretation\|Forum D04]] (ghi nhận 2026-11-29) |
 | PQ-01 · Q-01 · A04 · xác nhận của giảng viên | "premium membership" trong PP-PMS-S02 là gói nào | ✅ Gói PMS 200 USD/năm của provider (đúng giả định); Premium của khách không ảnh hưởng. Gói hết hạn thì mọi nền tảng trên PMS không còn truy cập phòng đó. Câu trả lời không nói về booking đã tạo trước khi hết hạn (PM11) | Giảng viên, [[assignment-requirements/forum-qna/discussion-03/03-interpretation\|Forum D03]] (trả lời 2026-11-25, ghi nhận 2026-11-29) |
 | PQ-03 · Q-03 · A09 · xác nhận của giảng viên | Làm escrow thì có cần thêm direct payment và payout riêng | ✅ Không đổi quyết định: escrow thay luồng Medium ở Milestone 2, ở Milestone 1 là tùy chọn; khi chọn escrow thì thay luồng Medium cho các booking đó (PP SRS v1.2 §2.6.3). Nhóm làm escrow | Giảng viên, [[assignment-requirements/forum-qna/discussion-03/03-interpretation\|Forum D03]] (ghi nhận 2026-11-29) |
+| PQ-64 · D11, D18-7 | Khi gói PMS vừa kích hoạt, lấy dữ liệu đăng phòng ở đâu | **PMS Integration giữ ba bản sao**: `provider_replica`, `branch_replica` (mọi bản ghi) và `listing_replica` (phòng đã bật chia sẻ). Loại: đọc lại topic khi kích hoạt; Catalogue chép dữ liệu vào event phòng. D11 chưa cập nhật (HO-M1-12 §8) | Tran Dinh Hai 2026-11-29 (Luong Chi Bach giao ERD, data model) |
 
 ## 🔗 Liên kết kiến thức
 - [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d06-messaging-integration/01-messaging-integration-walkthrough|D06 Messaging & Integration]]

@@ -239,6 +239,16 @@ Mức cơ sở ở trần contract gồm: nền 0.30, `ALL` 0.15, `ANY` 0.325, b
 
 **Đo ở GĐ2**, thay số giả định và giữ nguyên công thức: `docker stats` lúc rỗi 10 phút cho phần nền; chạy riêng từng loại thao tác ở tốc độ cố định 5 phút, lấy (CPU đo được - nền) / số thao tác mỗi giây; rồi chạy hỗn hợp ở hai mức tải với ba trường hợp ES bình thường, B1, ES bị làm chậm.
 
+**Tải thêm của ba bản sao ở PMS Integration (D18-7, thêm 2026-11-30, 📝 ước tính, chưa đo).** `pms_integration` có thêm `provider_replica`, `branch_replica`, `listing_replica`. Event phòng đã nằm trong chi phí ở bảng trên (dòng tạo booking và đổi phòng). Phần thêm là đọc `provider-changed`, `branch-changed` và gửi lại phòng đang chia sẻ. Giả định ở trần contract: 0.05 thay đổi provider hoặc branch mỗi giây (3 mỗi phút), mỗi thay đổi ghi một dòng bản sao rồi gửi lại 20 phòng.
+
+| Mức | Ghi bản sao (ms) | Gửi lại mỗi phòng (ms) | Tải thêm (vCPU) | % của 2 vCPU |
+|---|---|---|---|---|
+| Thấp | 0.5 | 1 | 0.001 | 0.05% |
+| Cơ sở | 1 | 2 | 0.002 | 0.10% |
+| Cao | 3 | 5 | 0.005 | 0.26% |
+
+Trần contract ở mức cơ sở vẫn khoảng 1.00 vCPU (50%), ở mức cao vẫn khoảng 111%; ở demo phần thêm không đáng kể. Không mốc 70% hay 85% nào đổi, nên các bảng ở trên giữ nguyên. Lần đầu group `pp-pms-main` đọc hai topic compact từ đầu là tải một lần, **chưa ước tính**; đo ở GĐ2. Phần này do Tran Dinh Hai thêm, chờ Tran Nhat Minh review.
+
 ## 4. Shard key và định tuyến
 
 ### 4.1. Shard key
@@ -399,6 +409,7 @@ Consumer ghi vào nhiều shard xem §6.2.
 ### 6.3. Dựng lại bản sao đọc (D06, đề xuất PQ-52)
 
 - Năm topic full-state dùng `compact`: `pp.account.provider-changed`, `pp.catalogue.branch-changed`, `pp.catalogue.listing-changed`, `pp.booking.inventory-changed`, `pp.rating.summary-updated`. Snapshot mang phiên bản nguồn, thể hiện xóa/ngừng hiệu lực bằng trạng thái. `pp.booking.status-changed` là sự kiện nghiệp vụ giữ theo thời gian (`delete`).
+- PMS Integration cũng giữ bản sao từ ba topic provider, branch, phòng (D18-7, 2026-11-30, chờ Tran Nhat Minh review). Dựng lại ba bảng này theo cùng cách và chỉ ghi bản sao; việc gửi lại phòng lên Shared PMS đối soát riêng trước khi bật.
 - DB đọc mất nhưng nguồn và log còn lành: dừng group bị ảnh hưởng, dựng projection và kho dẫn xuất trống hoặc chứng minh đủ tập key, phát lại từ đầu đến watermark. Dùng `source_version` theo key và inbox mới cho lần dựng. Chạy ở chế độ chỉ cập nhật projection và dữ liệu dẫn xuất. Đối soát key, số lượng, phiên bản và trạng thái disable trước cắt chuyển.
 - DB nguồn rollback hoặc mất Kafka: dừng ghi/relay trong phạm vi ảnh hưởng, fence writer và routing cũ, đối soát nguồn với hiệu ứng bên ngoài và phần dữ liệu ngoài RPO. Phát snapshot nguồn vào generation mới có định danh ngoài miền backup hoặc cô lập topic/group bằng ACL. Dựng staging, gồm Redis/Elasticsearch nếu phụ thuộc, bắt kịp watermark, kiểm key mồ côi và phiên bản rồi mới cắt chuyển, giữ đường quay lại. Phiên bản Account phải tăng xuyên shard. Lịch sử request/outcome và hiệu ứng Booking/PayPal/CP/PMS cần đối soát riêng. **Phạm vi M2:** khi mất Máy 6 thì không chạy các bước này, vì M2 không có quy trình dựng lại Máy 6 (D15 V11, PQ-63, 2026-11-28); đoạn này còn là mô tả thiết kế theo đề xuất PQ-52.
 
