@@ -21,13 +21,25 @@
 \tofill{API Gateway, Service Discovery with credentials, rate limit, circuit breaker, JWE and Redis revocation, failover (decisions E1--E13).}
 
 \subsection{C4 Component Diagrams}
-% FIG F05: technical-documents/c4/04-component-booking-service.excalidraw.md
-\reportfigure{c4-04-component-booking.png}{\textwidth}{C4 Component diagram -- Booking Service.}{fig:component-booking}
+% FIG F05-0: technical-documents/c4/04-booking-service-view-0-overview.excalidraw.md
+\reportfigure{c4-04-component-booking-view-0.png}{\textwidth}{C4 Component diagram -- Booking Service, overview.}{fig:component-booking}
+% FIG F05-1: technical-documents/c4/04-booking-service-view-1-lifecycle.excalidraw.md
+\reportfigure{c4-04-component-booking-view-1.png}{\textwidth}{C4 Component diagram -- Booking Service, booking lifecycle.}{fig:component-booking-1}
+% FIG F05-2: technical-documents/c4/04-booking-service-view-2-escrow.excalidraw.md
+\reportfigure{c4-04-component-booking-view-2.png}{\textwidth}{C4 Component diagram -- Booking Service, escrow and payment.}{fig:component-booking-2}
+% FIG F05-3: technical-documents/c4/04-booking-service-view-3-sync.excalidraw.md
+\reportfigure{c4-04-component-booking-view-3.png}{\textwidth}{C4 Component diagram -- Booking Service, replica sync and outbox.}{fig:component-booking-3}
 % SRC: D10 01-booking-service-walkthrough
 \noindent\textbf{Explanatory note.} \tofill{Controller $\rightarrow$ Service $\rightarrow$ Domain Model $\leftarrow$ Repository $\rightarrow$ database.}
 
-% FIG F06: technical-documents/c4/05-component-pms-integration-service.excalidraw.md
-\reportfigure{c4-05-component-pms-integration.png}{\textwidth}{C4 Component diagram -- PMS Integration Service.}{fig:component-pms}
+% FIG F06-0: technical-documents/c4/05-pms-integration-view-0-overview.excalidraw.md
+\reportfigure{c4-05-component-pms-integration-view-0.png}{\textwidth}{C4 Component diagram -- PMS Integration Service, overview.}{fig:component-pms}
+% FIG F06-1: technical-documents/c4/05-pms-integration-view-1-plan.excalidraw.md
+\reportfigure{c4-05-component-pms-integration-view-1.png}{\textwidth}{C4 Component diagram -- PMS Integration Service, PMS plan.}{fig:component-pms-1}
+% FIG F06-2: technical-documents/c4/05-pms-integration-view-2-publication.excalidraw.md
+\reportfigure{c4-05-component-pms-integration-view-2.png}{\textwidth}{C4 Component diagram -- PMS Integration Service, room publication.}{fig:component-pms-2}
+% FIG F06-3: technical-documents/c4/05-pms-integration-view-3-relay.excalidraw.md
+\reportfigure{c4-05-component-pms-integration-view-3.png}{\textwidth}{C4 Component diagram -- PMS Integration Service, partner booking relay.}{fig:component-pms-3}
 % SRC: D11 01-pms-integration-walkthrough
 \noindent\textbf{Explanatory note.} \tofill{Controller $\rightarrow$ Service $\rightarrow$ Domain Model $\leftarrow$ Repository $\rightarrow$ database.}
 

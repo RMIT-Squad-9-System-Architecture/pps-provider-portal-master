@@ -26,11 +26,11 @@ created: 2026-11-26
 
 ## 1. Sơ đồ
 
-![[technical-documents/c4/05-component-pms-integration-service.excalidraw]]
+![[technical-documents/c4/05-pms-integration-view-0-overview.excalidraw]]
 
-[[technical-documents/c4/05-component-pms-integration-service.excalidraw|Mở bản Excalidraw chỉnh sửa được]] · [[technical-documents/c4/05-component-pms-integration-service.excalidraw.svg|Mở bản SVG]]
+Hình trên là View 0 (tổng quan). Bốn view ở [[#View chia theo CL-03]] là sơ đồ nộp. Sơ đồ đầy đủ là bản tham chiếu, nằm ở folder planning D11: [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d11-be-component-room-catalogue-pms/05-component-pms-integration-service.excalidraw|Excalidraw]] · [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d11-be-component-room-catalogue-pms/05-component-pms-integration-service.excalidraw.svg|SVG]]. Các đoạn dưới đây tả sơ đồ đầy đủ.
 
-Sơ đồ đọc từ trên xuống theo L1. API Gateway gọi vào Security Filter và Kafka Broker giao message cho bốn listener. Điểm vào gọi Service. Service dùng Domain Model và gọi Repository để ánh xạ Domain Model và đọc ghi `pms_integration`. Khung nét đứt bao ngoài là ranh giới của một instance PMS Integration Service. `Discovery Service x 2` vẽ hai box chồng lệch theo D08 (MI-1 → MI-3).
+Sơ đồ đầy đủ đọc từ trên xuống theo L1. API Gateway gọi vào Security Filter và Kafka Broker giao message cho bốn listener. Điểm vào gọi Service. Service dùng Domain Model và gọi Repository để ánh xạ Domain Model và đọc ghi `pms_integration`. Khung nét đứt bao ngoài là ranh giới của một instance PMS Integration Service. `Discovery Service x 2` vẽ hai box chồng lệch theo D08 (MI-1 → MI-3).
 
 Theo quyết định Q2, ngoài ranh giới chỉ có sáu element mà PMS Integration gọi trực tiếp hoặc gọi vào nó: API Gateway, Discovery Service, Kafka Broker, `pms_integration`, PayPal Sandbox và Shared PMS. Booking và Catalogue chỉ trao đổi với PMS Integration qua Kafka. Các topic `pp.pms.*`, `pp.booking.status-changed`, `pp.catalogue.listing-changed`, `pp.catalogue.branch-changed` và `pp.account.provider-changed` được ghi trong đặc tả quan hệ ở §5 (ARCH-D04), giống D10-4. Mã element ngoài ranh giới giữ đúng mã của D08.
 
@@ -42,7 +42,7 @@ Màu (người dùng chọn 2026-11-30, theo D08 và D10): mọi chữ trong box
 
 ### View chia theo CL-03
 
-Người dùng duyệt bốn view ngày 2026-11-30 ([[assignment-requirements/clarifications/03-2026-11-30-c4-diagram-views|CL-03]]). Sơ đồ đầy đủ ở trên giữ nguyên.
+Người dùng duyệt bốn view ngày 2026-11-30 ([[assignment-requirements/clarifications/03-2026-11-30-c4-diagram-views|CL-03]]). Cùng ngày, người dùng quyết định bốn view là sơ đồ nộp và chuyển sơ đồ đầy đủ khỏi `technical-documents/c4/` sang folder planning D11 làm bản tham chiếu.
 
 | View | Nội dung |
 |---|---|
@@ -53,7 +53,7 @@ Người dùng duyệt bốn view ngày 2026-11-30 ([[assignment-requirements/cl
 
 Quy ước trên view: nhãn mũi tên in đậm, gồm động từ và đối tượng; mũi tên ra ngoài process ghi thêm `[công nghệ]` ở dòng dưới, mũi tên không ghi là lời gọi trong process. Khung đứt là ranh giới container và các layer; box xếp chồng là số instance.
 
-Hai điểm còn lệch: view không có legend, trong khi [[c4-rules/03-excalidraw-c4-drawing#5. Legend và trình bày|C4 Rules §5]] bắt buộc; nhãn mũi tên của view chi tiết hơn nhãn trên sơ đồ đầy đủ (bốn view dùng cùng một bộ nhãn).
+Mỗi view có legend ở góc dưới phải theo [[c4-rules/03-excalidraw-c4-drawing#5. Legend và trình bày|C4 Rules §5]] (thêm 2026-11-30). Còn lệch: nhãn mũi tên của view chi tiết hơn nhãn trên sơ đồ đầy đủ (bốn view dùng cùng một bộ nhãn).
 
 ## 2. Element
 

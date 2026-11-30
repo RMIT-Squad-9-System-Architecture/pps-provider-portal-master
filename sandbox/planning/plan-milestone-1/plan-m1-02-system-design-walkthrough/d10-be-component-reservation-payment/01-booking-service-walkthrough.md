@@ -13,7 +13,7 @@ created: 2026-11-26
 
 **Điều hướng:** ⬆ [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d10-be-component-reservation-payment/00-index|D10 Index]] · ← Prev [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d08-backend-container/01-backend-container-walkthrough|D08 Backend Container]] · Next → [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d11-be-component-room-catalogue-pms/00-index|D11 PMS Integration]]
 
-**Sơ đồ:** [[technical-documents/c4/04-component-booking-service.excalidraw|C4 L3 - Booking Service (Excalidraw)]]
+**Sơ đồ:** [[technical-documents/c4/04-component-booking-service#View chia theo CL-03|Bốn view C4 L3 - Booking Service (sơ đồ nộp)]] · [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d10-be-component-reservation-payment/04-component-booking-service.excalidraw|Sơ đồ đầy đủ (tham chiếu)]]
 
 ## 📑 Mục lục
 
