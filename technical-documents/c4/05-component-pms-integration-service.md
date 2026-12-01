@@ -173,20 +173,22 @@ Cột "Trạng thái" cho biết căn cứ của trách nhiệm: ✅ là đã ch
 | SM-16 | T3b đổi dữ liệu khi đang `PENDING_PUBLISH` | Như T3 | Publication Service | Listing Source Replica, Shared Room Publication, PMS Subscription | Gửi bản mới với `listingVersion` cao hơn; bỏ phản hồi của bản cũ |
 | SM-16 | T4 → `PENDING_WITHDRAW` | Subscription Service (gói hết hạn, không có gói nối tiếp) hoặc Listing Event Listener (archive, bỏ chia sẻ, branch archive, provider khóa hay xóa) | Publication Service | Shared Room Publication | Ghi outbox để gửi `pms.listing.withdraw.request` |
 | SM-16 | T5 PMS xác nhận gỡ → `WITHDRAWN` | Partner Event Listener | Publication Service | Shared Room Publication | |
-| SM-16 | T6 từ chối hoặc hết lần thử → `FAILED` | Partner Event Listener hoặc PMS Scheduler | Publication Service | Shared Room Publication | Job thử lại đưa về `PENDING_*` |
+| SM-16 | T6 từ chối hoặc hết lần thử → `FAILED` | Partner Event Listener hoặc PMS Scheduler | Publication Service | Shared Room Publication | Job thử lại đưa về `PENDING_*`. PMS từ chối publish (PMS-API-10) bằng `INVALID_LISTING` (thiếu field bắt buộc, URL ảnh hoặc logo không phải `https://`, phòng chưa có ảnh) hoặc `SUBSCRIPTION_INACTIVE`; `STALE_LISTING_VERSION` chỉ đến cho bản cũ và bị bỏ (phần 3 PMS contract §6.1, §13) |
 | SM-17 | T1 create hợp lệ → `RECEIVED` | Partner Request Listener | Partner Booking Relay Service | Forwarded Booking, PMS Subscription, Shared Room Publication | Kiểm gói và phòng đã publish; gửi `pp.pms.booking-create.request` |
-| SM-17 | T1b create sai điều kiện → `REJECTED` | Partner Request Listener | Partner Booking Relay Service | Forwarded Booking | Trả lỗi cho PMS ngay |
+| SM-17 | T1b create sai điều kiện → `REJECTED` | Partner Request Listener | Partner Booking Relay Service | Forwarded Booking | Commit dòng `REJECTED` rồi mới trả lỗi cho PMS, kèm `error.details.keyClosed` = `true` (D18-20) |
 | SM-17 | T2 Booking nhận → `FORWARDED` | Booking Reply Listener | Partner Booking Relay Service | Forwarded Booking | Lưu `booking_id`, trả PMS sau commit |
-| SM-17 | T2b Booking từ chối → `REJECTED` | Booking Reply Listener | Partner Booking Relay Service | Forwarded Booking | Trả lỗi nghiệp vụ cho PMS |
+| SM-17 | T2b Booking từ chối → `REJECTED` | Booking Reply Listener | Partner Booking Relay Service | Forwarded Booking | Commit `REJECTED` rồi mới trả lỗi nghiệp vụ cho PMS, kèm `keyClosed` = `true` (D18-20) |
 | SM-17 | T3 lễ tân duyệt → `CONFIRMED` | Booking Reply Listener (`pp.booking.status-changed`) | Partner Booking Relay Service | Forwarded Booking | Event đến trước liên kết thì park (PQ-52); outbox `pms.reservation.outcome` |
 | SM-17 | T4 hủy → `CANCELLED` | Booking Reply Listener | Partner Booking Relay Service | Forwarded Booking | Như T3 |
 | SM-17 | T5 quote | Partner Request Listener, rồi Booking Reply Listener | Partner Booking Relay Service | Shared Room Publication, PMS Subscription | Giữ trạng thái; gửi `pp.pms.quote.request` |
 | SM-17 | T6, T6c cancel từ PMS | Partner Request Listener, rồi Booking Reply Listener | Partner Booking Relay Service | Forwarded Booking | Gửi `pp.pms.booking-cancel.request`; booking đã nhận vẫn hủy được sau khi gói hết hạn (PM11); booking đã hủy thì Booking trả kết quả đã lưu (T6c) |
 | SM-17 | T7 hết thời gian hoặc phản hồi muộn | PMS Scheduler, Booking Reply Listener | Partner Booking Relay Service | Forwarded Booking | Gửi lại cùng khóa; đối soát theo PQ-55 |
 | SM-17 | T6b cancel khi create đang chạy → giữ `RECEIVED` (D18-1) | Partner Request Listener | Partner Booking Relay Service | Forwarded Booking | Trả `BOOKING_IN_PROGRESS`, `retryable` true (D18-1) |
-| SM-17 | T8 cancel khi chưa có dòng, T1c create quá hạn → `CANCELLED` (PQ-55, D18-14) | Partner Request Listener | Partner Booking Relay Service | Forwarded Booking | Ghi khóa đã đóng, trả `BOOKING_NOT_FOUND`; create đến muộn không tạo gì (PQ-55, D18-14). Cancel cho khóa đã đóng hoặc create đã bị từ chối cũng trả `BOOKING_NOT_FOUND` (T8b) |
+| SM-17 | T8 cancel khi chưa có dòng, T1c create quá hạn → `CANCELLED` (PQ-55, D18-14) | Partner Request Listener | Partner Booking Relay Service | Forwarded Booking | Ghi khóa đã đóng, trả `BOOKING_NOT_FOUND` kèm `error.details.keyClosed` = `true` (D18-20); create đến muộn không tạo gì (PQ-55, D18-14). Cancel cho khóa đã đóng hoặc create đã bị từ chối cũng trả `BOOKING_NOT_FOUND` có cờ (T8b). Create gửi lại cho khóa đã có dòng trả kết quả đã lưu, lời từ chối cũng có cờ (T1d) |
 
 Các dòng về gia hạn (job hết hạn gói, domain model PMS Subscription, SM-14 T2, T4, T5, SM-16 T3, T4) sửa ngày 2026-11-30 theo D18-3 (Tran Dinh Hai sửa, chờ Tran Nhat Minh review). Cùng ngày sửa thêm theo D18-7: các dòng SM-16 T1 → T4, T3b, SM-17 T6b, T8, bảng topic §4 và ghi chú bản sao (cùng người sửa, cùng chờ review). Sơ đồ và spec thêm domain model Listing Source Replica, hai mũi tên `publication_source`, `repo_map_source` cùng ngày (D11-10).
+
+Các dòng SM-16 T6, SM-17 T1b, T2b, T8 sửa theo D18-20 và phần 3 PMS contract ([`pms-master` PR #11](https://github.com/RMIT-Squad-9-System-Architecture/pms-master/pull/11), commit `c8b51d9`). Sửa ngày 2026-12-01 (Tran Dinh Hai, chờ Tran Nhat Minh review). Không đổi sơ đồ.
 
 ## 4. Topic, group và thời gian chờ
 
@@ -204,6 +206,8 @@ Bảng này ghi các họ topic tương ứng với các quan hệ qua Kafka. T�
 | `pms.reservation.quote`, `.create`, `.cancel` (`.request` / `.response`) | Request/response | Shared PMS → PMS Integration → Shared PMS | Partner Request Listener nhận; Partner Booking Relay Service trả | `pp-pms-partner-requests` | Phía PMS chờ 3 s mỗi lần, gửi lại một lần sau 1 s, tổng 7 s (PM5) |
 | `pms.reservation.outcome` | Event | PMS Integration → Shared PMS | Outbox Relay | Bên đọc là PMS | - |
 | `pms.rating.snapshot` | Event | Shared PMS → PMS Integration | Partner Event Listener | `pp-pms-partner-events` | - |
+
+**Mã thao tác trong PMS contract.** Phần 3 ([`pms-master` PR #11](https://github.com/RMIT-Squad-9-System-Architecture/pms-master/pull/11), commit `c8b51d9`) đặt mã cho các topic `pms.*` của bảng trên: `pms.listing.publish` là PMS-API-10, `pms.listing.withdraw` PMS-API-11, `pms.reservation.quote` PMS-API-12, `pms.reservation.create` PMS-API-13, `pms.reservation.cancel` PMS-API-14, `pms.reservation.outcome` PMS-API-15, `pms.rating.snapshot` PMS-API-16. Ba cặp `pp.pms.*` là chặng nội bộ của PMS-API-12 → PMS-API-14, không có mã riêng. Sửa ngày 2026-12-01 (Tran Dinh Hai, chờ Tran Nhat Minh review).
 
 Envelope dùng lại envelope của contract, thêm `squadCode`, và giữ nguyên `correlationId` qua hai chặng PMS → PMS Integration → Booking (PM4). Partner Event Listener nghe hai group (`pp-pms-partner-responses`, `pp-pms-partner-events`); đó là hai consumer trong cùng một component vì cả hai đều cập nhật Shared Room Publication hoặc Partner Rating Snapshot.
 
