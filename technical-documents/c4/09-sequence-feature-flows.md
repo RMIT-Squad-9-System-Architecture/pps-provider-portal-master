@@ -180,6 +180,8 @@ Khung `alt` — `trial window passes` (11) · `opened 3 times in 10 min` (12).
 
 Phương án PM4 giữ cùng `correlationId` qua hai chặng và phân biệt chiều, partner và operation khi đối chiếu. D11 xác định `PARTNER_COLLECTED` theo PQ-13/PQ-43. Họ topic `pms.*` còn chờ D18/PQ-42. Cách xử lý kết quả chưa biết theo PQ-55: CP đồng ý 2026-11-28 (K81 → K85), chờ Squad 10; xem walkthrough D14 và D11 §5.
 
+Theo phần 3 PMS contract ([`pms-master` PR #11](https://github.com/RMIT-Squad-9-System-Architecture/pms-master/pull/11), commit `c8b51d9`), bước 1–2 và 11–14 là PMS-API-13. Sơ đồ vẽ nhánh nhận và nhánh hết ngân sách. Khi PP từ chối create (SM-17 T1b, T1c, T2b, hoặc T1d trả lại lời từ chối đã lưu), câu trả lời trên `pms.reservation.create.response` kèm `error.details.keyClosed` = `true` và chỉ gửi sau khi đã commit dòng của khóa (D18-20). Lỗi tạm thời ở bước 13–14 không có cờ; PMS gửi lại cùng khóa. Sửa ngày 2026-12-01 (Tran Dinh Hai, chờ Tran Nhat Minh review).
+
 | Lifeline | Loại và công nghệ | Nguồn tên và ID | Phạm vi trên sơ đồ |
 |---|---|---|---|
 | Shared PMS (`shared_pms`) | External System · Cross-squad partner | [[technical-documents/c4/02-container-provider-portal#3. Đặc tả sơ đồ\|D08 §3]] | Hệ thống ngoài của hai squad. Họ topic `pms.*` do PP đề xuất (PQ-42). |
@@ -216,6 +218,8 @@ Khung `alt` — `reply within budget` (7–12) · `budget spent` (13–14).
 [SVG](09-6-sequence-pms-publish.excalidraw.svg)
 
 Outbox Relay ở đây thuộc PMS Integration (D11). `pms.listing.publish` là tên gốc của cặp topic publish. Topic Kafka request dùng hậu tố `.request` theo [[technical-documents/c4/05-component-pms-integration-service#4. Topic, group và thời gian chờ|đặc tả D11 §4]]. Nhánh thất bại ghi `FAILED` sau khi hết lượt, sau đó PMS Scheduler đưa về trạng thái chờ thích hợp. Ở message 4, `listing_snapshot` được ghép từ ba bản sao provider, branch và phòng của PMS Integration (✅ D18-7, đóng PQ-64). Hai đường nghe provider và branch dùng cùng listener và không vẽ trong luồng này. Sửa ngày 2026-11-30 (Tran Dinh Hai, chờ Tran Nhat Minh review).
+
+Bước 6–9 là PMS-API-10 của phần 3 PMS contract ([`pms-master` PR #11](https://github.com/RMIT-Squad-9-System-Architecture/pms-master/pull/11), commit `c8b51d9`). Nhánh `rejected` ở bước 12 gồm `INVALID_LISTING` (thiếu field bắt buộc, URL ảnh hoặc logo không phải `https://`, hoặc phòng chưa có ảnh) và `SUBSCRIPTION_INACTIVE`, cả hai `retryable` false. PP đã kiểm gói và ảnh (R16) trước khi gửi, nên hai lỗi này là lưới an toàn: SM-16 T6 ghi `FAILED` và cảnh báo, lần thử sau ghép lại snapshot từ ba bản sao với version mới. `STALE_LISTING_VERSION` chỉ đến cho bản cũ và bị bỏ. Sửa ngày 2026-12-01 (Tran Dinh Hai, chờ Tran Nhat Minh review).
 
 | Lifeline | Loại và công nghệ | Nguồn tên và ID | Phạm vi trên sơ đồ |
 |---|---|---|---|
