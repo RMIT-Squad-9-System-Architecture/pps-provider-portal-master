@@ -14,7 +14,7 @@ aliases: [Provider Web App Container Diagram, D09 Frontend Container]
 ## Text Elements
 [Container Diagram] Provider Web App ^e83ebfce
 
-Provider Portal, Team 17. v2, 2026-11-30 (S2-10, aligned with the other diagrams), not yet reviewed; v1 approved (PQ-58).
+Provider Portal, Team 17. v2.1, 2026-12-01 (adds Locale Messages for i18n), not yet reviewed; v1 approved (PQ-58).
 Course convention: each React module group is drawn as a container. All of them run in one browser SPA. ^ee09e339
 
 Provider Portal [Software System] ^d80ceac2
@@ -33,8 +33,9 @@ store and router ^d5374663
 
 Browser Router
 [Container: React Router]
-Maps each URL to a guarded
-page ^0a295c67
+Reads the language from
+the URL; maps each URL to a
+guarded page ^0a295c67
 
 Security
 [Container: React]
@@ -257,6 +258,13 @@ Arrow on the group = every package in it.
 Stacked boxes = number of running instances.
 None here: one SPA, served as static files by one nginx. ^ca14484a
 
+Locale Messages
+[Container:
+TypeScript]
+Labels in en, vi, th ^1a18c0de
+
+Reads labels [import] ^1a18c1ab
+
 %%
 ## Drawing
 ```json
@@ -312,7 +320,7 @@ None here: one SPA, served as static files by one nginx. ^ca14484a
    "type": "text",
    "x": 0,
    "y": 40,
-   "width": 904.0,
+   "width": 850.0,
    "height": 36.8,
    "angle": 0,
    "strokeColor": "#1a1a1a",
@@ -333,9 +341,9 @@ None here: one SPA, served as static files by one nginx. ^ca14484a
    "updated": 1795602261034,
    "link": null,
    "locked": false,
-   "text": "Provider Portal, Team 17. v2, 2026-11-30 (S2-10, aligned with the other diagrams), not yet reviewed; v1 approved (PQ-58).\nCourse convention: each React module group is drawn as a container. All of them run in one browser SPA.",
-   "originalText": "Provider Portal, Team 17. v2, 2026-11-30 (S2-10, aligned with the other diagrams), not yet reviewed; v1 approved (PQ-58).\nCourse convention: each React module group is drawn as a container. All of them run in one browser SPA.",
-   "rawText": "Provider Portal, Team 17. v2, 2026-11-30 (S2-10, aligned with the other diagrams), not yet reviewed; v1 approved (PQ-58).\nCourse convention: each React module group is drawn as a container. All of them run in one browser SPA.",
+   "text": "Provider Portal, Team 17. v2.1, 2026-12-01 (adds Locale Messages for i18n), not yet reviewed; v1 approved (PQ-58).\nCourse convention: each React module group is drawn as a container. All of them run in one browser SPA.",
+   "originalText": "Provider Portal, Team 17. v2.1, 2026-12-01 (adds Locale Messages for i18n), not yet reviewed; v1 approved (PQ-58).\nCourse convention: each React module group is drawn as a container. All of them run in one browser SPA.",
+   "rawText": "Provider Portal, Team 17. v2.1, 2026-12-01 (adds Locale Messages for i18n), not yet reviewed; v1 approved (PQ-58).\nCourse convention: each React module group is drawn as a container. All of them run in one browser SPA.",
    "fontSize": 16,
    "fontFamily": 7,
    "textAlign": "left",
@@ -762,10 +770,10 @@ None here: one SPA, served as static files by one nginx. ^ca14484a
   {
    "id": "0a295c67",
    "type": "text",
-   "x": 39.0,
-   "y": 566.2,
-   "width": 212.0,
-   "height": 73.6,
+   "x": 41.5,
+   "y": 557.0,
+   "width": 207.0,
+   "height": 92.0,
    "angle": 0,
    "strokeColor": "#ffffff",
    "backgroundColor": "transparent",
@@ -787,9 +795,9 @@ None here: one SPA, served as static files by one nginx. ^ca14484a
    "updated": 1795602261034,
    "link": null,
    "locked": false,
-   "text": "Browser Router\n[Container: React Router]\nMaps each URL to a guarded\npage",
-   "originalText": "Browser Router\n[Container: React Router]\nMaps each URL to a guarded\npage",
-   "rawText": "Browser Router\n[Container: React Router]\nMaps each URL to a guarded\npage",
+   "text": "Browser Router\n[Container: React Router]\nReads the language from\nthe URL; maps each URL to a\nguarded page",
+   "originalText": "Browser Router\n[Container: React Router]\nReads the language from\nthe URL; maps each URL to a\nguarded page",
+   "rawText": "Browser Router\n[Container: React Router]\nReads the language from\nthe URL; maps each URL to a\nguarded page",
    "fontSize": 16,
    "fontFamily": 7,
    "textAlign": "center",
@@ -1317,6 +1325,10 @@ None here: one SPA, served as static files by one nginx. ^ca14484a
     {
      "type": "arrow",
      "id": "r_biz_reuse"
+    },
+    {
+     "type": "arrow",
+     "id": "r_biz_locale"
     }
    ],
    "updated": 1795602261034,
@@ -2137,7 +2149,7 @@ None here: one SPA, served as static files by one nginx. ^ca14484a
   {
    "id": "reusable_components",
    "type": "rectangle",
-   "x": 642,
+   "x": 622,
    "y": 864,
    "width": 142,
    "height": 140,
@@ -2183,7 +2195,7 @@ None here: one SPA, served as static files by one nginx. ^ca14484a
   {
    "id": "c91965bf",
    "type": "text",
-   "x": 654.0,
+   "x": 634.0,
    "y": 869.6,
    "width": 118.0,
    "height": 128.8,
@@ -4556,7 +4568,7 @@ None here: one SPA, served as static files by one nginx. ^ca14484a
   {
    "id": "r_biz_reuse",
    "type": "arrow",
-   "x": 713,
+   "x": 693,
    "y": 1044,
    "width": 0,
    "height": 34,
@@ -4597,7 +4609,7 @@ None here: one SPA, served as static files by one nginx. ^ca14484a
     "elementId": "business_components",
     "mode": "orbit",
     "fixedPoint": [
-     0.6023,
+     0.5845,
      0
     ]
    },
@@ -4619,7 +4631,7 @@ None here: one SPA, served as static files by one nginx. ^ca14484a
   {
    "id": "3cb353d6",
    "type": "text",
-   "x": 721,
+   "x": 701,
    "y": 1008.5,
    "width": 128.0,
    "height": 36.8,
@@ -4661,9 +4673,9 @@ None here: one SPA, served as static files by one nginx. ^ca14484a
   {
    "id": "r_reuse_headless",
    "type": "arrow",
-   "x": 636,
+   "x": 616,
    "y": 934,
-   "width": 144,
+   "width": 124,
    "height": 0,
    "angle": 0,
    "strokeColor": "#555555",
@@ -4690,7 +4702,7 @@ None here: one SPA, served as static files by one nginx. ^ca14484a
      0
     ],
     [
-     -144,
+     -124,
      0
     ]
    ],
@@ -4724,7 +4736,7 @@ None here: one SPA, served as static files by one nginx. ^ca14484a
   {
    "id": "ca605590",
    "type": "text",
-   "x": 516.0,
+   "x": 506.0,
    "y": 852,
    "width": 96.0,
    "height": 73.6,
@@ -5679,6 +5691,197 @@ None here: one SPA, served as static files by one nginx. ^ca14484a
    "autoResize": true,
    "hasTextLink": false,
    "index": "b0t",
+   "created": null,
+   "labelPosition": null,
+   "baseFontSize": null
+  },
+  {
+   "id": "locale_messages",
+   "type": "rectangle",
+   "x": 620,
+   "y": 742,
+   "width": 180,
+   "height": 88,
+   "angle": 0,
+   "strokeColor": "#2E6295",
+   "backgroundColor": "#438DD5",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 0,
+   "opacity": 100,
+   "groupIds": [
+    "g-utility-b"
+   ],
+   "frameId": null,
+   "roundness": {
+    "type": 3
+   },
+   "seed": 113702454,
+   "version": 2,
+   "versionNonce": 528890736,
+   "isDeleted": false,
+   "boundElements": [
+    {
+     "type": "arrow",
+     "id": "r_biz_locale"
+    }
+   ],
+   "updated": 1795602261034,
+   "link": null,
+   "locked": false,
+   "customData": {
+    "legacyTextWrap": true
+   },
+   "created": null,
+   "hasTextLink": false
+  },
+  {
+   "id": "1a18c0de",
+   "type": "text",
+   "x": 645.5,
+   "y": 749.2,
+   "width": 129.0,
+   "height": 73.6,
+   "angle": 0,
+   "strokeColor": "#ffffff",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 1,
+   "strokeStyle": "solid",
+   "roughness": 0,
+   "opacity": 100,
+   "groupIds": [
+    "g-utility-b"
+   ],
+   "frameId": null,
+   "roundness": null,
+   "seed": 51778323,
+   "version": 2,
+   "versionNonce": 799110032,
+   "isDeleted": false,
+   "boundElements": null,
+   "updated": 1795602261034,
+   "link": null,
+   "locked": false,
+   "text": "Locale Messages\n[Container:\nTypeScript]\nLabels in en, vi, th",
+   "originalText": "Locale Messages\n[Container:\nTypeScript]\nLabels in en, vi, th",
+   "rawText": "Locale Messages\n[Container:\nTypeScript]\nLabels in en, vi, th",
+   "fontSize": 16,
+   "fontFamily": 7,
+   "textAlign": "center",
+   "verticalAlign": "top",
+   "containerId": null,
+   "lineHeight": 1.15,
+   "autoResize": true,
+   "hasTextLink": false,
+   "created": null,
+   "labelPosition": null,
+   "baseFontSize": null
+  },
+  {
+   "id": "r_biz_locale",
+   "type": "arrow",
+   "x": 847,
+   "y": 1044,
+   "width": 41,
+   "height": 258,
+   "angle": 0,
+   "strokeColor": "#555555",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "solid",
+   "roughness": 0,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": null,
+   "roundness": null,
+   "seed": 119928358,
+   "version": 3,
+   "versionNonce": 2075038096,
+   "isDeleted": false,
+   "boundElements": null,
+   "updated": 1795602261121,
+   "link": null,
+   "locked": false,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     -258
+    ],
+    [
+     -41,
+     -258
+    ]
+   ],
+   "lastCommittedPoint": null,
+   "startArrowhead": null,
+   "endArrowhead": "arrow",
+   "elbowed": false,
+   "startBinding": {
+    "elementId": "business_components",
+    "mode": "orbit",
+    "fixedPoint": [
+     0.5389541088580576,
+     0.5001
+    ]
+   },
+   "endBinding": {
+    "elementId": "locale_messages",
+    "mode": "orbit",
+    "fixedPoint": [
+     0.5769230769230769,
+     0.5001
+    ]
+   },
+   "customData": {
+    "legacyTextWrap": true
+   },
+   "created": null,
+   "hasTextLink": false
+  },
+  {
+   "id": "1a18c1ab",
+   "type": "text",
+   "x": 676.0,
+   "y": 836,
+   "width": 163.0,
+   "height": 18.4,
+   "angle": 0,
+   "strokeColor": "#1a1a1a",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 1,
+   "strokeStyle": "solid",
+   "roughness": 0,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": null,
+   "roundness": null,
+   "seed": 51778323,
+   "version": 2,
+   "versionNonce": 524796816,
+   "isDeleted": false,
+   "boundElements": null,
+   "updated": 1795602261034,
+   "link": null,
+   "locked": false,
+   "text": "Reads labels [import]",
+   "originalText": "Reads labels [import]",
+   "rawText": "Reads labels [import]",
+   "fontSize": 16,
+   "fontFamily": 7,
+   "textAlign": "right",
+   "verticalAlign": "top",
+   "containerId": null,
+   "lineHeight": 1.15,
+   "autoResize": true,
+   "hasTextLink": false,
    "created": null,
    "labelPosition": null,
    "baseFontSize": null

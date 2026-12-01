@@ -477,6 +477,8 @@ D08 v2 và D10 v1 đã qua rà soát cấu trúc note, mục lục, wikilink và
 
 **Sơ đồ v2, 2026-11-30 (Tran Dinh Hai, S2-10).** Sơ đồ D09 là một trang dọc rộng 1200 px, chữ nhỏ nhất 16 px: in rộng 170 mm còn khoảng 6,4 pt (v1 khoảng 1,6 pt); build thử report thật thì hình và caption vừa một trang ở bề rộng hết trang. Khung ghi chú F1 → F10 bỏ khỏi hình (luật ở [[design-rationales/frontend-design-rationales/02-frontend-architecture-rationale|Rationale FE 02]]). Đã đối chiếu tên, loại, công nghệ và kênh với D08, C4 06, C4 07: loại của ba hệ thống ngoài theo D08, Reusable → Headless là `[props]` và có cả hộp thoại, nhãn quan hệ dưới 6 từ. Element và hai đầu mũi tên giữ như v1. **Giữ một hình, không chia view:** [[assignment-requirements/clarifications/03-2026-11-30-c4-diagram-views|CL-03]] cho chia nhưng không bắt buộc, và nhóm đọc CL-03 là muốn chia Container diagram thì hỏi thêm. v2 chưa được team review. Sửa hình thì giữ khổ dọc, cỡ chữ này, và kiểm lại tên, kênh với ba sơ đồ kia.
 
+**Đa ngôn ngữ, 2026-12-01 (Tran Dinh Hai, theo yêu cầu của Luong Chi Bach).** F11: `en`, `vi`, `th`, chỉ ở client; ngôn ngữ ở đầu URL; nhãn trong container **Locale Messages** (sơ đồ v2.1). Backend, contract CP và PMS không đổi. Không có ID requirement nên report ghi là phần mở rộng. Chờ team review. Chi tiết: [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d09-frontend-container/02-i18n-design|D09 i18n]].
+
 **#5c đã xong (2026-11-28):** PQ-58 đã chuyển sang Đã chốt, Rationale FE 02 `approved`, sơ đồ bỏ nhãn "pending team review"; §1, dòng #5, #5c và status-tracking đã cập nhật.
 
 ### 6.9. Dùng D12, D13 cho các việc sau

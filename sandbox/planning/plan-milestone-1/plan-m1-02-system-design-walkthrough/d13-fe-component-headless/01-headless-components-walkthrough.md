@@ -135,6 +135,8 @@ sequenceDiagram
 
 Hai hành động archive dùng chung `useActionButton` và `useConfirm`, nhưng nghĩa khác nhau: archive **quy trình** booking khác archive **phòng**. Headless không biết sự khác nhau đó, đúng ý H4.
 
+**Ngôn ngữ (F11, 2026-12-01):** headless không chứa chữ nào. Nhãn, thông báo và `aria-label` do UI của từng gói dịch bằng `useT` rồi truyền vào qua props, nên đổi ngôn ngữ không đụng tới hook (đúng ý Forum D08: trang tự tùy biến). Chi tiết: [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d09-frontend-container/02-i18n-design|D09 i18n]].
+
 ## 6. Bằng chứng FE-U01, FE-U02
 
 | Yêu cầu | Bằng chứng |
