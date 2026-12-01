@@ -59,6 +59,12 @@ aliases: [C4 Architecture Documents]
 | 09-5 | [[technical-documents/c4/09-5-sequence-pms-create.excalidraw.svg\|S5 SVG]] | Bản xuất của luồng PMS tạo booking |
 | 09-6 | [[technical-documents/c4/09-6-sequence-pms-publish.excalidraw\|S6 Excalidraw]] | Publish phòng lên Shared PMS |
 | 09-6 | [[technical-documents/c4/09-6-sequence-pms-publish.excalidraw.svg\|S6 SVG]] | Bản xuất của luồng publish phòng |
+| 10 | [[technical-documents/c4/10-component-catalogue-service\|C4 L3 - Catalogue Service]] | D20, 2026-12-01: đề xuất làm backend component 2/2 thay D11 (Forum D07); element, quan hệ, spec, 7 mục discussion. Chưa review |
+| 10 | [[technical-documents/c4/10-component-catalogue-service.excalidraw\|10-component-catalogue-service.excalidraw]] ([SVG](10-component-catalogue-service.excalidraw.svg)) | Sơ đồ Excalidraw Catalogue Service |
+| 10-0 | [[technical-documents/c4/10-catalogue-service-view-0-overview.excalidraw\|Catalogue Service view 0]] ([SVG](10-catalogue-service-view-0-overview.excalidraw.svg)) | View theo CL-03: tổng quan (D20, 2026-12-01, chờ duyệt) |
+| 10-1 | [[technical-documents/c4/10-catalogue-service-view-1-places.excalidraw\|Catalogue Service view 1]] ([SVG](10-catalogue-service-view-1-places.excalidraw.svg)) | View theo CL-03: thành phố và chi nhánh (D20, 2026-12-01, chờ duyệt) |
+| 10-2 | [[technical-documents/c4/10-catalogue-service-view-2-rooms.excalidraw\|Catalogue Service view 2]] ([SVG](10-catalogue-service-view-2-rooms.excalidraw.svg)) | View theo CL-03: phòng và giảm giá (D20, 2026-12-01, chờ duyệt) |
+| 10-3 | [[technical-documents/c4/10-catalogue-service-view-3-images.excalidraw\|Catalogue Service view 3]] ([SVG](10-catalogue-service-view-3-images.excalidraw.svg)) | View theo CL-03: ảnh phòng (D20, 2026-12-01, chờ duyệt) |
 
 ## 🔗 Liên kết kiến thức
 - [[knowledge/w1/03-c4-model/00-index|C4 Model Knowledge]]
