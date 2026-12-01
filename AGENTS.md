@@ -440,7 +440,7 @@ D08 v2 và D10 v1 đã qua rà soát cấu trúc note, mục lục, wikilink và
 
 | Design | Đọc | Phải làm |
 |---|---|---|
-| D08 | D07 §2, §12 và Edge Security View | Gateway x 1, `Discovery Service` x 2, mũi tên Gateway → Token Revocation Store **chỉ đọc**; Search, Event không có route REST. ✅ Đã làm ở D08 v2 (2026-11-26) |
+| D08 | D07 §2, §12 và Edge Security View | Gateway x 1, `Discovery Service` x 2, mũi tên Gateway → Token Revocation Store **chỉ đọc**; Event không có route REST; Search có `/search/**` cho provider từ 2026-12-01 (CL-04). ✅ Đã làm ở D08 v2 (2026-11-26) |
 | D09 | D07 §6, SDD §6, §9 | Nơi giữ token, refresh một tab, xử lý từng mã lỗi, CORS |
 | D10, D11 | D07 §4.3, §7.2, §8 | Readiness không gồm DB, timeout SQL 1 s, thao tác ghi lặp lại an toàn |
 | D12, D13 | D07 §8, SDD §9 | `504 OUTCOME_UNKNOWN` thì đọc lại trạng thái, không tự gửi lại |

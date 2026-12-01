@@ -106,6 +106,8 @@ Hai đường tự chuyển ✅ A12. Cùng DB, không có standby ✅ PQ-44. Chi
 
 CL-02 xác nhận công nghệ FTS. Ngưỡng, B1 và cờ vận hành là 📝 PQ-62. Kafka được vẽ ở phase đầu để dành chỗ cho nhánh phục hồi, các lời gọi Search sau đó vẫn dùng đường CP/Kafka. Các cờ theo shard được giải thích ở §8. [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d05-data-storage-strategy/01-data-storage-strategy-walkthrough#7.3. `ANY` bằng Elasticsearch + PostgreSQL|D05 §7.3]] · [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d05-data-storage-strategy/01-data-storage-strategy-walkthrough#7.8. Ngưỡng chuyển ES → B1|D05 §7.8]]
 
+**Provider tìm phòng ([[assignment-requirements/clarifications/04-2026-11-30-room-search-requirement|CL-04]], 2026-12-01).** Cùng luồng S4, chỉ khác điểm vào: Provider Web App → API Gateway (`/search/**`, JWE) → Search, thay cho CP → Kafka; kết quả trả qua REST. ES, B1, breaker và cờ `SLOW`, `STALE` giữ nguyên. Kết quả cho provider có thêm rating tổng; comment tải riêng qua `/ratings/**`. Hình S4 chưa vẽ nhánh này (Tran Dinh Hai ghi 2026-12-01, chờ Tran Nhat Minh review).
+
 ## 5. S5 - Shared PMS tạo booking
 
 [[technical-documents/c4/09-5-sequence-pms-create.excalidraw|Sơ đồ 09-5]]. Partner Request Listener và Booking Reply Listener nối Kafka với Partner Booking Relay Service. Relay lưu tiến độ qua PMS Integration Repository và dùng Booking trên chặng Kafka nội bộ.

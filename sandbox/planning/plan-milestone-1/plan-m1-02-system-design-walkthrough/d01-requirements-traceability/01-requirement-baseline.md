@@ -152,7 +152,7 @@ Cột "Tóm tắt" là tóm tắt ngắn để tra cứu; nội dung đầy đ�
 | ID | Cấp | Tóm tắt | Hiệu lực | Ghi chú thiết kế |
 |---|---|---|---|---|
 | PP-SEARCH-S01 | S | Provider có tên chứa từ khóa (không phân biệt hoa thường) + phòng theo city và loại provider; lọc dịch vụ ≥ 4 giá trị | ✅ | PP là bên search **authoritative** |
-| PP-SEARCH-S02 | S | Trả tóm tắt + chi tiết provider (số lượng, icon, dịch vụ, rating, bình luận, loại phòng); không lộ dữ liệu riêng tư | ✅ | Rating lấy từ CP (snapshot, API contract D3) |
+| PP-SEARCH-S02 | S | Trả tóm tắt + chi tiết provider cho **hai client** ([[assignment-requirements/clarifications/04-2026-11-30-room-search-requirement\|CL-04]]): CP (số lượng, icon, dịch vụ, loại phòng) và Accommodation Provider (thêm rating, bình luận); không lộ dữ liệu riêng tư | ✅ | Rating lấy từ CP (snapshot, API contract D3). Provider tìm qua `/search/**`; bình luận hỏi CP qua Rating khi mở một provider (Tran Dinh Hai sửa 2026-12-01) |
 | PP-SEARCH-S03 | S | Listing phòng trống của một provider: tên, số lượng trống, giá/đêm, ảnh | ✅ | |
 | PP-SEARCH-M01 | M | **FTS đa trường** + bộ lọc theo ngữ nghĩa **OR** | ✅ 🎁 | Ví dụ "Single Bed Free WiFi Homestay"; **bonus** (CL-01). Elasticsearch được phép theo [[assignment-requirements/clarifications/02-2026-11-25-elasticsearch-fts\|CL-02]] |
 | PP-SEARCH-M02 | M | Lazy load provider phù hợp | ✅ | Phân trang keyset (API contract) |

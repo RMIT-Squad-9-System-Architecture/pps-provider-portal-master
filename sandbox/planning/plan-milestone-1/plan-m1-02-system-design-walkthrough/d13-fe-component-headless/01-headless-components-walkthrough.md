@@ -131,6 +131,7 @@ sequenceDiagram
 | Template | `BookingRow`: dòng có huy hiệu | `RoomCard`: thẻ có ảnh |
 | Hành động trên dòng | Xem, archive | Sửa, archive phòng |
 | Làm mới | 15 s | Không |
+| Dùng thêm | - | Kết quả provider tìm phòng (CL-04, 2026-12-01): cùng `useHeadlessTable` và `RoomCard`, thêm rating; không thêm hook |
 | Giống nhau | Phân trang keyset, hủy, chọn dòng, trạng thái rỗng / lỗi, phím, `aria` | |
 
 Hai hành động archive dùng chung `useActionButton` và `useConfirm`, nhưng nghĩa khác nhau: archive **quy trình** booking khác archive **phòng**. Headless không biết sự khác nhau đó, đúng ý H4.

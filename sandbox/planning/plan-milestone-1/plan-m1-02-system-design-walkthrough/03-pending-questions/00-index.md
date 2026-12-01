@@ -8,7 +8,7 @@ aliases: [PLAN-M1-02 Pending Questions, Câu hỏi chờ chốt PLAN-M1-02, Pend
 > [!abstract] Phạm vi
 > Sổ tập trung câu hỏi, việc chờ và quyết định của PLAN-M1-02. Hai câu hỏi thầy có giả định đang dùng. D14 ghi lại quyết định về phạm vi và cách vẽ, đồng thời dẫn về các đề xuất đang chờ team hoặc partner duyệt.
 >
-> Mã `PQ-NN` tăng dần. **Mã kế tiếp PQ-68**, PQ-45 đã bỏ. PQ-63 thuộc D15 (PR #89); câu D11 từng mang mã đó nay là PQ-65 (đóng 2026-11-29 theo D18-2). Khi chốt, chuyển mục sang [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/04-closed-history|Đã chốt]] kèm nguồn và cập nhật tài liệu liên quan cùng đợt (AGENTS §3c.8, §4).
+> Mã `PQ-NN` tăng dần. **Mã kế tiếp PQ-71** (PQ-68, PQ-69 giữ cho D19; PQ-70 là CL-04, 2026-12-01), PQ-45 đã bỏ. PQ-63 thuộc D15 (PR #89); câu D11 từng mang mã đó nay là PQ-65 (đóng 2026-11-29 theo D18-2). Khi chốt, chuyển mục sang [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/04-closed-history|Đã chốt]] kèm nguồn và cập nhật tài liệu liên quan cùng đợt (AGENTS §3c.8, §4).
 
 **Điều hướng:** ⬆ [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/00-index|PLAN-M1-02]] · [[sandbox/status-tracking|Status Tracking]]
 

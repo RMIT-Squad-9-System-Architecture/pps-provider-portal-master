@@ -38,6 +38,19 @@ Bản nháp gửi thầy:
 
 > Dear Dr Dat Trinh, following your answer about splitting diagrams into views: may we apply the same approach to our backend Container diagram (one overview first, then a few views by functional area, with the same names and links)? Or must the container diagram stay as a single picture? Thank you.
 
+### PQ-70 - Provider tìm phòng: rating theo branch hay provider, tìm phòng của ai (CL-04)
+
+| Hạng mục | Nội dung |
+|---|---|
+| Câu hỏi | [[assignment-requirements/clarifications/04-2026-11-30-room-search-requirement\|CL-04]] ghi "ratings of the **Provider Branch**" rồi "rating and comments of the **Provider**". Rating hiển thị theo provider hay theo branch? Provider tìm thấy phòng của **mọi** provider, hay chỉ của mình? |
+| Giả định đang dùng | Rating theo **provider** (như contract với CP và D18-2); provider tìm thấy phòng của mọi provider, chỉ các trường công khai (Tran Dinh Hai 2026-12-01, chờ Luong Chi Bach duyệt) |
+| Ảnh hưởng | Theo branch thì phải đổi ERD Search, Rating và contract với CP. Chỉ phòng của mình thì trang tìm phòng thành bộ lọc trong Property |
+| Gửi thầy | ⚪ Hỏi trong buổi gặp thứ Tư 2026-12-02 |
+
+Bản nháp hỏi thầy:
+
+> In the new PP-SEARCH-S02, should the rating that an Accommodation Provider sees be per provider or per branch? And when a provider searches for rooms, should they see the rooms of all providers (as the CP does) or only their own?
+
 ## 2. Câu hỏi rút gọn (EN)
 
 | Mã | Câu hỏi |

@@ -88,10 +88,11 @@ Sơ đồ Mermaid trên là bản rút gọn để đọc nhanh. Bản đầy đ
 | Multi-instance | ✅ Account, Booking, Search, Discovery vẽ 2 box chồng lệch phải + xuống, nhãn `x 2` (MI-1 → MI-3) |
 | Kết nối | ✅ Script kiểm (v2, 2026-11-30): 15 element thành một khối liền, 24 mũi tên giữ đúng hai đầu như v0.1, 24 nhãn nằm cạnh đúng mũi tên, 0 cắt nhau, 0 cắt qua box, 0 nhãn chồng |
 | Bố cục và v2 (2026-11-30) | Một trang dọc rộng 1200 px, chữ nhỏ nhất 16 px: in rộng 170 mm còn khoảng 6,4 pt (v0.1 khoảng 1,8 pt). Khung luật E1 → E13 bỏ khỏi hình, luật còn đủ ở [[design-rationales/architecture-design-rationales/07-edge-security-resilience-rationale#2. Quyết định và đề xuất\|Rationale 07 §2]]. Loại và kênh theo D08 và D15 V5: Kafka `Kafka KRaft`, Discovery `Eureka`, Customer Portal và Shared PMS là `External System`; Gateway → service và đăng ký Discovery `[HTTPS]` (v0.1 ghi `[REST]`, `[HTTP]`), Redis `[RESP]`, Kafka với CP và PMS `[Kafka, SASL_SSL]`. Quota 5 MiB/s bỏ chữ "proposed" vì CP đã đồng ý (K75, 2026-11-28). Bốn nhãn rút còn dưới 6 từ (`cookie` là refresh cookie trên `/auth`, E2). Mũi tên vào giữa cạnh hộp, cạnh có hai mũi tên thì chia đều; trừ ba thanh dài API Gateway, Discovery, Kafka. Hộp và quan hệ giữ như v0.1. Tran Dinh Hai sửa, chờ review |
+| v2.1 (2026-12-01) | Theo CL-04: thêm mũi tên Gateway → Search "Routes /search [HTTPS]" đi từ mép phải Gateway; Search đổi chỗ với Event Notification để mũi tên vào được cạnh phải của Search; mô tả Search thành "Answers CP and provider search"; legend bỏ "Search ... have no REST route". Theo Forum D07: Shared PMS ghi `[External System: Shared by both squads]` thay cho "Cross-squad partner". **Còn 1 chỗ cắt** giữa mũi tên mới và Booking → Kafka: Tran Dinh Hai chọn cách này và sẽ tự căn chỉnh trong Obsidian. Ảnh cho Phụ lục C làm lại sau khi chỉnh xong. Chờ review |
 | Hình cho report | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d07-edge-security-resilience/02-edge-security-view-for-report.png\|02-edge-security-view-for-report.png]]: bản PNG cho Phụ lục C của report, bỏ tiêu đề và phụ đề (phiên bản, ngày, mã PQ, D07, D08) vì người chấm không biết các mã này; chú thích của hình không có mã nội bộ. Build thử report: hình rộng hết trang, cao 226 mm, vừa một trang cùng caption. Sửa sơ đồ thì xuất lại hình này |
 | SVG | Sinh cùng lúc bằng script để xem trên GitHub; Obsidian tự xuất lại khi mở và lưu file |
 
-Search và Event Notification **không có** route REST nên không nằm sau Gateway.
+Event Notification **không có** route REST nên không nằm sau Gateway. Từ 2026-12-01 Search có thêm route `/search/**` cho provider tìm phòng ([[assignment-requirements/clarifications/04-2026-11-30-room-search-requirement|CL-04]]): kiểm JWE, giới hạn tốc độ theo provider và breaker theo instance như các route khác ([[technical-documents/sdd/01-edge-security-resilience|SDD Edge]]).
 
 ## 3. Đường đi của một request
 
@@ -223,7 +224,7 @@ flowchart LR
         S["JWT ký ES256<br/>sub, role, jti, sid, exp, idp"]
     end
     ACC["Account<br/>giữ khóa ký riêng + khóa mã hóa"] --> J
-    J --> V["Gateway và 5 service có REST<br/>giải mã + kiểm chữ ký bằng khóa công khai"]
+    J --> V["Gateway và 6 service có REST<br/>giải mã + kiểm chữ ký bằng khóa công khai"]
     style J fill:#fdebd0,stroke:#e67e22,color:#1a1a1a
     style S fill:#1F618D,stroke:#154360,color:#ffffff
     style ACC fill:#1E8449,stroke:#145A32,color:#ffffff
@@ -231,7 +232,7 @@ flowchart LR
 
 **Vì sao cần chữ ký:** muốn kiểm token thì mỗi service phải có khóa giải mã. Với khóa đối xứng, ai **giải mã** được thì cũng **tạo** được token. Không có chữ ký, một service bị chiếm sẽ tự phát được token của bất kỳ provider nào. Có chữ ký thì chỉ Account tạo được.
 
-Search và Event Notification không có REST nên không được cấp khóa. Định dạng, claim, xoay khóa: [[technical-documents/sdd/01-edge-security-resilience#5. Access token|SDD §5]].
+Event Notification không có REST nên không được cấp khóa. Search có route `/search/**` từ 2026-12-01 (CL-04) nên được cấp khóa như các service có REST khác. Định dạng, claim, xoay khóa: [[technical-documents/sdd/01-edge-security-resilience#5. Access token|SDD §5]].
 
 ### 6.3. Logout và thu hồi (E1 ✅, E4 📝)
 
@@ -478,7 +479,7 @@ Câu hỏi còn mở: [[sandbox/planning/plan-milestone-1/plan-m1-02-system-desi
 
 | Design | Phải làm |
 |---|---|
-| D08 | Gateway x 1, `Discovery Service` x 2; mũi tên Gateway → Token Revocation Store **chỉ đọc**; Search và Event không có mũi tên từ Gateway; không thêm Redis cho rate limit |
+| D08 | Gateway x 1, `Discovery Service` x 2; mũi tên Gateway → Token Revocation Store **chỉ đọc**; Event không có mũi tên từ Gateway; từ 2026-12-01 có thêm Gateway → Search (CL-04, Tran Nhat Minh sửa D08); không thêm Redis cho rate limit |
 | D09 | Token trong bộ nhớ, refresh bằng cookie, một tab refresh tại một thời điểm, xử lý từng mã lỗi ở SDD §9, CORS |
 | D10 | Duyệt và hủy booking lặp lại an toàn; readiness không gồm DB; timeout SQL 1 s |
 | D11 | Như D10 cho PMS Integration; secret Gateway không áp dụng vì không có API partner |

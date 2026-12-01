@@ -112,7 +112,7 @@ flowchart TB
 | Hạng mục | Nội dung |
 |---|---|
 | Vị trí | shard: vn \| th |
-| Mục đích | Bản sao rating tổng của provider để trả trong kết quả tìm kiếm. PP không tự tính rating; số liệu do CP tính và Rating Service đẩy sang qua `pp.rating.summary-updated`. |
+| Mục đích | Bản sao rating tổng của provider để trả trong kết quả tìm kiếm. PP không tự tính rating; số liệu do CP tính và Rating Service đẩy sang qua `pp.rating.summary-updated`. Từ 2026-12-01 dùng cho cả kết quả provider tìm phòng (CL-04); bình luận **không** lưu ở Search, provider xem qua Rating. Không đổi bảng |
 | Requirement | PP-SEARCH-S02, PP-RATING-S01 |
 | State machine | - |
 
