@@ -45,7 +45,7 @@ created: 2026-11-28
 | D18-17 | `deadlineAt` gửi cho chủ phòng = `sentAt` + 30 s, dung sai lệch giờ 5 s; PMS vẫn chỉ chuyển lần gửi còn trong 10 s. Bản nháp contract, walkthrough §4, §7, Rationale tích hợp 04 đã sửa; SM-17 và D11 chờ owner (§5) | Tran Dinh Hai 2026-11-30 (đồng ý đề xuất của Team 18) |
 | D18-18 | `BOOKING_NOT_FOUND` chỉ là kết quả cuối khi chủ phòng bảo đảm không create nào còn commit được: PP Squad 9 có (D18-14), với PP Squad 10 thì đối soát tiếp | Tran Dinh Hai 2026-11-30 (theo K90 của Team 18) |
 | D18-19 | Gửi lại outcome bằng tay tra theo `squadCode` và `orderId`; không thấy thì báo rõ một trong ba trường hợp, không câu nào làm bên đặt tự hoàn tiền. Bổ sung 2026-12-01: người nhờ phải có trong danh sách của squad (GitHub và Teams); issue chỉ ghi `squadCode`, chi tiết đơn qua chat riêng Teams | Tran Dinh Hai 2026-11-30 (trường hợp thứ ba theo Team 19); bổ sung kiểm quyền 2026-12-01 (Team 19 yêu cầu) |
-| D18-20 | `BOOKING_NOT_FOUND` có `error.details.keyClosed` = `true` là kết quả cuối; PP Squad 9 luôn gửi; phần 3 của PMS contract ở [`pms-master` PR #11](https://github.com/RMIT-Squad-9-System-Architecture/pms-master/pull/11) | Tran Dinh Hai 2026-12-01 |
+| D18-20 | `BOOKING_NOT_FOUND` có `error.details.keyClosed` = `true` là kết quả cuối; PP Squad 9 luôn gửi; phần 3 của PMS contract ở [`pms-master` PR #11](https://github.com/RMIT-Squad-9-System-Architecture/pms-master/pull/11). Cũng áp cho lệnh hủy tới trước create: Booking Relay chỉ báo `CANCELLED` (`bookingId` `null`) khi `BOOKING_NOT_FOUND` có cờ; không cờ, không trả lời hay `BOOKING_IN_PROGRESS` thì lệnh hủy vẫn chờ, đối soát tiếp, không hoàn tiền (Team 19 yêu cầu 2026-12-01). | Tran Dinh Hai 2026-12-01 |
 
 ## 3. Còn chờ
 
