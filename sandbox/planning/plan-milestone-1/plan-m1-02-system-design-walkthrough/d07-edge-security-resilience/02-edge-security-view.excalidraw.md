@@ -236,15 +236,15 @@ Routes /search
 {
  "type": "excalidraw",
  "version": 2,
- "source": "https://github.com/zsviczian/obsidian-excalidraw-plugin",
+ "source": "https://github.com/zsviczian/obsidian-excalidraw-plugin/releases/tag/2.29.4",
  "elements": [
   {
    "id": "aed51be6",
    "type": "text",
    "x": 0,
    "y": 0,
-   "width": 965.0,
-   "height": 32.2,
+   "width": 946.2594604492188,
+   "height": 32.199999999999996,
    "angle": 0,
    "strokeColor": "#1a1a1a",
    "backgroundColor": "transparent",
@@ -257,11 +257,11 @@ Routes /search
    "frameId": null,
    "roundness": null,
    "seed": 1000,
-   "version": 3,
-   "versionNonce": 22845,
+   "version": 4,
+   "versionNonce": 1100200118,
    "isDeleted": false,
    "boundElements": [],
-   "updated": 1795600000000,
+   "updated": 1796099551210,
    "link": null,
    "locked": false,
    "text": "[Edge, Security & Resilience View] Provider Portal backend - D07 working draft",
@@ -273,14 +273,19 @@ Routes /search
    "verticalAlign": "top",
    "containerId": null,
    "lineHeight": 1.15,
-   "autoResize": true
+   "autoResize": true,
+   "hasTextLink": false,
+   "index": "a0",
+   "created": null,
+   "labelPosition": null,
+   "baseFontSize": null
   },
   {
    "id": "1c9e9516",
    "type": "text",
    "x": 0,
    "y": 40,
-   "width": 1058.0,
+   "width": 962.3030395507812,
    "height": 36.8,
    "angle": 0,
    "strokeColor": "#1a1a1a",
@@ -294,11 +299,11 @@ Routes /search
    "frameId": null,
    "roundness": null,
    "seed": 1001,
-   "version": 3,
-   "versionNonce": 22852,
+   "version": 4,
+   "versionNonce": 489280938,
    "isDeleted": false,
    "boundElements": [],
-   "updated": 1795600000000,
+   "updated": 1796099551210,
    "link": null,
    "locked": false,
    "text": "Two doors into the system: REST through the gateway, Kafka through the broker. v2.1, 2026-12-01, not yet reviewed; v0.1 approved (PQ-61).\nWorking view, not a submitted container diagram. Databases, other caches and external systems are in the backend container diagram (D08).",
@@ -310,7 +315,12 @@ Routes /search
    "verticalAlign": "top",
    "containerId": null,
    "lineHeight": 1.15,
-   "autoResize": true
+   "autoResize": true,
+   "hasTextLink": false,
+   "index": "a1",
+   "created": null,
+   "labelPosition": null,
+   "baseFontSize": null
   },
   {
    "id": "pp_boundary",
@@ -333,20 +343,23 @@ Routes /search
     "type": 3
    },
    "seed": 1002,
-   "version": 3,
-   "versionNonce": 22859,
+   "version": 4,
+   "versionNonce": 54997494,
    "isDeleted": false,
    "boundElements": [],
-   "updated": 1795600000000,
+   "updated": 1796099551210,
    "link": null,
-   "locked": false
+   "locked": false,
+   "index": "a2",
+   "created": null,
+   "hasTextLink": false
   },
   {
    "id": "218f4b43",
    "type": "text",
    "x": 14,
    "y": 1360.6,
-   "width": 260.0,
+   "width": 235.72775268554688,
    "height": 18.4,
    "angle": 0,
    "strokeColor": "#1a1a1a",
@@ -360,11 +373,11 @@ Routes /search
    "frameId": null,
    "roundness": null,
    "seed": 1003,
-   "version": 3,
-   "versionNonce": 22866,
+   "version": 4,
+   "versionNonce": 494243946,
    "isDeleted": false,
    "boundElements": [],
-   "updated": 1795600000000,
+   "updated": 1796099551210,
    "link": null,
    "locked": false,
    "text": "Provider Portal [Software System]",
@@ -376,7 +389,12 @@ Routes /search
    "verticalAlign": "top",
    "containerId": null,
    "lineHeight": 1.15,
-   "autoResize": true
+   "autoResize": true,
+   "hasTextLink": false,
+   "index": "a3",
+   "created": null,
+   "labelPosition": null,
+   "baseFontSize": null
   },
   {
    "id": "accommodation_provider-head",
@@ -399,13 +417,16 @@ Routes /search
    "frameId": null,
    "roundness": null,
    "seed": 1004,
-   "version": 3,
-   "versionNonce": 22873,
+   "version": 4,
+   "versionNonce": 1253671734,
    "isDeleted": false,
    "boundElements": [],
-   "updated": 1795600000000,
+   "updated": 1796099551210,
    "link": null,
-   "locked": false
+   "locked": false,
+   "index": "a4",
+   "created": null,
+   "hasTextLink": false
   },
   {
    "id": "accommodation_provider",
@@ -430,8 +451,8 @@ Routes /search
     "type": 3
    },
    "seed": 1005,
-   "version": 3,
-   "versionNonce": 22880,
+   "version": 4,
+   "versionNonce": 2046554922,
    "isDeleted": false,
    "boundElements": [
     {
@@ -439,16 +460,22 @@ Routes /search
      "id": "r_provider_web"
     }
    ],
-   "updated": 1795600000000,
+   "updated": 1796099551210,
    "link": null,
-   "locked": false
+   "locked": false,
+   "customData": {
+    "legacyTextWrap": true
+   },
+   "index": "a5",
+   "created": null,
+   "hasTextLink": false
   },
   {
    "id": "6d4754a2",
    "type": "text",
-   "x": 86.5,
+   "x": 93.6000747680664,
    "y": 120.2,
-   "width": 187.0,
+   "width": 172.7998504638672,
    "height": 73.6,
    "angle": 0,
    "strokeColor": "#ffffff",
@@ -464,11 +491,11 @@ Routes /search
    "frameId": null,
    "roundness": null,
    "seed": 1006,
-   "version": 3,
-   "versionNonce": 22887,
+   "version": 4,
+   "versionNonce": 709864566,
    "isDeleted": false,
    "boundElements": [],
-   "updated": 1795600000000,
+   "updated": 1796099551210,
    "link": null,
    "locked": false,
    "text": "Accommodation Provider\n[Person]\nProvider account, also\nused by the receptionist",
@@ -480,7 +507,12 @@ Routes /search
    "verticalAlign": "top",
    "containerId": null,
    "lineHeight": 1.15,
-   "autoResize": true
+   "autoResize": true,
+   "hasTextLink": false,
+   "index": "a6",
+   "created": null,
+   "labelPosition": null,
+   "baseFontSize": null
   },
   {
    "id": "provider_web_app",
@@ -505,8 +537,8 @@ Routes /search
     "type": 3
    },
    "seed": 1007,
-   "version": 3,
-   "versionNonce": 22894,
+   "version": 4,
+   "versionNonce": 623377898,
    "isDeleted": false,
    "boundElements": [
     {
@@ -518,16 +550,22 @@ Routes /search
      "id": "r_web_gw"
     }
    ],
-   "updated": 1795600000000,
+   "updated": 1796099551210,
    "link": null,
-   "locked": false
+   "locked": false,
+   "customData": {
+    "legacyTextWrap": true
+   },
+   "index": "a7",
+   "created": null,
+   "hasTextLink": false
   },
   {
    "id": "de5ffac1",
    "type": "text",
-   "x": 60.5,
+   "x": 69.66410827636719,
    "y": 281.2,
-   "width": 239.0,
+   "width": 220.67178344726562,
    "height": 73.6,
    "angle": 0,
    "strokeColor": "#ffffff",
@@ -543,11 +581,11 @@ Routes /search
    "frameId": null,
    "roundness": null,
    "seed": 1008,
-   "version": 3,
-   "versionNonce": 22901,
+   "version": 4,
+   "versionNonce": 533638582,
    "isDeleted": false,
    "boundElements": [],
-   "updated": 1795600000000,
+   "updated": 1796099551210,
    "link": null,
    "locked": false,
    "text": "Provider Web App\n[Container: React SPA]\nAccess token in memory, refresh\ntoken in HttpOnly cookie",
@@ -559,7 +597,12 @@ Routes /search
    "verticalAlign": "top",
    "containerId": null,
    "lineHeight": 1.15,
-   "autoResize": true
+   "autoResize": true,
+   "hasTextLink": false,
+   "index": "a8",
+   "created": null,
+   "labelPosition": null,
+   "baseFontSize": null
   },
   {
    "id": "api_gateway",
@@ -584,8 +627,8 @@ Routes /search
     "type": 3
    },
    "seed": 1009,
-   "version": 3,
-   "versionNonce": 22908,
+   "version": 7,
+   "versionNonce": 1678318454,
    "isDeleted": false,
    "boundElements": [
     {
@@ -629,17 +672,23 @@ Routes /search
      "id": "r_gw_sea"
     }
    ],
-   "updated": 1795600000000,
+   "updated": 1796099741221,
    "link": null,
-   "locked": false
+   "locked": false,
+   "customData": {
+    "legacyTextWrap": true
+   },
+   "index": "a9",
+   "created": null,
+   "hasTextLink": false
   },
   {
    "id": "a9203a40",
    "type": "text",
-   "x": 300.0,
+   "x": 324.6082763671875,
    "y": 464.4,
-   "width": 510.0,
-   "height": 55.2,
+   "width": 460.783447265625,
+   "height": 55.199999999999996,
    "angle": 0,
    "strokeColor": "#ffffff",
    "backgroundColor": "transparent",
@@ -654,11 +703,11 @@ Routes /search
    "frameId": null,
    "roundness": null,
    "seed": 1010,
-   "version": 3,
-   "versionNonce": 22915,
+   "version": 4,
+   "versionNonce": 677086966,
    "isDeleted": false,
    "boundElements": [],
-   "updated": 1795600000000,
+   "updated": 1796099551210,
    "link": null,
    "locked": false,
    "text": "API Gateway\n[Container: Spring Cloud Gateway]\nRate limit, token and key check, revocation check, instance breakers",
@@ -670,7 +719,12 @@ Routes /search
    "verticalAlign": "top",
    "containerId": null,
    "lineHeight": 1.15,
-   "autoResize": true
+   "autoResize": true,
+   "hasTextLink": false,
+   "index": "aA",
+   "created": null,
+   "labelPosition": null,
+   "baseFontSize": null
   },
   {
    "id": "pms_integration_service",
@@ -695,8 +749,8 @@ Routes /search
     "type": 3
    },
    "seed": 1011,
-   "version": 3,
-   "versionNonce": 22922,
+   "version": 4,
+   "versionNonce": 1111296874,
    "isDeleted": false,
    "boundElements": [
     {
@@ -712,17 +766,23 @@ Routes /search
      "id": "r_pms_kafka"
     }
    ],
-   "updated": 1795600000000,
+   "updated": 1796099551210,
    "link": null,
-   "locked": false
+   "locked": false,
+   "customData": {
+    "legacyTextWrap": true
+   },
+   "index": "aB",
+   "created": null,
+   "hasTextLink": false
   },
   {
    "id": "6f508c74",
    "type": "text",
-   "x": 42.0,
-   "y": 668.0,
-   "width": 106.0,
-   "height": 184.0,
+   "x": 46.45604705810547,
+   "y": 668,
+   "width": 97.08790588378906,
+   "height": 184,
    "angle": 0,
    "strokeColor": "#ffffff",
    "backgroundColor": "transparent",
@@ -737,11 +797,11 @@ Routes /search
    "frameId": null,
    "roundness": null,
    "seed": 1012,
-   "version": 3,
-   "versionNonce": 22929,
+   "version": 4,
+   "versionNonce": 1417361462,
    "isDeleted": false,
    "boundElements": [],
-   "updated": 1795600000000,
+   "updated": 1796099551210,
    "link": null,
    "locked": false,
    "text": "PMS\nIntegration\nService\n[Container:\nSpring Boot]\nPMS\nsubscription,\nshared rooms,\npartner\nbookings",
@@ -753,7 +813,12 @@ Routes /search
    "verticalAlign": "top",
    "containerId": null,
    "lineHeight": 1.15,
-   "autoResize": true
+   "autoResize": true,
+   "hasTextLink": false,
+   "index": "aC",
+   "created": null,
+   "labelPosition": null,
+   "baseFontSize": null
   },
   {
    "id": "token_revocation_store-bot",
@@ -776,13 +841,16 @@ Routes /search
    "frameId": null,
    "roundness": null,
    "seed": 1013,
-   "version": 3,
-   "versionNonce": 22936,
+   "version": 4,
+   "versionNonce": 773590570,
    "isDeleted": false,
    "boundElements": [],
-   "updated": 1795600000000,
+   "updated": 1796099551210,
    "link": null,
-   "locked": false
+   "locked": false,
+   "index": "aD",
+   "created": null,
+   "hasTextLink": false
   },
   {
    "id": "token_revocation_store",
@@ -805,8 +873,8 @@ Routes /search
    "frameId": null,
    "roundness": null,
    "seed": 1014,
-   "version": 3,
-   "versionNonce": 22943,
+   "version": 4,
+   "versionNonce": 1544733046,
    "isDeleted": false,
    "boundElements": [
     {
@@ -818,9 +886,15 @@ Routes /search
      "id": "r_acc_rev"
     }
    ],
-   "updated": 1795600000000,
+   "updated": 1796099551210,
    "link": null,
-   "locked": false
+   "locked": false,
+   "customData": {
+    "legacyTextWrap": true
+   },
+   "index": "aE",
+   "created": null,
+   "hasTextLink": false
   },
   {
    "id": "token_revocation_store-l",
@@ -843,11 +917,11 @@ Routes /search
    "frameId": null,
    "roundness": null,
    "seed": 1015,
-   "version": 3,
-   "versionNonce": 22950,
+   "version": 4,
+   "versionNonce": 881637610,
    "isDeleted": false,
    "boundElements": [],
-   "updated": 1795600000000,
+   "updated": 1796099551210,
    "link": null,
    "locked": false,
    "points": [
@@ -864,7 +938,11 @@ Routes /search
    "startBinding": null,
    "endBinding": null,
    "startArrowhead": null,
-   "endArrowhead": null
+   "endArrowhead": null,
+   "index": "aF",
+   "created": null,
+   "hasTextLink": false,
+   "polygon": false
   },
   {
    "id": "token_revocation_store-r",
@@ -887,11 +965,11 @@ Routes /search
    "frameId": null,
    "roundness": null,
    "seed": 1016,
-   "version": 3,
-   "versionNonce": 22957,
+   "version": 4,
+   "versionNonce": 845619894,
    "isDeleted": false,
    "boundElements": [],
-   "updated": 1795600000000,
+   "updated": 1796099551210,
    "link": null,
    "locked": false,
    "points": [
@@ -908,7 +986,11 @@ Routes /search
    "startBinding": null,
    "endBinding": null,
    "startArrowhead": null,
-   "endArrowhead": null
+   "endArrowhead": null,
+   "index": "aG",
+   "created": null,
+   "hasTextLink": false,
+   "polygon": false
   },
   {
    "id": "token_revocation_store-top",
@@ -931,21 +1013,24 @@ Routes /search
    "frameId": null,
    "roundness": null,
    "seed": 1017,
-   "version": 3,
-   "versionNonce": 22964,
+   "version": 4,
+   "versionNonce": 1696205738,
    "isDeleted": false,
    "boundElements": [],
-   "updated": 1795600000000,
+   "updated": 1796099551210,
    "link": null,
-   "locked": false
+   "locked": false,
+   "index": "aH",
+   "created": null,
+   "hasTextLink": false
   },
   {
    "id": "f0f2c559",
    "type": "text",
-   "x": 225.0,
-   "y": 668.0,
-   "width": 105.0,
-   "height": 184.0,
+   "x": 228.4440460205078,
+   "y": 668,
+   "width": 98.11190795898438,
+   "height": 184,
    "angle": 0,
    "strokeColor": "#ffffff",
    "backgroundColor": "transparent",
@@ -960,11 +1045,11 @@ Routes /search
    "frameId": null,
    "roundness": null,
    "seed": 1018,
-   "version": 3,
-   "versionNonce": 22971,
+   "version": 4,
+   "versionNonce": 438131702,
    "isDeleted": false,
    "boundElements": [],
-   "updated": 1795600000000,
+   "updated": 1796099551210,
    "link": null,
    "locked": false,
    "text": "Token\nRevocation\nStore\n[Container:\nRedis]\nRevoked\ntokens; no\nanswer means\n503 (fail\nclosed)",
@@ -976,12 +1061,17 @@ Routes /search
    "verticalAlign": "top",
    "containerId": null,
    "lineHeight": 1.15,
-   "autoResize": true
+   "autoResize": true,
+   "hasTextLink": false,
+   "index": "aI",
+   "created": null,
+   "labelPosition": null,
+   "baseFontSize": null
   },
   {
    "id": "account_service-back1",
    "type": "rectangle",
-   "x": 440,
+   "x": 432.03821656050957,
    "y": 670,
    "width": 140,
    "height": 200,
@@ -1001,18 +1091,21 @@ Routes /search
     "type": 3
    },
    "seed": 1019,
-   "version": 3,
-   "versionNonce": 22978,
+   "version": 11,
+   "versionNonce": 943347702,
    "isDeleted": false,
    "boundElements": [],
-   "updated": 1795600000000,
+   "updated": 1796100068414,
    "link": null,
-   "locked": false
+   "locked": false,
+   "index": "aJ",
+   "created": null,
+   "hasTextLink": false
   },
   {
    "id": "account_service",
    "type": "rectangle",
-   "x": 430,
+   "x": 422.03821656050957,
    "y": 660,
    "width": 140,
    "height": 200,
@@ -1032,8 +1125,8 @@ Routes /search
     "type": 3
    },
    "seed": 1020,
-   "version": 3,
-   "versionNonce": 22985,
+   "version": 11,
+   "versionNonce": 39315766,
    "isDeleted": false,
    "boundElements": [
     {
@@ -1049,16 +1142,22 @@ Routes /search
      "id": "r_acc_disc"
     }
    ],
-   "updated": 1795600000000,
+   "updated": 1796100068414,
    "link": null,
-   "locked": false
+   "locked": false,
+   "customData": {
+    "legacyTextWrap": true
+   },
+   "index": "aK",
+   "created": null,
+   "hasTextLink": false
   },
   {
    "id": "976f9c8b",
    "type": "text",
-   "x": 440.5,
+   "x": 437.76626679244316,
    "y": 686.4,
-   "width": 119.0,
+   "width": 108.54389953613281,
    "height": 147.2,
    "angle": 0,
    "strokeColor": "#ffffff",
@@ -1074,11 +1173,11 @@ Routes /search
    "frameId": null,
    "roundness": null,
    "seed": 1021,
-   "version": 3,
-   "versionNonce": 22992,
+   "version": 11,
+   "versionNonce": 246849078,
    "isDeleted": false,
    "boundElements": [],
-   "updated": 1795600000000,
+   "updated": 1796100068414,
    "link": null,
    "locked": false,
    "text": "Account Service\nx 2\n[Container:\nSpring Boot]\nOnly issuer of\nsigned and\nencrypted JWE\ntokens",
@@ -1090,7 +1189,12 @@ Routes /search
    "verticalAlign": "top",
    "containerId": null,
    "lineHeight": 1.15,
-   "autoResize": true
+   "autoResize": true,
+   "hasTextLink": false,
+   "index": "aL",
+   "created": null,
+   "labelPosition": null,
+   "baseFontSize": null
   },
   {
    "id": "catalogue_service",
@@ -1115,8 +1219,8 @@ Routes /search
     "type": 3
    },
    "seed": 1022,
-   "version": 3,
-   "versionNonce": 22999,
+   "version": 4,
+   "versionNonce": 757290614,
    "isDeleted": false,
    "boundElements": [
     {
@@ -1128,16 +1232,22 @@ Routes /search
      "id": "r_cat_disc"
     }
    ],
-   "updated": 1795600000000,
+   "updated": 1796099551210,
    "link": null,
-   "locked": false
+   "locked": false,
+   "customData": {
+    "legacyTextWrap": true
+   },
+   "index": "aM",
+   "created": null,
+   "hasTextLink": false
   },
   {
    "id": "acbfa7b3",
    "type": "text",
-   "x": 615.5,
+   "x": 620.0960540771484,
    "y": 686.4,
-   "width": 113.0,
+   "width": 103.80789184570312,
    "height": 147.2,
    "angle": 0,
    "strokeColor": "#ffffff",
@@ -1153,11 +1263,11 @@ Routes /search
    "frameId": null,
    "roundness": null,
    "seed": 1023,
-   "version": 3,
-   "versionNonce": 23006,
+   "version": 4,
+   "versionNonce": 708572138,
    "isDeleted": false,
    "boundElements": [],
-   "updated": 1795600000000,
+   "updated": 1796099551210,
    "link": null,
    "locked": false,
    "text": "Catalogue\nService\n[Container:\nSpring Boot]\nBranches,\nrooms, images,\ndiscounts,\ncities",
@@ -1169,7 +1279,12 @@ Routes /search
    "verticalAlign": "top",
    "containerId": null,
    "lineHeight": 1.15,
-   "autoResize": true
+   "autoResize": true,
+   "hasTextLink": false,
+   "index": "aN",
+   "created": null,
+   "labelPosition": null,
+   "baseFontSize": null
   },
   {
    "id": "rating_service",
@@ -1194,8 +1309,8 @@ Routes /search
     "type": 3
    },
    "seed": 1024,
-   "version": 3,
-   "versionNonce": 23013,
+   "version": 4,
+   "versionNonce": 513611702,
    "isDeleted": false,
    "boundElements": [
     {
@@ -1207,17 +1322,23 @@ Routes /search
      "id": "r_rat_disc"
     }
    ],
-   "updated": 1795600000000,
+   "updated": 1796099551210,
    "link": null,
-   "locked": false
+   "locked": false,
+   "customData": {
+    "legacyTextWrap": true
+   },
+   "index": "aO",
+   "created": null,
+   "hasTextLink": false
   },
   {
    "id": "d94f236d",
    "type": "text",
-   "x": 774.5,
+   "x": 778.4560394287109,
    "y": 704.8,
-   "width": 119.0,
-   "height": 110.4,
+   "width": 111.08792114257812,
+   "height": 110.39999999999999,
    "angle": 0,
    "strokeColor": "#ffffff",
    "backgroundColor": "transparent",
@@ -1232,11 +1353,11 @@ Routes /search
    "frameId": null,
    "roundness": null,
    "seed": 1025,
-   "version": 3,
-   "versionNonce": 23020,
+   "version": 4,
+   "versionNonce": 1999234730,
    "isDeleted": false,
    "boundElements": [],
-   "updated": 1795600000000,
+   "updated": 1796099551210,
    "link": null,
    "locked": false,
    "text": "Rating Service\n[Container:\nSpring Boot]\nRating\nstatistics and\nreviews from CP",
@@ -1248,7 +1369,12 @@ Routes /search
    "verticalAlign": "top",
    "containerId": null,
    "lineHeight": 1.15,
-   "autoResize": true
+   "autoResize": true,
+   "hasTextLink": false,
+   "index": "aP",
+   "created": null,
+   "labelPosition": null,
+   "baseFontSize": null
   },
   {
    "id": "booking_service-back1",
@@ -1273,13 +1399,21 @@ Routes /search
     "type": 3
    },
    "seed": 1026,
-   "version": 3,
-   "versionNonce": 23027,
+   "version": 5,
+   "versionNonce": 1628804278,
    "isDeleted": false,
-   "boundElements": [],
-   "updated": 1795600000000,
+   "boundElements": [
+    {
+     "id": "r_book_kafka",
+     "type": "arrow"
+    }
+   ],
+   "updated": 1796100040228,
    "link": null,
-   "locked": false
+   "locked": false,
+   "index": "aQ",
+   "created": null,
+   "hasTextLink": false
   },
   {
    "id": "booking_service",
@@ -1304,8 +1438,8 @@ Routes /search
     "type": 3
    },
    "seed": 1027,
-   "version": 3,
-   "versionNonce": 23034,
+   "version": 4,
+   "versionNonce": 1061912938,
    "isDeleted": false,
    "boundElements": [
     {
@@ -1321,17 +1455,23 @@ Routes /search
      "id": "r_book_kafka"
     }
    ],
-   "updated": 1795600000000,
+   "updated": 1796099551210,
    "link": null,
-   "locked": false
+   "locked": false,
+   "customData": {
+    "legacyTextWrap": true
+   },
+   "index": "aR",
+   "created": null,
+   "hasTextLink": false
   },
   {
    "id": "b390f4f9",
    "type": "text",
-   "x": 936.0,
+   "x": 940.6880569458008,
    "y": 695.6,
-   "width": 120.0,
-   "height": 128.8,
+   "width": 110.62388610839844,
+   "height": 128.79999999999998,
    "angle": 0,
    "strokeColor": "#ffffff",
    "backgroundColor": "transparent",
@@ -1346,11 +1486,11 @@ Routes /search
    "frameId": null,
    "roundness": null,
    "seed": 1028,
-   "version": 3,
-   "versionNonce": 23041,
+   "version": 4,
+   "versionNonce": 1312236086,
    "isDeleted": false,
    "boundElements": [],
-   "updated": 1795600000000,
+   "updated": 1796099551210,
    "link": null,
    "locked": false,
    "text": "Booking Service\nx 2\n[Container:\nSpring Boot]\nEither instance\nserves REST and\nKafka requests",
@@ -1362,12 +1502,17 @@ Routes /search
    "verticalAlign": "top",
    "containerId": null,
    "lineHeight": 1.15,
-   "autoResize": true
+   "autoResize": true,
+   "hasTextLink": false,
+   "index": "aS",
+   "created": null,
+   "labelPosition": null,
+   "baseFontSize": null
   },
   {
    "id": "discovery_service-back1",
    "type": "rectangle",
-   "x": 240,
+   "x": 221.80163785259322,
    "y": 974,
    "width": 760,
    "height": 80,
@@ -1387,18 +1532,26 @@ Routes /search
     "type": 3
    },
    "seed": 1029,
-   "version": 3,
-   "versionNonce": 23048,
+   "version": 18,
+   "versionNonce": 1623401002,
    "isDeleted": false,
-   "boundElements": [],
-   "updated": 1795600000000,
+   "boundElements": [
+    {
+     "id": "r_sea_disc",
+     "type": "arrow"
+    }
+   ],
+   "updated": 1796099970060,
    "link": null,
-   "locked": false
+   "locked": false,
+   "index": "aT",
+   "created": null,
+   "hasTextLink": false
   },
   {
    "id": "discovery_service",
    "type": "rectangle",
-   "x": 230,
+   "x": 211.80163785259322,
    "y": 964,
    "width": 760,
    "height": 80,
@@ -1418,8 +1571,8 @@ Routes /search
     "type": 3
    },
    "seed": 1030,
-   "version": 3,
-   "versionNonce": 23055,
+   "version": 17,
+   "versionNonce": 794538,
    "isDeleted": false,
    "boundElements": [
     {
@@ -1455,17 +1608,23 @@ Routes /search
      "id": "r_evt_disc"
     }
    ],
-   "updated": 1795600000000,
+   "updated": 1796099970061,
    "link": null,
-   "locked": false
+   "locked": false,
+   "customData": {
+    "legacyTextWrap": true
+   },
+   "index": "aU",
+   "created": null,
+   "hasTextLink": false
   },
   {
    "id": "d989b1be",
    "type": "text",
-   "x": 429.5,
+   "x": 429.0818044785698,
    "y": 976.4,
-   "width": 361.0,
-   "height": 55.2,
+   "width": 325.4396667480469,
+   "height": 55.199999999999996,
    "angle": 0,
    "strokeColor": "#ffffff",
    "backgroundColor": "transparent",
@@ -1480,11 +1639,11 @@ Routes /search
    "frameId": null,
    "roundness": null,
    "seed": 1031,
-   "version": 3,
-   "versionNonce": 23062,
+   "version": 17,
+   "versionNonce": 1771197866,
    "isDeleted": false,
    "boundElements": [],
-   "updated": 1795600000000,
+   "updated": 1796099970062,
    "link": null,
    "locked": false,
    "text": "Discovery Service x 2\n[Container: Eureka]\nRegistry of instances; one credential per service",
@@ -1496,12 +1655,17 @@ Routes /search
    "verticalAlign": "top",
    "containerId": null,
    "lineHeight": 1.15,
-   "autoResize": true
+   "autoResize": true,
+   "hasTextLink": false,
+   "index": "aV",
+   "created": null,
+   "labelPosition": null,
+   "baseFontSize": null
   },
   {
    "id": "search_service-back1",
    "type": "rectangle",
-   "x": 650,
+   "x": 607.916287534122,
    "y": 1124,
    "width": 200,
    "height": 86,
@@ -1521,18 +1685,26 @@ Routes /search
     "type": 3
    },
    "seed": 1032,
-   "version": 3,
-   "versionNonce": 23069,
+   "version": 53,
+   "versionNonce": 401953514,
    "isDeleted": false,
-   "boundElements": [],
-   "updated": 1795600000000,
+   "boundElements": [
+    {
+     "id": "r_gw_sea",
+     "type": "arrow"
+    }
+   ],
+   "updated": 1796099980924,
    "link": null,
-   "locked": false
+   "locked": false,
+   "index": "aW",
+   "created": null,
+   "hasTextLink": false
   },
   {
    "id": "search_service",
    "type": "rectangle",
-   "x": 640,
+   "x": 597.916287534122,
    "y": 1114,
    "width": 200,
    "height": 86,
@@ -1552,8 +1724,8 @@ Routes /search
     "type": 3
    },
    "seed": 1033,
-   "version": 3,
-   "versionNonce": 23076,
+   "version": 52,
+   "versionNonce": 1147102634,
    "isDeleted": false,
    "boundElements": [
     {
@@ -1569,16 +1741,22 @@ Routes /search
      "id": "r_gw_sea"
     }
    ],
-   "updated": 1795600000000,
+   "updated": 1796099980924,
    "link": null,
-   "locked": false
+   "locked": false,
+   "customData": {
+    "legacyTextWrap": true
+   },
+   "index": "aX",
+   "created": null,
+   "hasTextLink": false
   },
   {
    "id": "693c8eee",
    "type": "text",
-   "x": 648.5,
+   "x": 611.7323504613681,
    "y": 1120.2,
-   "width": 183.0,
+   "width": 172.3678741455078,
    "height": 73.6,
    "angle": 0,
    "strokeColor": "#ffffff",
@@ -1594,11 +1772,11 @@ Routes /search
    "frameId": null,
    "roundness": null,
    "seed": 1034,
-   "version": 3,
-   "versionNonce": 23083,
+   "version": 52,
+   "versionNonce": 1334283754,
    "isDeleted": false,
    "boundElements": [],
-   "updated": 1795600000000,
+   "updated": 1796099980925,
    "link": null,
    "locked": false,
    "text": "Search Service x 2\n[Container: Spring Boot]\nAnswers CP and provider\nsearch",
@@ -1610,13 +1788,18 @@ Routes /search
    "verticalAlign": "top",
    "containerId": null,
    "lineHeight": 1.15,
-   "autoResize": true
+   "autoResize": true,
+   "hasTextLink": false,
+   "index": "aY",
+   "created": null,
+   "labelPosition": null,
+   "baseFontSize": null
   },
   {
    "id": "event_notification_service",
    "type": "rectangle",
-   "x": 330,
-   "y": 1114,
+   "x": 312.9390354868061,
+   "y": 1112.862602365787,
    "width": 220,
    "height": 86,
    "angle": 0,
@@ -1635,8 +1818,8 @@ Routes /search
     "type": 3
    },
    "seed": 1035,
-   "version": 3,
-   "versionNonce": 23090,
+   "version": 16,
+   "versionNonce": 383196202,
    "isDeleted": false,
    "boundElements": [
     {
@@ -1648,17 +1831,23 @@ Routes /search
      "id": "r_evt_kafka"
     }
    ],
-   "updated": 1795600000000,
+   "updated": 1796099974821,
    "link": null,
-   "locked": false
+   "locked": false,
+   "customData": {
+    "legacyTextWrap": true
+   },
+   "index": "aZ",
+   "created": null,
+   "hasTextLink": false
   },
   {
    "id": "2116c552",
    "type": "text",
-   "x": 338.0,
-   "y": 1129.4,
-   "width": 204.0,
-   "height": 55.2,
+   "x": 329.95513350926706,
+   "y": 1128.2626023657872,
+   "width": 185.96780395507812,
+   "height": 55.199999999999996,
    "angle": 0,
    "strokeColor": "#ffffff",
    "backgroundColor": "transparent",
@@ -1673,11 +1862,11 @@ Routes /search
    "frameId": null,
    "roundness": null,
    "seed": 1036,
-   "version": 3,
-   "versionNonce": 23097,
+   "version": 16,
+   "versionNonce": 614257770,
    "isDeleted": false,
    "boundElements": [],
-   "updated": 1795600000000,
+   "updated": 1796099974822,
    "link": null,
    "locked": false,
    "text": "Event Notification Service\n[Container: Spring Boot]\nRegional event suggestions",
@@ -1689,7 +1878,12 @@ Routes /search
    "verticalAlign": "top",
    "containerId": null,
    "lineHeight": 1.15,
-   "autoResize": true
+   "autoResize": true,
+   "hasTextLink": false,
+   "index": "aa",
+   "created": null,
+   "labelPosition": null,
+   "baseFontSize": null
   },
   {
    "id": "kafka_broker",
@@ -1714,8 +1908,8 @@ Routes /search
     "type": 2
    },
    "seed": 1037,
-   "version": 3,
-   "versionNonce": 23104,
+   "version": 4,
+   "versionNonce": 1461411626,
    "isDeleted": false,
    "boundElements": [
     {
@@ -1743,17 +1937,23 @@ Routes /search
      "id": "r_spms_kafka"
     }
    ],
-   "updated": 1795600000000,
+   "updated": 1796099551210,
    "link": null,
-   "locked": false
+   "locked": false,
+   "customData": {
+    "legacyTextWrap": true
+   },
+   "index": "ab",
+   "created": null,
+   "hasTextLink": false
   },
   {
    "id": "04d82cf5",
    "type": "text",
-   "x": 389.0,
+   "x": 401.18414306640625,
    "y": 1277.4,
-   "width": 332.0,
-   "height": 55.2,
+   "width": 307.6317138671875,
+   "height": 55.199999999999996,
    "angle": 0,
    "strokeColor": "#ffffff",
    "backgroundColor": "transparent",
@@ -1768,11 +1968,11 @@ Routes /search
    "frameId": null,
    "roundness": null,
    "seed": 1038,
-   "version": 3,
-   "versionNonce": 23111,
+   "version": 4,
+   "versionNonce": 1110245494,
    "isDeleted": false,
    "boundElements": [],
-   "updated": 1795600000000,
+   "updated": 1796099551210,
    "link": null,
    "locked": false,
    "text": "Kafka Broker\n[Container: Kafka KRaft]\nShared with CP; topic ACLs; PP quota 5 MiB/s",
@@ -1784,7 +1984,12 @@ Routes /search
    "verticalAlign": "top",
    "containerId": null,
    "lineHeight": 1.15,
-   "autoResize": true
+   "autoResize": true,
+   "hasTextLink": false,
+   "index": "ac",
+   "created": null,
+   "labelPosition": null,
+   "baseFontSize": null
   },
   {
    "id": "customer_portal",
@@ -1809,8 +2014,8 @@ Routes /search
     "type": 3
    },
    "seed": 1039,
-   "version": 3,
-   "versionNonce": 23118,
+   "version": 5,
+   "versionNonce": 1602752938,
    "isDeleted": false,
    "boundElements": [
     {
@@ -1822,17 +2027,23 @@ Routes /search
      "id": "r_cp_kafka"
     }
    ],
-   "updated": 1795600000000,
+   "updated": 1796099653310,
    "link": null,
-   "locked": false
+   "locked": false,
+   "customData": {
+    "legacyTextWrap": true
+   },
+   "index": "ad",
+   "created": null,
+   "hasTextLink": false
   },
   {
    "id": "feaefbe7",
    "type": "text",
-   "x": 917.0,
-   "y": 110.0,
-   "width": 236.0,
-   "height": 92.0,
+   "x": 925.4161376953125,
+   "y": 110,
+   "width": 219.167724609375,
+   "height": 92,
    "angle": 0,
    "strokeColor": "#ffffff",
    "backgroundColor": "transparent",
@@ -1847,11 +2058,11 @@ Routes /search
    "frameId": null,
    "roundness": null,
    "seed": 1040,
-   "version": 3,
-   "versionNonce": 23125,
+   "version": 4,
+   "versionNonce": 2028044726,
    "isDeleted": false,
    "boundElements": [],
-   "updated": 1795600000000,
+   "updated": 1796099551210,
    "link": null,
    "locked": false,
    "text": "Customer Portal\n[External System: RoomScanner\npartner]\nBooks rooms, searches, reads\nbooking status",
@@ -1863,7 +2074,12 @@ Routes /search
    "verticalAlign": "top",
    "containerId": null,
    "lineHeight": 1.15,
-   "autoResize": true
+   "autoResize": true,
+   "hasTextLink": false,
+   "index": "ae",
+   "created": null,
+   "labelPosition": null,
+   "baseFontSize": null
   },
   {
    "id": "shared_pms",
@@ -1888,8 +2104,8 @@ Routes /search
     "type": 3
    },
    "seed": 1041,
-   "version": 3,
-   "versionNonce": 23132,
+   "version": 4,
+   "versionNonce": 557391018,
    "isDeleted": false,
    "boundElements": [
     {
@@ -1897,16 +2113,22 @@ Routes /search
      "id": "r_spms_kafka"
     }
    ],
-   "updated": 1795600000000,
+   "updated": 1796099551210,
    "link": null,
-   "locked": false
+   "locked": false,
+   "customData": {
+    "legacyTextWrap": true
+   },
+   "index": "af",
+   "created": null,
+   "hasTextLink": false
   },
   {
    "id": "70f87ac1",
    "type": "text",
-   "x": 176.5,
+   "x": 186.6481475830078,
    "y": 1456.2,
-   "width": 247.0,
+   "width": 226.70370483398438,
    "height": 73.6,
    "angle": 0,
    "strokeColor": "#ffffff",
@@ -1922,11 +2144,11 @@ Routes /search
    "frameId": null,
    "roundness": null,
    "seed": 1042,
-   "version": 3,
-   "versionNonce": 23139,
+   "version": 4,
+   "versionNonce": 2146687734,
    "isDeleted": false,
    "boundElements": [],
-   "updated": 1795600000000,
+   "updated": 1796099551210,
    "link": null,
    "locked": false,
    "text": "Shared PMS\n[External System: Shared by both\nsquads]\nForwards partner bookings",
@@ -1938,7 +2160,12 @@ Routes /search
    "verticalAlign": "top",
    "containerId": null,
    "lineHeight": 1.15,
-   "autoResize": true
+   "autoResize": true,
+   "hasTextLink": false,
+   "index": "ag",
+   "created": null,
+   "labelPosition": null,
+   "baseFontSize": null
   },
   {
    "id": "r_provider_web",
@@ -1959,11 +2186,11 @@ Routes /search
    "frameId": null,
    "roundness": null,
    "seed": 1043,
-   "version": 3,
-   "versionNonce": 23146,
+   "version": 4,
+   "versionNonce": 235140970,
    "isDeleted": false,
-   "boundElements": null,
-   "updated": 1795600000000,
+   "boundElements": [],
+   "updated": 1796099551210,
    "link": null,
    "locked": false,
    "points": [
@@ -1995,14 +2222,17 @@ Routes /search
      0.5001,
      0
     ]
-   }
+   },
+   "index": "ah",
+   "created": null,
+   "hasTextLink": false
   },
   {
    "id": "065e1463",
    "type": "text",
    "x": 188,
    "y": 212,
-   "width": 100.0,
+   "width": 91.53590393066406,
    "height": 18.4,
    "angle": 0,
    "strokeColor": "#1a1a1a",
@@ -2016,11 +2246,11 @@ Routes /search
    "frameId": null,
    "roundness": null,
    "seed": 1044,
-   "version": 3,
-   "versionNonce": 23153,
+   "version": 4,
+   "versionNonce": 1038683190,
    "isDeleted": false,
    "boundElements": [],
-   "updated": 1795600000000,
+   "updated": 1796099551210,
    "link": null,
    "locked": false,
    "text": "Uses [HTTPS]",
@@ -2032,7 +2262,12 @@ Routes /search
    "verticalAlign": "top",
    "containerId": null,
    "lineHeight": 1.15,
-   "autoResize": true
+   "autoResize": true,
+   "hasTextLink": false,
+   "index": "ai",
+   "created": null,
+   "labelPosition": null,
+   "baseFontSize": null
   },
   {
    "id": "r_web_gw",
@@ -2053,11 +2288,11 @@ Routes /search
    "frameId": null,
    "roundness": null,
    "seed": 1045,
-   "version": 3,
-   "versionNonce": 23160,
+   "version": 4,
+   "versionNonce": 975534634,
    "isDeleted": false,
-   "boundElements": null,
-   "updated": 1795600000000,
+   "boundElements": [],
+   "updated": 1796099551210,
    "link": null,
    "locked": false,
    "points": [
@@ -2089,14 +2324,17 @@ Routes /search
      0.1429,
      0
     ]
-   }
+   },
+   "index": "aj",
+   "created": null,
+   "hasTextLink": false
   },
   {
    "id": "dcc67656",
    "type": "text",
    "x": 188,
    "y": 383,
-   "width": 150.0,
+   "width": 141.55186462402344,
    "height": 36.8,
    "angle": 0,
    "strokeColor": "#1a1a1a",
@@ -2110,11 +2348,11 @@ Routes /search
    "frameId": null,
    "roundness": null,
    "seed": 1046,
-   "version": 3,
-   "versionNonce": 23167,
+   "version": 4,
+   "versionNonce": 10884470,
    "isDeleted": false,
    "boundElements": [],
-   "updated": 1795600000000,
+   "updated": 1796099551210,
    "link": null,
    "locked": false,
    "text": "Calls APIs with JWE,\ncookie [HTTPS]",
@@ -2126,7 +2364,12 @@ Routes /search
    "verticalAlign": "top",
    "containerId": null,
    "lineHeight": 1.15,
-   "autoResize": true
+   "autoResize": true,
+   "hasTextLink": false,
+   "index": "ak",
+   "created": null,
+   "labelPosition": null,
+   "baseFontSize": null
   },
   {
    "id": "r_cp_gw",
@@ -2147,11 +2390,11 @@ Routes /search
    "frameId": null,
    "roundness": null,
    "seed": 1047,
-   "version": 3,
-   "versionNonce": 23174,
+   "version": 4,
+   "versionNonce": 1418241258,
    "isDeleted": false,
-   "boundElements": null,
-   "updated": 1795600000000,
+   "boundElements": [],
+   "updated": 1796099551210,
    "link": null,
    "locked": false,
    "points": [
@@ -2183,14 +2426,17 @@ Routes /search
      0.8667,
      0
     ]
-   }
+   },
+   "index": "al",
+   "created": null,
+   "hasTextLink": false
   },
   {
    "id": "e91a4ada",
    "type": "text",
-   "x": 790.0,
+   "x": 810.7681579589844,
    "y": 300,
-   "width": 142.0,
+   "width": 121.23184204101562,
    "height": 36.8,
    "angle": 0,
    "strokeColor": "#1a1a1a",
@@ -2204,11 +2450,11 @@ Routes /search
    "frameId": null,
    "roundness": null,
    "seed": 1048,
-   "version": 3,
-   "versionNonce": 23181,
+   "version": 4,
+   "versionNonce": 292550326,
    "isDeleted": false,
    "boundElements": [],
-   "updated": 1795600000000,
+   "updated": 1796099551210,
    "link": null,
    "locked": false,
    "text": "Gets cities, status\nwith key [HTTPS]",
@@ -2220,7 +2466,12 @@ Routes /search
    "verticalAlign": "top",
    "containerId": null,
    "lineHeight": 1.15,
-   "autoResize": true
+   "autoResize": true,
+   "hasTextLink": false,
+   "index": "am",
+   "created": null,
+   "labelPosition": null,
+   "baseFontSize": null
   },
   {
    "id": "r_gw_pms",
@@ -2241,11 +2492,11 @@ Routes /search
    "frameId": null,
    "roundness": null,
    "seed": 1049,
-   "version": 3,
-   "versionNonce": 23188,
+   "version": 4,
+   "versionNonce": 1991800746,
    "isDeleted": false,
-   "boundElements": null,
-   "updated": 1795600000000,
+   "boundElements": [],
+   "updated": 1796099551210,
    "link": null,
    "locked": false,
    "points": [
@@ -2277,15 +2528,18 @@ Routes /search
      0.5001,
      0
     ]
-   }
+   },
+   "index": "an",
+   "created": null,
+   "hasTextLink": false
   },
   {
    "id": "fd2d03a2",
    "type": "text",
-   "x": 26.0,
+   "x": 30.696060180664062,
    "y": 556,
-   "width": 61.0,
-   "height": 55.2,
+   "width": 56.30393981933594,
+   "height": 55.199999999999996,
    "angle": 0,
    "strokeColor": "#1a1a1a",
    "backgroundColor": "transparent",
@@ -2298,11 +2552,11 @@ Routes /search
    "frameId": null,
    "roundness": null,
    "seed": 1050,
-   "version": 3,
-   "versionNonce": 23195,
+   "version": 4,
+   "versionNonce": 1223405558,
    "isDeleted": false,
    "boundElements": [],
-   "updated": 1795600000000,
+   "updated": 1796099551210,
    "link": null,
    "locked": false,
    "text": "Routes\n/pms\n[HTTPS]",
@@ -2314,14 +2568,19 @@ Routes /search
    "verticalAlign": "top",
    "containerId": null,
    "lineHeight": 1.15,
-   "autoResize": true
+   "autoResize": true,
+   "hasTextLink": false,
+   "index": "ao",
+   "created": null,
+   "labelPosition": null,
+   "baseFontSize": null
   },
   {
    "id": "r_gw_rev",
    "type": "arrow",
    "x": 277.5,
    "y": 540,
-   "width": 0.0,
+   "width": 0,
    "height": 106,
    "angle": 0,
    "strokeColor": "#555555",
@@ -2335,20 +2594,20 @@ Routes /search
    "frameId": null,
    "roundness": null,
    "seed": 1051,
-   "version": 3,
-   "versionNonce": 23202,
+   "version": 4,
+   "versionNonce": 1356853866,
    "isDeleted": false,
-   "boundElements": null,
-   "updated": 1795600000000,
+   "boundElements": [],
+   "updated": 1796099551210,
    "link": null,
    "locked": false,
    "points": [
     [
-     0.0,
+     0,
      0
     ],
     [
-     0.0,
+     0,
      106
     ]
    ],
@@ -2371,15 +2630,18 @@ Routes /search
      0.5001,
      0
     ]
-   }
+   },
+   "index": "ap",
+   "created": null,
+   "hasTextLink": false
   },
   {
    "id": "41b32ef2",
    "type": "text",
    "x": 285.5,
    "y": 548,
-   "width": 175.0,
-   "height": 36.8,
+   "width": 85.44497775076957,
+   "height": 92,
    "angle": 0,
    "strokeColor": "#1a1a1a",
    "backgroundColor": "transparent",
@@ -2392,14 +2654,14 @@ Routes /search
    "frameId": null,
    "roundness": null,
    "seed": 1052,
-   "version": 3,
-   "versionNonce": 23209,
+   "version": 24,
+   "versionNonce": 1429501110,
    "isDeleted": false,
    "boundElements": [],
-   "updated": 1795600000000,
+   "updated": 1796099895804,
    "link": null,
    "locked": false,
-   "text": "Checks revoked tokens,\nread only [RESP]",
+   "text": "Checks\nrevoked\ntokens,\nread only\n[RESP]",
    "originalText": "Checks revoked tokens,\nread only [RESP]",
    "rawText": "Checks revoked tokens,\nread only [RESP]",
    "fontSize": 16,
@@ -2408,14 +2670,19 @@ Routes /search
    "verticalAlign": "top",
    "containerId": null,
    "lineHeight": 1.15,
-   "autoResize": true
+   "autoResize": false,
+   "hasTextLink": false,
+   "index": "aq",
+   "created": null,
+   "labelPosition": null,
+   "baseFontSize": null
   },
   {
    "id": "r_gw_acc",
    "type": "arrow",
-   "x": 500,
+   "x": 492.03821656050957,
    "y": 540,
-   "width": 0,
+   "width": 0.0,
    "height": 114,
    "angle": 0,
    "strokeColor": "#555555",
@@ -2429,20 +2696,20 @@ Routes /search
    "frameId": null,
    "roundness": null,
    "seed": 1053,
-   "version": 3,
-   "versionNonce": 23216,
+   "version": 11,
+   "versionNonce": 1831948918,
    "isDeleted": false,
-   "boundElements": null,
-   "updated": 1795600000000,
+   "boundElements": [],
+   "updated": 1796100068414,
    "link": null,
    "locked": false,
    "points": [
     [
-     0,
+     0.0,
      0
     ],
     [
-     0,
+     0.0,
      114
     ]
    ],
@@ -2465,15 +2732,18 @@ Routes /search
      0.5001,
      0
     ]
-   }
+   },
+   "index": "ar",
+   "created": null,
+   "hasTextLink": false
   },
   {
    "id": "e2182ac4",
    "type": "text",
-   "x": 385.0,
-   "y": 592,
-   "width": 107.0,
-   "height": 55.2,
+   "x": 388.88633057418144,
+   "y": 557.8780709736125,
+   "width": 95.15188598632812,
+   "height": 55.199999999999996,
    "angle": 0,
    "strokeColor": "#1a1a1a",
    "backgroundColor": "transparent",
@@ -2486,11 +2756,11 @@ Routes /search
    "frameId": null,
    "roundness": null,
    "seed": 1054,
-   "version": 3,
-   "versionNonce": 23223,
+   "version": 24,
+   "versionNonce": 1395817322,
    "isDeleted": false,
    "boundElements": [],
-   "updated": 1795600000000,
+   "updated": 1796099922157,
    "link": null,
    "locked": false,
    "text": "Routes /auth,\n/providers\n[HTTPS]",
@@ -2502,7 +2772,12 @@ Routes /search
    "verticalAlign": "top",
    "containerId": null,
    "lineHeight": 1.15,
-   "autoResize": true
+   "autoResize": true,
+   "hasTextLink": false,
+   "index": "as",
+   "created": null,
+   "labelPosition": null,
+   "baseFontSize": null
   },
   {
    "id": "r_gw_cat",
@@ -2523,11 +2798,11 @@ Routes /search
    "frameId": null,
    "roundness": null,
    "seed": 1055,
-   "version": 3,
-   "versionNonce": 23230,
+   "version": 4,
+   "versionNonce": 1726078954,
    "isDeleted": false,
-   "boundElements": null,
-   "updated": 1795600000000,
+   "boundElements": [],
+   "updated": 1796099551210,
    "link": null,
    "locked": false,
    "points": [
@@ -2559,14 +2834,17 @@ Routes /search
      0.5001,
      0
     ]
-   }
+   },
+   "index": "at",
+   "created": null,
+   "hasTextLink": false
   },
   {
    "id": "2305e41d",
    "type": "text",
-   "x": 521.0,
-   "y": 556,
-   "width": 143.0,
+   "x": 533.4241333007812,
+   "y": 549.1756141947225,
+   "width": 130.57586669921875,
    "height": 73.6,
    "angle": 0,
    "strokeColor": "#1a1a1a",
@@ -2580,11 +2858,11 @@ Routes /search
    "frameId": null,
    "roundness": null,
    "seed": 1056,
-   "version": 3,
-   "versionNonce": 23237,
+   "version": 12,
+   "versionNonce": 869858166,
    "isDeleted": false,
    "boundElements": [],
-   "updated": 1795600000000,
+   "updated": 1796099924004,
    "link": null,
    "locked": false,
    "text": "Routes /branches,\n/rooms,\n/discounts,\n/locations [HTTPS]",
@@ -2596,14 +2874,19 @@ Routes /search
    "verticalAlign": "top",
    "containerId": null,
    "lineHeight": 1.15,
-   "autoResize": true
+   "autoResize": true,
+   "hasTextLink": false,
+   "index": "au",
+   "created": null,
+   "labelPosition": null,
+   "baseFontSize": null
   },
   {
    "id": "r_gw_disc",
    "type": "arrow",
-   "x": 185,
+   "x": 184.9802627718046,
    "y": 540,
-   "width": 39,
+   "width": 20.82,
    "height": 450.67,
    "angle": 0,
    "strokeColor": "#555555",
@@ -2617,24 +2900,24 @@ Routes /search
    "frameId": null,
    "roundness": null,
    "seed": 1057,
-   "version": 3,
-   "versionNonce": 23244,
+   "version": 17,
+   "versionNonce": 1098816106,
    "isDeleted": false,
-   "boundElements": null,
-   "updated": 1795600000000,
+   "boundElements": [],
+   "updated": 1796099970061,
    "link": null,
    "locked": false,
    "points": [
     [
-     0,
+     0.0,
      0
     ],
     [
-     0,
+     0.0,
      450.67
     ],
     [
-     39,
+     20.82,
      450.67
     ]
    ],
@@ -2657,14 +2940,17 @@ Routes /search
      0,
      0.3334
     ]
-   }
+   },
+   "index": "av",
+   "created": null,
+   "hasTextLink": false
   },
   {
    "id": "45a5e476",
    "type": "text",
    "x": 193,
    "y": 880,
-   "width": 136.0,
+   "width": 124.43186950683594,
    "height": 36.8,
    "angle": 0,
    "strokeColor": "#1a1a1a",
@@ -2678,11 +2964,11 @@ Routes /search
    "frameId": null,
    "roundness": null,
    "seed": 1058,
-   "version": 3,
-   "versionNonce": 23251,
+   "version": 4,
+   "versionNonce": 282133750,
    "isDeleted": false,
    "boundElements": [],
-   "updated": 1795600000000,
+   "updated": 1796099551210,
    "link": null,
    "locked": false,
    "text": "Resolves service\ninstances [HTTPS]",
@@ -2694,7 +2980,12 @@ Routes /search
    "verticalAlign": "top",
    "containerId": null,
    "lineHeight": 1.15,
-   "autoResize": true
+   "autoResize": true,
+   "hasTextLink": false,
+   "index": "aw",
+   "created": null,
+   "labelPosition": null,
+   "baseFontSize": null
   },
   {
    "id": "r_gw_rat",
@@ -2715,11 +3006,11 @@ Routes /search
    "frameId": null,
    "roundness": null,
    "seed": 1059,
-   "version": 3,
-   "versionNonce": 23258,
+   "version": 4,
+   "versionNonce": 1684434282,
    "isDeleted": false,
-   "boundElements": null,
-   "updated": 1795600000000,
+   "boundElements": [],
+   "updated": 1796099551210,
    "link": null,
    "locked": false,
    "points": [
@@ -2751,14 +3042,17 @@ Routes /search
      0.5001,
      0
     ]
-   }
+   },
+   "index": "ax",
+   "created": null,
+   "hasTextLink": false
   },
   {
    "id": "a671a907",
    "type": "text",
-   "x": 705.0,
-   "y": 592,
-   "width": 121.0,
+   "x": 718.6095045678067,
+   "y": 570.3894449499544,
+   "width": 108.52789306640625,
    "height": 36.8,
    "angle": 0,
    "strokeColor": "#1a1a1a",
@@ -2772,11 +3066,11 @@ Routes /search
    "frameId": null,
    "roundness": null,
    "seed": 1060,
-   "version": 3,
-   "versionNonce": 23265,
+   "version": 22,
+   "versionNonce": 1814182698,
    "isDeleted": false,
    "boundElements": [],
-   "updated": 1795600000000,
+   "updated": 1796099926187,
    "link": null,
    "locked": false,
    "text": "Routes /ratings\n[HTTPS]",
@@ -2788,7 +3082,12 @@ Routes /search
    "verticalAlign": "top",
    "containerId": null,
    "lineHeight": 1.15,
-   "autoResize": true
+   "autoResize": true,
+   "hasTextLink": false,
+   "index": "ay",
+   "created": null,
+   "labelPosition": null,
+   "baseFontSize": null
   },
   {
    "id": "r_gw_book",
@@ -2809,11 +3108,11 @@ Routes /search
    "frameId": null,
    "roundness": null,
    "seed": 1061,
-   "version": 3,
-   "versionNonce": 23272,
+   "version": 4,
+   "versionNonce": 1221144618,
    "isDeleted": false,
-   "boundElements": null,
-   "updated": 1795600000000,
+   "boundElements": [],
+   "updated": 1796099551210,
    "link": null,
    "locked": false,
    "points": [
@@ -2845,15 +3144,18 @@ Routes /search
      0.5001,
      0
     ]
-   }
+   },
+   "index": "az",
+   "created": null,
+   "hasTextLink": false
   },
   {
    "id": "5f5c3588",
    "type": "text",
-   "x": 856.0,
-   "y": 574,
-   "width": 132.0,
-   "height": 55.2,
+   "x": 863.3239215993142,
+   "y": 561.488626023658,
+   "width": 121.26388549804688,
+   "height": 55.199999999999996,
    "angle": 0,
    "strokeColor": "#1a1a1a",
    "backgroundColor": "transparent",
@@ -2866,11 +3168,11 @@ Routes /search
    "frameId": null,
    "roundness": null,
    "seed": 1062,
-   "version": 3,
-   "versionNonce": 23279,
+   "version": 14,
+   "versionNonce": 860641846,
    "isDeleted": false,
    "boundElements": [],
-   "updated": 1795600000000,
+   "updated": 1796099928220,
    "link": null,
    "locked": false,
    "text": "Routes /bookings\nto healthy\ninstance [HTTPS]",
@@ -2882,15 +3184,62 @@ Routes /search
    "verticalAlign": "top",
    "containerId": null,
    "lineHeight": 1.15,
-   "autoResize": true
+   "autoResize": true,
+   "hasTextLink": false,
+   "index": "b00",
+   "created": null,
+   "labelPosition": null,
+   "baseFontSize": null
+  },
+  {
+   "id": "e91da021",
+   "type": "text",
+   "x": 355.67183724872837,
+   "y": 693.4504094631484,
+   "width": 56.831939697265625,
+   "height": 55.199999999999996,
+   "angle": 0,
+   "strokeColor": "#1a1a1a",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 1,
+   "strokeStyle": "solid",
+   "roughness": 0,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": null,
+   "roundness": null,
+   "seed": 1064,
+   "version": 16,
+   "versionNonce": 973252214,
+   "isDeleted": false,
+   "boundElements": [],
+   "updated": 1796100071880,
+   "link": null,
+   "locked": false,
+   "text": "Revokes\ntokens\n[RESP]",
+   "originalText": "Revokes\ntokens\n[RESP]",
+   "rawText": "Revokes\ntokens\n[RESP]",
+   "fontSize": 16,
+   "fontFamily": 7,
+   "textAlign": "center",
+   "verticalAlign": "top",
+   "containerId": null,
+   "lineHeight": 1.15,
+   "autoResize": true,
+   "hasTextLink": false,
+   "index": "b02",
+   "created": null,
+   "labelPosition": null,
+   "baseFontSize": null
   },
   {
    "id": "r_acc_rev",
    "type": "arrow",
-   "x": 424,
-   "y": 760.0,
-   "width": 65,
-   "height": 0.0,
+   "x": 416.0382165605095,
+   "y": 760.0199999999999,
+   "width": 65.03821656050945,
+   "height": 0,
    "angle": 0,
    "strokeColor": "#555555",
    "backgroundColor": "transparent",
@@ -2903,21 +3252,21 @@ Routes /search
    "frameId": null,
    "roundness": null,
    "seed": 1063,
-   "version": 3,
-   "versionNonce": 23286,
+   "version": 19,
+   "versionNonce": 596349878,
    "isDeleted": false,
-   "boundElements": null,
-   "updated": 1795600000000,
+   "boundElements": [],
+   "updated": 1796100068414,
    "link": null,
    "locked": false,
    "points": [
     [
      0,
-     0.0
+     0
     ],
     [
-     -65,
-     0.0
+     -65.03821656050945,
+     0
     ]
    ],
    "lastCommittedPoint": null,
@@ -2939,51 +3288,17 @@ Routes /search
      1,
      0.5001
     ]
-   }
-  },
-  {
-   "id": "e91da021",
-   "type": "text",
-   "x": 356.5,
-   "y": 698,
-   "width": 62.0,
-   "height": 55.2,
-   "angle": 0,
-   "strokeColor": "#1a1a1a",
-   "backgroundColor": "transparent",
-   "fillStyle": "solid",
-   "strokeWidth": 1,
-   "strokeStyle": "solid",
-   "roughness": 0,
-   "opacity": 100,
-   "groupIds": [],
-   "frameId": null,
-   "roundness": null,
-   "seed": 1064,
-   "version": 3,
-   "versionNonce": 23293,
-   "isDeleted": false,
-   "boundElements": [],
-   "updated": 1795600000000,
-   "link": null,
-   "locked": false,
-   "text": "Revokes\ntokens\n[RESP]",
-   "originalText": "Revokes\ntokens\n[RESP]",
-   "rawText": "Revokes\ntokens\n[RESP]",
-   "fontSize": 16,
-   "fontFamily": 7,
-   "textAlign": "center",
-   "verticalAlign": "top",
-   "containerId": null,
-   "lineHeight": 1.15,
-   "autoResize": true
+   },
+   "index": "b02V",
+   "created": null,
+   "hasTextLink": false
   },
   {
    "id": "r_acc_disc",
    "type": "arrow",
-   "x": 500,
+   "x": 492.03821656050957,
    "y": 876,
-   "width": 0,
+   "width": 0.0,
    "height": 82,
    "angle": 0,
    "strokeColor": "#555555",
@@ -2997,20 +3312,20 @@ Routes /search
    "frameId": null,
    "roundness": null,
    "seed": 1065,
-   "version": 3,
-   "versionNonce": 23300,
+   "version": 37,
+   "versionNonce": 1498523062,
    "isDeleted": false,
-   "boundElements": null,
-   "updated": 1795600000000,
+   "boundElements": [],
+   "updated": 1796100080188,
    "link": null,
    "locked": false,
    "points": [
     [
-     0,
+     0.0,
      0
     ],
     [
-     0,
+     0.0,
      82
     ]
    ],
@@ -3030,17 +3345,20 @@ Routes /search
     "elementId": "discovery_service",
     "mode": "orbit",
     "fixedPoint": [
-     0.3553,
-     0
+     0.37417916742211477,
+     0.3741791674221176
     ]
-   }
+   },
+   "index": "b03",
+   "created": null,
+   "hasTextLink": false
   },
   {
    "id": "f93a03bb",
    "type": "text",
-   "x": 414.0,
-   "y": 880,
-   "width": 78.0,
+   "x": 411.5061048346286,
+   "y": 875.4504094631484,
+   "width": 69.11991882324219,
    "height": 73.6,
    "angle": 0,
    "strokeColor": "#1a1a1a",
@@ -3054,11 +3372,11 @@ Routes /search
    "frameId": null,
    "roundness": null,
    "seed": 1066,
-   "version": 3,
-   "versionNonce": 23307,
+   "version": 27,
+   "versionNonce": 1806176182,
    "isDeleted": false,
    "boundElements": [],
-   "updated": 1795600000000,
+   "updated": 1796100080812,
    "link": null,
    "locked": false,
    "text": "Registers,\nsends\nheartbeat\n[HTTPS]",
@@ -3070,14 +3388,19 @@ Routes /search
    "verticalAlign": "top",
    "containerId": null,
    "lineHeight": 1.15,
-   "autoResize": true
+   "autoResize": true,
+   "hasTextLink": false,
+   "index": "b04",
+   "created": null,
+   "labelPosition": null,
+   "baseFontSize": null
   },
   {
    "id": "r_cat_disc",
    "type": "arrow",
-   "x": 672,
+   "x": 672.0,
    "y": 866,
-   "width": 0,
+   "width": 0.0,
    "height": 92,
    "angle": 0,
    "strokeColor": "#555555",
@@ -3091,20 +3414,20 @@ Routes /search
    "frameId": null,
    "roundness": null,
    "seed": 1067,
-   "version": 3,
-   "versionNonce": 23314,
+   "version": 41,
+   "versionNonce": 1710809450,
    "isDeleted": false,
-   "boundElements": null,
-   "updated": 1795600000000,
+   "boundElements": [],
+   "updated": 1796100089292,
    "link": null,
    "locked": false,
    "points": [
     [
-     0,
+     0.0,
      0
     ],
     [
-     0,
+     0.0,
      92
     ]
    ],
@@ -3124,17 +3447,20 @@ Routes /search
     "elementId": "discovery_service",
     "mode": "orbit",
     "fixedPoint": [
-     0.5816,
-     0
+     0.609564210289462,
+     0.3904357897105385
     ]
-   }
+   },
+   "index": "b05",
+   "created": null,
+   "hasTextLink": false
   },
   {
    "id": "3743b677",
    "type": "text",
-   "x": 586.0,
-   "y": 880,
-   "width": 78.0,
+   "x": 591.4678882741191,
+   "y": 870.9008189262966,
+   "width": 69.11991882324219,
    "height": 73.6,
    "angle": 0,
    "strokeColor": "#1a1a1a",
@@ -3148,11 +3474,11 @@ Routes /search
    "frameId": null,
    "roundness": null,
    "seed": 1068,
-   "version": 3,
-   "versionNonce": 23321,
+   "version": 26,
+   "versionNonce": 693196650,
    "isDeleted": false,
    "boundElements": [],
-   "updated": 1795600000000,
+   "updated": 1796100089932,
    "link": null,
    "locked": false,
    "text": "Registers,\nsends\nheartbeat\n[HTTPS]",
@@ -3164,14 +3490,61 @@ Routes /search
    "verticalAlign": "top",
    "containerId": null,
    "lineHeight": 1.15,
-   "autoResize": true
+   "autoResize": true,
+   "hasTextLink": false,
+   "index": "b06",
+   "created": null,
+   "labelPosition": null,
+   "baseFontSize": null
+  },
+  {
+   "id": "10e6bef5",
+   "type": "text",
+   "x": 752.3304906399062,
+   "y": 867.4886260236578,
+   "width": 69.11991882324219,
+   "height": 73.6,
+   "angle": 0,
+   "strokeColor": "#1a1a1a",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 1,
+   "strokeStyle": "solid",
+   "roughness": 0,
+   "opacity": 100,
+   "groupIds": [],
+   "frameId": null,
+   "roundness": null,
+   "seed": 1070,
+   "version": 18,
+   "versionNonce": 1230388842,
+   "isDeleted": false,
+   "boundElements": [],
+   "updated": 1796100094613,
+   "link": null,
+   "locked": false,
+   "text": "Registers,\nsends\nheartbeat\n[HTTPS]",
+   "originalText": "Registers,\nsends\nheartbeat\n[HTTPS]",
+   "rawText": "Registers,\nsends\nheartbeat\n[HTTPS]",
+   "fontSize": 16,
+   "fontFamily": 7,
+   "textAlign": "right",
+   "verticalAlign": "top",
+   "containerId": null,
+   "lineHeight": 1.15,
+   "autoResize": true,
+   "hasTextLink": false,
+   "index": "b08",
+   "created": null,
+   "labelPosition": null,
+   "baseFontSize": null
   },
   {
    "id": "r_rat_disc",
    "type": "arrow",
-   "x": 834,
+   "x": 834.0,
    "y": 866,
-   "width": 0,
+   "width": 0.0,
    "height": 92,
    "angle": 0,
    "strokeColor": "#555555",
@@ -3185,20 +3558,20 @@ Routes /search
    "frameId": null,
    "roundness": null,
    "seed": 1069,
-   "version": 3,
-   "versionNonce": 23328,
+   "version": 69,
+   "versionNonce": 554173814,
    "isDeleted": false,
-   "boundElements": null,
-   "updated": 1795600000000,
+   "boundElements": [],
+   "updated": 1796100104091,
    "link": null,
    "locked": false,
    "points": [
     [
-     0,
+     0.0,
      0
     ],
     [
-     0,
+     0.0,
      92
     ]
    ],
@@ -3218,54 +3591,20 @@ Routes /search
     "elementId": "discovery_service",
     "mode": "orbit",
     "fixedPoint": [
-     0.7947,
-     0
+     0.814909356101962,
+     0.18509064389804025
     ]
-   }
-  },
-  {
-   "id": "10e6bef5",
-   "type": "text",
-   "x": 748.0,
-   "y": 880,
-   "width": 78.0,
-   "height": 73.6,
-   "angle": 0,
-   "strokeColor": "#1a1a1a",
-   "backgroundColor": "transparent",
-   "fillStyle": "solid",
-   "strokeWidth": 1,
-   "strokeStyle": "solid",
-   "roughness": 0,
-   "opacity": 100,
-   "groupIds": [],
-   "frameId": null,
-   "roundness": null,
-   "seed": 1070,
-   "version": 3,
-   "versionNonce": 23335,
-   "isDeleted": false,
-   "boundElements": [],
-   "updated": 1795600000000,
-   "link": null,
-   "locked": false,
-   "text": "Registers,\nsends\nheartbeat\n[HTTPS]",
-   "originalText": "Registers,\nsends\nheartbeat\n[HTTPS]",
-   "rawText": "Registers,\nsends\nheartbeat\n[HTTPS]",
-   "fontSize": 16,
-   "fontFamily": 7,
-   "textAlign": "right",
-   "verticalAlign": "top",
-   "containerId": null,
-   "lineHeight": 1.15,
-   "autoResize": true
+   },
+   "index": "b08V",
+   "created": null,
+   "hasTextLink": false
   },
   {
    "id": "r_pms_disc",
    "type": "arrow",
-   "x": 116.67,
+   "x": 116.67096186359879,
    "y": 866,
-   "width": 107.33,
+   "width": 89.13,
    "height": 151.33,
    "angle": 0,
    "strokeColor": "#555555",
@@ -3279,11 +3618,11 @@ Routes /search
    "frameId": null,
    "roundness": null,
    "seed": 1071,
-   "version": 3,
-   "versionNonce": 23342,
+   "version": 17,
+   "versionNonce": 1550914922,
    "isDeleted": false,
-   "boundElements": null,
-   "updated": 1795600000000,
+   "boundElements": [],
+   "updated": 1796099970062,
    "link": null,
    "locked": false,
    "points": [
@@ -3296,7 +3635,7 @@ Routes /search
      151.33
     ],
     [
-     107.33,
+     89.13,
      151.33
     ]
    ],
@@ -3319,14 +3658,17 @@ Routes /search
      0,
      0.6666
     ]
-   }
+   },
+   "index": "b09",
+   "created": null,
+   "hasTextLink": false
   },
   {
    "id": "d17166f6",
    "type": "text",
    "x": 90,
    "y": 1025.33,
-   "width": 78.0,
+   "width": 69.11991882324219,
    "height": 73.6,
    "angle": 0,
    "strokeColor": "#1a1a1a",
@@ -3340,11 +3682,11 @@ Routes /search
    "frameId": null,
    "roundness": null,
    "seed": 1072,
-   "version": 3,
-   "versionNonce": 23349,
+   "version": 4,
+   "versionNonce": 1741444534,
    "isDeleted": false,
    "boundElements": [],
-   "updated": 1795600000000,
+   "updated": 1796099551210,
    "link": null,
    "locked": false,
    "text": "Registers,\nsends\nheartbeat\n[HTTPS]",
@@ -3356,12 +3698,17 @@ Routes /search
    "verticalAlign": "top",
    "containerId": null,
    "lineHeight": 1.15,
-   "autoResize": true
+   "autoResize": true,
+   "hasTextLink": false,
+   "index": "b0A",
+   "created": null,
+   "labelPosition": null,
+   "baseFontSize": null
   },
   {
    "id": "r_book_disc",
    "type": "arrow",
-   "x": 972.67,
+   "x": 955.8016378525932,
    "y": 876,
    "width": 0.0,
    "height": 82,
@@ -3377,11 +3724,11 @@ Routes /search
    "frameId": null,
    "roundness": null,
    "seed": 1073,
-   "version": 3,
-   "versionNonce": 23356,
+   "version": 17,
+   "versionNonce": 960419882,
    "isDeleted": false,
-   "boundElements": null,
-   "updated": 1795600000000,
+   "boundElements": [],
+   "updated": 1796099970062,
    "link": null,
    "locked": false,
    "points": [
@@ -3413,14 +3760,17 @@ Routes /search
      0.9772,
      0
     ]
-   }
+   },
+   "index": "b0B",
+   "created": null,
+   "hasTextLink": false
   },
   {
    "id": "cf54ae76",
    "type": "text",
-   "x": 886.67,
-   "y": 880,
-   "width": 78.0,
+   "x": 878.4891166635639,
+   "y": 869.7634212920838,
+   "width": 69.11991882324219,
    "height": 73.6,
    "angle": 0,
    "strokeColor": "#1a1a1a",
@@ -3434,11 +3784,11 @@ Routes /search
    "frameId": null,
    "roundness": null,
    "seed": 1074,
-   "version": 3,
-   "versionNonce": 23363,
+   "version": 26,
+   "versionNonce": 907202038,
    "isDeleted": false,
    "boundElements": [],
-   "updated": 1795600000000,
+   "updated": 1796100096436,
    "link": null,
    "locked": false,
    "text": "Registers,\nsends\nheartbeat\n[HTTPS]",
@@ -3450,14 +3800,19 @@ Routes /search
    "verticalAlign": "top",
    "containerId": null,
    "lineHeight": 1.15,
-   "autoResize": true
+   "autoResize": true,
+   "hasTextLink": false,
+   "index": "b0C",
+   "created": null,
+   "labelPosition": null,
+   "baseFontSize": null
   },
   {
    "id": "r_sea_disc",
    "type": "arrow",
-   "x": 745,
+   "x": 697.916287534122,
    "y": 1108,
-   "width": 0,
+   "width": 0.0,
    "height": 48,
    "angle": 0,
    "strokeColor": "#555555",
@@ -3471,20 +3826,20 @@ Routes /search
    "frameId": null,
    "roundness": null,
    "seed": 1075,
-   "version": 3,
-   "versionNonce": 23370,
+   "version": 115,
+   "versionNonce": 1735706346,
    "isDeleted": false,
-   "boundElements": null,
-   "updated": 1795600000000,
+   "boundElements": [],
+   "updated": 1796100002037,
    "link": null,
    "locked": false,
    "points": [
     [
-     0,
+     0.0,
      0
     ],
     [
-     0,
+     0.0,
      -48
     ]
    ],
@@ -3496,25 +3851,28 @@ Routes /search
     "elementId": "search_service",
     "mode": "orbit",
     "fixedPoint": [
-     0.525,
+     0.5001,
      0
     ]
    },
    "endBinding": {
-    "elementId": "discovery_service",
-    "mode": "orbit",
+    "elementId": "discovery_service-back1",
+    "mode": "inside",
     "fixedPoint": [
-     0.6776,
-     1
+     0.6250634879281918,
+     0.9926524112829839
     ]
-   }
+   },
+   "index": "b0D",
+   "created": null,
+   "hasTextLink": false
   },
   {
    "id": "a7c80f33",
    "type": "text",
-   "x": 753,
-   "y": 1066,
-   "width": 142.0,
+   "x": 717.7406733393996,
+   "y": 1070.5495905368516,
+   "width": 125.8558349609375,
    "height": 36.8,
    "angle": 0,
    "strokeColor": "#1a1a1a",
@@ -3528,11 +3886,11 @@ Routes /search
    "frameId": null,
    "roundness": null,
    "seed": 1076,
-   "version": 3,
-   "versionNonce": 23377,
+   "version": 41,
+   "versionNonce": 714162934,
    "isDeleted": false,
    "boundElements": [],
-   "updated": 1795600000000,
+   "updated": 1796100002924,
    "link": null,
    "locked": false,
    "text": "Registers, sends\nheartbeat [HTTPS]",
@@ -3544,15 +3902,20 @@ Routes /search
    "verticalAlign": "top",
    "containerId": null,
    "lineHeight": 1.15,
-   "autoResize": true
+   "autoResize": true,
+   "hasTextLink": false,
+   "index": "b0E",
+   "created": null,
+   "labelPosition": null,
+   "baseFontSize": null
   },
   {
    "id": "r_evt_disc",
    "type": "arrow",
-   "x": 440,
-   "y": 1108,
-   "width": 0,
-   "height": 48,
+   "x": 422.9390354868061,
+   "y": 1106.862602365787,
+   "width": 0.0,
+   "height": 46.86,
    "angle": 0,
    "strokeColor": "#555555",
    "backgroundColor": "transparent",
@@ -3565,21 +3928,21 @@ Routes /search
    "frameId": null,
    "roundness": null,
    "seed": 1077,
-   "version": 3,
-   "versionNonce": 23384,
+   "version": 29,
+   "versionNonce": 783681258,
    "isDeleted": false,
-   "boundElements": null,
-   "updated": 1795600000000,
+   "boundElements": [],
+   "updated": 1796099974821,
    "link": null,
    "locked": false,
    "points": [
     [
-     0,
-     0
+     0.0,
+     0.0
     ],
     [
-     0,
-     -48
+     0.0,
+     -46.86
     ]
    ],
    "lastCommittedPoint": null,
@@ -3601,14 +3964,17 @@ Routes /search
      0.2763,
      1
     ]
-   }
+   },
+   "index": "b0F",
+   "created": null,
+   "hasTextLink": false
   },
   {
    "id": "7a1a3535",
    "type": "text",
-   "x": 448,
-   "y": 1066,
-   "width": 142.0,
+   "x": 440.03821656050957,
+   "y": 1068.2747952684258,
+   "width": 125.8558349609375,
    "height": 36.8,
    "angle": 0,
    "strokeColor": "#1a1a1a",
@@ -3622,11 +3988,11 @@ Routes /search
    "frameId": null,
    "roundness": null,
    "seed": 1078,
-   "version": 3,
-   "versionNonce": 23391,
+   "version": 25,
+   "versionNonce": 1091130666,
    "isDeleted": false,
    "boundElements": [],
-   "updated": 1795600000000,
+   "updated": 1796099998084,
    "link": null,
    "locked": false,
    "text": "Registers, sends\nheartbeat [HTTPS]",
@@ -3638,14 +4004,19 @@ Routes /search
    "verticalAlign": "top",
    "containerId": null,
    "lineHeight": 1.15,
-   "autoResize": true
+   "autoResize": true,
+   "hasTextLink": false,
+   "index": "b0G",
+   "created": null,
+   "labelPosition": null,
+   "baseFontSize": null
   },
   {
    "id": "r_pms_kafka",
    "type": "arrow",
    "x": 73.33,
    "y": 866,
-   "width": 0.0,
+   "width": 0,
    "height": 398,
    "angle": 0,
    "strokeColor": "#555555",
@@ -3659,20 +4030,20 @@ Routes /search
    "frameId": null,
    "roundness": null,
    "seed": 1079,
-   "version": 3,
-   "versionNonce": 23398,
+   "version": 4,
+   "versionNonce": 153915626,
    "isDeleted": false,
-   "boundElements": null,
-   "updated": 1795600000000,
+   "boundElements": [],
+   "updated": 1796099551210,
    "link": null,
    "locked": false,
    "points": [
     [
-     0.0,
+     0,
      0
     ],
     [
-     0.0,
+     0,
      398
     ]
    ],
@@ -3695,15 +4066,18 @@ Routes /search
      0.0413,
      0
     ]
-   }
+   },
+   "index": "b0H",
+   "created": null,
+   "hasTextLink": false
   },
   {
    "id": "fe12130e",
    "type": "text",
    "x": 81.33,
    "y": 1140,
-   "width": 106.0,
-   "height": 55.2,
+   "width": 98.62391662597656,
+   "height": 55.199999999999996,
    "angle": 0,
    "strokeColor": "#1a1a1a",
    "backgroundColor": "transparent",
@@ -3716,11 +4090,11 @@ Routes /search
    "frameId": null,
    "roundness": null,
    "seed": 1080,
-   "version": 3,
-   "versionNonce": 23405,
+   "version": 4,
+   "versionNonce": 1515244214,
    "isDeleted": false,
    "boundElements": [],
-   "updated": 1795600000000,
+   "updated": 1796099551210,
    "link": null,
    "locked": false,
    "text": "Consumes and\npublishes\n[Kafka]",
@@ -3732,12 +4106,17 @@ Routes /search
    "verticalAlign": "top",
    "containerId": null,
    "lineHeight": 1.15,
-   "autoResize": true
+   "autoResize": true,
+   "hasTextLink": false,
+   "index": "b0I",
+   "created": null,
+   "labelPosition": null,
+   "baseFontSize": null
   },
   {
    "id": "r_book_kafka",
    "type": "arrow",
-   "x": 1019.33,
+   "x": 1006.0898718506527,
    "y": 876,
    "width": 0.0,
    "height": 388,
@@ -3753,11 +4132,11 @@ Routes /search
    "frameId": null,
    "roundness": null,
    "seed": 1081,
-   "version": 3,
-   "versionNonce": 23412,
+   "version": 65,
+   "versionNonce": 1719496566,
    "isDeleted": false,
-   "boundElements": null,
-   "updated": 1795600000000,
+   "boundElements": [],
+   "updated": 1796100048116,
    "link": null,
    "locked": false,
    "points": [
@@ -3775,10 +4154,10 @@ Routes /search
    "endArrowhead": "arrow",
    "elbowed": false,
    "startBinding": {
-    "elementId": "booking_service",
+    "elementId": "booking_service-back1",
     "mode": "orbit",
     "fixedPoint": [
-     0.6666,
+     0.5001,
      1
     ]
    },
@@ -3786,18 +4165,21 @@ Routes /search
     "elementId": "kafka_broker",
     "mode": "orbit",
     "fixedPoint": [
-     0.9422,
-     0
+     0.9310177026032601,
+     0.06898229739673688
     ]
-   }
+   },
+   "index": "b0J",
+   "created": null,
+   "hasTextLink": false
   },
   {
    "id": "1e1d9073",
    "type": "text",
-   "x": 878.33,
-   "y": 1200,
-   "width": 133.0,
-   "height": 55.2,
+   "x": 1014.0898718506527,
+   "y": 949.365919631689,
+   "width": 85.04868167669377,
+   "height": 77.32304027612528,
    "angle": 0,
    "strokeColor": "#1a1a1a",
    "backgroundColor": "transparent",
@@ -3810,30 +4192,34 @@ Routes /search
    "frameId": null,
    "roundness": null,
    "seed": 1082,
-   "version": 3,
-   "versionNonce": 23419,
+   "version": 518,
+   "versionNonce": 1246759850,
    "isDeleted": false,
    "boundElements": [],
-   "updated": 1795600000000,
-   "link": null,
+   "updated": 1796100060381,
    "locked": false,
-   "text": "One group\nconsumes,\npublishes [Kafka]",
+   "text": "One group\nconsumes,\npublishes\n[Kafka]",
    "originalText": "One group\nconsumes,\npublishes [Kafka]",
    "rawText": "One group\nconsumes,\npublishes [Kafka]",
-   "fontSize": 16,
+   "fontSize": 16.809356581766366,
    "fontFamily": 7,
    "textAlign": "right",
    "verticalAlign": "top",
    "containerId": null,
    "lineHeight": 1.15,
-   "autoResize": true
+   "autoResize": false,
+   "hasTextLink": false,
+   "index": "b0K",
+   "created": null,
+   "labelPosition": null,
+   "baseFontSize": null
   },
   {
    "id": "r_sea_kafka",
    "type": "arrow",
-   "x": 745,
+   "x": 697.916287534122,
    "y": 1216,
-   "width": 0,
+   "width": 0.0,
    "height": 48,
    "angle": 0,
    "strokeColor": "#555555",
@@ -3847,20 +4233,20 @@ Routes /search
    "frameId": null,
    "roundness": null,
    "seed": 1083,
-   "version": 3,
-   "versionNonce": 23426,
+   "version": 79,
+   "versionNonce": 329716010,
    "isDeleted": false,
-   "boundElements": null,
-   "updated": 1795600000000,
+   "boundElements": [],
+   "updated": 1796099990180,
    "link": null,
    "locked": false,
    "points": [
     [
-     0,
+     0.0,
      0
     ],
     [
-     0,
+     0.0,
      48
     ]
    ],
@@ -3880,17 +4266,20 @@ Routes /search
     "elementId": "kafka_broker",
     "mode": "orbit",
     "fixedPoint": [
-     0.681,
-     0
+     0.6416632944733346,
+     0.3583367055266665
     ]
-   }
+   },
+   "index": "b0L",
+   "created": null,
+   "hasTextLink": false
   },
   {
    "id": "8e558533",
    "type": "text",
-   "x": 604.0,
-   "y": 1222,
-   "width": 133.0,
+   "x": 280.60383682320395,
+   "y": 1215.1756141947221,
+   "width": 120.86386108398438,
    "height": 36.8,
    "angle": 0,
    "strokeColor": "#1a1a1a",
@@ -3904,11 +4293,11 @@ Routes /search
    "frameId": null,
    "roundness": null,
    "seed": 1084,
-   "version": 3,
-   "versionNonce": 23433,
+   "version": 98,
+   "versionNonce": 2093706678,
    "isDeleted": false,
    "boundElements": [],
-   "updated": 1795600000000,
+   "updated": 1796099994767,
    "link": null,
    "locked": false,
    "text": "Consumes,\npublishes [Kafka]",
@@ -3920,15 +4309,20 @@ Routes /search
    "verticalAlign": "top",
    "containerId": null,
    "lineHeight": 1.15,
-   "autoResize": true
+   "autoResize": true,
+   "hasTextLink": false,
+   "index": "b0M",
+   "created": null,
+   "labelPosition": null,
+   "baseFontSize": null
   },
   {
    "id": "r_evt_kafka",
    "type": "arrow",
-   "x": 440,
-   "y": 1206,
-   "width": 0,
-   "height": 58,
+   "x": 422.9390354868061,
+   "y": 1204.862602365787,
+   "width": 0.0,
+   "height": 59.14,
    "angle": 0,
    "strokeColor": "#555555",
    "backgroundColor": "transparent",
@@ -3941,21 +4335,21 @@ Routes /search
    "frameId": null,
    "roundness": null,
    "seed": 1085,
-   "version": 3,
-   "versionNonce": 23440,
+   "version": 40,
+   "versionNonce": 1907174122,
    "isDeleted": false,
-   "boundElements": null,
-   "updated": 1795600000000,
+   "boundElements": [],
+   "updated": 1796099985492,
    "link": null,
    "locked": false,
    "points": [
     [
-     0,
-     0
+     0.0,
+     0.0
     ],
     [
-     0,
-     58
+     0.0,
+     59.14
     ]
    ],
    "lastCommittedPoint": null,
@@ -3974,17 +4368,20 @@ Routes /search
     "elementId": "kafka_broker",
     "mode": "orbit",
     "fixedPoint": [
-     0.3905,
-     0
+     0.3771165466882219,
+     0.37711654668822314
     ]
-   }
+   },
+   "index": "b0N",
+   "created": null,
+   "hasTextLink": false
   },
   {
    "id": "7fc3294f",
    "type": "text",
-   "x": 448,
-   "y": 1222,
-   "width": 133.0,
+   "x": 723.2502274795269,
+   "y": 1220.8626023657869,
+   "width": 120.86386108398438,
    "height": 36.8,
    "angle": 0,
    "strokeColor": "#1a1a1a",
@@ -3998,11 +4395,11 @@ Routes /search
    "frameId": null,
    "roundness": null,
    "seed": 1086,
-   "version": 3,
-   "versionNonce": 23447,
+   "version": 172,
+   "versionNonce": 20063286,
    "isDeleted": false,
    "boundElements": [],
-   "updated": 1795600000000,
+   "updated": 1796099993005,
    "link": null,
    "locked": false,
    "text": "Consumes,\npublishes [Kafka]",
@@ -4014,15 +4411,20 @@ Routes /search
    "verticalAlign": "top",
    "containerId": null,
    "lineHeight": 1.15,
-   "autoResize": true
+   "autoResize": true,
+   "hasTextLink": false,
+   "index": "b0O",
+   "created": null,
+   "labelPosition": null,
+   "baseFontSize": null
   },
   {
    "id": "r_cp_kafka",
    "type": "arrow",
-   "x": 1130,
+   "x": 1145.9235668789809,
    "y": 214,
-   "width": 44,
-   "height": 1091.0,
+   "width": 59.92356687898085,
+   "height": 1091,
    "angle": 0,
    "strokeColor": "#555555",
    "backgroundColor": "transparent",
@@ -4035,11 +4437,11 @@ Routes /search
    "frameId": null,
    "roundness": null,
    "seed": 1087,
-   "version": 3,
-   "versionNonce": 23454,
+   "version": 16,
+   "versionNonce": 812809194,
    "isDeleted": false,
-   "boundElements": null,
-   "updated": 1795600000000,
+   "boundElements": [],
+   "updated": 1796099775085,
    "link": null,
    "locked": false,
    "points": [
@@ -4049,11 +4451,11 @@ Routes /search
     ],
     [
      0,
-     1091.0
+     1091
     ],
     [
-     -44,
-     1091.0
+     -59.92356687898084,
+     1091
     ]
    ],
    "lastCommittedPoint": null,
@@ -4062,28 +4464,25 @@ Routes /search
    "elbowed": false,
    "startBinding": {
     "elementId": "customer_portal",
-    "mode": "orbit",
-    "fixedPoint": [
-     0.8519,
-     1
-    ]
+    "focus": 0,
+    "gap": 6
    },
    "endBinding": {
     "elementId": "kafka_broker",
-    "mode": "orbit",
-    "fixedPoint": [
-     1,
-     0.5001
-    ]
-   }
+    "focus": 0,
+    "gap": 6
+   },
+   "index": "b0P",
+   "created": null,
+   "hasTextLink": false
   },
   {
    "id": "0c9ce8c6",
    "type": "text",
-   "x": 972.0,
-   "y": 252,
-   "width": 150.0,
-   "height": 55.2,
+   "x": 1002.1274933611078,
+   "y": 271.33575978161963,
+   "width": 132.38388061523438,
+   "height": 55.199999999999996,
    "angle": 0,
    "strokeColor": "#1a1a1a",
    "backgroundColor": "transparent",
@@ -4096,11 +4495,11 @@ Routes /search
    "frameId": null,
    "roundness": null,
    "seed": 1088,
-   "version": 3,
-   "versionNonce": 23461,
+   "version": 24,
+   "versionNonce": 1388206454,
    "isDeleted": false,
    "boundElements": [],
-   "updated": 1795600000000,
+   "updated": 1796099849057,
    "link": null,
    "locked": false,
    "text": "Booking and search\nrequests, outcomes\n[Kafka, SASL_SSL]",
@@ -4112,7 +4511,12 @@ Routes /search
    "verticalAlign": "top",
    "containerId": null,
    "lineHeight": 1.15,
-   "autoResize": true
+   "autoResize": true,
+   "hasTextLink": false,
+   "index": "b0Q",
+   "created": null,
+   "labelPosition": null,
+   "baseFontSize": null
   },
   {
    "id": "r_spms_kafka",
@@ -4133,11 +4537,11 @@ Routes /search
    "frameId": null,
    "roundness": null,
    "seed": 1089,
-   "version": 3,
-   "versionNonce": 23468,
+   "version": 4,
+   "versionNonce": 887275178,
    "isDeleted": false,
-   "boundElements": null,
-   "updated": 1795600000000,
+   "boundElements": [],
+   "updated": 1796099551210,
    "link": null,
    "locked": false,
    "points": [
@@ -4169,14 +4573,17 @@ Routes /search
      0.2571,
      1
     ]
-   }
+   },
+   "index": "b0R",
+   "created": null,
+   "hasTextLink": false
   },
   {
    "id": "542d0665",
    "type": "text",
    "x": 308,
    "y": 1392,
-   "width": 181.0,
+   "width": 165.19984436035156,
    "height": 36.8,
    "angle": 0,
    "strokeColor": "#1a1a1a",
@@ -4190,11 +4597,11 @@ Routes /search
    "frameId": null,
    "roundness": null,
    "seed": 1090,
-   "version": 3,
-   "versionNonce": 23475,
+   "version": 4,
+   "versionNonce": 246241526,
    "isDeleted": false,
    "boundElements": [],
-   "updated": 1795600000000,
+   "updated": 1796099551210,
    "link": null,
    "locked": false,
    "text": "Partner-room messages\n[Kafka, SASL_SSL]",
@@ -4206,7 +4613,12 @@ Routes /search
    "verticalAlign": "top",
    "containerId": null,
    "lineHeight": 1.15,
-   "autoResize": true
+   "autoResize": true,
+   "hasTextLink": false,
+   "index": "b0S",
+   "created": null,
+   "labelPosition": null,
+   "baseFontSize": null
   },
   {
    "id": "legend-frame",
@@ -4229,20 +4641,23 @@ Routes /search
     "type": 3
    },
    "seed": 1093,
-   "version": 3,
-   "versionNonce": 23496,
+   "version": 4,
+   "versionNonce": 2709866,
    "isDeleted": false,
    "boundElements": [],
-   "updated": 1795600000000,
+   "updated": 1796099551210,
    "link": null,
-   "locked": false
+   "locked": false,
+   "index": "b0T",
+   "created": null,
+   "hasTextLink": false
   },
   {
    "id": "787f6df4",
    "type": "text",
    "x": 494,
    "y": 1455,
-   "width": 59.0,
+   "width": 54.70195007324219,
    "height": 20.7,
    "angle": 0,
    "strokeColor": "#1a1a1a",
@@ -4256,11 +4671,11 @@ Routes /search
    "frameId": null,
    "roundness": null,
    "seed": 1094,
-   "version": 3,
-   "versionNonce": 23503,
+   "version": 4,
+   "versionNonce": 1958922806,
    "isDeleted": false,
    "boundElements": [],
-   "updated": 1795600000000,
+   "updated": 1796099551210,
    "link": null,
    "locked": false,
    "text": "Legend",
@@ -4272,7 +4687,12 @@ Routes /search
    "verticalAlign": "top",
    "containerId": null,
    "lineHeight": 1.15,
-   "autoResize": true
+   "autoResize": true,
+   "hasTextLink": false,
+   "index": "b0U",
+   "created": null,
+   "labelPosition": null,
+   "baseFontSize": null
   },
   {
    "id": "legend-box0",
@@ -4295,20 +4715,23 @@ Routes /search
     "type": 3
    },
    "seed": 1095,
-   "version": 3,
-   "versionNonce": 23510,
+   "version": 4,
+   "versionNonce": 1162779690,
    "isDeleted": false,
    "boundElements": [],
-   "updated": 1795600000000,
+   "updated": 1796099551210,
    "link": null,
-   "locked": false
+   "locked": false,
+   "index": "b0V",
+   "created": null,
+   "hasTextLink": false
   },
   {
    "id": "a9ef99c7",
    "type": "text",
    "x": 550,
    "y": 1482,
-   "width": 50.0,
+   "width": 47.135955810546875,
    "height": 18.4,
    "angle": 0,
    "strokeColor": "#1a1a1a",
@@ -4322,11 +4745,11 @@ Routes /search
    "frameId": null,
    "roundness": null,
    "seed": 1096,
-   "version": 3,
-   "versionNonce": 23517,
+   "version": 4,
+   "versionNonce": 1905791862,
    "isDeleted": false,
    "boundElements": [],
-   "updated": 1795600000000,
+   "updated": 1796099551210,
    "link": null,
    "locked": false,
    "text": "Person",
@@ -4338,7 +4761,12 @@ Routes /search
    "verticalAlign": "top",
    "containerId": null,
    "lineHeight": 1.15,
-   "autoResize": true
+   "autoResize": true,
+   "hasTextLink": false,
+   "index": "b0W",
+   "created": null,
+   "labelPosition": null,
+   "baseFontSize": null
   },
   {
    "id": "legend-box1",
@@ -4361,20 +4789,23 @@ Routes /search
     "type": 3
    },
    "seed": 1097,
-   "version": 3,
-   "versionNonce": 23524,
+   "version": 4,
+   "versionNonce": 574457578,
    "isDeleted": false,
    "boundElements": [],
-   "updated": 1795600000000,
+   "updated": 1796099551210,
    "link": null,
-   "locked": false
+   "locked": false,
+   "index": "b0X",
+   "created": null,
+   "hasTextLink": false
   },
   {
    "id": "11b876c5",
    "type": "text",
    "x": 550,
    "y": 1506,
-   "width": 284.0,
+   "width": 251.6317138671875,
    "height": 18.4,
    "angle": 0,
    "strokeColor": "#1a1a1a",
@@ -4388,11 +4819,11 @@ Routes /search
    "frameId": null,
    "roundness": null,
    "seed": 1098,
-   "version": 3,
-   "versionNonce": 23531,
+   "version": 4,
+   "versionNonce": 1332884662,
    "isDeleted": false,
    "boundElements": [],
-   "updated": 1795600000000,
+   "updated": 1796099551210,
    "link": null,
    "locked": false,
    "text": "Container (application or data store)",
@@ -4404,7 +4835,12 @@ Routes /search
    "verticalAlign": "top",
    "containerId": null,
    "lineHeight": 1.15,
-   "autoResize": true
+   "autoResize": true,
+   "hasTextLink": false,
+   "index": "b0Y",
+   "created": null,
+   "labelPosition": null,
+   "baseFontSize": null
   },
   {
    "id": "legend-box2",
@@ -4427,20 +4863,23 @@ Routes /search
     "type": 3
    },
    "seed": 1099,
-   "version": 3,
-   "versionNonce": 23538,
+   "version": 4,
+   "versionNonce": 1065425322,
    "isDeleted": false,
    "boundElements": [],
-   "updated": 1795600000000,
+   "updated": 1796099551210,
    "link": null,
-   "locked": false
+   "locked": false,
+   "index": "b0Z",
+   "created": null,
+   "hasTextLink": false
   },
   {
    "id": "46d6e197",
    "type": "text",
    "x": 550,
    "y": 1530,
-   "width": 269.0,
+   "width": 242.23973083496094,
    "height": 18.4,
    "angle": 0,
    "strokeColor": "#1a1a1a",
@@ -4454,11 +4893,11 @@ Routes /search
    "frameId": null,
    "roundness": null,
    "seed": 1100,
-   "version": 3,
-   "versionNonce": 23545,
+   "version": 4,
+   "versionNonce": 1207315958,
    "isDeleted": false,
    "boundElements": [],
-   "updated": 1795600000000,
+   "updated": 1796099551210,
    "link": null,
    "locked": false,
    "text": "External / partner software system",
@@ -4470,7 +4909,12 @@ Routes /search
    "verticalAlign": "top",
    "containerId": null,
    "lineHeight": 1.15,
-   "autoResize": true
+   "autoResize": true,
+   "hasTextLink": false,
+   "index": "b0a",
+   "created": null,
+   "labelPosition": null,
+   "baseFontSize": null
   },
   {
    "id": "legend-bnd",
@@ -4493,20 +4937,23 @@ Routes /search
     "type": 3
    },
    "seed": 1101,
-   "version": 3,
-   "versionNonce": 23552,
+   "version": 4,
+   "versionNonce": 2084852842,
    "isDeleted": false,
    "boundElements": [],
-   "updated": 1795600000000,
+   "updated": 1796099551210,
    "link": null,
-   "locked": false
+   "locked": false,
+   "index": "b0b",
+   "created": null,
+   "hasTextLink": false
   },
   {
    "id": "e2f91943",
    "type": "text",
    "x": 550,
    "y": 1554,
-   "width": 195.0,
+   "width": 177.45584106445312,
    "height": 18.4,
    "angle": 0,
    "strokeColor": "#1a1a1a",
@@ -4520,11 +4967,11 @@ Routes /search
    "frameId": null,
    "roundness": null,
    "seed": 1102,
-   "version": 3,
-   "versionNonce": 23559,
+   "version": 4,
+   "versionNonce": 405339958,
    "isDeleted": false,
    "boundElements": [],
-   "updated": 1795600000000,
+   "updated": 1796099551210,
    "link": null,
    "locked": false,
    "text": "Boundary (dashed frame)",
@@ -4536,7 +4983,12 @@ Routes /search
    "verticalAlign": "top",
    "containerId": null,
    "lineHeight": 1.15,
-   "autoResize": true
+   "autoResize": true,
+   "hasTextLink": false,
+   "index": "b0c",
+   "created": null,
+   "labelPosition": null,
+   "baseFontSize": null
   },
   {
    "id": "legend-solid",
@@ -4557,11 +5009,11 @@ Routes /search
    "frameId": null,
    "roundness": null,
    "seed": 1103,
-   "version": 3,
-   "versionNonce": 23566,
+   "version": 4,
+   "versionNonce": 441595690,
    "isDeleted": false,
    "boundElements": [],
-   "updated": 1795600000000,
+   "updated": 1796099551210,
    "link": null,
    "locked": false,
    "points": [
@@ -4579,14 +5031,17 @@ Routes /search
    "endBinding": null,
    "startArrowhead": null,
    "endArrowhead": "arrow",
-   "elbowed": false
+   "elbowed": false,
+   "index": "b0d",
+   "created": null,
+   "hasTextLink": false
   },
   {
    "id": "4bd61fdf",
    "type": "text",
    "x": 896,
    "y": 1482,
-   "width": 141.0,
+   "width": 129.40785217285156,
    "height": 18.4,
    "angle": 0,
    "strokeColor": "#1a1a1a",
@@ -4600,11 +5055,11 @@ Routes /search
    "frameId": null,
    "roundness": null,
    "seed": 1104,
-   "version": 3,
-   "versionNonce": 23573,
+   "version": 4,
+   "versionNonce": 342861942,
    "isDeleted": false,
    "boundElements": [],
-   "updated": 1795600000000,
+   "updated": 1796099551210,
    "link": null,
    "locked": false,
    "text": "Call (HTTPS, RESP)",
@@ -4616,7 +5071,12 @@ Routes /search
    "verticalAlign": "top",
    "containerId": null,
    "lineHeight": 1.15,
-   "autoResize": true
+   "autoResize": true,
+   "hasTextLink": false,
+   "index": "b0e",
+   "created": null,
+   "labelPosition": null,
+   "baseFontSize": null
   },
   {
    "id": "legend-dashed",
@@ -4637,11 +5097,11 @@ Routes /search
    "frameId": null,
    "roundness": null,
    "seed": 1105,
-   "version": 3,
-   "versionNonce": 23580,
+   "version": 4,
+   "versionNonce": 1779810794,
    "isDeleted": false,
    "boundElements": [],
-   "updated": 1795600000000,
+   "updated": 1796099551210,
    "link": null,
    "locked": false,
    "points": [
@@ -4659,14 +5119,17 @@ Routes /search
    "endBinding": null,
    "startArrowhead": null,
    "endArrowhead": "arrow",
-   "elbowed": false
+   "elbowed": false,
+   "index": "b0f",
+   "created": null,
+   "hasTextLink": false
   },
   {
    "id": "f91574f7",
    "type": "text",
    "x": 896,
    "y": 1506,
-   "width": 115.0,
+   "width": 102.81588745117188,
    "height": 18.4,
    "angle": 0,
    "strokeColor": "#1a1a1a",
@@ -4680,11 +5143,11 @@ Routes /search
    "frameId": null,
    "roundness": null,
    "seed": 1106,
-   "version": 3,
-   "versionNonce": 23587,
+   "version": 4,
+   "versionNonce": 1016015286,
    "isDeleted": false,
    "boundElements": [],
-   "updated": 1795600000000,
+   "updated": 1796099551210,
    "link": null,
    "locked": false,
    "text": "Kafka message",
@@ -4696,15 +5159,20 @@ Routes /search
    "verticalAlign": "top",
    "containerId": null,
    "lineHeight": 1.15,
-   "autoResize": true
+   "autoResize": true,
+   "hasTextLink": false,
+   "index": "b0g",
+   "created": null,
+   "labelPosition": null,
+   "baseFontSize": null
   },
   {
    "id": "51fe4ad8",
    "type": "text",
    "x": 840,
    "y": 1536,
-   "width": 337.0,
-   "height": 110.4,
+   "width": 311.75970458984375,
+   "height": 110.39999999999999,
    "angle": 0,
    "strokeColor": "#1a1a1a",
    "backgroundColor": "transparent",
@@ -4717,11 +5185,11 @@ Routes /search
    "frameId": null,
    "roundness": null,
    "seed": 1107,
-   "version": 3,
-   "versionNonce": 23594,
+   "version": 4,
+   "versionNonce": 1989801130,
    "isDeleted": false,
    "boundElements": [],
-   "updated": 1795600000000,
+   "updated": 1796099551210,
    "link": null,
    "locked": false,
    "text": "Stacked boxes = number of running instances.\nArrow points from caller to callee.\nEvent has no REST route.\nAccount, Catalogue and Rating also\nuse Kafka; those links are in the\nbackend container diagram.",
@@ -4733,14 +5201,19 @@ Routes /search
    "verticalAlign": "top",
    "containerId": null,
    "lineHeight": 1.15,
-   "autoResize": true
+   "autoResize": true,
+   "hasTextLink": false,
+   "index": "b0h",
+   "created": null,
+   "labelPosition": null,
+   "baseFontSize": null
   },
   {
    "id": "r_gw_sea",
    "type": "arrow",
    "x": 1086,
    "y": 492.0,
-   "width": 244,
+   "width": 300.88,
    "height": 670.0,
    "angle": 0,
    "strokeColor": "#555555",
@@ -4754,11 +5227,11 @@ Routes /search
    "frameId": null,
    "roundness": null,
    "seed": 119928439,
-   "version": 1,
-   "versionNonce": 7420,
+   "version": 177,
+   "versionNonce": 1840018858,
    "isDeleted": false,
-   "boundElements": null,
-   "updated": 1795600000000,
+   "boundElements": [],
+   "updated": 1796100025732,
    "link": null,
    "locked": false,
    "points": [
@@ -4767,15 +5240,15 @@ Routes /search
      0.0
     ],
     [
-     14,
+     28.8,
      0.0
     ],
     [
-     14,
+     28.8,
      670.0
     ],
     [
-     -230,
+     -272.08,
      670.0
     ]
    ],
@@ -4785,27 +5258,24 @@ Routes /search
    "elbowed": false,
    "startBinding": {
     "elementId": "api_gateway",
-    "mode": "orbit",
-    "fixedPoint": [
-     0.7853982300884956,
-     0.5001
-    ]
+    "focus": 0,
+    "gap": 6
    },
    "endBinding": {
-    "elementId": "search_service",
-    "mode": "orbit",
-    "fixedPoint": [
-     0.5,
-     0.5001
-    ]
-   }
+    "elementId": "search_service-back1",
+    "focus": 0,
+    "gap": 6
+   },
+   "index": "b0i",
+   "created": null,
+   "hasTextLink": false
   },
   {
    "id": "5ea4c4a1",
    "type": "text",
-   "x": 862,
-   "y": 1119.0,
-   "width": 116.0,
+   "x": 821.916287534122,
+   "y": 1117.2,
+   "width": 103.77589416503906,
    "height": 36.8,
    "angle": 0,
    "strokeColor": "#1a1a1a",
@@ -4819,11 +5289,11 @@ Routes /search
    "frameId": null,
    "roundness": null,
    "seed": 55989779,
-   "version": 1,
-   "versionNonce": 7427,
+   "version": 92,
+   "versionNonce": 1152549430,
    "isDeleted": false,
-   "boundElements": null,
-   "updated": 1795600000000,
+   "boundElements": [],
+   "updated": 1796100026833,
    "link": null,
    "locked": false,
    "text": "Routes /search\n[HTTPS]",
@@ -4835,14 +5305,77 @@ Routes /search
    "verticalAlign": "top",
    "containerId": null,
    "lineHeight": 1.15,
-   "autoResize": true
+   "autoResize": true,
+   "hasTextLink": false,
+   "index": "b0j",
+   "created": null,
+   "labelPosition": null,
+   "baseFontSize": null
   }
  ],
  "appState": {
   "theme": "light",
   "viewBackgroundColor": "#ffffff",
+  "currentItemStrokeColor": "#1e1e1e",
+  "currentItemBackgroundColor": "transparent",
+  "currentItemFillStyle": "solid",
+  "currentItemStickynoteStrokeColor": "#1e1e1e",
+  "currentItemStrokeWidthKey": "medium",
+  "currentItemStrokeVariability": "constant",
+  "currentItemStrokeStyle": "solid",
+  "currentItemRoughness": 1,
+  "currentItemOpacity": 100,
   "currentItemFontFamily": 7,
-  "gridSize": 20
+  "currentItemFontSize": 20,
+  "currentItemTextAlign": "left",
+  "currentItemStartArrowhead": null,
+  "currentItemEndArrowhead": "arrow",
+  "currentItemArrowType": "round",
+  "currentItemFrameRole": null,
+  "scrollX": 627.3355862225399,
+  "scrollY": 69.21269692240435,
+  "zoom": {
+   "value": 0.5292
+  },
+  "currentItemRoundness": "round",
+  "gridSize": 20,
+  "gridStep": 5,
+  "gridModeEnabled": false,
+  "gridColor": {
+   "Bold": "rgba(179, 179, 179, 0.5)",
+   "Regular": "rgba(204, 204, 204, 0.5)"
+  },
+  "colorTopPicks": {
+   "elementStroke": null,
+   "elementBackground": null,
+   "bucketFill": null,
+   "stickyNoteStroke": null,
+   "stickyNoteBackground": null
+  },
+  "fontTopPicks": null,
+  "currentStrokeOptions": null,
+  "frameRendering": {
+   "enabled": true,
+   "clip": true,
+   "name": true,
+   "outline": true,
+   "markerName": true,
+   "markerEnabled": true
+  },
+  "objectsSnapModeEnabled": false,
+  "activeTool": {
+   "type": "selection",
+   "customType": null,
+   "locked": false,
+   "fromSelection": false,
+   "lastActiveTool": null
+  },
+  "disableContextMenu": false,
+  "bindingPreference": "enabled",
+  "isMidpointSnappingEnabled": true,
+  "boxSelectionMode": "contain",
+  "inputDevice": "auto",
+  "showHints": true
  },
  "files": {}
 }

@@ -47,16 +47,16 @@
 <text x="277.50" y="811.44" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">answer means</text>
 <text x="277.50" y="829.84" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">503 (fail</text>
 <text x="277.50" y="848.24" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">closed)</text>
-<rect x="440.00" y="670.00" width="140.00" height="200.00" rx="14.0" fill="#438DD5" stroke="#2E6295" stroke-width="2"/>
-<rect x="430.00" y="660.00" width="140.00" height="200.00" rx="14.0" fill="#438DD5" stroke="#2E6295" stroke-width="2"/>
-<text x="500.00" y="701.04" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">Account Service</text>
-<text x="500.00" y="719.44" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">x 2</text>
-<text x="500.00" y="737.84" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">[Container:</text>
-<text x="500.00" y="756.24" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">Spring Boot]</text>
-<text x="500.00" y="774.64" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">Only issuer of</text>
-<text x="500.00" y="793.04" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">signed and</text>
-<text x="500.00" y="811.44" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">encrypted JWE</text>
-<text x="500.00" y="829.84" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">tokens</text>
+<rect x="432.04" y="670.00" width="140.00" height="200.00" rx="14.0" fill="#438DD5" stroke="#2E6295" stroke-width="2"/>
+<rect x="422.04" y="660.00" width="140.00" height="200.00" rx="14.0" fill="#438DD5" stroke="#2E6295" stroke-width="2"/>
+<text x="492.04" y="701.04" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">Account Service</text>
+<text x="492.04" y="719.44" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">x 2</text>
+<text x="492.04" y="737.84" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">[Container:</text>
+<text x="492.04" y="756.24" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">Spring Boot]</text>
+<text x="492.04" y="774.64" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">Only issuer of</text>
+<text x="492.04" y="793.04" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">signed and</text>
+<text x="492.04" y="811.44" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">encrypted JWE</text>
+<text x="492.04" y="829.84" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">tokens</text>
 <rect x="602.00" y="660.00" width="140.00" height="200.00" rx="14.0" fill="#438DD5" stroke="#2E6295" stroke-width="2"/>
 <text x="672.00" y="701.04" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">Catalogue</text>
 <text x="672.00" y="719.44" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">Service</text>
@@ -82,21 +82,21 @@
 <text x="996.00" y="783.84" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">Either instance</text>
 <text x="996.00" y="802.24" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">serves REST and</text>
 <text x="996.00" y="820.64" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">Kafka requests</text>
-<rect x="240.00" y="974.00" width="760.00" height="80.00" rx="14.0" fill="#438DD5" stroke="#2E6295" stroke-width="2"/>
-<rect x="230.00" y="964.00" width="760.00" height="80.00" rx="14.0" fill="#438DD5" stroke="#2E6295" stroke-width="2"/>
-<text x="610.00" y="991.04" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">Discovery Service x 2</text>
-<text x="610.00" y="1009.44" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">[Container: Eureka]</text>
-<text x="610.00" y="1027.84" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">Registry of instances; one credential per service</text>
-<rect x="650.00" y="1124.00" width="200.00" height="86.00" rx="14.0" fill="#438DD5" stroke="#2E6295" stroke-width="2"/>
-<rect x="640.00" y="1114.00" width="200.00" height="86.00" rx="14.0" fill="#438DD5" stroke="#2E6295" stroke-width="2"/>
-<text x="740.00" y="1134.84" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">Search Service x 2</text>
-<text x="740.00" y="1153.24" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">[Container: Spring Boot]</text>
-<text x="740.00" y="1171.64" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">Answers CP and provider</text>
-<text x="740.00" y="1190.04" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">search</text>
-<rect x="330.00" y="1114.00" width="220.00" height="86.00" rx="14.0" fill="#438DD5" stroke="#2E6295" stroke-width="2"/>
-<text x="440.00" y="1144.04" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">Event Notification Service</text>
-<text x="440.00" y="1162.44" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">[Container: Spring Boot]</text>
-<text x="440.00" y="1180.84" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">Regional event suggestions</text>
+<rect x="221.80" y="974.00" width="760.00" height="80.00" rx="14.0" fill="#438DD5" stroke="#2E6295" stroke-width="2"/>
+<rect x="211.80" y="964.00" width="760.00" height="80.00" rx="14.0" fill="#438DD5" stroke="#2E6295" stroke-width="2"/>
+<text x="591.80" y="991.04" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">Discovery Service x 2</text>
+<text x="591.80" y="1009.44" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">[Container: Eureka]</text>
+<text x="591.80" y="1027.84" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">Registry of instances; one credential per service</text>
+<rect x="607.92" y="1124.00" width="200.00" height="86.00" rx="14.0" fill="#438DD5" stroke="#2E6295" stroke-width="2"/>
+<rect x="597.92" y="1114.00" width="200.00" height="86.00" rx="14.0" fill="#438DD5" stroke="#2E6295" stroke-width="2"/>
+<text x="697.92" y="1134.84" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">Search Service x 2</text>
+<text x="697.92" y="1153.24" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">[Container: Spring Boot]</text>
+<text x="697.92" y="1171.64" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">Answers CP and provider</text>
+<text x="697.92" y="1190.04" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">search</text>
+<rect x="312.94" y="1112.86" width="220.00" height="86.00" rx="14.0" fill="#438DD5" stroke="#2E6295" stroke-width="2"/>
+<text x="422.94" y="1142.90" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">Event Notification Service</text>
+<text x="422.94" y="1161.30" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">[Container: Spring Boot]</text>
+<text x="422.94" y="1179.70" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">Regional event suggestions</text>
 <rect x="30.00" y="1270.00" width="1050.00" height="70.00" rx="14.0" fill="#438DD5" stroke="#2E6295" stroke-width="2"/>
 <text x="555.00" y="1292.04" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">Kafka Broker</text>
 <text x="555.00" y="1310.44" font-family="'Lilita One'" font-size="16" fill="#ffffff" text-anchor="middle" xml:space="preserve">[Container: Kafka KRaft]</text>
@@ -130,98 +130,102 @@
 <text x="87.00" y="607.44" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="end" xml:space="preserve">[HTTPS]</text>
 <polyline points="277.50,540.00 277.50,646.00" fill="none" stroke="#555555" stroke-width="2"/>
 <polyline points="272.50,635.00 277.50,646.00 282.50,635.00" fill="none" stroke="#555555" stroke-width="2"/>
-<text x="285.50" y="562.64" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="start" xml:space="preserve">Checks revoked tokens,</text>
-<text x="285.50" y="581.04" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="start" xml:space="preserve">read only [RESP]</text>
-<polyline points="500.00,540.00 500.00,654.00" fill="none" stroke="#555555" stroke-width="2"/>
-<polyline points="495.00,643.00 500.00,654.00 505.00,643.00" fill="none" stroke="#555555" stroke-width="2"/>
-<text x="492.00" y="606.64" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="end" xml:space="preserve">Routes /auth,</text>
-<text x="492.00" y="625.04" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="end" xml:space="preserve">/providers</text>
-<text x="492.00" y="643.44" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="end" xml:space="preserve">[HTTPS]</text>
+<text x="285.50" y="562.64" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="start" xml:space="preserve">Checks</text>
+<text x="285.50" y="581.04" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="start" xml:space="preserve">revoked</text>
+<text x="285.50" y="599.44" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="start" xml:space="preserve">tokens,</text>
+<text x="285.50" y="617.84" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="start" xml:space="preserve">read only</text>
+<text x="285.50" y="636.24" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="start" xml:space="preserve">[RESP]</text>
+<polyline points="492.04,540.00 492.04,654.00" fill="none" stroke="#555555" stroke-width="2"/>
+<polyline points="487.04,643.00 492.04,654.00 497.04,643.00" fill="none" stroke="#555555" stroke-width="2"/>
+<text x="484.04" y="572.52" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="end" xml:space="preserve">Routes /auth,</text>
+<text x="484.04" y="590.92" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="end" xml:space="preserve">/providers</text>
+<text x="484.04" y="609.32" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="end" xml:space="preserve">[HTTPS]</text>
 <polyline points="672.00,540.00 672.00,654.00" fill="none" stroke="#555555" stroke-width="2"/>
 <polyline points="667.00,643.00 672.00,654.00 677.00,643.00" fill="none" stroke="#555555" stroke-width="2"/>
-<text x="664.00" y="570.64" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="end" xml:space="preserve">Routes /branches,</text>
-<text x="664.00" y="589.04" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="end" xml:space="preserve">/rooms,</text>
-<text x="664.00" y="607.44" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="end" xml:space="preserve">/discounts,</text>
-<text x="664.00" y="625.84" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="end" xml:space="preserve">/locations [HTTPS]</text>
-<polyline points="185.00,540.00 185.00,990.67 224.00,990.67" fill="none" stroke="#555555" stroke-width="2"/>
-<polyline points="213.00,995.67 224.00,990.67 213.00,985.67" fill="none" stroke="#555555" stroke-width="2"/>
+<text x="664.00" y="563.82" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="end" xml:space="preserve">Routes /branches,</text>
+<text x="664.00" y="582.22" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="end" xml:space="preserve">/rooms,</text>
+<text x="664.00" y="600.62" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="end" xml:space="preserve">/discounts,</text>
+<text x="664.00" y="619.02" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="end" xml:space="preserve">/locations [HTTPS]</text>
+<polyline points="184.98,540.00 184.98,990.67 205.80,990.67" fill="none" stroke="#555555" stroke-width="2"/>
+<polyline points="194.80,995.67 205.80,990.67 194.80,985.67" fill="none" stroke="#555555" stroke-width="2"/>
 <text x="193.00" y="894.64" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="start" xml:space="preserve">Resolves service</text>
 <text x="193.00" y="913.04" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="start" xml:space="preserve">instances [HTTPS]</text>
 <polyline points="834.00,540.00 834.00,654.00" fill="none" stroke="#555555" stroke-width="2"/>
 <polyline points="829.00,643.00 834.00,654.00 839.00,643.00" fill="none" stroke="#555555" stroke-width="2"/>
-<text x="826.00" y="606.64" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="end" xml:space="preserve">Routes /ratings</text>
-<text x="826.00" y="625.04" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="end" xml:space="preserve">[HTTPS]</text>
+<text x="827.14" y="585.03" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="end" xml:space="preserve">Routes /ratings</text>
+<text x="827.14" y="603.43" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="end" xml:space="preserve">[HTTPS]</text>
 <polyline points="996.00,540.00 996.00,654.00" fill="none" stroke="#555555" stroke-width="2"/>
 <polyline points="991.00,643.00 996.00,654.00 1001.00,643.00" fill="none" stroke="#555555" stroke-width="2"/>
-<text x="988.00" y="588.64" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="end" xml:space="preserve">Routes /bookings</text>
-<text x="988.00" y="607.04" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="end" xml:space="preserve">to healthy</text>
-<text x="988.00" y="625.44" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="end" xml:space="preserve">instance [HTTPS]</text>
-<polyline points="424.00,760.00 359.00,760.00" fill="none" stroke="#555555" stroke-width="2"/>
-<polyline points="370.00,755.00 359.00,760.00 370.00,765.00" fill="none" stroke="#555555" stroke-width="2"/>
-<text x="387.50" y="712.64" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="middle" xml:space="preserve">Revokes</text>
-<text x="387.50" y="731.04" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="middle" xml:space="preserve">tokens</text>
-<text x="387.50" y="749.44" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="middle" xml:space="preserve">[RESP]</text>
-<polyline points="500.00,876.00 500.00,958.00" fill="none" stroke="#555555" stroke-width="2"/>
-<polyline points="495.00,947.00 500.00,958.00 505.00,947.00" fill="none" stroke="#555555" stroke-width="2"/>
-<text x="492.00" y="894.64" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="end" xml:space="preserve">Registers,</text>
-<text x="492.00" y="913.04" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="end" xml:space="preserve">sends</text>
-<text x="492.00" y="931.44" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="end" xml:space="preserve">heartbeat</text>
-<text x="492.00" y="949.84" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="end" xml:space="preserve">[HTTPS]</text>
+<text x="984.59" y="576.13" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="end" xml:space="preserve">Routes /bookings</text>
+<text x="984.59" y="594.53" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="end" xml:space="preserve">to healthy</text>
+<text x="984.59" y="612.93" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="end" xml:space="preserve">instance [HTTPS]</text>
+<text x="384.09" y="708.09" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="middle" xml:space="preserve">Revokes</text>
+<text x="384.09" y="726.49" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="middle" xml:space="preserve">tokens</text>
+<text x="384.09" y="744.89" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="middle" xml:space="preserve">[RESP]</text>
+<polyline points="416.04,760.02 351.00,760.02" fill="none" stroke="#555555" stroke-width="2"/>
+<polyline points="362.00,755.02 351.00,760.02 362.00,765.02" fill="none" stroke="#555555" stroke-width="2"/>
+<polyline points="492.04,876.00 492.04,958.00" fill="none" stroke="#555555" stroke-width="2"/>
+<polyline points="487.04,947.00 492.04,958.00 497.04,947.00" fill="none" stroke="#555555" stroke-width="2"/>
+<text x="480.63" y="890.09" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="end" xml:space="preserve">Registers,</text>
+<text x="480.63" y="908.49" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="end" xml:space="preserve">sends</text>
+<text x="480.63" y="926.89" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="end" xml:space="preserve">heartbeat</text>
+<text x="480.63" y="945.29" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="end" xml:space="preserve">[HTTPS]</text>
 <polyline points="672.00,866.00 672.00,958.00" fill="none" stroke="#555555" stroke-width="2"/>
 <polyline points="667.00,947.00 672.00,958.00 677.00,947.00" fill="none" stroke="#555555" stroke-width="2"/>
-<text x="664.00" y="894.64" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="end" xml:space="preserve">Registers,</text>
-<text x="664.00" y="913.04" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="end" xml:space="preserve">sends</text>
-<text x="664.00" y="931.44" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="end" xml:space="preserve">heartbeat</text>
-<text x="664.00" y="949.84" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="end" xml:space="preserve">[HTTPS]</text>
+<text x="660.59" y="885.54" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="end" xml:space="preserve">Registers,</text>
+<text x="660.59" y="903.94" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="end" xml:space="preserve">sends</text>
+<text x="660.59" y="922.34" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="end" xml:space="preserve">heartbeat</text>
+<text x="660.59" y="940.74" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="end" xml:space="preserve">[HTTPS]</text>
+<text x="821.45" y="882.13" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="end" xml:space="preserve">Registers,</text>
+<text x="821.45" y="900.53" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="end" xml:space="preserve">sends</text>
+<text x="821.45" y="918.93" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="end" xml:space="preserve">heartbeat</text>
+<text x="821.45" y="937.33" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="end" xml:space="preserve">[HTTPS]</text>
 <polyline points="834.00,866.00 834.00,958.00" fill="none" stroke="#555555" stroke-width="2"/>
 <polyline points="829.00,947.00 834.00,958.00 839.00,947.00" fill="none" stroke="#555555" stroke-width="2"/>
-<text x="826.00" y="894.64" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="end" xml:space="preserve">Registers,</text>
-<text x="826.00" y="913.04" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="end" xml:space="preserve">sends</text>
-<text x="826.00" y="931.44" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="end" xml:space="preserve">heartbeat</text>
-<text x="826.00" y="949.84" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="end" xml:space="preserve">[HTTPS]</text>
-<polyline points="116.67,866.00 116.67,1017.33 224.00,1017.33" fill="none" stroke="#555555" stroke-width="2"/>
-<polyline points="213.00,1022.33 224.00,1017.33 213.00,1012.33" fill="none" stroke="#555555" stroke-width="2"/>
+<polyline points="116.67,866.00 116.67,1017.33 205.80,1017.33" fill="none" stroke="#555555" stroke-width="2"/>
+<polyline points="194.80,1022.33 205.80,1017.33 194.80,1012.33" fill="none" stroke="#555555" stroke-width="2"/>
 <text x="90.00" y="1039.97" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="start" xml:space="preserve">Registers,</text>
 <text x="90.00" y="1058.37" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="start" xml:space="preserve">sends</text>
 <text x="90.00" y="1076.77" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="start" xml:space="preserve">heartbeat</text>
 <text x="90.00" y="1095.17" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="start" xml:space="preserve">[HTTPS]</text>
-<polyline points="972.67,876.00 972.67,958.00" fill="none" stroke="#555555" stroke-width="2"/>
-<polyline points="967.67,947.00 972.67,958.00 977.67,947.00" fill="none" stroke="#555555" stroke-width="2"/>
-<text x="964.67" y="894.64" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="end" xml:space="preserve">Registers,</text>
-<text x="964.67" y="913.04" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="end" xml:space="preserve">sends</text>
-<text x="964.67" y="931.44" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="end" xml:space="preserve">heartbeat</text>
-<text x="964.67" y="949.84" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="end" xml:space="preserve">[HTTPS]</text>
-<polyline points="745.00,1108.00 745.00,1060.00" fill="none" stroke="#555555" stroke-width="2"/>
-<polyline points="750.00,1071.00 745.00,1060.00 740.00,1071.00" fill="none" stroke="#555555" stroke-width="2"/>
-<text x="753.00" y="1080.64" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="start" xml:space="preserve">Registers, sends</text>
-<text x="753.00" y="1099.04" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="start" xml:space="preserve">heartbeat [HTTPS]</text>
-<polyline points="440.00,1108.00 440.00,1060.00" fill="none" stroke="#555555" stroke-width="2"/>
-<polyline points="445.00,1071.00 440.00,1060.00 435.00,1071.00" fill="none" stroke="#555555" stroke-width="2"/>
-<text x="448.00" y="1080.64" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="start" xml:space="preserve">Registers, sends</text>
-<text x="448.00" y="1099.04" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="start" xml:space="preserve">heartbeat [HTTPS]</text>
+<polyline points="955.80,876.00 955.80,958.00" fill="none" stroke="#555555" stroke-width="2"/>
+<polyline points="950.80,947.00 955.80,958.00 960.80,947.00" fill="none" stroke="#555555" stroke-width="2"/>
+<text x="947.61" y="884.40" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="end" xml:space="preserve">Registers,</text>
+<text x="947.61" y="902.80" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="end" xml:space="preserve">sends</text>
+<text x="947.61" y="921.20" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="end" xml:space="preserve">heartbeat</text>
+<text x="947.61" y="939.60" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="end" xml:space="preserve">[HTTPS]</text>
+<polyline points="697.92,1108.00 697.92,1060.00" fill="none" stroke="#555555" stroke-width="2"/>
+<polyline points="702.92,1071.00 697.92,1060.00 692.92,1071.00" fill="none" stroke="#555555" stroke-width="2"/>
+<text x="717.74" y="1085.19" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="start" xml:space="preserve">Registers, sends</text>
+<text x="717.74" y="1103.59" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="start" xml:space="preserve">heartbeat [HTTPS]</text>
+<polyline points="422.94,1106.86 422.94,1060.00" fill="none" stroke="#555555" stroke-width="2"/>
+<polyline points="427.94,1071.00 422.94,1060.00 417.94,1071.00" fill="none" stroke="#555555" stroke-width="2"/>
+<text x="440.04" y="1082.91" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="start" xml:space="preserve">Registers, sends</text>
+<text x="440.04" y="1101.31" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="start" xml:space="preserve">heartbeat [HTTPS]</text>
 <polyline points="73.33,866.00 73.33,1264.00" fill="none" stroke="#555555" stroke-width="2" stroke-dasharray="8 6"/>
 <polyline points="68.33,1253.00 73.33,1264.00 78.33,1253.00" fill="none" stroke="#555555" stroke-width="2"/>
 <text x="81.33" y="1154.64" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="start" xml:space="preserve">Consumes and</text>
 <text x="81.33" y="1173.04" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="start" xml:space="preserve">publishes</text>
 <text x="81.33" y="1191.44" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="start" xml:space="preserve">[Kafka]</text>
-<polyline points="1019.33,876.00 1019.33,1264.00" fill="none" stroke="#555555" stroke-width="2" stroke-dasharray="8 6"/>
-<polyline points="1014.33,1253.00 1019.33,1264.00 1024.33,1253.00" fill="none" stroke="#555555" stroke-width="2"/>
-<text x="1011.33" y="1214.64" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="end" xml:space="preserve">One group</text>
-<text x="1011.33" y="1233.04" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="end" xml:space="preserve">consumes,</text>
-<text x="1011.33" y="1251.44" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="end" xml:space="preserve">publishes [Kafka]</text>
-<polyline points="745.00,1216.00 745.00,1264.00" fill="none" stroke="#555555" stroke-width="2" stroke-dasharray="8 6"/>
-<polyline points="740.00,1253.00 745.00,1264.00 750.00,1253.00" fill="none" stroke="#555555" stroke-width="2"/>
-<text x="737.00" y="1236.64" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="end" xml:space="preserve">Consumes,</text>
-<text x="737.00" y="1255.04" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="end" xml:space="preserve">publishes [Kafka]</text>
-<polyline points="440.00,1206.00 440.00,1264.00" fill="none" stroke="#555555" stroke-width="2" stroke-dasharray="8 6"/>
-<polyline points="435.00,1253.00 440.00,1264.00 445.00,1253.00" fill="none" stroke="#555555" stroke-width="2"/>
-<text x="448.00" y="1236.64" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="start" xml:space="preserve">Consumes,</text>
-<text x="448.00" y="1255.04" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="start" xml:space="preserve">publishes [Kafka]</text>
-<polyline points="1130.00,214.00 1130.00,1305.00 1086.00,1305.00" fill="none" stroke="#555555" stroke-width="2" stroke-dasharray="8 6"/>
+<polyline points="1006.09,876.00 1006.09,1264.00" fill="none" stroke="#555555" stroke-width="2" stroke-dasharray="8 6"/>
+<polyline points="1001.09,1253.00 1006.09,1264.00 1011.09,1253.00" fill="none" stroke="#555555" stroke-width="2"/>
+<text x="1099.14" y="964.75" font-family="'Lilita One'" font-size="16.809356581766366" fill="#1a1a1a" text-anchor="end" xml:space="preserve">One group</text>
+<text x="1099.14" y="984.08" font-family="'Lilita One'" font-size="16.809356581766366" fill="#1a1a1a" text-anchor="end" xml:space="preserve">consumes,</text>
+<text x="1099.14" y="1003.41" font-family="'Lilita One'" font-size="16.809356581766366" fill="#1a1a1a" text-anchor="end" xml:space="preserve">publishes</text>
+<text x="1099.14" y="1022.74" font-family="'Lilita One'" font-size="16.809356581766366" fill="#1a1a1a" text-anchor="end" xml:space="preserve">[Kafka]</text>
+<polyline points="697.92,1216.00 697.92,1264.00" fill="none" stroke="#555555" stroke-width="2" stroke-dasharray="8 6"/>
+<polyline points="692.92,1253.00 697.92,1264.00 702.92,1253.00" fill="none" stroke="#555555" stroke-width="2"/>
+<text x="401.47" y="1229.82" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="end" xml:space="preserve">Consumes,</text>
+<text x="401.47" y="1248.22" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="end" xml:space="preserve">publishes [Kafka]</text>
+<polyline points="422.94,1204.86 422.94,1264.00" fill="none" stroke="#555555" stroke-width="2" stroke-dasharray="8 6"/>
+<polyline points="417.94,1253.00 422.94,1264.00 427.94,1253.00" fill="none" stroke="#555555" stroke-width="2"/>
+<text x="723.25" y="1235.50" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="start" xml:space="preserve">Consumes,</text>
+<text x="723.25" y="1253.90" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="start" xml:space="preserve">publishes [Kafka]</text>
+<polyline points="1145.92,214.00 1145.92,1305.00 1086.00,1305.00" fill="none" stroke="#555555" stroke-width="2" stroke-dasharray="8 6"/>
 <polyline points="1097.00,1300.00 1086.00,1305.00 1097.00,1310.00" fill="none" stroke="#555555" stroke-width="2"/>
-<text x="1122.00" y="266.64" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="end" xml:space="preserve">Booking and search</text>
-<text x="1122.00" y="285.04" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="end" xml:space="preserve">requests, outcomes</text>
-<text x="1122.00" y="303.44" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="end" xml:space="preserve">[Kafka, SASL_SSL]</text>
+<text x="1134.51" y="285.98" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="end" xml:space="preserve">Booking and search</text>
+<text x="1134.51" y="304.38" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="end" xml:space="preserve">requests, outcomes</text>
+<text x="1134.51" y="322.78" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="end" xml:space="preserve">[Kafka, SASL_SSL]</text>
 <polyline points="300.00,1444.00 300.00,1346.00" fill="none" stroke="#555555" stroke-width="2" stroke-dasharray="8 6"/>
 <polyline points="305.00,1357.00 300.00,1346.00 295.00,1357.00" fill="none" stroke="#555555" stroke-width="2"/>
 <text x="308.00" y="1406.64" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="start" xml:space="preserve">Partner-room messages</text>
@@ -248,8 +252,8 @@
 <text x="840.00" y="1605.84" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="start" xml:space="preserve">Account, Catalogue and Rating also</text>
 <text x="840.00" y="1624.24" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="start" xml:space="preserve">use Kafka; those links are in the</text>
 <text x="840.00" y="1642.64" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="start" xml:space="preserve">backend container diagram.</text>
-<polyline points="1086.00,492.00 1100.00,492.00 1100.00,1162.00 856.00,1162.00" fill="none" stroke="#555555" stroke-width="2"/>
-<polyline points="867.00,1157.00 856.00,1162.00 867.00,1167.00" fill="none" stroke="#555555" stroke-width="2"/>
-<text x="862.00" y="1133.64" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="start" xml:space="preserve">Routes /search</text>
-<text x="862.00" y="1152.04" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="start" xml:space="preserve">[HTTPS]</text>
+<polyline points="1086.00,492.00 1114.80,492.00 1114.80,1162.00 813.92,1162.00" fill="none" stroke="#555555" stroke-width="2"/>
+<polyline points="824.92,1157.00 813.92,1162.00 824.92,1167.00" fill="none" stroke="#555555" stroke-width="2"/>
+<text x="821.92" y="1131.84" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="start" xml:space="preserve">Routes /search</text>
+<text x="821.92" y="1150.24" font-family="'Lilita One'" font-size="16" fill="#1a1a1a" text-anchor="start" xml:space="preserve">[HTTPS]</text>
 </svg>
