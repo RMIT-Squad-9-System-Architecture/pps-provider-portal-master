@@ -66,8 +66,11 @@ Theo C4 chuẩn, SPA là **một** container: mọi module chạy chung một ti
 | State Management | Không gọi gì | Gọi backend, lưu xuống đĩa |
 | HttpUtil | URL Config, API Gateway | Import Security hay State; nhận hàm lấy token qua tham số |
 | Utility | Không gọi gì | Giữ state |
+| Locale Messages | Không gọi gì; chỉ UI của gói đọc qua hook `useT` | Chứa logic; bị Headless hay Reusable import |
 
 Hai gói không import nhau. Cần dữ liệu chung thì qua State; cần ghép màn hình thì **Page** ghép.
+
+**Đa ngôn ngữ (F11, 2026-12-01, chờ review):** ngôn ngữ ở đầu URL (`/th/bookings`), Browser Router đọc nó; nhãn `en`, `vi`, `th` nằm ở Locale Messages; headless nhận chữ đã dịch qua props. Chi tiết: [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d09-frontend-container/02-i18n-design|D09 i18n]].
 
 ```mermaid
 flowchart TB
