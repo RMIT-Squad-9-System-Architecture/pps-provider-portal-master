@@ -175,7 +175,7 @@ flowchart TB
 | FK | `branch_id` | `UUID` | Branch chứa phòng | FK |
 | - | `name` | `VARCHAR(120)` | Tên phòng, chữ Latin hoặc Thái (PQ-51) | PP-SEARCH-S03 |
 | - | `room_type` | `ENUM(BUNK_BED, SINGLE_TWIN_BED, DOUBLE_BED)` | Loại phòng để lọc và đưa vào FTS ("Single Bed") | PP-SEARCH-M01 🎁 |
-| - | `amenities` | `ENUM(FREE_WIFI, PRIVATE_BATHROOM, AIR_CONDITIONING, DISABLED_FACILITIES, KITCHEN, WASHING_MACHINE, PETS_ALLOWED)[]` | Mảng tiện nghi; lọc theo ngữ nghĩa **OR** bằng toán tử giao mảng `&&` | PP-SEARCH-S01, M01 🎁 |
+| - | `amenities` | `ENUM(FREE_WIFI, PRIVATE_BATHROOM, AIR_CONDITIONING, DISABLED_FACILITIES, KITCHEN, WASHING_MACHINE, PETS_ALLOWED)[]` | Mảng tiện nghi, không `NULL`, mặc định `{}`. Chế độ `ALL`: lọc theo **AND** bằng toán tử chứa mảng `@>`, tức listing phải có **đủ mọi** tiện nghi được chọn, và loại phòng cũng kiểm trên chính listing đó (contract 1.0.0, commit 7fe521c; phần 1 của PMS contract). Chế độ `ANY` vẫn ghép kiểu OR. Sửa 2026-12-01 (trước là OR bằng `&&`), Tran Dinh Hai sửa, Luong Chi Bach và Tran Nhat Minh đồng ý | PP-SEARCH-S01, M01 🎁 |
 | - | `max_guests` | `SMALLINT` | Số khách tối đa mỗi phòng | - |
 | - | `quantity` | `SMALLINT` | Tổng số phòng; số trống = `quantity - held - confirmed` | PP-SEARCH-S03 |
 | - | `price_per_night` | `NUMERIC(10,2)` | Giá/đêm | PP-SEARCH-S03 |
