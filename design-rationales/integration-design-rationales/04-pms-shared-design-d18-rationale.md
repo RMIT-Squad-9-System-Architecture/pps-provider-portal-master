@@ -57,7 +57,7 @@ created: 2026-11-28
 | D18-16 | Mỗi provider chỉ có một gói `PENDING_PAYMENT` (guard SM-14 T1 và unique index một phần); bấm mua lại thì mở lại order đang chờ, hoặc tạo order cho chính gói đó nếu lần gọi PayPal trước lỗi (SM-14 T1b) | Tran Dinh Hai 2026-11-30 |
 | D18-17 | `deadlineAt` gửi cho chủ phòng = `sentAt` của lần gửi + 30 s, chủ phòng cho phép lệch giờ 5 s; PMS vẫn chỉ chuyển lần gửi còn trong 10 s kể từ `sentAt` | Team 18 đề xuất ở `pms-master` PR #6 (2026-11-30) theo yêu cầu của Squad 10; Tran Dinh Hai đồng ý |
 | D18-18 | `BOOKING_NOT_FOUND` chỉ là kết quả cuối khi chủ phòng bảo đảm không create nào còn commit được cho khóa: PP Squad 9 có dòng khóa đã đóng (D18-14) nên Booking Relay báo `FAILED` `NOT_CREATED`; với `BOOKING_NOT_FOUND` trơn của PP Squad 10, Booking Relay giữ `OUTCOME_UNKNOWN` và hỏi lại với `deadlineAt` cũ tới khi có `CREATED` hoặc `CANCELLED` | K90 của Team 18; Tran Dinh Hai xác nhận 2026-11-30 |
-| D18-19 | Gửi lại outcome bằng tay tra theo `squadCode` và `orderId` của bên đặt (cả bảng lưu trữ); không thấy thì báo rõ một trong ba: create chưa có kết quả cuối, Booking Relay xác minh được là chưa từng nhận đơn đó, hoặc dữ liệu không chứng minh được bên nào (Team 19 thêm trường hợp thứ ba 2026-11-30). Không câu nào là kết quả cuối hay làm bên đặt tự hoàn tiền | Mục 10 phần Booking của Đạt; Tran Dinh Hai xác nhận 2026-11-30 |
+| D18-19 | Gửi lại outcome bằng tay tra theo `squadCode` và `orderId` của bên đặt (cả bảng lưu trữ); không thấy thì báo rõ một trong ba: create chưa có kết quả cuối, Booking Relay xác minh được là chưa từng nhận đơn đó, hoặc dữ liệu không chứng minh được bên nào (Team 19 thêm trường hợp thứ ba 2026-11-30). Không câu nào là kết quả cuối hay làm bên đặt tự hoàn tiền. Bổ sung 2026-12-01 (Team 19 yêu cầu ở `pms-master` PR #6): chỉ nhận yêu cầu qua issue ở `pms-master`, nhóm chat chỉ để báo trước; mỗi squad ghi 1 đến 2 tài khoản GitHub được nhờ cho `squadCode` của mình trong một bảng ở mục 10 phần Booking, dòng của squad nào chỉ sửa qua PR có người của squad đó duyệt; trước khi tra, gửi lại hay trả lời, người vận hành kiểm người mở issue có trong danh sách, không có thì chỉ trả lời là không có quyền với `squadCode` đó, không nói gì về đơn; kết quả trả lời ngay trong issue rồi đóng issue | Mục 10 phần Booking của Đạt; Tran Dinh Hai xác nhận 2026-11-30; bổ sung kiểm quyền Tran Dinh Hai 2026-12-01 |
 
 ## 3. Lựa chọn thay thế đã cân nhắc
 
@@ -84,7 +84,7 @@ created: 2026-11-28
 | D18-16 | Để nguyên · chặn bằng cách báo lỗi khi bấm mua lại | Provider bị thu hai lần mà thiết kế không có bước hoàn phí gói · đóng trang PayPal thì không có đường quay lại để trả hay hủy, và gói chờ chưa có order (gọi PayPal lỗi) sẽ khóa provider mãi |
 | D18-17 | Giữ 10 s, dung sai 2 s | Chủ phòng chậm hơn vài giây là đơn rơi vào `OUTCOME_UNKNOWN`; Squad 10 xin nới |
 | D18-18 | Coi mọi `BOOKING_NOT_FOUND` sau hạn là kết quả cuối | PP Squad 10 không lưu dòng khóa đã đóng; đồng hồ lệch quá dung sai thì create muộn vẫn thành booking sau khi bên đặt hoàn tiền |
-| D18-19 | Tra theo khoảng thời gian · thêm topic tra trạng thái | Bên đặt luôn biết đơn nào còn chờ · mở lại quyết định không có tra trạng thái (K82) |
+| D18-19 | Tra theo khoảng thời gian · thêm topic tra trạng thái · nhận yêu cầu qua chat · gửi yêu cầu bằng message Kafka có kiểm SASL · trưởng nhóm squad duyệt từng issue | Bên đặt luôn biết đơn nào còn chờ · mở lại quyết định không có tra trạng thái (K82) · tin nhắn chat không chứng minh người nhờ có quyền và không để lại dấu vết trên GitHub · thêm topic và ACL, trái K82, không kịp M1 · chậm hơn và vẫn phải tin tài khoản GitHub |
 
 ## 4. Trade-off và rủi ro
 
@@ -130,7 +130,7 @@ created: 2026-11-28
 | D18-16 | ✅ Tran Dinh Hai 2026-11-30 · ⏳ Luong Chi Bach review SM-14, field guide 05 · ⏳ Minh review D11, D14, note C4 05 |
 | D18-17 | ✅ Tran Dinh Hai 2026-11-30 · ⏳ Team 18 ghi dòng K mới, sửa PMS plan §5 · ⏳ Squad 10 |
 | D18-18 | ✅ Tran Dinh Hai 2026-11-30 (theo K90 của Team 18) · ⏳ Squad 10 |
-| D18-19 | ✅ Tran Dinh Hai 2026-11-30 · ⏳ Team 18, Squad 10 |
+| D18-19 | ✅ Tran Dinh Hai 2026-11-30, bổ sung kiểm quyền 2026-12-01 · ⏳ Team 18, Squad 10 |
 | Bản nháp PMS contract phần Provider Portals | 🟡 Bách review lần 1 ngày 2026-11-29 (PR #100), đã sửa theo review |
 
 ## 🔗 Liên kết kiến thức
