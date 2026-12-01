@@ -198,6 +198,8 @@ sequenceDiagram
 | `PARTNER_COLLECTED` | "Nền tảng đối tác thu tiền"; không có nút tiền |
 | `SIMULATED` | Không hiện escrow |
 
+**Ngôn ngữ (F11):** mọi chữ trên các màn hình này lấy qua `useT` ở tầng UI; mã lỗi của API dịch bằng khóa `errors.<code>`; tiền và ngày định dạng theo ngôn ngữ nhưng ngày ở vẫn theo múi giờ của branch. Không đổi component, API hay luồng duyệt. Chi tiết: [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d09-frontend-container/02-i18n-design|D09 i18n]].
+
 ## 8. Độ phủ requirement và thay đổi truy vết
 
 | ID | Đáp ứng ở |
