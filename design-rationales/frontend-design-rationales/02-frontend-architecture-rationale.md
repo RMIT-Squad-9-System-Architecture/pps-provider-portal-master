@@ -61,7 +61,7 @@ Giải thích: [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walk
 | F2 | Micro-frontend | Quá nặng cho 3 người, không có yêu cầu |
 | F3 | Next.js | Render phía server làm token trong bộ nhớ và cookie phức tạp hơn; app sau đăng nhập không cần SEO |
 | F3 | Context API thay Redux | Mỗi lần đổi làm render lại rộng; khó tách lớp state rõ |
-| F3 | Thư viện headless có sẵn (Radix, TanStack Table) | Dùng được nhưng không chứng minh team tự tách hành vi; phần bảng tự viết để trình bày FE-U02 |
+| F3 | Thư viện headless có sẵn (Radix, TanStack Table) | Dùng được nhưng không chứng minh team tự tách hành vi; phần bảng tự viết để trình bày FE-U02. [[assignment-requirements/forum-qna/discussion-08/03-interpretation\|Forum D08]] (2026-12-01): thầy cho dùng thư viện như ShadCN, Radix để làm đẹp hoặc dùng lại cấu trúc HTML, miễn headless để component nghiệp vụ tùy biến theo trang; M2 vẫn dùng được chúng cho dialog, select, popover |
 | F4 | Mọi dữ liệu server vào Redux | Dữ liệu cũ, nhiều code đồng bộ |
 | F4 | TanStack Query | Thêm một lớp cache phải giải trình; hook của gói đã đủ |
 | F5 | `BroadcastChannel` chia sẻ access token | Đưa token ra khỏi bộ nhớ của tab |

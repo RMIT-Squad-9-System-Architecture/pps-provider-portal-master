@@ -64,7 +64,7 @@ created: 2026-11-25
 | B7 | Chờ D10 rồi mới làm | Trễ hạn 25/11 |
 | H2 | Headless gọi API qua cấu hình URL | Headless biết backend, khó test |
 | H3 | Headless nhận nguyên service (slide W3) | Biết nhiều hơn mức cần |
-| H | Thư viện bảng có sẵn | Không chứng minh team tự tách hành vi (D09 F3) |
+| H | Thư viện bảng có sẵn | Không chứng minh team tự tách hành vi (D09 F3). [[assignment-requirements/forum-qna/discussion-08/03-interpretation\|Forum D08]]: dùng thư viện được, miễn trang tự tùy biến |
 | H | Component cấu hình bằng nhiều cờ | Mỗi màn hình mới thêm cờ |
 
 ## 4. Trade-off và rủi ro

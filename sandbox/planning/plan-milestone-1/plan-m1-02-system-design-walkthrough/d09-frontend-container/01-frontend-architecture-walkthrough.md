@@ -207,13 +207,15 @@ Bảng mã lỗi và cách hiển thị: [[technical-documents/sdd/01-edge-secur
 |---|---|---|---|---|
 | Auth | Đăng ký, kích hoạt, đăng nhập email / phone, Google, quên mật khẩu | `/auth/**` | Account | PP-REG-*, PP-LOGIN-* |
 | Profile | Hồ sơ, logo, trạng thái gói PMS (Page ghép từ gói PMS) | `/providers/**` | Account | PP-PROFILE-*, PP-PMS-S01 |
-| Property | Branch, phòng, ảnh, tiện nghi, archive phòng | `/branches/**`, `/rooms/**`, `/locations/**` | Catalogue | PP-ROOM-S01 → S06, M01 |
+| Property | Branch, phòng, ảnh, tiện nghi, archive phòng; tìm phòng của mọi provider, xem rating và comment (CL-04) | `/branches/**`, `/rooms/**`, `/locations/**`; `/search/**`; `/ratings/**` | Catalogue; Search; Rating | PP-ROOM-S01 → S06, M01; PP-SEARCH-S02 |
 | Discount | Gói giảm giá, chính sách từng phòng | `/discounts/**` | Catalogue | PP-DISCOUNT-S01 |
 | Booking | Danh sách quy trình, duyệt, hủy, archive quy trình, trạng thái tiền | `/bookings/**` | Booking | PP-BOOK-S02, PP-ROOM-M02, PP-MONEY-S01, M03, U01 🎁 |
 | Rating | Thống kê, review | `/ratings/**` | Rating | PP-RATING-* |
 | PMS | Mua gói, trạng thái, chia sẻ phòng, rating đối tác | `/pms/**` | PMS Integration | PP-PMS-S01, S02 |
 
-Không có màn hình cho PP-SEARCH-* và PP-EVENT-* (chỉ Kafka, UI ở phía CP).
+Không có màn hình cho PP-EVENT-* (chỉ Kafka, UI ở phía CP).
+
+**Provider tìm phòng ([[assignment-requirements/clarifications/04-2026-11-30-room-search-requirement|CL-04]], 2026-12-01).** PP-SEARCH-S02 nay phục vụ hai client. Với provider, trang tìm phòng nằm trong gói Property (không thêm gói, nên C4 03 không thêm box): tìm theo city và bộ lọc như CP, ra danh sách provider kèm rating tổng, chọn một provider thì ra phòng của provider đó (cách hai bước của Forum D05). Comment là dữ liệu của CP nên chỉ tải khi mở một provider, qua `/ratings/**` (Rating hỏi CP bằng `rs.rating.reviews.*`). Danh sách dùng lại `useHeadlessTable` với template `RoomCard`. Không hiện dữ liệu riêng của tài khoản khác: chỉ các trường công khai mà Search đã trả cho CP. Rating tính theo provider hay theo branch còn chờ thầy (PQ-70).
 
 **Trace một luồng (M1-P02), lễ tân duyệt booking:** Page → Booking UI → hook → `bookingService.approve` → HttpUtil → API Gateway → Booking Service → Booking DB. Lỗi `504` → hook gọi lại `GET` để đọc trạng thái thật.
 

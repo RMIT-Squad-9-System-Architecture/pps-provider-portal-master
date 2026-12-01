@@ -18,7 +18,7 @@ created: 2026-11-25
 | API Gateway | Spring Cloud Gateway (WebFlux), Resilience4j | 1, Máy 4 |
 | Discovery Service | Eureka + Spring Security | 2, Máy 4 |
 | Token Revocation Store | Redis, AOF, `noeviction` | 1, Máy 6 |
-| Token | Nimbus JOSE + JWT | Account, Gateway, 5 service có REST |
+| Token | Nimbus JOSE + JWT | Account, Gateway, 6 service có REST (thêm Search từ 2026-12-01, CL-04) |
 
 ## 2. Route
 
@@ -35,11 +35,12 @@ Tiền tố `/api/v1`. Timeout kết nối 500 ms cho mọi route.
 | `/branches/**`, `/rooms/**`, `/discounts/**`, `/locations/**` | Catalogue | JWE | 5 s; upload ảnh 30 s | |
 | `/bookings/**` | Booking | JWE | 5 s | |
 | `/ratings/**` | Rating | JWE | 12 s | Chờ một lượt Kafka 10 s; quá thì Rating trả `202` và FE hỏi lại (xác nhận ở D14) |
+| `/search/**` | Search | JWE | 5 s | Provider tìm phòng của mọi provider ([[assignment-requirements/clarifications/04-2026-11-30-room-search-requirement\|CL-04]], 2026-12-01): danh sách provider rồi phòng của một provider, cùng bộ lọc với `rs.search.*` của CP; chỉ đọc. Kết quả có rating tổng; comment lấy qua `/ratings/**` |
 | `/pms/**` | PMS Integration | JWE | 10 s | Gọi PayPal |
 | `GET /partner/locations/cities` | Catalogue | Partner key | 3 s | PP-API-01 |
 | `GET /partner/bookings/{bookingId}` | Booking | Partner key | 3 s | PP-API-09 |
 
-Không có route cho Search, Event Notification và `/actuator/**`. Đường dẫn partner khác trả `403` nếu key hợp lệ. Body tối đa 1 MB, riêng upload 6 MB (file 5 MB + phần bọc).
+Không có route cho Event Notification và `/actuator/**`. Search có route `/search/**` từ 2026-12-01 (CL-04). Đường dẫn partner khác trả `403` nếu key hợp lệ. Body tối đa 1 MB, riêng upload 6 MB (file 5 MB + phần bọc).
 
 ## 3. Filter và danh tính
 
@@ -83,7 +84,7 @@ IPv6 gộp theo `/64`. Mọi ngưỡng là cấu hình, không ghi cứng.
 | Lớp ngoài | JWE compact, `alg: dir`, `enc: A256GCM`, `cty: JWT`, `kid` |
 | Lớp trong | JWT ký `ES256`, `kid` |
 | Giữ khóa ký | Chỉ Account |
-| Giữ khóa mã hóa | Account, Gateway, Catalogue, Booking, Rating, PMS Integration |
+| Giữ khóa mã hóa | Account, Gateway, Catalogue, Booking, Rating, PMS Integration, Search (từ 2026-12-01, CL-04) |
 | Giữ khóa công khai | Như trên |
 | Kiểm khi nhận | Danh sách `alg` / `enc` cố định, `kid` đã biết, chữ ký, `iss`, `aud`, `exp` (lệch giờ tối đa 5 s), `role`, có `sid`, `jti` |
 | Xoay khóa | Phát khóa mới cho mọi bên kiểm **trước**, đổi `kid` phát ở Account, bỏ khóa cũ sau 16 phút |
