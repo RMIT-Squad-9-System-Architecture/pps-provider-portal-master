@@ -458,14 +458,14 @@ WHERE b.city_code = :city_code
   AND (:q IS NULL OR p.name_normalized LIKE '%' || :q || '%' ESCAPE '\')
   AND (:categories IS NULL OR p.provider_category = ANY (:categories))
   AND (:room_types IS NULL OR x.room_type = ANY (:room_types))
-  AND (:amenities  IS NULL OR x.amenities && :amenities)
+  AND (:amenities  IS NULL OR x.amenities @> :amenities)
 GROUP BY p.provider_id, rs.overall_average, p.name_normalized
 -- + điều kiện keyset của §7.5
 ORDER BY rs.overall_average DESC NULLS LAST, p.name_normalized COLLATE "C", p.provider_id
 LIMIT :limit + 1
 ```
 
-Đây là dạng đầy đủ để đọc; code **ghép động** các điều kiện tùy chọn thay cho `IS NULL OR` để dùng được index. `available_rooms` là cách viết gọn của phép lọc `quantity - max(held + confirmed) >= :rooms` trên các đêm ở; không có ngày thì `quantity >= :rooms`. Với `ANY`, điều kiện keyset nằm ở `HAVING`. `he` → khớp "Sheraton Hotel" và "Henry Suites". Giá trị trong một bộ lọc là lựa chọn thay thế (`&&`, `= ANY`), các bộ lọc nối AND. Index: GIN `gin_trgm_ops` trên `name_normalized`, B-tree `(city_code, provider_id)`. Từ khóa 1 - 2 ký tự không dùng được trigram nên quét trong phạm vi city; chấp nhận ở quy mô bài. `q` rỗng sau chuẩn hóa thì coi như không có `q` (nếu không `LIKE '%%'` khớp mọi tên). Chữ Thái tìm chuỗi con không cần tách từ; `pg_trgm` có sinh trigram cho chữ Thái hay không tùy `lc_ctype`, không sinh thì `LIKE` **vẫn đúng**, chỉ chậm hơn (kiểm bằng `show_trgm` ở GĐ2).
+Đây là dạng đầy đủ để đọc; code **ghép động** các điều kiện tùy chọn thay cho `IS NULL OR` để dùng được index. `available_rooms` là cách viết gọn của phép lọc `quantity - max(held + confirmed) >= :rooms` trên các đêm ở; không có ngày thì `quantity >= :rooms`. Với `ANY`, điều kiện keyset nằm ở `HAVING`. `he` → khớp "Sheraton Hotel" và "Henry Suites". Trong `roomTypes` và `providerCategories`, các giá trị là lựa chọn thay thế (`= ANY`). Trong `amenities`, một listing phải có **đủ mọi** giá trị (`@>`), và loại phòng cũng kiểm trên chính listing `x` đó, nên hai listing không cộng lại thành một kết quả; `sum(x.available)` chỉ cộng các listing qua bộ lọc. Các bộ lọc nối AND. Theo contract 1.0.0 (commit 7fe521c) và phần 1 của PMS contract; sửa 2026-12-01, trước là `&&` (OR), Tran Dinh Hai sửa, Tran Nhat Minh và Luong Chi Bach đồng ý. Danh sách `amenities` rỗng không lọc gì (`x.amenities @> '{}'` luôn đúng). Index: GIN `gin_trgm_ops` trên `name_normalized`, B-tree `(city_code, provider_id)`. Từ khóa 1 - 2 ký tự không dùng được trigram nên quét trong phạm vi city; chấp nhận ở quy mô bài. `q` rỗng sau chuẩn hóa thì coi như không có `q` (nếu không `LIKE '%%'` khớp mọi tên). Chữ Thái tìm chuỗi con không cần tách từ; `pg_trgm` có sinh trigram cho chữ Thái hay không tùy `lc_ctype`, không sinh thì `LIKE` **vẫn đúng**, chỉ chậm hơn (kiểm bằng `show_trgm` ở GĐ2).
 
 ### 7.3. `ANY` bằng Elasticsearch + PostgreSQL
 
