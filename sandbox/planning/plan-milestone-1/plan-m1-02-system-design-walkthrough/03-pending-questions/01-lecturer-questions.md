@@ -43,9 +43,10 @@ Bản nháp gửi thầy:
 | Hạng mục | Nội dung |
 |---|---|
 | Câu hỏi | [[assignment-requirements/clarifications/04-2026-11-30-room-search-requirement\|CL-04]] ghi "ratings of the **Provider Branch**" rồi "rating and comments of the **Provider**". Rating hiển thị theo provider hay theo branch? Provider tìm thấy phòng của **mọi** provider, hay chỉ của mình? |
-| Giả định đang dùng | Rating theo **provider** (như contract với CP và D18-2); provider tìm thấy phòng của mọi provider, chỉ các trường công khai (Tran Dinh Hai 2026-12-01, chờ Luong Chi Bach duyệt) |
+| Giả định đang dùng | Rating theo **provider** (như contract với CP và D18-2); provider tìm thấy phòng của mọi provider, chỉ các trường công khai (Tran Dinh Hai 2026-12-01) |
 | Ảnh hưởng | Theo branch thì phải đổi ERD Search, Rating và contract với CP. Chỉ phòng của mình thì trang tìm phòng thành bộ lọc trong Property |
 | Gửi thầy | ⚪ Hỏi trong buổi gặp thứ Tư 2026-12-02 |
+| Kết quả | ✅ Tran Dinh Hai chốt 2026-12-02: giữ cả hai giả định. Rating theo **provider**; provider tìm thấy phòng của **mọi** provider, chỉ các trường công khai. Không đổi ERD, Rating hay contract với CP. Xem Đã chốt |
 
 Bản nháp hỏi thầy:
 
