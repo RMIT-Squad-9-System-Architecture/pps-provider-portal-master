@@ -176,7 +176,7 @@ Charges the 200 USD yearly PMS plan ^wgx8JMEK
 
 Shared PMS ^rcIGJnpL
 
-[External System: Cross-squad partner] ^FQjJt4c3
+[External System: Shared by both squads] ^FQjJt4c3
 
 Shares rooms and bookings across squads ^7I42kWyH
 
@@ -5118,13 +5118,13 @@ Maps ^LsrcMpLb
 			"locked": false,
 			"id": "FQjJt4c3",
 			"type": "text",
-			"x": 4963.75,
+			"x": 4955.95,
 			"y": 1475.8683882492705,
-			"width": 296.4,
+			"width": 312,
 			"height": 18.75,
-			"text": "[External System: Cross-squad partner]",
-			"originalText": "[External System: Cross-squad partner]",
-			"rawText": "[External System: Cross-squad partner]",
+			"text": "[External System: Shared by both squads]",
+			"originalText": "[External System: Shared by both squads]",
+			"rawText": "[External System: Shared by both squads]",
 			"fontSize": 15,
 			"fontFamily": 7,
 			"textAlign": "center",

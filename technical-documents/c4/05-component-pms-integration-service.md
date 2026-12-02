@@ -5,10 +5,10 @@ aliases: [PMS Integration Service Component Diagram, D11 C4 Component, BE Compon
 status: in-progress
 created: 2026-11-26
 ---
-# 🔌 C4 L3 - PMS Integration Service (Backend component 2/2)
+# 🔌 C4 L3 - PMS Integration Service (thiết kế tham chiếu)
 
 > [!abstract] Tóm tắt
-> Component diagram của **PMS Integration Service** (D11), backend component diagram thứ hai của ARCH-D02. Sơ đồ có 18 component theo bốn tầng L1: hàng điểm vào (Controller), Service, Domain Model, Repository, cộng hai component hạ tầng. Service nói chuyện với đối tác **Shared PMS** qua Kafka và với hệ thống ngoài **PayPal Sandbox** để thu phí gói PMS 200 USD/năm. Bản v1 ngày 2026-11-26; v2 ngày 2026-11-30 thêm domain model Listing Source Replica (D11-10, Tran Dinh Hai, chờ Tran Nhat Minh review). Cách chia component, sơ đồ gọn và cách ghi topic `pms.*` đã được Tran Nhat Minh chốt (Q1 → Q4). Giao thức với Shared PMS là **PP đề xuất**, chờ CP và Squad 10 (PQ-42). Phần lấy từ D07 đã duyệt (PQ-61, 2026-11-28); phần D05, D06 chờ PQ-48, PQ-52; quota Kafka của PP đã chốt với CP (K75); đối soát commit muộn chờ PQ-55.
+> Component diagram của **PMS Integration Service** (D11), thiết kế tham chiếu: từ 2026-12-02 không còn là backend component diagram thứ hai của ARCH-D02, vì [[technical-documents/c4/10-component-catalogue-service|D20 Catalogue]] thay theo Forum D07 và D10 (người dùng duyệt). Sơ đồ có 18 component theo bốn tầng L1: hàng điểm vào (Controller), Service, Domain Model, Repository, cộng hai component hạ tầng. Service nói chuyện với đối tác **Shared PMS** qua Kafka và với hệ thống ngoài **PayPal Sandbox** để thu phí gói PMS 200 USD/năm. Bản v1 ngày 2026-11-26; v2 ngày 2026-11-30 thêm domain model Listing Source Replica (D11-10, Tran Dinh Hai, chờ Tran Nhat Minh review). Cách chia component, sơ đồ gọn và cách ghi topic `pms.*` đã được Tran Nhat Minh chốt (Q1 → Q4). Giao thức với Shared PMS là **PP đề xuất**, chờ CP và Squad 10 (PQ-42). Phần lấy từ D07 đã duyệt (PQ-61, 2026-11-28); phần D05, D06 chờ PQ-48, PQ-52; quota Kafka của PP đã chốt với CP (K75); đối soát commit muộn chờ PQ-55.
 
 **Điều hướng:** ⬆ [[technical-documents/c4/00-index|C4 Architecture]] · [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d11-be-component-room-catalogue-pms/01-pms-integration-walkthrough|D11 Walkthrough]] · ← [[technical-documents/c4/04-component-booking-service|D10 Booking Service]]
 
@@ -84,7 +84,7 @@ Cột "Trạng thái" cho biết căn cứ của trách nhiệm: ✅ là đã ch
 | Kafka Broker (`kafka_broker`) | Ngoài ranh giới | Shared with CP; topic ACLs and quotas | `[Container: Kafka KRaft]` | Kafka | BE-U02, BE-U09, INT-U01 | ✅ D03 · ✅ quota (CP K75) |
 | pms_integration (`pms_integration`) | Ngoài ranh giới | Plans, publications, source copies, forwarded bookings, ratings | `[Container: PostgreSQL]` | JDBC | BE-U03, PP-PMS-S01 | ✅ PQ-44, PQ-119 |
 | PayPal Sandbox (`payment_gateway`) | Ngoài ranh giới | Charges the 200 USD yearly PMS plan | `[External System: Payment gateway]` | HTTPS | PP-PMS-S01, ARCH-D02 | ✅ PP-PMS-S01 (thu phí gói) · 📝 PM9 (PQ-42) |
-| Shared PMS (`shared_pms`) | Ngoài ranh giới | Shares rooms and bookings across squads | `[External System: Cross-squad partner]` | Kafka, SASL_SSL | BE-U09, PP-PMS-S02, ARCH-D02 | ✅ Forum D02 §1b (PP publish phòng lên PMS) · 🤝 giao thức PQ-42 |
+| Shared PMS (`shared_pms`) | Ngoài ranh giới | Shares rooms and bookings across squads | `[External System: Shared by both squads]` | Kafka, SASL_SSL | BE-U09, PP-PMS-S02, ARCH-D02 | ✅ Forum D02 §1b (PP publish phòng lên PMS) · 🤝 giao thức PQ-42 |
 
 **Bốn việc của PMS Scheduler.** Scheduler chỉ kích hoạt, logic nằm ở Service:
 
@@ -523,7 +523,7 @@ Mã element ngoài ranh giới thống nhất với D08. Mỗi element và quan 
    "id": "shared_pms",
    "kind": "system",
    "name": "Shared PMS",
-   "tech": "Cross-squad partner",
+   "tech": "Shared by both squads",
    "desc": "Shares rooms and bookings across squads",
    "covers": [
     "BE-U09",
@@ -1031,7 +1031,7 @@ Not needed: Provider Portal phục vụ các provider trong cùng một sản ph
 
 ### 6. Security service
 
-Đối tác của ARCH-D02 trong sơ đồ này là **Shared PMS** (D08 `shared_pms`, "Cross-squad partner"), không phải Customer Portal. Danh tính provider do Account Service phát dưới dạng JWE (✅ D07 E2 về nơi giữ token). Gateway kiểm token; Security Filter của PMS Integration **kiểm lại** JWE và role trước khi cho mua gói hay xem phòng chia sẻ (✅ D07 E3, PQ-61). Shared PMS không gọi REST vào PP; nó chỉ nói chuyện qua Kafka bằng principal SASL riêng, với ACL chỉ trên `pms.*` (📝 D06 §8; 🤝 PQ-53). Secret PayPal là biến môi trường, khai báo ở DevOps registry trước GĐ3.
+(Lịch sử: trước 2026-12-02 sơ đồ này nộp cho ARCH-D02; Forum D07 xếp PMS là hệ thống ngoài nên D20 thay.) Đối tác của ARCH-D02 trong sơ đồ này là **Shared PMS** (D08 `shared_pms`, "Shared by both squads"), không phải Customer Portal. Danh tính provider do Account Service phát dưới dạng JWE (✅ D07 E2 về nơi giữ token). Gateway kiểm token; Security Filter của PMS Integration **kiểm lại** JWE và role trước khi cho mua gói hay xem phòng chia sẻ (✅ D07 E3, PQ-61). Shared PMS không gọi REST vào PP; nó chỉ nói chuyện qua Kafka bằng principal SASL riêng, với ACL chỉ trên `pms.*` (📝 D06 §8; 🤝 PQ-53). Secret PayPal là biến môi trường, khai báo ở DevOps registry trước GĐ3.
 
 ### 7. Instances and scaling
 

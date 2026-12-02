@@ -7,7 +7,7 @@ aliases: [PLAN-M1-02 D20, D20 Catalogue Component, BE Component Catalogue]
 # D20 - BE Component - Catalogue Service - Mục lục
 
 > [!abstract] Phạm vi
-> Component diagram của **Catalogue Service**: chi nhánh, listing phòng và tiện nghi, archive phòng, ảnh phòng, gói giảm giá, danh sách thành phố. Đây là **đề xuất** làm backend component diagram thứ hai của ARCH-D02 thay cho [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d11-be-component-room-catalogue-pms/00-index|D11]], vì [[assignment-requirements/forum-qna/discussion-07/03-interpretation|Forum D07]] yêu cầu giao tiếp trực tiếp với Customer Portal. Chưa review, chưa được team duyệt.
+> Component diagram của **Catalogue Service**: chi nhánh, listing phòng và tiện nghi, archive phòng, ảnh phòng, gói giảm giá, danh sách thành phố. Đây là backend component diagram thứ hai của ARCH-D02, **thay cho** [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d11-be-component-room-catalogue-pms/00-index|D11]] (người dùng duyệt 2026-12-02), vì [[assignment-requirements/forum-qna/discussion-07/03-interpretation|Forum D07]] yêu cầu giao tiếp trực tiếp với Customer Portal, và [[assignment-requirements/forum-qna/discussion-10/03-interpretation|Forum D10]] xác nhận đường qua API Gateway là trực tiếp. Sơ đồ chưa qua team review.
 >
 > **Requirement:** ARCH-D02, PP-ROOM-S01 → S06, PP-ROOM-M01, PP-DISCOUNT-S01, S02, PP-API-01, BE-U02, BE-U03 · **Đầu ra cuối:** `technical-documents/c4/` với số file `10`
 
@@ -27,7 +27,35 @@ aliases: [PLAN-M1-02 D20, D20 Catalogue Component, BE Component Catalogue]
 
 Lý do chọn Catalogue: [[design-rationales/architecture-design-rationales/15-catalogue-component-rationale|Rationale 15]].
 
+## 🧭 Vì sao report dùng D20 thay D11
+
+> [!success] Đã duyệt (2026-12-02)
+> Người dùng duyệt việc thay D11 bằng D20 ngày 2026-12-02. Team chưa review sơ đồ. Report viết đây là quyết định đã duyệt; người dùng cũng duyệt các phần từng ghi 📝 trong D20 cùng ngày; chúng dựa trên đề xuất của D05, D06, D19 (PQ-48, PQ-52, PQ-68 còn mở trong sổ PQ) nên D20 sửa theo khi các PQ đó đổi (AGENTS §3g).
+
+**Yêu cầu.** ARCH-D02 bắt nộp **đúng hai** backend component diagram. Mỗi module hoặc service được chọn phải có component giao tiếp với nhau, tương tác với subsystem partner **và** với một hệ thống bên ngoài. Sơ đồ thứ nhất là Booking (D10), nên D11 và D20 tranh nhau chỗ thứ hai.
+
+**Điều đã thay đổi.** [[assignment-requirements/forum-qna/discussion-07/02-answers|Forum D07]], giảng viên trả lời: *"we require direct communication"* và *"the Payment Service indeed does not directly talk to the partner system, so that should not be selected"*. Cùng câu trả lời xếp PMS và storage ngoài on-premise vào hệ thống bên ngoài. Partner của Provider Portal vì vậy chỉ là Customer Portal.
+
+| Điều kiện ARCH-D02 | D11 - PMS Integration | D20 - Catalogue |
+|---|---|---|
+| Component giao tiếp với nhau | ✅ | ✅ |
+| Trực tiếp với Customer Portal | ❌ Chỉ tới được CP qua Booking | ✅ CP gọi danh sách thành phố qua API Gateway (PP-API-01); giảng viên xác nhận ([[assignment-requirements/forum-qna/discussion-10/03-interpretation|Forum D10]]) |
+| Hệ thống bên ngoài | ✅ PayPal, Shared PMS | ✅ Cloudflare R2 |
+
+**Vì sao không giữ D11.** D11 coi Shared PMS là partner. Theo Forum D07, PMS là hệ thống bên ngoài, nên D11 không còn đường nào đáp ứng điều kiện partner. PQ-15 từng loại Catalogue vì "không gọi hệ thống ngoài"; lý do đó không còn đúng khi storage ngoài on-premise được tính.
+
+**Vì sao là Catalogue.** Search, Rating và Event Notification nói chuyện với CP qua Kafka nhưng không gọi hệ thống bên ngoài nào. Account có hệ thống bên ngoài nhưng không nói chuyện với CP. So sánh đầy đủ ở [[design-rationales/architecture-design-rationales/15-catalogue-component-rationale#3. Lựa chọn khác|Rationale 15 §3]].
+
+**Đánh đổi và rủi ro.**
+
+- D20 đạt điều kiện partner vì giảng viên đã xác nhận (2026-12-02, [[assignment-requirements/forum-qna/discussion-10/03-interpretation|Forum D10]]) rằng lời gọi qua API Gateway, vốn chỉ forward request, vẫn là giao tiếp trực tiếp. Điều kiện này chỉ giữ khi Gateway không thêm service nghiệp vụ trung gian.
+- Liên hệ với CP mỏng: một API đọc dữ liệu tham chiếu, CP giữ lại 24 giờ.
+- Phương án dự phòng qua Kafka không còn cần. Forum D10 (b) xác nhận Kafka request/response cũng thỏa yêu cầu, nên đây là lựa chọn nếu sau này đổi ý, không phải điều kiện bắt buộc.
+- Report mất hình phóng to phần PMS. Thiết kế D11 vẫn giữ nguyên trong repository và vẫn là đầu vào của D14; chỉ không nộp như sơ đồ thứ ba.
+
 ## 📥 Đầu vào
+
+Cột Trạng thái là trạng thái của tài liệu nguồn, không phải của D20. D20 dùng cả các phần nguồn còn ghi 📝 và người dùng đã duyệt các phần đó trong D20 ngày 2026-12-02.
 
 | Nguồn | Nội dung dùng | Trạng thái |
 |---|---|---|
@@ -39,7 +67,7 @@ Lý do chọn Catalogue: [[design-rationales/architecture-design-rationales/15-c
 | [[technical-documents/sdd/01-edge-security-resilience\|SDD Edge]] | Route, timeout, rate limit, `X-Gateway-Auth` | ✅ PQ-61 |
 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d19-image-flow/02-image-flow-walkthrough\|D19]] | Luồng upload ảnh phòng | 📝 đề xuất chờ PQ-68 |
 
-Hai điểm còn mở của D20, **chưa ghi vào [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/00-index|sổ PQ]]**: lời gọi của Customer Portal qua API Gateway có được tính là trực tiếp không; và việc Catalogue thay PMS Integration (PQ-15).
+Không còn điểm mở về việc chọn sơ đồ: người dùng duyệt D20 thay D11 ngày 2026-12-02 và PQ-15 đã sửa ở [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/04-closed-history|Đã chốt]]; câu hỏi về Gateway đã đóng bằng Forum D10. Các phần D20 từng ghi 📝 được người dùng duyệt 2026-12-02; PQ-48, PQ-52, PQ-68 của thiết kế gốc vẫn mở trong [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/00-index|sổ PQ]] và D20 sửa theo khi chúng đổi.
 
 ## 🔗 Liên kết kiến thức
 - [[technical-documents/c4/10-component-catalogue-service|C4 L3 - Catalogue Service]]

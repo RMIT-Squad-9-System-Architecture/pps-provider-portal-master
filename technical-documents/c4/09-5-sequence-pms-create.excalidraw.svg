@@ -6,7 +6,7 @@
 <text id="t35340e7" xml:space="preserve" font-family="Helvetica, Arial, sans-serif" font-size="17" fill="#40556c" text-anchor="start"><tspan x="30" y="96">Updated: 2026-11-30</tspan></text>
 <polyline id="shared_pms_lifeline" points="145,210 145,1198" fill="none" stroke="#a3b3c4" stroke-width="1" stroke-dasharray="8 6"/>
 <rect id="shared_pms" x="30" y="120" width="230" height="90" rx="10" fill="#999999" stroke="#6B6B6B" stroke-width="1.5"/>
-<text font-weight="700" id="tcfc4229" xml:space="preserve" font-family="'Lilita One', 'Segoe UI', Arial, sans-serif" font-size="11" fill="#ffffff" text-anchor="middle"><tspan x="145" y="155.375">Shared PMS</tspan><tspan x="145" y="169.125">[External System: Cross-squad partner]</tspan><tspan x="145" y="182.875">Shares rooms across squads</tspan></text>
+<text font-weight="700" id="tcfc4229" xml:space="preserve" font-family="'Lilita One', 'Segoe UI', Arial, sans-serif" font-size="11" fill="#ffffff" text-anchor="middle"><tspan x="145" y="155.375">Shared PMS</tspan><tspan x="145" y="169.125">[External System: Shared by both squads]</tspan><tspan x="145" y="182.875">Shares rooms across squads</tspan></text>
 <polyline id="kafka_broker_lifeline" points="389,210 389,1198" fill="none" stroke="#a3b3c4" stroke-width="1" stroke-dasharray="8 6"/>
 <rect id="kafka_broker" x="274" y="120" width="230" height="90" rx="10" fill="#438DD5" stroke="#2E6295" stroke-width="1.5"/>
 <text font-weight="700" id="t994cb12" xml:space="preserve" font-family="'Lilita One', 'Segoe UI', Arial, sans-serif" font-size="17" fill="#ffffff" text-anchor="middle"><tspan x="389" y="150.125">Kafka Broker</tspan><tspan x="389" y="171.375">[Container: Kafka KRaft]</tspan><tspan x="389" y="192.625">Routes Kafka messages</tspan></text>

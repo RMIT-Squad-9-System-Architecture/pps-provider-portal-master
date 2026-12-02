@@ -162,6 +162,6 @@
 <text x="3240.0" y="1342.5" font-family="F0,F1,F2,'Lilita One',sans-serif" font-size="14" fill="#ffffff" text-anchor="middle">Handles escrow and PMS fees</text>
 <rect x="3060" y="1565" width="360" height="130" rx="12" fill="#999999" stroke="#6B6B6B" stroke-width="2"/>
 <text x="3240.0" y="1614.3" font-family="F0,F1,F2,'Lilita One',sans-serif" font-size="21" fill="#ffffff" text-anchor="middle">Shared PMS</text>
-<text x="3240.0" y="1639.7" font-family="F0,F1,F2,'Lilita One',sans-serif" font-size="15" fill="#ffffff" text-anchor="middle">[External System: Cross-squad partner]</text>
+<text x="3240.0" y="1639.7" font-family="F0,F1,F2,'Lilita One',sans-serif" font-size="15" fill="#ffffff" text-anchor="middle">[External System: Shared by both squads]</text>
 <text x="3240.0" y="1662.5" font-family="F0,F1,F2,'Lilita One',sans-serif" font-size="14" fill="#ffffff" text-anchor="middle">Publishes bookable rooms across squads</text>
 </svg>

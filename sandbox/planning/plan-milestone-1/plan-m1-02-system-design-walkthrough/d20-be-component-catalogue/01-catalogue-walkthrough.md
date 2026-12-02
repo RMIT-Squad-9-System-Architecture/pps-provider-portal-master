@@ -3,13 +3,13 @@ id: PLAN-M1-02
 design: D20
 tags: [planning, milestone-1, design-walkthrough, c4, component, catalogue, pps]
 aliases: [D20 Walkthrough, Catalogue Component Walkthrough]
-status: proposed
+status: approved
 created: 2026-12-01
 ---
 # 🗂️ D20 - Walkthrough Catalogue Service
 
 > [!abstract] Tóm tắt
-> Catalogue Service là nơi provider quản lý những gì họ cho thuê: chi nhánh, loại phòng, tiện nghi, ảnh và gói giảm giá. Nó cũng trả cho Customer Portal danh sách thành phố mà Provider Portal phục vụ. D20 phóng to service này thành 22 component theo bốn tầng: điểm vào, Service, Domain Model, Repository, cộng ba component hạ tầng. Note đi qua từng luồng bằng ngôn ngữ thường, nói rõ phần nào đã chốt và phần nào còn là đề xuất. **Toàn bộ D20 là đề xuất, chưa được team review.**
+> Catalogue Service là nơi provider quản lý những gì họ cho thuê: chi nhánh, loại phòng, tiện nghi, ảnh và gói giảm giá. Nó cũng trả cho Customer Portal danh sách thành phố mà Provider Portal phục vụ. D20 phóng to service này thành 22 component theo bốn tầng: điểm vào, Service, Domain Model, Repository, cộng ba component hạ tầng. Note đi qua từng luồng bằng ngôn ngữ thường, nói rõ phần nào đã chốt trước D20 và phần nào người dùng duyệt cùng D20. **Người dùng duyệt D20 làm sơ đồ thứ hai của ARCH-D02 thay D11, và duyệt cả các phần từng ghi đề xuất (2026-12-02). Sơ đồ chưa qua team review. Các phần đó vẫn dựa trên đề xuất của D05, D06, D19 (PQ-48, PQ-52, PQ-68 còn mở trong sổ PQ), nên sửa theo khi các PQ đó đổi.**
 
 **Điều hướng:** ⬆ [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d20-be-component-catalogue/00-index|D20 Index]] · [[technical-documents/c4/10-component-catalogue-service|Đặc tả C4]] · ← Prev [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d19-image-flow/02-image-flow-walkthrough|D19 Image Flow]]
 
@@ -30,7 +30,7 @@ created: 2026-12-01
 
 ## 0. Đầu vào và cách đọc
 
-Đầu vào liệt kê ở [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d20-be-component-catalogue/00-index|D20 Index]]. ✅ là đã chốt trước D20, 📝 là đề xuất.
+Đầu vào liệt kê ở [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d20-be-component-catalogue/00-index|D20 Index]]. ✅ là đã chốt trước D20 hoặc được người dùng duyệt cùng D20 (2026-12-02). Mã PQ đi kèm là PQ còn mở ở thiết kế gốc (D05, D06, D19); D20 sửa theo khi PQ đó đổi.
 
 Ba khái niệm dùng trong note:
 
@@ -56,7 +56,7 @@ CP cần biết Provider Portal phục vụ thành phố nào để khách chọ
 
 Provider trên web cũng dùng danh sách này qua `/locations/**` khi tạo chi nhánh.
 
-Đây là **đường duy nhất** Catalogue giao tiếp với CP, và là căn cứ cho điều kiện partner của ARCH-D02. Nó dựa trên giả định lời gọi qua API Gateway của Provider Portal được tính là trực tiếp ([[assignment-requirements/forum-qna/discussion-07/03-interpretation|Forum D07]] §1). Giảng viên chưa xác nhận.
+Đây là **đường duy nhất** Catalogue giao tiếp với CP, và là căn cứ cho điều kiện partner của ARCH-D02. Giảng viên đã xác nhận lời gọi qua API Gateway của Provider Portal được tính là trực tiếp vì Gateway chỉ forward request ([[assignment-requirements/forum-qna/discussion-10/03-interpretation|Forum D10]] (a), 2026-12-02; xem thêm [[assignment-requirements/forum-qna/discussion-07/03-interpretation|Forum D07]] §1). Điều kiện này giữ đúng khi Gateway chỉ xác thực, giới hạn tốc độ và định tuyến, không thêm service nghiệp vụ.
 
 ## 2. Chi nhánh
 
@@ -65,8 +65,8 @@ Provider trên web cũng dùng danh sách này qua `/locations/**` khi tạo chi
 | Việc | Cách làm | Nguồn |
 |---|---|---|
 | Tạo chi nhánh | Thành phố và quốc gia phải thuộc tiểu vùng của squad. Quốc gia quyết định shard của chi nhánh và mọi phòng bên trong | ✅ PP-ROOM-S01 |
-| Ghi dữ liệu | Ghi bảng tra `branch_directory` ở global trước, rồi ghi chi nhánh và outbox ở shard | 📝 D05 §5.4 (PQ-48) |
-| Xóa chi nhánh | Chỉ khi không còn phòng đang hoạt động; đánh dấu đã xóa, không xóa dòng | 📝 SM-05 T3 |
+| Ghi dữ liệu | Ghi bảng tra `branch_directory` ở global trước, rồi ghi chi nhánh và outbox ở shard | ✅ D05 §5.4 (PQ-48) |
+| Xóa chi nhánh | Chỉ khi không còn phòng đang hoạt động; đánh dấu đã xóa, không xóa dòng | ✅ SM-05 T3 |
 | Báo thay đổi | `pp.catalogue.branch-changed` | ✅ Kafka catalog |
 
 ## 3. Phòng và tiện nghi
@@ -76,7 +76,7 @@ Provider trên web cũng dùng danh sách này qua `/locations/**` khi tạo chi
 | Việc | Cách làm | Nguồn |
 |---|---|---|
 | Tạo phòng | Một listing là một loại phòng kèm số lượng. Chi nhánh phải thuộc provider và chưa xóa | ✅ PP-ROOM-S02, Forum D05 |
-| Ghi dữ liệu | Ghi `room_directory` ở global trước, rồi ghi phòng và outbox ở shard. Bảng tra thừa do lỗi giữa chừng được Catalogue Scheduler đối chiếu | 📝 SM-05 T1, D05 §5.4 |
+| Ghi dữ liệu | Ghi `room_directory` ở global trước, rồi ghi phòng và outbox ở shard. Bảng tra thừa do lỗi giữa chừng được Catalogue Scheduler đối chiếu | ✅ SM-05 T1, D05 §5.4 |
 | Xem và sửa | Provider xem danh sách, chi tiết và sửa thông tin phòng của mình | ✅ PP-ROOM-S03 |
 | Tiện nghi | Gán và bỏ gán từ danh mục cố định, không cho tự tạo tag | ✅ PP-ROOM-S06, PP-ROOM-M01 |
 | Báo thay đổi | `pp.catalogue.listing-changed` cho Search, Booking, PMS Integration | ✅ Kafka catalog |
@@ -89,15 +89,15 @@ Phòng mới chưa có ảnh thì Search chưa trả cho khách và PMS Integrat
 
 | Bước | Việc | Nguồn |
 |---|---|---|
-| 1 | Kiểm trước khi xử lý: phòng của provider, đang hoạt động, không vượt 10 ảnh | ✅ SM-05 T5, R16 · 📝 kiểm sớm |
+| 1 | Kiểm trước khi xử lý: phòng của provider, đang hoạt động, không vượt 10 ảnh | ✅ SM-05 T5, R16 · kiểm sớm |
 | 2 | Image Processor đổi cỡ, tạo thumbnail, nén WebP | ✅ D04 kích thước |
 | 3 | Object Storage Client ghi file lên Cloudflare R2 | ✅ D03 SD11 |
-| 4 | Một giao dịch: khóa dòng phòng, đếm lại, ghi `room_image` và outbox | 📝 SM-05 T5 |
-| 5 | Lỗi database sau khi đã ghi R2: hoàn tác và xóa file vừa ghi | 📝 D19 §9 |
+| 4 | Một giao dịch: khóa dòng phòng, đếm lại, ghi `room_image` và outbox | ✅ SM-05 T5 |
+| 5 | Lỗi database sau khi đã ghi R2: hoàn tác và xóa file vừa ghi | ✅ D19 §9 |
 
 **Vì sao ghi R2 trước database.** Nếu ghi database trước thì có lúc database trỏ tới file chưa tồn tại. Ghi R2 trước thì trường hợp xấu nhất chỉ là một file thừa.
 
-Xóa ảnh chỉ được khi còn ít nhất một ảnh khác; file trên R2 được giữ lại vì đơn đã lưu và bản archive vẫn trỏ tới (✅ R16 · 📝 SM-05 T4). Database chỉ giữ khóa của file, không giữ file. R2 nằm ngoài hạ tầng của nhóm nên là **hệ thống ngoài** của ARCH-D02.
+Xóa ảnh chỉ được khi còn ít nhất một ảnh khác; file trên R2 được giữ lại vì đơn đã lưu và bản archive vẫn trỏ tới (✅ R16 · SM-05 T4). Database chỉ giữ khóa của file, không giữ file. R2 nằm ngoài hạ tầng của nhóm nên là **hệ thống ngoài** của ARCH-D02.
 
 ## 5. Archive phòng
 
@@ -105,9 +105,9 @@ Provider "xóa" phòng nhưng đơn cũ vẫn phải đọc được, nên phòn
 
 | Bước | Việc | Nguồn |
 |---|---|---|
-| 1 | Booking chặn giữ chỗ mới và xác nhận không còn booking đang hoạt động | 📝 giao thức chờ PQ-52 |
-| 2 | Một giao dịch ở shard: ghi bản archive gồm ảnh và tiện nghi, xóa khỏi phòng đang hoạt động, ghi outbox | 📝 SM-05 T2 |
-| 3 | `room_directory` chuyển sang `ARCHIVED` | 📝 D05 §5.4 |
+| 1 | Booking chặn giữ chỗ mới và xác nhận không còn booking đang hoạt động | ✅ giao thức chờ PQ-52 |
+| 2 | Một giao dịch ở shard: ghi bản archive gồm ảnh và tiện nghi, xóa khỏi phòng đang hoạt động, ghi outbox | ✅ SM-05 T2 |
+| 3 | `room_directory` chuyển sang `ARCHIVED` | ✅ D05 §5.4 |
 
 Catalogue giữ bản sao số booking đang hoạt động để kiểm sớm, nhưng bản sao có độ trễ nên chưa đủ để bảo đảm. Hai kiểm tra bất đồng bộ vẫn có thể đua với một booking đang được tạo (D03 R5).
 
@@ -117,10 +117,10 @@ Catalogue giữ bản sao số booking đang hoạt động để kiểm sớm, 
 
 | Việc | Cách làm | Nguồn |
 |---|---|---|
-| Tạo gói | Phần trăm giảm lớn hơn 0 và không quá 100. Gói nằm ở global vì một provider có thể có chi nhánh ở cả hai shard | ✅ PP-DISCOUNT-S01 · 📝 SM-06 T1 |
-| Gán cho phòng | Phòng cùng provider, gói còn hiệu lực; gán xong đọc lại gói để tránh đua với lệnh hủy | 📝 SM-06 T2 |
-| Hủy chương trình | Đánh dấu hủy ở global, rồi gỡ khỏi từng phòng ở từng shard, chạy lại được | 📝 SM-06 T3 |
-| Quét bù | Catalogue Scheduler tìm phòng còn gán gói đã hủy | 📝 D05 §5.4 (PQ-48) |
+| Tạo gói | Phần trăm giảm lớn hơn 0 và không quá 100. Gói nằm ở global vì một provider có thể có chi nhánh ở cả hai shard | ✅ PP-DISCOUNT-S01 · SM-06 T1 |
+| Gán cho phòng | Phòng cùng provider, gói còn hiệu lực; gán xong đọc lại gói để tránh đua với lệnh hủy | ✅ SM-06 T2 |
+| Hủy chương trình | Đánh dấu hủy ở global, rồi gỡ khỏi từng phòng ở từng shard, chạy lại được | ✅ SM-06 T3 |
+| Quét bù | Catalogue Scheduler tìm phòng còn gán gói đã hủy | ✅ D05 §5.4 (PQ-48) |
 
 Catalogue chỉ cung cấp **chính sách giảm giá**. Việc xét khách có phải Premium và tính giá thuộc Booking (PP-DISCOUNT-S02). Booking nhận chính sách qua `listing-changed`, trễ vài giây.
 
@@ -132,7 +132,7 @@ Catalogue chỉ cung cấp **chính sách giảm giá**. Việc xét khách có 
 | Phát | `pp.catalogue.listing-changed` | Outbox Relay | Mang khóa ảnh, tiện nghi, số lượng, chính sách giảm |
 | Nhận | `pp.booking.inventory-changed` | Inventory Event Listener → Room Listing Service | Group `pp-catalogue-{vn,th}`; cập nhật số booking đang hoạt động |
 
-Message có thể đến hai lần hoặc đến muộn, nên bên nhận phải xử lý lặp an toàn và bỏ bản cũ hơn theo phiên bản nguồn (📝 D06, PQ-52). Catalogue không gọi REST sang service nào.
+Message có thể đến hai lần hoặc đến muộn, nên bên nhận phải xử lý lặp an toàn và bỏ bản cũ hơn theo phiên bản nguồn (✅ D06, PQ-52). Catalogue không gọi REST sang service nào.
 
 ## 8. Khi từng thành phần hỏng
 
@@ -140,9 +140,9 @@ Message có thể đến hai lần hoặc đến muộn, nên bên nhận phải
 |---|---|---|---|
 | Catalogue (một instance) | Không tạo, sửa phòng, không tải ảnh; CP không lấy được danh sách mới | Tìm kiếm và đặt phòng dùng bản sao; CP dùng bản thành phố đã giữ | ✅ D03, K74 |
 | Một shard | Thao tác ghi và đọc của quốc gia đó lỗi | Quốc gia kia | ✅ D05 |
-| `catalogue_global` | Không tạo chi nhánh, phòng, gói giảm giá | Đọc dữ liệu đã có trong shard khi biết shard | 📝 suy ra từ D05 §5.4, chưa kiểm |
-| Kafka | Bản sao ở service khác cũ dần | Thao tác của provider; thông báo chờ trong outbox | 📝 D05, D06 |
-| Cloudflare R2 | Không tải ảnh lên được, ảnh không hiển thị | Mọi dữ liệu còn lại | ✅ D03 R9 · 📝 mã `503` D19 |
+| `catalogue_global` | Không tạo chi nhánh, phòng, gói giảm giá | Đọc dữ liệu đã có trong shard khi biết shard | ✅ suy ra từ D05 §5.4, chưa kiểm |
+| Kafka | Bản sao ở service khác cũ dần | Thao tác của provider; thông báo chờ trong outbox | ✅ D05, D06 |
+| Cloudflare R2 | Không tải ảnh lên được, ảnh không hiển thị | Mọi dữ liệu còn lại | ✅ D03 R9 · mã `503` D19 |
 
 Hai điểm yếu cần nói thẳng khi vấn đáp: Catalogue chỉ có một instance, và lời gọi tới R2 chưa có timeout hay circuit breaker riêng.
 
@@ -166,7 +166,7 @@ Không thuộc Catalogue: PP-ROOM-M02 (danh sách booking, ở Booking), PP-ROOM
 ### Thay đổi truy vết để dán vào PR
 
 - Thêm D20 và `technical-documents/c4/10-component-catalogue-service` cho các ID ở bảng trên trong ma trận D01.
-- ARCH-D02: hai sơ đồ đề xuất là D10 và D20; D11 giữ làm tài liệu thiết kế. Chỉ sửa sau khi team duyệt.
+- ARCH-D02: hai sơ đồ nộp là D10 và D20 (người dùng duyệt 2026-12-02); D11 giữ làm tài liệu thiết kế.
 - D19 §11 (I14) đang để ngỏ việc chọn Catalogue; báo Luong Chi Bach theo AGENTS §6.11.
 
 ## 🔗 Liên kết kiến thức

@@ -19,8 +19,8 @@ aliases: [Discussion 07 Interpretation]
 | 4 | Cấp độ | Simplex chỉ cần 2/3 điều kiện; PP nhắm Ultimo (AGENTS §3b) nên phải đủ 3/3 | *"for Simplex requirements, I would expect 2 out of 3 conditions"* | ARCH-D02 |
 | 5 | Phạm vi report | Report M1 trình bày **thiết kế đề xuất**, phải bao **mọi tính năng sẽ code ở M2**. Không có khái niệm "để M2 thiết kế sau" | *"your designs in Milestone 1 must cover all features you will develop in Milestone 2"* | M1-D01 |
 
-> [!warning] Giả định của nhóm
-> Lời gọi REST của CP đi qua **API Gateway của PP** rồi tới service (ví dụ PP-API-01 → Catalogue) được coi là **giao tiếp trực tiếp** với CP, vì Gateway là cửa vào của chính PP chứ không phải một microservice nghiệp vụ trung gian. Nếu muốn chắc, hỏi giảng viên.
+> [!success] Giả định đã được giảng viên xác nhận (2026-12-02)
+> Lời gọi REST của CP đi qua **API Gateway của PP** rồi tới service (ví dụ PP-API-01 → Catalogue) là **giao tiếp trực tiếp** với CP, vì Gateway chỉ forward request. Nguồn: [[assignment-requirements/forum-qna/discussion-10/03-interpretation|Forum D10]] (a). Gateway vẫn không được thêm service nghiệp vụ trung gian.
 
 ## 2. Đối chiếu ARCH-D02 với thiết kế PP
 
@@ -30,7 +30,7 @@ Nguồn: cạnh của [[technical-documents/c4/02-container-provider-portal|C4 L
 |---|---|---|---|---|
 | **Booking** (D10, đang chọn) | ✅ | ✅ `rs.booking.*` qua Kafka | ✅ PayPal | ✅ **3/3** |
 | **PMS Integration** (D11, đang chọn) | ✅ | ❌ chỉ `pms.*` với Shared PMS, `pp.pms.*` với Booking | ✅ PayPal, Shared PMS | ❌ **2/3** |
-| Catalogue | ✅ | ✅ REST PP-API-01 qua Gateway (theo giả định trên) | ✅ Cloudflare R2 | ✅ 3/3 (có điều kiện) |
+| Catalogue | ✅ | ✅ REST PP-API-01 qua Gateway (giảng viên xác nhận, [[assignment-requirements/forum-qna/discussion-10/03-interpretation\|Forum D10]]) | ✅ Cloudflare R2 | ✅ 3/3 |
 | Account | ✅ | ❌ | ✅ Google, Email, R2 | ❌ 2/3 |
 | Search | ✅ | ✅ `rs.search.*` | ❌ Elasticsearch là container nội bộ | ❌ 2/3 |
 | Rating | ✅ | ✅ `rs.rating.*` | ❌ | ❌ 2/3 |
@@ -40,7 +40,7 @@ Nguồn: cạnh của [[technical-documents/c4/02-container-provider-portal|C4 L
 
 | Tài liệu / việc | Tác động | Mức |
 |---|---|---|
-| D11 PMS Integration, [[technical-documents/c4/05-component-pms-integration-service\|C4 05]] §6, [[design-rationales/architecture-design-rationales/12-pms-integration-component-rationale\|rationale 12]] §1, PQ-15 | Ghi rõ "Đối tác của ARCH-D02 là Shared PMS, không phải Customer Portal" → trái Forum D07. PQ-15 loại Catalogue vì "không gọi hệ thống ngoài" → sai, vì R2 được tính là hệ thống ngoài. Cần **chọn lại** service thứ hai hoặc thêm luồng CP ↔ PMS Integration trực tiếp | 🔴 Cao |
+| D11 PMS Integration, [[technical-documents/c4/05-component-pms-integration-service\|C4 05]] §6, [[design-rationales/architecture-design-rationales/12-pms-integration-component-rationale\|rationale 12]] §1, PQ-15 | Ghi rõ "Đối tác của ARCH-D02 là Shared PMS, không phải Customer Portal" → trái Forum D07. PQ-15 loại Catalogue vì "không gọi hệ thống ngoài" → sai, vì R2 được tính là hệ thống ngoài. Cần **chọn lại** service thứ hai hoặc thêm luồng CP ↔ PMS Integration trực tiếp | ✅ Đã xử lý 2026-12-02: người dùng duyệt [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d20-be-component-catalogue/00-index\|D20]] (Catalogue) thay D11; PQ-15 sửa |
 | D10 Booking, [[technical-documents/c4/04-component-booking-service\|C4 04]] | Vẫn đạt. Nên ghi rõ trong report: CP qua `rs.booking.*`, PayPal là hệ thống ngoài | 🟢 Không đổi |
 | Report M1 chương 5 (`05-backend-architecture.tex`) | Hình F06-0 → F06-3 và đoạn giải thích D11 phụ thuộc quyết định trên | 🔴 Cao |
 | Report M1 chương 1 và toàn report | Không viết "để M2"; mọi tính năng M2 phải có trong thiết kế M1 | 🟡 Trung bình |

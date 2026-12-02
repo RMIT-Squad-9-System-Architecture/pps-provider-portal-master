@@ -1,13 +1,13 @@
 ---
 tags: [design-rationale, architecture, c4, component, catalogue, pps]
 aliases: [Catalogue Component Rationale, Rationale 15]
-status: proposed
+status: approved
 created: 2026-12-01
 ---
 # 🧭 Rationale 15 - Catalogue là backend component diagram thứ hai
 
 > [!abstract] Tóm tắt
-> **Đề xuất** vẽ Catalogue Service làm backend component diagram thứ hai của ARCH-D02 thay cho PMS Integration (D11), vì [[assignment-requirements/forum-qna/discussion-07/03-interpretation|Forum D07]] yêu cầu giao tiếp trực tiếp với Customer Portal. Tran Nhat Minh yêu cầu vẽ ngày 2026-12-01. Chưa được team duyệt; quyết định PQ-15 chưa bị thay cho tới khi duyệt.
+> Catalogue Service là backend component diagram thứ hai của ARCH-D02, thay cho PMS Integration (D11); người dùng duyệt ngày 2026-12-02. Lý do: [[assignment-requirements/forum-qna/discussion-07/03-interpretation|Forum D07]] yêu cầu giao tiếp trực tiếp với Customer Portal. Tran Nhat Minh yêu cầu vẽ ngày 2026-12-01. Chưa qua team review. PQ-15 đã sửa theo quyết định này.
 
 **Điều hướng:** ⬆ [[design-rationales/architecture-design-rationales/00-index|Architecture Rationales]] · [[technical-documents/c4/10-component-catalogue-service|C4 L3 Catalogue]]
 
@@ -30,7 +30,7 @@ Booking (D10) và Catalogue là hai sơ đồ nộp. D11 giữ trong repository 
 
 ## 4. Đánh đổi và rủi ro
 
-Liên hệ của Catalogue với CP chỉ là một API lấy danh sách city và đi qua API Gateway. Nếu giảng viên không coi đó là trực tiếp thì Catalogue không đạt. Phương án dự phòng, chưa quyết định: CP gọi danh sách city qua Kafka (INT-U01), cần CP đồng ý sửa contract.
+Liên hệ của Catalogue với CP chỉ là một API lấy danh sách city và đi qua API Gateway. Giảng viên đã xác nhận (2026-12-02, [[assignment-requirements/forum-qna/discussion-10/03-interpretation|Forum D10]]) rằng Gateway chỉ forward request nên lời gọi này vẫn là giao tiếp trực tiếp với CP; Kafka request/response giữa CP và Catalogue cũng thỏa yêu cầu. Vì vậy không cần phương án dự phòng qua Kafka và không phải sửa contract với CP. Rủi ro còn lại là Gateway bị thêm service nghiệp vụ trung gian, điều thiết kế hiện tại không làm.
 
 Trong sơ đồ, Room Image Controller tách khỏi Room Controller để tải ảnh là một cột riêng, đi tới Image Processor và R2 mà không cắt các luồng khác.
 
@@ -40,7 +40,7 @@ Không đổi container, giao thức hay dữ liệu; chỉ đổi service đư�
 
 ## 6. Trạng thái duyệt
 
-📝 Đề xuất, chờ team PP review. Giả định về Gateway chờ giảng viên xác nhận.
+✅ Người dùng duyệt 2026-12-02: D20 thay D11 làm backend component diagram thứ hai, PQ-15 sửa theo. Các phần từng ghi 📝 trong D20 (outbox, giao thức Kafka, endpoint và tên component ảnh) cũng được duyệt cùng ngày; chúng dựa trên đề xuất của D05, D06, D19 (PQ-48, PQ-52, PQ-68 còn mở trong sổ PQ), nên D20 sửa theo khi các PQ đó đổi. Chưa qua team PP review. Giả định về Gateway đã được giảng viên xác nhận ([[assignment-requirements/forum-qna/discussion-10/03-interpretation|Forum D10]]).
 
 ## 🔗 Liên kết kiến thức
 - [[technical-documents/c4/10-component-catalogue-service|C4 L3 Catalogue]]

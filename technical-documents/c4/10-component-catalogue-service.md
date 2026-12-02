@@ -2,13 +2,13 @@
 id: D20
 tags: [c4, component, architecture, backend, catalogue, pps]
 aliases: [Catalogue Service Component Diagram, D20 C4 Component]
-status: draft
+status: approved
 created: 2026-12-01
 ---
 # 🗂️ C4 L3 - Catalogue Service
 
 > [!abstract] Tóm tắt
-> Component diagram của **Catalogue Service**, vẽ ngày 2026-12-01 theo yêu cầu của Tran Nhat Minh, **đề xuất** làm backend component diagram thứ hai của ARCH-D02 thay cho D11. Lý do đổi: [[assignment-requirements/forum-qna/discussion-07/03-interpretation|Forum D07]] yêu cầu giao tiếp trực tiếp với Customer Portal, PMS Integration không có. Sơ đồ có 22 component theo bốn tầng L1. **Chưa review, chưa được team duyệt.** Điều kiện "trực tiếp với CP" dựa trên giả định lời gọi REST qua API Gateway được tính là trực tiếp; giảng viên chưa xác nhận.
+> Component diagram của **Catalogue Service**, vẽ ngày 2026-12-01 theo yêu cầu của Tran Nhat Minh, backend component diagram thứ hai của ARCH-D02, thay cho D11 (người dùng duyệt 2026-12-02). Lý do đổi: [[assignment-requirements/forum-qna/discussion-07/03-interpretation|Forum D07]] yêu cầu giao tiếp trực tiếp với Customer Portal, PMS Integration không có. Sơ đồ có 22 component theo bốn tầng L1. **Sơ đồ chưa qua team review.** Điều kiện "trực tiếp với CP" đã được giảng viên xác nhận: lời gọi REST qua API Gateway (chỉ forward request) vẫn là giao tiếp trực tiếp ([[assignment-requirements/forum-qna/discussion-10/03-interpretation|Forum D10]], 2026-12-02).
 
 **Điều hướng:** ⬆ [[technical-documents/c4/00-index|C4 Architecture]] · [[design-rationales/architecture-design-rationales/15-catalogue-component-rationale|Rationale 15]] · [[technical-documents/c4/04-component-booking-service|D10 Booking Service]] · [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d20-be-component-catalogue/01-catalogue-walkthrough|D20 Walkthrough]]
 
@@ -28,7 +28,7 @@ created: 2026-12-01
 
 ![[technical-documents/c4/10-catalogue-service-view-0-overview.excalidraw]]
 
-Hình trên là View 0 (tổng quan). Sơ đồ phức tạp được chia theo [[assignment-requirements/clarifications/03-2026-11-30-c4-diagram-views|CL-03]]; bốn view là hình **đề xuất đưa vào report**, sơ đồ đầy đủ là bản tham chiếu. Tên component và nhãn quan hệ giống hệt nhau ở cả năm hình.
+Hình trên là View 0 (tổng quan). Sơ đồ phức tạp được chia theo [[assignment-requirements/clarifications/03-2026-11-30-c4-diagram-views|CL-03]]; bốn view là hình đưa vào report (người dùng duyệt 2026-12-02), sơ đồ đầy đủ là bản tham chiếu. Tên component và nhãn quan hệ giống hệt nhau ở cả năm hình.
 
 | Hình | Nội dung |
 |---|---|
@@ -52,39 +52,39 @@ Những thứ **không vẽ**:
 | Điều kiện | Đường đi trên sơ đồ | Mức chắc chắn |
 |---|---|---|
 | Component giao tiếp với nhau | Controller → Service → Domain Model ← Repository ở cả năm cột | Chắc |
-| Giao tiếp với partner | Customer Portal → API Gateway → Security Filter → Location Controller (`GET /partner/locations/cities`, PP-API-01) | **Giả định:** qua Gateway của chính PP vẫn là trực tiếp (Forum D07 §1). Liên hệ này chỉ gồm một API |
+| Giao tiếp với partner | Customer Portal → API Gateway → Security Filter → Location Controller (`GET /partner/locations/cities`, PP-API-01) | Qua Gateway của chính PP vẫn là trực tiếp, giảng viên đã xác nhận (Forum D10 (a); Forum D07 §1). Liên hệ này chỉ gồm một API |
 | Giao tiếp với hệ thống ngoài | Room Image Service → Object Storage Client → Cloudflare R2 | Chắc: Forum D07 tính storage ngoài on-premise là hệ thống ngoài |
 
-Nếu giảng viên không chấp nhận đường qua Gateway, phương án dự phòng là thêm cặp Kafka request/response cho danh sách city giữa CP và Catalogue. Phương án này **chưa được quyết định**, cần CP đồng ý sửa contract, nên sơ đồ chưa vẽ.
+Giảng viên đã chấp nhận đường qua Gateway (Forum D10 (a)) nên không cần cặp Kafka request/response cho danh sách city. Forum D10 (b) xác nhận Kafka request/response cũng thỏa yêu cầu, nhưng đổi sang Kafka cần CP đồng ý sửa contract nên không làm.
 
 ## 3. Element
 
-✅ là đã chốt, 📝 là đề xuất kèm mã PQ.
+✅ là đã chốt trước D20 hoặc được người dùng duyệt cùng D20 (2026-12-02). Mã PQ đi kèm là PQ còn mở ở thiết kế gốc (D05, D06, D19); D20 sửa theo khi PQ đó đổi.
 
 | Component | Tầng | Trách nhiệm | `[Kind: Technology]` | Requirement | Trạng thái |
 |---|---|---|---|---|---|
 | Security Filter (`security_filter`) | Điểm vào (Controller) | Re-checks JWE and the gateway secret | `[Component: Spring Security]` | PP-LOGIN-M01, BE-S03, INT-M03 | ✅ D07 E3 (PQ-61), SDD §3 |
-| Inventory Event Listener (`inventory_listener`) | Điểm vào (Controller) | Consumes room inventory from Booking | `[Component: Spring Kafka]` | BE-U02, PP-ROOM-S04 | ✅ D03 R5 · 📝 group D06 (PQ-52) |
+| Inventory Event Listener (`inventory_listener`) | Điểm vào (Controller) | Consumes room inventory from Booking | `[Component: Spring Kafka]` | BE-U02, PP-ROOM-S04 | ✅ D03 R5 · group D06 (PQ-52) |
 | Room Controller (`room_controller`) | Điểm vào (Controller) | Manages rooms, amenities and archiving | `[Component: Spring MVC]` | PP-ROOM-S02, PP-ROOM-S03, PP-ROOM-S04, PP-ROOM-M01 | ✅ D03 · SM-05 |
-| Catalogue Scheduler (`catalogue_scheduler`) | Điểm vào (Controller) | Sweeps discounts, reconciles the room directory | `[Component: Spring Scheduling]` | PP-DISCOUNT-S01, PP-ROOM-S02 | 📝 D05 §5.4 sweep và reconciler (PQ-48) |
+| Catalogue Scheduler (`catalogue_scheduler`) | Điểm vào (Controller) | Sweeps discounts, reconciles the room directory | `[Component: Spring Scheduling]` | PP-DISCOUNT-S01, PP-ROOM-S02 | ✅ D05 §5.4 sweep và reconciler (PQ-48) |
 | Discount Controller (`discount_controller`) | Điểm vào (Controller) | Manages discount packages and assignment | `[Component: Spring MVC]` | PP-DISCOUNT-S01 | ✅ D03 · SM-06 |
 | Branch Controller (`branch_controller`) | Điểm vào (Controller) | Manages provider branches | `[Component: Spring MVC]` | PP-ROOM-S01 | ✅ D03 |
 | Location Controller (`location_controller`) | Điểm vào (Controller) | Serves supported cities to web and CP | `[Component: Spring MVC]` | PP-API-01, INT-M02 | ✅ PP-API-01, SDD §2 |
-| Room Image Controller (`image_controller`) | Điểm vào (Controller) | Uploads, orders and deletes room images | `[Component: Spring MVC]` | PP-ROOM-S05 | ✅ SM-05 T4, T5 · 📝 endpoint D19 (PQ-68) |
-| Room Listing Service (`room_service`) | Service | Creates, updates and archives room listings | `[Component: Spring Boot]` | PP-ROOM-S02, PP-ROOM-S04, PP-ROOM-S06 | ✅ SM-05 · 📝 chặn archive PQ-52 |
+| Room Image Controller (`image_controller`) | Điểm vào (Controller) | Uploads, orders and deletes room images | `[Component: Spring MVC]` | PP-ROOM-S05 | ✅ SM-05 T4, T5 · endpoint D19 (PQ-68) |
+| Room Listing Service (`room_service`) | Service | Creates, updates and archives room listings | `[Component: Spring Boot]` | PP-ROOM-S02, PP-ROOM-S04, PP-ROOM-S06 | ✅ SM-05 · chặn archive PQ-52 |
 | Discount Service (`discount_service`) | Service | Runs packages and per-room discount policy | `[Component: Spring Boot]` | PP-DISCOUNT-S01, PP-DISCOUNT-S02 | ✅ SM-06 |
-| Branch Service (`branch_service`) | Service | Validates city and owns branches | `[Component: Spring Boot]` | PP-ROOM-S01 | ✅ D03 · 📝 `branch_directory` (PQ-48) |
+| Branch Service (`branch_service`) | Service | Validates city and owns branches | `[Component: Spring Boot]` | PP-ROOM-S01 | ✅ D03 · `branch_directory` (PQ-48) |
 | Location Service (`location_service`) | Service | Caches the city list for 24 hours | `[Component: Spring Boot]` | PP-API-01, PP-ROOM-S01 | ✅ D03 R12 |
-| Room Image Service (`image_service`) | Service | Checks limits, resizes and stores images | `[Component: Spring Boot]` | PP-ROOM-S05, PP-SEARCH-S03 | ✅ G07, SM-05 T5 · 📝 D19 (PQ-68) |
+| Room Image Service (`image_service`) | Service | Checks limits, resizes and stores images | `[Component: Spring Boot]` | PP-ROOM-S05, PP-SEARCH-S03 | ✅ G07, SM-05 T5 · D19 (PQ-68) |
 | Room Listing (`room_model`) | Domain Model | Room, quantity, amenities, archive rules | `[Component: Domain Model]` | PP-ROOM-S02, PP-ROOM-S04, PP-ROOM-S06 | ✅ ERD 03 |
 | Discount Package (`discount_model`) | Domain Model | Percent off, active or cancelled | `[Component: Domain Model]` | PP-DISCOUNT-S01 | ✅ ERD 03 |
 | Branch (`branch_model`) | Domain Model | Provider site in one city | `[Component: Domain Model]` | PP-ROOM-S01 | ✅ ERD 03 |
 | City (`city_model`) | Domain Model | Countries and cities served | `[Component: Domain Model]` | PP-API-01, PP-ROOM-S01 | ✅ ERD 03 |
 | Room Image (`image_model`) | Domain Model | 1 to 10 ordered images | `[Component: Domain Model]` | PP-ROOM-S05 | ✅ ERD 03, R16 |
-| Catalogue Repository (`catalogue_repository`) | Repository | Maps domain to tables; routes by shard | `[Component: Spring Data JDBC]` | BE-U03, BE-M07 | ✅ ba PostgreSQL (D05) · 📝 giao thức ghi (PQ-48) |
-| Outbox Relay (`outbox_relay`) | Hạ tầng | Publishes outbox events to Kafka | `[Component: Spring Kafka]` | BE-U02 | 📝 D05, D06 (PQ-48, PQ-52) |
-| Image Processor (`image_processor`) | Hạ tầng | Resizes to WebP and thumbnail | `[Component: Spring Boot]` | PP-ROOM-S05 | 📝 tên component D19 I3 (PQ-68) |
-| Object Storage Client (`storage_client`) | Hạ tầng | Writes room images to object storage | `[Component: S3 API client]` | PP-ROOM-S05, ARCH-D02 | ✅ D03 SD11 · 📝 tên D19 I3 |
+| Catalogue Repository (`catalogue_repository`) | Repository | Maps domain to tables; routes by shard | `[Component: Spring Data JDBC]` | BE-U03, BE-M07 | ✅ ba PostgreSQL (D05) · giao thức ghi (PQ-48) |
+| Outbox Relay (`outbox_relay`) | Hạ tầng | Publishes outbox events to Kafka | `[Component: Spring Kafka]` | BE-U02 | ✅ D05, D06 (PQ-48, PQ-52) |
+| Image Processor (`image_processor`) | Hạ tầng | Resizes to WebP and thumbnail | `[Component: Spring Boot]` | PP-ROOM-S05 | ✅ tên component D19 I3 (PQ-68) |
+| Object Storage Client (`storage_client`) | Hạ tầng | Writes room images to object storage | `[Component: S3 API client]` | PP-ROOM-S05, ARCH-D02 | ✅ D03 SD11 · tên D19 I3 |
 
 Element ngoài ranh giới, mã giữ đúng như D08:
 
@@ -980,7 +980,7 @@ Catalogue chạy bằng Docker Compose trên VM theo [[technical-documents/c4/08
 
 ### 3. Resilience
 
-Catalogue phát event qua outbox nên thay đổi đã commit không mất khi Kafka tạm hỏng; consumer của inventory phải xử lý lặp an toàn và bỏ event cũ hơn theo `source_version` (D05, D06, còn là đề xuất PQ-48, PQ-52). Truy vấn SQL có timeout và readiness không phụ thuộc database (D07). API Gateway giới hạn tốc độ theo partner key và theo provider, có hạn mức riêng cho tải ảnh, và đặt circuit breaker cho service một instance (D07, D15 V6). Khi R2 không ghi được, upload trả `503` và database không đổi (D19 §9, đề xuất). D07 chưa đặt timeout hay breaker riêng cho lời gọi R2; đây là điểm cần bổ sung khi team duyệt D19.
+Catalogue phát event qua outbox nên thay đổi đã commit không mất khi Kafka tạm hỏng; consumer của inventory phải xử lý lặp an toàn và bỏ event cũ hơn theo `source_version` (D05, D06; PQ-48, PQ-52 còn mở ở thiết kế gốc). Truy vấn SQL có timeout và readiness không phụ thuộc database (D07). API Gateway giới hạn tốc độ theo partner key và theo provider, có hạn mức riêng cho tải ảnh, và đặt circuit breaker cho service một instance (D07, D15 V6). Khi R2 không ghi được, upload trả `503` và database không đổi (D19 §9; PQ-68 còn mở). D07 chưa đặt timeout hay breaker riêng cho lời gọi R2; đây là điểm cần bổ sung khi team duyệt D19.
 
 ### 4. Observability
 
@@ -1006,7 +1006,7 @@ Catalogue chạy một instance theo D03, nên đây là điểm lỗi đơn cho
 - [x] Dữ liệu vẽ `json` thường, không `compressed-json`; text id 8 ký tự
 - [x] Không có đường cắt nhau hay nhãn đè box (script kiểm)
 - [ ] Mở trong Obsidian để kiểm chữ và bố cục
-- [x] View chia theo CL-03: tổng quan và ba view, cùng tên và nhãn với sơ đồ đầy đủ (chưa được team duyệt)
+- [x] View chia theo CL-03: tổng quan và ba view, cùng tên và nhãn với sơ đồ đầy đủ (chưa qua team review)
 - [ ] Review của một thành viên khác
 
 ## 🔗 Liên kết kiến thức
