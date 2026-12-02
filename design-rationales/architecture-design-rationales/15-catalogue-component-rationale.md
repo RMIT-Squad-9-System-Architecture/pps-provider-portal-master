@@ -40,7 +40,7 @@ Không đổi container, giao thức hay dữ liệu; chỉ đổi service đư�
 
 ## 6. Trạng thái duyệt
 
-✅ Người dùng duyệt 2026-12-02: D20 thay D11 làm backend component diagram thứ hai, PQ-15 sửa theo. Các phần từng ghi 📝 trong D20 (outbox, giao thức Kafka, endpoint và tên component ảnh) cũng được duyệt cùng ngày; chúng dựa trên đề xuất của D05, D06, D19 (PQ-48, PQ-52, PQ-68 còn mở trong sổ PQ), nên D20 sửa theo khi các PQ đó đổi. Chưa qua team PP review. Giả định về Gateway đã được giảng viên xác nhận ([[assignment-requirements/forum-qna/discussion-10/03-interpretation|Forum D10]]).
+✅ Người dùng duyệt 2026-12-02: D20 thay D11 làm backend component diagram thứ hai, PQ-15 sửa theo. Các phần từng ghi 📝 trong D20 (outbox, giao thức Kafka, endpoint và tên component ảnh) cũng được duyệt cùng ngày; chúng dựa trên D05, D06 (PQ-48, PQ-52, team PP duyệt 2026-11-30) và đề xuất của D19 (PQ-68 vẫn mở trong sổ PQ), nên D20 sửa theo khi PQ-68 đổi. Chưa qua team PP review. Giả định về Gateway đã được giảng viên xác nhận ([[assignment-requirements/forum-qna/discussion-10/03-interpretation|Forum D10]]).
 
 ## 🔗 Liên kết kiến thức
 - [[technical-documents/c4/10-component-catalogue-service|C4 L3 Catalogue]]

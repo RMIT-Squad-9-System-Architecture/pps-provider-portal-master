@@ -31,7 +31,7 @@ Cập nhật [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkth
 
 ## 3. Kiểm thiết kế
 
-Người dùng đã duyệt plan để viết D06. Agent độc lập **ACCEPT** nội dung thiết kế sau khi rà các điều kiện phục hồi, idempotency, phản hồi muộn, DLT và quyền Kafka. Đã đối chiếu 22 topic `rs.*` với contract pin `5e71144`, parse 16 ví dụ JSON và kiểm đầu vào downstream cùng sổ PQ. PQ-52–55 theo mốc chờ ở trên.
+Người dùng đã duyệt plan để viết D06. Agent độc lập **ACCEPT** nội dung thiết kế sau khi rà các điều kiện phục hồi, idempotency, phản hồi muộn, DLT và quyền Kafka. Đã đối chiếu 22 topic `rs.*` với contract pin `5e71144`, parse 16 ví dụ JSON và kiểm đầu vào downstream cùng sổ PQ. PQ-52, PQ-54, PQ-55 đã chốt; PQ-53 còn mở (xem sổ PQ).
 Kiểm tài liệu ghi nhận 0 wikilink hỏng và 11 block Mermaid parse được. Đo hiệu năng và diễn tập failover/restore theo D07, D15, D18 và M2.
 
 ## 🔗 Liên kết kiến thức

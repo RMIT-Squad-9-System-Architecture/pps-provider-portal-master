@@ -8,7 +8,7 @@ created: 2026-11-26
 # 🤝 Bàn giao D10 cho review và cho D11, D14, D17
 
 > [!abstract] Tóm tắt
-> D10 có component diagram Booking Service v1, note đặc tả và walkthrough tám mục. Tran Nhat Minh đã chốt cách tổ chức 18 component theo L1, sơ đồ gọn, việc giữ PP-MONEY-M03 và API frontend (PQ-60). Phần lấy từ D07 đã duyệt (PQ-61, 2026-11-28); phần D05, D06 chờ PQ-48, PQ-52; phía CP chờ PQ-53 (quota đã chốt, K75), phía PMS chờ PQ-55. Lý do: [[design-rationales/architecture-design-rationales/08-booking-service-component-rationale|Rationale 08]].
+> D10 có component diagram Booking Service v1, note đặc tả và walkthrough tám mục. Tran Nhat Minh đã chốt cách tổ chức 18 component theo L1, sơ đồ gọn, việc giữ PP-MONEY-M03 và API frontend (PQ-60). Phần lấy từ D07 đã duyệt (PQ-61, 2026-11-28); phần D05, D06 đã duyệt (PQ-48, PQ-52, 2026-11-30); phía CP chờ PQ-53 (quota đã chốt, K75), phía PMS chờ PQ-55. Lý do: [[design-rationales/architecture-design-rationales/08-booking-service-component-rationale|Rationale 08]].
 
 **Điều hướng:** ⬆ [[sandbox/handoffs/handoffs-milestone-1/ho-m1-07-d10-booking-component/00-index|HO-M1-07]]
 

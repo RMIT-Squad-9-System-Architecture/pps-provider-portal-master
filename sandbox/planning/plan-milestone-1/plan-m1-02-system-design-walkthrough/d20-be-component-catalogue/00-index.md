@@ -30,7 +30,7 @@ Lý do chọn Catalogue: [[design-rationales/architecture-design-rationales/15-c
 ## 🧭 Vì sao report dùng D20 thay D11
 
 > [!success] Đã duyệt (2026-12-02)
-> Người dùng duyệt việc thay D11 bằng D20 ngày 2026-12-02. Team chưa review sơ đồ. Report viết đây là quyết định đã duyệt; người dùng cũng duyệt các phần từng ghi 📝 trong D20 cùng ngày; chúng dựa trên đề xuất của D05, D06, D19 (PQ-48, PQ-52, PQ-68 còn mở trong sổ PQ) nên D20 sửa theo khi các PQ đó đổi (AGENTS §3g).
+> Người dùng duyệt việc thay D11 bằng D20 ngày 2026-12-02. Team chưa review sơ đồ. Report viết đây là quyết định đã duyệt; người dùng cũng duyệt các phần từng ghi 📝 trong D20 cùng ngày; chúng dựa trên D05, D06 (PQ-48, PQ-52, team PP duyệt 2026-11-30) và đề xuất của D19 (PQ-68 vẫn mở trong sổ PQ), nên D20 sửa theo khi PQ-68 đổi (AGENTS §3g).
 
 **Yêu cầu.** ARCH-D02 bắt nộp **đúng hai** backend component diagram. Mỗi module hoặc service được chọn phải có component giao tiếp với nhau, tương tác với subsystem partner **và** với một hệ thống bên ngoài. Sơ đồ thứ nhất là Booking (D10), nên D11 và D20 tranh nhau chỗ thứ hai.
 
