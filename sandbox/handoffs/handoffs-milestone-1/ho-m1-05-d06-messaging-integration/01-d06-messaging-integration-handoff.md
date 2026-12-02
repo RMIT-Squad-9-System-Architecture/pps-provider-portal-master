@@ -16,7 +16,7 @@ status: in-progress
 |---|---|
 | Review D06 | Walkthrough §2–8 và thay đổi truy vết cuối note, catalogue, rationale. Chốt PQ-52 trước khi đóng review. |
 | D07 → D08 | D07 dùng principal, group và biên quota. D08 dùng Kafka và bảy service cùng ranh giới CP/PMS sau D07. Giữ RF1, ghi ACL nhiều user là đề xuất. |
-| D10/D11 → D14 | D10 dùng idempotency, routing và late response ở Booking. D11 dùng ba cặp request/response và giới hạn PMS Integration. D14 vẽ hai luồng và các nhánh chờ PQ-53/55. |
+| D10/D11 → D14 | D10 dùng idempotency, routing và late response ở Booking. D11 dùng ba cặp request/response và giới hạn PMS Integration. D14 vẽ hai luồng và các nhánh theo PQ-53/55 (đã chốt). |
 | D15 → D17 | D15 dựng runbook failover, snapshot generation, RPO, retention và đo GĐ2. D17 dùng trade-off cùng kết luận kiểm thử. |
 | D18/S1-16 | Dùng ranh giới quote/create/cancel/outcome và mock, chốt schema ngoài, deadline và đối soát với CP/Squad 10. |
 | ERD v03 | Rà PQ-54 cùng PQ-38/46. Ghi bảng/cột đề xuất của D06, không sửa sơ đồ v0.2 theo suy đoán. |
@@ -31,7 +31,7 @@ Cập nhật [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkth
 
 ## 3. Kiểm thiết kế
 
-Người dùng đã duyệt plan để viết D06. Agent độc lập **ACCEPT** nội dung thiết kế sau khi rà các điều kiện phục hồi, idempotency, phản hồi muộn, DLT và quyền Kafka. Đã đối chiếu 22 topic `rs.*` với contract pin `5e71144`, parse 16 ví dụ JSON và kiểm đầu vào downstream cùng sổ PQ. PQ-52–55 theo mốc chờ ở trên.
+Người dùng đã duyệt plan để viết D06. Agent độc lập **ACCEPT** nội dung thiết kế sau khi rà các điều kiện phục hồi, idempotency, phản hồi muộn, DLT và quyền Kafka. Đã đối chiếu 22 topic `rs.*` với contract pin `5e71144`, parse 16 ví dụ JSON và kiểm đầu vào downstream cùng sổ PQ. PQ-52, PQ-53, PQ-54, PQ-55 đã chốt (xem sổ PQ).
 Kiểm tài liệu ghi nhận 0 wikilink hỏng và 11 block Mermaid parse được. Đo hiệu năng và diễn tập failover/restore theo D07, D15, D18 và M2.
 
 ## 🔗 Liên kết kiến thức

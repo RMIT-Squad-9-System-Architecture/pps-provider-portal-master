@@ -7,7 +7,7 @@ created: 2026-11-26
 # 🔌 PMS Integration Service Component (D11) - Design Rationale
 
 > [!abstract] Tóm tắt
-> D11 là component diagram thứ hai của backend (ARCH-D02). Tran Nhat Minh chốt 17 component theo bốn tầng L1, sáu element ngoài ranh giới, walkthrough chín mục và cách ghi họ topic `pms.*` ngày 2026-11-26. Ngày 2026-11-30 sơ đồ thành 18 component theo D11-10 (Tran Dinh Hai, chờ Tran Nhat Minh review). Bản vẽ dùng mũi tên nét liền với động từ ngắn theo quyết định ngày 2026-11-27. Họ topic và chi tiết giao thức nằm trong đặc tả. Giao thức với Shared PMS là **PP đề xuất**, chờ CP và Squad 10 (PQ-42). Phần lấy từ D07 đã duyệt (PQ-61, 2026-11-28); phần D05 đã duyệt (PQ-48, 2026-11-30); phần D06 đã duyệt (PQ-52, 2026-11-30).
+> D11 từng là component diagram thứ hai của backend (ARCH-D02); từ 2026-12-02 [[design-rationales/architecture-design-rationales/15-catalogue-component-rationale|Rationale 15]] (D20, Catalogue) thay và D11 là thiết kế tham chiếu. Tran Nhat Minh chốt 17 component theo bốn tầng L1, sáu element ngoài ranh giới, walkthrough chín mục và cách ghi họ topic `pms.*` ngày 2026-11-26. Ngày 2026-11-30 sơ đồ thành 18 component theo D11-10 (Tran Dinh Hai, chờ Tran Nhat Minh review). Bản vẽ dùng mũi tên nét liền với động từ ngắn theo quyết định ngày 2026-11-27. Họ topic và chi tiết giao thức nằm trong đặc tả. Giao thức với Shared PMS là **PP đề xuất**, chờ CP và Squad 10 (PQ-42). Phần lấy từ D07 đã duyệt (PQ-61, 2026-11-28); phần D05 đã duyệt (PQ-48, 2026-11-30); phần D06 đã duyệt (PQ-52, 2026-11-30).
 
 **Điều hướng:** [[design-rationales/00-index|Design Rationales]] · [[design-rationales/architecture-design-rationales/00-index|Architecture Rationale Index]] · ← Prev [[design-rationales/architecture-design-rationales/08-booking-service-component-rationale|Booking Service Component]]
 
@@ -24,7 +24,7 @@ created: 2026-11-26
 
 ## 1. Bối cảnh
 
-ARCH-D02 đòi hai component diagram của backend, trong đó các component nói chuyện với nhau, với một subsystem đối tác và với một hệ thống ngoài. D10 đã làm Booking Service. D11 làm PMS Integration Service theo PQ-15, vì Catalogue không gọi hệ thống ngoài nào. PMS Integration có cả hai bên cần thiết: **Shared PMS** là đối tác (qua Kafka) và **PayPal Sandbox** là hệ thống ngoài (thu phí gói PMS 200 USD/năm, PP-PMS-S01). Forum D02 §1b bắt PP publish phòng lên PMS.
+ARCH-D02 đòi hai component diagram của backend, trong đó các component nói chuyện với nhau, với một subsystem đối tác và với một hệ thống ngoài. D10 đã làm Booking Service. D11 làm PMS Integration Service theo PQ-15, vì Catalogue không gọi hệ thống ngoài nào. **Căn cứ này hết hiệu lực ngày 2026-12-02:** Forum D07 xếp PMS và storage ngoài (R2) là hệ thống ngoài và đòi giao tiếp trực tiếp với partner, nên PMS Integration không đạt còn Catalogue đạt; D20 thay (Rationale 15). PMS Integration có cả hai bên cần thiết: **Shared PMS** là đối tác (qua Kafka) và **PayPal Sandbox** là hệ thống ngoài (thu phí gói PMS 200 USD/năm, PP-PMS-S01). Forum D02 §1b bắt PP publish phòng lên PMS.
 
 Đầu vào chính là D08 (box và cạnh của PMS Integration), D06 §3, §4, §7 (topic, group, thời gian), PMS rationale PM1 → PM13, ERD 05 (năm bảng) và SM-14 → SM-17. Phía Booking của ba cặp `pp.pms.*` đã có ở D10 §5. Chưa có PMS contract (S1-16) và D18, và tin gửi CP về đề xuất PMS (PQ-42) chưa gửi.
 
@@ -88,7 +88,7 @@ Rủi ro mở: hai câu hỏi mới phát sinh ở D11. PQ-65: khóa của `pms.
 |---|---|
 | Correctness | Create từ PMS lặp lại an toàn nhờ `pms_booking_id`; Booking lặp lại an toàn nhờ `UUIDv5(pmsBookingId)`; outbox ghi cùng giao dịch với trạng thái |
 | Availability | Một instance; mất instance thì message nằm lại trên Kafka và được xử lý khi lên lại; PayPal hỏng chỉ chặn mua gói |
-| Security | Kiểm lại JWE ở Security Filter; Shared PMS chỉ vào bằng Kafka với principal riêng và ACL trên `pms.*` (🤝 PQ-53) |
+| Security | Kiểm lại JWE ở Security Filter; Shared PMS chỉ vào bằng Kafka với principal riêng và ACL trên `pms.*` (✅ PQ-53) |
 | Interoperability | Envelope chung, `squadCode`, `correlationId` giữ qua hai chặng; mock Squad 10 nếu partner trễ (Forum D02) |
 | Maintainability | Spec JSON là nguồn duy nhất cho sơ đồ, bảng element và bảng quan hệ; mỗi bảng dữ liệu thuộc một Domain Model |
 | Traceability | Mỗi element và quan hệ có `covers`; bảng chuyển trạng thái ở đặc tả §3; bảng độ phủ ở walkthrough §9 |

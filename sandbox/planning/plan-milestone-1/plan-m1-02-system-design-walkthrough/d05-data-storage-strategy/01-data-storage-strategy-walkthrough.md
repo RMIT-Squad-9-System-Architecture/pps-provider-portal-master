@@ -40,7 +40,7 @@ created: 2026-11-25
 | Q3 | Giữ VN + TH; tên provider / branch / phòng nhập bằng **chữ Latin hoặc chữ Thái**, `q` tiếng Thái tách từ bằng **ICU4J trong Search Service** (sửa bản đầu chỉ cho chữ Latin); PostgreSQL là Search DB và phục vụ `ALL` | Tran Nhat Minh | ✅ 2026-11-25 (PQ-51); cách khớp §7 duyệt 2026-11-30 (PQ-48) |
 | Q4 | **Không hot standby**; volume + WAL, tự khởi động lại, backup ngoài Máy 6 (sửa PS2) | như Q2 | ✅ 2026-11-25 (PQ-44) |
 | Q5 | Cache search vô hiệu hóa theo **phiên bản city** | Tran Nhat Minh | ✅ 2026-11-25; giao thức §8.2 duyệt 2026-11-30 (PQ-48) |
-| Q6 | Phạm vi D05: walkthrough + rationale + đồng bộ note; SDD, ERD v03 làm sau | Tran Nhat Minh | ✅ 2026-11-25 |
+| Q6 | Phạm vi D05: walkthrough + rationale + đồng bộ note; SDD, ERD v03 làm sau | Tran Nhat Minh | ✅ 2026-11-25; SDD viết 2026-12-02 ([[technical-documents/sdd/02-data-storage\|SDD Data Storage]], PQ-49) |
 | Q7 | `ANY` dùng **Elasticsearch 1 node**, lỗi thì dùng FTS PostgreSQL (B1) | Tran Nhat Minh | ✅ 2026-11-25 |
 | Q8 | Mọi DB, Redis, Elasticsearch ở **Máy 6** (phương án (d) của PLAN-M2-01 PQ-119) | như Q2 | ✅ 2026-11-25 (PQ-119) |
 | PQ-43 | `room_directory_replica` ở Booking global | Tran Dinh Hai | ✅ dùng nguyên tên này |
@@ -365,7 +365,7 @@ sequenceDiagram
 | Tình huống | Xử lý |
 |---|---|
 | Cùng khóa và fingerprint, kể cả đổi `correlationId` | Dùng shard trong directory. Khóa và ràng buộc duy nhất trong TX-S chặn chạy song song cùng booking. Nếu đã có kết quả terminal (`OK` hoặc từ chối nghiệp vụ không retryable), bọc lại với correlation hiện tại. Lưu `request_response` ≥ 24 h theo contract §7–8. Nếu kết quả đã hết thời gian lưu, dùng kết quả còn xác minh được hoặc đối soát trước khi cho phép hiệu ứng mới. Search đọc thuần dùng Redis có TTL. |
-| Cùng khóa nhưng nội dung hoặc đích nghiệp vụ của request khác | Từ chối xung đột, giữ nguyên shard và fingerprint đã lưu, không tạo hold. Khác biệt chỉ do cache định tuyến không làm thay đổi đích nghiệp vụ. Semantics chung đã duyệt ở PQ-52 (2026-11-30), cách biểu diễn lỗi với CP/PMS theo contract và PQ-53/55. |
+| Cùng khóa nhưng nội dung hoặc đích nghiệp vụ của request khác | Từ chối xung đột, giữ nguyên shard và fingerprint đã lưu, không tạo hold. Khác biệt chỉ do cache định tuyến không làm thay đổi đích nghiệp vụ. Semantics chung đã duyệt ở PQ-52 (2026-11-30), cách biểu diễn lỗi với CP/PMS theo contract và PQ-53/55 (đã chốt). |
 | Shard đã giữ chỗ lỗi hoặc chưa rõ TX-S đã commit | Giữ nguyên directory. Khi shard phục hồi, kiểm kết quả theo khóa tại shard đó; chỉ thử lại trên cùng shard nếu còn đủ ngân sách và lỗi có thể thử lại. Ngưỡng TX-S 7 s áp dụng khi deadline cho phép, ngắn hơn nếu chặng D06 còn ít thời gian. Reconciler cảnh báo và đối soát tại shard đã giữ chỗ. |
 | Lỗi sau TX-G, trước TX-S | Giữ dòng directory kể cả khi chưa có `reservation`. Tra booking chưa tồn tại vẫn trả 404. Job chỉ đánh dấu cần đối soát, không xóa để nhường lại khóa theo tuổi hoặc theo kết quả tra shard rỗng. |
 | `booking_global` khôi phục từ backup cũ | Tạm dừng tạo mới trong phạm vi phục hồi và chờ các TX-S đang chạy kết thúc hoặc bảo đảm chúng không còn quyền commit. Khôi phục cả khóa đã ghi directory nhưng chưa có `reservation` từ backup/WAL nếu còn. Đối chiếu các shard và bằng chứng request hoặc kết quả cũ để dựng lại đúng shard và fingerprint. Nếu chưa thể phân biệt khóa bị mất với khóa thực sự mới, giữ chặn tạo mới trong phạm vi chưa xác minh. Chỉ mở lại khi có bằng chứng đủ để bảo toàn binding cũ. |
@@ -427,7 +427,7 @@ Giảng viên xác nhận được dùng Elasticsearch cho PP-SEARCH-M01 🎁 v�
 | Shard | Một shard theo `cityCode` (PP-SEARCH-U01) | như trái; index ES cũng tách theo nước |
 | `matchScore` | 0 | Số term khớp + số giá trị lọc khớp |
 
-**Chữ được nhập (Q3, sửa 2026-11-25 - PQ-51).** Tên provider, branch, phòng viết bằng **chữ Latin hoặc chữ Thái**, trộn được trong một tên, dùng được ở cả hai nước. FE và BE cùng kiểm khi tạo / sửa: chỉ nhận chữ Latin, chữ Thái, số, dấu câu, ký hiệu, khoảng trắng và phải có ít nhất một chữ cái hoặc số. Trước khi kiểm và lưu, cả hai bỏ ký tự rộng 0 (U+200B → U+200D, U+2060, U+FEFF; hay có trong chữ Thái dán từ nơi khác) **rồi mới** chuẩn hóa NFC. Bộ chữ đã chốt; luật ký tự chi tiết là đề xuất (G11). Luật này không áp cho `description`, địa chỉ và text tự do khác. Contract không giới hạn bộ chữ của tên và `q` nên không phải sửa, chỉ báo CP (PQ-47).
+**Chữ được nhập (Q3, sửa 2026-11-25 - PQ-51).** Tên provider, branch, phòng viết bằng **chữ Latin hoặc chữ Thái**, trộn được trong một tên, dùng được ở cả hai nước. FE và BE cùng kiểm khi tạo / sửa: chỉ nhận chữ Latin, chữ Thái, số, dấu câu, ký hiệu, khoảng trắng và phải có ít nhất một chữ cái hoặc số. Trước khi kiểm và lưu, cả hai bỏ ký tự rộng 0 (U+200B → U+200D, U+2060, U+FEFF; hay có trong chữ Thái dán từ nơi khác) **rồi mới** chuẩn hóa NFC. Bộ chữ đã chốt; luật ký tự chi tiết là đề xuất (G11). Luật này không áp cho `description`, địa chỉ và text tự do khác. Contract không giới hạn bộ chữ của tên và `q` nên không phải sửa, chỉ báo CP (PQ-47 đóng 2026-12-02, CP không phản đối).
 
 | Giá trị (đề xuất G11) | Do ai tính | Quy tắc | Dùng ở |
 |---|---|---|---|
@@ -459,14 +459,14 @@ WHERE b.city_code = :city_code
   AND (:q IS NULL OR p.name_normalized LIKE '%' || :q || '%' ESCAPE '\')
   AND (:categories IS NULL OR p.provider_category = ANY (:categories))
   AND (:room_types IS NULL OR x.room_type = ANY (:room_types))
-  AND (:amenities  IS NULL OR x.amenities && :amenities)
+  AND (:amenities  IS NULL OR x.amenities @> :amenities)
 GROUP BY p.provider_id, rs.overall_average, p.name_normalized
 -- + điều kiện keyset của §7.5
 ORDER BY rs.overall_average DESC NULLS LAST, p.name_normalized COLLATE "C", p.provider_id
 LIMIT :limit + 1
 ```
 
-Đây là dạng đầy đủ để đọc; code **ghép động** các điều kiện tùy chọn thay cho `IS NULL OR` để dùng được index. `available_rooms` là cách viết gọn của phép lọc `quantity - max(held + confirmed) >= :rooms` trên các đêm ở; không có ngày thì `quantity >= :rooms`. Với `ANY`, điều kiện keyset nằm ở `HAVING`. `he` → khớp "Sheraton Hotel" và "Henry Suites". Giá trị trong một bộ lọc là lựa chọn thay thế (`&&`, `= ANY`), các bộ lọc nối AND. Index: GIN `gin_trgm_ops` trên `name_normalized`, B-tree `(city_code, provider_id)`. Từ khóa 1 - 2 ký tự không dùng được trigram nên quét trong phạm vi city; chấp nhận ở quy mô bài. `q` rỗng sau chuẩn hóa thì coi như không có `q` (nếu không `LIKE '%%'` khớp mọi tên). Chữ Thái tìm chuỗi con không cần tách từ; `pg_trgm` có sinh trigram cho chữ Thái hay không tùy `lc_ctype`, không sinh thì `LIKE` **vẫn đúng**, chỉ chậm hơn (kiểm bằng `show_trgm` ở GĐ2).
+Đây là dạng đầy đủ để đọc; code **ghép động** các điều kiện tùy chọn thay cho `IS NULL OR` để dùng được index. `available_rooms` là cách viết gọn của phép lọc `quantity - max(held + confirmed) >= :rooms` trên các đêm ở; không có ngày thì `quantity >= :rooms`. Với `ANY`, điều kiện keyset nằm ở `HAVING`. `he` → khớp "Sheraton Hotel" và "Henry Suites". Trong `roomTypes` và `providerCategories`, các giá trị là lựa chọn thay thế (`= ANY`). Trong `amenities`, một listing phải có **đủ mọi** giá trị (`@>`), và loại phòng cũng kiểm trên chính listing `x` đó, nên hai listing không cộng lại thành một kết quả; `sum(x.available)` chỉ cộng các listing qua bộ lọc. Các bộ lọc nối AND. Theo contract 1.0.0 (commit 7fe521c) và phần 1 của PMS contract; sửa 2026-12-01, trước là `&&` (OR), Tran Dinh Hai sửa, Tran Nhat Minh và Luong Chi Bach đồng ý. Danh sách `amenities` rỗng không lọc gì (`x.amenities @> '{}'` luôn đúng). Index: GIN `gin_trgm_ops` trên `name_normalized`, B-tree `(city_code, provider_id)`. Từ khóa 1 - 2 ký tự không dùng được trigram nên quét trong phạm vi city; chấp nhận ở quy mô bài. `q` rỗng sau chuẩn hóa thì coi như không có `q` (nếu không `LIKE '%%'` khớp mọi tên). Chữ Thái tìm chuỗi con không cần tách từ; `pg_trgm` có sinh trigram cho chữ Thái hay không tùy `lc_ctype`, không sinh thì `LIKE` **vẫn đúng**, chỉ chậm hơn (kiểm bằng `show_trgm` ở GĐ2).
 
 ### 7.3. `ANY` bằng Elasticsearch + PostgreSQL
 
@@ -510,7 +510,7 @@ sequenceDiagram
 | Không có `q` lẫn bộ lọc | Mọi provider còn phòng trong city, điểm 0 |
 | Số ứng viên vượt ngưỡng (đề xuất 2,000, đo ở M2) | Chuyển **B1**, **không cắt** danh sách (cắt theo điểm ES sẽ làm mất provider đứng đầu sau khi lọc còn phòng) |
 
-Đếm mỗi **giá trị** lọc một điểm là cách hiểu của PP về "number of matched terms and filters", hỏi CP ở PQ-47.
+Đếm mỗi **giá trị** lọc một điểm là cách hiểu của PP về "number of matched terms and filters", CP không phản đối (PQ-47 đóng 2026-12-02).
 
 ### 7.4. B1 - FTS PostgreSQL khi Elasticsearch không dùng được
 
@@ -677,7 +677,7 @@ Danh sách city (PP-API-01) nằm trong bộ nhớ Catalogue 24 h, không thêm 
 
 Backup: `pg_dump` từng instance lưu **ngoài Máy 6** ở nơi private, cộng snapshot ổ đĩa trước demo. Chốt ở D15 V1 (PQ-50 đã đóng): bucket R2 private `pp-db-backups`, `pg_dump` mỗi đêm, bucket lock và lifecycle 8 ngày. Giữ `login_attempt` 90 ngày vẫn là đề xuất của D04 R11.
 
-**Giới hạn chờ của CP.** Một request Kafka chờ 10 s mỗi lần, tối đa 4 lần với backoff 2, 4, 8 s: tổng danh nghĩa 54 s khi cả bốn lần đều timeout, xấp xỉ 14 s khi các phản hồi retryable đến ngay. DB phục hồi trước một lần gửi còn lại thì request có cơ hội chạy lại. Chính sách CP khi hết lượt mà kết quả chưa xác định chờ PQ-53.
+**Giới hạn chờ của CP.** Một request Kafka chờ 10 s mỗi lần, tối đa 4 lần với backoff 2, 4, 8 s: tổng danh nghĩa 54 s khi cả bốn lần đều timeout, xấp xỉ 14 s khi các phản hồi retryable đến ngay. DB phục hồi trước một lần gửi còn lại thì request có cơ hội chạy lại. Chính sách CP khi hết lượt mà kết quả chưa xác định đã chốt ở PQ-53 (2026-12-03).
 
 ### 9.3. Phản biện chính
 
@@ -779,7 +779,7 @@ M1-P03 đòi 2 ưu và 2 hạn chế cho mỗi trong sáu thuộc tính (bảng 
 
 | Design | Việc |
 |---|---|
-| D06 | Group riêng mỗi shard cho projection, group chung theo service cho request/response; `parked_event`, DLT, full-state compact và quy trình dựng lại theo §6 (PQ-52); semantics idempotency với CP chờ PQ-53 |
+| D06 | Group riêng mỗi shard cho projection, group chung theo service cho request/response; `parked_event`, DLT, full-state compact và quy trình dựng lại theo §6 (PQ-52); semantics idempotency với CP ✅ PQ-53 |
 | D07 | Redis Revocation khi lỗi, ACL Redis, TLS và user Elasticsearch, `503` khi `account_global` chết; trần worker cho đường Kafka vì quota byte không chặn được 50 search/s (§3.2; D07 đã ở `main`, rà lại ở AGENTS §6.3 #4f) |
 | D08 | Vẽ cylinder theo shard + `global`, 4 Redis, **Elasticsearch là container riêng** nối Search; relay, indexer, applier, `SearchTermParser` (ICU4J) là component, không vẽ thành container |
 | D10, D11 | Repository theo shard; relay và reconciler trong BE component |
@@ -794,7 +794,7 @@ M1-P03 đòi 2 ưu và 2 hạn chế cho mỗi trong sáu thuộc tính (bảng 
 
 ## 13. Câu hỏi mở
 
-Không ghi câu hỏi ở note này: xem PQ-46 và PQ-49 (PQ-48, PQ-62 đóng 2026-11-30; PQ-50 đóng ở D15, PQ-51 về tên tiếng Thái đã chốt) trong [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/00-index|📋 Pending Questions]].
+Không ghi câu hỏi ở note này: xem sổ PQ (PQ-46, PQ-49 đóng 2026-12-02; PQ-48, PQ-62 đóng 2026-11-30; PQ-50 đóng ở D15, PQ-51 về tên tiếng Thái đã chốt) trong [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/00-index|📋 Pending Questions]].
 
 ## 🔗 Liên kết kiến thức
 - [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d06-messaging-integration/01-messaging-integration-walkthrough|D06]] — giao thức messaging và khôi phục bản sao (PQ-52)

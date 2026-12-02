@@ -7,7 +7,7 @@ created: 2026-11-26
 # 🧾 Booking Service Component (D10) - Design Rationale
 
 > [!abstract] Tóm tắt
-> Ghi lý do của D10, component diagram thứ nhất của backend (ARCH-D02). **Đã chốt** (Tran Nhat Minh, 2026-11-26): tổ chức 18 component theo bốn tầng L1 có hàng điểm vào; sơ đồ gọn chỉ vẽ 9 element ngoài ranh giới; giữ PP-MONEY-M03; giữ API frontend của D12 §5 (PQ-60). Phần D10 lấy từ D07 đã duyệt (PQ-61, 2026-11-28). Phần lấy từ D05 đã duyệt (PQ-48, 2026-11-30); phần D06 vẫn là **đề xuất** (PQ-52), phía CP chờ PQ-53 (quota đã chốt, K75), phía PMS chờ PQ-55. Vì vậy rationale này để `proposed` tới khi team review D10.
+> Ghi lý do của D10, component diagram thứ nhất của backend (ARCH-D02). **Đã chốt** (Tran Nhat Minh, 2026-11-26): tổ chức 18 component theo bốn tầng L1 có hàng điểm vào; sơ đồ gọn chỉ vẽ 9 element ngoài ranh giới; giữ PP-MONEY-M03; giữ API frontend của D12 §5 (PQ-60). Phần D10 lấy từ D07 đã duyệt (PQ-61, 2026-11-28). Phần lấy từ D05 đã duyệt (PQ-48, 2026-11-30); phần D06 đã duyệt (PQ-52, 2026-11-30), phía CP đã đồng ý (PQ-53: quota K75, phần còn lại 2026-12-03), phía PMS PQ-55 đã đóng. Vì vậy rationale này để `proposed` tới khi team review D10.
 
 **Điều hướng:** [[design-rationales/00-index|Design Rationales]] · [[design-rationales/architecture-design-rationales/00-index|Architecture Rationale Index]] · ← Prev [[design-rationales/architecture-design-rationales/07-edge-security-resilience-rationale|Edge, Security & Resilience]] · Next → [[design-rationales/architecture-design-rationales/12-pms-integration-component-rationale|PMS Integration Component]]
 
@@ -90,7 +90,7 @@ Rủi ro mở: D05, D06 chưa duyệt (PQ-48, PQ-52); D07 đã duyệt (PQ-61). 
 | D10-1 → D10-6 | ✅ Tran Nhat Minh chốt 2026-11-26 |
 | D10-7 | ✅ Theo D06 (PQ-52, 2026-11-30) |
 | Phần D05, D07 dùng trong D10 | ✅ PQ-61 (D07), PQ-48 |
-| Phía CP, PMS | 🤝 PQ-53, PQ-55 |
+| Phía CP, PMS | ✅ PQ-53, PQ-55 |
 | Review của team cho D10 | ⏳ Chưa có |
 
 ## 7. Vị trí sơ đồ (2026-11-30)

@@ -47,7 +47,7 @@ One credential per service ^94210a44
 
 Shared PMS ^793d4746
 
-[External System: Cross-squad partner] ^5bb7e34d
+[External System: Shared by both squads] ^5bb7e34d
 
 Shares rooms and bookings across squads ^f0f825db
 
@@ -1165,13 +1165,13 @@ Stacked boxes = number of running instances. ^ec89d165
 			"locked": false,
 			"id": "5bb7e34d",
 			"type": "text",
-			"x": 2206.285125732422,
+			"x": 2199.51,
 			"y": 102,
-			"width": 257.42974853515625,
+			"width": 270.98,
 			"height": 18.75,
-			"text": "[External System: Cross-squad partner]",
-			"originalText": "[External System: Cross-squad partner]",
-			"rawText": "[External System: Cross-squad partner]",
+			"text": "[External System: Shared by both squads]",
+			"originalText": "[External System: Shared by both squads]",
+			"rawText": "[External System: Shared by both squads]",
 			"fontSize": 15,
 			"fontFamily": 7,
 			"textAlign": "center",

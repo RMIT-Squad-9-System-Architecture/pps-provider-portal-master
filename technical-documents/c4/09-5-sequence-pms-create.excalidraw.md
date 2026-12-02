@@ -26,7 +26,7 @@ aliases: [S5 Shared PMS Creates a Booking, D14 S5 Sequence]
 Updated: 2026-11-30 ^t35340e7
 
 Shared PMS
-[External System: Cross-squad partner]
+[External System: Shared by both squads]
 Shares rooms across squads ^tcfc4229
 
 Kafka Broker
@@ -280,13 +280,13 @@ Stacked boxes = running instances ^tfc0d4e2
    "locked": false,
    "id": "tcfc4229",
    "type": "text",
-   "x": 45.5,
+   "x": 40.27,
    "y": 144.375,
-   "width": 199,
+   "width": 209.47,
    "height": 42,
-   "text": "Shared PMS\n[External System: Cross-squad partner]\nShares rooms across squads",
-   "originalText": "Shared PMS\n[External System: Cross-squad partner]\nShares rooms across squads",
-   "rawText": "Shared PMS\n[External System: Cross-squad partner]\nShares rooms across squads",
+   "text": "Shared PMS\n[External System: Shared by both squads]\nShares rooms across squads",
+   "originalText": "Shared PMS\n[External System: Shared by both squads]\nShares rooms across squads",
+   "rawText": "Shared PMS\n[External System: Shared by both squads]\nShares rooms across squads",
    "fontSize": 11,
    "fontFamily": 7,
    "textAlign": "center",

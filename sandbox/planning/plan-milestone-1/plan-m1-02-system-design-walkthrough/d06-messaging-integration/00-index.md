@@ -29,7 +29,7 @@ aliases: [PLAN-M1-02 D06, Messaging & Integration (Kafka)]
 | PQ-32 | Topic `pms.*`, broker, correlation, gửi lại ([[design-rationales/integration-design-rationales/02-pms-shared-design-rationale#4. Topic đề xuất\|Rationale PMS §4]]) | 🟡 PP đề xuất, chờ CP + Squad 10 |
 | PQ-33 | CP trả lời PMS về rating; PP không gửi kèm rating | 🟡 PP đề xuất, chờ CP + Squad 10 |
 | D05 | Outbox/inbox, shard routing và `parked_event` ([[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d05-data-storage-strategy/01-data-storage-strategy-walkthrough#6. Outbox và inbox\|D05 §6]]) | ✅ PQ-48, PQ-52 |
-| D06 | Q0–Q5 là đầu vào plan đã duyệt; giao thức, schema, ACL và phục hồi ở walkthrough/catalog | 🟡 Giao thức nội bộ ✅ PQ-52 (2026-11-30); còn PQ-53–55 trong sổ PQ |
+| D06 | Q0–Q5 là đầu vào plan đã duyệt; giao thức, schema, ACL và phục hồi ở walkthrough/catalog | 🟡 Giao thức nội bộ ✅ PQ-52 (2026-11-30); PQ-53, PQ-54, PQ-55 đã chốt |
 
 ## 🔗 Liên kết kiến thức
 - [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/01-overview|PLAN-M1-02 Overview]]

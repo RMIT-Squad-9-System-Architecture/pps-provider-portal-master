@@ -131,9 +131,12 @@ sequenceDiagram
 | Template | `BookingRow`: dòng có huy hiệu | `RoomCard`: thẻ có ảnh |
 | Hành động trên dòng | Xem, archive | Sửa, archive phòng |
 | Làm mới | 15 s | Không |
+| Dùng thêm | - | Kết quả provider tìm phòng (CL-04, 2026-12-01): cùng `useHeadlessTable` và `RoomCard`, thêm rating; không thêm hook |
 | Giống nhau | Phân trang keyset, hủy, chọn dòng, trạng thái rỗng / lỗi, phím, `aria` | |
 
 Hai hành động archive dùng chung `useActionButton` và `useConfirm`, nhưng nghĩa khác nhau: archive **quy trình** booking khác archive **phòng**. Headless không biết sự khác nhau đó, đúng ý H4.
+
+**Ngôn ngữ (F11, 2026-12-01):** headless không chứa chữ nào. Nhãn, thông báo và `aria-label` do UI của từng gói dịch bằng `useT` rồi truyền vào qua props, nên đổi ngôn ngữ không đụng tới hook (đúng ý Forum D08: trang tự tùy biến). Chi tiết: [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d09-frontend-container/02-i18n-design|D09 i18n]].
 
 ## 6. Bằng chứng FE-U01, FE-U02
 

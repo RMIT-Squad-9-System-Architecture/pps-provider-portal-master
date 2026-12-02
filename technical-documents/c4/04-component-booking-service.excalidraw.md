@@ -8,7 +8,7 @@ aliases: [Booking Service Component Diagram, D10 C4 Component]
 # ✏️ D10 — Sơ đồ Component: Booking Service
 
 > [!abstract] Tóm tắt
-> Sơ đồ C4 Component của Booking Service theo bốn tầng L1, sinh bằng script từ spec JSON trong đặc tả D10 (2026-11-26). Phần lấy từ D05, D07 đã duyệt (PQ-48 ngày 2026-11-30, PQ-61); phần D06 đã duyệt (PQ-52, 2026-11-30); quota và kết quả chưa rõ với CP chờ PQ-53.
+> Sơ đồ C4 Component của Booking Service theo bốn tầng L1, sinh bằng script từ spec JSON trong đặc tả D10 (2026-11-26). Phần lấy từ D05, D06, D07 đã duyệt (PQ-48, PQ-52 ngày 2026-11-30; PQ-61 ngày 2026-11-28); quota và kết quả chưa rõ với CP đã chốt (PQ-53, 2026-12-03).
 
 **Điều hướng:** ⬆ [[technical-documents/c4/00-index|C4 Architecture]] · [[technical-documents/c4/04-component-booking-service|Đặc tả D10]]
 

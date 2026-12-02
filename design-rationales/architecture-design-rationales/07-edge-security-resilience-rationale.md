@@ -22,6 +22,7 @@ created: 2026-11-25
 | 5 | [[#5. Tác động tới quality attributes]] |
 | 6 | [[#6. Trạng thái phê duyệt]] |
 | 7 | [[#7. Sửa sơ đồ 2026-11-30]] |
+| 8 | [[#8. Route cho Search 2026-12-01]] |
 
 ## 1. Bối cảnh
 
@@ -130,6 +131,18 @@ Tran Dinh Hai sửa [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design
 | Loại, công nghệ và kênh ghi như D08 | Một thứ một tên ở mọi sơ đồ (ARCH-D06). TLS mọi chặng (D15 V5) nên không còn `[HTTP]` |
 | Quota Kafka bỏ chữ "proposed" | E11 đã được CP đồng ý ngày 2026-11-28 (K75); report ghi "agreed with the CP" |
 | Nhãn quan hệ dưới 6 từ; mũi tên vào giữa cạnh hộp | C4 Level Rules §1; cùng chuẩn với D09 v2 |
+
+## 8. Route cho Search 2026-12-01
+
+Tran Dinh Hai thêm theo [[assignment-requirements/clarifications/04-2026-11-30-room-search-requirement|CL-04]] (thầy sửa PP-SEARCH-S02: provider cũng tìm phòng, kèm rating và comment), chờ team review. Không đổi E1 → E13.
+
+| Thay đổi | Vì sao |
+|---|---|
+| Gateway có route `/search/**` → Search, kiểm JWE, 5 s, chỉ đọc | Provider tìm phòng qua frontend; mọi lời gọi REST của frontend đi qua Gateway (BE-U05) |
+| Search được cấp khóa giải mã JWE và kiểm chữ ký như 5 service có REST khác | Ba lớp phân quyền của §2 áp cho mọi service có route |
+| Rate limit theo provider, breaker theo instance (D15 V6) dùng như các route khác | Search có 2 instance; một instance treo không chặn instance còn lại |
+| Comment không đi qua Search mà qua `/ratings/**` có sẵn | Comment là dữ liệu của CP; Rating đã hỏi CP qua `rs.rating.reviews.*` |
+| Lựa chọn đã loại: cho Search trả cả comment | Search phải gọi CP mỗi lần tìm, chậm và tăng tải Kafka; comment chỉ cần khi mở một provider |
 
 ## 🔗 Liên kết kiến thức
 - [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d07-edge-security-resilience/01-edge-security-resilience-walkthrough|D07 Walkthrough]]

@@ -8,7 +8,7 @@ created: 2026-11-26
 # 🧾 C4 L3 - Booking Service (Backend component 1/2)
 
 > [!abstract] Tóm tắt
-> Component diagram của **Booking Service** (D10), backend component diagram thứ nhất của ARCH-D02. Sơ đồ chia theo bốn tầng L1: một hàng điểm vào (Controller), Service, Domain Model và Repository, cộng hai component hạ tầng. Booking nói chuyện với đối tác **Customer Portal** (Kafka và PP-API-09 qua Gateway) và hệ thống ngoài **PayPal Sandbox** (escrow 🎁). Bản v1 ngày 2026-11-26. API REST cho frontend đã được Tran Nhat Minh xác nhận (PQ-60). Phần lấy từ D07 đã duyệt (PQ-61, 2026-11-28), quota với CP đã chốt (K75). Phần lấy từ D05 đã duyệt (PQ-48, 2026-11-30); phần D06 đã duyệt (PQ-52, 2026-11-30); kết quả chưa rõ với CP chờ PQ-53; phía PMS chờ PQ-55.
+> Component diagram của **Booking Service** (D10), backend component diagram thứ nhất của ARCH-D02. Sơ đồ chia theo bốn tầng L1: một hàng điểm vào (Controller), Service, Domain Model và Repository, cộng hai component hạ tầng. Booking nói chuyện với đối tác **Customer Portal** (Kafka và PP-API-09 qua Gateway) và hệ thống ngoài **PayPal Sandbox** (escrow 🎁). Bản v1 ngày 2026-11-26. API REST cho frontend đã được Tran Nhat Minh xác nhận (PQ-60). Phần lấy từ D07 đã duyệt (PQ-61, 2026-11-28), quota với CP đã chốt (K75). Phần lấy từ D05 đã duyệt (PQ-48, 2026-11-30); phần D06 đã duyệt (PQ-52, 2026-11-30); kết quả chưa rõ với CP đã chốt (PQ-53, CP đồng ý 2026-12-03); phía PMS PQ-55 đã đóng.
 
 **Điều hướng:** ⬆ [[technical-documents/c4/00-index|C4 Architecture]] · [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d10-be-component-reservation-payment/01-booking-service-walkthrough|D10 Walkthrough]] · ← [[technical-documents/c4/02-container-provider-portal|D08 Backend Container]]
 
@@ -85,7 +85,7 @@ Cột "Trạng thái" cho biết căn cứ của trách nhiệm đó: ✅ là đ
 | booking_global (`booking_global`) | Ngoài ranh giới | Booking and room directories | `[Container: PostgreSQL]` | JDBC | BE-U03, BE-M07 | ✅ PQ-44, PQ-119 |
 | Booking Routing Cache (`booking_routing_cache`) | Ngoài ranh giới | Maps bookings and rooms to shards | `[Container: Redis]` | RESP | BE-M07, BE-M08 | ✅ PQ-44, PQ-119 |
 | PayPal Sandbox (`payment_gateway`) | Ngoài ranh giới | Holds escrow, releases and refunds | `[External System: Payment gateway]` | HTTPS | PP-MONEY-U01, ARCH-D02 | ✅ Q-03 (CP làm Authorize + Capture) |
-| Customer Portal (`customer_portal`) | Ngoài ranh giới | Books rooms, pays and reads booking status | `[External System: RoomScanner partner]` | Kafka, HTTPS | INT-U01, PP-BOOK-S01, ARCH-D02 | 🤝 contract PR #3; PQ-53 |
+| Customer Portal (`customer_portal`) | Ngoài ranh giới | Books rooms, pays and reads booking status | `[External System: RoomScanner partner]` | Kafka, HTTPS | INT-U01, PP-BOOK-S01, ARCH-D02 | contract PR #3; ✅ PQ-53 |
 
 **Bảng gán bảng dữ liệu vào Domain Model.** Bốn box Domain Model phủ đủ 11 bảng trong [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d04-service-data-model/erd-per-service/06-booking-service-field-guide|field guide Booking]], cộng hai bảng hạ tầng.
 

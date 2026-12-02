@@ -31,7 +31,7 @@ aliases: [PLAN-M1-02 D10, BE Component 1 - Reservation & Payment-Escrow]
 | PQ / nguồn | Nội dung | Trạng thái |
 |---|---|---|
 | D05 | Repository theo shard, ghi `booking_directory` trước, `request_response`, relay và reconciler ([[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d05-data-storage-strategy/01-data-storage-strategy-walkthrough#5.3. Tạo booking và gửi lại\|D05 §5.3]]) | ✅ D05 duyệt 2026-11-30 (PQ-48) |
-| D06 | Booking business key, request_response, late response và failover ([[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d06-messaging-integration/01-messaging-integration-walkthrough#4. Request/response, thời gian và idempotency\|D06]]) | ✅ PQ-52 · 📝 PQ-53 |
+| D06 | Booking business key, request_response, late response và failover ([[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d06-messaging-integration/01-messaging-integration-walkthrough#4. Request/response, thời gian và idempotency\|D06]]) | ✅ PQ-52 · ✅ PQ-53 |
 | D07 | Readiness không gồm DB, timeout SQL 1 s, duyệt / hủy lặp lại an toàn, `504 OUTCOME_UNKNOWN` ([[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d07-edge-security-resilience/01-edge-security-resilience-walkthrough#8. Booking failover\|D07]]) | ✅ Duyệt 2026-11-28 (PQ-61) |
 | D12 | API REST cho PP FE: đường dẫn, `allowedActions`, `If-Match`, `unavailableCountries`, mã `409` - **D10 xác nhận hoặc sửa** ([[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d12-fe-component-business/01-booking-components-walkthrough#5. API đề xuất cho frontend\|D12]]) | ✅ Tran Nhat Minh xác nhận ở D10, 2026-11-26 (PQ-60) |
 

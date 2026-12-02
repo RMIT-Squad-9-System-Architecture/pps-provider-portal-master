@@ -312,7 +312,7 @@ Kết quả có 0 đến 2 provider có phòng còn trống cho ngày sự kiệ
 
 ## 6. Request và response PMS Integration ↔ Booking
 
-Payload mục này sửa ngày 2026-11-30 theo [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d18-pms-shared-design/02-pms-contract-provider-portals-draft|contract PMS phần PP (D18)]] và D18-7 → D18-9 (Tran Dinh Hai sửa, chờ Tran Nhat Minh review). Catalog chưa triển khai nên giữ `version` 1. Phần giao thức team PP duyệt 2026-11-30 (PQ-52).
+Payload mục này sửa ngày 2026-11-30 theo [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d18-pms-shared-design/02-pms-contract-provider-portals-draft|contract PMS phần PP (D18)]] và D18-7 → D18-9 (Tran Dinh Hai sửa, chờ Tran Nhat Minh review). Catalog chưa triển khai nên giữ `version` 1. Phần giao thức team PP duyệt 2026-11-30 (PQ-52). Ba cặp dưới đây là chặng nội bộ của PMS-API-12 (quote), PMS-API-13 (create) và PMS-API-14 (cancel) trong phần 3 PMS contract ([`pms-master` PR #11](https://github.com/RMIT-Squad-9-System-Architecture/pms-master/pull/11), commit `c8b51d9`).
 
 ### PmsQuoteRequest
 
@@ -521,8 +521,10 @@ Mã lỗi của ba cặp `pp.pms.*` theo contract PP §5. `BOOKING_UNAVAILABLE` 
 | Cặp | Booking trả trên `pp.pms.*.response` | PMS Integration tự trả ra ngoài, không cần Booking |
 |---|---|---|
 | Quote | `ROOM_NOT_FOUND`, `INVALID_DATE_RANGE`, `INVALID_QUANTITY`, `NOT_ENOUGH_ROOMS`, `BOOKING_UNAVAILABLE` | `LISTING_NOT_PUBLISHED`, `SUBSCRIPTION_INACTIVE` |
-| Create | `QUOTE_NOT_FOUND`, `QUOTE_EXPIRED`, `QUOTE_MISMATCH`, `QUANTITY_EXCEEDS_GUESTS`, `PAYMENT_NOT_COMPLETED`, `PAYMENT_AMOUNT_MISMATCH`, `NOT_ENOUGH_ROOMS`, `BOOKING_UNAVAILABLE` | `LISTING_NOT_PUBLISHED`, `SUBSCRIPTION_INACTIVE` (SM-17 T1b), `BOOKING_NOT_FOUND` (SM-17 T1c) |
+| Create | `QUOTE_NOT_FOUND`, `QUOTE_EXPIRED`, `QUOTE_MISMATCH`, `QUANTITY_EXCEEDS_GUESTS`, `PAYMENT_NOT_COMPLETED`, `PAYMENT_AMOUNT_MISMATCH`, `NOT_ENOUGH_ROOMS`, `BOOKING_UNAVAILABLE` | `LISTING_NOT_PUBLISHED`, `SUBSCRIPTION_INACTIVE` (SM-17 T1b), `BOOKING_NOT_FOUND` (SM-17 T1c), lời từ chối đã lưu khi PMS gửi lại (SM-17 T1d) |
 | Cancel | `BOOKING_ENDED`, `BOOKING_NOT_FOUND`, `BOOKING_UNAVAILABLE` | `BOOKING_IN_PROGRESS` (SM-17 T6b), `BOOKING_NOT_FOUND` (SM-17 T8, T8b) |
+
+**Cờ `keyClosed` (D18-20).** Booking không gửi cờ trên `pp.pms.*.response`. PMS Integration thêm `error.details.keyClosed` = `true` khi trả ra `pms.reservation.create.response` mọi lời từ chối create (lỗi của Booking qua SM-17 T2b, lỗi tự trả qua T1b, T1c, T1d), và khi trả `BOOKING_NOT_FOUND` trên `pms.reservation.cancel.response` (T8, T8b), luôn sau khi đã commit dòng của khóa. Lỗi `retryable` true (`BOOKING_UNAVAILABLE`, `BOOKING_IN_PROGRESS`) không có cờ. Phần 3 PMS contract (§3, §8, §9, §13) coi `BOOKING_NOT_FOUND` không cờ, và lời từ chối một lần gửi lại không cờ, là chưa phải kết quả cuối: thiếu cờ thì PMS đối soát tiếp và khách chưa được hoàn tiền. Sửa ngày 2026-12-01 (Tran Dinh Hai, chờ Tran Nhat Minh review).
 
 ```json
 {

@@ -2,7 +2,7 @@
 tags: [moc, forum-qna, assignment-requirements, pps]
 aliases: [Forum Q&A, Forum Discussions, Thảo luận forum với giảng viên]
 ---
-# Forum Q&A — Mục lục
+# Forum Q&A - Mục lục
 
 > [!abstract] Phạm vi
 > Lưu các thread thảo luận trên forum khóa học giữa giảng viên và sinh viên (kể cả câu hỏi của nhóm khác). Câu trả lời của giảng viên tại đây **được tính là requirement**, cùng mức ưu tiên với [[assignment-requirements/clarifications/00-index|Clarifications]] và cao hơn bản gốc PDF (AGENTS.md §3e).
@@ -19,6 +19,10 @@ aliases: [Forum Q&A, Forum Discussions, Thảo luận forum với giảng viên]
 | 04 | [[assignment-requirements/forum-qna/discussion-04/00-index\|Discussion 04 — JWE revocation & BE-M07/BE-M08]] | Thu hồi JWE sau SSO qua Redis; BE-M07, BE-M08 ở microservices | PP-LOGIN-M03/M04/U01, BE-M07, BE-M08, BE-U01 | ✅ Đã trả lời (ghi nhận 2026-11-29) |
 | 05 | [[assignment-requirements/forum-qna/discussion-05/00-index\|Discussion 05 — Search results, PMS & room quantity]] | Search trả provider trước rồi mới tới phòng; PMS bắt buộc ở Ultimo; `quantity` = số phòng của một loại phòng (Squad 2 Team 3 hỏi) | PP-SEARCH-S01/S02/S03/M01, PP-PMS-S01/S02, PP-ROOM-S02 | ✅ Đã trả lời |
 | 06 | [[assignment-requirements/forum-qna/discussion-06/00-index\|Discussion 06 — Squad data model]] | Một squad data model giống hệt ở hai team; team kia trễ thì ghi deadline trong report và ghi block trong biên bản stand-up (squad khác hỏi) | M1-D01, TW-S01, TW-S04 | ✅ Đã trả lời (2026-11-28) |
+| 07 | [[assignment-requirements/forum-qna/discussion-07/00-index\|Discussion 07 — ARCH-D02 direct communication & report scope]] | Ultimo yêu cầu giao tiếp **trực tiếp** với CP và hệ thống ngoài; PMS và storage ngoài on-premise là hệ thống ngoài; report bao mọi tính năng M2 (nhóm khác hỏi) | ARCH-D02, M1-D01 | ✅ Đã trả lời (ghi nhận 2026-12-01) |
+| 08 | [[assignment-requirements/forum-qna/discussion-08/00-index\|Discussion 08 — Headless & UI library]] | Được dùng Radix, Base UI, ShadCN; headless phải để Business UI tùy biến theo trang (nhóm khác hỏi) | FE-U01, FE-U02, ARCH-D03 | ✅ Đã trả lời (ghi nhận 2026-12-01) |
+| 09 | [[assignment-requirements/forum-qna/discussion-09/00-index\|Discussion 09 — ERD field vs service level]] | Quan hệ hai data model có thể thể hiện ở entity level; field tham gia quan hệ là khuyến khích, không bắt buộc (nhóm khác hỏi) | M1-D01 | ✅ Đã trả lời (ghi nhận 2026-12-02) |
+| 10 | [[assignment-requirements/forum-qna/discussion-10/00-index\|Discussion 10 — Gateway & Kafka direct communication]] | API Gateway chỉ forward vẫn tính direct communication; Kafka request/response trực tiếp với partner cũng thỏa ARCH-D02 | ARCH-D02, BE-U08 | ✅ Đã trả lời (ghi nhận 2026-12-02) |
 
 ```mermaid
 flowchart LR

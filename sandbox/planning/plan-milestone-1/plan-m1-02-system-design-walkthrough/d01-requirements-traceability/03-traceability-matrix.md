@@ -119,7 +119,7 @@ Cột "Phủ" hiện tất cả ⚪ (mới đề xuất) vì chưa có design n�
 | PP-ROOM-M02 | ✅ | RES + FE | `Reservation`, `WorkflowArchive` | REST qua GW | D04, D10, D12 | ⚪ |
 | PP-ROOM-U02 | 🔀 | SRH | như PP-SEARCH-U02 | Kafka | D06, D11 | ⚪ |
 | PP-SEARCH-S01 | ✅ | SRH | `ProviderSearchDocument` | Kafka (CP) | D05, D06, D11 | ⚪ |
-| PP-SEARCH-S02 | ✅ | SRH | `ProviderSearchDocument`, `RatingSummarySnapshot` | Kafka (CP) | D04, D11 | ⚪ |
+| PP-SEARCH-S02 | ✅ | SRH | `ProviderSearchDocument`, `RatingSummarySnapshot` | Kafka (CP); REST `/search/**` (provider, CL-04) | D04, D07, D09, D11 | ⚪ |
 | PP-SEARCH-S03 | ✅ | SRH | `RoomListing` (read model) | Kafka (CP) | D11 | ⚪ |
 | PP-SEARCH-M01 | ✅ 🎁 | SRH | FTS index (`search_vector TSVECTOR`) | Kafka (CP) | D05, D11 | ⚪ bonus CL-01 · G11 |
 | PP-SEARCH-M02 | ✅ | SRH | (keyset cursor) | Kafka (CP) | D06 | ⚪ |
@@ -167,7 +167,7 @@ AGENTS §3b.2 yêu cầu mỗi thành phần trace được tới ID; bảng nà
 | ARCH-D01 → D06 | Đúng 1 + 1 container, 2 + 2 component, trừu tượng nhất quán, ghi trách nhiệm/công nghệ/kênh | ✅ | D08 → D13 | Xem [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/01-overview#4. Độ phủ deliverable Milestone 1\|Overview §4]] |
 | M1-D01, M1-P01 | Data model hoàn chỉnh, hỗ trợ mọi tính năng | ✅ | D04, D16 | Cột "Entity" ở §3 là bằng chứng P01 |
 | M1-P02 | Trace luồng qua container | ✅ | D08, D14 ([[technical-documents/c4/09-sequence-feature-flows\|S1–S6 trong C4 Note 09]]) | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d14-feature-flow-traces/01-feature-flow-traces-walkthrough#7. Luồng chỉ có trong walkthrough\|WT-01 → WT-11]] bổ sung các luồng ngoài sơ đồ |
-| M1-P03 | 2 ưu + 2 nhược × 6 thuộc tính | ✅ | D17 | |
+| M1-P03 | 2 ưu + 2 nhược × 6 thuộc tính | ✅ | D17 | v1: [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d17-quality-attribute-justification/01-quality-attributes-walkthrough\|Walkthrough D17]], chờ review |
 | BE-U01 | Microservices, bounded context | ✅ | D03 | |
 | BE-U02 | Giao tiếp giữa service qua Kafka | ✅ | D06 | Ví dụ: CAT → SRH, RES ↔ PAY, RES → CAT (tồn kho) |
 | BE-U03 | DB riêng mỗi service | ✅ | D04, D05 | Forum D01 Q2 |
@@ -199,7 +199,7 @@ Bằng chứng độ phủ S1-22 (chuyển lại về đây 2026-11-24 khi gọn
 | G07 | PP-PROFILE-M01, PP-ROOM-S05 | Kho lưu ảnh chưa xác định; Common chỉ cho MySQL/MongoDB/PostgreSQL làm database | Đề xuất 2026-11-24: **Cloudflare R2**, 2 bucket riêng cho Catalogue và Account; resize/nén trong service sở hữu trước khi upload (D03 R9, SD11). ✅ Chốt 2026-11-24 (URL công khai theo CP P1) | D05 | Không | ✅ PQ-19 |
 | G08 | PP-REG-S02 | Email phải duy nhất **toàn subsystem** dù tài khoản nằm ở nhiều shard | `AccountDirectory` (bảng tra bền vững, unique email/phone) | D04, D05 | Không | ✅ đã vẽ `account_directory` (D04); ✅ vật lý PQ-22 (2 instance) |
 | G09 | PP-REG-U03, PP-LOGIN-U03 | Login bằng **phone** phải tới đúng shard kể cả khi cache miss; Redis chỉ có email → shard (U04) | `AccountDirectory` lưu cả email và phone → shard; Redis là cache của nó | D05 | Không | ✅ đã vẽ `account_directory` (D04); ✅ vật lý PQ-22 (2 instance) |
-| G10 | Toàn bộ ma trận | Ma trận phải được cập nhật sau mỗi design; S2-14 là bản cuối | Gắn bước "cập nhật D01" vào DoD của mỗi task design | PLAN-M1-01 | Không - sửa DoD | 🟡 PQ-30 (một người tổng hợp khi merge PR, chờ Bách xác nhận) |
+| G10 | Toàn bộ ma trận | Ma trận phải được cập nhật sau mỗi design; S2-14 là bản cuối | Gắn bước "cập nhật D01" vào DoD của mỗi task design | PLAN-M1-01 | Không - sửa DoD | ✅ PQ-30 (một người tổng hợp khi merge PR, Bách; duyệt 2026-12-02) |
 | G11 | PP-MONEY-U01, PP-EVENT-U01, PP-EVENT-U02, PP-SEARCH-M01 (🎁 [[assignment-requirements/clarifications/01-2026-11-24-bonus-feature-announcement\|CL-01]]) | Phần bonus của CP (CP-MONEY-U04, CP-EVENT-U03, CP-SEARCH-M01) cũng thành tùy chọn → CP có thể không làm, khi đó luồng escrow và thông báo sự kiện của PP không có đối tác để demo | ✅ **Đóng 2026-11-24** (D02 N6): CP làm cả 3 bonus; ghi vào API contract; mock CP (Forum D02) chỉ dự phòng nếu CP trễ | S1-14, S1-15, D10, D14 | Không - thêm vào DoD S1-15 | Đã đóng |
 
 ```mermaid

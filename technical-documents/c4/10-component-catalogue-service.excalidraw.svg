@@ -1,0 +1,315 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-24 -114 4888 2550" width="4888" height="2550">
+<defs><marker id="h" viewBox="0 0 12 10" refX="11" refY="5" markerWidth="15" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L12 5L0 10Z" fill="#555555"/></marker><style>@font-face{font-family:F0;src:url(data:font/woff2;base64,d09GMgABAAAAAA+gAA4AAAAAGmAAAA9MAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGhYbg1gcGAZgAIEMEQgKpUieAQt8AAE2AiQDgXQEIAWDJAcgGywVUZSQVivZF4lYwtWbiziWWbE4lGOLtdXKMeDLVryI438qAgvG0NwVCFWrUFW1EgA2VkAK0I3t1GYByQHqCcP4B7itG0jFBkOJUYqUiWBgYeRLqYhdH519+G29k8Un7Cn4U5GFvTv6lIpJ0vqkYsBTk5WK2J+o2Y497HINLbDJZDJ5mQzqbltd+R8O8L9rpZ1/wAUi11ejanyNyfw5+snm3WW3lDnCX84VZ7cIrkpVyEMug1DAylVIA+T3w+k7qBhrnVlGDvJDVOYbIIBMwBpEqjh1Z0A6coJAVlR1aQd0fAD4kgiX13UyYxDweUXSRFdKCb3sDBErRBxIKiKBG6xjDvXYsILAggOGL35IUaBEhYGQ/FxtOCE0d3zh1gFMVzBzZBhRGmI4LgQOAFoFdBAZ2UIw04RLR8NkvVIsYr1w/EikSCPRg5hGJguWtBJ0oAcjmMBMcRDwASCAYkBICvOk8GsxyJZweqwgmmNCsQqKc2E+sGoIZQpgYGfUkgEJhSKlYhIx4Z4znHAVocnzLPmBZkKQii3tCoGCgpXBqALFaRT26TwRojRwsFazCTiDb2ijKLZXO3qFiV/M5Zw2F3c0NJ2bBzaU9EyY9X9zIGE/3HEv0G8fULVxwZBAhXeFrGf40MOWwzeICdxsMCZicZCPlxLKqKCJnhHePQURShRJuCjgp1cxWnd8D81hu+qC88457ZSTTjgeg9MmDNj/KgfVn+Bxb/Khvk+AwDCgy39Dca81XeUBjbSHOQelaecyi+/B6vzBfpheURUMljesqgiFosFTnR6s8n5ov4GO6ViTRLN0w8pGkUXH1cFYsG2sulEiUdEoGF6axlpDDWKY2ojb/bdsGPQmUcf6zRL1y5L1KsySAsOYQ22KMm7mw5TSg8znukoWRGTOEyUV3bve9ei7FNsXfh+285yr7GetTyxhK1c6eUHMYxCTy/GXtxL0MGUXybjL5Do60+xQk3kyPt/lCoRlmEvFlvy7FCuyHKIvO6/az03eIyxypOlIV9nWpL32THFQHWYye8aU65Aaicxh01aXm55AsocgrJjW/fAA0mNLuS0jiDGpgOkza6JzIcvvolQWnyPSLjZDvgbThHUzz+IjwjhrCwuR1jGfLHGuZgJXTO5DQ8B++aNtIyruQrKEved0vKQO5t7qPOfyiTFgvfiQ82x4gjlNFLhy5TW8RYFYgghc1Z8bLRom5pNcV0KpO+7p3A9P9DiVZyd5U57m3XdCzYpEj2HS5cpuXVCLDtCqc3F1Tx1CBJHMZBUAZ3Lkaj78JJgepAbzZHox1zM6LLEAUeMvOsz2Ykq35V7e8rTJsF1crQWtxetNgSOyv2kFmlniKikiNbWi2YFRK7DFqg5ZHCpPSyu66S5idTXvUuw2gEUtdqVnSK7saG1u/hob1NwjeKWVMHja7ZEKMgG01gtjg1Xl8hkgooflIcxJ9zV73aORKYgjZyiWdZxvx1OlKTAOvebqoFdmTq8L1CaLHgXMmittfdC6c+supY41lEmKKJ1GLhGI3oWVe/e2vpriTnIcCw7Mc7SPnOGhk2VOueHdYZYTm1E0bElFb76jNBI2nIWUqquZY+zAEU7qCT4XahC9L3XEApLbC36BOGO2cZ+42l1z6NjcNtnyvLIBULlx7DT0KaaOdPTNcc7kKqSMWKviDGmGVAC758pNUjZHESio+HomTcFVW2WLyIUZ0PnggkhsafYuxQ7RgTvamcHLVf2QthuQzsViVyKMwlVzg0BsVG3ZqvyFiXOziGIvV2NL0Y2iTiKtAeAqh1QEYU0aXRBWZB8Sgxj2o+Lx4hmtMDc3j8m2NleM7cgRiNYrVZwVzb6m05HjcL4UnWgCHXkkUiv2cs+0rJ8huT3KOlLNjdqChRTLgpAmKn17ylMQS2k9ZogtelN28rrqf5kr0BwYGfemQXE9Y7O6WGbLcE/ErWSSsOhDoeSsciHkL4SoOLsWwkOkFq06f6Xiu2OZqklv+drsqFsjWhcqtI3yGezcxCQ1XIXNbo8nWRtoFxKY9Q/lGKe5pthwnFh7dm/rgyDmr94eO/iKk7zmCUjOeZmbT9iTMc/ESgZRbwNSl8iVOJ3kigpqcyWuIlNs2wPyuTxr3A5J1RW5zeiUPr/BGeZfRfIJLDuv+Xr3x8jTo6/inpKB1jyPV5Vyj9V9csU8HMmPGX5mOG5mkPv1htM3R2N9EmQJfTD9qQKxhJZNfBu0KpItICKMRfJn7qUaVgAcTFu0u3r+lr/ztzfP27CYay5YYMp3mzwLzB6oyUVPo29bQL5QdZaPoQ4WbOzz56TUBnruPxuVnU58TrR7bCNyeg4Jzn5wfKr7FmfSSdowx1d6ZTpP7TD5LPv+dHWV17dSBro9W9NA/KJ6TO/Xw7odrMxOsS4b2HKqRy3M+Pdat/LoUEJtJhGRqeqQlgeit4IIfnCqFoeeJ7O5OeeTCXlTxy7XBw19Mmj+nMOjLoxcFSP3rRxXo7MNs8WnzYFvph30bwnt9Y2i64KzHbav8gn/UaPJbFEOmC/rXV4cdou8ZQUdo69ZSSuhKaRNQeeoIEtuLLIgSd6F3crav0ELBANY9awnr2sWDqZU2vydRuGPZ6uM/dPbGGHGg3a6dHM9Rjn1Ns+a7l6Z6Y72HbMbZbPTmUJt9+DcISt35q07OBiIKfEY4fL5S+av6WBdHbH/b9uiYl5UtHv/Sht0OyhIx0ew+9fuQEvURlYKtyBQMVjiW49vxHfWwfLr6EZ0e6de6Gx+74/Z2XTxQ0pZseIkBxY/Q14qm1Fd7eGRe8X3kDgmbty9bfbag7PSO0jSaUGEy4uGdJAk5DhXOAoawJ2LnkKfjXl2f17T8VP46zEvudGJYhXOhc7HazPQ5oCggGbUhRabg8zFaEptOtr8IoxM90hAnyZUOfEl2icVSNr/IfTP/p0wkn+jelDd9joL/MziTe8kYM6vPIFCz1jZPbSehGzsfVJECrl+rU7Q8Xvu2pt86LUKP42/moW1CwzT9cfMosnwlqJC4YSeU2MHSPrO4owry2KGV3+TaKRfr4AGZkV7a1XsyIGaeia33niWnQGeInxPv2VRUdhObC7PqchljlscYRXsEsAIlQhHqBUbpgzq2aUy3vm8e6hrMzubns2bp/v/nsQMQMxt2rRVunbT1tEtK8sUTZl5+Ml3tbMmLmwvHLmNk2Dzzo/Pr0vwLLB54EMWv6KSN6apZj/tbHto7d6+F7vv2+Uwlt1SSKZRKpwByQZo86VxLsKj4nX7+3GE1WPDoB7NmT3lfmRyU2Pz0A83NRPZOt+tPjM9Kbel6/BeSFylICMml3BBeY7wmPDbo5VtNSGatuhm/a51BeYpXwFd1j7Hs921vbQb4aVRthQSa/PpozAehGcNjZ3VYUuaVjom2RvWxKyQeGnSpuAe0xKaOKo+JSlYFhqeRMPUnwb7w4H6svrGJK8auGqgSr1BEIUEkO9XL65OWJtAu++2WaR/pKFl2cZE+ojT7tKSeWpUm65OkUeyX6+5WZVV05Cx+HAUU8JVBDKOF3fTvLPLwiD8CnutfugwdunjdjHhrd18NhL9ddhW/N4+ugEu/Fg8JuxTOVavSbPtGDDibb+JlweNMvZTnAzjrb45VAH6izynNJ1KLW8q7iMLvh8bpNKPHVO7rOvI70+8WCbdqpwZXRfxp2XuKgYsK39ybMew94Mmnmity1q0K01OVaa/h34bY8f7GvSCZSJFpAryVoXzhpaHi5oLXQvOdNKo3FuFAVoznofZ0n1t1eyNYXi6qKnP1930PNv0acwjjj1ZvtMFNnuyLCdKK18uKEqpS5zEVh/atwkuJ4dWl60NXC3Kx050IHK8rnaRDIeXRGsRrhQdgcdJwd2B1ym7/bHXnAn4lkHQeX5JPokpZm9rN6do4OWpfgKHj6Sysfru3azNYXiUErrZCbSj5VX5JBp8TKStD/mbVOhWG3M1zxCr0hT7f48aoqm8Nv1eec7Sk2G2/2XYVvibRBtVQ6IPk0h6yziKfdKczROfrrOXtQSxV4dVJn9mWAqIt33Z/MqV3iO/PPHKlfDKHR13APliYHWA3MRvdHDQ3dggghlISo6Y077H39VUoP3cqh/9tZXh1ME3eeBhwg0tY98NHvrMbu7LWaPveETsrhm68KXyya7HAUCDNluMUMdJ+YFEqy14m39mepjGulerwJwRPly9RRwknXeFhcpxXlQfU5fsFvv0RoVEZMjotNwkFbBtPVKqvrYNNVW3ZHQONcjWApbENmrIjNkRwjSshmUpFK7k21gedAyaAdp3rA08wKT0u5LEXIWZEnWS6mKsOuUbJzuqSio7AOVj/V3KyDyLQ1dZpR3zoulBP4h4z+jZx7fqaeiNUN190/2Q+6rCZ5oiL5Ab3Ll2fADuzoLCj62N06w9/2z8GqjraOLEOMuy+LWidh6apcPTrt9EPdufRrWYFwLjfcbu1hmvU99GWYeWvppDaSmhCgsugqE0+OThHRN/QPeYksFSIEqOJ2PAi6+lpD1gjc3v+o2+DGRp+6DRLq7UJLvwCGkvoIAOiA3DLaQD6MJj2j7KTZjpWB7Ds7SjUKL0HmEWiIlcPG7CEm0/uUfvfAqJnjmf/TNWB3cHx+MrWpHmaCcF3/qljyDwMX6DCLmiGUX+uqkWUiXoxHIU+YXfmEwreISfvsnyKMuRn2B0c9nfMAAx+HuzXzUzeHFfgyzPdwA8bGCc0qMERbOEnZ7ZAKRC+u8vgoLx7/Te4V0++z/tGW0c924cqxawmAP+NqLgbeCvacBbDWzUFxK2gtQW0AkH69Vy/Abf8RSIdzjI3QgmvSW+QbDbShgSXQuozsHwnSK6GXQJo8HkEYKtEOJDbnLIiQmA0Dd8LgArYS/gGgguDZTRPhBqCnAd9IuuAIktINGzK3cHoX1061faCyVjAXl8J0EIAmt5QrAVRhDovzfG0SHE6kA3pwSdGUD1b3C3B56TwASpdZUdagud45SaQjFkkMRQy+hxb2sQhPRaQ4JL6xoyNoIu93GvoSABI+oLA300eXTcRBeqcNKOOgquthOdTWofdJWEE0LYmU1k0xUQUtpZH6b2iKwz/BVZoTPS0co1cmTypPAz5Qa5ga60uq7dCXRTaE8Heh7EakYDjTdWoqMGfQplyjJcW7lGWDc7lY2jtivMz9bQSDaEasW90BO0Vt1zh0Ysmepcb+p2p1pDp6dslThW1JaBztdWl1pQgsxpS7ETEw==)}@font-face{font-family:F1;src:url(data:font/woff2;base64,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)}@font-face{font-family:F2;src:url(data:font/woff2;base64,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)}</style></defs>
+<rect x="-24" y="-114" width="4888" height="2550" fill="#ffffff"/>
+<text x="0.0" y="-56.7" font-family="Helvetica,Arial,sans-serif" font-size="34" fill="#111827" text-anchor="start">[Component Diagram] Provider Portal - Catalogue Service</text>
+<text x="0.0" y="-24.4" font-family="Helvetica,Arial,sans-serif" font-size="20" fill="#111827" text-anchor="start">Updated: 2026-12-01</text>
+<rect x="440" y="340" width="3860" height="1660" rx="14" fill="none" stroke="#444444" stroke-width="2" stroke-dasharray="9 9"/>
+<text x="458.0" y="1967.6" font-family="Helvetica,Arial,sans-serif" font-size="18" fill="#111827" text-anchor="start">Catalogue Service [Container: Spring Boot]</text>
+<text x="458.0" y="1990.1" font-family="Helvetica,Arial,sans-serif" font-size="18" fill="#111827" text-anchor="start">x 1 instance</text>
+<rect x="460" y="390" width="3250" height="480" rx="10" fill="none" stroke="#94a3b8" stroke-width="1" stroke-dasharray="9 9"/>
+<text x="480.0" y="424.6" font-family="Helvetica,Arial,sans-serif" font-size="20" fill="#475569" text-anchor="start">Controller layer</text>
+<rect x="460" y="1040" width="3250" height="200" rx="10" fill="none" stroke="#94a3b8" stroke-width="1" stroke-dasharray="9 9"/>
+<text x="480.0" y="1074.6" font-family="Helvetica,Arial,sans-serif" font-size="20" fill="#475569" text-anchor="start">Service layer</text>
+<rect x="460" y="1400" width="3250" height="200" rx="10" fill="none" stroke="#94a3b8" stroke-width="1" stroke-dasharray="9 9"/>
+<text x="480.0" y="1434.6" font-family="Helvetica,Arial,sans-serif" font-size="20" fill="#475569" text-anchor="start">Domain Model layer</text>
+<rect x="460" y="1760" width="3250" height="200" rx="10" fill="none" stroke="#94a3b8" stroke-width="1" stroke-dasharray="9 9"/>
+<text x="480.0" y="1739.6" font-family="Helvetica,Arial,sans-serif" font-size="20" fill="#475569" text-anchor="start">Repository layer</text>
+<rect x="3500" y="2180" width="780" height="232" rx="0" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+<text x="3520.0" y="2213.6" font-family="Helvetica,Arial,sans-serif" font-size="22" fill="#111827" text-anchor="start">Legend</text>
+<rect x="3520" y="2232" width="34" height="24" rx="0" fill="#1F618D" stroke="#154360" stroke-width="2"/>
+<text x="3564.0" y="2252.6" font-family="Helvetica,Arial,sans-serif" font-size="18" fill="#111827" text-anchor="start">Component</text>
+<rect x="3710" y="2232" width="34" height="24" rx="0" fill="#438DD5" stroke="#2E6295" stroke-width="2"/>
+<text x="3754.0" y="2252.6" font-family="Helvetica,Arial,sans-serif" font-size="18" fill="#111827" text-anchor="start">Container (database, queue)</text>
+<rect x="4060" y="2232" width="34" height="24" rx="0" fill="#999999" stroke="#6B6B6B" stroke-width="2"/>
+<text x="4104.0" y="2252.6" font-family="Helvetica,Arial,sans-serif" font-size="18" fill="#111827" text-anchor="start">External system</text>
+<rect x="3520" y="2270" width="34" height="24" rx="0" fill="none" stroke="#444444" stroke-width="2" stroke-dasharray="9 9"/>
+<text x="3564.0" y="2290.6" font-family="Helvetica,Arial,sans-serif" font-size="18" fill="#111827" text-anchor="start">Container boundary</text>
+<rect x="3790" y="2270" width="34" height="24" rx="0" fill="none" stroke="#94a3b8" stroke-width="1" stroke-dasharray="9 9"/>
+<text x="3834.0" y="2290.6" font-family="Helvetica,Arial,sans-serif" font-size="18" fill="#111827" text-anchor="start">Layer</text>
+<polyline points="3520,2322 3580,2322" fill="none" stroke="#555555" stroke-width="2" marker-end="url(#h)"/>
+<text x="3594.0" y="2329.6" font-family="Helvetica,Arial,sans-serif" font-size="18" fill="#111827" text-anchor="start">Call or message, from caller or sender to receiver</text>
+<text x="3520.0" y="2365.6" font-family="Helvetica,Arial,sans-serif" font-size="18" fill="#111827" text-anchor="start">No [technology] on a line = call inside the process</text>
+<text x="3520.0" y="2393.6" font-family="Helvetica,Arial,sans-serif" font-size="18" fill="#111827" text-anchor="start">Stacked boxes = number of running instances</text>
+<polyline points="1660.0,1930 1660.0,2170" fill="none" stroke="#555555" stroke-width="2" marker-end="url(#h)"/>
+<text x="1740.0" y="2060.9" font-family="F0,F1,F2,'Lilita One',sans-serif" font-size="20" fill="#111827" text-anchor="middle">Reads, writes</text>
+<text x="1740.0" y="2085.9" font-family="F0,F1,F2,'Lilita One',sans-serif" font-size="20" fill="#111827" text-anchor="middle">catalogue data</text>
+<text x="1740.0" y="2110.9" font-family="F0,F1,F2,'Lilita One',sans-serif" font-size="20" fill="#111827" text-anchor="middle">[JDBC]</text>
+<polyline points="2330.0,1930 2330.0,2170" fill="none" stroke="#555555" stroke-width="2" marker-end="url(#h)"/>
+<text x="2410.0" y="2060.9" font-family="F0,F1,F2,'Lilita One',sans-serif" font-size="20" fill="#111827" text-anchor="middle">Reads, writes</text>
+<text x="2410.0" y="2085.9" font-family="F0,F1,F2,'Lilita One',sans-serif" font-size="20" fill="#111827" text-anchor="middle">catalogue data</text>
+<text x="2410.0" y="2110.9" font-family="F0,F1,F2,'Lilita One',sans-serif" font-size="20" fill="#111827" text-anchor="middle">[JDBC]</text>
+<polyline points="3000.0,1930 3000.0,2170" fill="none" stroke="#555555" stroke-width="2" marker-end="url(#h)"/>
+<text x="3080.0" y="2060.9" font-family="F0,F1,F2,'Lilita One',sans-serif" font-size="20" fill="#111827" text-anchor="middle">Reads, writes</text>
+<text x="3080.0" y="2085.9" font-family="F0,F1,F2,'Lilita One',sans-serif" font-size="20" fill="#111827" text-anchor="middle">catalogue data</text>
+<text x="3080.0" y="2110.9" font-family="F0,F1,F2,'Lilita One',sans-serif" font-size="20" fill="#111827" text-anchor="middle">[JDBC]</text>
+<polyline points="1640,95 2140,95" fill="none" stroke="#555555" stroke-width="2" marker-end="url(#h)"/>
+<text x="1890.0" y="33.6" font-family="F0,F1,F2,'Lilita One',sans-serif" font-size="20" fill="#111827" text-anchor="middle">Gets supported</text>
+<text x="1890.0" y="58.6" font-family="F0,F1,F2,'Lilita One',sans-serif" font-size="20" fill="#111827" text-anchor="middle">cities</text>
+<text x="1890.0" y="83.6" font-family="F0,F1,F2,'Lilita One',sans-serif" font-size="20" fill="#111827" text-anchor="middle">[HTTPS]</text>
+<polyline points="2520,95 3340,95" fill="none" stroke="#555555" stroke-width="2" marker-end="url(#h)"/>
+<text x="2930.0" y="58.6" font-family="F0,F1,F2,'Lilita One',sans-serif" font-size="20" fill="#111827" text-anchor="middle">Resolves service instances</text>
+<text x="2930.0" y="83.6" font-family="F0,F1,F2,'Lilita One',sans-serif" font-size="20" fill="#111827" text-anchor="middle">[HTTPS]</text>
+<polyline points="2330.0,170 2330.0,420" fill="none" stroke="#555555" stroke-width="2" marker-end="url(#h)"/>
+<text x="2465.0" y="302.1" font-family="F0,F1,F2,'Lilita One',sans-serif" font-size="20" fill="#111827" text-anchor="middle">Routes catalogue requests</text>
+<text x="2465.0" y="327.1" font-family="F0,F1,F2,'Lilita One',sans-serif" font-size="20" fill="#111827" text-anchor="middle">[HTTPS]</text>
+<polyline points="1500.0,520 1500.0,700" fill="none" stroke="#555555" stroke-width="2" marker-end="url(#h)"/>
+<text x="1580.0" y="604.6" font-family="F0,F1,F2,'Lilita One',sans-serif" font-size="20" fill="#111827" text-anchor="middle">Delegates room</text>
+<text x="1580.0" y="629.6" font-family="F0,F1,F2,'Lilita One',sans-serif" font-size="20" fill="#111827" text-anchor="middle">calls</text>
+<polyline points="2340.0,520 2340.0,700" fill="none" stroke="#555555" stroke-width="2" marker-end="url(#h)"/>
+<text x="2420.0" y="604.6" font-family="F0,F1,F2,'Lilita One',sans-serif" font-size="20" fill="#111827" text-anchor="middle">Delegates</text>
+<text x="2420.0" y="629.6" font-family="F0,F1,F2,'Lilita One',sans-serif" font-size="20" fill="#111827" text-anchor="middle">discount calls</text>
+<polyline points="2720.0,520 2720.0,700" fill="none" stroke="#555555" stroke-width="2" marker-end="url(#h)"/>
+<text x="2810.0" y="604.6" font-family="F0,F1,F2,'Lilita One',sans-serif" font-size="20" fill="#111827" text-anchor="middle">Delegates branch</text>
+<text x="2810.0" y="629.6" font-family="F0,F1,F2,'Lilita One',sans-serif" font-size="20" fill="#111827" text-anchor="middle">calls</text>
+<polyline points="3120.0,520 3120.0,700" fill="none" stroke="#555555" stroke-width="2" marker-end="url(#h)"/>
+<text x="3200.0" y="604.6" font-family="F0,F1,F2,'Lilita One',sans-serif" font-size="20" fill="#111827" text-anchor="middle">Delegates city</text>
+<text x="3200.0" y="629.6" font-family="F0,F1,F2,'Lilita One',sans-serif" font-size="20" fill="#111827" text-anchor="middle">requests</text>
+<polyline points="3500.0,520 3500.0,700" fill="none" stroke="#555555" stroke-width="2" marker-end="url(#h)"/>
+<text x="3585.0" y="604.6" font-family="F0,F1,F2,'Lilita One',sans-serif" font-size="20" fill="#111827" text-anchor="middle">Delegates image</text>
+<text x="3585.0" y="629.6" font-family="F0,F1,F2,'Lilita One',sans-serif" font-size="20" fill="#111827" text-anchor="middle">calls</text>
+<polyline points="200,770.0 920,770.0" fill="none" stroke="#555555" stroke-width="2" marker-end="url(#h)"/>
+<text x="560.0" y="708.6" font-family="F0,F1,F2,'Lilita One',sans-serif" font-size="20" fill="#111827" text-anchor="middle">Delivers inventory</text>
+<text x="560.0" y="733.6" font-family="F0,F1,F2,'Lilita One',sans-serif" font-size="20" fill="#111827" text-anchor="middle">changes</text>
+<text x="560.0" y="758.6" font-family="F0,F1,F2,'Lilita One',sans-serif" font-size="20" fill="#111827" text-anchor="middle">[Kafka]</text>
+<polyline points="1080.0,840 1080.0,1070" fill="none" stroke="#555555" stroke-width="2" marker-end="url(#h)"/>
+<text x="1175.0" y="961.1" font-family="F0,F1,F2,'Lilita One',sans-serif" font-size="20" fill="#111827" text-anchor="middle">Applies inventory</text>
+<text x="1175.0" y="986.1" font-family="F0,F1,F2,'Lilita One',sans-serif" font-size="20" fill="#111827" text-anchor="middle">changes</text>
+<polyline points="1460,840 1460,1070" fill="none" stroke="#555555" stroke-width="2" marker-end="url(#h)"/>
+<text x="1535.0" y="962.1" font-family="F0,F1,F2,'Lilita One',sans-serif" font-size="20" fill="#111827" text-anchor="middle">Manages rooms</text>
+<polyline points="1820,840 1820,960 1600,960 1600,1070" fill="none" stroke="#555555" stroke-width="2" marker-end="url(#h)"/>
+<text x="1710.0" y="923.6" font-family="F0,F1,F2,'Lilita One',sans-serif" font-size="20" fill="#111827" text-anchor="middle">Reconciles room</text>
+<text x="1710.0" y="948.6" font-family="F0,F1,F2,'Lilita One',sans-serif" font-size="20" fill="#111827" text-anchor="middle">directory</text>
+<polyline points="1990,840 1990,1070" fill="none" stroke="#555555" stroke-width="2" marker-end="url(#h)"/>
+<text x="2045.0" y="914.1" font-family="F0,F1,F2,'Lilita One',sans-serif" font-size="20" fill="#111827" text-anchor="middle">Sweeps</text>
+<text x="2045.0" y="939.1" font-family="F0,F1,F2,'Lilita One',sans-serif" font-size="20" fill="#111827" text-anchor="middle">cancelled</text>
+<text x="2045.0" y="964.1" font-family="F0,F1,F2,'Lilita One',sans-serif" font-size="20" fill="#111827" text-anchor="middle">discounts</text>
+<polyline points="2340.0,840 2340.0,1070" fill="none" stroke="#555555" stroke-width="2" marker-end="url(#h)"/>
+<text x="2395.0" y="977.2" font-family="F0,F1,F2,'Lilita One',sans-serif" font-size="20" fill="#111827" text-anchor="middle">Manages</text>
+<text x="2395.0" y="1002.2" font-family="F0,F1,F2,'Lilita One',sans-serif" font-size="20" fill="#111827" text-anchor="middle">discounts</text>
+<polyline points="2720.0,840 2720.0,1070" fill="none" stroke="#555555" stroke-width="2" marker-end="url(#h)"/>
+<text x="2810.0" y="962.1" font-family="F0,F1,F2,'Lilita One',sans-serif" font-size="20" fill="#111827" text-anchor="middle">Manages branches</text>
+<polyline points="3120.0,840 3120.0,1070" fill="none" stroke="#555555" stroke-width="2" marker-end="url(#h)"/>
+<text x="3190.0" y="962.1" font-family="F0,F1,F2,'Lilita One',sans-serif" font-size="20" fill="#111827" text-anchor="middle">Lists cities</text>
+<polyline points="3500.0,840 3500.0,1070" fill="none" stroke="#555555" stroke-width="2" marker-end="url(#h)"/>
+<text x="3570.0" y="949.6" font-family="F0,F1,F2,'Lilita One',sans-serif" font-size="20" fill="#111827" text-anchor="middle">Manages room</text>
+<text x="3570.0" y="974.6" font-family="F0,F1,F2,'Lilita One',sans-serif" font-size="20" fill="#111827" text-anchor="middle">images</text>
+<polyline points="1390,1210 1390,1430" fill="none" stroke="#555555" stroke-width="2" marker-end="url(#h)"/>
+<text x="1475.0" y="1327.1" font-family="F0,F1,F2,'Lilita One',sans-serif" font-size="20" fill="#111827" text-anchor="middle">Uses room rules</text>
+<polyline points="2110.0,1210 2110.0,1430" fill="none" stroke="#555555" stroke-width="2" marker-end="url(#h)"/>
+<text x="2185.0" y="1314.6" font-family="F0,F1,F2,'Lilita One',sans-serif" font-size="20" fill="#111827" text-anchor="middle">Uses discount</text>
+<text x="2185.0" y="1339.6" font-family="F0,F1,F2,'Lilita One',sans-serif" font-size="20" fill="#111827" text-anchor="middle">rules</text>
+<polyline points="1800,1210 1800,1500 1640,1500" fill="none" stroke="#555555" stroke-width="2" marker-end="url(#h)"/>
+<text x="1850.0" y="1322.6" font-family="F0,F1,F2,'Lilita One',sans-serif" font-size="20" fill="#111827" text-anchor="middle">Assigns</text>
+<text x="1850.0" y="1347.6" font-family="F0,F1,F2,'Lilita One',sans-serif" font-size="20" fill="#111827" text-anchor="middle">discount</text>
+<text x="1850.0" y="1372.6" font-family="F0,F1,F2,'Lilita One',sans-serif" font-size="20" fill="#111827" text-anchor="middle">policy</text>
+<polyline points="2670.0,1210 2670.0,1430" fill="none" stroke="#555555" stroke-width="2" marker-end="url(#h)"/>
+<text x="2735.0" y="1314.6" font-family="F0,F1,F2,'Lilita One',sans-serif" font-size="20" fill="#111827" text-anchor="middle">Uses branch</text>
+<text x="2735.0" y="1339.6" font-family="F0,F1,F2,'Lilita One',sans-serif" font-size="20" fill="#111827" text-anchor="middle">rules</text>
+<polyline points="3070.0,1210 3070.0,1430" fill="none" stroke="#555555" stroke-width="2" marker-end="url(#h)"/>
+<text x="3150.0" y="1327.1" font-family="F0,F1,F2,'Lilita One',sans-serif" font-size="20" fill="#111827" text-anchor="middle">Uses city data</text>
+<polyline points="3490.0,1210 3490.0,1430" fill="none" stroke="#555555" stroke-width="2" marker-end="url(#h)"/>
+<text x="3550.0" y="1314.6" font-family="F0,F1,F2,'Lilita One',sans-serif" font-size="20" fill="#111827" text-anchor="middle">Uses image</text>
+<text x="3550.0" y="1339.6" font-family="F0,F1,F2,'Lilita One',sans-serif" font-size="20" fill="#111827" text-anchor="middle">rules</text>
+<polyline points="1040,1210 1040,1790" fill="none" stroke="#555555" stroke-width="2" marker-end="url(#h)"/>
+<text x="1115.0" y="1599.0" font-family="F0,F1,F2,'Lilita One',sans-serif" font-size="20" fill="#111827" text-anchor="middle">Reads, writes</text>
+<text x="1115.0" y="1624.0" font-family="F0,F1,F2,'Lilita One',sans-serif" font-size="20" fill="#111827" text-anchor="middle">rooms</text>
+<polyline points="2440,1210 2440,1790" fill="none" stroke="#555555" stroke-width="2" marker-end="url(#h)"/>
+<text x="2515.0" y="1599.0" font-family="F0,F1,F2,'Lilita One',sans-serif" font-size="20" fill="#111827" text-anchor="middle">Reads, writes</text>
+<text x="2515.0" y="1624.0" font-family="F0,F1,F2,'Lilita One',sans-serif" font-size="20" fill="#111827" text-anchor="middle">discounts</text>
+<polyline points="2855,1210 2855,1790" fill="none" stroke="#555555" stroke-width="2" marker-end="url(#h)"/>
+<text x="2905.0" y="1586.5" font-family="F0,F1,F2,'Lilita One',sans-serif" font-size="20" fill="#111827" text-anchor="middle">Reads,</text>
+<text x="2905.0" y="1611.5" font-family="F0,F1,F2,'Lilita One',sans-serif" font-size="20" fill="#111827" text-anchor="middle">writes</text>
+<text x="2905.0" y="1636.5" font-family="F0,F1,F2,'Lilita One',sans-serif" font-size="20" fill="#111827" text-anchor="middle">branches</text>
+<polyline points="3250,1210 3250,1790" fill="none" stroke="#555555" stroke-width="2" marker-end="url(#h)"/>
+<text x="3290.0" y="1599.0" font-family="F0,F1,F2,'Lilita One',sans-serif" font-size="20" fill="#111827" text-anchor="middle">Reads</text>
+<text x="3290.0" y="1624.0" font-family="F0,F1,F2,'Lilita One',sans-serif" font-size="20" fill="#111827" text-anchor="middle">cities</text>
+<polyline points="3360,1210 3360,1790" fill="none" stroke="#555555" stroke-width="2" marker-end="url(#h)"/>
+<text x="3320.0" y="1690.9" font-family="F0,F1,F2,'Lilita One',sans-serif" font-size="20" fill="#111827" text-anchor="middle">Reads,</text>
+<text x="3320.0" y="1715.9" font-family="F0,F1,F2,'Lilita One',sans-serif" font-size="20" fill="#111827" text-anchor="middle">writes</text>
+<text x="3320.0" y="1740.9" font-family="F0,F1,F2,'Lilita One',sans-serif" font-size="20" fill="#111827" text-anchor="middle">images</text>
+<polyline points="1390.0,1790 1390.0,1570" fill="none" stroke="#555555" stroke-width="2" marker-end="url(#h)"/>
+<text x="1450.0" y="1687.1" font-family="F0,F1,F2,'Lilita One',sans-serif" font-size="20" fill="#111827" text-anchor="middle">Maps rooms</text>
+<polyline points="2110.0,1790 2110.0,1570" fill="none" stroke="#555555" stroke-width="2" marker-end="url(#h)"/>
+<text x="2165.0" y="1674.6" font-family="F0,F1,F2,'Lilita One',sans-serif" font-size="20" fill="#111827" text-anchor="middle">Maps</text>
+<text x="2165.0" y="1699.6" font-family="F0,F1,F2,'Lilita One',sans-serif" font-size="20" fill="#111827" text-anchor="middle">discounts</text>
+<polyline points="2670.0,1790 2670.0,1570" fill="none" stroke="#555555" stroke-width="2" marker-end="url(#h)"/>
+<text x="2720.0" y="1674.6" font-family="F0,F1,F2,'Lilita One',sans-serif" font-size="20" fill="#111827" text-anchor="middle">Maps</text>
+<text x="2720.0" y="1699.6" font-family="F0,F1,F2,'Lilita One',sans-serif" font-size="20" fill="#111827" text-anchor="middle">branches</text>
+<polyline points="3070.0,1790 3070.0,1570" fill="none" stroke="#555555" stroke-width="2" marker-end="url(#h)"/>
+<text x="3110.0" y="1674.6" font-family="F0,F1,F2,'Lilita One',sans-serif" font-size="20" fill="#111827" text-anchor="middle">Maps</text>
+<text x="3110.0" y="1699.6" font-family="F0,F1,F2,'Lilita One',sans-serif" font-size="20" fill="#111827" text-anchor="middle">cities</text>
+<polyline points="3490.0,1790 3490.0,1570" fill="none" stroke="#555555" stroke-width="2" marker-end="url(#h)"/>
+<text x="3530.0" y="1674.6" font-family="F0,F1,F2,'Lilita One',sans-serif" font-size="20" fill="#111827" text-anchor="middle">Maps</text>
+<text x="3530.0" y="1699.6" font-family="F0,F1,F2,'Lilita One',sans-serif" font-size="20" fill="#111827" text-anchor="middle">images</text>
+<polyline points="740,1860.0 920,1860.0" fill="none" stroke="#555555" stroke-width="2" marker-end="url(#h)"/>
+<text x="830.0" y="1823.6" font-family="F0,F1,F2,'Lilita One',sans-serif" font-size="20" fill="#111827" text-anchor="middle">Reads outbox</text>
+<text x="830.0" y="1848.6" font-family="F0,F1,F2,'Lilita One',sans-serif" font-size="20" fill="#111827" text-anchor="middle">rows</text>
+<polyline points="480,1860.0 200,1860.0" fill="none" stroke="#555555" stroke-width="2" marker-end="url(#h)"/>
+<text x="340.0" y="1798.6" font-family="F0,F1,F2,'Lilita One',sans-serif" font-size="20" fill="#111827" text-anchor="middle">Publishes catalogue</text>
+<text x="340.0" y="1823.6" font-family="F0,F1,F2,'Lilita One',sans-serif" font-size="20" fill="#111827" text-anchor="middle">changes</text>
+<text x="340.0" y="1848.6" font-family="F0,F1,F2,'Lilita One',sans-serif" font-size="20" fill="#111827" text-anchor="middle">[Kafka]</text>
+<polyline points="3660,1140.0 3940,1140.0" fill="none" stroke="#555555" stroke-width="2" marker-end="url(#h)"/>
+<text x="3800.0" y="1128.6" font-family="F0,F1,F2,'Lilita One',sans-serif" font-size="20" fill="#111827" text-anchor="middle">Resizes images</text>
+<polyline points="3620,1210 3620,1500 3940,1500" fill="none" stroke="#555555" stroke-width="2" marker-end="url(#h)"/>
+<text x="3818.4" y="1488.6" font-family="F0,F1,F2,'Lilita One',sans-serif" font-size="20" fill="#111827" text-anchor="middle">Stores image files</text>
+<polyline points="4260,1500.0 4520,1500.0" fill="none" stroke="#555555" stroke-width="2" marker-end="url(#h)"/>
+<text x="4390.0" y="1463.6" font-family="F0,F1,F2,'Lilita One',sans-serif" font-size="20" fill="#111827" text-anchor="middle">Puts room images</text>
+<text x="4390.0" y="1488.6" font-family="F0,F1,F2,'Lilita One',sans-serif" font-size="20" fill="#111827" text-anchor="middle">[S3 API/HTTPS]</text>
+<polyline points="3510.0,340 3510.0,180" fill="none" stroke="#555555" stroke-width="2" marker-end="url(#h)"/>
+<text x="3655.0" y="254.6" font-family="F0,F1,F2,'Lilita One',sans-serif" font-size="20" fill="#111827" text-anchor="middle">Registers / sends heartbeat</text>
+<text x="3655.0" y="279.6" font-family="F0,F1,F2,'Lilita One',sans-serif" font-size="20" fill="#111827" text-anchor="middle">[HTTPS]</text>
+<rect x="1300" y="20" width="340" height="150" rx="12" fill="#999999" stroke="#6B6B6B" stroke-width="2"/>
+<text x="1470.0" y="67.6" font-family="F0,F1,F2,'Lilita One',sans-serif" font-size="24" fill="#ffffff" text-anchor="middle">Customer Portal</text>
+<text x="1470.0" y="94.8" font-family="F0,F1,F2,'Lilita One',sans-serif" font-size="17" fill="#ffffff" text-anchor="middle">[External System]</text>
+<text x="1470.0" y="116.0" font-family="F0,F1,F2,'Lilita One',sans-serif" font-size="17" fill="#ffffff" text-anchor="middle">Partner system</text>
+<text x="1470.0" y="141.3" font-family="F0,F1,F2,'Lilita One',sans-serif" font-size="17" fill="#ffffff" text-anchor="middle">Books rooms for guests</text>
+<rect x="2140" y="20" width="380" height="150" rx="12" fill="#438DD5" stroke="#2E6295" stroke-width="2"/>
+<text x="2330.0" y="78.3" font-family="F0,F1,F2,'Lilita One',sans-serif" font-size="24" fill="#ffffff" text-anchor="middle">API Gateway</text>
+<text x="2330.0" y="105.4" font-family="F0,F1,F2,'Lilita One',sans-serif" font-size="17" fill="#ffffff" text-anchor="middle">[Container: Spring Cloud Gateway]</text>
+<text x="2330.0" y="130.7" font-family="F0,F1,F2,'Lilita One',sans-serif" font-size="17" fill="#ffffff" text-anchor="middle">Routes and authenticates REST calls</text>
+<rect x="3350" y="30" width="340" height="150" rx="12" fill="#438DD5" stroke="#2E6295" stroke-width="2"/>
+<rect x="3340" y="20" width="340" height="150" rx="12" fill="#438DD5" stroke="#2E6295" stroke-width="2"/>
+<text x="3510.0" y="78.3" font-family="F0,F1,F2,'Lilita One',sans-serif" font-size="24" fill="#ffffff" text-anchor="middle">Discovery Service x 2</text>
+<text x="3510.0" y="105.4" font-family="F0,F1,F2,'Lilita One',sans-serif" font-size="17" fill="#ffffff" text-anchor="middle">[Container: Eureka]</text>
+<text x="3510.0" y="130.7" font-family="F0,F1,F2,'Lilita One',sans-serif" font-size="17" fill="#ffffff" text-anchor="middle">Registry of service instances</text>
+<rect x="1340" y="420" width="2320" height="100" rx="12" fill="#1F618D" stroke="#154360" stroke-width="2"/>
+<text x="2500.0" y="453.3" font-family="F0,F1,F2,'Lilita One',sans-serif" font-size="24" fill="#ffffff" text-anchor="middle">Security Filter</text>
+<text x="2500.0" y="480.4" font-family="F0,F1,F2,'Lilita One',sans-serif" font-size="17" fill="#ffffff" text-anchor="middle">[Component: Spring Security]</text>
+<text x="2500.0" y="505.7" font-family="F0,F1,F2,'Lilita One',sans-serif" font-size="17" fill="#ffffff" text-anchor="middle">Re-checks JWE and the gateway secret</text>
+<rect x="920" y="700" width="320" height="140" rx="12" fill="#1F618D" stroke="#154360" stroke-width="2"/>
+<text x="1080.0" y="742.6" font-family="F0,F1,F2,'Lilita One',sans-serif" font-size="24" fill="#ffffff" text-anchor="middle">Inventory Event Listener</text>
+<text x="1080.0" y="769.8" font-family="F0,F1,F2,'Lilita One',sans-serif" font-size="17" fill="#ffffff" text-anchor="middle">[Component: Spring Kafka]</text>
+<text x="1080.0" y="795.0" font-family="F0,F1,F2,'Lilita One',sans-serif" font-size="17" fill="#ffffff" text-anchor="middle">Consumes room inventory from</text>
+<text x="1080.0" y="816.3" font-family="F0,F1,F2,'Lilita One',sans-serif" font-size="17" fill="#ffffff" text-anchor="middle">Booking</text>
+<rect x="1340" y="700" width="320" height="140" rx="12" fill="#1F618D" stroke="#154360" stroke-width="2"/>
+<text x="1500.0" y="742.6" font-family="F0,F1,F2,'Lilita One',sans-serif" font-size="24" fill="#ffffff" text-anchor="middle">Room Controller</text>
+<text x="1500.0" y="769.8" font-family="F0,F1,F2,'Lilita One',sans-serif" font-size="17" fill="#ffffff" text-anchor="middle">[Component: Spring MVC]</text>
+<text x="1500.0" y="795.0" font-family="F0,F1,F2,'Lilita One',sans-serif" font-size="17" fill="#ffffff" text-anchor="middle">Manages rooms, amenities and</text>
+<text x="1500.0" y="816.3" font-family="F0,F1,F2,'Lilita One',sans-serif" font-size="17" fill="#ffffff" text-anchor="middle">archiving</text>
+<rect x="1760" y="700" width="340" height="140" rx="12" fill="#1F618D" stroke="#154360" stroke-width="2"/>
+<text x="1930.0" y="742.6" font-family="F0,F1,F2,'Lilita One',sans-serif" font-size="24" fill="#ffffff" text-anchor="middle">Catalogue Scheduler</text>
+<text x="1930.0" y="769.8" font-family="F0,F1,F2,'Lilita One',sans-serif" font-size="17" fill="#ffffff" text-anchor="middle">[Component: Spring Scheduling]</text>
+<text x="1930.0" y="795.0" font-family="F0,F1,F2,'Lilita One',sans-serif" font-size="17" fill="#ffffff" text-anchor="middle">Sweeps discounts, reconciles the room</text>
+<text x="1930.0" y="816.3" font-family="F0,F1,F2,'Lilita One',sans-serif" font-size="17" fill="#ffffff" text-anchor="middle">directory</text>
+<rect x="2180" y="700" width="320" height="140" rx="12" fill="#1F618D" stroke="#154360" stroke-width="2"/>
+<text x="2340.0" y="742.6" font-family="F0,F1,F2,'Lilita One',sans-serif" font-size="24" fill="#ffffff" text-anchor="middle">Discount Controller</text>
+<text x="2340.0" y="769.8" font-family="F0,F1,F2,'Lilita One',sans-serif" font-size="17" fill="#ffffff" text-anchor="middle">[Component: Spring MVC]</text>
+<text x="2340.0" y="795.0" font-family="F0,F1,F2,'Lilita One',sans-serif" font-size="17" fill="#ffffff" text-anchor="middle">Manages discount packages and</text>
+<text x="2340.0" y="816.3" font-family="F0,F1,F2,'Lilita One',sans-serif" font-size="17" fill="#ffffff" text-anchor="middle">assignment</text>
+<rect x="2560" y="700" width="320" height="140" rx="12" fill="#1F618D" stroke="#154360" stroke-width="2"/>
+<text x="2720.0" y="753.3" font-family="F0,F1,F2,'Lilita One',sans-serif" font-size="24" fill="#ffffff" text-anchor="middle">Branch Controller</text>
+<text x="2720.0" y="780.4" font-family="F0,F1,F2,'Lilita One',sans-serif" font-size="17" fill="#ffffff" text-anchor="middle">[Component: Spring MVC]</text>
+<text x="2720.0" y="805.7" font-family="F0,F1,F2,'Lilita One',sans-serif" font-size="17" fill="#ffffff" text-anchor="middle">Manages provider branches</text>
+<rect x="2960" y="700" width="320" height="140" rx="12" fill="#1F618D" stroke="#154360" stroke-width="2"/>
+<text x="3120.0" y="742.6" font-family="F0,F1,F2,'Lilita One',sans-serif" font-size="24" fill="#ffffff" text-anchor="middle">Location Controller</text>
+<text x="3120.0" y="769.8" font-family="F0,F1,F2,'Lilita One',sans-serif" font-size="17" fill="#ffffff" text-anchor="middle">[Component: Spring MVC]</text>
+<text x="3120.0" y="795.0" font-family="F0,F1,F2,'Lilita One',sans-serif" font-size="17" fill="#ffffff" text-anchor="middle">Serves supported cities to web and</text>
+<text x="3120.0" y="816.3" font-family="F0,F1,F2,'Lilita One',sans-serif" font-size="17" fill="#ffffff" text-anchor="middle">CP</text>
+<rect x="3340" y="700" width="320" height="140" rx="12" fill="#1F618D" stroke="#154360" stroke-width="2"/>
+<text x="3500.0" y="742.6" font-family="F0,F1,F2,'Lilita One',sans-serif" font-size="24" fill="#ffffff" text-anchor="middle">Room Image Controller</text>
+<text x="3500.0" y="769.8" font-family="F0,F1,F2,'Lilita One',sans-serif" font-size="17" fill="#ffffff" text-anchor="middle">[Component: Spring MVC]</text>
+<text x="3500.0" y="795.0" font-family="F0,F1,F2,'Lilita One',sans-serif" font-size="17" fill="#ffffff" text-anchor="middle">Uploads, orders and deletes room</text>
+<text x="3500.0" y="816.3" font-family="F0,F1,F2,'Lilita One',sans-serif" font-size="17" fill="#ffffff" text-anchor="middle">images</text>
+<rect x="920" y="1070" width="740" height="140" rx="12" fill="#1F618D" stroke="#154360" stroke-width="2"/>
+<text x="1290.0" y="1123.3" font-family="F0,F1,F2,'Lilita One',sans-serif" font-size="24" fill="#ffffff" text-anchor="middle">Room Listing Service</text>
+<text x="1290.0" y="1150.4" font-family="F0,F1,F2,'Lilita One',sans-serif" font-size="17" fill="#ffffff" text-anchor="middle">[Component: Spring Boot]</text>
+<text x="1290.0" y="1175.7" font-family="F0,F1,F2,'Lilita One',sans-serif" font-size="17" fill="#ffffff" text-anchor="middle">Creates, updates and archives room listings</text>
+<rect x="1760" y="1070" width="740" height="140" rx="12" fill="#1F618D" stroke="#154360" stroke-width="2"/>
+<text x="2130.0" y="1123.3" font-family="F0,F1,F2,'Lilita One',sans-serif" font-size="24" fill="#ffffff" text-anchor="middle">Discount Service</text>
+<text x="2130.0" y="1150.4" font-family="F0,F1,F2,'Lilita One',sans-serif" font-size="17" fill="#ffffff" text-anchor="middle">[Component: Spring Boot]</text>
+<text x="2130.0" y="1175.7" font-family="F0,F1,F2,'Lilita One',sans-serif" font-size="17" fill="#ffffff" text-anchor="middle">Runs packages and per-room discount policy</text>
+<rect x="2560" y="1070" width="320" height="140" rx="12" fill="#1F618D" stroke="#154360" stroke-width="2"/>
+<text x="2720.0" y="1123.3" font-family="F0,F1,F2,'Lilita One',sans-serif" font-size="24" fill="#ffffff" text-anchor="middle">Branch Service</text>
+<text x="2720.0" y="1150.4" font-family="F0,F1,F2,'Lilita One',sans-serif" font-size="17" fill="#ffffff" text-anchor="middle">[Component: Spring Boot]</text>
+<text x="2720.0" y="1175.7" font-family="F0,F1,F2,'Lilita One',sans-serif" font-size="17" fill="#ffffff" text-anchor="middle">Validates city and owns branches</text>
+<rect x="2960" y="1070" width="320" height="140" rx="12" fill="#1F618D" stroke="#154360" stroke-width="2"/>
+<text x="3120.0" y="1123.3" font-family="F0,F1,F2,'Lilita One',sans-serif" font-size="24" fill="#ffffff" text-anchor="middle">Location Service</text>
+<text x="3120.0" y="1150.4" font-family="F0,F1,F2,'Lilita One',sans-serif" font-size="17" fill="#ffffff" text-anchor="middle">[Component: Spring Boot]</text>
+<text x="3120.0" y="1175.7" font-family="F0,F1,F2,'Lilita One',sans-serif" font-size="17" fill="#ffffff" text-anchor="middle">Caches the city list for 24 hours</text>
+<rect x="3340" y="1070" width="320" height="140" rx="12" fill="#1F618D" stroke="#154360" stroke-width="2"/>
+<text x="3500.0" y="1112.6" font-family="F0,F1,F2,'Lilita One',sans-serif" font-size="24" fill="#ffffff" text-anchor="middle">Room Image Service</text>
+<text x="3500.0" y="1139.8" font-family="F0,F1,F2,'Lilita One',sans-serif" font-size="17" fill="#ffffff" text-anchor="middle">[Component: Spring Boot]</text>
+<text x="3500.0" y="1165.0" font-family="F0,F1,F2,'Lilita One',sans-serif" font-size="17" fill="#ffffff" text-anchor="middle">Checks limits, resizes and stores</text>
+<text x="3500.0" y="1186.3" font-family="F0,F1,F2,'Lilita One',sans-serif" font-size="17" fill="#ffffff" text-anchor="middle">images</text>
+<rect x="1140" y="1430" width="500" height="140" rx="12" fill="#1F618D" stroke="#154360" stroke-width="2"/>
+<text x="1390.0" y="1483.3" font-family="F0,F1,F2,'Lilita One',sans-serif" font-size="24" fill="#ffffff" text-anchor="middle">Room Listing</text>
+<text x="1390.0" y="1510.4" font-family="F0,F1,F2,'Lilita One',sans-serif" font-size="17" fill="#ffffff" text-anchor="middle">[Component: Domain Model]</text>
+<text x="1390.0" y="1535.7" font-family="F0,F1,F2,'Lilita One',sans-serif" font-size="17" fill="#ffffff" text-anchor="middle">Room, quantity, amenities, archive rules</text>
+<rect x="1960" y="1430" width="300" height="140" rx="12" fill="#1F618D" stroke="#154360" stroke-width="2"/>
+<text x="2110.0" y="1483.3" font-family="F0,F1,F2,'Lilita One',sans-serif" font-size="24" fill="#ffffff" text-anchor="middle">Discount Package</text>
+<text x="2110.0" y="1510.4" font-family="F0,F1,F2,'Lilita One',sans-serif" font-size="17" fill="#ffffff" text-anchor="middle">[Component: Domain Model]</text>
+<text x="2110.0" y="1535.7" font-family="F0,F1,F2,'Lilita One',sans-serif" font-size="17" fill="#ffffff" text-anchor="middle">Percent off, active or cancelled</text>
+<rect x="2560" y="1430" width="220" height="140" rx="12" fill="#1F618D" stroke="#154360" stroke-width="2"/>
+<text x="2670.0" y="1462.0" font-family="F0,F1,F2,'Lilita One',sans-serif" font-size="24" fill="#ffffff" text-anchor="middle">Branch</text>
+<text x="2670.0" y="1489.2" font-family="F0,F1,F2,'Lilita One',sans-serif" font-size="17" fill="#ffffff" text-anchor="middle">[Component: Domain</text>
+<text x="2670.0" y="1510.4" font-family="F0,F1,F2,'Lilita One',sans-serif" font-size="17" fill="#ffffff" text-anchor="middle">Model]</text>
+<text x="2670.0" y="1535.7" font-family="F0,F1,F2,'Lilita One',sans-serif" font-size="17" fill="#ffffff" text-anchor="middle">Provider site in one</text>
+<text x="2670.0" y="1556.9" font-family="F0,F1,F2,'Lilita One',sans-serif" font-size="17" fill="#ffffff" text-anchor="middle">city</text>
+<rect x="2960" y="1430" width="220" height="140" rx="12" fill="#1F618D" stroke="#154360" stroke-width="2"/>
+<text x="3070.0" y="1462.0" font-family="F0,F1,F2,'Lilita One',sans-serif" font-size="24" fill="#ffffff" text-anchor="middle">City</text>
+<text x="3070.0" y="1489.2" font-family="F0,F1,F2,'Lilita One',sans-serif" font-size="17" fill="#ffffff" text-anchor="middle">[Component: Domain</text>
+<text x="3070.0" y="1510.4" font-family="F0,F1,F2,'Lilita One',sans-serif" font-size="17" fill="#ffffff" text-anchor="middle">Model]</text>
+<text x="3070.0" y="1535.7" font-family="F0,F1,F2,'Lilita One',sans-serif" font-size="17" fill="#ffffff" text-anchor="middle">Countries and cities</text>
+<text x="3070.0" y="1556.9" font-family="F0,F1,F2,'Lilita One',sans-serif" font-size="17" fill="#ffffff" text-anchor="middle">served</text>
+<rect x="3380" y="1430" width="220" height="140" rx="12" fill="#1F618D" stroke="#154360" stroke-width="2"/>
+<text x="3490.0" y="1472.6" font-family="F0,F1,F2,'Lilita One',sans-serif" font-size="24" fill="#ffffff" text-anchor="middle">Room Image</text>
+<text x="3490.0" y="1499.8" font-family="F0,F1,F2,'Lilita One',sans-serif" font-size="17" fill="#ffffff" text-anchor="middle">[Component: Domain</text>
+<text x="3490.0" y="1521.0" font-family="F0,F1,F2,'Lilita One',sans-serif" font-size="17" fill="#ffffff" text-anchor="middle">Model]</text>
+<text x="3490.0" y="1546.3" font-family="F0,F1,F2,'Lilita One',sans-serif" font-size="17" fill="#ffffff" text-anchor="middle">1 to 10 ordered images</text>
+<rect x="920" y="1790" width="2740" height="140" rx="12" fill="#1F618D" stroke="#154360" stroke-width="2"/>
+<text x="2290.0" y="1843.3" font-family="F0,F1,F2,'Lilita One',sans-serif" font-size="24" fill="#ffffff" text-anchor="middle">Catalogue Repository</text>
+<text x="2290.0" y="1870.4" font-family="F0,F1,F2,'Lilita One',sans-serif" font-size="17" fill="#ffffff" text-anchor="middle">[Component: Spring Data JDBC]</text>
+<text x="2290.0" y="1895.7" font-family="F0,F1,F2,'Lilita One',sans-serif" font-size="17" fill="#ffffff" text-anchor="middle">Maps domain to tables; routes by shard</text>
+<rect x="480" y="1790" width="260" height="140" rx="12" fill="#1F618D" stroke="#154360" stroke-width="2"/>
+<text x="610.0" y="1832.6" font-family="F0,F1,F2,'Lilita One',sans-serif" font-size="24" fill="#ffffff" text-anchor="middle">Outbox Relay</text>
+<text x="610.0" y="1859.8" font-family="F0,F1,F2,'Lilita One',sans-serif" font-size="17" fill="#ffffff" text-anchor="middle">[Component: Spring Kafka]</text>
+<text x="610.0" y="1885.0" font-family="F0,F1,F2,'Lilita One',sans-serif" font-size="17" fill="#ffffff" text-anchor="middle">Publishes outbox events to</text>
+<text x="610.0" y="1906.3" font-family="F0,F1,F2,'Lilita One',sans-serif" font-size="17" fill="#ffffff" text-anchor="middle">Kafka</text>
+<rect x="3940" y="1070" width="320" height="140" rx="12" fill="#1F618D" stroke="#154360" stroke-width="2"/>
+<text x="4100.0" y="1123.3" font-family="F0,F1,F2,'Lilita One',sans-serif" font-size="24" fill="#ffffff" text-anchor="middle">Image Processor</text>
+<text x="4100.0" y="1150.4" font-family="F0,F1,F2,'Lilita One',sans-serif" font-size="17" fill="#ffffff" text-anchor="middle">[Component: Spring Boot]</text>
+<text x="4100.0" y="1175.7" font-family="F0,F1,F2,'Lilita One',sans-serif" font-size="17" fill="#ffffff" text-anchor="middle">Resizes to WebP and thumbnail</text>
+<rect x="3940" y="1430" width="320" height="140" rx="12" fill="#1F618D" stroke="#154360" stroke-width="2"/>
+<text x="4100.0" y="1472.6" font-family="F0,F1,F2,'Lilita One',sans-serif" font-size="24" fill="#ffffff" text-anchor="middle">Object Storage Client</text>
+<text x="4100.0" y="1499.8" font-family="F0,F1,F2,'Lilita One',sans-serif" font-size="17" fill="#ffffff" text-anchor="middle">[Component: S3 API client]</text>
+<text x="4100.0" y="1525.0" font-family="F0,F1,F2,'Lilita One',sans-serif" font-size="17" fill="#ffffff" text-anchor="middle">Writes room images to object</text>
+<text x="4100.0" y="1546.3" font-family="F0,F1,F2,'Lilita One',sans-serif" font-size="17" fill="#ffffff" text-anchor="middle">storage</text>
+<rect x="0" y="700" width="200" height="1230" rx="40" fill="#438DD5" stroke="#2E6295" stroke-width="2"/>
+<text x="100.0" y="1272.6" font-family="F0,F1,F2,'Lilita One',sans-serif" font-size="24" fill="#ffffff" text-anchor="middle">Kafka</text>
+<text x="100.0" y="1302.6" font-family="F0,F1,F2,'Lilita One',sans-serif" font-size="24" fill="#ffffff" text-anchor="middle">Broker</text>
+<text x="100.0" y="1329.8" font-family="F0,F1,F2,'Lilita One',sans-serif" font-size="17" fill="#ffffff" text-anchor="middle">[Container:</text>
+<text x="100.0" y="1351.0" font-family="F0,F1,F2,'Lilita One',sans-serif" font-size="17" fill="#ffffff" text-anchor="middle">Kafka KRaft]</text>
+<text x="100.0" y="1376.3" font-family="F0,F1,F2,'Lilita One',sans-serif" font-size="17" fill="#ffffff" text-anchor="middle">Shared with CP</text>
+<rect x="4520" y="1430" width="320" height="140" rx="12" fill="#999999" stroke="#6B6B6B" stroke-width="2"/>
+<text x="4680.0" y="1472.6" font-family="F0,F1,F2,'Lilita One',sans-serif" font-size="24" fill="#ffffff" text-anchor="middle">Cloudflare R2</text>
+<text x="4680.0" y="1499.8" font-family="F0,F1,F2,'Lilita One',sans-serif" font-size="17" fill="#ffffff" text-anchor="middle">[External System]</text>
+<text x="4680.0" y="1521.0" font-family="F0,F1,F2,'Lilita One',sans-serif" font-size="17" fill="#ffffff" text-anchor="middle">S3 object storage</text>
+<text x="4680.0" y="1546.3" font-family="F0,F1,F2,'Lilita One',sans-serif" font-size="17" fill="#ffffff" text-anchor="middle">Holds room images</text>
+<rect x="1500" y="2170" width="320" height="150" rx="0" fill="none" stroke="none" stroke-width="2"/>
+<ellipse cx="1660.0" cy="2309.0" rx="160.0" ry="11.0" fill="#438DD5" stroke="#2E6295" stroke-width="2"/>
+<rect x="1500" y="2181" width="320" height="128" rx="0" fill="#438DD5" stroke="none" stroke-width="2"/>
+<polyline points="1500,2181 1500,2309" fill="none" stroke="#2E6295" stroke-width="2"/>
+<polyline points="1820,2181 1820,2309" fill="none" stroke="#2E6295" stroke-width="2"/>
+<ellipse cx="1660.0" cy="2181.0" rx="160.0" ry="11.0" fill="#438DD5" stroke="#2E6295" stroke-width="2"/>
+<text x="1660.0" y="2235.3" font-family="F0,F1,F2,'Lilita One',sans-serif" font-size="24" fill="#ffffff" text-anchor="middle">catalogue_vn</text>
+<text x="1660.0" y="2262.4" font-family="F0,F1,F2,'Lilita One',sans-serif" font-size="17" fill="#ffffff" text-anchor="middle">[Container: PostgreSQL]</text>
+<text x="1660.0" y="2287.7" font-family="F0,F1,F2,'Lilita One',sans-serif" font-size="17" fill="#ffffff" text-anchor="middle">Vietnam shard</text>
+<rect x="2170" y="2170" width="320" height="150" rx="0" fill="none" stroke="none" stroke-width="2"/>
+<ellipse cx="2330.0" cy="2309.0" rx="160.0" ry="11.0" fill="#438DD5" stroke="#2E6295" stroke-width="2"/>
+<rect x="2170" y="2181" width="320" height="128" rx="0" fill="#438DD5" stroke="none" stroke-width="2"/>
+<polyline points="2170,2181 2170,2309" fill="none" stroke="#2E6295" stroke-width="2"/>
+<polyline points="2490,2181 2490,2309" fill="none" stroke="#2E6295" stroke-width="2"/>
+<ellipse cx="2330.0" cy="2181.0" rx="160.0" ry="11.0" fill="#438DD5" stroke="#2E6295" stroke-width="2"/>
+<text x="2330.0" y="2235.3" font-family="F0,F1,F2,'Lilita One',sans-serif" font-size="24" fill="#ffffff" text-anchor="middle">catalogue_th</text>
+<text x="2330.0" y="2262.4" font-family="F0,F1,F2,'Lilita One',sans-serif" font-size="17" fill="#ffffff" text-anchor="middle">[Container: PostgreSQL]</text>
+<text x="2330.0" y="2287.7" font-family="F0,F1,F2,'Lilita One',sans-serif" font-size="17" fill="#ffffff" text-anchor="middle">Thailand shard</text>
+<rect x="2840" y="2170" width="320" height="150" rx="0" fill="none" stroke="none" stroke-width="2"/>
+<ellipse cx="3000.0" cy="2309.0" rx="160.0" ry="11.0" fill="#438DD5" stroke="#2E6295" stroke-width="2"/>
+<rect x="2840" y="2181" width="320" height="128" rx="0" fill="#438DD5" stroke="none" stroke-width="2"/>
+<polyline points="2840,2181 2840,2309" fill="none" stroke="#2E6295" stroke-width="2"/>
+<polyline points="3160,2181 3160,2309" fill="none" stroke="#2E6295" stroke-width="2"/>
+<ellipse cx="3000.0" cy="2181.0" rx="160.0" ry="11.0" fill="#438DD5" stroke="#2E6295" stroke-width="2"/>
+<text x="3000.0" y="2235.3" font-family="F0,F1,F2,'Lilita One',sans-serif" font-size="24" fill="#ffffff" text-anchor="middle">catalogue_global</text>
+<text x="3000.0" y="2262.4" font-family="F0,F1,F2,'Lilita One',sans-serif" font-size="17" fill="#ffffff" text-anchor="middle">[Container: PostgreSQL]</text>
+<text x="3000.0" y="2287.7" font-family="F0,F1,F2,'Lilita One',sans-serif" font-size="17" fill="#ffffff" text-anchor="middle">Directories and discounts</text>
+</svg>

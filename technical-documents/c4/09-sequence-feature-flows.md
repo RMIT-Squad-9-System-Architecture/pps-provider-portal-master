@@ -132,7 +132,7 @@ Gateway dùng danh sách instance đã cache và breaker theo instance theo D07.
 | 9 | Deliver create response | Kafka · `rs.booking.create.response` | PP-BOOK-U01, INT-U01, INT-U02 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d07-edge-security-resilience/01-edge-security-resilience-walkthrough\|D07]] §8 l.382–383 · [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d06-messaging-integration/01-messaging-integration-walkthrough\|D06]] §4 l.85 | ✅ PQ-52 | CP đối chiếu correlation; hệ thống giữ một booking cho business key. |
 | 10 | Resend same orderId | Kafka · `rs.booking.create.request` | PP-BOOK-U01, INT-U03 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d07-edge-security-resilience/01-edge-security-resilience-walkthrough\|D07]] §8 l.386 · [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d10-be-component-reservation-payment/01-booking-service-walkthrough\|D10]] §1 l.66 | ✅ PQ-52 | CP gửi lại khi hết lượt chờ, giữ `orderId` và correlation của lượt, cấp `messageId` mới theo D06 §4. |
 | 11 | Deliver resent request | Kafka · `rs.booking.create.request` | PP-BOOK-U01, INT-U03 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d07-edge-security-resilience/01-edge-security-resilience-walkthrough\|D07]] §8 l.386 · [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d10-be-component-reservation-payment/01-booking-service-walkthrough\|D10]] §1 l.59–66 | ✅ PQ-48, PQ-52 | Dùng directory và fingerprint để tìm cùng shard và kiểm payload. |
-| 12 | Return stored result | Kafka · `rs.booking.create.response` | PP-BOOK-U01, INT-U02, INT-U03 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d07-edge-security-resilience/01-edge-security-resilience-walkthrough\|D07]] §8 l.386 · [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d10-be-component-reservation-payment/01-booking-service-walkthrough\|D10]] §1 l.66–68 | ✅ PQ-52 · 🤝 PQ-53/PQ-55 (kết quả muộn) | Đọc `request_response` và trả kết quả đã lưu. CP đọc topic như bước 9. Khi CP đã đóng lượt, dùng đường đối soát đang chờ duyệt. |
+| 12 | Return stored result | Kafka · `rs.booking.create.response` | PP-BOOK-U01, INT-U02, INT-U03 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d07-edge-security-resilience/01-edge-security-resilience-walkthrough\|D07]] §8 l.386 · [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d10-be-component-reservation-payment/01-booking-service-walkthrough\|D10]] §1 l.66–68 | ✅ PQ-52 · ✅ PQ-53/PQ-55 (kết quả muộn) | Đọc `request_response` và trả kết quả đã lưu. CP đọc topic như bước 9. Khi CP đã đóng lượt, dùng đường đối soát đang chờ duyệt. |
 
 Khung `alt` — `CP resends same orderId` (10–12).
 
@@ -180,9 +180,11 @@ Khung `alt` — `trial window passes` (11) · `opened 3 times in 10 min` (12).
 
 Phương án PM4 giữ cùng `correlationId` qua hai chặng và phân biệt chiều, partner và operation khi đối chiếu. D11 xác định `PARTNER_COLLECTED` theo PQ-13/PQ-43. Họ topic `pms.*` còn chờ D18/PQ-42. Cách xử lý kết quả chưa biết theo PQ-55: CP đồng ý 2026-11-28 (K81 → K85), chờ Squad 10; xem walkthrough D14 và D11 §5.
 
+Theo phần 3 PMS contract ([`pms-master` PR #11](https://github.com/RMIT-Squad-9-System-Architecture/pms-master/pull/11), commit `c8b51d9`), bước 1–2 và 11–14 là PMS-API-13. Sơ đồ vẽ nhánh nhận và nhánh hết ngân sách. Khi PP từ chối create (SM-17 T1b, T1c, T2b, hoặc T1d trả lại lời từ chối đã lưu), câu trả lời trên `pms.reservation.create.response` kèm `error.details.keyClosed` = `true` và chỉ gửi sau khi đã commit dòng của khóa (D18-20). Lỗi tạm thời ở bước 13–14 không có cờ; PMS gửi lại cùng khóa. Sửa ngày 2026-12-01 (Tran Dinh Hai, chờ Tran Nhat Minh review).
+
 | Lifeline | Loại và công nghệ | Nguồn tên và ID | Phạm vi trên sơ đồ |
 |---|---|---|---|
-| Shared PMS (`shared_pms`) | External System · Cross-squad partner | [[technical-documents/c4/02-container-provider-portal#3. Đặc tả sơ đồ\|D08 §3]] | Hệ thống ngoài của hai squad. Họ topic `pms.*` do PP đề xuất (PQ-42). |
+| Shared PMS (`shared_pms`) | External System · Shared by both squads | [[technical-documents/c4/02-container-provider-portal#3. Đặc tả sơ đồ\|D08 §3]] | Hệ thống ngoài của hai squad. Họ topic `pms.*` do PP đề xuất (PQ-42). |
 | Kafka Broker (`kafka_broker`) | Container · Kafka KRaft | [[technical-documents/c4/02-container-provider-portal#3. Đặc tả sơ đồ\|D08 §3]] | Broker dùng chung trong D08. Đường PP ↔ CP và PP ↔ PMS chỉ vào scope khi luồng sử dụng. |
 | Partner Request Listener (`partner_request_listener`) | Component · Spring Kafka | [[sandbox/handoffs/handoffs-milestone-1/ho-m1-09-d11-pms-integration-component/01-d11-pms-integration-handoff\|HO-M1-09 §1]] | PMS Integration Service, nhận request từ Shared PMS. |
 | Partner Booking Relay Service (`partner_booking_relay_service`) | Component · Spring Boot | [[sandbox/handoffs/handoffs-milestone-1/ho-m1-09-d11-pms-integration-component/01-d11-pms-integration-handoff\|HO-M1-09 §1]] | PMS Integration Service, ghi nhận và nối hai chặng Kafka. |
@@ -217,6 +219,8 @@ Khung `alt` — `reply within budget` (7–12) · `budget spent` (13–14).
 
 Outbox Relay ở đây thuộc PMS Integration (D11). `pms.listing.publish` là tên gốc của cặp topic publish. Topic Kafka request dùng hậu tố `.request` theo [[technical-documents/c4/05-component-pms-integration-service#4. Topic, group và thời gian chờ|đặc tả D11 §4]]. Nhánh thất bại ghi `FAILED` sau khi hết lượt, sau đó PMS Scheduler đưa về trạng thái chờ thích hợp. Ở message 4, `listing_snapshot` được ghép từ ba bản sao provider, branch và phòng của PMS Integration (✅ D18-7, đóng PQ-64). Hai đường nghe provider và branch dùng cùng listener và không vẽ trong luồng này. Sửa ngày 2026-11-30 (Tran Dinh Hai, chờ Tran Nhat Minh review).
 
+Bước 6–9 là PMS-API-10 của phần 3 PMS contract ([`pms-master` PR #11](https://github.com/RMIT-Squad-9-System-Architecture/pms-master/pull/11), commit `c8b51d9`). Nhánh `rejected` ở bước 12 gồm `INVALID_LISTING` (thiếu field bắt buộc, URL ảnh hoặc logo không phải `https://`, hoặc phòng chưa có ảnh) và `SUBSCRIPTION_INACTIVE`, cả hai `retryable` false. PP đã kiểm gói và ảnh (R16) trước khi gửi, nên hai lỗi này là lưới an toàn: SM-16 T6 ghi `FAILED` và cảnh báo, lần thử sau ghép lại snapshot từ ba bản sao với version mới. `STALE_LISTING_VERSION` chỉ đến cho bản cũ và bị bỏ. Sửa ngày 2026-12-01 (Tran Dinh Hai, chờ Tran Nhat Minh review).
+
 | Lifeline | Loại và công nghệ | Nguồn tên và ID | Phạm vi trên sơ đồ |
 |---|---|---|---|
 | Catalogue Service (`catalogue_service`) | Container · Spring Boot | [[technical-documents/c4/02-container-provider-portal#3. Đặc tả sơ đồ\|D08 §3]] | Service nguồn của snapshot listing. |
@@ -226,7 +230,7 @@ Outbox Relay ở đây thuộc PMS Integration (D11). `pms.listing.publish` là 
 | Outbox Relay (`outbox_relay`) | Component · Spring Kafka | [[sandbox/handoffs/handoffs-milestone-1/ho-m1-09-d11-pms-integration-component/01-d11-pms-integration-handoff\|HO-M1-09 §1]] | Outbox Relay của PMS Integration (D11). D10 gọi component tương ứng là Outbox Relay & Applier. |
 | pms_integration (`pms_integration`) | Container · PostgreSQL | [[technical-documents/c4/02-container-provider-portal#3. Đặc tả sơ đồ\|D08 §3]] | PostgreSQL do PMS Integration Service sở hữu. Ghi qua PMS Integration Repository theo D11. |
 | Partner Event Listener (`partner_event_listener`) | Component · Spring Kafka | [[sandbox/handoffs/handoffs-milestone-1/ho-m1-09-d11-pms-integration-component/01-d11-pms-integration-handoff\|HO-M1-09 §1]] | PMS Integration Service, nhận kết quả publish từ Shared PMS. |
-| Shared PMS (`shared_pms`) | External System · Cross-squad partner | [[technical-documents/c4/02-container-provider-portal#3. Đặc tả sơ đồ\|D08 §3]] | Hệ thống ngoài của hai squad. Họ topic `pms.*` do PP đề xuất (PQ-42). |
+| Shared PMS (`shared_pms`) | External System · Shared by both squads | [[technical-documents/c4/02-container-provider-portal#3. Đặc tả sơ đồ\|D08 §3]] | Hệ thống ngoài của hai squad. Họ topic `pms.*` do PP đề xuất (PQ-42). |
 
 | # | Message | Kênh hoặc topic | Requirement | Nguồn | Trạng thái | Diễn giải |
 |---|---|---|---|---|---|---|
@@ -1491,7 +1495,7 @@ Mỗi block tương ứng một cặp Excalidraw/SVG. Các phần tử phẳng t
       "variant": "standard",
       "external": false,
       "name": "Shared PMS",
-      "tech": "Cross-squad partner",
+      "tech": "Shared by both squads",
       "desc": "Shares rooms across squads",
       "covers": [
         "PP-PMS-S02",
@@ -1914,7 +1918,7 @@ Mỗi block tương ứng một cặp Excalidraw/SVG. Các phần tử phẳng t
       "variant": "standard",
       "external": false,
       "name": "Shared PMS",
-      "tech": "Cross-squad partner",
+      "tech": "Shared by both squads",
       "desc": "Shares rooms across squads",
       "covers": [
         "PP-PMS-S02",
