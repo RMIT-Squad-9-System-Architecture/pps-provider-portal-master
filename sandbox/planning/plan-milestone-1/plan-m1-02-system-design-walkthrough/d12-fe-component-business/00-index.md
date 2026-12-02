@@ -26,7 +26,7 @@ aliases: [PLAN-M1-02 D12, FE Component 1 - Business Component]
 
 | PQ / nguồn | Nội dung | Trạng thái |
 |---|---|---|
-| D05, PQ-51 | Form provider, branch, phòng nhận tên chữ Latin hoặc Thái, FE kiểm cùng luật với BE, gợi ý ghi cả tên Latin ([[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d05-data-storage-strategy/01-data-storage-strategy-walkthrough#7. Tìm kiếm\|D05 §7.1]]) | ✅ Bộ chữ (Latin, Thái) chốt 2026-11-25 · 📝 luật ký tự chi tiết và gợi ý tên Latin theo G11, chờ PQ-48 |
+| D05, PQ-51 | Form provider, branch, phòng nhận tên chữ Latin hoặc Thái, FE kiểm cùng luật với BE, gợi ý ghi cả tên Latin ([[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d05-data-storage-strategy/01-data-storage-strategy-walkthrough#7. Tìm kiếm\|D05 §7.1]]) | ✅ Bộ chữ (Latin, Thái) chốt 2026-11-25 · ✅ luật ký tự chi tiết và gợi ý tên Latin theo G11 (PQ-48) |
 | D07 | `504 OUTCOME_UNKNOWN`: đọc lại trạng thái, không tự gửi lại ([[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d07-edge-security-resilience/01-edge-security-resilience-walkthrough#8. Booking failover\|D07]]) | ✅ Team duyệt 2026-11-28 (PQ-61) |
 | D09 | Phóng to **Booking Components**: UI, hook, service; hàng xóm giữ tên như frontend container ([[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d09-frontend-container/01-frontend-architecture-walkthrough#3. Các khối và quy tắc phụ thuộc\|D09]]) | ✅ Team duyệt 2026-11-28 (PQ-58) |
 

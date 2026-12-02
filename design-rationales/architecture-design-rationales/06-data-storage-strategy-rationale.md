@@ -1,13 +1,13 @@
 ---
 tags: [design-rationale, architecture, data-storage, sharding, full-text-search, redis, milestone-1, pps]
 aliases: [Data Storage Strategy Rationale, Rationale D05]
-status: proposed
+status: approved
 created: 2026-11-25
 ---
 # 🗄️ Data Storage Strategy (D05) - Design Rationale
 
 > [!abstract] Tóm tắt
-> Ghi lý do của D05: 15 PostgreSQL tách theo shard và `global`, không hot standby, mọi kho ở Máy 6 (Q1, Q2, Q4, Q8 - **đã chốt 2026-11-25**, PS1 và PS2 ở rationale 04 sửa theo); Elasticsearch chỉ cho FTS `ANY` kèm đường lùi PostgreSQL (Q7); tên nhận chữ Latin và chữ Thái (Q3, sửa 2026-11-25); cache search theo phiên bản city (Q5). Các **giao thức ghi, đồng bộ và cache là đề xuất**, chờ team duyệt ở PQ-48; ngân sách CPU Máy 6 và ngưỡng chuyển ES → B1 (G12) là đề xuất, chờ PQ-62.
+> Ghi lý do của D05: 15 PostgreSQL tách theo shard và `global`, không hot standby, mọi kho ở Máy 6 (Q1, Q2, Q4, Q8 - **đã chốt 2026-11-25**, PS1 và PS2 ở rationale 04 sửa theo); Elasticsearch chỉ cho FTS `ANY` kèm đường lùi PostgreSQL (Q7); tên nhận chữ Latin và chữ Thái (Q3, sửa 2026-11-25); cache search theo phiên bản city (Q5). Các **giao thức ghi, đồng bộ và cache** (G1 → G11, PQ-48) và ngân sách CPU Máy 6, ngưỡng chuyển ES → B1 (G12, PQ-62) được **team PP duyệt theo đề xuất ngày 2026-11-30**; số CPU và ngưỡng vẫn là ước tính, đo ở GĐ2.
 
 **Điều hướng:** [[design-rationales/00-index|Design Rationales]] · [[design-rationales/architecture-design-rationales/00-index|Architecture Rationale Index]] · ← Prev [[design-rationales/architecture-design-rationales/05-deployment-hosting-rationale|Deployment Hosting]]
 
@@ -17,7 +17,7 @@ created: 2026-11-25
 |---|---|
 | 1 | [[#1. Bối cảnh]] |
 | 2 | [[#2. Quyết định]] |
-| 3 | [[#3. Giao thức đề xuất]] |
+| 3 | [[#3. Giao thức (đề xuất, team duyệt 2026-11-30)]] |
 | 4 | [[#4. Lựa chọn thay thế đã cân nhắc]] |
 | 5 | [[#5. Trade-off và rủi ro]] |
 | 6 | [[#6. Tác động tới quality attributes]] |
@@ -40,14 +40,14 @@ Chi tiết thiết kế: [[sandbox/planning/plan-milestone-1/plan-m1-02-system-d
 |---|---|---|---|
 | Q1 | Shard `vn`, `th` là hai instance PostgreSQL | Một process chết chỉ mất một nước; chuyển máy bằng đổi connection string | ✅ (PQ-22) |
 | Q2 | `global` là instance riêng; tổng **15 PostgreSQL** | `vn` chết không kéo theo `th`; directory nhẹ, sao lưu riêng | ✅ PQ-44: Tran Nhat Minh đề xuất, Tran Dinh Hai xác nhận 2026-11-25 (trực tiếp). Sửa PS1 |
-| Q3 | Giữ VN + TH; tên provider / branch / phòng bằng chữ **Latin hoặc Thái**; `q` tiếng Thái tách từ bằng **ICU4J trong Search Service**; PostgreSQL là Search DB và phục vụ `ALL` bằng `pg_trgm` | Provider Thái dùng được tên thật; `ALL` là chuỗi con nên không cần tách từ; tách ở Search Service nên ES và B1 dùng cùng luật tính điểm trên dữ liệu đã đồng bộ, không cần plugin ES | ✅ Tran Nhat Minh 2026-11-25 (PQ-51), thay bản đầu (§2.1); báo CP (PQ-47) |
+| Q3 | Giữ VN + TH; tên provider / branch / phòng bằng chữ **Latin hoặc Thái**; `q` tiếng Thái tách từ bằng **ICU4J trong Search Service**; PostgreSQL là Search DB và phục vụ `ALL` bằng `pg_trgm` | Provider Thái dùng được tên thật; `ALL` là chuỗi con nên không cần tách từ; tách ở Search Service nên ES và B1 dùng cùng luật tính điểm trên dữ liệu đã đồng bộ, không cần plugin ES | ✅ Tran Nhat Minh 2026-11-25 (PQ-51), thay bản đầu (§2.1); báo CP, không phản đối (PQ-47 đóng 2026-12-02) |
 | Q4 | **Không hot standby**; volume + WAL, tự khởi động lại, backup ngoài Máy 6 | Tránh promote thủ công và split-brain; PP-BOOK-U01 chỉ đòi dự phòng **service** | ✅ PQ-44 như Q2. Sửa PS2. **Là hạ mức so với PS2 bản đầu**, do người dùng quyết định (AGENTS §3b.3); không có ID Ultimo nào đòi standby DB |
 | Q5 | Cache search vô hiệu hóa bằng `ver:{cityCode}` | Key chứa hash nên không xóa từng trang được; chặn luôn race "ghi lại trang cũ" | ✅ Tran Nhat Minh 2026-11-25 |
 | Q6 | D05 = walkthrough + rationale + đồng bộ note; **SDD và ERD v03 làm sau** | Kịp hạn 21:00; ERD v03 chỉ sinh một lần (PQ-38) | ✅ Tran Nhat Minh 2026-11-25 |
 | Q7 | `ANY` dùng Elasticsearch 1 node; lỗi thì FTS PostgreSQL (B1) | Tách phần khớp chữ khỏi Search DB; mất ES vẫn phục vụ bằng B1; đổi engine giữa trang có thể lặp hoặc sót provider khi index còn trễ | ✅ Tran Nhat Minh 2026-11-25 |
 | Q8 | Mọi DB, Redis, ES ở **Máy 6** | Hệ quả của Q2 + Q4 và phương án A; tắt Máy 1 / 2 không mất DB | ✅ PQ-119 phương án (d), như Q2 |
 
-**Ngoại lệ AGENTS §4.2:** `technical-documents/sdd/` **không** cập nhật cùng đợt theo Q6; theo dõi ở PQ-49.
+**Ngoại lệ AGENTS §4.2:** `technical-documents/sdd/` **không** cập nhật cùng đợt theo Q6; viết sau ở [[technical-documents/sdd/02-data-storage\|SDD Data Storage]] (PQ-49, 2026-12-02).
 
 ### 2.1. Lịch sử Q3
 
@@ -56,7 +56,7 @@ Chi tiết thiết kế: [[sandbox/planning/plan-milestone-1/plan-m1-02-system-d
 | Đầu (2026-11-25) | "Giữ VN + TH; tên chữ Latin; PostgreSQL là Search DB và phục vụ `ALL` bằng `pg_trgm`" - vì sao: "Một cách chuẩn hóa tên cho hai nước; không cần tách từ tiếng Thái" | ♻ Thay cùng ngày |
 | Hiện tại (2026-11-25) | Như dòng Q3 ở trên. Tran Nhat Minh nêu vì FTS đã có Elasticsearch; khi phân tích thấy ES chưa đủ (`ALL` và B1 vẫn ở PostgreSQL) nên chọn tách từ ở Search Service | ✅ |
 
-## 3. Giao thức đề xuất
+## 3. Giao thức (đề xuất, team duyệt 2026-11-30)
 
 | # | Giao thức | Mục D05 |
 |---|---|---|
@@ -64,7 +64,7 @@ Chi tiết thiết kế: [[sandbox/planning/plan-milestone-1/plan-m1-02-system-d
 | G2 | Token mang `providerId`; `sso_subject` UK trong directory → không broadcast | §5.1 |
 | G3 | SM-04 chỉ mở khi không còn lần chuyển chưa xong (partial unique index); lease + `transaction_timeout` chặn worker chậm; đóng băng bằng `migrating_to` + khóa dòng cho **mọi ghi**; rollback và switch loại trừ nhau bằng CAS `shard_migration`; `ROLLING_BACK` giữ quyền độc chiếm qua cleanup, TX-G cuối mới khôi phục directory và đặt `ROLLED_BACK`; switch directory và outbox cùng transaction global | §5.2 |
 | G4 | `bookingId` sinh từ khóa của nguồn và thao tác; TX-G đầu tiên cố định shard và `request_fingerprint`. Retry khớp payload dùng lại shard, còn request xung đột bị từ chối. Giữ directory trong lúc đối soát vì đổi shard dựa vào timeout có thể tạo hai hold khi giao dịch cũ commit muộn. Kiểm chứng binding trước khi mở ghi sau restore | §5.3 |
-| G5 | `request_response` lưu `OK` và lỗi nghiệp vụ terminal. D06 đề xuất claim khóa theo nguồn, operation và ID nghiệp vụ trong TX-S, kiểm payload, lưu kết quả cùng hiệu ứng và bọc lại theo correlation hiện tại. Semantics cùng khóa hoặc đổi correlation chờ PP (PQ-52) và CP (PQ-53) | §5.3 |
+| G5 | `request_response` lưu `OK` và lỗi nghiệp vụ terminal. D06 đề xuất claim khóa theo nguồn, operation và ID nghiệp vụ trong TX-S, kiểm payload, lưu kết quả cùng hiệu ứng và bọc lại theo correlation hiện tại. Semantics cùng khóa hoặc đổi correlation: phía PP đã duyệt (PQ-52, 2026-11-30), phía CP đã đồng ý (PQ-53, 2026-12-03) | §5.3 |
 | G6 | Bảng dẫn xuất ở global chỉ đi qua outbox của shard | §5.4 |
 | G7 | Projection dùng group riêng mỗi shard, `provider-changed` upsert mọi shard, cha chưa đến ghi `parked_event`; request/response dùng group chung theo service. D06 đề xuất năm topic full-state compact, thứ tự append qua canonical publisher có fencing và quy trình dựng lại theo watermark hoặc generation mới (PQ-52) | §6.1–6.3 |
 | G8 | `ANY` = hợp phòng ES và phòng khớp bộ lọc, `bit_or` theo provider, không cắt | §7.3 |
@@ -76,7 +76,7 @@ Chi tiết thiết kế: [[sandbox/planning/plan-milestone-1/plan-m1-02-system-d
 
 Khi DB đọc mất và nguồn/log lành, replay từ đầu đến watermark trên projection trống hoặc đã chứng minh đủ tập key, với inbox phù hợp và kiểm phiên bản. Khi nguồn rollback hoặc mất Kafka, đề xuất fence writer/routing cũ, đối soát dữ liệu ngoài RPO, phát snapshot nguồn vào topic generation mới, dựng staging và kiểm key, phiên bản cùng watermark trước cutover. Phạm vi M2: khi mất Máy 6 thì không dựng lại (D15 V11, PQ-63, 2026-11-28). Dùng trạng thái đối tượng để biểu diễn xóa. Luồng trạng thái booking PMS là sự kiện giữ theo thời gian. Hiệu ứng bên ngoài và lịch sử request/outcome được đối soát riêng. PQ-52 giữ phần giao thức này ở trạng thái đề xuất. RPO và runbook triển khai thuộc PQ-50/D15.
 
-### 3.2. G12 - Ngưỡng chuyển ES → B1 và ngân sách CPU (đề xuất 2026-11-26, PQ-62)
+### 3.2. G12 - Ngưỡng chuyển ES → B1 và ngân sách CPU (đề xuất 2026-11-26, duyệt 2026-11-30, PQ-62)
 
 Nguồn: Tran Nhat Minh yêu cầu (trao đổi trực tiếp, 2026-11-25) tính CPU cho Máy 6 (trước đó D05 chỉ có RAM) và đặt ngưỡng để ES quá chậm thì **đổi hẳn** sang B1. Con số cụ thể là đề xuất của D05.
 
@@ -154,13 +154,13 @@ Nguồn: Tran Nhat Minh yêu cầu (trao đổi trực tiếp, 2026-11-25) tính
 | Q1, Q2, Q4, Q8 | ✅ 2026-11-25 (PQ-22, PQ-44, PQ-119) |
 | Q3, Q5, Q6, Q7 | ✅ Tran Nhat Minh 2026-11-25 (Q3 sửa cùng ngày, PQ-51) |
 | Dùng Elasticsearch cho PP-SEARCH-M01 | ✅ Giảng viên xác nhận ([[assignment-requirements/clarifications/02-2026-11-25-elasticsearch-fts\|CL-02]], PQ-56). Nhóm cần giải thích lựa chọn |
-| G1 → G11 | 📝 Đề xuất, chờ team duyệt (PQ-48); reviewer PR: Luong Chi Bach |
-| G12, ngân sách CPU, ngưỡng vận hành | 📝 Đề xuất 2026-11-26, chờ team duyệt (PQ-62); số đo ở GĐ2 |
-| Giao thức bổ sung từ D06 | 📝 PQ-52 (PP), PQ-53 (CP), PQ-54 (ERD) |
-| SDD, ERD v03 | ⏳ PQ-49, PQ-46 |
+| G1 → G11 | ✅ Team PP duyệt 2026-11-30 theo đề xuất (PQ-48); reviewer PR: Luong Chi Bach |
+| G12, ngân sách CPU, ngưỡng vận hành | ✅ Team PP duyệt 2026-11-30 theo đề xuất (PQ-62) · 📝 số ước tính, đo ở GĐ2 |
+| Giao thức bổ sung từ D06 | ✅ PQ-52 (PP, 2026-11-30), PQ-54 (ERD, 2026-12-02) · ✅ PQ-53 (CP đồng ý 2026-12-03) |
+| SDD, ERD v03 | ✅ PQ-49 (SDD, 2026-12-02) · ✅ PQ-46 (2026-12-02; vẽ ERD ở #13) |
 
 ## 🔗 Liên kết kiến thức
-- [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d06-messaging-integration/01-messaging-integration-walkthrough|D06]] — thay đổi giao thức phục hồi và idempotency đề xuất
+- [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d06-messaging-integration/01-messaging-integration-walkthrough|D06]]: thay đổi giao thức phục hồi và idempotency đề xuất
 - [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d05-data-storage-strategy/01-data-storage-strategy-walkthrough|D05 Walkthrough]]
 - [[design-rationales/architecture-design-rationales/04-physical-shard-and-booking-standby-rationale|Physical Shard Rationale]]
 - [[design-rationales/architecture-design-rationales/03-data-model-per-service-rationale|Data Model per Service Rationale]]

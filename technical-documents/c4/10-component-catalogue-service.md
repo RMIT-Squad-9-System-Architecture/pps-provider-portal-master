@@ -980,7 +980,7 @@ Catalogue chạy bằng Docker Compose trên VM theo [[technical-documents/c4/08
 
 ### 3. Resilience
 
-Catalogue phát event qua outbox nên thay đổi đã commit không mất khi Kafka tạm hỏng; consumer của inventory phải xử lý lặp an toàn và bỏ event cũ hơn theo `source_version` (D05, D06; PQ-48, PQ-52 còn mở ở thiết kế gốc). Truy vấn SQL có timeout và readiness không phụ thuộc database (D07). API Gateway giới hạn tốc độ theo partner key và theo provider, có hạn mức riêng cho tải ảnh, và đặt circuit breaker cho service một instance (D07, D15 V6). Khi R2 không ghi được, upload trả `503` và database không đổi (D19 §9; PQ-68 còn mở). D07 chưa đặt timeout hay breaker riêng cho lời gọi R2; đây là điểm cần bổ sung khi team duyệt D19.
+Catalogue phát event qua outbox nên thay đổi đã commit không mất khi Kafka tạm hỏng; consumer của inventory phải xử lý lặp an toàn và bỏ event cũ hơn theo `source_version` (D05, D06; PQ-48, PQ-52 team PP duyệt 2026-11-30). Truy vấn SQL có timeout và readiness không phụ thuộc database (D07). API Gateway giới hạn tốc độ theo partner key và theo provider, có hạn mức riêng cho tải ảnh, và đặt circuit breaker cho service một instance (D07, D15 V6). Khi R2 không ghi được, upload trả `503` và database không đổi (D19 §9; PQ-68 còn mở). D07 chưa đặt timeout hay breaker riêng cho lời gọi R2; đây là điểm cần bổ sung khi team duyệt D19.
 
 ### 4. Observability
 

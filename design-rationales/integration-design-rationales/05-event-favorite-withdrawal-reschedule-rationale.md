@@ -44,7 +44,7 @@ Xóa dòng an toàn với khóa ngoại: `event_suggestion` chỉ được tạo
 ## 4. Trade-off và rủi ro
 
 - Xóa dòng làm mất lịch sử favorite đã rút ở PP. CP vẫn giữ `event_favorite.status = REMOVED` và `removed_at`.
-- Sau khi xóa, một `ADDED` cũ được phát lại sẽ tạo lịch mới nếu inbox không còn `messageId` đó. Giao thức inbox và replay còn là đề xuất (PQ-52).
+- Sau khi xóa, một `ADDED` cũ được phát lại sẽ tạo lịch mới nếu inbox không còn `messageId` đó. Giao thức inbox và replay team PP duyệt 2026-11-30 (PQ-52).
 - Thứ tự các message dựa vào key `eventId`: cùng sự kiện vào cùng partition.
 
 ## 5. Tác động tới quality attributes

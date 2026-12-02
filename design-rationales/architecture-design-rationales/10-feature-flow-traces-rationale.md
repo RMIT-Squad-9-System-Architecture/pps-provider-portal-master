@@ -60,8 +60,8 @@ Lượt rà Obsidian cập nhật AC-26(h) và quy ước xuống dòng của k�
 | Extensibility | Có thể cập nhật từng sơ đồ khi một PQ chốt. Có thể bổ sung luồng ứng viên dưới dạng bảng mà không mở rộng sơ đồ đang dùng. | Luồng nhiều nhánh phải đưa nhánh phụ ra walkthrough. Thay đổi topology phải sửa thiết kế nguồn trước khi đưa vào D14. |
 | Resilience | S3 làm rõ hai cơ chế tiếp quản. S4 phân biệt breaker theo instance và cờ `SLOW` trên hai shard. | Một broker vẫn là điểm lỗi đơn. Mất Máy 6 làm cả ES lẫn B1 không phục vụ được. |
 | Scalability | Các lifeline instance giải thích cách Booking và Account tận dụng hai instance. Đường Kafka dùng cùng nhóm consumer để chuyển partition khi một consumer mất heartbeat. | Số liệu rebalance và khả năng chịu tải cần đo ở D15/GĐ2. Bố trí Máy 6 khiến ES và PostgreSQL cạnh tranh tài nguyên. |
-| Security | S2 cho thấy chủ đích fail-closed khi kho thu hồi lỗi. Vai trò access token trong bộ nhớ và refresh cookie HttpOnly được thể hiện riêng. | Chi tiết thu hồi family và xử lý logout pending đã duyệt (PQ-61, 2026-11-28). Quyền Kafka theo partner còn chờ PQ-53. |
-| Performance | S4 cho thấy cache theo trang trước khi query ES. Đường lùi B1 cho phép tiếp tục tìm kiếm khi ES lỗi hoặc chậm. | B1 vẫn dùng tài nguyên Máy 6 và cần giới hạn tải. Ngưỡng breaker, `SLOW` và điều kiện phục hồi chưa có số đo và chờ PQ-62. |
+| Security | S2 cho thấy chủ đích fail-closed khi kho thu hồi lỗi. Vai trò access token trong bộ nhớ và refresh cookie HttpOnly được thể hiện riêng. | Chi tiết thu hồi family và xử lý logout pending đã duyệt (PQ-61, 2026-11-28). Quyền Kafka theo partner đã chốt (PQ-53, K75). |
+| Performance | S4 cho thấy cache theo trang trước khi query ES. Đường lùi B1 cho phép tiếp tục tìm kiếm khi ES lỗi hoặc chậm. | B1 vẫn dùng tài nguyên Máy 6 và cần giới hạn tải. Ngưỡng breaker, `SLOW` và điều kiện phục hồi team PP duyệt 2026-11-30 (PQ-62), chưa có số đo (GĐ2). |
 
 ## 6. Trạng thái phê duyệt
 

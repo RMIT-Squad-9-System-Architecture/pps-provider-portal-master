@@ -9,7 +9,7 @@ created: 2026-12-01
 # 🗂️ D20 - Walkthrough Catalogue Service
 
 > [!abstract] Tóm tắt
-> Catalogue Service là nơi provider quản lý những gì họ cho thuê: chi nhánh, loại phòng, tiện nghi, ảnh và gói giảm giá. Nó cũng trả cho Customer Portal danh sách thành phố mà Provider Portal phục vụ. D20 phóng to service này thành 22 component theo bốn tầng: điểm vào, Service, Domain Model, Repository, cộng ba component hạ tầng. Note đi qua từng luồng bằng ngôn ngữ thường, nói rõ phần nào đã chốt trước D20 và phần nào người dùng duyệt cùng D20. **Người dùng duyệt D20 làm sơ đồ thứ hai của ARCH-D02 thay D11, và duyệt cả các phần từng ghi đề xuất (2026-12-02). Sơ đồ chưa qua team review. Các phần đó vẫn dựa trên đề xuất của D05, D06, D19 (PQ-48, PQ-52, PQ-68 còn mở trong sổ PQ), nên sửa theo khi các PQ đó đổi.**
+> Catalogue Service là nơi provider quản lý những gì họ cho thuê: chi nhánh, loại phòng, tiện nghi, ảnh và gói giảm giá. Nó cũng trả cho Customer Portal danh sách thành phố mà Provider Portal phục vụ. D20 phóng to service này thành 22 component theo bốn tầng: điểm vào, Service, Domain Model, Repository, cộng ba component hạ tầng. Note đi qua từng luồng bằng ngôn ngữ thường, nói rõ phần nào đã chốt trước D20 và phần nào người dùng duyệt cùng D20. **Người dùng duyệt D20 làm sơ đồ thứ hai của ARCH-D02 thay D11, và duyệt cả các phần từng ghi đề xuất (2026-12-02). Sơ đồ chưa qua team review. Các phần đó dựa trên D05, D06 (PQ-48, PQ-52, team PP duyệt 2026-11-30) và đề xuất của D19 (PQ-68 vẫn mở trong sổ PQ), nên sửa theo khi PQ-68 đổi.**
 
 **Điều hướng:** ⬆ [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d20-be-component-catalogue/00-index|D20 Index]] · [[technical-documents/c4/10-component-catalogue-service|Đặc tả C4]] · ← Prev [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d19-image-flow/02-image-flow-walkthrough|D19 Image Flow]]
 
@@ -105,7 +105,7 @@ Provider "xóa" phòng nhưng đơn cũ vẫn phải đọc được, nên phòn
 
 | Bước | Việc | Nguồn |
 |---|---|---|
-| 1 | Booking chặn giữ chỗ mới và xác nhận không còn booking đang hoạt động | ✅ giao thức chờ PQ-52 |
+| 1 | Booking chặn giữ chỗ mới và xác nhận không còn booking đang hoạt động | ✅ giao thức PQ-52 (2026-11-30) |
 | 2 | Một giao dịch ở shard: ghi bản archive gồm ảnh và tiện nghi, xóa khỏi phòng đang hoạt động, ghi outbox | ✅ SM-05 T2 |
 | 3 | `room_directory` chuyển sang `ARCHIVED` | ✅ D05 §5.4 |
 

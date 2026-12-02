@@ -9,7 +9,7 @@ created: 2026-11-26
 # 🧾 D10 - Walkthrough Booking Service (Reservation & Payment/Escrow)
 
 > [!abstract] Tóm tắt
-> D10 phóng to **Booking Service** thành component diagram theo bốn tầng L1: hàng điểm vào (Security Filter, hai REST controller, hai Kafka listener, Booking Scheduler), ba Service, bốn Domain Model, ba Repository và hai component hạ tầng (Outbox Relay & Applier, PayPal Client). Note này đi qua tám luồng, nói rõ component nào tham gia và chuyện gì xảy ra khi hỏng. Sơ đồ, element và spec ở [[technical-documents/c4/04-component-booking-service|C4 L3 - Booking Service]]. Đã chốt (Tran Nhat Minh, 2026-11-26): cách tổ chức theo L1, sơ đồ gọn, giữ PP-MONEY-M03, API frontend (PQ-60). Phần lấy từ D07 đã duyệt (PQ-61, 2026-11-28). Phần lấy từ D05, D06 vẫn là đề xuất (PQ-48, PQ-52); phía CP chờ PQ-53 (quota đã chốt, K75), phía PMS chờ PQ-55.
+> D10 phóng to **Booking Service** thành component diagram theo bốn tầng L1: hàng điểm vào (Security Filter, hai REST controller, hai Kafka listener, Booking Scheduler), ba Service, bốn Domain Model, ba Repository và hai component hạ tầng (Outbox Relay & Applier, PayPal Client). Note này đi qua tám luồng, nói rõ component nào tham gia và chuyện gì xảy ra khi hỏng. Sơ đồ, element và spec ở [[technical-documents/c4/04-component-booking-service|C4 L3 - Booking Service]]. Đã chốt (Tran Nhat Minh, 2026-11-26): cách tổ chức theo L1, sơ đồ gọn, giữ PP-MONEY-M03, API frontend (PQ-60). Phần lấy từ D07 đã duyệt (PQ-61, 2026-11-28). Phần lấy từ D05 đã duyệt (PQ-48, 2026-11-30); phần D06 đã duyệt (PQ-52, 2026-11-30); phía CP đã đồng ý (PQ-53: quota K75, phần còn lại 2026-12-03), phía PMS PQ-55 đã đóng.
 
 **Điều hướng:** ⬆ [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d10-be-component-reservation-payment/00-index|D10 Index]] · ← Prev [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d08-backend-container/01-backend-container-walkthrough|D08 Backend Container]] · Next → [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d11-be-component-room-catalogue-pms/00-index|D11 PMS Integration]]
 
@@ -35,8 +35,8 @@ created: 2026-11-26
 |---|---|---|
 | [[technical-documents/c4/02-container-provider-portal\|D08]] | Ranh giới Booking Service x 2, các kho `booking_vn`, `booking_th`, `booking_global`, Booking Routing Cache, Kafka, PayPal, Gateway, Discovery | 🟡 v2 chờ review |
 | D04 field guide, SM-07 → SM-11, SM-18, R13, R13a | Bảng dữ liệu, trạng thái booking, escrow, thao tác tiền, outbox, breaker PayPal | ✅ R13 (Q-D04-3), PQ-13, PQ-37, PQ-43 · 📝 SM-07 → SM-11, SM-18 (HO-M1-03, chờ team review), R13a |
-| [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d05-data-storage-strategy/01-data-storage-strategy-walkthrough#5.3. Tạo booking và gửi lại\|D05 §5.3]] | Ghi `booking_directory` trước, một giao dịch shard, reconciler, relay và applier | ✅ 3 PostgreSQL + Redis (PQ-44, PQ-119) · 📝 giao thức (PQ-48) |
-| [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d06-messaging-integration/01-messaging-integration-walkthrough#4. Request/response, thời gian và idempotency\|D06 §3, §4, §7]] | Topic, group, khóa nghiệp vụ, thời gian chờ, phản hồi muộn, ba cặp PMS | 📝 PQ-52 · 🤝 PQ-53 · PMS PQ-55 |
+| [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d05-data-storage-strategy/01-data-storage-strategy-walkthrough#5.3. Tạo booking và gửi lại\|D05 §5.3]] | Ghi `booking_directory` trước, một giao dịch shard, reconciler, relay và applier | ✅ 3 PostgreSQL + Redis (PQ-44, PQ-119) · ✅ giao thức (PQ-48) |
+| [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d06-messaging-integration/01-messaging-integration-walkthrough#4. Request/response, thời gian và idempotency\|D06 §3, §4, §7]] | Topic, group, khóa nghiệp vụ, thời gian chờ, phản hồi muộn, ba cặp PMS | ✅ PQ-52 · ✅ PQ-53 · ✅ PMS PQ-55 |
 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d07-edge-security-resilience/01-edge-security-resilience-walkthrough#8. Booking failover\|D07 §4.3, §7.2, §8]] | Kiểm lại JWE, secret Gateway, readiness không gồm DB, timeout SQL 1 s, lặp lại an toàn, `504 OUTCOME_UNKNOWN` | ✅ E1, E2 · ✅ E3 → E13 (PQ-61, quota K75) |
 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d12-fe-component-business/01-booking-components-walkthrough#5. API đề xuất cho frontend\|D12 §5]] | API REST cho frontend | ✅ PQ-60 (Tran Nhat Minh, 2026-11-26) |
 
@@ -59,15 +59,15 @@ Nhãn trong note: ✅ đã chốt · 📝 đề xuất kèm mã PQ · 🤝 cần
 |---|---|---|
 | 1 | Customer Portal gửi `rs.booking.create.request` lên Kafka; Booking Request Listener (group `pp-booking-requests`) nhận, kiểm topic phản hồi theo allowlist và quyền của caller | 📝 D06 §4.4 |
 | 2 | Reservation Service tính khóa `(partner, operation, businessKey)` với `businessKey = orderId` và fingerprint của payload đã chuẩn hóa | 📝 D06 §4.4 |
-| 3 | Booking Directory Repository ghi `booking_directory` **trước** (`INSERT ... ON CONFLICT DO NOTHING`) để cố định shard và fingerprint; lần gửi lại cùng payload dùng lại shard đó, khác payload thì trả xung đột | 📝 D05 §5.3, D06 §4.5 (PQ-48) |
+| 3 | Booking Directory Repository ghi `booking_directory` **trước** (`INSERT ... ON CONFLICT DO NOTHING`) để cố định shard và fingerprint; lần gửi lại cùng payload dùng lại shard đó, khác payload thì trả xung đột | ✅ D05 §5.3, D06 §4.5 (PQ-48) |
 | 4 | Shard Routing Cache Client đọc route `room:{id}:shard`; cache miss thì đọc `room_directory_replica` ở global | ✅ PQ-43 · 📝 D05 §4 |
-| 5 | Shard Booking Repository chạy **một giao dịch shard**: giữ đêm trong `room_night_inventory` (SM-07), tạo `reservation` `PENDING_APPROVAL` (SM-08 T1), tạo `escrow_transaction` `HELD` khi `payment_status = CAPTURED_HELD` (SM-09 T1, qua Escrow Service), ghi `request_response` và outbox | 📝 SM-07, SM-08, SM-09 (HO-M1-03), D06 §4.6 (PQ-52) |
+| 5 | Shard Booking Repository chạy **một giao dịch shard**: giữ đêm trong `room_night_inventory` (SM-07), tạo `reservation` `PENDING_APPROVAL` (SM-08 T1), tạo `escrow_transaction` `HELD` khi `payment_status = CAPTURED_HELD` (SM-09 T1, qua Escrow Service), ghi `request_response` và outbox | 📝 SM-07, SM-08, SM-09 (HO-M1-03) · ✅ D06 §4.6 (PQ-52) |
 | 6 | Sau commit, Booking Request Listener publish `rs.booking.create.response`, chờ Kafka ack rồi mới commit offset | 📝 D06 §4.6 |
 | 7 | Outbox Relay & Applier publish `pp.booking.inventory-changed` cho Search và Catalogue | 📝 D06 §3 |
 
 **Gửi lại và phản hồi muộn.** CP chờ 10 s mỗi lần và gửi lại sau 2, 4, 8 s, tối đa bốn lần, giữ cùng `orderId` (📝 D06 §4.1). Hai instance nhận cùng khóa thì một giao dịch thắng, bên kia đọc kết quả đã lưu trong `request_response` và bọc lại với `correlationId` hiện tại (📝 D06 §4.6). Kết quả giữ tối thiểu 24 h.
 
-**Kết quả chưa rõ.** Khi CP đã đóng lượt chờ mà booking có thể đã commit, Booking ghi bằng chứng đối soát trước khi commit offset; Booking Scheduler kích hoạt reconciler của Reservation Service để kiểm kết quả trên shard đã ghi trong directory trước khi xóa bản ghi mồ côi. Cách báo kết quả này cho CP 🤝 **chờ PQ-53**.
+**Kết quả chưa rõ.** Khi CP đã đóng lượt chờ mà booking có thể đã commit, Booking ghi bằng chứng đối soát trước khi commit offset; Booking Scheduler kích hoạt reconciler của Reservation Service để kiểm kết quả trên shard đã ghi trong directory trước khi xóa bản ghi mồ côi. Cách báo kết quả này cho CP ✅ **PQ-53** (CP đồng ý 2026-12-03).
 
 ## 2. Báo giá và kiểm điều kiện
 
@@ -126,7 +126,7 @@ Booking chờ tối đa 2 s mỗi lần cho chặng nội bộ, trong deadline m
 | Chuyển sang đâu | Instance Booking còn lại | Partition gán lại trong group `pp-booking-requests` |
 | Vì sao không xử lý trùng | Duyệt, hủy kiểm trạng thái và `version` (SM-08) | `request_response` theo khóa nghiệp vụ, một giao dịch shard |
 | Component tham gia | Security Filter, Booking REST Controller, Partner Booking Controller | Booking Request Listener, Reservation Service |
-| Nguồn | ✅ D07 §7, §8 (PQ-61) | 📝 D06 §3, §4.6 (PQ-52) |
+| Nguồn | ✅ D07 §7, §8 (PQ-61) | ✅ D06 §3, §4.6 (PQ-52) |
 
 Readiness của Booking chỉ trả lời process có nhận request được không, **không** gồm trạng thái từng shard, nên `booking_vn` hỏng không làm Gateway loại cả hai instance (✅ D07 §4.3). Timeout SQL 1 s ngắn hơn timeout route `/bookings/**` 5 s của Gateway. Đây là dự phòng cấp service, đúng chữ của PP-BOOK-U01; hai instance dùng chung kho ở Máy 6, không có standby (✅ PQ-44).
 
@@ -170,7 +170,7 @@ Readiness của Booking chỉ trả lời process có nhận request được kh
 | ARCH-D02 (backend 1/2) | Trỏ `technical-documents/c4/04-component-booking-service` |
 | PP-MONEY-M03 | Ghi giả định "giữ, không bị U01 thay" cho tới khi giảng viên trả lời |
 
-Câu hỏi còn mở: [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/00-index|sổ PQ]] (PQ-48, PQ-52, PQ-53, PQ-55).
+Câu hỏi còn mở: [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/00-index|sổ PQ]] (PQ-48, PQ-52, PQ-53, PQ-55 đều đã đóng).
 
 ## 🔗 Liên kết kiến thức
 

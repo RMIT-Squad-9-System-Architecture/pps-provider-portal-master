@@ -25,19 +25,6 @@ Bản đã đăng: PQ-01, PQ-03 ở [[assignment-requirements/forum-qna/discussi
 
 Phân tích từng điểm: [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d01-requirements-traceability/02-srs-anomalies-handling#2. Phân tích từng điểm|D01 Anomalies §2]]. Khi có trả lời: ghi nguyên văn vào `clarifications/` hoặc `forum-qna/` (AGENTS §3d.4, §3e.3) rồi mới cập nhật bảng này.
 
-### PQ-67 - Chia view cho Container diagram
-
-| Hạng mục | Nội dung |
-|---|---|
-| Câu hỏi | CL-03 cho phép chia một sơ đồ phức tạp thành view. Có áp dụng được cho backend Container diagram không, khi ARCH-D01 yêu cầu đúng một sơ đồ |
-| Giả định đang dùng | Chưa được áp dụng: sơ đồ nộp vẫn là bản đầy đủ của D08 |
-| Ảnh hưởng | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d08-backend-container/00-index\|D08]] (năm view đã duyệt 2026-11-30, ở `technical-documents/c4/`), report M1 |
-| Gửi thầy | ⚪ Chưa gửi |
-
-Bản nháp gửi thầy:
-
-> Dear Dr Dat Trinh, following your answer about splitting diagrams into views: may we apply the same approach to our backend Container diagram (one overview first, then a few views by functional area, with the same names and links)? Or must the container diagram stay as a single picture? Thank you.
-
 ### PQ-70 - Provider tìm phòng: rating theo branch hay provider, tìm phòng của ai (CL-04)
 
 | Hạng mục | Nội dung |

@@ -8,7 +8,7 @@ aliases: [C4 L2 D08 view 0]
 # ✏️ D08 — Backend Container view 0: tổng quan
 
 > [!abstract] Tóm tắt
-> View 0 (tổng quan) của container diagram D08, chia theo CL-03; người dùng duyệt ngày 2026-11-30. Tên container và nhãn quan hệ lấy từ spec của D08. Việc nộp các view thay sơ đồ đầy đủ chờ PQ-67.
+> View 0 (tổng quan) của container diagram D08, chia theo CL-03; người dùng duyệt ngày 2026-11-30. Tên container và nhãn quan hệ lấy từ spec của D08. Các view là bản tham chiếu; sơ đồ nộp vẫn là bản đầy đủ (bỏ PQ-67, 2026-12-02).
 
 **Điều hướng:** ⬆ [[technical-documents/c4/00-index|C4 Architecture]] · [[technical-documents/c4/02-container-provider-portal|Đặc tả D08]]
 
