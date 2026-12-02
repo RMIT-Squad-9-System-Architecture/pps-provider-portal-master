@@ -27,12 +27,13 @@ github-board-uploaded: true
 
 | Hạng mục | Nội dung |
 |---|---|
-| Ngày / giờ | 2026-11-24, [CẦN ĐIỀN: HH:mm-HH:mm] |
+| Ngày / giờ | 2026-11-24, 22:00-00:00 |
 | Loại họp | Stand-up (daily meeting, Sprint 1) |
 | Kênh | Microsoft Teams - PPS Channel |
-| Có mặt | [CẦN ĐIỀN: xác nhận] 1. Luong Chi Bach (s4029308)<br>2. Tran Nhat Minh (s3977767)<br>3. Tran Dinh Hai (s4041605) |
-| Vắng (lý do) | [CẦN ĐIỀN] |
-| Chủ trì / Thư ký | [CẦN ĐIỀN] / Luong Chi Bach (s4029308) |
+| Record | [Bản ghi buổi họp (SharePoint)](https://rmiteduau.sharepoint.com/:v:/s/8-Knights-Squad-SA-PPS-Product-Portal/IQBq7ZjJ8kKrQZdZEvs4oR81AfHc7L60QrbR1Zqe3EDQXR8?e=CkXn70) |
+| Có mặt | 1. Luong Chi Bach (s4029308)<br>2. Tran Nhat Minh (s3977767)<br>3. Tran Dinh Hai (s4041605) |
+| Vắng (lý do) | Không |
+| Chủ trì / Thư ký | Luong Chi Bach (s4029308) / Luong Chi Bach (s4029308) |
 
 ## 2. Agenda
 
@@ -48,9 +49,9 @@ Ghi theo nội dung ghi nhận trong buổi họp; ô chưa có nội dung báo 
 
 | Thành viên | Did (đã làm) | Do (sẽ làm) | Blocks (vướng mắc) | GitHub task |
 |---|---|---|---|---|
-| Luong Chi Bach | Design hết D04 | Đẩy meeting minutes + record cho anh Hải anh Minh; check prompt implement design task của Minh, Hải trước khi chạy | Không | [#13](https://github.com/8Knights-Squad-System-Architecture/pps-provider-portal-master/issues/13) (S1-09) |
-| Tran Nhat Minh | Sharing về deploy strategy (cho Milestone 2, cách đăng ký GCP) | Batch 1: D05, D06 · Batch 2: D08, D10, D11, D14 · Batch 3: D17 | Không | [#75](https://github.com/8Knights-Squad-System-Architecture/pps-provider-portal-master/issues/75), [#76](https://github.com/8Knights-Squad-System-Architecture/pps-provider-portal-master/issues/76), [#77](https://github.com/8Knights-Squad-System-Architecture/pps-provider-portal-master/issues/77) |
-| Tran Dinh Hai | [CẦN ĐIỀN] | Clear pending questions tồn đọng (01, 02, 03, 04) · Batch 1: D07, D09, D12, D13 · Batch 2: D15 · Batch 3: D18 | Không | [#78](https://github.com/8Knights-Squad-System-Architecture/pps-provider-portal-master/issues/78), [#79](https://github.com/8Knights-Squad-System-Architecture/pps-provider-portal-master/issues/79), [#80](https://github.com/8Knights-Squad-System-Architecture/pps-provider-portal-master/issues/80), [#81](https://github.com/8Knights-Squad-System-Architecture/pps-provider-portal-master/issues/81) |
+| Luong Chi Bach | Design hết D04 | Đẩy meeting minutes + record cho anh Hải anh Minh; check prompt implement design task của Minh, Hải trước khi chạy | Không | [#13](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/13) (S1-09) |
+| Tran Nhat Minh | Sharing về deploy strategy (cho Milestone 2, cách đăng ký GCP) | Batch 1: D05, D06 · Batch 2: D08, D10, D11, D14 · Batch 3: D17 | Không | [#75](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/75), [#76](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/76), [#77](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/77) |
+| Tran Dinh Hai | [CẦN ĐIỀN] | Clear pending questions tồn đọng (01, 02, 03, 04) · Batch 1: D07, D09, D12, D13 · Batch 2: D15 · Batch 3: D18 | Không | [#78](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/78), [#79](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/79), [#80](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/80), [#81](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/81) |
 
 ## 4. Nội dung thảo luận
 
@@ -102,14 +103,14 @@ NOTE: Trong quá trình làm việc mà log thêm 03-pending question thì tự 
 
 | #   | Việc cần làm                                                                                                               | Người phụ trách | Deadline                                | Effort     | GitHub task                                                                                               |
 | --- | -------------------------------------------------------------------------------------------------------------------------- | --------------- | --------------------------------------- | ---------- | --------------------------------------------------------------------------------------------------------- |
-| 1   | Design Batch 1: D05, D06                                                                                                   | Tran Nhat Minh  | 2026-11-25, 21:00                       | [CẦN ĐIỀN] | [#75](https://github.com/8Knights-Squad-System-Architecture/pps-provider-portal-master/issues/75) (S1-26) |
-| 2   | Design Batch 2: D08, D10, D11, D14                                                                                         | Tran Nhat Minh  | 2026-11-26, 22:00                       | [CẦN ĐIỀN] | [#76](https://github.com/8Knights-Squad-System-Architecture/pps-provider-portal-master/issues/76) (S1-27) |
-| 3   | Design Batch 3: D17                                                                                                        | Tran Nhat Minh  | 2026-11-27, 22:00                       | [CẦN ĐIỀN] | [#77](https://github.com/8Knights-Squad-System-Architecture/pps-provider-portal-master/issues/77) (S1-28) |
-| 4   | Design Batch 1: D07, D09, D12, D13                                                                                         | Tran Dinh Hai   | 2026-11-25, 21:00                       | [CẦN ĐIỀN] | [#78](https://github.com/8Knights-Squad-System-Architecture/pps-provider-portal-master/issues/78) (S1-29) |
-| 5   | Design Batch 2: D15                                                                                                        | Tran Dinh Hai   | 2026-11-26, 21:00                       | [CẦN ĐIỀN] | [#79](https://github.com/8Knights-Squad-System-Architecture/pps-provider-portal-master/issues/79) (S1-30) |
-| 6   | Design Batch 3: D18                                                                                                        | Tran Dinh Hai   | 2026-11-27, 21:00                       | [CẦN ĐIỀN] | [#80](https://github.com/8Knights-Squad-System-Architecture/pps-provider-portal-master/issues/80) (S1-31) |
-| 7   | Clear pending questions tồn đọng (01, 02, 03, 04), PP team tự quyết, push main; ping thầy qua Teams về discussion đang chờ | Tran Dinh Hai   | 2026-11-25, 09:00                       | [CẦN ĐIỀN] | [#81](https://github.com/8Knights-Squad-System-Architecture/pps-provider-portal-master/issues/81) (S1-32) |
-| 8   | Đẩy meeting minutes + record cho anh Hải, anh Minh                                                                         | Luong Chi Bach  | 2026-11-25, 01:00                       | 1 h        | [#13](https://github.com/8Knights-Squad-System-Architecture/pps-provider-portal-master/issues/13) (S1-09) |
+| 1   | Design Batch 1: D05, D06                                                                                                   | Tran Nhat Minh  | 2026-11-25, 21:00                       | [CẦN ĐIỀN] | [#75](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/75) (S1-26) |
+| 2   | Design Batch 2: D08, D10, D11, D14                                                                                         | Tran Nhat Minh  | 2026-11-26, 22:00                       | [CẦN ĐIỀN] | [#76](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/76) (S1-27) |
+| 3   | Design Batch 3: D17                                                                                                        | Tran Nhat Minh  | 2026-11-27, 22:00                       | [CẦN ĐIỀN] | [#77](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/77) (S1-28) |
+| 4   | Design Batch 1: D07, D09, D12, D13                                                                                         | Tran Dinh Hai   | 2026-11-25, 21:00                       | [CẦN ĐIỀN] | [#78](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/78) (S1-29) |
+| 5   | Design Batch 2: D15                                                                                                        | Tran Dinh Hai   | 2026-11-26, 21:00                       | [CẦN ĐIỀN] | [#79](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/79) (S1-30) |
+| 6   | Design Batch 3: D18                                                                                                        | Tran Dinh Hai   | 2026-11-27, 21:00                       | [CẦN ĐIỀN] | [#80](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/80) (S1-31) |
+| 7   | Clear pending questions tồn đọng (01, 02, 03, 04), PP team tự quyết, push main; ping thầy qua Teams về discussion đang chờ | Tran Dinh Hai   | 2026-11-25, 09:00                       | [CẦN ĐIỀN] | [#81](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/81) (S1-32) |
+| 8   | Đẩy meeting minutes + record cho anh Hải, anh Minh                                                                         | Luong Chi Bach  | 2026-11-25, 01:00                       | 1 h        | [#13](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/13) (S1-09) |
 | 9   | Check prompt implement design của từng design task trước khi chạy                                                          | Luong Chi Bach  | Trước khi Minh/Hải implement từng batch | [CẦN ĐIỀN] | Reviewer của S1-26 → S1-31                                                                                |
 
 Danh sách issue đầy đủ ghi tại [[sandbox/planning/plan-milestone-1/plan-m1-01-sprint-1-2-task-breakdown/02-sprint-1-backlog#6. Issue trên GitHub Project|Sprint 1 Backlog §6]].
@@ -120,11 +121,11 @@ Danh sách issue đầy đủ ghi tại [[sandbox/planning/plan-milestone-1/plan
 
 ## 8. Hậu kiểm
 
-- [x] Upload biên bản lên GitHub Project Board trong vòng 24 giờ (TW-S04), cột Documentation - [#82](https://github.com/8Knights-Squad-System-Architecture/pps-provider-portal-master/issues/82)
+- [x] Upload biên bản lên GitHub Project Board trong vòng 24 giờ (TW-S04), cột Documentation - [#82](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/82)
 - [x] Tạo/cập nhật GitHub task cho mọi action item (assignee, deadline, effort) - S1-26 → S1-32, cập nhật S1-09
 - [ ] Ghi rationale vào `design-rationales/` cho quyết định #1 (PP tự design PMS rồi handoff) - làm cùng D18
 - [x] Thêm biên bản vào [[pps-provider-portal-master/meeting-minutes/sprint-1-22-11-2026/00-index|Sprint 1 index]]
-- [ ] Đẩy record buổi họp cho anh Hải, anh Minh
+- [x] Đẩy record buổi họp cho anh Hải, anh Minh - link ở §1 và issue #82
 
 ## 9. Cập nhật sau họp (2026-11-24)
 
@@ -136,6 +137,8 @@ Phần này ghi bổ sung sau buổi họp, không sửa nội dung raw ở các
 | D16 | Squad system design + data model (CP + PP) chưa được giao trong buổi họp; giữ task S2-04 như plan | [[sandbox/planning/plan-milestone-1/plan-m1-01-sprint-1-2-task-breakdown/02-sprint-1-backlog\|Sprint 1 Backlog]] |
 | Issue sơ đồ cũ | Design task D-NN là issue mới (walkthrough trong PLAN-M1-02); issue vẽ sơ đồ chính thức (S1-20, S1-21, S2-05 → S2-08, S2-12, S2-13) giữ nguyên owner/hạn | Người dùng xác nhận 2026-11-24 |
 | Stand-up 1 | Stand-up 1 dự kiến 25/11 (S1-09) diễn ra sớm hơn vào 24/11; thư ký là Bách | Biên bản này |
+| Deadline batch | Batch 2, Batch 3 của Minh và Batch 2 của Hải lùi về 00:00 29/11 (cập nhật 2026-11-28) | [[pps-provider-portal-master/meeting-minutes/sprint-1-22-11-2026/04-2026-11-28-team-meeting\|Team Meeting 2026-11-28]] |
+| Sprint của design | Mọi design D01 → D18 của PLAN-M1-02 thuộc Sprint 1; các issue sơ đồ S2-04 → S2-13c chuyển sang Sprint 1 trên board (cập nhật 2026-11-30) | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/01-overview#3. Danh sách design\|PLAN-M1-02 §3]] |
 
 ## 🔗 Liên kết kiến thức
 - [[pps-provider-portal-master/meeting-minutes/sprint-1-22-11-2026/00-index|Sprint 1 - Meeting Minutes]]

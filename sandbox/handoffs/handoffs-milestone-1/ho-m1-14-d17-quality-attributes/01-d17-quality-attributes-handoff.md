@@ -111,8 +111,8 @@ Năm tên bảng trùng ở Maintainability S1 lấy bằng cách so tên bảng
 |---|---|
 | Bách review D17 (DoD D3) | ⏳ Đã yêu cầu review ở [PR #101](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/pull/101) ngày 2026-11-29 |
 | DoD #77 "kiểm prompt với Bách trước khi làm" | ⚪ **Chưa thực hiện**; làm theo quyết định của Tran Nhat Minh ngày 2026-11-29 |
-| Commit, PR, link vào issue #77 | ✅ [PR #101](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/pull/101) (base `feature/minh/d11-d14`, nhắc #77); đổi base sang `main` sau khi PR #92 merge |
-| Bổ sung ví dụ D16 | 🟡 2026-11-29 thêm ví dụ ở Maintainability S1, Extensibility S2, Scalability S1 từ bản đang gộp; rà lại khi [CP PR #126](https://github.com/RMIT-Squad-9-System-Architecture/cps-customer-portal-master/pull/126) merge |
+| Commit, PR, link vào issue #77 | ✅ [PR #101](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/pull/101) (base `main` từ khi PR #92 merge, nhắc #77); 2026-12-02 merge `main` vào nhánh, gỡ 5 conflict |
+| Bổ sung ví dụ D16 | 🟡 2026-11-29 thêm ví dụ ở Maintainability S1, Extensibility S2, Scalability S1 từ bản đang gộp; ✅ [CP PR #126](https://github.com/RMIT-Squad-9-System-Architecture/cps-customer-portal-master/pull/126) merge 2026-12-01; 2026-12-02 đã đối chiếu ba đoạn với bản gộp đã merge |
 | Câu hỏi mở mới | Không phát sinh câu mới; các phụ thuộc đã có mã trong sổ PQ |
 
 ## 🔗 Liên kết kiến thức

@@ -1,0 +1,59 @@
+% =============================================================================
+%  preamble.tex -- packages, page style and project macros
+%  Migrated 1:1 from templates/05-milestone-1-report-template/m1-report-skeleton.tex
+%  (format reference: report.tex, 3Knights-Branch-1). Do not change page
+%  geometry, fonts, caption style or header/footer: the format is mandatory
+%  (AGENTS.md §3, templates/05-milestone-1-report-template/00-index.md).
+% =============================================================================
+\usepackage{amsmath,amssymb}
+\usepackage{newtxtext,newtxmath}
+\usepackage[top=22mm,bottom=22mm,left=20mm,right=20mm]{geometry}
+\usepackage{graphicx}
+\usepackage{tabularx}
+\usepackage{booktabs}
+\usepackage{caption}
+\usepackage{fancyhdr}
+\usepackage{enumitem}
+\usepackage{listings}
+\usepackage[hidelinks]{hyperref}
+\usepackage[table]{xcolor}
+\usepackage{setspace}
+\usepackage{float}
+\raggedbottom
+\graphicspath{{./media/}{./figures/}}
+\captionsetup{font=small,labelfont={bf,it},textfont=it}
+\setlist{nosep}
+\setlength{\parindent}{0pt}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\lstset{basicstyle=\ttfamily\small,breaklines=true,columns=fullflexible,keepspaces=true,frame=single,xleftmargin=4pt,xrightmargin=4pt}
+
+% ---------------- Placeholder markers ----------------------------------------
+% \tofill{...}   content not written yet (source exists, writer has not synced)
+% \blocked{...}  source in PLAN-M1-02 is not ready (missing / open PQ); do NOT
+%                write content until the walkthrough is updated (PLAN-M1-04 §02)
+% Both must be zero before export (PLAN-M1-04 §04 release check).
+\newcommand{\tofill}[1]{\textbf{[TO FILL: #1]}}
+\newcommand{\blocked}[1]{\textbf{\textcolor{red}{[BLOCKED: #1]}}}
+
+% ---------------- Figure macro -----------------------------------------------
+% \reportfigure{<file in figures/ with extension>}{<width>}{<caption>}{<label>}
+% Missing file -> framed "FIGURE PENDING" box, so the report always compiles.
+% Every call must be followed by a "\noindent\textbf{Explanatory note.}" paragraph.
+\newcommand{\reportfigure}[4]{%
+\begin{figure}[H]
+\centering
+\IfFileExists{figures/#1}%
+  {\includegraphics[width=#2,keepaspectratio]{figures/#1}}%
+  {\fbox{\parbox[c][4cm][c]{0.9\textwidth}{\centering\small
+    \textbf{[FIGURE PENDING]}\\[1mm]\texttt{figures/\detokenize{#1}}}}}%
+\caption{#3}
+\label{#4}
+\end{figure}}
+
+% ---------------- Page style ---------------------------------------------------
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape \coursecode\ \coursename}
+\fancyhead[R]{\small\itshape \reporttitle}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}

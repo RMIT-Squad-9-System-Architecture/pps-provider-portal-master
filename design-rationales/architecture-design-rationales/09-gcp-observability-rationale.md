@@ -23,7 +23,7 @@ Các yêu cầu BE-U01 → BE-U09 và DEP-U01 → DEP-U06 quy định kiến tr�
 | Thành phần | Cách dùng cho PPS |
 |---|---|
 | Cloud Monitoring | Dùng số đo CPU và lưu lượng mạng có sẵn từ Compute Engine. Tạo dashboard và cảnh báo từ số đo VM và số đo ứng dụng đã xuất. |
-| Cloud Logging | Tra log Docker có cấu trúc bằng `X-Request-Id` cho HTTP và `correlationId` cho Kafka. Dùng sự kiện log của DLT Booking/PMS để phát cảnh báo. |
+| Cloud Logging | Tra log Docker có cấu trúc bằng `X-Request-Id` cho HTTP và `correlationId` cho Kafka. Dùng sự kiện log của DLT Booking/PMS để phát cảnh báo. Thêm nguồn cảnh báo từ log thứ ba (D18-6): dòng log hỏi lại của Booking Relay trên Máy 5 có thời gian chờ quá 30 phút; alert policy ở project C do chủ tài khoản C thêm (bổ sung 2026-11-30, Tran Dinh Hai, chờ Tran Nhat Minh review). |
 | Ops Agent | Chạy trong hệ điều hành của Máy 1, 2 và 6 của PP. Máy 3 dùng số đo có sẵn, bổ sung agent khi cần log frontend. Chủ Máy 4 và 5 phối hợp cấu hình máy dùng chung. |
 | OpenTelemetry | Service hoặc bộ thu phát các số đo cần thiết qua OTLP. Ops Agent được cấu hình `metrics_mode: googlecloudmonitoring` để gửi số đo qua Cloud Monitoring API. |
 

@@ -7,7 +7,7 @@ aliases: [Discussion 03 Questions]
 > [!abstract] Tóm tắt
 > Câu hỏi nguyên văn của team Provider Portal: (1) PP-PMS-S02 - gói nào điều khiển quyền truy cập liên nền tảng; (2) PP-MONEY-U01 - escrow có thay hẳn thanh toán trực tiếp Medium không.
 
-**Điều hướng:** [[assignment-requirements/forum-qna/discussion-03/00-index|🏠 Discussion 03]] · Next → [[assignment-requirements/forum-qna/discussion-03/03-interpretation|Interpretation]]
+**Điều hướng:** [[assignment-requirements/forum-qna/discussion-03/00-index|🏠 Discussion 03]] · Next → [[assignment-requirements/forum-qna/discussion-03/02-answer|Answer]]
 
 ## Nội dung nguyên văn
 

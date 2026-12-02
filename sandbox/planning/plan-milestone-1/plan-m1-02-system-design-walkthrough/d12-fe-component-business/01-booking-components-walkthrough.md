@@ -70,6 +70,8 @@ Cũng khớp tên task S2-07. A11 đặt màn hình PP-ROOM-M02 cạnh chỗ duy
 
 **B1, B2:** UI chỉ gọi hook; hook gọi service; service là nơi **duy nhất** biết URL (FE-L02 → L04). Gói không có store riêng: dữ liệu danh sách nằm trong hook, chỉ phiên, city và thông báo lấy từ State Management (FE-L05).
 
+**Ảnh và icon:** như mọi gói tính năng (D09), tầng UI của Booking Components tải icon và ảnh từ container `Assets` (C4 06 v2).
+
 ## 4. Bốn danh sách quy trình
 
 PP-ROOM-M02 đòi danh sách quy trình đã định nghĩa, pending mới nhận lên đầu, và archive khỏi quy trình.
@@ -195,6 +197,8 @@ sequenceDiagram
 | Booking đã hủy, tiền đang hoàn | Tách hai dòng: "Đã hủy" và "Đang hoàn tiền" |
 | `PARTNER_COLLECTED` | "Nền tảng đối tác thu tiền"; không có nút tiền |
 | `SIMULATED` | Không hiện escrow |
+
+**Ngôn ngữ (F11):** mọi chữ trên các màn hình này lấy qua `useT` ở tầng UI; mã lỗi của API dịch bằng khóa `errors.<code>`; tiền và ngày định dạng theo ngôn ngữ nhưng ngày ở vẫn theo múi giờ của branch. Không đổi component, API hay luồng duyệt. Chi tiết: [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d09-frontend-container/02-i18n-design|D09 i18n]].
 
 ## 8. Độ phủ requirement và thay đổi truy vết
 

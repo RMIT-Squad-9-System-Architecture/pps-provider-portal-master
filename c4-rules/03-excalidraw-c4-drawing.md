@@ -95,6 +95,18 @@ Minh họa bố cục (box trên cùng ở trước, các box sau lộ viền �
 | Export | Export SVG/PNG nền sáng; kiểm tra chữ đọc được ở 100% khi chèn vào report. |
 | Nhất quán | Cùng một thứ dùng cùng tên và cùng id ở mọi level (U1); vị trí tương đối giữa các container nên giữ giống nhau giữa các sơ đồ. |
 
+## 5b. Chia sơ đồ phức tạp thành nhiều view (CL-03)
+
+Giảng viên cho phép chia một sơ đồ phức tạp thành nhiều view nhỏ để nộp ([[assignment-requirements/clarifications/03-2026-11-30-c4-diagram-views|CL-03]]). Chia là tùy chọn. Đã chia thì theo đủ các quy tắc sau.
+
+| Quy định | Chi tiết |
+|---|---|
+| Cùng level | Mọi view ở cùng level với sơ đồ gốc (ví dụ đều là Component), không xuống mức code. |
+| Tổng quan trước | Có sơ đồ tổng quan đặt trước, cho thấy các phần lớn ghép với nhau thế nào. |
+| Cách chia | Theo module logic, trách nhiệm hoặc workflow chính; không chia vụn. |
+| Nhất quán | Tên component, ranh giới và nhãn quan hệ giống hệt giữa tổng quan và mọi view. |
+| Giới hạn | Không dùng để tách Container diagram thành bản frontend và backend ([[c4-rules/01-c4-modeling-rules\|C4 Modeling Rules]]; giả định của nhóm ở CL-03 §5). |
+
 ## 6. Checklist trước khi lưu sơ đồ
 
 - [ ] Đã vẽ bằng Excalidraw, file nằm trong `technical-documents/c4/` và đã cập nhật index

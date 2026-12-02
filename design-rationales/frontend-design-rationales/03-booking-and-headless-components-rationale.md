@@ -21,6 +21,7 @@ created: 2026-11-25
 | 4 | [[#4. Trade-off và rủi ro]] |
 | 5 | [[#5. Tác động tới quality attributes]] |
 | 6 | [[#6. Trạng thái phê duyệt]] |
+| 7 | [[#7. Sửa sơ đồ 2026-11-30]] |
 
 ## 1. Bối cảnh
 
@@ -63,7 +64,7 @@ created: 2026-11-25
 | B7 | Chờ D10 rồi mới làm | Trễ hạn 25/11 |
 | H2 | Headless gọi API qua cấu hình URL | Headless biết backend, khó test |
 | H3 | Headless nhận nguyên service (slide W3) | Biết nhiều hơn mức cần |
-| H | Thư viện bảng có sẵn | Không chứng minh team tự tách hành vi (D09 F3) |
+| H | Thư viện bảng có sẵn | Không chứng minh team tự tách hành vi (D09 F3). [[assignment-requirements/forum-qna/discussion-08/03-interpretation\|Forum D08]]: dùng thư viện được, miễn trang tự tùy biến |
 | H | Component cấu hình bằng nhiều cờ | Mỗi màn hình mới thêm cờ |
 
 ## 4. Trade-off và rủi ro
@@ -94,8 +95,22 @@ created: 2026-11-25
 |---|---|
 | B1 → B7, H1 → H7 | ✅ Team PP 2026-11-28 (PQ-59): theo đề xuất; chi tiết API của B7 đã chốt ở PQ-60 |
 | B7 API frontend | ✅ Tran Nhat Minh xác nhận ở D10, 2026-11-26 (PQ-60), xem [[technical-documents/c4/04-component-booking-service#4. API REST cho frontend (PQ-60)\|C4 L3 Booking Service §4]] |
-| Sơ đồ D12 v1 | 📝 Chờ review (S2-07) |
-| Sơ đồ D13 chính thức | ⚪ S2-08, Tran Nhat Minh |
+| Sơ đồ D12 | 📝 v2 (2026-11-30), chờ review |
+| Sơ đồ D13 chính thức | 🟡 [[technical-documents/c4/07-component-headless\|C4 07]] v1, Tran Dinh Hai vẽ 2026-11-30, chờ review (S2-08) |
+
+## 7. Sửa sơ đồ 2026-11-30
+
+Tran Dinh Hai chốt, chờ team review. Không đổi các quyết định đã duyệt ở mục 2.
+
+| Thay đổi | Vì sao |
+|---|---|
+| D12 và C4 07 mỗi hình một trang dọc, không chia view | Chữ đọc được trong report; D12 đã thử chia, chữ chỉ lên 7,5 đến 7,9 pt |
+| Box component nền `#1F618D`, chữ trắng | Cùng màu component của D10; lệch C4 Rules §2, chờ review |
+| D12 thêm `Assets` | D09 ghi mọi gói tính năng tải `Assets` (ARCH-D06) |
+| D12 ghi `Validates and formats [import]` | Cùng chữ D09; không còn ám chỉ hook nào cũng kiểm lý do hủy |
+| D12 ghi Gateway → Booking `[REST/HTTPS]` | Khớp D08 |
+| D12 vẽ mũi tên tới Headless Components từ Booking Workflow | Chỉ Booking Workflow truyền loader và template; mũi tên trên khung UI có nghĩa là mọi component |
+| C4 07 thêm Booking, Property → Reusable | Sơ đồ phải là một khối liền (C4 Rules §5); quan hệ đã có ở D09 |
 
 ## 🔗 Liên kết kiến thức
 - [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d12-fe-component-business/01-booking-components-walkthrough|D12 Walkthrough]]

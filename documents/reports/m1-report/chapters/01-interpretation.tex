@@ -1,0 +1,50 @@
+% =============================================================================
+% Chapter 1 -- Interpretation of the Problem
+% SOURCES (PLAN-M1-04 §03 row 01):
+%   D01 01-requirement-baseline, 02-srs-anomalies-handling
+%   D02 01-system-context-walkthrough (scope, actors)
+%   AGENTS §3b (Ultimo for every area), clarifications/ CL-NN, forum-qna/ Forum DNN
+% =============================================================================
+\section{Interpretation of the Problem}
+\label{sec:interp}
+% SRC: D01 01-requirement-baseline; D02 01-system-context-walkthrough
+\tofill{Restate the Provider Portal problem in the team's words, citing the official brief \cite{common,ppsrs} and lecturer clarifications \cite{forum}.}
+
+\subsection{Grade Target and Scope}
+% SRC: AGENTS §3b table; D01 01-requirement-baseline (ID lists per tier)
+We target the Ultimo tier in every area.
+\begin{table}[H]
+\centering
+\caption{Target tier per area.}
+\label{tab:scope}
+\small
+\begin{tabularx}{\textwidth}{@{}L{3.2cm}X L{3.0cm}@{}}
+\toprule
+\textbf{Area} & \textbf{Ultimo target} & \textbf{Requirement IDs} \\
+\midrule
+Backend & \tofill{microservices + Kafka, DB per service, gateway, discovery, rate limit, circuit breaker, PMS via Kafka} & BE-U01--BE-U09 \\
+Frontend & \tofill{headless components; UI / hook / service / state layers} & FE-U01, FE-U02 \\
+Integration & \tofill{Kafka request/response with partner, correlation, resend} & INT-U01--INT-U03 \\
+Teamwork & \tofill{checkbox DoD, board discipline, JSON contract examples} & TW-U01--TW-U06 \\
+Deployment (M2 plan) & \tofill{5-machine allocation, Docker} & DEP-U01--DEP-U06 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Deviations from the Brief, and Rationale}
+% SRC: D01 02-srs-anomalies-handling (A-NN rows marked closed only);
+%      03-pending-questions/04-closed-history (PQ source of each decision);
+%      forum-qna Forum D01..D06 03-interpretation; clarifications CL-01, CL-02
+\begin{table}[H]
+\centering
+\caption{Deviations and agreed interpretations with rationale.}
+\label{tab:deviation}
+\small
+\begin{tabularx}{\textwidth}{@{}L{3.2cm}L{3.4cm}X@{}}
+\toprule
+\textbf{Decision} & \textbf{Deviation / interpretation} & \textbf{Rationale / source} \\
+\midrule
+\tofill{decision} & \tofill{what differs} & \tofill{lecturer reply / CL-NN / forum discussion} \\
+\bottomrule
+\end{tabularx}
+\end{table}

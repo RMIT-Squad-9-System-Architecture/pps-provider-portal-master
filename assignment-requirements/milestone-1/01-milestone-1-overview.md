@@ -2,7 +2,7 @@
 tags: [assignment-requirements, milestone-1, rubric, pps]
 aliases: [Milestone 1 Overview, Milestone 1 Rubric]
 ---
-# Milestone 1 — Assignment Overview and Rubric
+# Milestone 1 - Assignment Overview and Rubric
 
 > [!abstract] Tóm tắt
 > Nguồn mô tả assessment và rubric Milestone 1. Deliverables yêu cầu thiết kế data model và kiến trúc, trình bày bằng C4, giải thích trade-offs và chứng minh teamwork/presentation; giữ nội dung gốc làm chuẩn đối chiếu.

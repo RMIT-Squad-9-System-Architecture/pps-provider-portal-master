@@ -81,6 +81,7 @@ Mọi tham chiếu sang service khác là cột `RF` + nét đứt tới **stub*
 | Catalogue `branch.provider_id`, `discount_package.provider_id` | Account `provider_account` | - (chỉ ID) |
 | Search `*_search_doc` | Account, Catalogue | `pp.account.provider-changed`, `pp.catalogue.*` |
 | Booking `room_replica`, `provider_replica` | Catalogue, Account | `pp.catalogue.listing-changed`, `pp.account.provider-changed` |
+| PMS Integration `listing_replica`, `provider_replica`, `branch_replica` (D18-7) | Catalogue, Account | `pp.catalogue.listing-changed`, `pp.account.provider-changed`, `pp.catalogue.branch-changed` |
 | Booking `reservation.order_id`, `reservation_guest.customer_id` | Customer Portal | `rs.booking.create.request` |
 | Booking `reservation.pms_booking_id` ↔ PMS `pms_forwarded_booking.booking_id` | Hai chiều | `pp.pms.booking-forwarded`, `pp.booking.status-changed` |
 | Rating `rating_request.provider_id`, `review_snapshot.review_id` | Account, CP | `rs.rating.*` |

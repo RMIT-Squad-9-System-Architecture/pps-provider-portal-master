@@ -1,0 +1,50 @@
+% =============================================================================
+%  EEET2582/ISYS3461 -- Milestone 1 Team Report (Provider Portal)
+%  Plan: sandbox/planning/plan-milestone-1/plan-m1-04-m1-report (PLAN-M1-04)
+%
+%  STRICT SYNC RULE (PLAN-M1-04 §02): every technical statement, table row and
+%  figure in this report comes from PLAN-M1-02 System Design Walkthrough
+%  (D01..D18) and its pending-questions log. Each block carries a
+%  "% SRC:" comment naming the walkthrough note. No source -> no content.
+%
+%  STYLE RULE (R13): write for a reader seeing the system for the first time:
+%  what it does, why, what it costs. Go low level (fields, topics, config,
+%  step-by-step) ONLY when it is the reason for a decision, when the rubric
+%  requires it, or to explain an edge case. Otherwise move it to the Appendix.
+%
+%  Build:  latexmk            (uses .latexmkrc: XeLaTeX, output in build/)
+%  Manual: xelatex main.tex   (run twice for TOC/LOF/LOT)
+% =============================================================================
+\documentclass[11pt,a4paper]{article}
+\input{metadata}
+\input{preamble}
+
+\begin{document}
+
+% ---------------- Front matter (fixed order) ----------------------------------
+\input{frontmatter/titlepage}
+\input{frontmatter/declaration}
+\input{frontmatter/abstract}
+\tableofcontents
+\listoffigures
+\listoftables
+\newpage
+
+% ---------------- Body (order follows the skeleton) ---------------------------
+\input{chapters/01-interpretation}
+\input{chapters/02-assumptions}
+\input{chapters/03-system-overview}
+\input{chapters/04-data-model}
+\input{chapters/05-backend-architecture}
+\input{chapters/06-frontend-architecture}
+\input{chapters/07-integration-pms}
+\input{chapters/08-deployment}
+\input{chapters/09-quality-attributes}
+\input{chapters/10-teamwork}
+
+% ---------------- Back matter (fixed order) -----------------------------------
+\input{backmatter/rubric-checklist}
+\input{backmatter/appendix}
+\input{backmatter/references}
+
+\end{document}

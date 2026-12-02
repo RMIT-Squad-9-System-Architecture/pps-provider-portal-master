@@ -21,6 +21,8 @@ created: 2026-11-25
 | 4 | [[#4. Trade-off và rủi ro]] |
 | 5 | [[#5. Tác động tới quality attributes]] |
 | 6 | [[#6. Trạng thái phê duyệt]] |
+| 7 | [[#7. Sửa sơ đồ 2026-11-30]] |
+| 8 | [[#8. Route cho Search 2026-12-01]] |
 
 ## 1. Bối cảnh
 
@@ -77,6 +79,8 @@ Giải thích và sơ đồ: [[sandbox/planning/plan-milestone-1/plan-m1-02-syst
 | E10 | Readiness kiểm mọi DB | `booking_vn` chết làm cả hai instance bị loại |
 | E11 | Mỗi principal 5 MiB/s | Tổng 35 MiB/s, vượt ý định của contract |
 | E11 | Một principal PP chung | Giữ làm đường lùi nếu CP yêu cầu; một credential lộ là mất quyền của cả PP |
+| E4, Forum D04 | Chép `jti`, `sid` ra protected header của JWE để tra thu hồi trước khi giải mã | Đúng nghĩa đen câu "You shall not decrypt a token if you know it is already logged out", nhưng phải sửa E3 đã duyệt, lộ hai UUID và token rác cũng gây một lần tra Redis. Tran Dinh Hai chọn giữ thiết kế ngày 2026-11-29 |
+| E4, Forum D04 | Tra thu hồi theo SHA-256 của chuỗi token | Thu hồi cả phiên không có chuỗi token trong tay, phải lưu hash của mọi token đã cấp |
 
 **Redis mất dữ liệu (E4).** Key `revoked:{jti}` mất và không dựng lại được vì DB không lưu `jti`. Không có khe hở: không có thao tác nào chỉ thu hồi một `jti`, mọi lần thu hồi đều ghi `refresh_token.revoked_at` cho cả family trong DB, nên `revoked:sid:{familyId}` dựng lại được và token mang `sid` đó vẫn bị từ chối. Trong lúc chưa dựng xong, thiếu `revoked:ready` nên Gateway trả `503`.
 
@@ -114,7 +118,31 @@ Giải thích và sơ đồ: [[sandbox/planning/plan-milestone-1/plan-m1-02-syst
 | E3 → E10, E12, E13 | ✅ Team PP 2026-11-28 (PQ-61): theo đề xuất; E4 giữ nguyên (PP-LOGIN-M03, M04). Con số là mặc định, đo ở GĐ2 |
 | E11 và quota chiều CP → PP | ✅ CP đồng ý 2026-11-28 (K75): 5 MiB/s là trần tổng mọi topic của PP; các principal của CP tổng 1 MiB/s, tính cả `cp.*`, `pms.*` |
 | Mã `503` cho PP-API-01 | ✅ CP đồng ý 2026-11-28 (K74): `LOCATIONS_UNAVAILABLE` ở cả PP-API-01 và EXP-PP-01; contract PR #3 commit `bdbe8b7`, chờ merge |
+| Forum D04: thu hồi JWE sau SSO (PP-LOGIN-M04) | ✅ Giảng viên xác nhận đúng giả định (ghi nhận 2026-11-29). Câu về giải mã token đã logout: nhóm giữ E3, E4; cách hiểu ở [[assignment-requirements/forum-qna/discussion-04/03-interpretation\|Forum D04]] §2 (Tran Dinh Hai 2026-11-29) |
 | Prompt được Bách xem trước (DoD #78) | [CẦN ĐIỀN] |
+
+## 7. Sửa sơ đồ 2026-11-30
+
+Tran Dinh Hai sửa [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d07-edge-security-resilience/02-edge-security-view.excalidraw\|Edge Security View]] thành v2, chờ team review. Không đổi quyết định E1 → E13.
+
+| Thay đổi | Vì sao |
+|---|---|
+| Một trang dọc, chữ 16 px; bỏ khung luật E1 → E13 khỏi hình | Hình vào Phụ lục C của report: chữ còn khoảng 6,4 pt thay vì 1,8 pt. Luật đã có ở §2 |
+| Loại, công nghệ và kênh ghi như D08 | Một thứ một tên ở mọi sơ đồ (ARCH-D06). TLS mọi chặng (D15 V5) nên không còn `[HTTP]` |
+| Quota Kafka bỏ chữ "proposed" | E11 đã được CP đồng ý ngày 2026-11-28 (K75); report ghi "agreed with the CP" |
+| Nhãn quan hệ dưới 6 từ; mũi tên vào giữa cạnh hộp | C4 Level Rules §1; cùng chuẩn với D09 v2 |
+
+## 8. Route cho Search 2026-12-01
+
+Tran Dinh Hai thêm theo [[assignment-requirements/clarifications/04-2026-11-30-room-search-requirement|CL-04]] (thầy sửa PP-SEARCH-S02: provider cũng tìm phòng, kèm rating và comment), chờ team review. Không đổi E1 → E13.
+
+| Thay đổi | Vì sao |
+|---|---|
+| Gateway có route `/search/**` → Search, kiểm JWE, 5 s, chỉ đọc | Provider tìm phòng qua frontend; mọi lời gọi REST của frontend đi qua Gateway (BE-U05) |
+| Search được cấp khóa giải mã JWE và kiểm chữ ký như 5 service có REST khác | Ba lớp phân quyền của §2 áp cho mọi service có route |
+| Rate limit theo provider, breaker theo instance (D15 V6) dùng như các route khác | Search có 2 instance; một instance treo không chặn instance còn lại |
+| Comment không đi qua Search mà qua `/ratings/**` có sẵn | Comment là dữ liệu của CP; Rating đã hỏi CP qua `rs.rating.reviews.*` |
+| Lựa chọn đã loại: cho Search trả cả comment | Search phải gọi CP mỗi lần tìm, chậm và tăng tải Kafka; comment chỉ cần khi mở một provider |
 
 ## 🔗 Liên kết kiến thức
 - [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d07-edge-security-resilience/01-edge-security-resilience-walkthrough|D07 Walkthrough]]

@@ -24,7 +24,7 @@ created: 2026-11-24
 
 | Sản phẩm | File | Ghi chú |
 |---|---|---|
-| ERD PP theo service | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d04-service-data-model/01-provider-portal-erd-all-services-v02.excalidraw\|01-provider-portal-erd-all-services]] + [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d04-service-data-model/erd-per-service/00-index\|ERD per service]] | Mỗi service một file (draft v0.2.1, Tran Dinh Hai vẽ 2026-11-29, nhánh `feature/hai/d04-erd-fixes-S1-19`, chờ Bách review); stub nằm ngoài boundary, mỗi service được tham chiếu có đúng một khung đại diện chứa mọi stub của nó. Bản tổng chỉ đặt 7 service cạnh nhau. Kiểm tra: 0 đường cắt bảng, id text 8 ký tự, không emoji |
+| ERD PP theo service | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d04-service-data-model/01-provider-portal-erd-all-services-v02.excalidraw\|01-provider-portal-erd-all-services]] + [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d04-service-data-model/erd-per-service/00-index\|ERD per service]] | Mỗi service một file (draft v0.2.1, Tran Dinh Hai vẽ 2026-11-29, Bách approve, merge ở PR #102 ngày 2026-11-29); stub nằm ngoài boundary, mỗi service được tham chiếu có đúng một khung đại diện chứa mọi stub của nó. Bản tổng chỉ đặt 7 service cạnh nhau. Kiểm tra: 0 đường cắt bảng, id text 8 ký tự, không emoji |
 | Walkthrough D04 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d04-service-data-model/02-data-model-walkthrough\|02-data-model-walkthrough]] | Danh mục bảng, trace tới ID `PP-*`, pattern đã dùng, câu hỏi mở |
 | Quy ước ERD | [[sandbox/handoffs/handoffs-milestone-1/ho-m1-03-d04-data-model-erd-conventions/02-erd-design-conventions\|02-erd-design-conventions]] + [[sandbox/handoffs/handoffs-milestone-1/ho-m1-03-d04-data-model-erd-conventions/03-erd-conventions-sample.excalidraw\|sơ đồ mẫu]] | Để gửi CP |
 | State machines | [[sandbox/handoffs/handoffs-milestone-1/ho-m1-03-d04-data-model-erd-conventions/04-state-machines\|04-state-machines]] | SM-01 → SM-18, liên kết chéo theo mã bước |
@@ -56,6 +56,7 @@ created: 2026-11-24
 | 6 | Sau khi duyệt: chuyển ERD sang `technical-documents/sdd/`, xuất ảnh cho report (S2-17) và gộp với CP (D16, S2-04) | Team PP |
 
 ## 🔗 Liên kết kiến thức
+- [[design-rationales/integration-design-rationales/05-event-favorite-withdrawal-reschedule-rationale|Rationale tích hợp 05]] - favorite bị rút hoặc đổi ngày, SM-13 T8 → T10 (2026-11-30, PQ-66 chốt: xóa dòng)
 - [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d04-service-data-model/00-index|D04 Index]]
 - [[assignment-requirements/forum-qna/discussion-01/03-interpretation|Forum D01 Interpretation]]
 - [[sandbox/handoffs/handoffs-milestone-1/ho-m1-01-api-contract-pp-side/00-index|HO-M1-01 API Contract]]

@@ -9,13 +9,13 @@ updated: 2026-11-29
 # D17 - Giải trình sáu thuộc tính chất lượng
 
 > [!abstract] Phạm vi
-> Hai ưu điểm và hai hạn chế cho mỗi thuộc tính maintainability, extensibility, resilience, scalability, security, performance, từ kiến trúc và data model của Provider Portal (M1-P03). Đây là v1 **chờ review**, làm đầu vào cho phần report S2-13a/b/c. Chưa có code và chưa có số đo: mọi hành vi là thiết kế, mọi số hiệu năng là ước tính hoặc cấu hình. Ví dụ từ data model gộp CP + PP sẽ bổ sung sau D16.
+> Hai ưu điểm và hai hạn chế cho mỗi thuộc tính maintainability, extensibility, resilience, scalability, security, performance, từ kiến trúc và data model của Provider Portal (M1-P03). Đây là v1 **chờ review**, làm đầu vào cho phần report S2-13a/b/c. Chưa có code và chưa có số đo: mọi hành vi là thiết kế, mọi số hiệu năng là ước tính hoặc cấu hình. Ví dụ từ data model gộp CP + PP đã đối chiếu với bản gộp đã merge (CP PR #126, 2026-12-01).
 
 **Điều hướng:** ⬆ [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d17-quality-attribute-justification/00-index|D17]] · [[sandbox/handoffs/handoffs-milestone-1/ho-m1-14-d17-quality-attributes/01-d17-quality-attributes-handoff|HO-M1-14]] · [[design-rationales/architecture-design-rationales/13-quality-attribute-justification-rationale|Rationale 13]]
 
 ## 1. Cách đọc
 
-Định nghĩa thuộc tính lấy theo `03-quality-attributes.md` của repo API contract squad (nhánh `feature/contract-1.0.0`, PR #3, chưa merge). Tài liệu đó nói về ranh giới CP - PP; note này nói về bên trong PP.
+Định nghĩa thuộc tính lấy theo `03-quality-attributes.md` của repo API contract squad (Contract 1.0.0, PR #3 đã merge ngày 2026-12-01). Tài liệu đó nói về ranh giới CP - PP; note này nói về bên trong PP.
 
 | Thuộc tính | Định nghĩa dùng |
 |---|---|
@@ -34,7 +34,7 @@ updated: 2026-11-29
 | `[FE]` `[BE]` `[INF]` | Lớp của ví dụ: frontend, backend, hạ tầng |
 | `[C]` | Trùng chủ đề với tài liệu quality của contract; mỗi thuộc tính tối đa một điểm |
 
-Đoạn **Squad data model (D16)** ở ba điểm (Maintainability S1, Extensibility S2, Scalability S1) lấy từ data model gộp **đang làm**: ERD PP đã ở `main`, phần CP nằm ở [CP PR #126](https://github.com/RMIT-Squad-9-System-Architecture/cps-customer-portal-master/pull/126) còn draft, phần PP chưa dán vào file gộp (2026-11-29).
+Đoạn **Squad data model (D16)** ở ba điểm (Maintainability S1, Extensibility S2, Scalability S1) lấy từ data model gộp đã merge: [`17-squad-data-model.md`](https://github.com/RMIT-Squad-9-System-Architecture/cps-customer-portal-master/blob/main/technical-documents/sdd/17-squad-data-model.md) ở repo CP ([CP PR #126](https://github.com/RMIT-Squad-9-System-Architecture/cps-customer-portal-master/pull/126), merge 2026-12-01) và ERD PP v0.2.1 trên `main` (rà 2026-12-02).
 
 ### Bảng tóm tắt
 
@@ -59,7 +59,7 @@ updated: 2026-11-29
 
 **Chứng minh:** Container diagram D08: mỗi PostgreSQL chỉ có mũi tên từ service sở hữu. Chưa có code để kiểm.
 
-**Nguồn:** [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d03-service-decomposition/01-service-decomposition-walkthrough#4. Quyền sở hữu dữ liệu|D03 §4]] 📝 D03 v0.4 chờ review · [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d05-data-storage-strategy/01-data-storage-strategy-walkthrough#2.1. PostgreSQL (15 instance)|D05 §2.1]] ✅ PQ-22, PQ-44 · [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d04-service-data-model/01-provider-portal-erd-all-services-v02.excalidraw|ERD gộp PP]] ✅ PQ-40 · [CP issue #6](https://github.com/RMIT-Squad-9-System-Architecture/cps-customer-portal-master/issues/6) · 📝 D16 đang gộp ([CP PR #126](https://github.com/RMIT-Squad-9-System-Architecture/cps-customer-portal-master/pull/126), draft)
+**Nguồn:** [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d03-service-decomposition/01-service-decomposition-walkthrough#4. Quyền sở hữu dữ liệu|D03 §4]] 📝 D03 v0.4 chờ review · [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d05-data-storage-strategy/01-data-storage-strategy-walkthrough#2.1. PostgreSQL (15 instance)|D05 §2.1]] ✅ PQ-22, PQ-44 · [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d04-service-data-model/01-provider-portal-erd-all-services-v02.excalidraw|ERD gộp PP]] ✅ PQ-40 · [CP issue #6](https://github.com/RMIT-Squad-9-System-Architecture/cps-customer-portal-master/issues/6) · ✅ D16 đã gộp ([CP PR #126](https://github.com/RMIT-Squad-9-System-Architecture/cps-customer-portal-master/pull/126), merge 2026-12-01)
 
 **Requirement:** Ultimo: BE-U01, BE-U03 · Cấp dưới còn hiệu lực: BE-S02 (tách tầng và repository), BE-M07
 
@@ -117,7 +117,7 @@ updated: 2026-11-29
 
 **Chứng minh:** Sequence S5, S6 của D14. Chưa thử với partner.
 
-**Nguồn:** [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d03-service-decomposition/01-service-decomposition-walkthrough#R8 - PMS Integration là adapter riêng|D03 R8]] 📝 PQ-52 (topic nội bộ) · [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d06-messaging-integration/01-messaging-integration-walkthrough#1. Ranh giới và đầu vào|D06 §1]] 📝 PQ-42, PQ-55 (giao thức với PMS)
+**Nguồn:** [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d03-service-decomposition/01-service-decomposition-walkthrough#R8 - PMS Integration là adapter riêng|D03 R8]] 📝 PQ-52 (topic nội bộ) · [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d06-messaging-integration/01-messaging-integration-walkthrough#1. Ranh giới và đầu vào|D06 §1]] ✅ PQ-42, PQ-55 đã đóng cho M1 (2026-12-02; PMS contract draft 0.1, Squad 10 chưa xác nhận)
 
 **Requirement:** Ultimo: BE-U09 · Cấp dưới còn hiệu lực: PP-PMS-S01, PP-PMS-S02
 
@@ -133,7 +133,7 @@ updated: 2026-11-29
 
 **Chứng minh:** Bảng ánh xạ ở data model; consumer group ở D06. Chưa chạy thử.
 
-**Nguồn:** [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d05-data-storage-strategy/01-data-storage-strategy-walkthrough#11. Trade-off theo quality attributes|D05 §11]] ✅ PQ-22 (bố trí shard) · 📝 PQ-48, PQ-52 (giao thức) · [CP issue #6](https://github.com/RMIT-Squad-9-System-Architecture/cps-customer-portal-master/issues/6) · 📝 D16 đang gộp ([CP PR #126](https://github.com/RMIT-Squad-9-System-Architecture/cps-customer-portal-master/pull/126), draft)
+**Nguồn:** [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d05-data-storage-strategy/01-data-storage-strategy-walkthrough#11. Trade-off theo quality attributes|D05 §11]] ✅ PQ-22 (bố trí shard) · 📝 PQ-48, PQ-52 (giao thức) · [CP issue #6](https://github.com/RMIT-Squad-9-System-Architecture/cps-customer-portal-master/issues/6) · ✅ D16 đã gộp ([CP PR #126](https://github.com/RMIT-Squad-9-System-Architecture/cps-customer-portal-master/pull/126), merge 2026-12-01)
 
 **Requirement:** Ultimo: BE-U02 · Cấp dưới còn hiệu lực: BE-M07, PP-REG-S04
 
@@ -237,7 +237,7 @@ updated: 2026-11-29
 
 **Chứng minh:** Bảng định tuyến ở D05 §4.2. Chưa đo tải.
 
-**Nguồn:** [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d05-data-storage-strategy/01-data-storage-strategy-walkthrough#4.2. Request tới đúng shard bằng gì|D05 §4.2]] ✅ PQ-24 · 📝 PQ-48 (giao thức) · [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d05-data-storage-strategy/01-data-storage-strategy-walkthrough#11. Trade-off theo quality attributes|D05 §11]] ✅ PQ-22 · [CP SDD identity](https://github.com/RMIT-Squad-9-System-Architecture/cps-customer-portal-master/blob/main/technical-documents/sdd/14-identity-service-data-model.md) · [CP SDD review](https://github.com/RMIT-Squad-9-System-Architecture/cps-customer-portal-master/blob/main/technical-documents/sdd/01-review-service-data-model.md) · 📝 D16 đang gộp ([CP PR #126](https://github.com/RMIT-Squad-9-System-Architecture/cps-customer-portal-master/pull/126), draft)
+**Nguồn:** [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d05-data-storage-strategy/01-data-storage-strategy-walkthrough#4.2. Request tới đúng shard bằng gì|D05 §4.2]] ✅ PQ-24 · 📝 PQ-48 (giao thức) · [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d05-data-storage-strategy/01-data-storage-strategy-walkthrough#11. Trade-off theo quality attributes|D05 §11]] ✅ PQ-22 · [CP SDD identity](https://github.com/RMIT-Squad-9-System-Architecture/cps-customer-portal-master/blob/main/technical-documents/sdd/14-identity-service-data-model.md) · [CP SDD review](https://github.com/RMIT-Squad-9-System-Architecture/cps-customer-portal-master/blob/main/technical-documents/sdd/01-review-service-data-model.md) · ✅ D16 đã gộp ([CP PR #126](https://github.com/RMIT-Squad-9-System-Architecture/cps-customer-portal-master/pull/126), merge 2026-12-01)
 
 **Requirement:** Ultimo: PP-SEARCH-U01, PP-PROFILE-U01 · Cấp dưới còn hiệu lực: BE-M07
 
@@ -297,7 +297,7 @@ updated: 2026-11-29
 
 **Nguồn:** [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d07-edge-security-resilience/01-edge-security-resilience-walkthrough#6.1. Hai loại token (E2 ✅)|D07 §6.1]] ✅ E2 chốt 2026-11-25 · [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d07-edge-security-resilience/01-edge-security-resilience-walkthrough#6.3. Logout và thu hồi (E1 ✅, E4 📝)|D07 §6.3]] ✅ E1 chốt 2026-11-25, E4 theo PQ-61 · [[design-rationales/architecture-design-rationales/07-edge-security-resilience-rationale#4. Trade-off và rủi ro|Rationale 07 §4]]
 
-**Requirement:** Ultimo: PP-LOGIN-U02 · Cấp dưới còn hiệu lực: PP-LOGIN-M01, PP-LOGIN-M03, PP-LOGIN-M04
+**Requirement:** Ultimo: PP-LOGIN-U01, PP-LOGIN-U02 · Cấp dưới còn hiệu lực: PP-LOGIN-M01, PP-LOGIN-M03, PP-LOGIN-M04
 
 **Lớp:** [FE] [BE]
 
@@ -337,7 +337,7 @@ updated: 2026-11-29
 
 **Chứng minh:** Gọi partner API với key sai phải nhận `401`. Chưa chạy.
 
-**Nguồn:** [[technical-documents/sdd/01-edge-security-resilience#3. Filter và danh tính|SDD Edge §3]] ✅ PQ-61 · Repo contract `03-quality-attributes.md` §4 (nhánh `feature/contract-1.0.0`, PR #3, chưa merge)
+**Nguồn:** [[technical-documents/sdd/01-edge-security-resilience#3. Filter và danh tính|SDD Edge §3]] ✅ PQ-61 · Repo contract `03-quality-attributes.md` §4 (Contract 1.0.0, PR #3 đã merge ngày 2026-12-01)
 
 **Requirement:** Ultimo: không có ID riêng · Cấp dưới còn hiệu lực: INT-M03
 
@@ -417,13 +417,13 @@ Nguồn: [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthroug
 | PP-ROOM-U02 | Gộp | PP-SEARCH-U02 | Nội dung trùng, dùng chung kênh Kafka |
 | BE-S01 → BE-S04 | Thay thế, trừ tách tầng và repository | BE-U01 | Microservices thay N-Tier và REST giữa service |
 
-**Không bị thay thế (A10):** BE-M07 (shard) và BE-M08 (Redis cache) vẫn được thiết kế; câu hỏi gửi giảng viên ở Forum D04 chưa có trả lời. **A09:** escrow là bonus theo CL-01; team vẫn làm nên nó thay thanh toán trực tiếp.
+**Không bị thay thế (A10):** BE-M07 (shard) và BE-M08 (Redis cache) vẫn được thiết kế; giảng viên đã trả lời ở Forum D04 (2026-11-29): vẫn bắt buộc ở microservices. **A09:** escrow là bonus theo CL-01; team vẫn làm nên nó thay thanh toán trực tiếp.
 
 ## 9. Chuẩn bị vấn đáp
 
 | Câu hỏi | Trả lời ngắn |
 |---|---|
-| Các điểm dựa trên thiết kế chưa chốt thì nói thế nào? | Nói rõ đang là đề xuất và mã PQ. Phần đã chốt: bố trí kho (PQ-22, PQ-44), edge (PQ-61), frontend (PQ-58, PQ-59). Còn chờ: PQ-42, 48, 52, 53, 55, 62 |
+| Các điểm dựa trên thiết kế chưa chốt thì nói thế nào? | Nói rõ đang là đề xuất và mã PQ. Phần đã chốt: bố trí kho (PQ-22, PQ-44), edge (PQ-61), frontend (PQ-58, PQ-59). Còn chờ: PQ-48, 52, 53, 62 |
 | Vì sao một Máy 6 vừa là điểm yếu của resilience vừa của scalability? | Hai chuyện khác nhau: mất máy thì dừng (không có standby), còn máy chạy thì tầng dữ liệu không tách tải được |
 | Bao nhiêu request một giây thì chịu được? | Chưa đo. 18% / 50% / 111% là ước tính CPU; 50 search/s chưa phải cam kết |
 | Elasticsearch có giảm tải cho Máy 6 không? | Không. Nó cùng máy nên tổng CPU gần như không đổi; nó tách phần khớp chữ khỏi PostgreSQL |
@@ -435,9 +435,9 @@ Nguồn: [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthroug
 
 | Khi | Rà các block |
 |---|---|
-| D16 gộp xong ([CP PR #126](https://github.com/RMIT-Squad-9-System-Architecture/cps-customer-portal-master/pull/126) merge) | Rà đoạn D16 ở Maintainability S1, Extensibility S2, Scalability S1 theo hình gộp thật; Extensibility L1 chưa có ví dụ liên team |
+| ✅ D16 gộp xong (CP PR #126 merge 2026-12-01) | Đã rà ba đoạn D16 (2026-12-02). Khi hình gộp đổi, rà lại Maintainability S1, Extensibility S2, Scalability S1; Extensibility L1 chưa có ví dụ liên team |
 | GĐ2 đo được tải | Resilience S1, S2; Scalability L1; Performance S1, L2 |
-| D18 (PR #100) vào `main` | Extensibility S1 (PQ-42, PQ-55 có thể đã trả lời) |
+| ✅ D18 vào `main` (PR #100) | Đã rà Extensibility S1: PQ-42, PQ-55 đóng cho M1 (2026-12-02). Squad 10 xác nhận hoặc đổi contract thì rà lại |
 | PQ-48 hoặc PQ-52 chốt | Maintainability L2; Extensibility S1, S2, L1, L2; Resilience L2; Scalability S1; Performance S1, L1 |
 | PQ-62 chốt | Resilience S2; Scalability L1 |
 | ERD v03 (PQ-38, 46, 54) | Maintainability L2; Extensibility L2; Performance L1 |

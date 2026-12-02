@@ -1,0 +1,13 @@
+# LaTeX build output (final PDF is copied to export/ by hand, see PLAN-M1-04 §04)
+build/
+*.aux
+*.log
+*.out
+*.toc
+*.lof
+*.lot
+*.fls
+*.fdb_latexmk
+*.xdv
+*.synctex.gz
+main.pdf

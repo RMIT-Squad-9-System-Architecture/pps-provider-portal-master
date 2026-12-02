@@ -11,6 +11,8 @@ aliases: [D08 Backend Container Walkthrough]
 
 **Điều hướng:** [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d08-backend-container/00-index|🏠 D08]] · ⬆ [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/00-index|PLAN-M1-02]]
 
+**Sơ đồ:** [[technical-documents/c4/02-container-provider-portal.excalidraw|C4 L2 - Backend Container (Excalidraw)]]
+
 ## 1. Căn cứ và phạm vi
 
 | Nguồn | D08 sử dụng | Trạng thái |
@@ -34,6 +36,27 @@ Rate limit, kiểm token và breaker là chính sách bên trong Gateway, không
 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d11-be-component-room-catalogue-pms/00-index\|D11 — PMS Integration]] | Mở PMS Integration Service thành Component diagram. Truy vết luồng phòng từ Catalogue đến Shared PMS, chuyển yêu cầu đặt phòng đến Booking và thu phí gói qua PayPal. Kiểm L1 tại cấp Component. |
 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d14-feature-flow-traces/00-index\|D14 — Feature Flow Traces]] | Dùng các quan hệ trong sơ đồ để truy vết đăng ký, đăng nhập, tạo phòng và publish lên PMS, booking và escrow 🎁, thống kê rating và thông báo sự kiện 🎁. Login, logout, refresh và hai cơ chế failover dùng lifeline Gateway, Account, Token Revocation Store, Booking, Kafka của sơ đồ này (D07 §6 → §8). |
 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d15-deployment-view/00-index\|D15 — Deployment View]] | Ánh xạ container và số instance vào máy theo PLAN-M2-01. D05/PQ-119 đặt PostgreSQL, Redis và Elasticsearch của PP tại Máy 6. Search x 2 đặt trên cả Máy 1 và 2 (PQ-117, chốt 2026-11-28). |
+
+## 3. Chia view
+
+Ngày 2026-11-30 người dùng yêu cầu chia D08 thành nhiều view, duyệt năm view và chuyển chúng sang `technical-documents/c4/`. Sơ đồ đầy đủ ở `technical-documents/c4/` giữ nguyên và vẫn là sơ đồ nộp. Các view chưa thay thế nó, vì ARCH-D01 yêu cầu đúng một backend container diagram, còn [[assignment-requirements/clarifications/03-2026-11-30-c4-diagram-views|CL-03]] trả lời với ví dụ ở mức Component ([[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/01-lecturer-questions|PQ-67]]).
+
+| Sơ đồ | Chủ đề | Nội dung chính | Element / quan hệ |
+|---|---|---|---|
+| [[technical-documents/c4/02-container-view-0-overview.excalidraw\|View 0]] ([SVG](../../../../../technical-documents/c4/02-container-view-0-overview.excalidraw.svg)) | Tổng quan | 7 service, hạ tầng, đối tác và hệ thống ngoài; không vẽ kho dữ liệu | 18 / 33 |
+| [[technical-documents/c4/02-container-view-1-identity.excalidraw\|View 1]] ([SVG](../../../../../technical-documents/c4/02-container-view-1-identity.excalidraw.svg)) | Truy cập và danh tính | Account và 5 kho, Google, Email, R2 | 15 / 17 |
+| [[technical-documents/c4/02-container-view-2-catalogue-search.excalidraw\|View 2]] ([SVG](../../../../../technical-documents/c4/02-container-view-2-catalogue-search.excalidraw.svg)) | Phòng và tìm kiếm | Catalogue, Search và 8 kho, Cloudflare R2, Customer Portal | 17 / 19 |
+| [[technical-documents/c4/02-container-view-3-booking-pms.excalidraw\|View 3]] ([SVG](../../../../../technical-documents/c4/02-container-view-3-booking-pms.excalidraw.svg)) | Booking, thanh toán và PMS | Booking, PMS Integration và 5 kho, PayPal, Shared PMS | 15 / 19 |
+| [[technical-documents/c4/02-container-view-4-rating-notification.excalidraw\|View 4]] ([SVG](../../../../../technical-documents/c4/02-container-view-4-rating-notification.excalidraw.svg)) | Đánh giá và thông báo | Rating, Event Notification và 2 kho, Customer Portal | 10 / 11 |
+
+Quy ước giữ giữa các view:
+
+- Tên container, mô tả và nhãn quan hệ lấy từ spec ở [[technical-documents/c4/02-container-provider-portal#3. Đặc tả sơ đồ|đặc tả §3]]. Năm view gộp lại đủ mọi element và 54 quan hệ. Mô tả dài được ngắt dòng cho vừa chỗ ở view 0 và ở nhãn `Indexes and queries`.
+- Mỗi service nghiệp vụ và mỗi kho chỉ nằm trong một view chi tiết. Web App, API Gateway, Discovery Service, Kafka và các hệ thống ngoài lặp lại ở view cần đến.
+- Mọi view có đủ `Registers / sends heartbeat` và `Resolves service instances` (L2).
+- Nhãn mũi tên gồm mô tả, dòng dưới là `[công nghệ]`. Mũi tên chỉ đi ngang, dọc; nét đứt là trao đổi qua Kafka.
+
+Chia theo nhóm nghiệp vụ để mỗi luồng đọc trọn trong một hình (M1-P02). Không chia theo loại kết nối (REST, Kafka, database), vì view nào cũng phải lặp lại cả bảy service. View 0 vẽ khổ dọc để dễ đọc khi in (người dùng yêu cầu 2026-11-30): bảy service xếp thành một cột, API Gateway là thanh dọc bên trái, Kafka Broker là thanh dọc bên phải, Discovery Service nằm dưới. Vị trí vì vậy khác D08 và ba view còn lại. View 1, 2 và 4 dùng chung một bố cục (người dùng duyệt 2026-11-30): service ở giữa, ngang hàng với Discovery Service; PostgreSQL bên trái, Redis và Elasticsearch bên phải; Kafka Broker ở dưới. Rating và Event Notification tách thành view 4 vì giữ chung với Catalogue và Search thì hình quá rộng. View 3 theo cùng cách đặt kho, riêng Discovery Service nằm giữa Booking và PMS Integration, PayPal Sandbox và Shared PMS ở cột bên phải (người dùng duyệt 2026-11-30). View 0 còn nhiều đường cắt nhau, view 2, 3 và 4 mỗi view một chỗ, do mỗi service đều nối tới cả Discovery và Kafka.
 
 ## 🔗 Liên kết kiến thức
 

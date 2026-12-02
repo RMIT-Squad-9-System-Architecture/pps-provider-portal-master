@@ -39,6 +39,8 @@ M1-P03 đòi hai ưu và hai hạn chế cho mỗi trong sáu thuộc tính, t�
 
 **Cập nhật 2026-11-29 (Q2):** Tran Nhat Minh yêu cầu thêm ví dụ D16 trước khi bản gộp xong. Đoạn D16 dùng thêm nguồn ngoài `main` của PP: SDD trên `main` của CP, [CP issue #6](https://github.com/RMIT-Squad-9-System-Architecture/cps-customer-portal-master/issues/6) và bản gộp draft ở [CP PR #126](https://github.com/RMIT-Squad-9-System-Architecture/cps-customer-portal-master/pull/126); mỗi đoạn ghi nhãn 📝 D16 đang gộp.
 
+**Cập nhật 2026-12-02:** CP PR #126 đã merge (2026-12-01). Ba đoạn D16 được đối chiếu với `17-squad-data-model.md` và `squad-erd.excalidraw.md` đã merge: năm tên bảng trùng (`country_shard_map`, `shard_migration`, `sso_identity`, `account_lock`, `refresh_token`), hai stub `customer_order`, `customer_account`, shard review 3 và tài khoản khách 2 đều khớp. Cùng lượt: PQ-42, PQ-55, Contract 1.0.0 (PR #3), Forum D04 đã cập nhật. Nhãn "đang gộp" bỏ.
+
 ## 3. Lựa chọn thay thế đã cân nhắc
 
 | Phương án | Vì sao không chọn |

@@ -13,6 +13,8 @@ created: 2026-11-26
 
 **Điều hướng:** ⬆ [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d10-be-component-reservation-payment/00-index|D10 Index]] · ← Prev [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d08-backend-container/01-backend-container-walkthrough|D08 Backend Container]] · Next → [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d11-be-component-room-catalogue-pms/00-index|D11 PMS Integration]]
 
+**Sơ đồ:** [[technical-documents/c4/04-component-booking-service#View chia theo CL-03|Bốn view C4 L3 - Booking Service (sơ đồ nộp)]] · [[technical-documents/c4/04-component-booking-service.excalidraw|Sơ đồ đầy đủ (tham chiếu)]]
+
 ## 📑 Mục lục
 
 | # | Mục |
@@ -112,9 +114,9 @@ Mọi thay đổi trạng thái tiền được gửi CP trong `rs.booking.outco
 |---|---|---|---|
 | Báo giá | `pp.pms.quote.request` | `pp.pms.quote.response` | Như §2 |
 | Tạo | `pp.pms.booking-create.request` | `pp.pms.booking-create.response` | Khóa `pmsBookingId`; booking `PARTNER_COLLECTED`, **không** tạo escrow (PQ-13, PQ-43) |
-| Hủy | `pp.pms.booking-cancel.request` | `pp.pms.booking-cancel.response` | Đi vào SM-08 T3/T4; hoàn tiền do squad đã thu thực hiện |
+| Hủy | `pp.pms.booking-cancel.request` | `pp.pms.booking-cancel.response` | Hủy được khi booking `PENDING_APPROVAL` hoặc `CONFIRMED` và hôm nay theo giờ branch chưa qua `checkOut` (SM-08 T8); đã qua thì trả `BOOKING_ENDED` (SM-08 T9, D18-9); booking đã hủy thì trả kết quả đã lưu (SM-08 T5). Hoàn tiền do squad đã thu thực hiện |
 
-Booking chờ tối đa 2 s mỗi lần cho chặng nội bộ, trong deadline mà PMS Integration mang theo (📝 D06 §4.1). Lễ tân duyệt hoặc hủy booking của PMS chỉ phát `pp.booking.status-changed`, không gửi `rs.booking.outcome` và không gọi PayPal. Chính sách hủy và schema `pms.*` chờ D18 và PQ-55; D11 vẽ phía PMS Integration của ba cặp này.
+Booking chờ tối đa 2 s mỗi lần cho chặng nội bộ, trong deadline mà PMS Integration mang theo (📝 D06 §4.1). Lễ tân duyệt hoặc hủy booking của PMS chỉ phát `pp.booking.status-changed`, không gửi `rs.booking.outcome` và không gọi PayPal. Luật hủy theo D18-9; schema `pms.*` và cách xử lý khi chưa biết kết quả (PQ-55, CP đồng ý 2026-11-28) ở contract PMS của D18, còn chờ Squad 10; D11 vẽ phía PMS Integration của ba cặp này.
 
 ## 6. Failover hai cửa vào
 

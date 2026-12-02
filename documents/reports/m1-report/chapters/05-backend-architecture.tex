@@ -1,0 +1,63 @@
+% =============================================================================
+% Chapter 5 -- Backend Architecture
+% SOURCES (PLAN-M1-04 §03 row 05):
+%   D07 01-edge-security-resilience-walkthrough (+ technical-documents/sdd/01)
+%   D08 01-backend-container-walkthrough   FIG F04 c4/02
+%   D10 01-booking-service-walkthrough     FIG F05 c4/04
+%   D11 01-pms-integration-walkthrough     FIG F06 c4/05
+%   D14 01-feature-flow-traces-walkthrough FIG F07..F12 c4/09-1..09-6
+% =============================================================================
+\section{Backend Architecture}
+\label{sec:backend}
+\subsection{C4 Container Diagram}
+% FIG F04: technical-documents/c4/02-container-provider-portal.excalidraw.md
+\reportfigure{c4-02-container-backend.png}{\textwidth}{C4 Container diagram of the Provider Portal.}{fig:container}
+% SRC: D08 01-backend-container-walkthrough
+\noindent\textbf{Explanatory note.} \tofill{Trace representative feature flows across layers, services and stores (M1-P02).}
+
+\subsection{Edge, Security and Resilience}
+\label{sec:edge}
+% SRC: D07 01-edge-security-resilience-walkthrough; technical-documents/sdd/01-edge-security-resilience
+\tofill{API Gateway, Service Discovery with credentials, rate limit, circuit breaker, JWE and Redis revocation, failover (decisions E1--E13).}
+
+\subsection{C4 Component Diagrams}
+% FIG F05-0: technical-documents/c4/04-booking-service-view-0-overview.excalidraw.md
+\reportfigure{c4-04-component-booking-view-0.png}{\textwidth}{C4 Component diagram -- Booking Service, overview.}{fig:component-booking}
+% FIG F05-1: technical-documents/c4/04-booking-service-view-1-lifecycle.excalidraw.md
+\reportfigure{c4-04-component-booking-view-1.png}{\textwidth}{C4 Component diagram -- Booking Service, booking lifecycle.}{fig:component-booking-1}
+% FIG F05-2: technical-documents/c4/04-booking-service-view-2-escrow.excalidraw.md
+\reportfigure{c4-04-component-booking-view-2.png}{\textwidth}{C4 Component diagram -- Booking Service, escrow and payment.}{fig:component-booking-2}
+% FIG F05-3: technical-documents/c4/04-booking-service-view-3-sync.excalidraw.md
+\reportfigure{c4-04-component-booking-view-3.png}{\textwidth}{C4 Component diagram -- Booking Service, replica sync and outbox.}{fig:component-booking-3}
+% SRC: D10 01-booking-service-walkthrough
+\noindent\textbf{Explanatory note.} \tofill{Controller $\rightarrow$ Service $\rightarrow$ Domain Model $\leftarrow$ Repository $\rightarrow$ database.}
+
+% FIG F06-0: technical-documents/c4/05-pms-integration-view-0-overview.excalidraw.md
+\reportfigure{c4-05-component-pms-integration-view-0.png}{\textwidth}{C4 Component diagram -- PMS Integration Service, overview.}{fig:component-pms}
+% FIG F06-1: technical-documents/c4/05-pms-integration-view-1-plan.excalidraw.md
+\reportfigure{c4-05-component-pms-integration-view-1.png}{\textwidth}{C4 Component diagram -- PMS Integration Service, PMS plan.}{fig:component-pms-1}
+% FIG F06-2: technical-documents/c4/05-pms-integration-view-2-publication.excalidraw.md
+\reportfigure{c4-05-component-pms-integration-view-2.png}{\textwidth}{C4 Component diagram -- PMS Integration Service, room publication.}{fig:component-pms-2}
+% FIG F06-3: technical-documents/c4/05-pms-integration-view-3-relay.excalidraw.md
+\reportfigure{c4-05-component-pms-integration-view-3.png}{\textwidth}{C4 Component diagram -- PMS Integration Service, partner booking relay.}{fig:component-pms-3}
+% SRC: D11 01-pms-integration-walkthrough
+\noindent\textbf{Explanatory note.} \tofill{Controller $\rightarrow$ Service $\rightarrow$ Domain Model $\leftarrow$ Repository $\rightarrow$ database.}
+
+\subsection{Feature Flow Traces}
+\label{sec:flows}
+% SRC: D14 01-feature-flow-traces-walkthrough (S1..S6); technical-documents/c4/09-sequence-feature-flows
+\tofill{One sentence per flow: which requirement it proves and which containers it crosses.}
+
+% FIG F07..F12: technical-documents/c4/09-1 .. 09-6 *.excalidraw.md
+\reportfigure{seq-09-1-booking-approval-escrow.png}{\textwidth}{Sequence S1 -- booking approval with escrow.}{fig:seq-1}
+\noindent\textbf{Explanatory note.} \tofill{from D14 S1.}
+\reportfigure{seq-09-2-login-refresh-logout.png}{\textwidth}{Sequence S2 -- login, refresh and logout.}{fig:seq-2}
+\noindent\textbf{Explanatory note.} \tofill{from D14 S2.}
+\reportfigure{seq-09-3-booking-failover.png}{\textwidth}{Sequence S3 -- booking service failover.}{fig:seq-3}
+\noindent\textbf{Explanatory note.} \tofill{from D14 S3.}
+\reportfigure{seq-09-4-search-es-fallback.png}{\textwidth}{Sequence S4 -- search with Elasticsearch fallback.}{fig:seq-4}
+\noindent\textbf{Explanatory note.} \tofill{from D14 S4 (providers first, rooms of one provider after selection -- Forum D05).}
+\reportfigure{seq-09-5-pms-create.png}{\textwidth}{Sequence S5 -- booking created through the PMS.}{fig:seq-5}
+\noindent\textbf{Explanatory note.} \tofill{from D14 S5.}
+\reportfigure{seq-09-6-pms-publish.png}{\textwidth}{Sequence S6 -- publishing rooms to the PMS.}{fig:seq-6}
+\noindent\textbf{Explanatory note.} \tofill{from D14 S6.}

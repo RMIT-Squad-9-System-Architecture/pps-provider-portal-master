@@ -64,7 +64,7 @@ Lam Dao Duc trả lời ngày 2026-11-28, ghi ở K74 → K80 trong Decisions Lo
 | GĐ1 | Kiểm giá Cloud NAT (PQ-107; ước tính ~$7/tháng cho 3 VM, trừ vào credit) và phí Cloud Monitoring, Cloud Logging theo mức dùng; tạo bucket `pp-db-backups` với bucket lock + lifecycle 8 ngày, thử credential tạm chỉ cho `PutObject`; bật IAP TCP forwarding cho SSH; token DNS cho Let's Encrypt (PQ-106) |
 | GĐ2 | Đo RAM, CPU Máy 6 kèm TLS và agent; chạy `show_trgm('โรงแรม')`; thử `pg_dump` và khôi phục một DB |
 | GĐ3 | Điền giá trị không bí mật của biến V3; cấp CA nội bộ và chứng chỉ mỗi máy |
-| GĐ5 | Drill T01 → T11 và drill khôi phục `*_global` |
+| GĐ5 | Drill T01 → T11 và drill khôi phục `*_global`; tắt mock chủ phòng hơn 30 phút để thử cảnh báo đối soát PMS (D18-6) |
 
 ## 6. Design nào dùng gì
 
@@ -101,7 +101,7 @@ Chuyển từ AGENTS §6.3 ngày 2026-11-29 theo §6.0 quy tắc 4. Bảng AGENT
 | Thứ tự | Việc (số ở AGENTS §6.3) | Trạng thái ghi trên `main` |
 |---|---|---|
 | 1 | #6 gửi CP đề xuất PMS · #7 review PR #3 contract | ⚪ |
-| 2 | #11 D18 (S1-31) | ⚪ trên `main`; có nhánh `feature/hai/d18-S1-31` chưa mở PR (2026-11-29) |
+| 2 | #11 D18 (S1-31) | 🟡 [PR #100](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/pull/100), Bách review lần 1 ngày 2026-11-29, đã sửa |
 | 3 | #10 review data model | ⚪ |
 | - | #4f rà D07 theo D05 §3.2 | ⚪, người làm chờ xác nhận |
 

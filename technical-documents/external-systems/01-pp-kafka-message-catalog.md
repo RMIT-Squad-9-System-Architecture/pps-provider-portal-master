@@ -17,8 +17,8 @@ Owner phụ trách schema và quản trị cấu hình topic. Producer trong b�
 
 | Topic | Owner | Producer | Consumer và group | Key | Partition | Cleanup và retention đề xuất | DLT | Payload và truy vết |
 |---|---|---|---|---|---|---|---|---|
-| `pp.account.provider-changed` | Account | Account | Search (`pp-search-{vn,th}`), Booking (`pp-booking-{vn,th}`), Event Notification (`pp-event-main`) | `providerId` | 3 | compact · giữ trạng thái cuối | `pp.account.provider-changed.dlt` | [[#ProviderChanged\|ProviderChanged]] · PP-SEARCH-S01/S02, PP-SEARCH-M01 🎁, PP-EVENT-U01 🎁, PP-MONEY-U01 🎁 |
-| `pp.catalogue.branch-changed` | Catalogue | Catalogue | Search (`pp-search-{vn,th}`), Booking (`pp-booking-{vn,th}`) | `branchId` | 3 | compact · giữ trạng thái cuối | `pp.catalogue.branch-changed.dlt` | [[#BranchChanged\|BranchChanged]] · PP-SEARCH-S01/U01, PP-BOOK-S01 |
+| `pp.account.provider-changed` | Account | Account | Search (`pp-search-{vn,th}`), Booking (`pp-booking-{vn,th}`), Event Notification (`pp-event-main`), PMS Integration (`pp-pms-main`) | `providerId` | 3 | compact · giữ trạng thái cuối | `pp.account.provider-changed.dlt` | [[#ProviderChanged\|ProviderChanged]] · PP-SEARCH-S01/S02, PP-SEARCH-M01 🎁, PP-EVENT-U01 🎁, PP-MONEY-U01 🎁 |
+| `pp.catalogue.branch-changed` | Catalogue | Catalogue | Search (`pp-search-{vn,th}`), Booking (`pp-booking-{vn,th}`), PMS Integration (`pp-pms-main`) | `branchId` | 3 | compact · giữ trạng thái cuối | `pp.catalogue.branch-changed.dlt` | [[#BranchChanged\|BranchChanged]] · PP-SEARCH-S01/U01, PP-BOOK-S01 |
 | `pp.catalogue.listing-changed` | Catalogue | Catalogue | Search (`pp-search-{vn,th}`), Booking (`pp-booking-{vn,th}`), PMS Integration (`pp-pms-main`) | `roomId` | 3 | compact · giữ trạng thái cuối | `pp.catalogue.listing-changed.dlt` | [[#ListingChanged\|ListingChanged]] · PP-ROOM-S02/S04, PP-SEARCH-S03, PP-DISCOUNT-S02, PP-PMS-S02 |
 | `pp.booking.inventory-changed` | Booking | Booking | Search (`pp-search-{vn,th}`), Catalogue (`pp-catalogue-{vn,th}`) | `roomId` | 3 | compact · giữ trạng thái cuối | `pp.booking.inventory-changed.dlt` | [[#InventoryChanged\|InventoryChanged]] · PP-SEARCH-S03, PP-ROOM-S04, SM-07 |
 | `pp.booking.status-changed` | Booking | Booking | PMS Integration (`pp-pms-status`) | `bookingId` | 3 | delete · 7 ngày | `pp.booking.status-changed.dlt` | [[#BookingStatusChanged\|BookingStatusChanged]] · PP-BOOK-S02, PP-PMS-S01, SM-08/17 |
@@ -50,7 +50,7 @@ Payload camelCase, DB snake_case, ID PP dạng UUID, ID PMS là định danh m�
 | `status`, `error`, `payload` | Reply có `status=OK` hoặc `ERROR`. Lỗi có `error.code/message/retryable`, `details` tùy chọn theo allowlist và `payload=null`. Request và event có `payload` object. Reply ghép lỗi hoặc thành công bằng correlation. |
 | `aggregateId`, `sourceVersion`, `countryCode` | Event lưu aggregate ID và version trạng thái tăng đơn điệu theo key. Country của branch cho routing phòng/booking; country của provider chỉ mô tả cư trú. Rating tổng theo provider không có country. |
 
-Allowlist payload theo mục 4–7. Mật khẩu/token, thông tin thanh toán thẻ, giấy tờ, thông tin đăng nhập và link ký tạm thời thuộc miền nguồn. Logo và ảnh chỉ dùng object key công khai tương ứng. Payee ưu tiên `PAYPAL_MERCHANT_ID`; nếu cần `PAYPAL_EMAIL`, dùng `payee.type=PAYPAL_EMAIL` và `payee.encryptedValue` với khóa dành riêng cho Booking, theo đề xuất chờ team duyệt. Search và Event bỏ trường payee khi ghi projection. Việc cho phép `PAYPAL_EMAIL` dùng cơ chế bảo vệ đã kiểm chứng là điều kiện trước khi triển khai biến thể này. Dữ liệu nối biên CP/PMS được ánh xạ qua allowlist riêng của contract, gồm cả khi chạy mock.
+Allowlist payload theo mục 4–7. Mật khẩu/token, thông tin thanh toán thẻ, giấy tờ, thông tin đăng nhập và link ký tạm thời thuộc miền nguồn. Logo và ảnh chỉ dùng object key công khai tương ứng. Payee ưu tiên `PAYPAL_MERCHANT_ID`; nếu cần `PAYPAL_EMAIL`, dùng `payee.type=PAYPAL_EMAIL` và `payee.encryptedValue` với khóa dành riêng cho Booking, theo đề xuất chờ team duyệt. Search, Event và PMS Integration bỏ trường payee khi ghi projection. Việc cho phép `PAYPAL_EMAIL` dùng cơ chế bảo vệ đã kiểm chứng là điều kiện trước khi triển khai biến thể này. Dữ liệu nối biên CP/PMS được ánh xạ qua allowlist riêng của contract, gồm cả khi chạy mock.
 
 ## 3. Inventory và replay projection
 
@@ -65,7 +65,7 @@ Năm projection dùng full state và cờ kết thúc thay cho tombstone. Consum
 
 ### ProviderChanged
 
-Dùng cho tên, loại, logo và trang chi tiết của Search, tên/logo thông báo của Event và dữ liệu nhận tiền của Booking. `countryCode` là nước cư trú, cả hai shard Search/Booking đều upsert theo `providerId`. `status` nhận `ACTIVE`, `DISABLED` hoặc `DELETED` cho projection. `DISABLED`/`DELETED` loại provider khỏi kết quả và chặn quote mới, đồng thời giữ phiên bản và lịch sử booking cần thiết. Với `DELETED`, các trường hiển thị và `payee` về `null`.
+Dùng cho tên, loại, logo và trang chi tiết của Search, tên/logo thông báo của Event và dữ liệu nhận tiền của Booking. PMS Integration giữ bản sao mọi provider để đăng phòng lên Shared PMS và không ghi `payee` (D18-7); group mới `pp-pms-main` đọc topic compact từ đầu. `countryCode` là nước cư trú, cả hai shard Search/Booking đều upsert theo `providerId`. `status` nhận `ACTIVE`, `DISABLED` hoặc `DELETED` cho projection. `DISABLED`/`DELETED` loại provider khỏi kết quả và chặn quote mới, đồng thời giữ phiên bản và lịch sử booking cần thiết. Với `DELETED`, các trường hiển thị và `payee` về `null`.
 
 ```json
 {
@@ -97,7 +97,7 @@ Dùng cho tên, loại, logo và trang chi tiết của Search, tên/logo thông
 
 ### BranchChanged
 
-`countryCode` là nước của branch. `timeZone` dùng mã IANA để tính ngày địa phương. `status` nhận `ACTIVE` hoặc `ARCHIVED`. Archive giữ khóa và phiên bản, loại branch cùng các listing con khỏi kết quả mới. Booking giữ bản sao thông tin branch dùng cho tính ngày và kiểm khả dụng.
+`countryCode` là nước của branch. `timeZone` dùng mã IANA để tính ngày địa phương. `status` nhận `ACTIVE` hoặc `ARCHIVED`. Archive giữ khóa và phiên bản, loại branch cùng các listing con khỏi kết quả mới. Booking giữ bản sao thông tin branch dùng cho tính ngày và kiểm khả dụng. `cityCode` theo dạng `VN-SGN`; `cityName` là tên city lấy từ Catalogue. PMS Integration giữ bản sao mọi branch (D18-7).
 
 ```json
 {
@@ -116,7 +116,8 @@ Dùng cho tên, loại, logo và trang chi tiết của Search, tên/logo thông
     "status": "ACTIVE",
     "name": "Lotus Central",
     "address": "10 Example Street",
-    "cityCode": "VNSGN",
+    "cityCode": "VN-SGN",
+    "cityName": "Ho Chi Minh City",
     "timeZone": "Asia/Ho_Chi_Minh"
   }
 }
@@ -124,7 +125,7 @@ Dùng cho tên, loại, logo và trang chi tiết của Search, tên/logo thông
 
 ### ListingChanged
 
-`discountPolicy` là gói Premium đang có hiệu lực (`null` khi gỡ). `imageObjectKeys` giữ thứ tự hiển thị. Khi `status=ARCHIVED`, Booking từ chối quote mới, Search loại listing và PMS Integration xử lý gỡ phòng nếu trước đó đã công bố. `sharedToPms` là lựa chọn chia sẻ, PMS Integration vẫn kiểm quyền gói theo PP-PMS-S02 trước khi gửi. Đường hợp nhất trạng thái phát/gỡ phòng tại SM-16.
+`discountPolicy` là gói Premium đang có hiệu lực (`null` khi gỡ). `imageObjectKeys` giữ thứ tự hiển thị, có tối đa 10 phần tử; rỗng khi phòng chưa tải ảnh, lúc đó Search không trả phòng cho khách và PMS Integration chưa đăng (R16). Khi `status=ARCHIVED`, Booking từ chối quote mới, Search loại listing và PMS Integration xử lý gỡ phòng nếu trước đó đã công bố. `sharedToPms` là lựa chọn chia sẻ, PMS Integration vẫn kiểm quyền gói theo PP-PMS-S02 trước khi gửi và giữ bản sao các phòng đã bật chia sẻ, có gói hay chưa (D18-7). Đường hợp nhất trạng thái phát/gỡ phòng tại SM-16.
 
 ```json
 {
@@ -203,7 +204,7 @@ Theo §3. Snapshot đầy đủ gồm các đêm có giữ hoặc xác nhận tr
 
 ### BookingStatusChanged
 
-Chỉ phát cho booking nguồn PMS khi lễ tân duyệt/hủy hoặc có chuyển trạng thái cần báo PMS theo SM-08/17. `CONFIRMED` và `CANCELLED` là hai trạng thái thông báo. ID nghiệp vụ trong `correlationId` giữ nguyên khi relay gửi lại. PMS Integration xử lý idempotent và tách kết quả nghiệp vụ khỏi việc trả lời RPC. Audit/cơ chế gửi outcome tiếp được lưu trong DB, vì log này hết hạn sau 7 ngày.
+Chỉ phát cho booking nguồn PMS khi lễ tân duyệt/hủy hoặc có chuyển trạng thái cần báo PMS theo SM-08/17. `CONFIRMED` và `CANCELLED` là hai trạng thái thông báo. ID nghiệp vụ trong `correlationId` giữ nguyên khi relay gửi lại. PMS Integration xử lý idempotent và tách kết quả nghiệp vụ khỏi việc trả lời RPC. Audit/cơ chế gửi outcome tiếp được lưu trong DB, vì log này hết hạn sau 7 ngày. `cancelledBy` (`CUSTOMER`, `RECEPTIONIST` hoặc `null`) và `reason` (tối đa 500 ký tự hoặc `null`) lấy từ `reservation`. Khi gửi `pms.reservation.outcome`, PMS Integration đổi tên `decidedAt` thành `occurredAt` và dùng `correlationId` làm `outcomeId` (contract PP §5.4).
 
 ```json
 {
@@ -220,7 +221,9 @@ Chỉ phát cho booking nguồn PMS khi lễ tân duyệt/hủy hoặc có chuy�
     "bookingId": "10000000-0000-4000-8000-000000000004",
     "pmsBookingId": "PMS-S09-10023",
     "status": "CONFIRMED",
-    "decidedAt": "2026-11-25T09:59:59Z"
+    "decidedAt": "2026-11-25T09:59:59Z",
+    "cancelledBy": null,
+    "reason": null
   }
 }
 ```
@@ -267,7 +270,7 @@ Event gọi Search theo thành phố và khoảng ngày địa phương của s�
   "attempt": 1,
   "deadlineAt": "2026-11-25T10:00:10Z",
   "payload": {
-    "cityCode": "VNSGN",
+    "cityCode": "VN-SGN",
     "startDate": "2026-12-24",
     "endDate": "2026-12-25"
   }
@@ -288,7 +291,7 @@ Kết quả có 0 đến 2 provider có phòng còn trống cho ngày sự kiệ
   "sentAt": "2026-11-25T10:00:00Z",
   "status": "OK",
   "payload": {
-    "cityCode": "VNSGN",
+    "cityCode": "VN-SGN",
     "providers": [
       {
         "providerId": "10000000-0000-4000-8000-000000000001",
@@ -309,9 +312,11 @@ Kết quả có 0 đến 2 provider có phòng còn trống cho ngày sự kiệ
 
 ## 6. Request và response PMS Integration ↔ Booking
 
+Payload mục này sửa ngày 2026-11-30 theo [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d18-pms-shared-design/02-pms-contract-provider-portals-draft|contract PMS phần PP (D18)]] và D18-7 → D18-9 (Tran Dinh Hai sửa, chờ Tran Nhat Minh review). Catalog chưa triển khai nên giữ `version` 1. Phần giao thức vẫn là đề xuất (PQ-52). Ba cặp dưới đây là chặng nội bộ của PMS-API-12 (quote), PMS-API-13 (create) và PMS-API-14 (cancel) trong phần 3 PMS contract ([`pms-master` PR #11](https://github.com/RMIT-Squad-9-System-Architecture/pms-master/pull/11), commit `c8b51d9`).
+
 ### PmsQuoteRequest
 
-Booking kiểm room, shard, ngày, sức chứa, tồn kho và giá. `checkOut` là mốc loại trừ. PMS Integration đã kiểm quyền lợi gói trước khi yêu cầu. Đề xuất lưu `adults` và `children` cùng quote PMS để Booking dựng booking từ điều kiện quote đã thẩm định. Chính sách giá và trường đủ theo giao thức hai squad được xác nhận ở D18.
+Booking kiểm room, shard, ngày, số phòng, tồn kho và giá. `checkOut` là mốc loại trừ. PMS Integration đã kiểm quyền lợi gói trước khi yêu cầu. Request không mang số khách, vì request báo giá của đối tác không có và `booking_quote` không lưu; số khách đi cùng create.
 
 ```json
 {
@@ -328,16 +333,14 @@ Booking kiểm room, shard, ngày, sức chứa, tồn kho và giá. `checkOut` 
     "roomId": "10000000-0000-4000-8000-000000000003",
     "checkIn": "2026-12-24",
     "checkOut": "2026-12-25",
-    "quantity": 1,
-    "adults": 2,
-    "children": 0
+    "quantity": 1
   }
 }
 ```
 
 ### PmsQuoteResponse
 
-Booking trả tổng tiền và thời điểm hết hiệu lực của quote. Báo giá chưa giữ phòng.
+Booking lưu báo giá ở `booking_quote` với `source = PMS_PARTNER` (D18-8) rồi trả đủ giá và hạn dùng, 15 phút sau khi tạo. PMS Integration thêm `discount: null` khi trả ra ngoài, vì PMS không chở Premium (PM6). Báo giá chưa giữ phòng.
 
 ```json
 {
@@ -351,18 +354,30 @@ Booking trả tổng tiền và thời điểm hết hiệu lực của quote. B
   "payload": {
     "quoteId": "10000000-0000-4000-8000-000000000005",
     "roomId": "10000000-0000-4000-8000-000000000003",
+    "checkIn": "2026-12-24",
+    "checkOut": "2026-12-25",
+    "nights": 1,
+    "quantity": 1,
+    "pricePerNight": {
+      "currency": "USD",
+      "value": "45.00"
+    },
+    "subtotal": {
+      "currency": "USD",
+      "value": "45.00"
+    },
     "total": {
       "currency": "USD",
       "value": "45.00"
     },
-    "expiresAt": "2026-11-25T10:10:00Z"
+    "expiresAt": "2026-11-25T10:15:00Z"
   }
 }
 ```
 
 ### PmsBookingCreateRequest
 
-`pmsBookingId` định danh duy nhất booking đã được PMS chuyển vào phạm vi PP. Booking kiểm `quoteId` thuộc `roomId`, còn hiệu lực theo quy tắc PMS, lấy ngày/số lượng/số khách/giá từ quote và kiểm lại tồn kho trong giao dịch giữ phòng. Đề xuất giữ `quote_id` cho booking nguồn PMS để trace giá và kiểm dùng một lần. Dữ liệu nhận diện khách trong ví dụ gồm tên hiển thị. Nếu D18 chốt payload tối thiểu này, ERD phải hỗ trợ null cho email, điện thoại và nước của khách nguồn PMS trong khi giữ yêu cầu trường cho CP. Mode `PARTNER_COLLECTED` biểu thị gateway partner thu tiền.
+`pmsBookingId` định danh duy nhất booking đã được PMS chuyển vào phạm vi PP. Booking lấy báo giá đã lưu của `quoteId` (D18-8) và dùng giá đó. `roomId`, ngày và `quantity` phải khớp báo giá; `quantity` không quá `adults + children`; `payment.mode` là `PARTNER_COLLECTED`, `status` là `CAPTURED`, `amount` bằng `total` của báo giá. Báo giá đã hết hạn vẫn được nhận khi `payment.capturedAt` không muộn hơn `expiresAt`. Booking kiểm lại tồn kho trong giao dịch giữ phòng, ghi `reservation.quote_id` (một báo giá chỉ dùng một lần), `captured_at` và thông tin khách vào `reservation_guest`. Mã squad đối tác ở lại PMS Integration (`pms_forwarded_booking.partner_squad_code`), vì Booking không lưu. Message chở thông tin cá nhân của khách, chỉ gồm bốn trường PM7: topic giữ 48 giờ, log không ghi trường khách, DLT chỉ giữ metadata theo §7.
 
 ```json
 {
@@ -379,17 +394,33 @@ Booking trả tổng tiền và thời điểm hết hiệu lực của quote. B
     "pmsBookingId": "PMS-S09-10023",
     "quoteId": "10000000-0000-4000-8000-000000000005",
     "roomId": "10000000-0000-4000-8000-000000000003",
+    "checkIn": "2026-12-24",
+    "checkOut": "2026-12-25",
+    "quantity": 1,
+    "adults": 2,
+    "children": 0,
     "guest": {
-      "displayName": "Example Guest"
+      "fullName": "Example Guest",
+      "email": "guest@example.com",
+      "phone": "+84901234567",
+      "countryCode": "VN"
     },
-    "paymentMode": "PARTNER_COLLECTED"
+    "payment": {
+      "mode": "PARTNER_COLLECTED",
+      "status": "CAPTURED",
+      "amount": {
+        "currency": "USD",
+        "value": "45.00"
+      },
+      "capturedAt": "2026-11-25T09:59:40Z"
+    }
   }
 }
 ```
 
 ### PmsBookingCreateResponse
 
-Business key `(PMS, CREATE, pmsBookingId)`. Thành công đã ghi booking và giữ tồn kho, trả ID dùng để định tuyến khi hủy. Trạng thái downstream bắt đầu `PENDING_APPROVAL`.
+Business key `(PMS, CREATE, pmsBookingId)`. Thành công đã ghi booking và giữ tồn kho, trả ID dùng để định tuyến khi hủy, cùng các trường mà contract PP §5.2 cần. Trạng thái downstream bắt đầu `PENDING_APPROVAL`. Phần `orderId`, `squadCode`, tên provider, branch và phòng do Booking Relay trên Shared PMS tự thêm.
 
 ```json
 {
@@ -403,14 +434,28 @@ Business key `(PMS, CREATE, pmsBookingId)`. Thành công đã ghi booking và gi
   "payload": {
     "pmsBookingId": "PMS-S09-10023",
     "bookingId": "10000000-0000-4000-8000-000000000004",
-    "status": "PENDING_APPROVAL"
+    "status": "PENDING_APPROVAL",
+    "roomId": "10000000-0000-4000-8000-000000000003",
+    "checkIn": "2026-12-24",
+    "checkOut": "2026-12-25",
+    "quantity": 1,
+    "adults": 2,
+    "children": 0,
+    "total": {
+      "currency": "USD",
+      "value": "45.00"
+    },
+    "cancelledBy": null,
+    "cancellationReason": null,
+    "createdAt": "2026-11-25T10:00:00Z",
+    "updatedAt": "2026-11-25T10:00:00Z"
   }
 }
 ```
 
 ### PmsBookingCancelRequest
 
-Business key `(PMS, CANCEL, pmsBookingId)`. Booking tra `bookingId` rồi kiểm nó thuộc đúng `pmsBookingId` và nguồn PMS. Nếu chỉ có `pmsBookingId` sau mất response create, dùng đường tiếp tục hoặc đối soát khi D18 đã chốt. Quy tắc hủy trước check-in và trách nhiệm thanh toán theo SM-08/17 và PQ phía PMS.
+Business key `(PMS, CANCEL, pmsBookingId)`. Booking tra `bookingId` rồi kiểm nó thuộc đúng `pmsBookingId` và nguồn PMS, sau đó hủy theo SM-08 T8, T9 và ghi `cancelledBy`, `reason`. Booking đang `PENDING_APPROVAL` hoặc `CONFIRMED` hủy được khi hôm nay theo giờ branch chưa qua `checkOut`; sau đó trả `BOOKING_ENDED` (D18-9). Booking đã `CANCELLED` thì trả booking đã lưu (SM-08 T5). Squad đã thu tiền tự hoàn (PQ-13). Khi chưa có `bookingId`, PMS Integration xử lý theo SM-17 T6b, T8, T8b và đối soát PQ-55.
 
 ```json
 {
@@ -425,14 +470,16 @@ Business key `(PMS, CANCEL, pmsBookingId)`. Booking tra `bookingId` rồi kiểm
   "deadlineAt": "2026-11-25T10:00:02Z",
   "payload": {
     "pmsBookingId": "PMS-S09-10023",
-    "bookingId": "10000000-0000-4000-8000-000000000004"
+    "bookingId": "10000000-0000-4000-8000-000000000004",
+    "cancelledBy": "CUSTOMER",
+    "reason": "Change of plans"
   }
 }
 ```
 
 ### PmsBookingCancelResponse
 
-Kết quả thành công báo booking đã hủy và nhả hold theo quy tắc SM-08. Booking lưu kết quả terminal để reply lặp mà chỉ áp dụng hiệu ứng một lần.
+Kết quả thành công mang cùng các trường với create response, `status` là `CANCELLED`, và nhả hold theo SM-08. Booking lưu kết quả terminal để reply lặp mà chỉ áp dụng hiệu ứng một lần.
 
 ```json
 {
@@ -446,7 +493,21 @@ Kết quả thành công báo booking đã hủy và nhả hold theo quy tắc S
   "payload": {
     "pmsBookingId": "PMS-S09-10023",
     "bookingId": "10000000-0000-4000-8000-000000000004",
-    "status": "CANCELLED"
+    "status": "CANCELLED",
+    "roomId": "10000000-0000-4000-8000-000000000003",
+    "checkIn": "2026-12-24",
+    "checkOut": "2026-12-25",
+    "quantity": 1,
+    "adults": 2,
+    "children": 0,
+    "total": {
+      "currency": "USD",
+      "value": "45.00"
+    },
+    "cancelledBy": "CUSTOMER",
+    "cancellationReason": "Change of plans",
+    "createdAt": "2026-11-25T10:00:00Z",
+    "updatedAt": "2026-11-25T10:00:00Z"
   }
 }
 ```
@@ -454,6 +515,16 @@ Kết quả thành công báo booking đã hủy và nhả hold theo quy tắc S
 ### Reply lỗi
 
 Mọi response trong catalog dùng chung biến thể `ERROR`. Ví dụ message nằm trên `pp.pms.booking-create.response`, key `PMS-S09-10023`. `correlationId` cũng là request ID trong log và ở bộ chuyển đổi lỗi ra biên.
+
+Mã lỗi của ba cặp `pp.pms.*` theo contract PP §5. `BOOKING_UNAVAILABLE` và `BOOKING_IN_PROGRESS` có `retryable` true; các mã còn lại false.
+
+| Cặp | Booking trả trên `pp.pms.*.response` | PMS Integration tự trả ra ngoài, không cần Booking |
+|---|---|---|
+| Quote | `ROOM_NOT_FOUND`, `INVALID_DATE_RANGE`, `INVALID_QUANTITY`, `NOT_ENOUGH_ROOMS`, `BOOKING_UNAVAILABLE` | `LISTING_NOT_PUBLISHED`, `SUBSCRIPTION_INACTIVE` |
+| Create | `QUOTE_NOT_FOUND`, `QUOTE_EXPIRED`, `QUOTE_MISMATCH`, `QUANTITY_EXCEEDS_GUESTS`, `PAYMENT_NOT_COMPLETED`, `PAYMENT_AMOUNT_MISMATCH`, `NOT_ENOUGH_ROOMS`, `BOOKING_UNAVAILABLE` | `LISTING_NOT_PUBLISHED`, `SUBSCRIPTION_INACTIVE` (SM-17 T1b), `BOOKING_NOT_FOUND` (SM-17 T1c), lời từ chối đã lưu khi PMS gửi lại (SM-17 T1d) |
+| Cancel | `BOOKING_ENDED`, `BOOKING_NOT_FOUND`, `BOOKING_UNAVAILABLE` | `BOOKING_IN_PROGRESS` (SM-17 T6b), `BOOKING_NOT_FOUND` (SM-17 T8, T8b) |
+
+**Cờ `keyClosed` (D18-20).** Booking không gửi cờ trên `pp.pms.*.response`. PMS Integration thêm `error.details.keyClosed` = `true` khi trả ra `pms.reservation.create.response` mọi lời từ chối create (lỗi của Booking qua SM-17 T2b, lỗi tự trả qua T1b, T1c, T1d), và khi trả `BOOKING_NOT_FOUND` trên `pms.reservation.cancel.response` (T8, T8b), luôn sau khi đã commit dòng của khóa. Lỗi `retryable` true (`BOOKING_UNAVAILABLE`, `BOOKING_IN_PROGRESS`) không có cờ. Phần 3 PMS contract (§3, §8, §9, §13) coi `BOOKING_NOT_FOUND` không cờ, và lời từ chối một lần gửi lại không cờ, là chưa phải kết quả cuối: thiếu cờ thì PMS đối soát tiếp và khách chưa được hoàn tiền. Sửa ngày 2026-12-01 (Tran Dinh Hai, chờ Tran Nhat Minh review).
 
 ```json
 {

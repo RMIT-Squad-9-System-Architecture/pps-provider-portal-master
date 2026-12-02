@@ -21,9 +21,11 @@ date: 2026-11-27
 | [[technical-documents/c4/09-sequence-feature-flows#6. S5. Shared PMS tạo booking qua PP\|S5]] | PP-PMS-S02, BE-U09, INT-U01 → U03 | Theo dõi kiểm gói, chống tạo trùng và ngân sách request/response qua hai chặng Kafka. |
 | [[technical-documents/c4/09-sequence-feature-flows#7. S6. Publish phòng lên Shared PMS\|S6]] | PP-PMS-S02, BE-U09, INT-U01 → U03 | Theo dõi đường publish bền vững từ thay đổi Catalogue đến xác nhận hoặc thử lại. |
 
-Mỗi sơ đồ thể hiện một luồng theo thời gian (N1), với lan truyền lỗi hoặc phục hồi chính nằm trong đúng một khung `alt`. M1-P02 dùng S1 làm ví dụ xuyên suốt. Trường hợp còn lại và lý do chọn mức chi tiết ở [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d14-feature-flow-traces/01-feature-flow-traces-walkthrough#7. Luồng chỉ có trong walkthrough|walkthrough §7]]. Nhãn ✅ áp dụng cho phần quyết định nêu bên cạnh. 📝 là đề xuất hoặc đặc tả đang review. 🤝 còn cần xác nhận với partner.
+Mỗi sơ đồ thể hiện một luồng theo thời gian (N1), với lan truyền lỗi hoặc phục hồi chính nằm trong đúng một khung `alt`. M1-P02 dùng S1 làm ví dụ xuyên suốt. Trường hợp còn lại và lý do chọn mức chi tiết ở [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d14-feature-flow-traces/01-feature-flow-traces-walkthrough#7. Luồng chỉ có trong walkthrough|walkthrough §7]]. Nhãn ✅ áp dụng cho phần quyết định nêu bên cạnh. 📝 là đề xuất hoặc đặc tả đang review. 🤝 còn cần xác nhận với partner. Từ 2026-11-30 sơ đồ không còn dòng liệt kê PQ đang mở (người dùng quyết định); trạng thái từng bước tra ở bảng message, danh sách PQ mở của mỗi sơ đồ ở trường `pending` của spec §8.
 
 Khi đưa S1 hoặc S6 vào report, dùng SVG trên trang ngang để giữ chữ đọc được. Liên kết SVG dưới mỗi sơ đồ cho phép phóng to khi đối chiếu các bước.
+
+Màu của sáu sơ đồ (người dùng chọn 2026-11-30, theo D08, D10, D11): mọi chữ trong box lifeline là trắng, đậm (font Lilita One); chữ ngoài box giữ màu tối. Lifeline component có nền `#1F618D`, viền `#154360`. Cách này lệch [[c4-rules/03-excalidraw-c4-drawing#2. Ký hiệu element|C4 Rules §2]] (nền `#85BBF0`, chữ `#1a1a1a`). Sinh lại sơ đồ thì giữ các màu này.
 
 ## 2. S1. CP tạo booking, lễ tân duyệt và release escrow 🎁
 
@@ -162,7 +164,7 @@ Kafka chỉ xuất hiện ở lượt `ANY` đầu. Các phase tiếp theo tập
 | 7 | Deliver search response | Kafka · `rs.search.providers.response` | PP-API-02, INT-U01, INT-U02, PP-SEARCH-U02 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d06-messaging-integration/01-messaging-integration-walkthrough\|D06]] §2 l.34 · §4 l.85 | 📝 PQ-52 | CP đối chiếu correlation và trả kết quả tìm kiếm. |
 | 8 | Match terms (slow) | HTTPS | PP-SEARCH-M01, PP-SEARCH-U01 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d05-data-storage-strategy/01-data-storage-strategy-walkthrough\|D05]] §7.8 l.554–555, 560 | 📝 PQ-62 | Ví dụ cửa sổ 20 lượt (tối thiểu 10) có ≥50% chậm hơn 200 ms. ≥50% lỗi cũng làm mở breaker. |
 | 9 | Open breaker 30 s | Resilience4j (in-process) | PP-SEARCH-U01, PP-SEARCH-M01 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d05-data-storage-strategy/01-data-storage-strategy-walkthrough\|D05]] §7.8 l.555 | 📝 PQ-62 | Mở breaker ở instance đang quan sát và chuyển các lượt `ANY` vào B1 trong 30 s. |
-| 10 | Run B1 full-text search | JDBC / PostgreSQL FTS | PP-SEARCH-M01, PP-SEARCH-U01 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d05-data-storage-strategy/01-data-storage-strategy-walkthrough\|D05]] §7.4 l.503–505 · §7.8 l.554–555 | ✅ D05 Q5 · 📝 PQ-62 | B1 dùng cùng term, bộ lọc và shard của city. Một lượt cũng tự lùi B1 khi truy vấn ES lỗi, quá 400 ms, trả kết quả thiếu hoặc vượt ngưỡng ứng viên. |
+| 10 | Run PostgreSQL search | JDBC / PostgreSQL FTS | PP-SEARCH-M01, PP-SEARCH-U01 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d05-data-storage-strategy/01-data-storage-strategy-walkthrough\|D05]] §7.4 l.503–505 · §7.8 l.554–555 | ✅ D05 Q5 · 📝 PQ-62 | B1 dùng cùng term, bộ lọc và shard của city. Một lượt cũng tự lùi B1 khi truy vấn ES lỗi, quá 400 ms, trả kết quả thiếu hoặc vượt ngưỡng ứng viên. |
 | 11 | Resume ES queries | HTTPS | PP-SEARCH-U01, PP-SEARCH-M01 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d05-data-storage-strategy/01-data-storage-strategy-walkthrough\|D05]] §7.8 l.555 | 📝 PQ-62 | Sau 30 s, breaker cho 5 lượt thử. Quay lại ES nếu dưới 3 lượt lỗi hoặc chậm. |
 | 12 | Set SLOW flag | JDBC | PP-SEARCH-U01, PP-SEARCH-M01 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d05-data-storage-strategy/01-data-storage-strategy-walkthrough\|D05]] §7.8 l.556, 563 | 📝 PQ-62 | Ghi `search_engine_flag` trên cả hai shard sau 3 lần mở trong 10 phút. Điều kiện tương đương để bật cờ: ≥20% chậm trong từng phút của 5 phút liên tiếp, mỗi phút ≥10 lượt. |
 | 13 | Send trial queries | HTTPS | PP-SEARCH-U01, PP-SEARCH-M01 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d05-data-storage-strategy/01-data-storage-strategy-walkthrough\|D05]] §7.8 l.568–573 | 📝 PQ-62 | Job lấy advisory lock, gửi truy vấn mẫu Latin/Thái mỗi 30 s. Giữ `SLOW` ít nhất 15 phút, cần 20 lượt liên tiếp <100 ms và cả hai shard không có `STALE`. |
@@ -178,6 +180,8 @@ Khung `alt` — `trial window passes` (11) · `opened 3 times in 10 min` (12).
 
 Phương án PM4 giữ cùng `correlationId` qua hai chặng và phân biệt chiều, partner và operation khi đối chiếu. D11 xác định `PARTNER_COLLECTED` theo PQ-13/PQ-43. Họ topic `pms.*` còn chờ D18/PQ-42. Cách xử lý kết quả chưa biết theo PQ-55: CP đồng ý 2026-11-28 (K81 → K85), chờ Squad 10; xem walkthrough D14 và D11 §5.
 
+Theo phần 3 PMS contract ([`pms-master` PR #11](https://github.com/RMIT-Squad-9-System-Architecture/pms-master/pull/11), commit `c8b51d9`), bước 1–2 và 11–14 là PMS-API-13. Sơ đồ vẽ nhánh nhận và nhánh hết ngân sách. Khi PP từ chối create (SM-17 T1b, T1c, T2b, hoặc T1d trả lại lời từ chối đã lưu), câu trả lời trên `pms.reservation.create.response` kèm `error.details.keyClosed` = `true` và chỉ gửi sau khi đã commit dòng của khóa (D18-20). Lỗi tạm thời ở bước 13–14 không có cờ; PMS gửi lại cùng khóa. Sửa ngày 2026-12-01 (Tran Dinh Hai, chờ Tran Nhat Minh review).
+
 | Lifeline | Loại và công nghệ | Nguồn tên và ID | Phạm vi trên sơ đồ |
 |---|---|---|---|
 | Shared PMS (`shared_pms`) | External System · Cross-squad partner | [[technical-documents/c4/02-container-provider-portal#3. Đặc tả sơ đồ\|D08 §3]] | Hệ thống ngoài của hai squad. Họ topic `pms.*` do PP đề xuất (PQ-42). |
@@ -190,18 +194,18 @@ Phương án PM4 giữ cùng `correlationId` qua hai chặng và phân biệt ch
 
 | # | Message | Kênh hoặc topic | Requirement | Nguồn | Trạng thái | Diễn giải |
 |---|---|---|---|---|---|---|
-| 1 | Send create request | Kafka · `pms.reservation.create.request` | PP-PMS-S02, BE-U09, INT-U01 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d11-be-component-room-catalogue-pms/01-pms-integration-walkthrough\|D11]] §4 bước 1, l.103 · [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d06-messaging-integration/01-messaging-integration-walkthrough\|D06]] §7 l.269 | 📝 PQ-42 | PMS gửi định danh `pmsBookingId` của đối tác. |
-| 2 | Deliver create request | Kafka · `pms.reservation.create.request` | PP-PMS-S02, BE-U09 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d11-be-component-room-catalogue-pms/01-pms-integration-walkthrough\|D11]] §3 bước 1, l.89 · §4 bước 1, l.103 | 📝 PQ-42 | Group `pp-pms-partner-requests` giao message vào PMS Integration. |
+| 1 | Send create request | Kafka · `pms.reservation.create.request` | PP-PMS-S02, BE-U09, INT-U01 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d11-be-component-room-catalogue-pms/01-pms-integration-walkthrough\|D11]] §4 bước 1, l.106 · [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d06-messaging-integration/01-messaging-integration-walkthrough\|D06]] §7 l.269 | 📝 PQ-42 | PMS gửi định danh `pmsBookingId` của đối tác. |
+| 2 | Deliver create request | Kafka · `pms.reservation.create.request` | PP-PMS-S02, BE-U09 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d11-be-component-room-catalogue-pms/01-pms-integration-walkthrough\|D11]] §3 bước 1, l.92 · §4 bước 1, l.103 | 📝 PQ-42 | Group `pp-pms-partner-requests` giao message vào PMS Integration. |
 | 3 | Forward create | in-process | PP-PMS-S02, BE-U09 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d11-be-component-room-catalogue-pms/01-pms-integration-walkthrough\|D11]] §3 l.85 · §4 l.99, bước 2–4 | 📝 PQ-42 | Chuyển request tới Relay Service để đối chiếu khóa và điều kiện chuyển tiếp. |
 | 4 | Look up, check, save received | JDBC | PP-PMS-S02, INT-U02 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d11-be-component-room-catalogue-pms/01-pms-integration-walkthrough\|D11]] §4 bước 2–4, l.104–106 | 📝 PQ-42, PQ-52 · SM-17 | Qua PMS Integration Repository, tra `pms_booking_id` trước. Chỉ chuyển booking mới khi listing `PUBLISHED`, gói `ACTIVE` và chưa qua `valid_to`. Lưu `RECEIVED` với request chờ và guest snapshot tối thiểu. |
-| 5 | Send booking request | Kafka · `pp.pms.booking-create.request` | PP-PMS-S02, BE-U02, INT-U01 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d11-be-component-room-catalogue-pms/01-pms-integration-walkthrough\|D11]] §3 bước 3, l.91 · §4 bước 4, l.106 · [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d06-messaging-integration/01-messaging-integration-walkthrough\|D06]] §3 l.72 | ✅ D06 Q2 · 📝 PQ-42, PQ-48, PQ-52 | Relay Service gửi trực tiếp chặng nội bộ, mang `pmsBookingId`, deadline và cùng `correlationId` cho Booking. |
-| 6 | Deliver booking request | Kafka · `pp.pms.booking-create.request` | PP-BOOK-S01, PP-PMS-S02, BE-U02 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d11-be-component-room-catalogue-pms/01-pms-integration-walkthrough\|D11]] §3 bước 3, l.91 · [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d10-be-component-reservation-payment/01-booking-service-walkthrough\|D10]] §5 l.109–114 | 📝 PQ-52 | Booking Request Listener nhận ở group `pp-booking-requests`. |
+| 5 | Send booking request | Kafka · `pp.pms.booking-create.request` | PP-PMS-S02, BE-U02, INT-U01 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d11-be-component-room-catalogue-pms/01-pms-integration-walkthrough\|D11]] §3 bước 3, l.94 · §4 bước 4, l.106 · [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d06-messaging-integration/01-messaging-integration-walkthrough\|D06]] §3 l.72 | ✅ D06 Q2 · 📝 PQ-42, PQ-48, PQ-52 | Relay Service gửi trực tiếp chặng nội bộ, mang `pmsBookingId`, deadline và cùng `correlationId` cho Booking. |
+| 6 | Deliver booking request | Kafka · `pp.pms.booking-create.request` | PP-BOOK-S01, PP-PMS-S02, BE-U02 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d11-be-component-room-catalogue-pms/01-pms-integration-walkthrough\|D11]] §3 bước 3, l.94 · [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d10-be-component-reservation-payment/01-booking-service-walkthrough\|D10]] §5 l.109–114 | 📝 PQ-52 | Booking Request Listener nhận ở group `pp-booking-requests`. |
 | 7 | Reply booking created | Kafka · `pp.pms.booking-create.response` | PP-BOOK-S01, PP-PMS-S02, INT-U02 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d11-be-component-room-catalogue-pms/01-pms-integration-walkthrough\|D11]] §4 bước 4–5, l.106–107 · [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d10-be-component-reservation-payment/01-booking-service-walkthrough\|D10]] §5 l.114 | ✅ PQ-13, PQ-43 · 📝 PQ-48, PQ-52 | Giữ phòng một lần. Booking `PARTNER_COLLECTED` do đối tác thu tiền. Đề xuất khóa định danh `UUIDv5(pmsBookingId)` theo D05. |
-| 8 | Deliver booking reply | Kafka · `pp.pms.booking-create.response` | PP-PMS-S02, INT-U02 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d11-be-component-room-catalogue-pms/01-pms-integration-walkthrough\|D11]] §3 bước 4, l.92 · §4 bước 6, l.108 | 📝 PQ-52 | Booking Reply Listener nhận ở group `pp-pms-responses`. |
-| 9 | Complete forward | in-process | PP-PMS-S02, INT-U02 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d11-be-component-room-catalogue-pms/01-pms-integration-walkthrough\|D11]] §4 bước 6, l.108 · [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d06-messaging-integration/01-messaging-integration-walkthrough\|D06]] §4 l.85 | 📝 PQ-52 | Đối chiếu `correlationId`, topic và operation với request đang chờ. |
-| 10 | Save forwarded | JDBC | PP-PMS-S02, INT-U02 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d11-be-component-room-catalogue-pms/01-pms-integration-walkthrough\|D11]] §4 bước 6, l.108 | 📝 PQ-52 · SM-17 T2 | Ghi `FORWARDED` và `booking_id` qua PMS Integration Repository, commit trước khi phản hồi. |
-| 11 | Reply to PMS | Kafka · `pms.reservation.create.response` | PP-PMS-S02, BE-U09, INT-U02 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d11-be-component-room-catalogue-pms/01-pms-integration-walkthrough\|D11]] §3 bước 5, l.93 · §4 bước 6, l.108 | 📝 PQ-42, PQ-52 | Trả correlation ngoài sau commit và không chờ lễ tân duyệt. |
-| 12 | Deliver create reply | Kafka · `pms.reservation.create.response` | PP-PMS-S02, BE-U09, INT-U01 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d11-be-component-room-catalogue-pms/01-pms-integration-walkthrough\|D11]] §4 bước 6, l.108 · [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d06-messaging-integration/01-messaging-integration-walkthrough\|D06]] §7 l.275 | 📝 PQ-42 | PMS nhận định danh nội bộ và kết quả tiếp nhận. |
+| 8 | Deliver booking reply | Kafka · `pp.pms.booking-create.response` | PP-PMS-S02, INT-U02 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d11-be-component-room-catalogue-pms/01-pms-integration-walkthrough\|D11]] §3 bước 4, l.95 · §4 bước 6, l.108 | 📝 PQ-52 | Booking Reply Listener nhận ở group `pp-pms-responses`. |
+| 9 | Complete forward | in-process | PP-PMS-S02, INT-U02 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d11-be-component-room-catalogue-pms/01-pms-integration-walkthrough\|D11]] §4 bước 6, l.111 · [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d06-messaging-integration/01-messaging-integration-walkthrough\|D06]] §4 l.85 | 📝 PQ-52 | Đối chiếu `correlationId`, topic và operation với request đang chờ. |
+| 10 | Save forwarded | JDBC | PP-PMS-S02, INT-U02 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d11-be-component-room-catalogue-pms/01-pms-integration-walkthrough\|D11]] §4 bước 6, l.111 | 📝 PQ-52 · SM-17 T2 | Ghi `FORWARDED` và `booking_id` qua PMS Integration Repository, commit trước khi phản hồi. |
+| 11 | Reply to PMS | Kafka · `pms.reservation.create.response` | PP-PMS-S02, BE-U09, INT-U02 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d11-be-component-room-catalogue-pms/01-pms-integration-walkthrough\|D11]] §3 bước 5, l.96 · §4 bước 6, l.108 | 📝 PQ-42, PQ-52 | Trả correlation ngoài sau commit và không chờ lễ tân duyệt. |
+| 12 | Deliver create reply | Kafka · `pms.reservation.create.response` | PP-PMS-S02, BE-U09, INT-U01 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d11-be-component-room-catalogue-pms/01-pms-integration-walkthrough\|D11]] §4 bước 6, l.111 · [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d06-messaging-integration/01-messaging-integration-walkthrough\|D06]] §7 l.275 | 📝 PQ-42 | PMS nhận định danh nội bộ và kết quả tiếp nhận. |
 | 13 | Reply retryable error | Kafka · `pms.reservation.create.response` | PP-PMS-S02, BE-U09, INT-U03 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d11-be-component-room-catalogue-pms/01-pms-integration-walkthrough\|D11]] §3 l.95 · [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d06-messaging-integration/01-messaging-integration-walkthrough\|D06]] §4.1 l.98 | 📝 PQ-42, PQ-52 · 🤝 PQ-55 | Chặng Booking tối đa 2 s mỗi lần trong deadline còn lại. Nếu còn đường trả, báo lỗi tạm thời. Chốt xử lý kết quả commit muộn ở D18. |
 | 14 | Deliver retryable error | Kafka · `pms.reservation.create.response` | PP-PMS-S02, BE-U09, INT-U03 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d11-be-component-room-catalogue-pms/01-pms-integration-walkthrough\|D11]] §3 l.95 · [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d06-messaging-integration/01-messaging-integration-walkthrough\|D06]] §4.1 l.98 | 📝 PQ-42, PQ-52 | PM5 đề xuất PMS chờ 3 s mỗi lần và gửi lại tối đa một lần sau 1 s với cùng khóa nghiệp vụ, tổng 7 s. |
 
@@ -213,13 +217,15 @@ Khung `alt` — `reply within budget` (7–12) · `budget spent` (13–14).
 
 [SVG](09-6-sequence-pms-publish.excalidraw.svg)
 
-Outbox Relay ở đây thuộc PMS Integration (D11). `pms.listing.publish` là tên gốc của cặp topic publish. Topic Kafka request dùng hậu tố `.request` theo [[technical-documents/c4/05-component-pms-integration-service#4. Topic, group và thời gian chờ|đặc tả D11 §4]]. Nhánh thất bại ghi `FAILED` sau khi hết lượt, sau đó PMS Scheduler đưa về trạng thái chờ thích hợp. Nguồn listing lúc gói vừa kích hoạt còn chờ PQ-64.
+Outbox Relay ở đây thuộc PMS Integration (D11). `pms.listing.publish` là tên gốc của cặp topic publish. Topic Kafka request dùng hậu tố `.request` theo [[technical-documents/c4/05-component-pms-integration-service#4. Topic, group và thời gian chờ|đặc tả D11 §4]]. Nhánh thất bại ghi `FAILED` sau khi hết lượt, sau đó PMS Scheduler đưa về trạng thái chờ thích hợp. Ở message 4, `listing_snapshot` được ghép từ ba bản sao provider, branch và phòng của PMS Integration (✅ D18-7, đóng PQ-64). Hai đường nghe provider và branch dùng cùng listener và không vẽ trong luồng này. Sửa ngày 2026-11-30 (Tran Dinh Hai, chờ Tran Nhat Minh review).
+
+Bước 6–9 là PMS-API-10 của phần 3 PMS contract ([`pms-master` PR #11](https://github.com/RMIT-Squad-9-System-Architecture/pms-master/pull/11), commit `c8b51d9`). Nhánh `rejected` ở bước 12 gồm `INVALID_LISTING` (thiếu field bắt buộc, URL ảnh hoặc logo không phải `https://`, hoặc phòng chưa có ảnh) và `SUBSCRIPTION_INACTIVE`, cả hai `retryable` false. PP đã kiểm gói và ảnh (R16) trước khi gửi, nên hai lỗi này là lưới an toàn: SM-16 T6 ghi `FAILED` và cảnh báo, lần thử sau ghép lại snapshot từ ba bản sao với version mới. `STALE_LISTING_VERSION` chỉ đến cho bản cũ và bị bỏ. Sửa ngày 2026-12-01 (Tran Dinh Hai, chờ Tran Nhat Minh review).
 
 | Lifeline | Loại và công nghệ | Nguồn tên và ID | Phạm vi trên sơ đồ |
 |---|---|---|---|
 | Catalogue Service (`catalogue_service`) | Container · Spring Boot | [[technical-documents/c4/02-container-provider-portal#3. Đặc tả sơ đồ\|D08 §3]] | Service nguồn của snapshot listing. |
 | Kafka Broker (`kafka_broker`) | Container · Kafka KRaft | [[technical-documents/c4/02-container-provider-portal#3. Đặc tả sơ đồ\|D08 §3]] | Broker dùng chung trong D08. Đường PP ↔ CP và PP ↔ PMS chỉ vào scope khi luồng sử dụng. |
-| Listing Event Listener (`listing_event_listener`) | Component · Spring Kafka | [[sandbox/handoffs/handoffs-milestone-1/ho-m1-09-d11-pms-integration-component/01-d11-pms-integration-handoff\|HO-M1-09 §1]] | PMS Integration Service, nhận snapshot từ Catalogue. |
+| Listing Event Listener (`listing_event_listener`) | Component · Spring Kafka | [[sandbox/handoffs/handoffs-milestone-1/ho-m1-09-d11-pms-integration-component/01-d11-pms-integration-handoff\|HO-M1-09 §1]] | PMS Integration Service, nhận snapshot phòng từ Catalogue; cũng nhận provider và branch (D18-7). |
 | Publication Service (`publication_service`) | Component · Spring Boot | [[sandbox/handoffs/handoffs-milestone-1/ho-m1-09-d11-pms-integration-component/01-d11-pms-integration-handoff\|HO-M1-09 §1]] | PMS Integration Service. Nơi kiểm gói và đổi trạng thái publication. |
 | Outbox Relay (`outbox_relay`) | Component · Spring Kafka | [[sandbox/handoffs/handoffs-milestone-1/ho-m1-09-d11-pms-integration-component/01-d11-pms-integration-handoff\|HO-M1-09 §1]] | Outbox Relay của PMS Integration (D11). D10 gọi component tương ứng là Outbox Relay & Applier. |
 | pms_integration (`pms_integration`) | Container · PostgreSQL | [[technical-documents/c4/02-container-provider-portal#3. Đặc tả sơ đồ\|D08 §3]] | PostgreSQL do PMS Integration Service sở hữu. Ghi qua PMS Integration Repository theo D11. |
@@ -228,18 +234,18 @@ Outbox Relay ở đây thuộc PMS Integration (D11). `pms.listing.publish` là 
 
 | # | Message | Kênh hoặc topic | Requirement | Nguồn | Trạng thái | Diễn giải |
 |---|---|---|---|---|---|---|
-| 1 | Publish listing change | Kafka · `pp.catalogue.listing-changed` | PP-PMS-S02, BE-U02 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d11-be-component-room-catalogue-pms/01-pms-integration-walkthrough\|D11]] §2 bước 1, l.74 · [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d06-messaging-integration/01-messaging-integration-walkthrough\|D06]] §3 l.66 | 📝 PQ-52 | Snapshot compact theo `roomId`, gồm `sharedToPms`, trạng thái và version. |
-| 2 | Deliver listing change | Kafka · `pp.catalogue.listing-changed` | PP-PMS-S02, BE-U02 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d11-be-component-room-catalogue-pms/01-pms-integration-walkthrough\|D11]] §2 bước 1, l.74 | 📝 PQ-52 | PMS Integration tiêu thụ ở group `pp-pms-main`. |
+| 1 | Publish listing change | Kafka · `pp.catalogue.listing-changed` | PP-PMS-S02, BE-U02 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d11-be-component-room-catalogue-pms/01-pms-integration-walkthrough\|D11]] §2 bước 1, l.75 · [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d06-messaging-integration/01-messaging-integration-walkthrough\|D06]] §3 l.66 | 📝 PQ-52 | Snapshot compact theo `roomId`, gồm `sharedToPms`, trạng thái và version. |
+| 2 | Deliver listing change | Kafka · `pp.catalogue.listing-changed` | PP-PMS-S02, BE-U02 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d11-be-component-room-catalogue-pms/01-pms-integration-walkthrough\|D11]] §2 bước 1, l.75 | 📝 PQ-52 | PMS Integration tiêu thụ ở group `pp-pms-main`. |
 | 3 | Handle listing change | in-process | PP-PMS-S02 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d11-be-component-room-catalogue-pms/01-pms-integration-walkthrough\|D11]] §2 l.70, bước 2 l.75 | 📝 PQ-52 · SM-16 T1/T3 | Chuyển snapshot để kiểm gói, chính sách chia sẻ và version. |
-| 4 | Check plan, save pending | JDBC | PP-PMS-S02 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d11-be-component-room-catalogue-pms/01-pms-integration-walkthrough\|D11]] §2 bước 2–3, l.75–76 | 📝 PQ-42 (PM6) · SM-16/SM-18 | Qua PMS Integration Repository. Kiểm gói còn hạn và version mới, ghi `PENDING_PUBLISH`, snapshot tĩnh và outbox trong một giao dịch. |
+| 4 | Check plan, save pending | JDBC | PP-PMS-S02 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d11-be-component-room-catalogue-pms/01-pms-integration-walkthrough\|D11]] §2 bước 2–3, l.75–76 | 📝 PQ-42 (PM6) · SM-16/SM-18 | Qua PMS Integration Repository. Kiểm gói còn hạn và version mới, ghi `PENDING_PUBLISH`, snapshot tĩnh và outbox trong một giao dịch. Snapshot ghép từ ba bản sao; thiếu provider hoặc branch thì chưa gửi (SM-16 T1, D18-7). |
 | 5 | Read outbox | JDBC | PP-PMS-S02, INT-U02 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d11-be-component-room-catalogue-pms/01-pms-integration-walkthrough\|D11]] §2 bước 3–4, l.76–77 · [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d06-messaging-integration/01-messaging-integration-walkthrough\|D06]] §6 | 📝 PQ-48, PQ-52 · SM-18 | Relay đọc outbox đã commit trên DB của PMS Integration. |
 | 6 | Publish listing request | Kafka · `pms.listing.publish.request` | PP-PMS-S02, BE-U09, INT-U01 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d11-be-component-room-catalogue-pms/01-pms-integration-walkthrough\|D11]] §2 bước 3–4, l.76–77 · [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d06-messaging-integration/01-messaging-integration-walkthrough\|D06]] §7 l.268 | 📝 PQ-42, PQ-52 | Publish snapshot với `roomId`, `listingVersion`; xác nhận Kafka trước khi coi việc gửi đã hoàn tất. |
-| 7 | Deliver listing request | Kafka · `pms.listing.publish.request` | PP-PMS-S02, BE-U09 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d11-be-component-room-catalogue-pms/01-pms-integration-walkthrough\|D11]] §2 bước 4, l.77 · [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d06-messaging-integration/01-messaging-integration-walkthrough\|D06]] §7 l.268 | 📝 PQ-42 | Shared PMS nhận yêu cầu publish. |
-| 8 | Return publish result | Kafka · `pms.listing.publish.response` | PP-PMS-S02, BE-U09, INT-U02 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d11-be-component-room-catalogue-pms/01-pms-integration-walkthrough\|D11]] §2 bước 4, l.77 | 📝 PQ-42 | PMS trả kết quả tiếp nhận listing. |
-| 9 | Deliver publish result | Kafka · `pms.listing.publish.response` | PP-PMS-S02, BE-U09, INT-U02 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d11-be-component-room-catalogue-pms/01-pms-integration-walkthrough\|D11]] §2 bước 4, l.77 | 📝 PQ-42 | Partner Event Listener nhận ở group `pp-pms-partner-responses`. |
-| 10 | Apply result | in-process | PP-PMS-S02, INT-U02 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d11-be-component-room-catalogue-pms/01-pms-integration-walkthrough\|D11]] §2 bước 4, l.77 | 📝 PQ-42 · SM-16 T2 | Chuyển xác nhận vào Publication Service cho đúng phòng và version. |
-| 11 | Save published | JDBC | PP-PMS-S02 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d11-be-component-room-catalogue-pms/01-pms-integration-walkthrough\|D11]] §2 bước 4, l.77 | 📝 PQ-42 · SM-16 T2 | Lưu `PUBLISHED` và `pms_listing_id` để đối chiếu các luồng đặt phòng. |
-| 12 | Mark failed for retry | JDBC | PP-PMS-S02, INT-U03 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d11-be-component-room-catalogue-pms/01-pms-integration-walkthrough\|D11]] §2 bước 6, l.79 · [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d06-messaging-integration/01-messaging-integration-walkthrough\|D06]] §4.1 | 📝 PQ-42, PQ-52 · SM-16 T6 | PMS từ chối hoặc không trả lời thì mỗi lượt chờ 10 s, backoff 2/4/8 s. Hết lượt ghi `FAILED`. PMS Scheduler đưa về `PENDING_*` để thử lại. |
+| 7 | Deliver listing request | Kafka · `pms.listing.publish.request` | PP-PMS-S02, BE-U09 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d11-be-component-room-catalogue-pms/01-pms-integration-walkthrough\|D11]] §2 bước 4, l.78 · [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d06-messaging-integration/01-messaging-integration-walkthrough\|D06]] §7 l.268 | 📝 PQ-42 | Shared PMS nhận yêu cầu publish. |
+| 8 | Return publish result | Kafka · `pms.listing.publish.response` | PP-PMS-S02, BE-U09, INT-U02 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d11-be-component-room-catalogue-pms/01-pms-integration-walkthrough\|D11]] §2 bước 4, l.78 | 📝 PQ-42 | PMS trả kết quả tiếp nhận listing. |
+| 9 | Deliver publish result | Kafka · `pms.listing.publish.response` | PP-PMS-S02, BE-U09, INT-U02 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d11-be-component-room-catalogue-pms/01-pms-integration-walkthrough\|D11]] §2 bước 4, l.78 | 📝 PQ-42 | Partner Event Listener nhận ở group `pp-pms-partner-responses`. |
+| 10 | Apply result | in-process | PP-PMS-S02, INT-U02 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d11-be-component-room-catalogue-pms/01-pms-integration-walkthrough\|D11]] §2 bước 4, l.78 | 📝 PQ-42 · SM-16 T2 | Chuyển xác nhận vào Publication Service cho đúng phòng và version. |
+| 11 | Save published | JDBC | PP-PMS-S02 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d11-be-component-room-catalogue-pms/01-pms-integration-walkthrough\|D11]] §2 bước 4, l.78 | 📝 PQ-42 · SM-16 T2 | Lưu `PUBLISHED` và `pms_listing_id` để đối chiếu các luồng đặt phòng. |
+| 12 | Mark failed for retry | JDBC | PP-PMS-S02, INT-U03 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d11-be-component-room-catalogue-pms/01-pms-integration-walkthrough\|D11]] §2 bước 6, l.80 · [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d06-messaging-integration/01-messaging-integration-walkthrough\|D06]] §4.1 | 📝 PQ-42, PQ-52 · SM-16 T6 | PMS từ chối hoặc không trả lời thì mỗi lượt chờ 10 s, backoff 2/4/8 s. Hết lượt ghi `FAILED`. PMS Scheduler đưa về `PENDING_*` để thử lại. |
 
 Khung `alt` — `PMS accepts` (8–11) · `rejected or no reply` (12).
 
@@ -254,7 +260,7 @@ Mỗi block tương ứng một cặp Excalidraw/SVG. Các phần tử phẳng t
   "diagram": "09-1",
   "title": "[Sequence Diagram] Provider Portal - Booking Approval and Escrow",
   "slug": "sequence-booking-approval-escrow",
-  "date": "2026-11-27",
+  "date": "2026-11-30",
   "pending": [
     "PQ-48",
     "PQ-52"
@@ -610,7 +616,7 @@ Mỗi block tương ứng một cặp Excalidraw/SVG. Các phần tử phẳng t
   "diagram": "09-2",
   "title": "[Sequence Diagram] Provider Portal - Login, Refresh and Logout",
   "slug": "sequence-login-refresh-logout",
-  "date": "2026-11-27",
+  "date": "2026-11-30",
   "pending": [
     "PQ-48"
   ],
@@ -907,7 +913,7 @@ Mỗi block tương ứng một cặp Excalidraw/SVG. Các phần tử phẳng t
   "diagram": "09-3",
   "title": "[Sequence Diagram] Provider Portal - Booking Failover",
   "slug": "sequence-booking-failover",
-  "date": "2026-11-27",
+  "date": "2026-11-30",
   "pending": [
     "PQ-48",
     "PQ-52",
@@ -1182,7 +1188,7 @@ Mỗi block tương ứng một cặp Excalidraw/SVG. Các phần tử phẳng t
   "diagram": "09-4",
   "title": "[Sequence Diagram] Provider Portal - Search with Elasticsearch Fallback",
   "slug": "sequence-search-es-fallback",
-  "date": "2026-11-27",
+  "date": "2026-11-30",
   "pending": [
     "PQ-48",
     "PQ-52",
@@ -1406,7 +1412,7 @@ Mỗi block tương ứng một cặp Excalidraw/SVG. Các phần tử phẳng t
     {
       "from": "search_service",
       "to": "search_vn",
-      "label": "Run B1 full-text search",
+      "label": "Run PostgreSQL search",
       "tech": "JDBC / PostgreSQL FTS",
       "phase": "ES slow",
       "covers": [
@@ -1488,7 +1494,7 @@ Mỗi block tương ứng một cặp Excalidraw/SVG. Các phần tử phẳng t
   "diagram": "09-5",
   "title": "[Sequence Diagram] Provider Portal - Shared PMS Creates a Booking",
   "slug": "sequence-pms-create",
-  "date": "2026-11-27",
+  "date": "2026-11-30",
   "pending": [
     "PQ-42",
     "PQ-48",
@@ -1809,12 +1815,11 @@ Mỗi block tương ứng một cặp Excalidraw/SVG. Các phần tử phẳng t
   "diagram": "09-6",
   "title": "[Sequence Diagram] Provider Portal - Publish Rooms to Shared PMS",
   "slug": "sequence-pms-publish",
-  "date": "2026-11-27",
+  "date": "2026-11-30",
   "pending": [
     "PQ-42",
     "PQ-48",
-    "PQ-52",
-    "PQ-64"
+    "PQ-52"
   ],
   "elements": [
     {
@@ -1857,7 +1862,7 @@ Mỗi block tương ứng một cặp Excalidraw/SVG. Các phần tử phẳng t
       "external": false,
       "name": "Listing Event Listener",
       "tech": "Spring Kafka",
-      "desc": "Reads room listing changes",
+      "desc": "Reads listing source changes",
       "covers": [
         "PP-PMS-S02",
         "BE-U02"

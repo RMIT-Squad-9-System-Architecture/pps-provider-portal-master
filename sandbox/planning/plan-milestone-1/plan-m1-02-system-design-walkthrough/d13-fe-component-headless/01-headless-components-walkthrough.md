@@ -9,7 +9,7 @@ created: 2026-11-25
 # 🧠 D13 - Walkthrough Headless Components
 
 > [!abstract] Tóm tắt
-> Headless component **của D12**: hành vi dùng lại, không markup, không service, không nghiệp vụ. Trọng tâm là `useHeadlessTable`, dùng cho danh sách booking và danh sách phòng. **H1 → H7 team duyệt 2026-11-28** (PQ-59). Sơ đồ ở đây là **bản làm việc**; sơ đồ chính thức là S2-08 (#37) do Minh vẽ.
+> Headless component **của D12**: hành vi dùng lại, không markup, không service, không nghiệp vụ. Trọng tâm là `useHeadlessTable`, dùng cho danh sách booking và danh sách phòng. **H1 → H7 team duyệt 2026-11-28** (PQ-59). Sơ đồ ở đây là **bản làm việc**; sơ đồ chính thức là [[technical-documents/c4/07-component-headless|C4 07]] (S2-08, #37), vẽ 2026-11-30, chờ review.
 
 **Điều hướng:** ⬆ [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d13-fe-component-headless/00-index|D13 Index]] · ← Prev [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d12-fe-component-business/01-booking-components-walkthrough|D12 Booking Components]] · Next → [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d14-feature-flow-traces/00-index|D14 Feature Flow Traces]]
 
@@ -38,7 +38,7 @@ created: 2026-11-25
 | D12 | Loader, hành động trên dòng, template | ✅ PQ-59 (2026-11-28) |
 | [[knowledge/w3/03-headless-component\|W3 Headless]], [[knowledge/w3/06-interactive-c4-labs\|W3 Labs]] | Định nghĩa và quy tắc phụ thuộc | Kiến thức khóa học |
 
-**Sở hữu:** issue #78 giao Hải **design note** D13; issue #37 (S2-08) giao **Minh** vẽ sơ đồ chính thức, Hải review. Note này không thay sơ đồ đó.
+**Sở hữu:** issue #78 giao Hải **design note** D13; issue #37 (S2-08) giao **Minh** vẽ sơ đồ chính thức, Hải review. Note này không thay sơ đồ đó. Ngày 2026-11-30 Tran Dinh Hai quyết định tự vẽ sơ đồ này ([[technical-documents/c4/07-component-headless|C4 07]]).
 
 ## 2. Các component
 
@@ -65,6 +65,8 @@ created: 2026-11-25
 | H7 | Phím tắt và thuộc tính `aria` nằm trong hook |
 
 Mũi tên nét đứt trên hình là **gọi ngược qua hàm được truyền vào**, không phải import. Headless không có mũi tên tới HttpUtil, State Management hay Gateway.
+
+Trên [[technical-documents/c4/07-component-headless|C4 07]], Booking Components và Property Components còn có mũi tên tới Reusable Components (quan hệ đã có ở D09): nút, ô nhập và hộp thoại của hai gói dùng hành vi headless qua đó.
 
 ## 3. Hợp đồng của headless table
 
@@ -129,9 +131,12 @@ sequenceDiagram
 | Template | `BookingRow`: dòng có huy hiệu | `RoomCard`: thẻ có ảnh |
 | Hành động trên dòng | Xem, archive | Sửa, archive phòng |
 | Làm mới | 15 s | Không |
+| Dùng thêm | - | Kết quả provider tìm phòng (CL-04, 2026-12-01): cùng `useHeadlessTable` và `RoomCard`, thêm rating; không thêm hook |
 | Giống nhau | Phân trang keyset, hủy, chọn dòng, trạng thái rỗng / lỗi, phím, `aria` | |
 
 Hai hành động archive dùng chung `useActionButton` và `useConfirm`, nhưng nghĩa khác nhau: archive **quy trình** booking khác archive **phòng**. Headless không biết sự khác nhau đó, đúng ý H4.
+
+**Ngôn ngữ (F11, 2026-12-01):** headless không chứa chữ nào. Nhãn, thông báo và `aria-label` do UI của từng gói dịch bằng `useT` rồi truyền vào qua props, nên đổi ngôn ngữ không đụng tới hook (đúng ý Forum D08: trang tự tùy biến). Chi tiết: [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d09-frontend-container/02-i18n-design|D09 i18n]].
 
 ## 6. Bằng chứng FE-U01, FE-U02
 
@@ -157,7 +162,7 @@ Chưa có code; làm ở M2.
 
 | ID | Đáp ứng ở |
 |---|---|
-| ARCH-D03 (component 2) | Bản làm việc §2; chính thức ở S2-08 |
+| ARCH-D03 (component 2) | Bản làm việc §2; chính thức ở [[technical-documents/c4/07-component-headless\|C4 07]] (S2-08) |
 | FE-U01, FE-U02 | §5, §6 |
 | FE-M01, FE-M02, FE-M03 | §6 |
 | FE-L03, FE-L04 | Headless không có service; hook của gói nghiệp vụ gọi service |
@@ -167,7 +172,7 @@ Chưa có code; làm ở M2.
 | Hạng mục D01 | Đề xuất cập nhật |
 |---|---|
 | FE-U01, FE-U02 | Thêm D13 §6 |
-| ARCH-D03 (component 2) | Trỏ D13 tạm, đổi sang sơ đồ S2-08 khi có |
+| ARCH-D03 (component 2) | Trỏ [[technical-documents/c4/07-component-headless\|C4 07]] |
 
 Câu hỏi còn mở: [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/00-index|sổ PQ]] (PQ-59 đã chốt 2026-11-28).
 
@@ -175,7 +180,7 @@ Câu hỏi còn mở: [[sandbox/planning/plan-milestone-1/plan-m1-02-system-desi
 
 | Design | Phải làm |
 |---|---|
-| S2-08 (#37, Minh) | Vẽ sơ đồ chính thức từ §2; giữ tên component và mũi tên gọi ngược nét đứt |
+| S2-08 (#37) | Đã vẽ ở [[technical-documents/c4/07-component-headless\|C4 07]] từ §2, chờ review: giữ tên component và mũi tên gọi ngược nét đứt |
 | S2-10 | Đối chiếu tên với frontend container |
 | D14 | Không cần vẽ headless trong sequence, trừ khi giải thích danh sách |
 | D17 | Ví dụ maintainability, extensibility: §5, §10 |

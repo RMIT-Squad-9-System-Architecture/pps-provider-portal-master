@@ -36,6 +36,9 @@ aliases: [Milestone 1 Report Template, M1 Report Template]
 | Trích dẫn | `\cite{}` tới brief, SRS, clarifications/forum; mọi giả định có cột Source |
 | Sơ đồ C4 | Export PNG từ Excalidraw trong `technical-documents/c4/` (theo AGENTS §3a) rồi đặt vào `figures/` |
 
+> [!info] Bản đang viết
+> Skeleton đã được tách thành bộ LaTeX nhiều file tại [[documents/reports/m1-report/00-index|documents/reports/m1-report]] (2026-11-29, [[sandbox/planning/plan-milestone-1/plan-m1-04-m1-report/00-index|PLAN-M1-04]]). Viết report ở đó, không viết vào skeleton.
+
 > [!warning] Không sửa file tham chiếu
 > Giữ nguyên `report.tex`, các PDF và `contribution-form.tex`. Report thật của nhóm nên được copy từ `m1-report-skeleton.tex` sang vị trí soạn report (ví dụ `documents/` hoặc thư mục submission) — khi tạo, cập nhật index tương ứng.
 

@@ -73,6 +73,13 @@ Lượt rà Obsidian cập nhật AC-26(h) và quy ước xuống dòng của k�
 | Giao thức partner và thông số vận hành | Chờ các quyết định trong [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/00-index\|Pending Questions]]. |
 | Review D14 | 🟡 Có tài liệu và sơ đồ v1 trên nhánh `feature/minh/d11-d14`, chờ review. |
 
+## 7. Chữ trên sơ đồ (2026-11-30)
+
+**Quyết định (người dùng, 2026-11-30):** sáu sequence bỏ dòng "Open proposals: PQ-…" và không ghi mã nội bộ trong nhãn (bước 10 của S4 đổi thành "Run PostgreSQL search").
+
+- **Lý do:** người đọc report không hiểu mã nội bộ.
+- **Đổi lại:** nhìn sơ đồ không còn biết phần nào là đề xuất; bảng message của note 09 giữ trạng thái, và report phải tự ghi *proposed* cho phần còn mở.
+
 ## 🔗 Liên kết kiến thức
 
 - [[technical-documents/c4/09-sequence-feature-flows|C4 09 - Feature Flow Traces]]

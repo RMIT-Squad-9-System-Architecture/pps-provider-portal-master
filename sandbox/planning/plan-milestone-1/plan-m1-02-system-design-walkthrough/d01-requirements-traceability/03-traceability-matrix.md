@@ -119,7 +119,7 @@ Cột "Phủ" hiện tất cả ⚪ (mới đề xuất) vì chưa có design n�
 | PP-ROOM-M02 | ✅ | RES + FE | `Reservation`, `WorkflowArchive` | REST qua GW | D04, D10, D12 | ⚪ |
 | PP-ROOM-U02 | 🔀 | SRH | như PP-SEARCH-U02 | Kafka | D06, D11 | ⚪ |
 | PP-SEARCH-S01 | ✅ | SRH | `ProviderSearchDocument` | Kafka (CP) | D05, D06, D11 | ⚪ |
-| PP-SEARCH-S02 | ✅ | SRH | `ProviderSearchDocument`, `RatingSummarySnapshot` | Kafka (CP) | D04, D11 | ⚪ |
+| PP-SEARCH-S02 | ✅ | SRH | `ProviderSearchDocument`, `RatingSummarySnapshot` | Kafka (CP); REST `/search/**` (provider, CL-04) | D04, D07, D09, D11 | ⚪ |
 | PP-SEARCH-S03 | ✅ | SRH | `RoomListing` (read model) | Kafka (CP) | D11 | ⚪ |
 | PP-SEARCH-M01 | ✅ 🎁 | SRH | FTS index (`search_vector TSVECTOR`) | Kafka (CP) | D05, D11 | ⚪ bonus CL-01 · G11 |
 | PP-SEARCH-M02 | ✅ | SRH | (keyset cursor) | Kafka (CP) | D06 | ⚪ |

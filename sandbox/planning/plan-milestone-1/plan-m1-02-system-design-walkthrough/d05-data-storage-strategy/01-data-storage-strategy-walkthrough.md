@@ -239,6 +239,16 @@ Mức cơ sở ở trần contract gồm: nền 0.30, `ALL` 0.15, `ANY` 0.325, b
 
 **Đo ở GĐ2**, thay số giả định và giữ nguyên công thức: `docker stats` lúc rỗi 10 phút cho phần nền; chạy riêng từng loại thao tác ở tốc độ cố định 5 phút, lấy (CPU đo được - nền) / số thao tác mỗi giây; rồi chạy hỗn hợp ở hai mức tải với ba trường hợp ES bình thường, B1, ES bị làm chậm.
 
+**Tải thêm của ba bản sao ở PMS Integration (D18-7, thêm 2026-11-30, 📝 ước tính, chưa đo).** `pms_integration` có thêm `provider_replica`, `branch_replica`, `listing_replica`. Event phòng đã nằm trong chi phí ở bảng trên (dòng tạo booking và đổi phòng). Phần thêm là đọc `provider-changed`, `branch-changed` và gửi lại phòng đang chia sẻ. Giả định ở trần contract: 0.05 thay đổi provider hoặc branch mỗi giây (3 mỗi phút), mỗi thay đổi ghi một dòng bản sao rồi gửi lại 20 phòng.
+
+| Mức | Ghi bản sao (ms) | Gửi lại mỗi phòng (ms) | Tải thêm (vCPU) | % của 2 vCPU |
+|---|---|---|---|---|
+| Thấp | 0.5 | 1 | 0.001 | 0.05% |
+| Cơ sở | 1 | 2 | 0.002 | 0.10% |
+| Cao | 3 | 5 | 0.005 | 0.26% |
+
+Trần contract ở mức cơ sở vẫn khoảng 1.00 vCPU (50%), ở mức cao vẫn khoảng 111%; ở demo phần thêm không đáng kể. Không mốc 70% hay 85% nào đổi, nên các bảng ở trên giữ nguyên. Lần đầu group `pp-pms-main` đọc hai topic compact từ đầu là tải một lần, **chưa ước tính**; đo ở GĐ2. Phần này do Tran Dinh Hai thêm, chờ Tran Nhat Minh review.
+
 ## 4. Shard key và định tuyến
 
 ### 4.1. Shard key
@@ -399,6 +409,7 @@ Consumer ghi vào nhiều shard xem §6.2.
 ### 6.3. Dựng lại bản sao đọc (D06, đề xuất PQ-52)
 
 - Năm topic full-state dùng `compact`: `pp.account.provider-changed`, `pp.catalogue.branch-changed`, `pp.catalogue.listing-changed`, `pp.booking.inventory-changed`, `pp.rating.summary-updated`. Snapshot mang phiên bản nguồn, thể hiện xóa/ngừng hiệu lực bằng trạng thái. `pp.booking.status-changed` là sự kiện nghiệp vụ giữ theo thời gian (`delete`).
+- PMS Integration cũng giữ bản sao từ ba topic provider, branch, phòng (D18-7, 2026-11-30, chờ Tran Nhat Minh review). Dựng lại ba bảng này theo cùng cách và chỉ ghi bản sao; việc gửi lại phòng lên Shared PMS đối soát riêng trước khi bật.
 - DB đọc mất nhưng nguồn và log còn lành: dừng group bị ảnh hưởng, dựng projection và kho dẫn xuất trống hoặc chứng minh đủ tập key, phát lại từ đầu đến watermark. Dùng `source_version` theo key và inbox mới cho lần dựng. Chạy ở chế độ chỉ cập nhật projection và dữ liệu dẫn xuất. Đối soát key, số lượng, phiên bản và trạng thái disable trước cắt chuyển.
 - DB nguồn rollback hoặc mất Kafka: dừng ghi/relay trong phạm vi ảnh hưởng, fence writer và routing cũ, đối soát nguồn với hiệu ứng bên ngoài và phần dữ liệu ngoài RPO. Phát snapshot nguồn vào generation mới có định danh ngoài miền backup hoặc cô lập topic/group bằng ACL. Dựng staging, gồm Redis/Elasticsearch nếu phụ thuộc, bắt kịp watermark, kiểm key mồ côi và phiên bản rồi mới cắt chuyển, giữ đường quay lại. Phiên bản Account phải tăng xuyên shard. Lịch sử request/outcome và hiệu ứng Booking/PayPal/CP/PMS cần đối soát riêng. **Phạm vi M2:** khi mất Máy 6 thì không chạy các bước này, vì M2 không có quy trình dựng lại Máy 6 (D15 V11, PQ-63, 2026-11-28); đoạn này còn là mô tả thiết kế theo đề xuất PQ-52.
 
@@ -447,14 +458,14 @@ WHERE b.city_code = :city_code
   AND (:q IS NULL OR p.name_normalized LIKE '%' || :q || '%' ESCAPE '\')
   AND (:categories IS NULL OR p.provider_category = ANY (:categories))
   AND (:room_types IS NULL OR x.room_type = ANY (:room_types))
-  AND (:amenities  IS NULL OR x.amenities && :amenities)
+  AND (:amenities  IS NULL OR x.amenities @> :amenities)
 GROUP BY p.provider_id, rs.overall_average, p.name_normalized
 -- + điều kiện keyset của §7.5
 ORDER BY rs.overall_average DESC NULLS LAST, p.name_normalized COLLATE "C", p.provider_id
 LIMIT :limit + 1
 ```
 
-Đây là dạng đầy đủ để đọc; code **ghép động** các điều kiện tùy chọn thay cho `IS NULL OR` để dùng được index. `available_rooms` là cách viết gọn của phép lọc `quantity - max(held + confirmed) >= :rooms` trên các đêm ở; không có ngày thì `quantity >= :rooms`. Với `ANY`, điều kiện keyset nằm ở `HAVING`. `he` → khớp "Sheraton Hotel" và "Henry Suites". Giá trị trong một bộ lọc là lựa chọn thay thế (`&&`, `= ANY`), các bộ lọc nối AND. Index: GIN `gin_trgm_ops` trên `name_normalized`, B-tree `(city_code, provider_id)`. Từ khóa 1 - 2 ký tự không dùng được trigram nên quét trong phạm vi city; chấp nhận ở quy mô bài. `q` rỗng sau chuẩn hóa thì coi như không có `q` (nếu không `LIKE '%%'` khớp mọi tên). Chữ Thái tìm chuỗi con không cần tách từ; `pg_trgm` có sinh trigram cho chữ Thái hay không tùy `lc_ctype`, không sinh thì `LIKE` **vẫn đúng**, chỉ chậm hơn (kiểm bằng `show_trgm` ở GĐ2).
+Đây là dạng đầy đủ để đọc; code **ghép động** các điều kiện tùy chọn thay cho `IS NULL OR` để dùng được index. `available_rooms` là cách viết gọn của phép lọc `quantity - max(held + confirmed) >= :rooms` trên các đêm ở; không có ngày thì `quantity >= :rooms`. Với `ANY`, điều kiện keyset nằm ở `HAVING`. `he` → khớp "Sheraton Hotel" và "Henry Suites". Trong `roomTypes` và `providerCategories`, các giá trị là lựa chọn thay thế (`= ANY`). Trong `amenities`, một listing phải có **đủ mọi** giá trị (`@>`), và loại phòng cũng kiểm trên chính listing `x` đó, nên hai listing không cộng lại thành một kết quả; `sum(x.available)` chỉ cộng các listing qua bộ lọc. Các bộ lọc nối AND. Theo contract 1.0.0 (commit 7fe521c) và phần 1 của PMS contract; sửa 2026-12-01, trước là `&&` (OR), Tran Dinh Hai sửa, Tran Nhat Minh và Luong Chi Bach đồng ý. Danh sách `amenities` rỗng không lọc gì (`x.amenities @> '{}'` luôn đúng). Index: GIN `gin_trgm_ops` trên `name_normalized`, B-tree `(city_code, provider_id)`. Từ khóa 1 - 2 ký tự không dùng được trigram nên quét trong phạm vi city; chấp nhận ở quy mô bài. `q` rỗng sau chuẩn hóa thì coi như không có `q` (nếu không `LIKE '%%'` khớp mọi tên). Chữ Thái tìm chuỗi con không cần tách từ; `pg_trgm` có sinh trigram cho chữ Thái hay không tùy `lc_ctype`, không sinh thì `LIKE` **vẫn đúng**, chỉ chậm hơn (kiểm bằng `show_trgm` ở GĐ2).
 
 ### 7.3. `ANY` bằng Elasticsearch + PostgreSQL
 

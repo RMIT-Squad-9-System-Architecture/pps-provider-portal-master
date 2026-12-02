@@ -21,6 +21,7 @@ created: 2026-11-25
 | 4 | [[#4. Trade-off và rủi ro]] |
 | 5 | [[#5. Tác động tới quality attributes]] |
 | 6 | [[#6. Trạng thái phê duyệt]] |
+| 7 | [[#7. Sửa sơ đồ 2026-11-30]] |
 
 ## 1. Bối cảnh
 
@@ -47,6 +48,7 @@ Giải thích: [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walk
 | F8 | Headless không import service, State hay gói nghiệp vụ | Dùng lại và test độc lập (FE-U02) |
 | F9 | Danh sách booking hỏi lại mỗi 15 s khi tab đang hiện | Không có yêu cầu thời gian thực; không mở thêm kênh |
 | F10 | URL backend đọc lúc khởi động từ file cấu hình | Một image chạy được mọi môi trường |
+| F11 | Đa ngôn ngữ chỉ ở client: `en` (mặc định), `vi`, `th`; ngôn ngữ ở đầu URL; nhãn trong `en.ts`, `vi.ts`, `th.ts` có kiểu chung (container Locale Messages); ngày, số, USD định dạng bằng `Intl`, năm Dương lịch ([[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d09-frontend-container/02-i18n-design\|D09 i18n]]) | Provider ở VN và TH; backend đã trả mã lỗi nên không phải sửa; thêm ngôn ngữ chỉ thêm một file (extensibility). Không có ID requirement: phần mở rộng của team |
 
 ## 3. Lựa chọn thay thế đã cân nhắc
 
@@ -59,7 +61,7 @@ Giải thích: [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walk
 | F2 | Micro-frontend | Quá nặng cho 3 người, không có yêu cầu |
 | F3 | Next.js | Render phía server làm token trong bộ nhớ và cookie phức tạp hơn; app sau đăng nhập không cần SEO |
 | F3 | Context API thay Redux | Mỗi lần đổi làm render lại rộng; khó tách lớp state rõ |
-| F3 | Thư viện headless có sẵn (Radix, TanStack Table) | Dùng được nhưng không chứng minh team tự tách hành vi; phần bảng tự viết để trình bày FE-U02 |
+| F3 | Thư viện headless có sẵn (Radix, TanStack Table) | Dùng được nhưng không chứng minh team tự tách hành vi; phần bảng tự viết để trình bày FE-U02. [[assignment-requirements/forum-qna/discussion-08/03-interpretation\|Forum D08]] (2026-12-01): thầy cho dùng thư viện như ShadCN, Radix để làm đẹp hoặc dùng lại cấu trúc HTML, miễn headless để component nghiệp vụ tùy biến theo trang; M2 vẫn dùng được chúng cho dialog, select, popover |
 | F4 | Mọi dữ liệu server vào Redux | Dữ liệu cũ, nhiều code đồng bộ |
 | F4 | TanStack Query | Thêm một lớp cache phải giải trình; hook của gói đã đủ |
 | F5 | `BroadcastChannel` chia sẻ access token | Đưa token ra khỏi bộ nhớ của tab |
@@ -67,6 +69,10 @@ Giải thích: [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walk
 | F8 | Headless nhận service (slide W3 truyền service vào hook) | Truyền **hàm** tải dữ liệu đạt cùng mục đích mà headless không biết service |
 | F9 | WebSocket, SSE | Thêm kênh giữ kết nối qua Gateway, không có requirement |
 | F10 | URL nằm trong bản build | Mỗi môi trường phải build lại |
+| F11 | Dịch ở backend (`Accept-Language`) | Sửa mọi service và contract; mã lỗi đã đủ |
+| F11 | Ngôn ngữ chỉ ở `localStorage` hay cookie | Gửi link thì mất ngôn ngữ |
+| F11 | Tên miền con theo ngôn ngữ | Thêm DNS, chứng chỉ, CORS, cookie (D07 E2) |
+| F11 | JSON với `react-i18next` | Khóa không được TypeScript kiểm; có thể dùng ở M2 nếu cần |
 
 ## 4. Trade-off và rủi ro
 
@@ -79,6 +85,9 @@ Giải thích: [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walk
 | Polling trễ tối đa 15 s | Chấp nhận; có nút tải lại |
 | Luật kiểm ở FE lệch BE | BE là nguồn đúng; test cùng bộ ví dụ |
 | SSO làm mất trang đang nhập | Cảnh báo trước khi chuyển sang Google |
+| Thiếu bản dịch, dịch sai (F11) | Kiểu `Messages = typeof en` báo thiếu khóa lúc build; người nói tiếng Việt, tiếng Thái đọc lại trước demo |
+| `th-TH` mặc định ghi năm Phật lịch (F11) | Dùng `th-TH-u-ca-gregory` |
+| Email từ backend vẫn tiếng Anh (F11) | Giới hạn đã biết của cách chỉ làm ở client |
 
 ## 5. Tác động tới quality attributes
 
@@ -98,6 +107,20 @@ Giải thích: [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walk
 | Nơi giữ token (D07 E2) | ✅ Tran Dinh Hai 2026-11-25 |
 | F1 → F10 | ✅ Team PP 2026-11-28 (PQ-58): theo đề xuất |
 | Sơ đồ v1 | 📝 Chờ review; v2 ở S2-10 sau D12, D13 |
+| F11 và sơ đồ v2.1 (Locale Messages) | 📝 Tran Dinh Hai đề xuất 2026-12-01 theo yêu cầu của Luong Chi Bach; chờ team review |
+
+## 7. Sửa sơ đồ 2026-11-30
+
+Tran Dinh Hai chốt, chờ team review. Không đổi các quyết định đã duyệt ở mục 2.
+
+| Thay đổi | Vì sao |
+|---|---|
+| Sơ đồ một trang dọc, không chia view | Chữ đọc được trong report (6,4 pt). CL-03 cho chia nhưng không bắt buộc; muốn chia Container diagram thì nhóm hiểu là cần hỏi thêm |
+| Chữ trắng trên container và hệ thống ngoài | Theo C4 Rules §2 và D08 hiện tại |
+| Loại của ba hệ thống ngoài ghi như D08 | Một thứ một tên ở mọi sơ đồ (ARCH-D06) |
+| Reusable → Headless là `[props]`, có cả hộp thoại | Khớp C4 07: Reusable đi qua component headless, component đó mới gọi hook |
+| Nhãn quan hệ dưới 6 từ | C4 Level Rules §1 |
+| Xếp lại để mũi tên vào giữa cạnh hộp; mỗi hệ thống ngoài đứng dưới gói gọi nó | Nhiều mũi tên chạm sát góc hộp nên khó đọc (Tran Dinh Hai xem sơ đồ). Đổi thứ tự bảy gói trên hình, không đổi gói hay quan hệ |
 
 ## 🔗 Liên kết kiến thức
 - [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d09-frontend-container/01-frontend-architecture-walkthrough|D09 Walkthrough]]

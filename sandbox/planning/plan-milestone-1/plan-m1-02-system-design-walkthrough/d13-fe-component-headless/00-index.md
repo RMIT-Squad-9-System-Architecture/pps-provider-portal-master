@@ -18,7 +18,8 @@ aliases: [PLAN-M1-02 D13, FE Component 2 - Headless Component]
 | # | Note | Nội dung |
 |---|---|---|
 | 01 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d13-fe-component-headless/01-headless-components-walkthrough\|Walkthrough]] | Component, hợp đồng headless table, hành vi khó, bằng chứng FE-U01, kiểm thử, vấn đáp |
-| 02 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d13-fe-component-headless/02-headless-components-view.excalidraw\|Headless Components View]] | Sơ đồ Excalidraw **bản làm việc**, đầu vào cho sơ đồ chính thức S2-08 (#37, Minh) |
+| 02 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d13-fe-component-headless/02-headless-components-view.excalidraw\|Headless Components View]] | Sơ đồ Excalidraw **bản làm việc**, đầu vào của sơ đồ chính thức [[technical-documents/c4/07-component-headless\|C4 07]] (S2-08, #37) |
+| - | [[technical-documents/c4/07-component-headless\|C4 07]] | Sơ đồ **chính thức** (S2-08), v1 2026-11-30, chờ review |
 
 Lý do: [[design-rationales/frontend-design-rationales/03-booking-and-headless-components-rationale|Rationale FE 03]] · Bàn giao: [[sandbox/handoffs/handoffs-milestone-1/ho-m1-06-s1-29-edge-frontend-design/03-d12-d13-frontend-components-handoff|HO-M1-06 D12, D13]].
 

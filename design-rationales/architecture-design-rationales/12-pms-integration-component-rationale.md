@@ -7,7 +7,7 @@ created: 2026-11-26
 # 🔌 PMS Integration Service Component (D11) - Design Rationale
 
 > [!abstract] Tóm tắt
-> D11 là component diagram thứ hai của backend (ARCH-D02). Tran Nhat Minh chốt 17 component theo bốn tầng L1, sáu element ngoài ranh giới, walkthrough chín mục và cách ghi họ topic `pms.*` ngày 2026-11-26. Bản vẽ dùng mũi tên nét liền với động từ ngắn theo quyết định ngày 2026-11-27. Họ topic và chi tiết giao thức nằm trong đặc tả. Giao thức với Shared PMS là **PP đề xuất**, chờ CP và Squad 10 (PQ-42). Phần lấy từ D07 đã duyệt (PQ-61, 2026-11-28); phần D05, D06 chờ PQ-48, PQ-52.
+> D11 là component diagram thứ hai của backend (ARCH-D02). Tran Nhat Minh chốt 17 component theo bốn tầng L1, sáu element ngoài ranh giới, walkthrough chín mục và cách ghi họ topic `pms.*` ngày 2026-11-26. Ngày 2026-11-30 sơ đồ thành 18 component theo D11-10 (Tran Dinh Hai, chờ Tran Nhat Minh review). Bản vẽ dùng mũi tên nét liền với động từ ngắn theo quyết định ngày 2026-11-27. Họ topic và chi tiết giao thức nằm trong đặc tả. Giao thức với Shared PMS là **PP đề xuất**, chờ CP và Squad 10 (PQ-42). Phần lấy từ D07 đã duyệt (PQ-61, 2026-11-28); phần D05, D06 chờ PQ-48, PQ-52.
 
 **Điều hướng:** [[design-rationales/00-index|Design Rationales]] · [[design-rationales/architecture-design-rationales/00-index|Architecture Rationale Index]] · ← Prev [[design-rationales/architecture-design-rationales/08-booking-service-component-rationale|Booking Service Component]]
 
@@ -40,9 +40,10 @@ Quy trình: deep interview bốn vòng (độ mơ hồ cuối 17%), rồi kế h
 | D11-4 | **Walkthrough chín mục**: mua gói, publish, quote, create, cancel và outcome, rating, hết hạn, khi hỏng, độ phủ | Tran Nhat Minh, 2026-11-26 (Q3) |
 | D11-5 | **Gom theo họ topic** `pms.listing.*`, `pms.reservation.*`, `pms.rating.snapshot`. Bản hiện tại để họ topic, tên đầy đủ, group và thời gian tại đặc tả §4, kèm nhãn PQ-42. | Tran Nhat Minh, 2026-11-26 (Q4); vị trí nhãn theo quyết định trình bày 2026-11-27 |
 | D11-6 | **Partner Booking Relay Service là component duy nhất gửi thẳng lên Kafka**: request `pp.pms.*.request` sau khi ghi request chờ, reply `pms.reservation.*` sau khi commit. Subscription và Publication ghi outbox trong cùng giao dịch; Outbox Relay chỉ phát outbox | Plan v3, theo D06 §4.2, §4.6 và mẫu `listener_responses` của D10; 📝 PQ-52 |
-| D11-7 | **Mũi tên lấy từ state machine**: thêm Subscription Service → Publication Service (SM-14 T2, T4 kích hoạt SM-16 T1, T4), Publication Service → PMS Subscription (kiểm gói, PP-PMS-S02), Partner Booking Relay Service → PMS Subscription và Shared Room Publication (guard SM-17 T1). Đặc tả §3 có bảng component chịu trách nhiệm cho mọi chuyển trạng thái SM-14 → SM-17 | Plan v3 (Architect vòng 1) |
+| D11-7 | **Mũi tên lấy từ state machine**: thêm Subscription Service → Publication Service (SM-14 T2, T4 kích hoạt SM-16 T1, T4; bổ sung 2026-11-30 theo D18-3: T2 của gói nối tiếp kích hoạt SM-16 T3, T4 chỉ gỡ phòng khi không có gói nối tiếp), Publication Service → PMS Subscription (kiểm gói, PP-PMS-S02), Partner Booking Relay Service → PMS Subscription và Shared Room Publication (guard SM-17 T1). Đặc tả §3 có bảng component chịu trách nhiệm cho mọi chuyển trạng thái SM-14 → SM-17 | Plan v3 (Architect vòng 1) |
 | D11-8 | **Dữ liệu vẽ lưu `json` thường**, sinh bằng script từ spec JSON như D10-8, kiểm bằng `check_d11.js` viết từ plan | Plan v3; D02 đã giải nén ở `ed97be8` để diff đọc được |
 | D11-9 | **Bảng quy ước state machine Q2** thêm một câu: request/response được gửi thẳng theo D06 §4.2, §4.6; event đổi trạng thái vẫn qua outbox | Plan v3 (N2); 📝 PQ-52 |
+| D11-10 | **Thêm domain model Listing Source Replica** giữ ba bản sao provider, branch, phòng (D18-7); Listing Event Listener nhận cả ba topic. Sơ đồ thành 18 component, thêm `publication_source` và `repo_map_source`. Lý do: người xem thấy dữ liệu sao tách khỏi trạng thái đăng phòng, trong khi ba topic đều là nguyên liệu của một tin đăng nên một listener nhận chung | Tran Dinh Hai 2026-11-30 |
 
 Phản hồi ngày 2026-11-26 dẫn đến việc vẽ bốn khung nét đứt cho các tầng L1. PayPal Client và Outbox Relay nằm ngoài bốn khung tầng, trong ranh giới PMS Integration Service.
 
@@ -54,6 +55,7 @@ Ngày 2026-11-27, người dùng chốt mũi tên nét liền và nhãn động 
 |---|---|---|
 | Request chờ | Box Pending Request Store riêng (18 component) | Thêm box mà không thêm trách nhiệm; tách khỏi giao dịch của Relay Service làm mất tính nguyên tử |
 | Số component | Gộp listener còn 12–14 box | Mất truy vết group Kafka và hướng của từng luồng (INT-U02) |
+| Chỗ đặt ba bản sao (D11-10) | Gộp vào Shared Room Publication, giữ 17 component · thêm cả listener riêng cho provider, branch và domain model (19 component) | Gộp thì một domain model chứa cả trạng thái đăng lẫn dữ liệu của service khác, người xem không thấy bản sao · thêm hai box và bốn mũi tên trên hình đã dày, rủi ro đường rối ngay trước ngày đóng băng |
 | Ngoài ranh giới | Vẽ box Booking, hoặc Booking và Catalogue | Lệch D10-4; PMS Integration chỉ trao đổi với hai service này qua Kafka, nhãn topic đủ cho ARCH-D04 |
 | Tên topic | Ghi đủ `pms.*` trên sơ đồ | PQ-42 chưa gửi; D18 đổi tên thì phải vẽ lại |
 | Tên topic | Hoãn phần Shared PMS tới D18 | Mất ARCH-D02 (đối tác) trên sơ đồ trong lúc chờ |
@@ -78,6 +80,8 @@ Rủi ro mở: hai câu hỏi mới phát sinh ở D11. PQ-65: khóa của `pms.
 
 **Cập nhật 2026-11-29.** PQ-65 đóng theo D18-2: rating theo `providerId`, ERD v0.2.1 đã theo. PQ-55 được CP đồng ý ngày 2026-11-28 (K81 → K85) và vẫn chờ Squad 10; walkthrough D11 §4, §5 và đặc tả §3 đã cập nhật. Sơ đồ C4 05 không đổi.
 
+**Cập nhật 2026-11-30.** PQ-64 đóng theo D18-7: PMS Integration giữ ba bản sao provider, branch và phòng đã bật chia sẻ. Walkthrough D11 và đặc tả C4 05 đã sửa phần chữ (sửa 2026-11-30, Tran Dinh Hai, chờ Tran Nhat Minh review); hình C4 05 cập nhật cùng ngày theo D11-10.
+
 ## 5. Tác động tới quality attributes
 
 | Thuộc tính | Tác động |
@@ -95,12 +99,21 @@ Rủi ro mở: hai câu hỏi mới phát sinh ở D11. PQ-65: khóa của `pms.
 |---|---|
 | D11-1 → D11-5 | ✅ Tran Nhat Minh chốt 2026-11-26 |
 | D11-6, D11-9 | 📝 Theo D06, chờ PQ-52 |
+| D11-10 | ✅ Tran Dinh Hai 2026-11-30 · ⏳ Tran Nhat Minh review |
 | D11-7, D11-8 | 📝 Plan v3, chờ review của team |
 | Giao thức với Shared PMS (PM1 → PM13) | 🤝 PP đề xuất, chờ CP và Squad 10 (PQ-42); kết quả chưa biết PQ-55 (CP đồng ý, chờ Squad 10) |
 | Phần D05, D07 dùng trong D11 | 📝 PQ-48 · ✅ PQ-61 (D07) |
-| PQ-64 | ⏳ Mở cho team PP |
+| PQ-64 | ✅ Đóng theo D18-7 (Tran Dinh Hai 2026-11-29) |
 | PQ-65 | ✅ Đóng theo D18-2 (Tran Dinh Hai 2026-11-28) |
 | Review của team cho D11 | ⏳ Chưa có |
+
+## 7. Vị trí sơ đồ (2026-11-30)
+
+**Quyết định (người dùng, 2026-11-30):** bốn view chia theo [[assignment-requirements/clarifications/03-2026-11-30-c4-diagram-views|CL-03]] ở `technical-documents/c4/` là sơ đồ nộp. [[technical-documents/c4/05-component-pms-integration-service.excalidraw|Sơ đồ đầy đủ]] làm bản tham chiếu, ở `technical-documents/c4/`.
+
+- **Thay đổi cùng ngày:** ban đầu sơ đồ đầy đủ chuyển sang folder planning D11; sau đó người dùng đưa nó trở lại `technical-documents/c4/`, cạnh bốn view.
+- **Đổi lại:** thư mục sơ đồ nộp có cả bản tham chiếu không nộp, nên phải ghi rõ bản nào nộp; đổi component thì phải sửa cả view lẫn bản tham chiếu.
+- **Legend:** mỗi view có legend theo [[c4-rules/03-excalidraw-c4-drawing#5. Legend và trình bày|C4 Rules §5]] (người dùng yêu cầu 2026-11-30, thay lựa chọn bỏ legend ở bản view nháp).
 
 ## 🔗 Liên kết kiến thức
 
