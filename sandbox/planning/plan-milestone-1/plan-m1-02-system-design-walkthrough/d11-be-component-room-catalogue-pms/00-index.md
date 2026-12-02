@@ -7,6 +7,8 @@ aliases: [PLAN-M1-02 D11, BE Component 2 - PMS Integration, D11 PMS Integration 
 # D11 - BE Component 2 - PMS Integration - Mục lục
 
 > [!abstract] Phạm vi
+> **Từ 2026-12-02 D11 là thiết kế tham chiếu, không còn nộp làm backend component diagram thứ hai của ARCH-D02: [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d20-be-component-catalogue/00-index|D20]] (Catalogue) thay theo Forum D07 và D10 (người dùng duyệt). Thiết kế D11 vẫn đúng và vẫn là đầu vào của D14.**
+>
 > Component diagram của **PMS Integration Service** (PQ-15): gói PMS 200 USD/năm, publish và gỡ phòng lên Shared PMS, nhận quote/create/cancel từ PMS rồi chuyển cho Booking, gửi outcome, nhận rating đối tác. Trong PP: Catalogue (listing qua Kafka), Booking (ba cặp `pp.pms.*`); hệ sinh thái đối tác: Shared PMS; ngoài: PayPal.
 >
 > **Requirement:** ARCH-D02, ARCH-D04, ARCH-D05, PP-PMS-S01, PP-PMS-S02, BE-U09, INT-U01 → INT-U03 · **Đầu ra cuối:** `technical-documents/c4/` với số file `05` (AGENTS §6.9)

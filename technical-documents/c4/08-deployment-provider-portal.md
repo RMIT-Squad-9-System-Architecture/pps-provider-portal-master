@@ -99,7 +99,7 @@ Sinh cùng sơ đồ; `parent` là node chứa element. Với mũi tên cấp m�
   {"id": "accommodation_provider", "kind": "person", "name": "Accommodation Provider", "tech": "", "desc": "Provider and receptionist", "parent": null, "covers": ["PP-LOGIN-S01"]},
   {"id": "provider_web_app", "kind": "container", "name": "Provider Web App", "tech": "React SPA", "desc": "Runs in the browser", "parent": "browser_node", "covers": ["FE-U01", "DEP-U03"], "instances": "1 per browser"},
   {"id": "customer_portal", "kind": "system", "name": "Customer Portal", "tech": "RoomScanner partner", "desc": "Partner subsystem", "parent": "project_a", "covers": ["INT-U01", "INT-M03"], "external": true},
-  {"id": "shared_pms", "kind": "system", "name": "Shared PMS", "tech": "Cross-squad partner", "desc": "PMS of both squads", "parent": "machine_5", "covers": ["BE-U09", "DEP-U05"], "external": true},
+  {"id": "shared_pms", "kind": "system", "name": "Shared PMS", "tech": "Shared by both squads", "desc": "PMS of both squads", "parent": "machine_5", "covers": ["BE-U09", "DEP-U05"], "external": true},
   {"id": "kafka_broker", "kind": "container", "name": "Kafka Broker", "tech": "Kafka KRaft", "desc": "One broker shared with CP", "parent": "machine_4", "covers": ["BE-U02", "BE-U09", "INT-U01", "DEP-U04"], "instances": "1"},
   {"id": "edge_proxy", "kind": "container", "name": "Edge Proxy", "tech": "nginx", "desc": "Splits 443 by hostname; TLS end for api-pp", "parent": "machine_4", "covers": ["DEP-U04"], "instances": "1"},
   {"id": "api_gateway", "kind": "container", "name": "API Gateway", "tech": "Spring Cloud Gateway", "desc": "Rate limit, JWE check, breakers", "parent": "machine_4", "covers": ["BE-U04", "BE-U05", "BE-U07", "DEP-U04"], "instances": "1"},

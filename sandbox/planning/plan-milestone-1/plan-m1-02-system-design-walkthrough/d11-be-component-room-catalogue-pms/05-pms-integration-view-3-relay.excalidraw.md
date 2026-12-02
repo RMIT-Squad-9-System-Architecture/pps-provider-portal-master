@@ -35,7 +35,7 @@ Repository layer ^e3cc6a08
 
 Shared PMS ^4849f56e
 
-[External System: Cross-squad partner] ^14d3dcb7
+[External System: Shared by both squads] ^14d3dcb7
 
 Shares rooms and bookings across squads ^d1478c01
 
@@ -689,13 +689,13 @@ Reads, writes PMS data
 			"locked": false,
 			"id": "14d3dcb7",
 			"type": "text",
-			"x": 1826.2851257324216,
+			"x": 1819.51,
 			"y": -18,
-			"width": 257.42974853515625,
+			"width": 270.98,
 			"height": 18.75,
-			"text": "[External System: Cross-squad partner]",
-			"originalText": "[External System: Cross-squad partner]",
-			"rawText": "[External System: Cross-squad partner]",
+			"text": "[External System: Shared by both squads]",
+			"originalText": "[External System: Shared by both squads]",
+			"rawText": "[External System: Shared by both squads]",
 			"fontSize": 15,
 			"fontFamily": 7,
 			"textAlign": "center",

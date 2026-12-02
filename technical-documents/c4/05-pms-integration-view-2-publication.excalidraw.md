@@ -41,7 +41,7 @@ Routes /pms requests to PMS Integration ^4922b495
 
 Shared PMS ^ef549338
 
-[External System: Cross-squad partner] ^22c354de
+[External System: Shared by both squads] ^22c354de
 
 Shares rooms and bookings across squads ^c3f755a8
 
@@ -928,13 +928,13 @@ Stacked boxes = number of running instances. ^7b3b8e13
 			"locked": false,
 			"id": "22c354de",
 			"type": "text",
-			"x": 2316.285125732422,
+			"x": 2309.51,
 			"y": 22,
-			"width": 257.42974853515625,
+			"width": 270.98,
 			"height": 18.75,
-			"text": "[External System: Cross-squad partner]",
-			"originalText": "[External System: Cross-squad partner]",
-			"rawText": "[External System: Cross-squad partner]",
+			"text": "[External System: Shared by both squads]",
+			"originalText": "[External System: Shared by both squads]",
+			"rawText": "[External System: Shared by both squads]",
 			"fontSize": 15,
 			"fontFamily": 7,
 			"textAlign": "center",

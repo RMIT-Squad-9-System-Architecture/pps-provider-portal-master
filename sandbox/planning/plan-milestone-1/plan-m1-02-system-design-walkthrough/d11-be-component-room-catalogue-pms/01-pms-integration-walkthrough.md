@@ -11,6 +11,9 @@ created: 2026-11-26
 > [!abstract] Tóm tắt
 > D11 phóng to **PMS Integration Service** thành component diagram theo bốn tầng L1: hàng điểm vào (Security Filter, PMS Subscription Controller, bốn Kafka listener, PMS Scheduler), ba Service, năm Domain Model, một Repository và hai component hạ tầng (Outbox Relay, PayPal Client). Note này đi qua chín mục: mua gói, publish phòng, ba luồng quote/create/cancel từ PMS, rating đối tác, hết hạn gói, khi hỏng và độ phủ requirement. Sơ đồ, element và spec ở [[technical-documents/c4/05-component-pms-integration-service|C4 L3 - PMS Integration Service]]. Giao thức với Shared PMS là **PP đề xuất**, chờ CP và Squad 10 (PQ-42).
 
+> [!info] Đổi vai trò 2026-12-02
+> Từ 2026-12-02 D11 là thiết kế tham chiếu, không còn nộp làm backend component diagram thứ hai của ARCH-D02: [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d20-be-component-catalogue/00-index|D20]] (Catalogue) thay theo Forum D07 và D10 (người dùng duyệt). Thiết kế D11 vẫn đúng và vẫn là đầu vào của D14.
+
 **Điều hướng:** ⬆ [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d11-be-component-room-catalogue-pms/00-index|D11 Index]] · ← Prev [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d10-be-component-reservation-payment/01-booking-service-walkthrough|D10 Booking Service]] · Next → [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d14-feature-flow-traces/00-index|D14 Feature Flow Traces]]
 
 ## 📑 Mục lục
@@ -195,7 +198,7 @@ PM11 là cách hiểu của nhóm, có thể bị đọc chặt hơn từ "only 
 | INT-U02 | §3, §4 | Partner Booking Relay Service, Booking Reply Listener | Kênh gửi và kênh nhận riêng; `correlationId` giữ qua hai chặng |
 | INT-U03 | §2, §5, §8 | PMS Scheduler, Partner Booking Relay Service, Publication Service | Gửi lại request thất bại qua Kafka |
 | BE-U01, BE-U02, BE-U03, BE-U05, BE-U06 | Sơ đồ | Toàn bộ | Theo D08: service riêng, Kafka, DB riêng, qua Gateway, đăng ký Discovery |
-| ARCH-D02 | Sơ đồ | Toàn bộ | Component nói chuyện với nhau, với đối tác Shared PMS và hệ thống ngoài PayPal Sandbox |
+| ARCH-D02 | Sơ đồ | Toàn bộ | Component nói chuyện với nhau, với Shared PMS và PayPal Sandbox. Forum D07 xếp PMS là hệ thống ngoài, nên điều kiện partner không đạt; ARCH-D02 do D20 đảm nhiệm từ 2026-12-02 |
 | ARCH-D04 | Sơ đồ | Element ngoài ranh giới | Container khác là box trừu tượng |
 | ARCH-D05 | Sơ đồ và đặc tả §2 → §4 | Toàn bộ | Sơ đồ ghi tên, loại, công nghệ và trách nhiệm của từng element cùng động từ trên mỗi mũi tên. Đặc tả ghi kênh giao tiếp và topic. |
 
@@ -211,7 +214,7 @@ Các dòng dưới đây dùng để cập nhật [[sandbox/planning/plan-milest
 | INT-U01 | PMS Integration Service · Partner Request Listener, Partner Booking Relay Service | D11 §3 → §5 cho quote, create và cancel qua Kafka. Giao thức ngoài là PP đề xuất (PQ-42). | Không phát sinh |
 | INT-U02 | PMS Integration Service · Partner Booking Relay Service, Booking Reply Listener | D11 §3, §4 và đặc tả §4 cho kênh request/response riêng và `correlationId` qua hai chặng. Giao thức ngoài là PP đề xuất (PQ-42). | Không phát sinh |
 | INT-U03 | PMS Integration Service · PMS Scheduler, Partner Booking Relay Service, Publication Service | D11 §2, §5, §8 và đặc tả §4 cho gửi lại request thất bại. Giao thức ngoài là PP đề xuất (PQ-42), xử lý kết quả chưa biết theo §5 (PQ-55, chờ Squad 10). | Không phát sinh |
-| ARCH-D02 (backend 2/2) | PMS Integration Service · component nội bộ, Shared PMS và PayPal Sandbox | [[technical-documents/c4/05-component-pms-integration-service\|C4 L3]] ghi quan hệ nội bộ và quan hệ với hệ thống ngoài. | Không phát sinh |
+| ARCH-D02 (không còn nộp; D20 thay từ 2026-12-02) | PMS Integration Service · component nội bộ, Shared PMS và PayPal Sandbox | [[technical-documents/c4/05-component-pms-integration-service\|C4 L3]] ghi quan hệ nội bộ và quan hệ với hệ thống ngoài. | Không phát sinh |
 
 #### Mapping cần bỏ tham chiếu D11
 

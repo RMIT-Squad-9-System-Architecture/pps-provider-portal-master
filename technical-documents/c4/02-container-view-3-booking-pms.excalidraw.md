@@ -188,7 +188,7 @@ Handles escrow and PMS fees ^d0facf11
 
 Shared PMS ^55529469
 
-[External System: Cross-squad partner] ^b7d273db
+[External System: Shared by both squads] ^b7d273db
 
 Publishes bookable rooms across squads ^b18643ee
 
@@ -5955,9 +5955,9 @@ Publishes bookable rooms across squads ^b18643ee
   {
    "id": "b7d273db",
    "type": "text",
-   "x": 3097.5,
+   "x": 3090,
    "y": 1625.0,
-   "width": 285.0,
+   "width": 300,
    "height": 18.75,
    "angle": 0,
    "strokeColor": "#ffffff",
@@ -5981,9 +5981,9 @@ Publishes bookable rooms across squads ^b18643ee
    "link": null,
    "locked": false,
    "index": "b1I",
-   "text": "[External System: Cross-squad partner]",
-   "originalText": "[External System: Cross-squad partner]",
-   "rawText": "[External System: Cross-squad partner]",
+   "text": "[External System: Shared by both squads]",
+   "originalText": "[External System: Shared by both squads]",
+   "rawText": "[External System: Shared by both squads]",
    "fontSize": 15,
    "fontFamily": 7,
    "textAlign": "center",

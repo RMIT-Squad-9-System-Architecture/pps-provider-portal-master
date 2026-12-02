@@ -184,7 +184,7 @@ Theo phần 3 PMS contract ([`pms-master` PR #11](https://github.com/RMIT-Squad-
 
 | Lifeline | Loại và công nghệ | Nguồn tên và ID | Phạm vi trên sơ đồ |
 |---|---|---|---|
-| Shared PMS (`shared_pms`) | External System · Cross-squad partner | [[technical-documents/c4/02-container-provider-portal#3. Đặc tả sơ đồ\|D08 §3]] | Hệ thống ngoài của hai squad. Họ topic `pms.*` do PP đề xuất (PQ-42). |
+| Shared PMS (`shared_pms`) | External System · Shared by both squads | [[technical-documents/c4/02-container-provider-portal#3. Đặc tả sơ đồ\|D08 §3]] | Hệ thống ngoài của hai squad. Họ topic `pms.*` do PP đề xuất (PQ-42). |
 | Kafka Broker (`kafka_broker`) | Container · Kafka KRaft | [[technical-documents/c4/02-container-provider-portal#3. Đặc tả sơ đồ\|D08 §3]] | Broker dùng chung trong D08. Đường PP ↔ CP và PP ↔ PMS chỉ vào scope khi luồng sử dụng. |
 | Partner Request Listener (`partner_request_listener`) | Component · Spring Kafka | [[sandbox/handoffs/handoffs-milestone-1/ho-m1-09-d11-pms-integration-component/01-d11-pms-integration-handoff\|HO-M1-09 §1]] | PMS Integration Service, nhận request từ Shared PMS. |
 | Partner Booking Relay Service (`partner_booking_relay_service`) | Component · Spring Boot | [[sandbox/handoffs/handoffs-milestone-1/ho-m1-09-d11-pms-integration-component/01-d11-pms-integration-handoff\|HO-M1-09 §1]] | PMS Integration Service, ghi nhận và nối hai chặng Kafka. |
@@ -230,7 +230,7 @@ Bước 6–9 là PMS-API-10 của phần 3 PMS contract ([`pms-master` PR #11](
 | Outbox Relay (`outbox_relay`) | Component · Spring Kafka | [[sandbox/handoffs/handoffs-milestone-1/ho-m1-09-d11-pms-integration-component/01-d11-pms-integration-handoff\|HO-M1-09 §1]] | Outbox Relay của PMS Integration (D11). D10 gọi component tương ứng là Outbox Relay & Applier. |
 | pms_integration (`pms_integration`) | Container · PostgreSQL | [[technical-documents/c4/02-container-provider-portal#3. Đặc tả sơ đồ\|D08 §3]] | PostgreSQL do PMS Integration Service sở hữu. Ghi qua PMS Integration Repository theo D11. |
 | Partner Event Listener (`partner_event_listener`) | Component · Spring Kafka | [[sandbox/handoffs/handoffs-milestone-1/ho-m1-09-d11-pms-integration-component/01-d11-pms-integration-handoff\|HO-M1-09 §1]] | PMS Integration Service, nhận kết quả publish từ Shared PMS. |
-| Shared PMS (`shared_pms`) | External System · Cross-squad partner | [[technical-documents/c4/02-container-provider-portal#3. Đặc tả sơ đồ\|D08 §3]] | Hệ thống ngoài của hai squad. Họ topic `pms.*` do PP đề xuất (PQ-42). |
+| Shared PMS (`shared_pms`) | External System · Shared by both squads | [[technical-documents/c4/02-container-provider-portal#3. Đặc tả sơ đồ\|D08 §3]] | Hệ thống ngoài của hai squad. Họ topic `pms.*` do PP đề xuất (PQ-42). |
 
 | # | Message | Kênh hoặc topic | Requirement | Nguồn | Trạng thái | Diễn giải |
 |---|---|---|---|---|---|---|
@@ -1508,7 +1508,7 @@ Mỗi block tương ứng một cặp Excalidraw/SVG. Các phần tử phẳng t
       "variant": "standard",
       "external": false,
       "name": "Shared PMS",
-      "tech": "Cross-squad partner",
+      "tech": "Shared by both squads",
       "desc": "Shares rooms across squads",
       "covers": [
         "PP-PMS-S02",
@@ -1933,7 +1933,7 @@ Mỗi block tương ứng một cặp Excalidraw/SVG. Các phần tử phẳng t
       "variant": "standard",
       "external": false,
       "name": "Shared PMS",
-      "tech": "Cross-squad partner",
+      "tech": "Shared by both squads",
       "desc": "Shares rooms across squads",
       "covers": [
         "PP-PMS-S02",

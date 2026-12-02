@@ -154,7 +154,7 @@ Ký hiệu: 📝 đề xuất (đưa vào PQ-68) · 🔍 kiểm tra nhất quán
 | I11 | Quyền upload, xóa | `providerId` trong JWE (D07), phòng phải Active (T5), key R2 riêng (B2) | Ghi lại thành bảng quyền | ✅ |
 | I12 | Lỗi | Chưa có mã lỗi cho ảnh | Đề xuất: `422 IMAGE_INVALID`, `413` khi quá dung lượng, `409 ROOM_IMAGE_LIMIT`, `503` + `Retry-After` khi R2 lỗi; R2 lỗi không làm hỏng dữ liệu vì DB chỉ ghi sau | 📝 |
 | I13 | Cơ chế upload | Qua backend (B4 suy ra) | **Không đổi.** Ghi pre-signed URL là phương án đã xét và vì sao không chọn (resize phải chạy trong service theo G07; frontend upload thẳng thì cần thêm bước xử lý sau và object tạm). Team muốn đổi thì mở PQ riêng | ✅ |
-| I14 | ARCH-D02 | Forum D07: Catalogue đạt 3/3 có điều kiện nhờ R2; S2-06 (component #2 Catalogue) chưa chốt lại | Ghi trong walkthrough là bằng chứng giao tiếp ngoài của Catalogue; không quyết thay S2-06 | 🔍 |
+| I14 | ARCH-D02 | Forum D07, D10: Catalogue đạt 3/3 nhờ R2 và đường Gateway; người dùng duyệt D20 (Catalogue) làm BE component #2 ngày 2026-12-02 | Ghi trong walkthrough là bằng chứng giao tiếp ngoài của Catalogue; D20 dùng lại tên component ảnh của D19 | 🔍 |
 
 ## 5. Đầu ra và nơi ghi
 

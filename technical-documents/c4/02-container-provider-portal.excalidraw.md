@@ -122,7 +122,7 @@ Handles escrow and PMS fees ^adea62ae
 
 Shared PMS ^a285af6e
 
-[External System: Cross-squad partner] ^c98ce48b
+[External System: Shared by both squads] ^c98ce48b
 
 Publishes bookable rooms across squads ^81d49f80
 
@@ -7363,9 +7363,9 @@ Stacked boxes = number of running instances ^162cbde5
     {
       "id": "c98ce48b",
       "type": "text",
-      "x": 3683.625,
+      "x": 3675.95,
       "y": 1616.5,
-      "width": 291.75,
+      "width": 307.11,
       "height": 21.25,
       "angle": 0,
       "strokeColor": "#ffffff",
@@ -7388,8 +7388,8 @@ Stacked boxes = number of running instances ^162cbde5
       "updated": 1795598988577,
       "link": null,
       "locked": false,
-      "text": "[External System: Cross-squad partner]",
-      "originalText": "[External System: Cross-squad partner]",
+      "text": "[External System: Shared by both squads]",
+      "originalText": "[External System: Shared by both squads]",
       "fontSize": 17,
       "fontFamily": 7,
       "textAlign": "center",
@@ -7397,7 +7397,7 @@ Stacked boxes = number of running instances ^162cbde5
       "containerId": null,
       "autoResize": true,
       "lineHeight": 1.25,
-      "rawText": "[External System: Cross-squad partner]",
+      "rawText": "[External System: Shared by both squads]",
       "hasTextLink": false,
       "index": "b15",
       "created": null,
