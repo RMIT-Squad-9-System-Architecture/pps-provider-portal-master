@@ -1,0 +1,30 @@
+---
+tags: [moc, submissions, pps]
+aliases: [Submissions, Bản nộp]
+---
+# Submissions — Mục lục
+
+> [!abstract] Phạm vi
+> Bản cuối nộp lên Canvas theo milestone, điền từ mẫu trong `templates/` và từ nguồn nội dung trong repo. Không sửa tay bản nộp cho khác nguồn; quy tắc ở [[AGENTS#3i. Quy tắc bắt buộc: `submissions/` chứa bản nộp cuối|AGENTS §3i]].
+
+**Điều hướng:** ⬆ [[00-index|🏠 Project Index]]
+
+## 📚 Danh sách
+
+### Milestone 1 (hạn 18:00 ngày 2026-12-04)
+
+| # | File | Nguồn | Trạng thái |
+|---|---|---|---|
+| 01 | [ProjectCharter-Squad9-Team17.docx](milestone-1/ProjectCharter-Squad9-Team17.docx) | [[group-contract/01-project-charter-milestone-1\|Project Charter nháp]] | 🟡 2026-12-02: còn `[TO FILL]` (PM, Group A/B, tên đầy đủ giảng viên Tri Huynh, thời gian phản hồi) và chữ ký |
+| 02 | [TeamworkContribution-Squad9-Team17.xlsx](milestone-1/TeamworkContribution-Squad9-Team17.xlsx) | Biên bản họp ([[meeting-minutes/00-index\|Meeting Minutes]]) + issue, PR GitHub | 🟢 2026-12-02: điền đủ, 3 sheet (Tasks, Summary, GitHub Evidence); mọi task ghi đã hoàn thành theo yêu cầu người dùng; 4 việc report (S2-16 → S2-19, S2-43, S2-44) lấy ngày hoàn thành = ngày hạn, sửa nếu xong khác ngày |
+| 03 | Report PDF | `documents/reports/m1-report/` (PLAN-M1-04) | ⚪ Chưa đưa vào |
+
+### Milestone 2
+
+Chưa có.
+
+## 🔗 Liên kết kiến thức
+- [[AGENTS|Project Rules and State]]
+- [[group-contract/00-index|Group Contract]]
+- [[templates/00-index|Templates]]
+- [[assignment-requirements/milestone-1/01-milestone-1-overview|Milestone 1 Overview and Rubric]]

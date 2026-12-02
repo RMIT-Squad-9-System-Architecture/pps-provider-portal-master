@@ -19,7 +19,7 @@ created: 2026-11-25
 | Bách | Review B1 → B7, H1 → H7 | [[design-rationales/frontend-design-rationales/03-booking-and-headless-components-rationale#2. Đề xuất\|Rationale FE 03 §2]] |
 | Minh | ✅ Đã xác nhận API frontend ở D10 (PQ-60, 2026-11-26) | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d12-fe-component-business/01-booking-components-walkthrough#5. API đề xuất cho frontend\|D12 §5]] |
 | Hải | S2-08: đã vẽ sơ đồ số `07` ngày 2026-11-30 (ban đầu giao Minh), chờ review | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d13-fe-component-headless/01-headless-components-walkthrough#2. Các component\|D13 §2]] |
-| Hải | S2-07: hoàn thiện sau review; S1-23c wireframe theo D12 §4, §7 | [[technical-documents/c4/06-component-booking-components\|C4 L3]] |
+| Hải | S2-07: hoàn thiện sau review; ~~S1-23c wireframe theo D12 §4, §7~~ (bỏ 2026-12-02) | [[technical-documents/c4/06-component-booking-components\|C4 L3]] |
 
 ## 2. Design nào dùng gì
 

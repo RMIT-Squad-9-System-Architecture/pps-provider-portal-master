@@ -64,7 +64,7 @@ Chuyển Sprint (2026-11-30): S2-04 → S2-13c gắn với design PLAN-M1-02 nê
 | S2-09 | BE container diagram v2 (khớp component + data model v2) | Luong Chi Bach | Tran Nhat Minh | 01/12 22:00 | 2 h | ARCH-D01, ARCH-D06 |
 | S2-10 | FE container diagram v2 | Tran Dinh Hai | Luong Chi Bach | 01/12 22:00 | 2 h | ARCH-D01, ARCH-D06 |
 | S2-11 | Chốt PMS contract với squad partner, mỗi bên giữ một bản trong repo | Tran Nhat Minh | Luong Chi Bach | 01/12 22:00 | 3 h | BE-U09, TW-S06, Forum D02 §1b |
-| S2-33 | Wireframe v2 thống nhất style (gộp 3 phần của S1-23) | Tran Dinh Hai | Luong Chi Bach | 01/12 22:00 | 3 h | TW-S07 (3), FE-M01, FE-M02 |
+| S2-33 | Wireframe v2 thống nhất style (gộp 3 phần của S1-23) | Tran Dinh Hai | Luong Chi Bach | 01/12 22:00 | 3 h | TW-S07 (3), FE-M01, FE-M02 ⚫ Bỏ 2026-12-02 (người dùng quyết định; issue đóng not planned, archive khỏi board) |
 
 ### 3.2. Giải trình
 
@@ -256,7 +256,7 @@ Mỗi task tick **DoD chung D1-D5** ([[sandbox/planning/plan-milestone-1/plan-m1
 | S2-09 | [#38](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/38) | Backend container diagram v2 |
 | S2-10 | [#39](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/39) | Frontend container diagram v2 |
 | S2-11 | [#40](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/40) | Finalise PMS contract with the partner squad |
-| S2-33 | [#41](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/41) | Wireframes v2 - unify style across the three wireframe parts |
+| S2-33 | [#41](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/41) | Wireframes v2 - unify style across the three wireframe parts ⚫ Bỏ 2026-12-02 (người dùng quyết định; issue đóng not planned, archive khỏi board) |
 | S2-12a | [#42](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/42) | Feature trace: create room → store → publish to PMS |
 | S2-12b | [#43](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/43) | Feature trace: CP booking → PP approval → escrow → result |
 | S2-12c | [#44](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/44) | Feature trace: CP search → PP results; PP event announcement |
