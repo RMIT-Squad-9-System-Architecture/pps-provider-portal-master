@@ -65,7 +65,7 @@ Tên container, mô tả và nhãn quan hệ lấy từ spec ở §3. Cách đ�
 | Gateway → Token Revocation Store | Reads revocation status | Reads revoked:* only | ✅ D03 R7, E1 |
 | Customer Portal, Shared PMS → Kafka | `[Kafka]` | `[Kafka, SASL_SSL]` | ✅ D06 §8 (PQ-52) · ✅ TLS D15 V5 |
 
-Các đường gọi service → Discovery giữ nhãn bắt buộc của L2. Nhãn kênh theo D15 V5 (TLS mọi chặng qua VM): Gateway → service và service → Discovery là `[HTTPS]`, Kafka là `SASL_SSL`. Hành vi CP/PMS khi kết quả đến muộn vẫn chờ PQ-53/55. Các mục được theo dõi tại [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/00-index|Pending Questions]].
+Các đường gọi service → Discovery giữ nhãn bắt buộc của L2. Nhãn kênh theo D15 V5 (TLS mọi chặng qua VM): Gateway → service và service → Discovery là `[HTTPS]`, Kafka là `SASL_SSL`. Hành vi CP/PMS khi kết quả đến muộn đã chốt ở PQ-53/55. Các mục được theo dõi tại [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/00-index|Pending Questions]].
 
 ## 3. Đặc tả sơ đồ
 

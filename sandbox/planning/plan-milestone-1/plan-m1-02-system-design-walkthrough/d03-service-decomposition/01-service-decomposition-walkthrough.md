@@ -258,7 +258,7 @@ PQ-52 (đã duyệt 2026-11-30) dùng group `pp-<service>-<shard>` cho projectio
 | Lỗi chưa phân loại | Tối đa 3 lần xử lý tổng cộng, tính cả lần đầu, sau đó đưa vào `<topic>.dlt` |
 | Cha chưa đến | Ghi bền `parked_event`, commit offset và xử lý khi cha tới |
 
-Commit offset nguồn sau khi DLT được ack, rồi cảnh báo. Consumer projection lưu ID đã xử lý trong cùng transaction với thay đổi. Request mutation tra kết quả theo khóa nghiệp vụ có phạm vi (✅ PQ-52, semantics CP chờ PQ-53).
+Commit offset nguồn sau khi DLT được ack, rồi cảnh báo. Consumer projection lưu ID đã xử lý trong cùng transaction với thay đổi. Request mutation tra kết quả theo khóa nghiệp vụ có phạm vi (✅ PQ-52, semantics CP ✅ PQ-53).
 
 ## 7. Năm luồng chính qua các service
 

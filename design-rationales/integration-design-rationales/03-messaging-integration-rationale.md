@@ -8,7 +8,7 @@ aliases: [D06 Rationale, Kafka Integration Rationale]
 # D06 — Rationale thiết kế Kafka
 
 > [!abstract] Quyết định đề xuất
-> D06 dùng full state compact cho bản sao đọc và log có thời hạn cho request, response và sự kiện nghiệp vụ. Đề xuất job snapshot của service nguồn cho phục hồi sau restore nguồn hoặc mất broker. Người dùng đã duyệt plan D06. Nội dung giao thức nội bộ team PP duyệt 2026-11-30 (PQ-52); phần liên team còn chờ PQ-53/55.
+> D06 dùng full state compact cho bản sao đọc và log có thời hạn cho request, response và sự kiện nghiệp vụ. Đề xuất job snapshot của service nguồn cho phục hồi sau restore nguồn hoặc mất broker. Người dùng đã duyệt plan D06. Nội dung giao thức nội bộ team PP duyệt 2026-11-30 (PQ-52); phần liên team đã chốt (PQ-53 ngày 2026-12-03, PQ-55 ngày 2026-12-02).
 
 **Điều hướng:** ⬆ [[design-rationales/integration-design-rationales/00-index|Integration Rationales]] · [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d06-messaging-integration/01-messaging-integration-walkthrough|D06 Walkthrough]]
 
@@ -27,7 +27,7 @@ aliases: [D06 Rationale, Kafka Integration Rationale]
 | R3. PMS nội bộ | Quote/create/cancel là ba cặp request/response đến Booking qua PMS Integration, giữ R8 | Event forward một chiều thiếu đường trả bookingId hoặc hết phòng. Để Booking đọc `pms.*` bỏ ranh giới partner. Giữ replica tồn kho tại PMS Integration có thể báo giá sai vì lag |
 | R4. Failure và thứ tự | Phân lỗi hạ tầng/message hỏng/không rõ/thiếu parent; pause theo partition, park có kiểm version, DLT ack trước offset | “3 lần rồi DLT” cho mọi lỗi làm event hợp lệ vào DLT khi shard chết. Retry topic cho stream snapshot/chuỗi nghiệp vụ có thể đảo thứ tự theo key |
 | R5. Quyền và quota | User theo service, quyền exact topic/consumer group, admin riêng. Fallback một user PP nếu CP yêu cầu | Một user thuận cho quota tổng nhưng mọi service chia quyền. Hai client/credential cho mỗi service nhận/ghi nội bộ và đối tác tăng vận hành; PQ-53 xác nhận cách áp quota tổng |
-| R6. Request có hiệu ứng | Pending bền, unique business key, fingerprint nội dung. Booking create cố định shard ở `booking_directory` (D05 G4), ghi kết quả terminal cùng TX nghiệp vụ và ack trước offset | Giữ pending trong RAM mất correlation khi restart. Khóa mỗi correlation không chặn booking trùng khi CP đổi correlation. Đổi shard theo timeout có thể tạo hai hold nếu TX cũ commit muộn. CP còn chốt lỗi terminal và timeout qua PQ-53 |
+| R6. Request có hiệu ứng | Pending bền, unique business key, fingerprint nội dung. Booking create cố định shard ở `booking_directory` (D05 G4), ghi kết quả terminal cùng TX nghiệp vụ và ack trước offset | Giữ pending trong RAM mất correlation khi restart. Khóa mỗi correlation không chặn booking trùng khi CP đổi correlation. Đổi shard theo timeout có thể tạo hai hold nếu TX cũ commit muộn. CP đã đồng ý lỗi terminal và timeout (PQ-53, 2026-12-03) |
 | R7. Broker và schema | RF1 theo D03, JSON versioned dùng mẫu contract, kiểm schema và retention ở GĐ2 | Broker nhân bản trên cùng máy không chịu được Máy 4 chết. Schema Registry giúp enforce phiên bản nhưng thêm hạ tầng; trước mắt cùng library/validation của PP và test contract |
 
 ## 3. Trade-off theo quality attribute

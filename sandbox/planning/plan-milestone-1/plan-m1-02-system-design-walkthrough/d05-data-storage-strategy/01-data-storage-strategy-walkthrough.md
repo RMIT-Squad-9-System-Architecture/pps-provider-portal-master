@@ -365,7 +365,7 @@ sequenceDiagram
 | Tình huống | Xử lý |
 |---|---|
 | Cùng khóa và fingerprint, kể cả đổi `correlationId` | Dùng shard trong directory. Khóa và ràng buộc duy nhất trong TX-S chặn chạy song song cùng booking. Nếu đã có kết quả terminal (`OK` hoặc từ chối nghiệp vụ không retryable), bọc lại với correlation hiện tại. Lưu `request_response` ≥ 24 h theo contract §7–8. Nếu kết quả đã hết thời gian lưu, dùng kết quả còn xác minh được hoặc đối soát trước khi cho phép hiệu ứng mới. Search đọc thuần dùng Redis có TTL. |
-| Cùng khóa nhưng nội dung hoặc đích nghiệp vụ của request khác | Từ chối xung đột, giữ nguyên shard và fingerprint đã lưu, không tạo hold. Khác biệt chỉ do cache định tuyến không làm thay đổi đích nghiệp vụ. Semantics chung đã duyệt ở PQ-52 (2026-11-30), cách biểu diễn lỗi với CP/PMS theo contract và PQ-53/55. |
+| Cùng khóa nhưng nội dung hoặc đích nghiệp vụ của request khác | Từ chối xung đột, giữ nguyên shard và fingerprint đã lưu, không tạo hold. Khác biệt chỉ do cache định tuyến không làm thay đổi đích nghiệp vụ. Semantics chung đã duyệt ở PQ-52 (2026-11-30), cách biểu diễn lỗi với CP/PMS theo contract và PQ-53/55 (đã chốt). |
 | Shard đã giữ chỗ lỗi hoặc chưa rõ TX-S đã commit | Giữ nguyên directory. Khi shard phục hồi, kiểm kết quả theo khóa tại shard đó; chỉ thử lại trên cùng shard nếu còn đủ ngân sách và lỗi có thể thử lại. Ngưỡng TX-S 7 s áp dụng khi deadline cho phép, ngắn hơn nếu chặng D06 còn ít thời gian. Reconciler cảnh báo và đối soát tại shard đã giữ chỗ. |
 | Lỗi sau TX-G, trước TX-S | Giữ dòng directory kể cả khi chưa có `reservation`. Tra booking chưa tồn tại vẫn trả 404. Job chỉ đánh dấu cần đối soát, không xóa để nhường lại khóa theo tuổi hoặc theo kết quả tra shard rỗng. |
 | `booking_global` khôi phục từ backup cũ | Tạm dừng tạo mới trong phạm vi phục hồi và chờ các TX-S đang chạy kết thúc hoặc bảo đảm chúng không còn quyền commit. Khôi phục cả khóa đã ghi directory nhưng chưa có `reservation` từ backup/WAL nếu còn. Đối chiếu các shard và bằng chứng request hoặc kết quả cũ để dựng lại đúng shard và fingerprint. Nếu chưa thể phân biệt khóa bị mất với khóa thực sự mới, giữ chặn tạo mới trong phạm vi chưa xác minh. Chỉ mở lại khi có bằng chứng đủ để bảo toàn binding cũ. |
@@ -677,7 +677,7 @@ Danh sách city (PP-API-01) nằm trong bộ nhớ Catalogue 24 h, không thêm 
 
 Backup: `pg_dump` từng instance lưu **ngoài Máy 6** ở nơi private, cộng snapshot ổ đĩa trước demo. Chốt ở D15 V1 (PQ-50 đã đóng): bucket R2 private `pp-db-backups`, `pg_dump` mỗi đêm, bucket lock và lifecycle 8 ngày. Giữ `login_attempt` 90 ngày vẫn là đề xuất của D04 R11.
 
-**Giới hạn chờ của CP.** Một request Kafka chờ 10 s mỗi lần, tối đa 4 lần với backoff 2, 4, 8 s: tổng danh nghĩa 54 s khi cả bốn lần đều timeout, xấp xỉ 14 s khi các phản hồi retryable đến ngay. DB phục hồi trước một lần gửi còn lại thì request có cơ hội chạy lại. Chính sách CP khi hết lượt mà kết quả chưa xác định chờ PQ-53.
+**Giới hạn chờ của CP.** Một request Kafka chờ 10 s mỗi lần, tối đa 4 lần với backoff 2, 4, 8 s: tổng danh nghĩa 54 s khi cả bốn lần đều timeout, xấp xỉ 14 s khi các phản hồi retryable đến ngay. DB phục hồi trước một lần gửi còn lại thì request có cơ hội chạy lại. Chính sách CP khi hết lượt mà kết quả chưa xác định đã chốt ở PQ-53 (2026-12-03).
 
 ### 9.3. Phản biện chính
 
@@ -779,7 +779,7 @@ M1-P03 đòi 2 ưu và 2 hạn chế cho mỗi trong sáu thuộc tính (bảng 
 
 | Design | Việc |
 |---|---|
-| D06 | Group riêng mỗi shard cho projection, group chung theo service cho request/response; `parked_event`, DLT, full-state compact và quy trình dựng lại theo §6 (PQ-52); semantics idempotency với CP chờ PQ-53 |
+| D06 | Group riêng mỗi shard cho projection, group chung theo service cho request/response; `parked_event`, DLT, full-state compact và quy trình dựng lại theo §6 (PQ-52); semantics idempotency với CP ✅ PQ-53 |
 | D07 | Redis Revocation khi lỗi, ACL Redis, TLS và user Elasticsearch, `503` khi `account_global` chết; trần worker cho đường Kafka vì quota byte không chặn được 50 search/s (§3.2; D07 đã ở `main`, rà lại ở AGENTS §6.3 #4f) |
 | D08 | Vẽ cylinder theo shard + `global`, 4 Redis, **Elasticsearch là container riêng** nối Search; relay, indexer, applier, `SearchTermParser` (ICU4J) là component, không vẽ thành container |
 | D10, D11 | Repository theo shard; relay và reconciler trong BE component |

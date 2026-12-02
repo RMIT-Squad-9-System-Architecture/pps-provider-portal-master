@@ -47,7 +47,7 @@ D14, D17 và D18 dùng **đúng** các tên này; đổi tên thì sửa spec �
 
 ## 4. Câu hỏi còn mở
 
-PQ-41 (CP thu tiền chiều ngược), PQ-42 (gửi đề xuất PMS), PQ-53 (còn lookup theo `orderId` và deadline cho `rs.booking.*`; quota, ACL đã chốt K75), PQ-48 và PQ-52 đã duyệt 2026-11-30, PQ-55 (kết quả chưa biết, chờ Squad 10). PQ-64 đã đóng theo D18-7, PQ-65 theo D18-2. PQ-61 (D07) đã chốt 2026-11-28, quota PP đã chốt (K75). Trạng thái ở [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/00-index|sổ PQ]].
+PQ-41 (CP thu tiền chiều ngược), PQ-42 (gửi đề xuất PMS), PQ-53 (✅ 2026-12-03: lookup theo `orderId`, deadline cho `rs.booking.*`; quota, ACL K75), PQ-48 và PQ-52 đã duyệt 2026-11-30, PQ-55 (kết quả chưa biết, chờ Squad 10). PQ-64 đã đóng theo D18-7, PQ-65 theo D18-2. PQ-61 (D07) đã chốt 2026-11-28, quota PP đã chốt (K75). Trạng thái ở [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/00-index|sổ PQ]].
 
 ## 📦 Output
 

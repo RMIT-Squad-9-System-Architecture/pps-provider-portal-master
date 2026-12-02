@@ -177,7 +177,7 @@ updated: 2026-11-29
 
 **Chứng minh:** Sequence S3 và drill T04. Chưa chạy.
 
-**Nguồn:** [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d07-edge-security-resilience/01-edge-security-resilience-walkthrough#8. Booking failover|D07 §8]] ✅ PQ-61 (phía Gateway) · 📝 PQ-52, PQ-53 (phía Kafka và CP) · [[sandbox/planning/plan-milestone-2/plan-m2-01-deployment-research/08-risks-and-drills|Drill T04]]
+**Nguồn:** [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d07-edge-security-resilience/01-edge-security-resilience-walkthrough#8. Booking failover|D07 §8]] ✅ PQ-61 (phía Gateway) · ✅ PQ-52, PQ-53 (phía Kafka và CP) · [[sandbox/planning/plan-milestone-2/plan-m2-01-deployment-research/08-risks-and-drills|Drill T04]]
 
 **Requirement:** Ultimo: PP-BOOK-U01, INT-U01 · Cấp dưới còn hiệu lực: PP-BOOK-S01, PP-BOOK-S02, BE-U07
 
@@ -423,7 +423,7 @@ Nguồn: [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthroug
 
 | Câu hỏi | Trả lời ngắn |
 |---|---|
-| Các điểm dựa trên thiết kế chưa chốt thì nói thế nào? | Nói rõ đang là đề xuất và mã PQ. Phần đã chốt: bố trí kho (PQ-22, PQ-44), edge (PQ-61), frontend (PQ-58, PQ-59). Team PP duyệt 2026-11-30: PQ-48, PQ-52, PQ-62 (số ước tính, đo ở GĐ2). Còn chờ: PQ-53 |
+| Các điểm dựa trên thiết kế chưa chốt thì nói thế nào? | Nói rõ đang là đề xuất và mã PQ. Phần đã chốt: bố trí kho (PQ-22, PQ-44), edge (PQ-61), frontend (PQ-58, PQ-59). Team PP duyệt 2026-11-30: PQ-48, PQ-52, PQ-62 (số ước tính, đo ở GĐ2). PQ-53 (CP) đồng ý 2026-12-03. Không còn mục chờ trong sổ PQ |
 | Vì sao một Máy 6 vừa là điểm yếu của resilience vừa của scalability? | Hai chuyện khác nhau: mất máy thì dừng (không có standby), còn máy chạy thì tầng dữ liệu không tách tải được |
 | Bao nhiêu request một giây thì chịu được? | Chưa đo. 18% / 50% / 111% là ước tính CPU; 50 search/s chưa phải cam kết |
 | Elasticsearch có giảm tải cho Máy 6 không? | Không. Nó cùng máy nên tổng CPU gần như không đổi; nó tách phần khớp chữ khỏi PostgreSQL |

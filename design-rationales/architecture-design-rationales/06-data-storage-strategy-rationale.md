@@ -64,7 +64,7 @@ Chi tiết thiết kế: [[sandbox/planning/plan-milestone-1/plan-m1-02-system-d
 | G2 | Token mang `providerId`; `sso_subject` UK trong directory → không broadcast | §5.1 |
 | G3 | SM-04 chỉ mở khi không còn lần chuyển chưa xong (partial unique index); lease + `transaction_timeout` chặn worker chậm; đóng băng bằng `migrating_to` + khóa dòng cho **mọi ghi**; rollback và switch loại trừ nhau bằng CAS `shard_migration`; `ROLLING_BACK` giữ quyền độc chiếm qua cleanup, TX-G cuối mới khôi phục directory và đặt `ROLLED_BACK`; switch directory và outbox cùng transaction global | §5.2 |
 | G4 | `bookingId` sinh từ khóa của nguồn và thao tác; TX-G đầu tiên cố định shard và `request_fingerprint`. Retry khớp payload dùng lại shard, còn request xung đột bị từ chối. Giữ directory trong lúc đối soát vì đổi shard dựa vào timeout có thể tạo hai hold khi giao dịch cũ commit muộn. Kiểm chứng binding trước khi mở ghi sau restore | §5.3 |
-| G5 | `request_response` lưu `OK` và lỗi nghiệp vụ terminal. D06 đề xuất claim khóa theo nguồn, operation và ID nghiệp vụ trong TX-S, kiểm payload, lưu kết quả cùng hiệu ứng và bọc lại theo correlation hiện tại. Semantics cùng khóa hoặc đổi correlation: phía PP đã duyệt (PQ-52, 2026-11-30), phía CP chờ PQ-53 | §5.3 |
+| G5 | `request_response` lưu `OK` và lỗi nghiệp vụ terminal. D06 đề xuất claim khóa theo nguồn, operation và ID nghiệp vụ trong TX-S, kiểm payload, lưu kết quả cùng hiệu ứng và bọc lại theo correlation hiện tại. Semantics cùng khóa hoặc đổi correlation: phía PP đã duyệt (PQ-52, 2026-11-30), phía CP đã đồng ý (PQ-53, 2026-12-03) | §5.3 |
 | G6 | Bảng dẫn xuất ở global chỉ đi qua outbox của shard | §5.4 |
 | G7 | Projection dùng group riêng mỗi shard, `provider-changed` upsert mọi shard, cha chưa đến ghi `parked_event`; request/response dùng group chung theo service. D06 đề xuất năm topic full-state compact, thứ tự append qua canonical publisher có fencing và quy trình dựng lại theo watermark hoặc generation mới (PQ-52) | §6.1–6.3 |
 | G8 | `ANY` = hợp phòng ES và phòng khớp bộ lọc, `bit_or` theo provider, không cắt | §7.3 |
@@ -156,7 +156,7 @@ Nguồn: Tran Nhat Minh yêu cầu (trao đổi trực tiếp, 2026-11-25) tính
 | Dùng Elasticsearch cho PP-SEARCH-M01 | ✅ Giảng viên xác nhận ([[assignment-requirements/clarifications/02-2026-11-25-elasticsearch-fts\|CL-02]], PQ-56). Nhóm cần giải thích lựa chọn |
 | G1 → G11 | ✅ Team PP duyệt 2026-11-30 theo đề xuất (PQ-48); reviewer PR: Luong Chi Bach |
 | G12, ngân sách CPU, ngưỡng vận hành | ✅ Team PP duyệt 2026-11-30 theo đề xuất (PQ-62) · 📝 số ước tính, đo ở GĐ2 |
-| Giao thức bổ sung từ D06 | ✅ PQ-52 (PP, 2026-11-30), PQ-54 (ERD, 2026-12-02) · 📝 PQ-53 (CP) |
+| Giao thức bổ sung từ D06 | ✅ PQ-52 (PP, 2026-11-30), PQ-54 (ERD, 2026-12-02) · ✅ PQ-53 (CP đồng ý 2026-12-03) |
 | SDD, ERD v03 | ✅ PQ-49 (SDD, 2026-12-02) · ✅ PQ-46 (2026-12-02; vẽ ERD ở #13) |
 
 ## 🔗 Liên kết kiến thức

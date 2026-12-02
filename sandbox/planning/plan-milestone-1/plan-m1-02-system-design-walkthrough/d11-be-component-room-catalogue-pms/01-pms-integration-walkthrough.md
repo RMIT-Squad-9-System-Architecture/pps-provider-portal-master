@@ -228,7 +228,7 @@ Phạm vi D11 theo PQ-15 là PMS Integration Service. Với các ID dưới đâ
 | PP-SEARCH-M01 🎁 | Search Service · Elasticsearch và FTS PostgreSQL | D05 §7 thiết kế FTS và đường lùi B1. D14 S4 truy vết hành vi khi Elasticsearch lỗi. | G11 ✅ D02 N6 |
 | PP-DISCOUNT-S01 | Catalogue Service · `DiscountPackage`, `RoomDiscountPolicy` | D03 §3 và D04 Catalogue cho gói giảm giá và chính sách áp dụng theo phòng. | Không phát sinh |
 
-Câu hỏi còn mở: [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/00-index|sổ PQ]] (PQ-41, PQ-42, PQ-53, PQ-55). PQ-64 đóng theo D18-7; PQ-48, PQ-52 đóng 2026-11-30.
+Câu hỏi còn mở: [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/00-index|sổ PQ]] (PQ-41, PQ-42, PQ-55; PQ-53 đóng 2026-12-03). PQ-64 đóng theo D18-7; PQ-48, PQ-52 đóng 2026-11-30.
 
 ## 🔗 Liên kết kiến thức
 

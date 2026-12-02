@@ -88,7 +88,7 @@ Rủi ro mở: hai câu hỏi mới phát sinh ở D11. PQ-65: khóa của `pms.
 |---|---|
 | Correctness | Create từ PMS lặp lại an toàn nhờ `pms_booking_id`; Booking lặp lại an toàn nhờ `UUIDv5(pmsBookingId)`; outbox ghi cùng giao dịch với trạng thái |
 | Availability | Một instance; mất instance thì message nằm lại trên Kafka và được xử lý khi lên lại; PayPal hỏng chỉ chặn mua gói |
-| Security | Kiểm lại JWE ở Security Filter; Shared PMS chỉ vào bằng Kafka với principal riêng và ACL trên `pms.*` (🤝 PQ-53) |
+| Security | Kiểm lại JWE ở Security Filter; Shared PMS chỉ vào bằng Kafka với principal riêng và ACL trên `pms.*` (✅ PQ-53) |
 | Interoperability | Envelope chung, `squadCode`, `correlationId` giữ qua hai chặng; mock Squad 10 nếu partner trễ (Forum D02) |
 | Maintainability | Spec JSON là nguồn duy nhất cho sơ đồ, bảng element và bảng quan hệ; mỗi bảng dữ liệu thuộc một Domain Model |
 | Traceability | Mỗi element và quan hệ có `covers`; bảng chuyển trạng thái ở đặc tả §3; bảng độ phủ ở walkthrough §9 |

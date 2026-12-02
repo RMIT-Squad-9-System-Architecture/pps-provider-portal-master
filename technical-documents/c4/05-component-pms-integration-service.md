@@ -192,7 +192,7 @@ Các dòng SM-16 T6, SM-17 T1b, T2b, T8 sửa theo D18-20 và phần 3 PMS contr
 
 ## 4. Topic, group và thời gian chờ
 
-Bảng này ghi các họ topic tương ứng với các quan hệ qua Kafka. Tên `pms.*` và thời gian chờ là **PP đề xuất** theo PMS rationale PM4, PM5 và D06 §7, chờ CP và Squad 10 xác nhận (PQ-42); schema JSON chốt ở D18 / S1-16. Topic `pp.*` và group theo D06 §3 (✅ PQ-52). Ba cặp request/response nội bộ đã chốt ở D06 Q2 (✅). Quyền và quota của principal PMS trên broker dùng chung chờ CP (🤝 PQ-53).
+Bảng này ghi các họ topic tương ứng với các quan hệ qua Kafka. Tên `pms.*` và thời gian chờ là **PP đề xuất** theo PMS rationale PM4, PM5 và D06 §7, chờ CP và Squad 10 xác nhận (PQ-42); schema JSON chốt ở D18 / S1-16. Topic `pp.*` và group theo D06 §3 (✅ PQ-52). Ba cặp request/response nội bộ đã chốt ở D06 Q2 (✅). Quyền và quota của principal PMS trên broker dùng chung đã chốt với CP (✅ PQ-53).
 
 | Topic | Kiểu | Hướng | Component phía PP | Group phía PP | Thời gian chờ và gửi lại |
 |---|---|---|---|---|---|
@@ -1010,7 +1010,7 @@ PMS Integration Service chạy 1 instance; PLAN-M2-01 đặt nó ở Máy 1, tá
 
 **Circuit breaker.** PayPal Client bọc lời gọi PayPal bằng Resilience4j theo cùng mẫu R13a của Booking. Khi breaker mở, lời gọi bị từ chối ngay và trạng thái không đổi: order nằm ở `CREATED` hoặc `APPROVED` (chỉ lỗi capture thật từ PayPal mới đưa payment sang `FAILED`), provider thấy trạng thái chờ và thử lại sau; job quá 3 giờ dọn order treo. Lời gọi tới Booking và Shared PMS đi qua Kafka nên không có breaker HTTP; thay vào đó là thời gian chờ và gửi lại ở §4.
 
-**Rate limiting.** Đường REST `/pms` đi qua API Gateway, rate limit theo IP và `providerId` (✅ D07 §5, PQ-61). Đường Kafka từ Shared PMS dùng quota byte theo principal của PMS (🤝 PQ-53).
+**Rate limiting.** Đường REST `/pms` đi qua API Gateway, rate limit theo IP và `providerId` (✅ D07 §5, PQ-61). Đường Kafka từ Shared PMS dùng quota byte theo principal của PMS (✅ PQ-53).
 
 **Replication.** Service có 1 instance và PostgreSQL không có standby (✅ PQ-44). Mất instance thì PMS ngừng nhận quote và create mới từ PP; message nằm lại trên Kafka và được xử lý khi instance lên lại, trong giới hạn thời gian chờ của PMS. Readiness không gồm DB (✅ D07 §7, PQ-61).
 
@@ -1031,7 +1031,7 @@ Not needed: Provider Portal phục vụ các provider trong cùng một sản ph
 
 ### 6. Security service
 
-(Lịch sử: trước 2026-12-02 sơ đồ này nộp cho ARCH-D02; Forum D07 xếp PMS là hệ thống ngoài nên D20 thay.) Đối tác của ARCH-D02 trong sơ đồ này là **Shared PMS** (D08 `shared_pms`, "Shared by both squads"), không phải Customer Portal. Danh tính provider do Account Service phát dưới dạng JWE (✅ D07 E2 về nơi giữ token). Gateway kiểm token; Security Filter của PMS Integration **kiểm lại** JWE và role trước khi cho mua gói hay xem phòng chia sẻ (✅ D07 E3, PQ-61). Shared PMS không gọi REST vào PP; nó chỉ nói chuyện qua Kafka bằng principal SASL riêng, với ACL chỉ trên `pms.*` (📝 D06 §8; 🤝 PQ-53). Secret PayPal là biến môi trường, khai báo ở DevOps registry trước GĐ3.
+(Lịch sử: trước 2026-12-02 sơ đồ này nộp cho ARCH-D02; Forum D07 xếp PMS là hệ thống ngoài nên D20 thay.) Đối tác của ARCH-D02 trong sơ đồ này là **Shared PMS** (D08 `shared_pms`, "Shared by both squads"), không phải Customer Portal. Danh tính provider do Account Service phát dưới dạng JWE (✅ D07 E2 về nơi giữ token). Gateway kiểm token; Security Filter của PMS Integration **kiểm lại** JWE và role trước khi cho mua gói hay xem phòng chia sẻ (✅ D07 E3, PQ-61). Shared PMS không gọi REST vào PP; nó chỉ nói chuyện qua Kafka bằng principal SASL riêng, với ACL chỉ trên `pms.*` (✅ D06 §8; ✅ PQ-53). Secret PayPal là biến môi trường, khai báo ở DevOps registry trước GĐ3.
 
 ### 7. Instances and scaling
 

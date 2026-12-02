@@ -39,7 +39,7 @@ created: 2026-11-25
 | D04 R11, R12, SM-01 → SM-03 | Bộ đếm login sai, khóa 15 phút, refresh token xoay vòng theo `family_id` | ✅ R11, R12 |
 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d05-data-storage-strategy/01-data-storage-strategy-walkthrough#8. Redis và vô hiệu hóa cache\|D05 §8, §9]] | 15 PostgreSQL + 4 Redis + Elasticsearch ở Máy 6, không standby | ✅ PQ-44, PQ-119 |
 | D05 §5.1, G2 | Token mang `providerId` để định tuyến | ✅ D05 (PQ-48, duyệt 2026-11-30) |
-| [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d06-messaging-integration/01-messaging-integration-walkthrough#8. ACL và phân vùng tin cậy\|D06 §3, §8]] | Consumer group, SASL principal theo service | ✅ D06 (PQ-52) · 📝 PQ-53 |
+| [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d06-messaging-integration/01-messaging-integration-walkthrough#8. ACL và phân vùng tin cậy\|D06 §3, §8]] | Consumer group, SASL principal theo service | ✅ D06 (PQ-52) · ✅ PQ-53 |
 | API contract PR #3 (`05b3393`) | Partner key, mã lỗi, ngưỡng 50 / 10 / 5 request mỗi giây, quota 5 MiB/s | PR chưa merge. Phần D07 dùng giống bản D06 ghim (`5e71144`) |
 | Forum D02, CL-01 | Máy 4 chung Kafka + Gateway + Discovery là đủ; CL-01 không có ID nào thuộc D07 | ✅ |
 | [[assignment-requirements/forum-qna/discussion-04/00-index\|Forum D04]] (PQ-02) | JWE sau SSO cũng bị thu hồi | ✅ Giảng viên xác nhận (ghi nhận 2026-11-29) |
