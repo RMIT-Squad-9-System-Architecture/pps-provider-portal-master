@@ -160,6 +160,8 @@ Mọi thư mục dùng để chứa tài liệu Markdown phải có `00-index.md
    - **D04 — Thu hồi token và BE-M07, BE-M08:** mọi token backend cấp cho frontend, sau đăng nhập local hay SSO, phải bị thu hồi khi logout và kiểm qua Redis riêng (PP-LOGIN-M04); token đã logout không được dùng (cách nhóm đọc câu về giải mã ở `discussion-04/03-interpretation.md` §2). BE-M07, BE-M08 vẫn bắt buộc ở microservices.
    - **D05 — Search, PMS, quantity:** search trả CP **danh sách provider** (rating, khoảng giá) trước, phòng trống chỉ trả cho một provider đã chọn; CP tự quyết cách hiển thị. **PMS bắt buộc ở Ultimo**, không phải bonus. `quantity` của listing = số phòng của một loại phòng.
    - **D06 — Squad data model:** mỗi team nộp một squad data model và bản của CP, PP phải **giống hệt**. Nếu CP trễ: report ghi **deadline tích hợp** đã giao cho CP, và biên bản stand-up ngay trước và đúng ngày deadline phải ghi bị CP block; không ghi thì bị trừ teamwork.
+   - **Forum Discussion 09 — Mức chi tiết ERD:** quan hệ cross-team chỉ bắt buộc thể hiện rõ giữa entities; field tham gia quan hệ là khuyến khích để dễ đọc, không bắt buộc nếu làm diagram phức tạp.
+   - **Forum Discussion 10 — Direct communication qua Gateway/Kafka:** API Gateway chỉ xác thực, giới hạn tốc độ và forward request vẫn được coi là giao tiếp trực tiếp với partner subsystem. Kafka request/response trực tiếp giữa partner và microservice PP cũng thỏa ARCH-D02.
 
 ## 3f. Quy tắc bắt buộc: deploy M2 làm tuyến tính theo PLAN-M2-01
 

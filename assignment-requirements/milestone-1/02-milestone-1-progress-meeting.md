@@ -2,7 +2,7 @@
 tags: [assignment-requirements, milestone-1, progress-meeting, pps]
 aliases: [Progress Meeting Week 5]
 ---
-# Milestone 1 — Progress Meeting (Week 5)
+# Milestone 1 - Progress Meeting (Week 5)
 
 > [!abstract] Tóm tắt
 > Thông báo nguyên văn của giảng viên: tuần 5 họp với từng squad để xem tiến độ và đánh giá quản lý teamwork. Mỗi squad Hà Nội đặt số squad vào **một** slot duy nhất trên sheet.
