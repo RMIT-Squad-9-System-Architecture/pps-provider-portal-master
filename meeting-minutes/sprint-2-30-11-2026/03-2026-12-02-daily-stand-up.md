@@ -14,9 +14,9 @@ github-board-uploaded: true
 # 📝 Daily Stand-up #2 - 2026-12-02
 
 > [!abstract] Tóm tắt
-> Stand-up thứ hai của Sprint 2, họp trực tiếp tại campus, phòng 1.3B.0006 (phòng học tutorial). Team chốt đóng nốt các Pending Questions còn lại của PLAN-M1-02, chia việc làm report và submission M1 (log task S2-41 → S2-44 lên board), và xác nhận đã align check squad data model giữa team CP và team PP: hai bản khớp nhau, report được cập nhật theo.
+> Stand-up thứ hai của Sprint 2, họp trực tiếp tại campus, phòng 1.3B.0006 (phòng học tutorial). Team chốt đóng nốt các Pending Questions còn lại của PLAN-M1-02, chia việc làm report và submission M1 (log task S2-41 → S2-44 lên board), và hẹn họp với team CP (Team 18) chiều cùng ngày để align check squad data model giữa 2 team, sau đó cập nhật report.
 
-**Điều hướng:** [[pps-provider-portal-master/meeting-minutes/sprint-2-30-11-2026/00-index|🏃 Sprint 2]] · [[pps-provider-portal-master/meeting-minutes/00-index|🏠 Meeting Minutes]] · ← Prev [[pps-provider-portal-master/meeting-minutes/sprint-2-30-11-2026/02-2026-12-01-daily-stand-up|Daily Stand-up #1 - 2026-12-01]] · Next → [[pps-provider-portal-master/meeting-minutes/sprint-2-30-11-2026/04-2026-12-02-squad-meeting-squad-10|Squad Meeting với Squad 10 - 2026-12-02]]
+**Điều hướng:** [[pps-provider-portal-master/meeting-minutes/sprint-2-30-11-2026/00-index|🏃 Sprint 2]] · [[pps-provider-portal-master/meeting-minutes/00-index|🏠 Meeting Minutes]] · ← Prev [[pps-provider-portal-master/meeting-minutes/sprint-2-30-11-2026/02-2026-12-01-daily-stand-up|Daily Stand-up #1 - 2026-12-01]] · Next → [[pps-provider-portal-master/meeting-minutes/sprint-2-30-11-2026/04-2026-12-02-squad-meeting-data-model|Squad Meeting CP + PP (data model) - 2026-12-02]]
 
 ## 1. Thông tin cuộc họp
 
@@ -33,7 +33,7 @@ github-board-uploaded: true
 
 1. Đóng nốt các Pending Questions (PQ) còn lại của PLAN-M1-02
 2. Chia việc làm report M1 và submission, log task lên board
-3. Align check squad data model giữa 2 team (CP và PP), cập nhật report
+3. Align check squad data model giữa 2 team (CP và PP): hẹn họp với team CP, cập nhật report
 
 ## 3. Stand-up: Did / Do / Blocks
 
@@ -48,7 +48,7 @@ github-board-uploaded: true
 1. Bách: report chỉ được ghi là quyết định với những gì đã chốt, nên trước khi freeze phải đóng hết PQ. Còn mở: câu PQ-52 (giao thức nội bộ và phục hồi D06), PQ-53 (deadline, đối soát booking, quyền Kafka với CP), PQ-67 (chia view Container diagram, hỏi thầy buổi 11h hôm nay); việc chờ PQ-16, PQ-30, PQ-46, PQ-47, PQ-48, PQ-49, PQ-54, PQ-62.
 2. Anh Hải nhận đóng nốt các PQ này, chuyển sang lịch sử đã chốt kèm nguồn, cập nhật dashboard sổ PQ và báo Bách để sửa chữ trong report.
 3. Chia việc report và submission theo board: Bách chương Introduction/Backend, ghép và build PDF, nộp Canvas; anh Minh chương Data model và mở public repo; anh Hải chương Frontend/UX/Teamwork và Checklist/Appendix/References.
-4. Anh Minh báo CP PR #126 đã merge; đã align check squad data model giữa team CP và team PP: entity, quan hệ cross-team và tên stub hai bên khớp nhau (Forum D06). Chương Data model của report cập nhật hình squad data model bản cuối.
+4. Anh Minh báo CP PR #126 đã merge. Team chốt họp với team CP (Team 18) lúc 14:00 cùng ngày trên Microsoft Teams để align check squad data model giữa 2 team (Forum D06: bản của CP và PP phải giống hệt); kết quả ghi ở biên bản họp đó, rồi cập nhật chương Data model của report.
 
 ## 5. Quyết định
 
@@ -56,7 +56,7 @@ github-board-uploaded: true
 |---|---|---|---|---|
 | 1 | Đóng toàn bộ Pending Questions còn lại của PLAN-M1-02 trước khi freeze report | Luong Chi Bach | Đã chốt | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/00-index\|PLAN-M1-02 Pending Questions]] |
 | 2 | Chia việc report và submission như §6; mọi việc log lên GitHub Project Board | Luong Chi Bach | Đã chốt | [[sandbox/planning/plan-milestone-1/plan-m1-04-m1-report/00-index\|PLAN-M1-04]] |
-| 3 | Squad data model của CP và PP đã khớp nhau; report dùng bản này | Tran Nhat Minh | Đã chốt | [[assignment-requirements/forum-qna/discussion-06/00-index\|Forum D06]] |
+| 3 | Họp với team CP 14:00 cùng ngày để align check squad data model; report cập nhật theo kết quả | Tran Nhat Minh | Đã chốt | [[assignment-requirements/forum-qna/discussion-06/00-index\|Forum D06]] |
 
 ## 6. Action items
 

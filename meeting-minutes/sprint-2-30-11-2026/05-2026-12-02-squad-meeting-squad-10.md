@@ -16,7 +16,7 @@ github-board-uploaded: true
 > [!abstract] Tóm tắt
 > Cuộc họp mở đầu giữa Squad 9 và Squad 10 trên Microsoft Teams để thống nhất tích hợp PMS dùng chung. Hai bên thống nhất: Squad 10 sửa hệ thống của mình theo bản PMS mà Squad 9 khởi tạo (PMS contract draft 0.1 trong `pms-master`), và hai squad dùng chung repo `pms-master`.
 
-**Điều hướng:** [[pps-provider-portal-master/meeting-minutes/sprint-2-30-11-2026/00-index|🏃 Sprint 2]] · [[pps-provider-portal-master/meeting-minutes/00-index|🏠 Meeting Minutes]] · ← Prev [[pps-provider-portal-master/meeting-minutes/sprint-2-30-11-2026/03-2026-12-02-daily-stand-up|Daily Stand-up #2 - 2026-12-02]]
+**Điều hướng:** [[pps-provider-portal-master/meeting-minutes/sprint-2-30-11-2026/00-index|🏃 Sprint 2]] · [[pps-provider-portal-master/meeting-minutes/00-index|🏠 Meeting Minutes]] · ← Prev [[pps-provider-portal-master/meeting-minutes/sprint-2-30-11-2026/04-2026-12-02-squad-meeting-data-model|Squad Meeting CP + PP (data model) - 2026-12-02]]
 
 ## 1. Thông tin cuộc họp
 
