@@ -206,6 +206,15 @@ Mọi thư mục dùng để chứa tài liệu Markdown phải có `00-index.md
 5. **Mốc đồng bộ:** viết xong chương thì ghi ngày + commit nguồn vào bảng chương; nguồn có commit mới hơn thì chương thành 🟠 và phải đồng bộ lại. Chỉ xuất PDF nộp khi không còn `\tofill`, `\blocked`, hình chờ, và mọi chương 🟢.
 6. **Văn phong dễ hiểu, low level chỉ khi thật cần:** xuyên suốt report viết cho người đọc hiểu ngay (hệ thống làm gì, vì sao chọn vậy, đổi lại mất gì); giải thích thuật ngữ ở lần dùng đầu; không dùng mã nội bộ (PQ-NN, E11, V6...) trong câu văn. Chỉ đi vào chi tiết low level (field, topic, cấu hình, từng bước) khi nó là lý do của một quyết định, khi rubric/requirement bắt buộc thấy, hoặc khi giải thích edge case; ngoài ra để ở Appendix hay dẫn về tài liệu trong repo. Walkthrough là nguồn ý (mục 1), không phải mức độ chi tiết cần chép. Chi tiết: R13 và §3 của [[sandbox/planning/plan-milestone-1/plan-m1-04-m1-report/02-source-sync-rules|Source Sync Rules]].
 
+## 3h. Quy tắc bắt buộc: `meeting-minutes/` là nguồn gốc về task, board và contribution là bản nộp
+
+**Strictly follow — không có ngoại lệ.** Người dùng quyết định ngày 2026-12-02.
+
+1. **Nguồn nội bộ chuẩn:** task thực tế (ai làm gì, đã xong chưa, bị chặn gì) lấy từ biên bản trong [[meeting-minutes/00-index|Meeting Minutes]]. Khi cần biết trạng thái thật của một task, đọc biên bản trước.
+2. **Bản nộp cho giảng viên:** GitHub Project Board và Contribution Declaration (`group-contract/pool/`, `TeamworkContribution.xlsx`) là bản trình bày để chấm điểm, **chép từ biên bản**, không phải nơi quyết định task.
+3. **Không được lệch sự thật:** bản nộp chỉ được trình bày lại (đặt tên, gom nhóm, định dạng theo rubric), không thêm task, người làm, ngày xong hay đóng góp mà biên bản và GitHub không có bằng chứng (giữ §1, §3 Contribution Declaration). Board và biên bản khác nhau thì sửa board theo biên bản; biên bản thiếu thì hỏi người dùng, không tự suy.
+4. Quy tắc này **không** bỏ yêu cầu Forum D02 (§3e.5): task vẫn phải giao qua GitHub Project, stand-up và retrospective vẫn đăng lên board.
+
 ## 4. Quy trình cập nhật và lưu vết
 
 1. Với yêu cầu/ý định thay đổi kỹ thuật, tạo hoặc cập nhật rationale trong `design-rationales/`; ghi bối cảnh, quyết định/đề xuất, lựa chọn thay thế, trade-offs, tác động quality attributes và trạng thái phê duyệt.
