@@ -6,7 +6,7 @@ aliases: [PLAN-M1-04, M1 Report Plan]
 # PLAN-M1-04 M1 Report - Mục lục
 
 > [!abstract] Phạm vi
-> Plan viết và xuất report Milestone 1 (M1-D01) bằng bộ LaTeX tách từ template. **Quy tắc bắt buộc:** nội dung kỹ thuật của report chỉ lấy từ [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/00-index|PLAN-M1-02]] và phải đồng bộ với nó (AGENTS §3g). Tạo 2026-11-29; bộ LaTeX đã build thử được, chưa chương nào được viết.
+> Plan viết và xuất report Milestone 1 (M1-D01) bằng bộ LaTeX tách từ template. **Quy tắc bắt buộc:** nội dung kỹ thuật của report chỉ lấy từ [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/00-index|PLAN-M1-02]] và phải đồng bộ với nó (AGENTS §3g). **Strictly follow (người dùng chốt 2026-12-03):** (1) bỏ D11 PMS Integration, dùng D20 Catalogue Service làm BE component diagram thứ hai và thay mọi chỗ trích D11 (R17); (2) pending questions của PLAN-M1-02 đã clear hết, report viết như quyết định đã chốt, không ghi *proposed* hay `\blocked{}` vì PQ (R18). Tạo 2026-11-29; bộ LaTeX đã build thử được, chưa chương nào được viết.
 
 **Điều hướng:** ⬆ [[sandbox/planning/plan-milestone-1/00-index|Milestone 1 Planning]] · [[sandbox/status-tracking|Status Tracking]]
 
@@ -15,7 +15,7 @@ aliases: [PLAN-M1-04, M1 Report Plan]
 | # | Note | Nội dung |
 |---|---|---|
 | 01 | [[sandbox/planning/plan-milestone-1/plan-m1-04-m1-report/01-overview\|Overview]] | Mục tiêu, phạm vi, lịch theo Sprint 2, đầu vào còn thiếu, cách làm |
-| 02 | [[sandbox/planning/plan-milestone-1/plan-m1-04-m1-report/02-source-sync-rules\|🔒 Source Sync Rules]] | **R1 → R13**: chỉ lấy nội dung từ PLAN-M1-02, upstream trước, chỉ từ `main`, mốc đồng bộ, cổng xuất bản, văn phong dễ hiểu |
+| 02 | [[sandbox/planning/plan-milestone-1/plan-m1-04-m1-report/02-source-sync-rules\|🔒 Source Sync Rules]] | **R1 → R18**: chỉ lấy nội dung từ PLAN-M1-02, upstream trước, chỉ từ `main`, mốc đồng bộ, cổng xuất bản, văn phong dễ hiểu, bỏ D11 dùng D20 (R17), PQ đã clear (R18) |
 | 03 | [[sandbox/planning/plan-milestone-1/plan-m1-04-m1-report/03-chapter-source-map\|Chapter Source Map]] | Bảng chương ↔ note nguồn ↔ người viết ↔ trạng thái, sổ hình F01 → F16 |
 | 04 | [[sandbox/planning/plan-milestone-1/plan-m1-04-m1-report/04-build-and-export\|Build & Export]] | Cấu trúc bộ LaTeX, build, xuất hình, lệnh kiểm lệch nguồn, checklist nộp |
 | 05 | [[sandbox/planning/plan-milestone-1/plan-m1-04-m1-report/05-pending-questions/00-index\|📁 Pending Questions]] | PQ-201 → PQ-205 |
