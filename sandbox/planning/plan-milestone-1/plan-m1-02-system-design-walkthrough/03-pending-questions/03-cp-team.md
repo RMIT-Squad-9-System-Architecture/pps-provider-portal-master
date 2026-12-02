@@ -20,7 +20,7 @@ created: 2026-11-24
 | PQ-40 | Tên bảng thật của CP để thay bảng stub trong ERD của PP? | **Giữ tên stub hiện tại, đổi một lần** khi ghép data model cả squad | CP đã gửi tên bảng 2026-11-29 ([CP issue #6](https://github.com/8Knights-Squad-System-Architecture/cps-customer-portal-master/issues/6)) | ✅ Đã chốt 2026-11-29, xem [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/04-closed-history#1. Danh sách\|Đã chốt]] |
 | PQ-41 | Khách của CP đặt phòng Squad 10 qua PMS thì ai thu tiền? | **Đề xuất CP thu và hoàn tiền** | CP chốt trong kế hoạch PMS (T64, 26/11) | ✅ CP đồng ý 2026-11-25 (PMS plan 0.1 §7) · ✅ PMS contract phần 2 merge 2026-12-02: squad thu tiền thì hoàn tiền |
 | PQ-47 | CP đồng ý ba điểm của D05 chạm tới contract (một điểm chỉ báo)? | **Đề xuất**, xem §2 | PP gửi qua PR #3, CP trả lời | ✅ Đã chốt 2026-12-02: CP không phản đối, xem [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/04-closed-history#1. Danh sách\|Đã chốt]] |
-| PQ-53 | CP và PP xử lý attempt hết hạn, kết quả create chưa xác định và quota giữa nhiều SASL principal thế nào? | **Đề xuất** tiếp tục dùng contract ghim cho mặt ngoài trong lúc chờ duyệt. Xem §2 | PP đưa vào bản nháp PR #3, CP xác nhận semantics. Phần quota D07 CP đồng ý 2026-11-28 (K75). D14 S1 và S3 truy deadline, trạng thái chưa xác định và resend | ❓ Mở (2026-12-02): quota ✅ K75; còn hai điểm PP phải đưa lên contract, xem phần PQ-53 bên dưới |
+| PQ-53 | CP và PP xử lý attempt hết hạn, kết quả create chưa xác định và quota giữa nhiều SASL principal thế nào? | **Đề xuất** tiếp tục dùng contract ghim cho mặt ngoài trong lúc chờ duyệt. Xem §2 | PP đưa vào bản nháp PR #3, CP xác nhận semantics. Phần quota D07 CP đồng ý 2026-11-28 (K75). D14 S1 và S3 truy deadline, trạng thái chưa xác định và resend | ✅ Đã chốt 2026-12-02 (người dùng duyệt); CP chưa xác nhận hai điểm còn lại, xem [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/04-closed-history#1. Danh sách\|Đã chốt]] |
 | PQ-57 | Thêm mã `503` cho PP-API-01? | **Đề xuất** `LOCATIONS_UNAVAILABLE`, `retryable = true` | PP gửi qua PR #3, CP trả lời | ✅ CP đồng ý 2026-11-28 (K74), xem Đã chốt |
 
 PQ-41 (ai thu tiền khi khách CP đặt phòng Squad 10) đã đóng theo PMS plan 0.1 §7 của CP (2026-11-25). PQ-09 (PR #3 của API contract) đã đóng 2026-12-01: CP merge Contract 1.0.0 (Lam Dao Duc). PQ-57 (mã `503` cho PP-API-01) đã đóng 2026-11-28: CP chọn `LOCATIONS_UNAVAILABLE` (K74). PQ-11 (CP chọn SSO provider nào) đã đóng: hai portal dùng OAuth client riêng nên CP chọn gì cũng không ảnh hưởng PP ([[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/04-closed-history|Đã chốt]]).
@@ -81,6 +81,9 @@ Comment soạn sẵn: [[sandbox/handoffs/handoffs-milestone-1/ho-m1-01-api-contr
 Nguồn: [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d05-data-storage-strategy/01-data-storage-strategy-walkthrough|D05 Walkthrough]] §4.2, §7.1, §7.3. Ảnh hưởng: S1-15, D06, S1-25 (font).
 
 ### PQ-53 - Deadline, đối soát Booking và quyền Kafka
+
+> [!success] Đã chốt 2026-12-02
+> Người dùng duyệt đề xuất của PP. Quota và ACL đã chốt ở K75. Phần còn lại (lookup booking theo `orderId`, cách truyền deadline cho `rs.booking.*`) là quyết định phía PP: **CP chưa xác nhận và contract 1.0.0 chưa sửa**, nên chữ trong contract vẫn là đề xuất của PP và nhãn chờ PQ-53 ở các design nghĩa là chờ CP. Việc gửi CP theo dõi ở AGENTS §6.3 #7c.
 
 | Điểm | Cần CP và PP thống nhất |
 |---|---|

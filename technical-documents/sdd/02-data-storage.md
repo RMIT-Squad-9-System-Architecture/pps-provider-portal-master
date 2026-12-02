@@ -390,7 +390,7 @@ Các ID không tạo yêu cầu riêng về kho (PP-REG-M01 → M03, PP-LOGIN-M0
 |---|---|
 | Cột, bảng mới (`account_directory.status/lease_until/sso_subject`, `migrating_to`, `new_country`, `branch_directory`, `parked_event`, `doc_version`, `search_engine_flag`, `request_fingerprint`) | ✅ Duyệt (PQ-46, 2026-12-02); **chưa vẽ** vào ERD v0.2.1, Bách vẽ ở AGENTS §6.3 #13. Field guide giữ nhãn "chưa có trên ERD v0.2.1" tới lúc vẽ |
 | Cách CP đếm `matchScore` (mỗi giá trị lọc một điểm), mã `BOOKING_UNAVAILABLE` cho quote, tên chữ Thái | ✅ PQ-47 đóng 2026-12-02: CP không phản đối; contract 1.0.0 không đổi, bảng lỗi quote không thêm `BOOKING_UNAVAILABLE` |
-| Semantics attempt hết hạn, kết quả create chưa xác định, ACL Kafka với CP | ⏳ PQ-53: quota và ACL ✅ K75; còn lookup theo `orderId` và deadline cho `rs.booking.*`, PP đề xuất qua PR mới trên contract |
+| Semantics attempt hết hạn, kết quả create chưa xác định, ACL Kafka với CP | ✅ PQ-53 đóng 2026-12-02 (người dùng duyệt); quota, ACL ✅ K75; lookup theo `orderId` và deadline cho `rs.booking.*` là quyết định phía PP, CP chưa xác nhận, contract chưa sửa |
 | Port, pool, timeout, RAM, CPU, ngưỡng ES → B1, ngưỡng vận hành | 📝 Ước tính; đo ở GĐ2 theo PLAN-M2-01 và thay số ở D05 §3.2, §7.8 |
 | `login_attempt` giữ 90 ngày | 📝 Đề xuất của D04 R11 |
 

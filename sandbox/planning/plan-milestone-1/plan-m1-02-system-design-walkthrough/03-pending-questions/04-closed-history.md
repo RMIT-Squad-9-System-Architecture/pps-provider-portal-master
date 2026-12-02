@@ -8,7 +8,7 @@ created: 2026-11-24
 # 🗃️ Đã chốt - lịch sử
 
 > [!abstract] Tóm tắt
-> Lịch sử lưu 108 mục đã chốt tính đến 2026-12-02, kèm nguồn. Cột "Mã gốc" dùng để tra từ tài liệu cũ. Q0–Q5 của D06 và D14 được ghi theo từng lượt phỏng vấn. Các đề xuất cần quyết định của team hoặc partner tiếp tục theo dõi trong sổ mở.
+> Lịch sử lưu 109 mục đã chốt tính đến 2026-12-02, kèm nguồn. Cột "Mã gốc" dùng để tra từ tài liệu cũ. Q0–Q5 của D06 và D14 được ghi theo từng lượt phỏng vấn. Các đề xuất cần quyết định của team hoặc partner tiếp tục theo dõi trong sổ mở.
 
 **Điều hướng:** ⬆ [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/00-index|Pending Questions]] · ← Prev [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/03-cp-team|Team CP]] · Next → [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/05-d04-decision-analysis|Phân tích D04]]
 
@@ -124,6 +124,7 @@ created: 2026-11-24
 | PQ-30 · D01 | Một người tổng hợp ma trận truy vết D01 | **Duyệt**: Bách tổng hợp. PR ghi bảng "Thay đổi truy vết", Bách cập nhật D01 khi merge, Minh kiểm ở S1-22 và S2-14 | Người dùng 2026-12-02 |
 | PQ-49 · D05 | Viết SDD phần lưu trữ ở `technical-documents/sdd/` | **Xong và duyệt**: [[technical-documents/sdd/02-data-storage\|SDD Data Storage]] (11 mục tra cứu từ D05; số 📝 đo ở GĐ2). Owner Bách. Người dùng yêu cầu soạn và duyệt cùng lượt; chưa qua review độc lập | Người dùng 2026-12-02 |
 | PQ-47 · D05 | Ba điểm của D05 chạm contract: tên chữ Thái (chỉ báo), mã lỗi `BOOKING_UNAVAILABLE`, cách đếm `matchScore` | **Duyệt: CP không phản đối là đủ.** Kiểm repo CP và contract 1.0.0 2026-12-02: không có phản hồi bác ba điểm, CP chỉ hiển thị `matchScore`. PP không xin thêm mã vào bảng lỗi quote, contract giữ nguyên (503 theo conventions §6). Chưa có xác nhận bằng văn bản của CP | Người dùng 2026-12-02 |
+| PQ-53 · D06, D07 | Attempt hết hạn, create chưa xác định, chống trùng, quota và ACL Kafka với CP | **Duyệt đề xuất của PP.** Quota và ACL đã chốt (K75). Chống trùng theo `orderId` 24 giờ khớp contract. PP dùng lookup booking theo `orderId` (hoặc kênh outcome tương đương) và `sentAt` cùng ngân sách còn lại cho attempt hết hạn của `rs.booking.*`. **CP chưa xác nhận hai điểm này, contract 1.0.0 chưa sửa**; chữ trong contract vẫn là đề xuất của PP cho tới khi CP đồng ý (AGENTS §6.3 #7c); nhãn 🤝 hoặc chờ PQ-53 trong design nghĩa là chờ CP | Người dùng 2026-12-02 |
 
 ## 🔗 Liên kết kiến thức
 - [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d06-messaging-integration/01-messaging-integration-walkthrough|D06 Messaging & Integration]]
