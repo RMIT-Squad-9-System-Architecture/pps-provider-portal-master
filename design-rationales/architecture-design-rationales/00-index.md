@@ -25,6 +25,7 @@ aliases: [Architecture Design Rationales]
 | 10 | [[design-rationales/architecture-design-rationales/10-feature-flow-traces-rationale\|Feature Flow Traces Rationale]] | D14: sáu sequence với S1 là luồng chính, quy ước vẽ Q0 → Q5, trade-off và nguồn của từng khác biệt với spec |
 | 11 | [[design-rationales/architecture-design-rationales/11-deployment-view-rationale\|Deployment View Rationale]] | D15: backup R2 private, `lc_ctype`, tên biến kho, TLS mọi chặng (Tran Dinh Hai chốt 2026-11-26); V4 giám sát theo Rationale 09 GCP (Tran Dinh Hai chốt 2026-11-28); V6 → V12 phân bổ có circuit breaker, Edge Proxy, Cloud NAT, Compose, GHCR, chỉ giữ backup ngoài GCP khi mất Máy 6, k3s (team duyệt 2026-11-28, PQ-63); phần trên Máy 4, 5 dùng chung CP đồng ý 2026-11-28 (K76 → K80) |
 | 12 | [[design-rationales/architecture-design-rationales/12-pms-integration-component-rationale\|PMS Integration Component Rationale]] | D11: 18 component theo L1 (D11-10), sơ đồ gọn, họ topic `pms.*` trên sơ đồ (Tran Nhat Minh chốt 2026-11-26); Relay Service gửi thẳng lên Kafka và mũi tên lấy từ state machine là đề xuất của plan; giao thức với Shared PMS chờ PQ-42 |
+| 13 | [[design-rationales/architecture-design-rationales/13-quality-attribute-justification-rationale\|Quality Attribute Justification Rationale]] | D17: dạng một điểm, ràng buộc nguồn, quy tắc chọn 24 điểm, Máy 6 ở hai hạn chế (Tran Nhat Minh chốt 2026-11-29); nội dung chờ review |
 
 ## 🔗 Liên kết kiến thức
 - [[AGENTS|Project Rules]]
