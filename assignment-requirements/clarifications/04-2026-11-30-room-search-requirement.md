@@ -65,6 +65,8 @@ Không có - thông báo chủ động của giảng viên.
 
 > [!warning] Điểm còn mơ hồ
 > Câu đầu ghi "ratings of the **Provider Branch**", câu sau ghi "rating and comments of the **Provider**". Thiết kế hiện tính rating theo provider (D18-2, PQ-65). Chưa rõ giảng viên muốn theo branch hay theo provider; nên hỏi lại trước khi đổi ERD.
+>
+> ✅ Chốt 2026-12-02 (PQ-70, Tran Dinh Hai): rating theo **provider**; provider tìm thấy phòng của mọi provider, chỉ các trường công khai. Thiết kế hiện tại giữ nguyên.
 
 ## 6. Tác động
 

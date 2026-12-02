@@ -2,7 +2,7 @@
 tags: [moc, assignment-requirements, milestone-1, pps]
 aliases: [Milestone 1 Requirements]
 ---
-# Milestone 1 — Mục lục
+# Milestone 1 - Mục lục
 
 > [!abstract] Phạm vi
 > Yêu cầu assessment, deliverables và rubric cho Milestone 1. Đối chiếu rubric trước khi chốt thiết kế và báo cáo.

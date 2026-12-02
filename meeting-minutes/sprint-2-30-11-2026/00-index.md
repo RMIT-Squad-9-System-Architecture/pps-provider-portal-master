@@ -17,6 +17,7 @@ milestone: Milestone-1
 | # | Tài liệu | Nội dung |
 |---|---|---|
 | 1 | [[pps-provider-portal-master/meeting-minutes/sprint-2-30-11-2026/01-2026-11-30-sprint-planning\|Sprint Planning — 2026-11-30]] | Họp gộp với Sprint 1 Retro: task luồng ảnh/logo (Bách, hạn 01/12 23:59), report + LaTeX, D16 chờ CP (Minh giục Lam, hạn 02/12 12:00), PMS integration (Hải, Minh hỗ trợ) |
+| 2 | [[pps-provider-portal-master/meeting-minutes/sprint-2-30-11-2026/02-2026-12-01-daily-stand-up\|Daily Stand-up #1 - 2026-12-01]] | Async qua post Teams: đánh giá impact Q&A/Announcement mới (S2-38, 12:00), hẹn thầy Tri Huynh 11h thứ 4, i18n (S2-39, đã xong PR #125), report integrate PMS/CPS (13:00), ghi điểm đã chốt + PQ đã chốt cho report (S2-40, 19:00) |
 
 ## 🔗 Liên kết kiến thức
 - [[pps-provider-portal-master/meeting-minutes/00-index|Meeting Minutes]]
