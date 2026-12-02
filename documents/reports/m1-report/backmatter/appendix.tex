@@ -5,10 +5,154 @@
 \label{sec:appendix}
 \subsection*{Proof of lecturer clarifications}
 \label{sec:proof-email}
-\tofill{READY: Screenshots of forum/email replies used as requirements, with one caption each.}
+% SRC: assignment-requirements/clarifications/00-index (CL-01..CL-04); forum-qna/00-index (Discussion 01..10, all answered)
+The lecturer's answers below were used as requirements in this report; where an answer differs from the brief, the answer was followed. The verbatim question and answer of each item are kept in the repository under \texttt{assignment-requirements/clarifications/} and \texttt{assignment-requirements/forum-qna/}; questions asked by other squads on the course forum also count as requirements.
+
+\begin{table}[H]
+\centering
+\caption{Lecturer clarifications and forum answers used as requirements.}
+\label{tab:clarifications}
+\small
+\begin{tabularx}{\textwidth}{@{}L{2.6cm}X L{3.0cm}@{}}
+\toprule
+\textbf{Source} & \textbf{What the lecturer settled} & \textbf{Used in} \\
+\midrule
+Announcement, 24/11 & Escrow, favourite-event notifications and full-text search are bonus features (marked as bonus in this report) & Sec.~\ref{sec:interp}, \ref{sec:backend} \\
+Clarification, 25/11 & Elasticsearch may be used for full-text search, with the choice explained & Sec.~\ref{sec:backend}, \ref{sec:quality} \\
+Clarification, 30/11 & Complex C4 diagrams may be split into views of the same level, overview first, with the same names and labels & Sec.~\ref{sec:backend}, Appendix~B \\
+Announcement, 30/11 & Room search serves both the CP and the provider; providers also see ratings and comments & Sec.~\ref{sec:interp}, \ref{sec:backend} \\
+Forum 01 & One ERD notation with the CP; boundaries per microservice; consistent cross-service references; a merged squad data model & Sec.~\ref{sec:datamodel} \\
+Forum 02 & Countries are where accommodations are; all four teams build and connect the PMS; the PP publishes rooms; mock partners allowed; tasks on GitHub Project; shared Machine~4 is enough & Sec.~\ref{sec:integration}, \ref{sec:deploy}, \ref{sec:teamwork} \\
+Forum 03 & The PMS subscription is the provider's 200~USD yearly plan; expiry removes rooms from all platforms; escrow replaces the Medium payment flow & Sec.~\ref{sec:integration}, \ref{sec:backend} \\
+Forum 04 & Every token must be revoked at logout and checked in a separate Redis; BE-M07, BE-M08 still apply & Sec.~\ref{sec:backend} \\
+Forum 05 & Search returns providers first, then rooms of one provider; the PMS is mandatory at Ultimo; \texttt{quantity} is rooms of one type & Sec.~\ref{sec:interp}, \ref{sec:integration} \\
+Forum 06 & Both teams submit an identical squad data model; a late partner is recorded with its deadline & Sec.~\ref{sec:datamodel} \\
+Forum 07 & The chosen service must talk directly to the partner and to external systems; the PMS and R2 are external systems; the report covers all Milestone~2 features & Sec.~\ref{sec:backend} \\
+Forum 08 & Radix, Base UI and ShadCN may be used; headless components must let business UI be customised per page & Sec.~\ref{sec:frontend} \\
+Forum 09 & Cross-team relations must be shown between entities; the joining fields are optional & Sec.~\ref{sec:datamodel} \\
+Forum 10 & A Gateway that only authenticates, limits and forwards still counts as direct communication, as does Kafka request/response & Sec.~\ref{sec:backend} \\
+\bottomrule
+\end{tabularx}
+\end{table}
 
 \subsection*{A. API Contract Summary}
-\pending{Contract changes K74, K75 are in contract PR \#3, approved by the CP on 2026-11-29 but not merged; still awaiting PP review.} \tofill{READY: Endpoints / topics with JSON request-response examples (TW-U04).}
+\label{sec:appendix-contract}
+% SRC: contract repo 8knights-squad-room-scanner-api-contract v1.0.0 (main d290c63, PR #3 merged 2026-12-01):
+%      README (API list), 00-conventions §8.2-8.3 (envelope, rules), pp-provided/01 (PP-API-01), pp-provided/02 (PP-API-07)
+The squad API contract (version 1.0.0) is kept in a shared repository that both teams change only through reviewed pull requests. At Ultimo every PP API except two read-only REST lookups is a Kafka request/response pair. Table~\ref{tab:contract} lists the APIs the PP provides; the examples below show the Kafka envelope and two APIs in full.
+
+\begin{table}[H]
+\centering
+\caption{APIs provided by the Provider Portal in contract 1.0.0.}
+\label{tab:contract}
+\small
+\begin{tabularx}{\textwidth}{@{}L{1.8cm}L{3.6cm}X@{}}
+\toprule
+\textbf{ID} & \textbf{API} & \textbf{Transport at Ultimo} \\
+\midrule
+PP-API-01 & Supported cities & REST \texttt{GET /locations/cities} \\
+PP-API-02, 03 & Provider search and details & \texttt{rs.search.providers.request} / \texttt{.response} \\
+PP-API-04, 05 & Room listings and room details & \texttt{rs.search.rooms.request} / \texttt{.response} \\
+PP-API-06 & Price quote with Premium discount & \texttt{rs.booking.quote.request} / \texttt{.response} \\
+PP-API-07 & Create booking & \texttt{rs.booking.create.request} / \texttt{.response} \\
+PP-API-08 & Customer cancellation & \texttt{rs.booking.cancel.request} / \texttt{.response} \\
+PP-API-09 & Booking status & REST \texttt{GET /bookings/\{bookingId\}} \\
+PP-API-10 & Review eligibility & \texttt{rs.booking.eligibility.request} / \texttt{.response} \\
+PP-API-11 & Booking outcome delivery & PP publishes \texttt{rs.booking.outcome} \\
+PP-API-12 & Event suggestions & PP publishes \texttt{rs.event.notification} \\
+PP-API-13 & Shared rooms and partner bookings & PMS topics (two-squad PMS contract) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{Kafka envelope.} Every Kafka message carries the same envelope. A resend keeps \texttt{correlationId} and increases \texttt{attempt}; a response copies \texttt{correlationId} and adds \texttt{status} (\texttt{OK} or \texttt{ERROR}) and, on error, an \texttt{error} object.
+\begin{lstlisting}
+{
+  "messageId": "1b6e9d3a-7c2f-4a8e-9d5b-2f0c6a3e8b17",
+  "correlationId": "f2a7c4e9-5b1d-4c3a-8e6f-9d2b0a5c7e38",
+  "type": "RatingStatisticsRequest",
+  "version": 1,
+  "source": "PP",
+  "replyTo": "rs.rating.statistics.response",
+  "attempt": 1,
+  "sentAt": "2026-11-19T08:30:00Z",
+  "payload": { "providerId": "0b7f4c2e-5d1a-4e8b-9c3f-6a2d8e1b7f40", "scope": "FULL" }
+}
+\end{lstlisting}
+
+\paragraph{PP-API-01 Supported cities (REST response).} City codes are \texttt{\{countryCode\}-\{XXX\}}, so the PP can route a search to one country shard without a lookup. The full list has twelve cities in Vietnam and Thailand. When no healthy instance can serve the list, the PP returns \texttt{503 LOCATIONS\_UNAVAILABLE} with \texttt{retryable} true.
+\begin{lstlisting}
+{
+  "items": [
+    { "cityCode": "VN-DAD", "name": "Da Nang", "countryCode": "VN", "timeZone": "Asia/Ho_Chi_Minh" },
+    { "cityCode": "VN-SGN", "name": "Ho Chi Minh City", "countryCode": "VN", "timeZone": "Asia/Ho_Chi_Minh" },
+    { "cityCode": "VN-PTO", "name": "Phu Tho", "countryCode": "VN", "timeZone": "Asia/Ho_Chi_Minh" }
+  ]
+}
+\end{lstlisting}
+
+\paragraph{PP-API-07 Create booking (payload of \texttt{rs.booking.create.request}).} Keyed and made idempotent by \texttt{orderId}: a resend returns the stored booking and never holds rooms twice. The PP re-checks availability in the same transaction that holds the rooms, and rejects a capture that does not match the quote. The contract example below shows the Medium payment fields; at Ultimo our squad sends \texttt{"mode": "ESCROW"} with status \texttt{CAPTURED\_HELD} and no payout receiver.
+\begin{lstlisting}
+{
+  "orderId": "4c9e2a7f-3d1b-4f8e-a6c2-9b0d5e1f7a38",
+  "quoteId": "7f1d3b8e-9c2a-4e6f-b1d4-5a8c0e3f9b27",
+  "customer": {
+    "customerId": "a8f3c1d7-6e2b-4a9c-b4e1-7d5f2c8a3b62",
+    "fullName": "Linh Nguyen",
+    "email": "linh.nguyen@mail.example",
+    "phone": "+84901234567",
+    "countryCode": "VN"
+  },
+  "membership": { "tier": "PREMIUM", "validUntil": "2027-10-31" },
+  "roomId": "e6a2d9c4-1f7b-4e3a-8c5d-2b9f0a7e4c16",
+  "checkIn": "2026-12-24", "checkOut": "2026-12-27",
+  "quantity": 2, "adults": 3, "children": 1,
+  "payment": {
+    "mode": "DIRECT", "gateway": "PAYPAL",
+    "reference": "5O190127TN364715T",
+    "amount": { "currency": "USD", "value": "243.00" },
+    "status": "CAPTURED",
+    "capturedAt": "2026-11-30T09:04:40Z",
+    "payoutReceiver": { "type": "PAYPAL_EMAIL", "value": "linh.nguyen@sandbox.example" }
+  }
+}
+\end{lstlisting}
+
+\paragraph{PP-API-07 response payload.} The booking starts in \texttt{PENDING\_APPROVAL} with the rooms held until the receptionist decides.
+\begin{lstlisting}
+{
+  "bookingId": "2e8b5f1c-6a3d-4b9e-8f7a-1c4d9e2b6a50",
+  "orderId": "4c9e2a7f-3d1b-4f8e-a6c2-9b0d5e1f7a38",
+  "status": "PENDING_APPROVAL",
+  "provider": { "providerId": "0b7f4c2e-5d1a-4e8b-9c3f-6a2d8e1b7f40", "name": "Sunrise Residence" },
+  "branch": {
+    "branchId": "b1d4f7a2-3c6e-4b9a-8d2f-5e1a7c3b9d06",
+    "name": "Sunrise Residence Riverside",
+    "address": "123 Lakeview Road",
+    "city": { "cityCode": "VN-DAD", "name": "Da Nang", "countryCode": "VN", "timeZone": "Asia/Ho_Chi_Minh" }
+  },
+  "roomId": "e6a2d9c4-1f7b-4e3a-8c5d-2b9f0a7e4c16",
+  "roomName": "Deluxe Double Room",
+  "checkIn": "2026-12-24", "checkOut": "2026-12-27",
+  "quantity": 2, "adults": 3, "children": 1,
+  "total": { "currency": "USD", "value": "243.00" },
+  "discount": { "policyId": "a3c5e7f9-2b4d-4f6a-8c1e-3d5f7a9b1c24", "name": "Premium 10% off",
+                "percentOff": 10, "amount": { "currency": "USD", "value": "27.00" } },
+  "cancelledBy": null, "cancellationReason": null,
+  "paymentReference": "5O190127TN364715T",
+  "funds": { "movement": "NONE", "status": "NOT_APPLICABLE", "amount": null,
+             "reference": null, "failureReason": null },
+  "createdAt": "2026-11-30T09:05:00Z", "updatedAt": "2026-11-30T09:05:00Z"
+}
+\end{lstlisting}
+\noindent Errors of PP-API-07:
+\begin{itemize}
+  \item \texttt{QUOTE\_NOT\_FOUND} (404), \texttt{QUOTE\_EXPIRED} (410);
+  \item \texttt{QUOTE\_MISMATCH}, \texttt{QUANTITY\_EXCEEDS\_GUESTS} (422);
+  \item \texttt{PAYMENT\_NOT\_COMPLETED}, \texttt{PAYMENT\_AMOUNT\_MISMATCH} (422);
+  \item \texttt{NOT\_ENOUGH\_ROOMS} (409);
+  \item \texttt{BOOKING\_UNAVAILABLE} (503, retryable: the CP resends with the same order ID).
+\end{itemize}
 
 \subsection*{B. Backend Container Views (supporting)}
 \label{sec:appendix-container}

@@ -45,13 +45,13 @@ People & Accommodation Provider & The only person who uses the PP. It holds one 
 \midrule
 Partner portal & Customer Portal & Sends search, quote, booking, cancellation and eligibility requests to the PP over Kafka; the PP replies on separate response topics. The PP also uses Kafka to ask the CP for rating statistics and to publish event notices. Two lookups, the list of cities and the status of a booking, are plain REST calls, as agreed in the squad API contract & INT-U01, INT-U02, PP-RATING-U01, PP-EVENT-U01 \\
 \midrule
-Shared PMS network & Shared PMS & The PP publishes its shared rooms to the PMS, which keeps a copy so the partner squad can still see them while the PP is down. When a partner-squad customer books one of our rooms, the PMS forwards the booking to the PP, because the PP owns the reservation and the receptionist still approves it. The message format for this exchange is still being agreed with the partner squad in the PMS contract & PP-PMS-S02, BE-U09 \\
+Shared PMS network & Shared PMS & The PP publishes its shared rooms to the PMS, which keeps a copy so the partner squad can still see them while the PP is down. When a partner-squad customer books one of our rooms, the PMS forwards the booking to the PP, because the PP owns the reservation and the receptionist still approves it. The message format is fixed in the PMS contract that both squads keep & PP-PMS-S02, BE-U09 \\
  & Partner Squad RoomScanner & Shares its own rooms through the PMS and reads the rooms the PP has published & BE-U09 \\
 \midrule
 Third-party services & Google Identity & Single sign-on provider for sign-up and sign-in & PP-REG-U01, PP-LOGIN-U01 \\
  & Email Service & Delivers account activation links & PP-REG-S03 \\
  & PayPal Sandbox & Holds escrow payments: the CP authorises and captures the guest's payment, and the PP later releases it to the provider or refunds the guest. The provider also approves the 200~USD PMS subscription payment on PayPal & PP-MONEY-U01 (bonus), PP-PMS-S01 \\
- & Cloudflare R2 & Stores room images and provider logos and serves them through public URLs; this storage choice is a proposal awaiting team review & PP-ROOM-S05, PP-PROFILE-M01 \\
+ & Cloudflare R2 & Stores room images and provider logos and serves them through public URLs & PP-ROOM-S05, PP-PROFILE-M01 \\
 \bottomrule
 \end{tabularx}
 \end{table}

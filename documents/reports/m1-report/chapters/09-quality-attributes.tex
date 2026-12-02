@@ -1,29 +1,88 @@
 % =============================================================================
 % Chapter 9 -- Quality Attributes and Trade-offs
 % SOURCES (PLAN-M1-04 §03 row 09):
-%   D17 quality attribute justification -> EMPTY on 2026-11-29: BLOCKED
-%   (D17 itself draws on D03..D16 and design-rationales/)
+%   D17 01-quality-attributes-walkthrough (v1, 2026-11-29; squad data model
+%       examples checked against the merged squad model 2026-12-02)
+%   Definitions: squad API contract 03-quality-attributes.md (Contract 1.0.0)
 % RULE: 2 advantages + 2 limitations per attribute (M1-P03), copied from D17.
+%       PQ log cleared 2026-12-03 (R18): written as decided. Performance and
+%       CPU figures stay estimates, measured in Milestone 2.
 % =============================================================================
 \section{Quality Attributes and Trade-offs}
 \label{sec:quality}
-% SRC: D17 (no walkthrough yet)
-\blocked{D17 walkthrough is still empty on 2026-11-30 (S1-28, Minh, due 29/11). Fill this table only from D17 (two advantages and two limitations per attribute, each pointing to a design decision).}
+% SRC: D17 01-quality-attributes-walkthrough §1 (definitions, summary table)
+This chapter justifies the architecture against six quality attributes (M1-P03). For each attribute we give two advantages and two limitations, each tied to a concrete design decision from the earlier chapters and to the price we pay for it. Nothing has been built or measured yet, so every behaviour below is designed behaviour and every number is an estimate or a configured default. We use the definitions agreed in the squad API contract: \emph{maintainability} is keeping the system working with a defined procedure, \emph{extensibility} is adding features by adding parts rather than rewriting them, \emph{resilience} is withstanding and recovering from disruption, \emph{scalability} is keeping acceptable performance as load grows, \emph{security} is protection from unauthorised access, and \emph{performance} is doing the work within time and resource limits. Table~\ref{tab:quality} is the summary; the subsections give the example and the trade-off behind each point.
+
+% SRC: D17 §1 summary table
 \begin{table}[H]
 \centering
-\caption{Quality attribute trade-offs.}
+\caption{Quality attribute summary: two advantages and two limitations each.}
 \label{tab:quality}
 \small
-\begin{tabularx}{\textwidth}{@{}L{2.8cm}X X@{}}
+\begin{tabularx}{\textwidth}{@{}L{2.4cm}X X@{}}
 \toprule
-\textbf{Attribute} & \textbf{Design decision / advantage} & \textbf{Limitation / trade-off} \\
+\textbf{Attribute} & \textbf{Advantages} & \textbf{Limitations} \\
 \midrule
-Maintainability & \tofill{} & \tofill{} \\
-Extensibility & \tofill{} & \tofill{} \\
-Resilience & \tofill{} & \tofill{} \\
-Scalability & \tofill{} & \tofill{} \\
-Security & \tofill{} & \tofill{} \\
-Performance & \tofill{} & \tofill{} \\
+Maintainability & (1) Every piece of data has exactly one owning service. (2) The frontend is split by feature into UI, hook and service layers, with a headless layer & (1) Seven services plus infrastructure mean many deployables for a three-person team. (2) Split data brings many migration sets and an index to keep in sync \\
+Extensibility & (1) The PP talks to the Shared PMS only through PMS Integration. (2) A new country of residence or a new read copy does not touch the source service & (1) Adding a country where accommodation is located is a large change. (2) The search filter bitmask has used all 64 bits \\
+Resilience & (1) Booking keeps working when one instance dies, at both entry points. (2) Search falls back to PostgreSQL when Elasticsearch fails or slows & (1) No standby: losing the data machine stops the PP. (2) Kafka has one broker with no replication \\
+Scalability & (1) Country shards with a routing directory: a hot path touches one shard. (2) Search scales separately from Booking thanks to its own read model & (1) The data tier cannot scale on its own: all stores share one machine. (2) One API Gateway keeps rate-limit counters in memory \\
+Security & (1) Only Account issues tokens; tokens are stored apart and revocation fails closed. (2) Least privilege: one database credential per service & (1) Image and logo buckets are publicly readable with non-expiring URLs. (2) The partner is authenticated by one static shared API key \\
+Performance & (1) Search result pages are cached and invalidated by a city version. (2) The frontend loads code per route & (1) A cached read model can show results late, twice or not at all across pages. (2) Every signed-in request costs two cryptographic layers and a trip to the revocation store \\
 \bottomrule
 \end{tabularx}
 \end{table}
+
+\subsection{Maintainability}
+% SRC: D17 §2 (S1, S2, L1, L2)
+\begin{itemize}
+  \item \textbf{Advantage 1: one owner per piece of data.} Room holds and confirmed counts belong to Booking. Search and Catalogue only keep read copies fed by Booking's inventory events and never read Booking's database, so the way inventory is stored can change inside Booking as long as the event stays the same. The merged squad data model follows the same rule across teams: the two portals share no database and no table, and every link between them is a reference by ID, so renaming two stubs on our side did not change any key or relationship on the CP side. \emph{Cost:} copied data is only eventually consistent (BE-U01, BE-U03).
+  \item \textbf{Advantage 2: layered, feature-split frontend.} When the booking API changes, only the Booking package's service and mapper need to change, because UI components get data through hooks. The headless layer imports no service, state or business package, so it can be reused and tested on its own. \emph{Cost:} one screen is spread over more files and layers (FE-U01, FE-U02).
+  \item \textbf{Limitation 1: many deployables.} A change that crosses booking, search and the PMS has to be reviewed and released in several services. We reduce this with one variable naming pattern and one Compose file per machine (BE-U01, DEP-U01).
+  \item \textbf{Limitation 2: many data stores to keep in step.} The PP has 15 sets of database migrations, an Elasticsearch index that must follow PostgreSQL, and an extra library to split Thai words. We reduce this by running every store the same way and by using one query parser for both search engines.
+\end{itemize}
+
+\subsection{Extensibility}
+% SRC: D17 §3 (S1, S2, L1, L2)
+\begin{itemize}
+  \item \textbf{Advantage 1: one adapter for the PMS.} Only PMS Integration speaks the PMS protocol. If the protocol changes, the change stays in that adapter; Booking still owns inventory and receives PMS requests through internal topics. \emph{Cost:} one extra internal Kafka hop between the PMS and Booking (BE-U09).
+  \item \textbf{Advantage 2: growth without touching the source.} A provider living in a new country only needs one new row in the country-to-shard mapping, reusing an existing shard. A new read copy only needs a new consumer group. In the squad data model, the CP's stubs of our tables carry only IDs and no shard information, so this change does not affect any CP table. \emph{Cost:} remapping a country that already has accounts requires a shard migration (BE-U02, PP-REG-S04).
+  \item \textbf{Limitation 1: a new accommodation country is a large change.} It needs new shards for Catalogue, Search and Booking, a new search index, consumer groups, city data, address rules and a contract change with the CP. Address rules at least are isolated behind one strategy per country.
+  \item \textbf{Limitation 2: the search filter bitmask is full.} Adding a new filter value, such as a new amenity, means lowering the term limit or changing the bitmask structure first; both are schema or search-rule changes.
+\end{itemize}
+
+\subsection{Resilience}
+% SRC: D17 §4 (S1, S2, L1, L2)
+\begin{itemize}
+  \item \textbf{Advantage 1: Booking failover at both entry points.} If one Booking instance stops, the Gateway sends the receptionist's approval to the other instance, and Kafka moves the CP's requests to it. The CP's order ID and a version number stop duplicate processing (Figure~\ref{fig:seq-3}). \emph{Cost:} the switch is not instant: up to about half a second per affected call on the REST side and up to about ten seconds on the Kafka side (configured, not measured), and failover cannot hide a failure of the shared data store (PP-BOOK-U01, BE-U07).
+  \item \textbf{Advantage 2: search survives an Elasticsearch failure.} When half of recent calls fail or exceed 200~ms, a circuit breaker switches search to PostgreSQL full-text search, which produces the same scores once data is in sync (Figure~\ref{fig:seq-4}). \emph{Cost:} the fallback uses PostgreSQL capacity, so concurrent searches are capped.
+  \item \textbf{Limitation 1: no standby for the data machine.} If Machine~6's disk fails, every API that needs data returns \texttt{503}. The nightly backup is kept outside Google Cloud, so data survives up to the last night, but Milestone~2 has no procedure to rebuild Machine~6 quickly. Losing an application machine loses no data.
+  \item \textbf{Limitation 2: one Kafka broker without replication.} While the broker is down, service-to-service and partner requests stop. If its volume survives, the outbox keeps unsent messages and consumers resume from their committed position; if the volume is lost, message history is not guaranteed.
+\end{itemize}
+
+\subsection{Scalability}
+% SRC: D17 §5 (S1, S2, L1, L2)
+\begin{itemize}
+  \item \textbf{Advantage 1: hot paths touch one shard.} A search in Da Nang or a room hold queries only the Vietnam shard, because the city code carries the country. In the squad model each team shards by its own key (we shard by the accommodation's country, the CP shards customers by country and reviews by provider) and the two sides are linked only by IDs, so either team can change its sharding without forcing the other to change. \emph{Cost:} the receptionist's list still reads both shards, and a busy country is a hot shard (PP-SEARCH-U01).
+  \item \textbf{Advantage 2: Search scales on its own.} When search load grows we add Search instances, not Booking instances, because Search answers from its own read model. \emph{Cost:} that read model must be fed by events from Account, Catalogue and Booking (BE-U01, BE-U03).
+  \item \textbf{Limitation 1: the data tier cannot scale separately.} Machine~6 holds every database, cache and the search engine, and our cloud account has no spare vCPU to enlarge it. Our estimate is 18\% CPU in the demo, 50\% at the contract's peak, and above 100\% in a pessimistic case, so the contract's 50 searches per second is not yet a commitment. A bulkhead limits concurrent searches per shard; if measurements exceed the threshold, Elasticsearch moves to another machine.
+  \item \textbf{Limitation 2: one Gateway with in-memory rate-limit counters.} A second Gateway would have independent counters, so the counters must move to Redis before the Gateway is scaled out.
+\end{itemize}
+
+\subsection{Security}
+% SRC: D17 §6 (S1, S2, L1, L2)
+\begin{itemize}
+  \item \textbf{Advantage 1: controlled tokens.} Only Account issues tokens. The short-lived access token lives in JavaScript memory and the refresh token in an \texttt{HttpOnly} cookie that scripts cannot read. Logout writes a revocation that the Gateway checks, and if the revocation store cannot answer, the request is rejected rather than allowed (Figure~\ref{fig:seq-2}). \emph{Cost:} that store becomes a dependency of every signed-in API (PP-LOGIN-U01, U02, M03, M04).
+  \item \textbf{Advantage 2: least privilege for data.} Search holds no credential for Booking's database, so a fault or leak in Search gives no access to booking data. Redis keys hash personal data, and traffic between machines uses TLS. \emph{Cost:} many credentials to create, store and rotate (BE-U03, BE-U06).
+  \item \textbf{Limitation 1: public image URLs.} Anyone with a room image or logo URL can download it for as long as the object exists, even after the room is archived. Only images are public, and each service's storage key can write only its own bucket; the earlier design with signed one-hour URLs was dropped at the CP's request.
+  \item \textbf{Limitation 2: one static partner key.} The CP's API key has no expiry, and changing it needs a coordinated release by both teams. Only its hash is stored, it is compared in constant time, and two keys can be valid during a rotation (INT-M03).
+\end{itemize}
+
+\subsection{Performance}
+% SRC: D17 §7 (S1, S2, L1, L2)
+\begin{itemize}
+  \item \textbf{Advantage 1: versioned search cache.} When a price in Da Nang changes, the city's version number goes up; old cached pages are simply no longer read and expire after 60 seconds, so no key has to be found and deleted. \emph{Cost:} one more Redis and one extra step on every write.
+  \item \textbf{Advantage 2: code loaded per route.} Opening the booking page downloads only the code for that page. \emph{Cost:} opening a page in a new tab costs one token refresh.
+  \item \textbf{Limitation 1: a cached read model can be slightly out of date.} If a price or availability changes while a guest is on page two, a provider near the page boundary may appear twice or be skipped. Reloading from the first page gives the current order (PP-SEARCH-M02).
+  \item \textbf{Limitation 2: cost of each signed-in request.} The Gateway decrypts the token, checks the signature inside it and asks the revocation store, which sits on another machine. The Gateway does not call Account for this, and the store call has a 100~ms timeout and its own circuit breaker. The real latency will be measured in Milestone~2.
+\end{itemize}

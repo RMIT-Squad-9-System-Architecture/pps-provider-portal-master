@@ -1,27 +1,42 @@
 % =============================================================================
 % Chapter 2 -- Assumptions and Justification
 % SOURCES (PLAN-M1-04 §03 row 02):
-%   D01 02-srs-anomalies-handling (assumptions A-NN)
-%   03-pending-questions/01-lecturer-questions (assumptions in use for PQ-02, PQ-04)
-%   03-pending-questions/04-closed-history (decision source per assumption)
-% RULE: an assumption still open in the PQ log is written as "assumption,
-%       awaiting lecturer confirmation" with its Forum DNN reference.
+%   D01 02-srs-anomalies-handling (A01, A03, A08, A09, A10, A11, A12)
+%   D01 01-requirement-baseline §1 (order of precedence)
+%   design-rationales/geography-design-rationales/01-country-selection-rationale (G1-G8),
+%       03-administrative-division-model §3 (12 city codes, CP C5)
+%   D03 01-service-decomposition-walkthrough (one broker shared with CP; R2)
+%   Forum D02 03-interpretation (countries, mock partner), Forum D03, D04
+% RULE: PQ log cleared 2026-12-03 (R18): assumptions are written as decided.
+%       A08, A10 follow the lecturer answer in Forum D04 (cited in Chapter 1).
 % =============================================================================
 \section{Assumptions and Justification}
 \label{sec:assump}
-\textbf{Process:} prefer lecturer clarification, else official brief, else team assumption; record and cite.
+% SRC: D01 01-requirement-baseline §1 (order of precedence); AGENTS §3b.4, §3d
+\textbf{Process.} We resolve every question in a fixed order: an answer from the lecturer on the forum or by announcement first, then the official PDFs, then a team assumption. When the brief is silent or ambiguous and no lecturer answer exists, we pick the reading that meets the Ultimo tier more strictly, record it below with its reason, and keep it open to change if the lecturer later answers differently. Points that the lecturer has already answered are listed in Chapter~\ref{sec:interp}, not here.
 
-% SRC: D01 02-srs-anomalies-handling; 03-pending-questions/01-lecturer-questions
+% SRC: D01 02-srs-anomalies-handling §1, §2 (A01, A03, A11, A12); geography rationale G1-G8;
+%      03-administrative-division-model §3; Forum D02 §1a, mock partner; D03 (Kafka broker shared with CP, R2)
 \begin{table}[H]
 \centering
-\caption{Assumptions.}
+\caption{Team assumptions and their justification.}
 \label{tab:assump}
 \small
-\begin{tabularx}{\textwidth}{@{}L{0.9cm}X L{3.2cm}@{}}
+\begin{tabularx}{\textwidth}{@{}L{0.8cm}X X L{2.6cm}@{}}
 \toprule
-\textbf{ID} & \textbf{Assumption} & \textbf{Source} \\
+\textbf{ID} & \textbf{Assumption} & \textbf{Justification} & \textbf{Source} \\
 \midrule
-A1 & \tofill{READY: assumptions from D01 02-srs-anomalies-handling (D01 still a draft); no assumption waits on the lecturer any more (PQ-01 to PQ-04 answered)} & \tofill{source} \\
+A1 & The squad serves South-eastern Asia with two countries, Vietnam and Thailand & Both have one level of provinces under the state, the same time zone (UTC+7) and large accommodation markets, so one city and address model and one country-based sharding rule serve both. The only difference (two address levels in Vietnam, three in Thailand) is isolated in one policy per country & Common Req.\ §1; Forum D02 \cite{forum} \\
+A2 & A ``city'' is a first-level administrative unit (province or centrally governed city), coded as country plus three letters, e.g.\ \texttt{VN-DAD}, \texttt{TH-BKK}; six cities per country to start & Province boundaries are stable in both countries; the code format is fixed in the squad API contract and the 12 codes are agreed with the CP & PP-ROOM-S01, PP-SEARCH-S01 \\
+A3 & A provider whose country of residence is outside Vietnam and Thailand is mapped to one of the two account shards through a fixed mapping table & The registration form offers every country of residence (PP-REG-S04), but only two shards exist; the CP uses the same rule & PP-REG-U03, PP-PROFILE-U02 \\
+A4 & The missing PP-LOGIN-U05 is not renumbered; IDs are quoted exactly as in the PDF & Keeps traceability with the marker's copy of the brief & PP SRS \cite{ppsrs} \\
+A5 & ``Rating information'' in PP-SEARCH-U01 means the data needed for a search result, including the provider's rating summary & Search results show ratings (PP-SEARCH-S02); keeping a rating summary next to the provider in the same shard satisfies both readings & PP-SEARCH-U01 \\
+A6 & PP-ROOM-M02 (a list of bookings by workflow, with archiving) belongs to Booking data and the booking screen, not to rooms; archiving a booking is a display state, not a cancellation & The requirement sits under rooms but describes bookings & PP-ROOM-M02 \\
+A7 & The CP creates, quotes and cancels bookings over Kafka request/response; failover uses Booking instances in one consumer group. The PP frontend uses REST through the API Gateway & The brief says Ultimo integration uses Kafka instead of a duplicate REST version; this gives two failover mechanisms to demonstrate & PP-BOOK-S01, U01; INT-U01 \cite{common} \\
+A8 & One Kafka broker is shared with the CP, without replication & The course machine plan places Kafka, the Gateway and Discovery on one shared machine; the lecturer accepts this setup \cite{forum} & Forum D02 \\
+A9 & Room images and provider logos are stored in Cloudflare R2 object storage and served by public URL & Images do not belong in the databases on the data machine; the CP asked for plain public URLs & PP-ROOM-S05, PP-PROFILE-M01 \\
+A10 & If the CP or the partner squad is late, the PP tests its side against a mock of the partner & The lecturer allows a mock partner application when the partner is late \cite{forum} & Forum D02 \\
+A11 & Escrow depends on the CP authorising and capturing the guest's payment with PayPal; the PP releases or refunds it & Escrow is a bonus on both sides; the CP agreed to build its part, and a mock covers a delay & PP-MONEY-U01; CL-01 \\
 \bottomrule
 \end{tabularx}
 \end{table}
