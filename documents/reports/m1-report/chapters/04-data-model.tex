@@ -15,7 +15,7 @@
 \subsection{Notation and Conventions}
 % SRC: Forum D01 02-answer (Q1-Q3); 03-pending-questions/06-cp-alignment-2026-11-24 C1, C3 (CP K45, K46; PQ-07 closed)
 %      synced 2026-11-30
-The lecturer accepts any ERD notation as long as it is used consistently, and because both teams of a squad must present the same data model, the notation has to be agreed with the Customer Portal (CP) team \cite{forum}. We use crow's-foot ERDs, and the CP team adopted our full set of conventions, so every Provider Portal (PP) diagram in this chapter and the merged squad model use the same symbols. Both teams draw in Excalidraw.
+The notation is aligned with our partner team in the same squad, the Customer Portal (CP) team (Team~18). We use crow's-foot ERDs, and the CP team adopted our full set of conventions, so every Provider Portal (PP) diagram in this chapter and the merged squad model use the same symbols. Both teams draw in Excalidraw.
 
 % Legend figure moved to Appendix D (supporting figure, not a required diagram).
 The legend that every ERD in this chapter follows, and the two common tables present in every service database, are shown in \appfig{fig:erd-legend}{D}.
@@ -163,7 +163,7 @@ PMS Integration & One database & -- \\
 %      CP PR #126 merged 2026-12-01 as 80baa6c, cross-checked 2026-12-02); Forum D01 Q4, Forum D06
 % FIG F03: cps-customer-portal-master technical-documents/sdd/images/squad-erd.excalidraw.svg
 %      exported 2026-12-03 from CP main (9e9d2f3), SVG rendered at width 4200 px, scale 2, white background
-The lecturer asks each squad for one data model that merges both portals, and both teams must submit the same picture \cite{forum}. Figure~\ref{fig:erd-squad} is that model: the six Customer Portal services (Team~18) on the left and the seven Provider Portal services (Team~17) on the right, in one Excalidraw file with one legend and one copy of the common tables. The same file is placed in both teams' submission folders. At page width the table text is too small to read, so the full-size SVG is included in the submission folder for zooming.
+The squad data model merges both portals and is identical to the one the CP team submits. Figure~\ref{fig:erd-squad} is that model: the six Customer Portal services (Team~18) on the left and the seven Provider Portal services (Team~17) on the right, in one Excalidraw file with one legend and one copy of the common tables. The same file is placed in both teams' submission folders. At page width the table text is too small to read, so the full-size SVG is included in the submission folder for zooming.
 
 \reportfigure{figure-3-squad-data-model.png}{\textwidth}{Squad data model (Customer Portal + Provider Portal).}{fig:erd-squad}
 % SRC: D16 walkthrough §2-§4
@@ -196,4 +196,4 @@ The lecturer asks each squad for one data model that merges both portals, and bo
 
 \paragraph{Integration deadline.}
 % SRC: meeting-minutes/sprint-2-30-11-2026/01-2026-11-30-sprint-planning; PLAN-M1-01 03-sprint-2-backlog (S2-04); D16 walkthrough §1
-The merged model was built by the CP team from both teams' all-services files, with our review on the same pull request. At the Sprint~2 planning meeting (30 November 2026) we set the integration deadline for the CP at 12:00 on 2 December 2026. The CP merged the squad model on 1 December 2026 and both teams cross-checked it against their own models and the API contract on 2 December, so the deadline was met and no blockage by the CP needed to be recorded (Forum D06 \cite{forum}).
+The merged model was built by the CP team from both teams' all-services files, with our review on the same pull request. At the Sprint~2 planning meeting (30 November 2026) we set the integration deadline for the CP at 12:00 on 2 December 2026. The CP merged the squad model on 1 December 2026 and both teams cross-checked it against their own models and the API contract on 2 December, so the deadline was met and no blockage by the CP needed to be recorded.

@@ -193,3 +193,28 @@ The container diagram shows which containers can talk; six sequence diagrams sho
   \item S5, a booking created through the PMS: \appfig{fig:seq-5}{G};
   \item S6, publishing rooms to the PMS: \appfig{fig:seq-6}{G}.
 \end{itemize}
+
+\subsection{Image Flow}
+\label{sec:images}
+% SRC: D19 02-image-flow-walkthrough §2 (six questions), §3, §4 (S7), §5 (S8), §6 (S9), §7, §8, §9, §10, §12
+%      PQ log cleared 2026-12-03 (R18): D19 proposals written as decided.
+% FIG F20..F22: d19-image-flow/03..05 *.excalidraw.md, rendered 2026-12-03 from the SVG export
+Provider logos and room images follow one rule: the file goes through the backend once, when it is uploaded, and is never sent between services afterwards. The service that owns the image receives it, checks it, resizes and compresses it, and writes it to Cloudflare R2; services then pass only the image's \emph{object key} (its name in R2), and every reader downloads the image straight from R2 by public URL. Table~\ref{tab:images} summarises the three flows; their sequence diagrams are \appfigs{fig:seq-7}{fig:seq-9}{G}.
+
+\begin{table}[H]
+\centering
+\caption{Image flows: logo upload, room image upload and reading images.}
+\label{tab:images}
+\small
+\begin{tabularx}{\textwidth}{@{}L{2.6cm}X L{2.6cm}@{}}
+\toprule
+\textbf{Flow} & \textbf{What happens} & \textbf{Requirements} \\
+\midrule
+Logo upload (S7) & The provider sends one file through the Gateway to Account. Account checks the real file type and size, removes photo metadata (which can hold a GPS location), crops the centre to a 256$\times$256 square and encodes it as WebP. It writes the file to the logo bucket, then saves the new key and an outbox event in one transaction, so Search, Booking and PMS Integration update their copies. A new logo gets a new key; the old file is kept because the CP may still show it in saved bookings & PP-PROFILE-M01 \\
+Room image upload (S8) & The provider sends one to ten files for a room. Catalogue first checks that the room is theirs, active and has free slots, so no time is spent resizing a request that will be refused. Each file becomes a 1600~px image and a 400~px thumbnail in WebP, written to the room image bucket. One transaction then locks the room, counts its images again and saves the whole batch with one outbox event: the provider gets all or nothing, and Search and the PMS receive one change instead of one per image & PP-ROOM-S05, PP-SEARCH-S03 \\
+Reading images (S9) & Catalogue and Search build each URL from a public base address and the stored key. The Web App and the CP download images directly from R2 and may cache them for a long time, because a key is never reused for a different picture & PP-ROOM-S05, PP-SEARCH-S03 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{Safety rules.} Files of type JPEG, PNG or WebP up to 5~MB are accepted, the type being read from the file's content rather than its name, and very large pictures are refused before decoding so that they cannot exhaust memory. Only Account can write the logo bucket and only Catalogue the room image bucket, each with its own storage credential. The file is written to R2 \emph{before} the database: if the database write then fails, the new file is deleted, so the worst case is an unused file, never a room that points to a missing image. A daily job in each service removes files older than 24 hours that no record points to. \emph{Trade-off:} uploading through the backend costs bandwidth and processor time on our backend machines, compared with letting the browser upload straight to R2. We accept this because the image is checked and resized before it is stored, the storage credentials never leave the backend, and no extra ``processing'' state or background worker is needed.

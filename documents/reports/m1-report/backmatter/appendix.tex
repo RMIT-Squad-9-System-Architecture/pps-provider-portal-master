@@ -6,7 +6,7 @@
 \subsection*{Proof of lecturer clarifications}
 \label{sec:proof-email}
 % SRC: assignment-requirements/clarifications/00-index (CL-01..CL-04); forum-qna/00-index (Discussion 01..10, all answered)
-The lecturer's answers below were used as requirements in this report; where an answer differs from the brief, the answer was followed. The verbatim question and answer of each item are kept in the repository under \texttt{assignment-requirements/clarifications/} and \texttt{assignment-requirements/forum-qna/}; questions asked by other squads on the course forum also count as requirements.
+The lecturer's answers below were used as requirements in this report; where an answer differs from the brief, the answer was followed. Questions asked by other squads on the course forum also count as requirements.
 
 \begin{table}[H]
 \centering
@@ -229,7 +229,7 @@ The four views below split the Catalogue Service component diagram (Figure~\ref{
 \subsection*{G. Feature Flow Sequence Diagrams (supporting)}
 \label{sec:appendix-sequences}
 % FIG: technical-documents/c4/09-1 .. 09-6 *.excalidraw.md, rendered 2026-12-03 from the SVG export
-Referenced from Section~\ref{sec:flows}. Solid arrows are synchronous calls, dashed arrows are replies or Kafka messages, and each diagram has one \texttt{alt} frame for its main failure branch.
+Referenced from Sections~\ref{sec:flows} and~\ref{sec:images}. Solid arrows are synchronous calls, dashed arrows are replies or Kafka messages, and each diagram except S9 has one \texttt{alt} frame for its main failure branch.
 
 \reportfigure{figure-26-seq-booking-approval-escrow.png}{\textwidth}{Sequence S1 -- booking approval with escrow.}{fig:seq-1}
 % SRC: D14 §1
@@ -253,7 +253,20 @@ Referenced from Section~\ref{sec:flows}. Solid arrows are synchronous calls, das
 
 \reportfigure{figure-31-seq-pms-publish.png}{0.8\textwidth}{Sequence S6 -- publishing rooms to the PMS.}{fig:seq-6}
 % SRC: D14 §6; D18 (D18-7)
-\noindent\textbf{Explanatory note.} When Catalogue publishes a room change, PMS Integration checks the subscription, the sharing flag and the version, and stores a pending publication together with its outbox row (1--4). Its relay then sends the static room data to the Shared PMS (5--7). The PMS answers with its listing ID and the publication becomes published (8--11). If the PMS refuses or never answers, the publication is marked failed and a scheduler retries it later (12). Requirements: BE-U09, PP-PMS-S02 (Forum D02: the PP must publish its rooms to the PMS \cite{forum}).
+\noindent\textbf{Explanatory note.} When Catalogue publishes a room change, PMS Integration checks the subscription, the sharing flag and the version, and stores a pending publication together with its outbox row (1--4). Its relay then sends the static room data to the Shared PMS (5--7). The PMS answers with its listing ID and the publication becomes published (8--11). If the PMS refuses or never answers, the publication is marked failed and a scheduler retries it later (12). Requirements: BE-U09, PP-PMS-S02; the lecturer requires the PP to publish its rooms to the PMS \cite{forum}.
+
+% FIG F20..F22: d19-image-flow/03..05 *.excalidraw.md, rendered 2026-12-03 from the SVG export
+\reportfigure{figure-32-seq-logo-upload.png}{0.8\textwidth}{Sequence S7 -- provider logo upload.}{fig:seq-7}
+% SRC: D19 §4
+\noindent\textbf{Explanatory note.} The provider chooses a logo and the Web App sends it through the Gateway to one of the two Account instances (1--3). Account checks, crops, resizes to 256$\times$256 and encodes WebP (4), writes the file to the logo bucket in R2 (5), and saves the new key with its outbox event in the provider's country shard (6). The Web App receives the new logo URL (7), and the outbox relay tells Search and the other copies about the new key over Kafka (8--9). If the file is broken or R2 or the database fails, the file just written is deleted and the provider gets an error (10--11). The Web App then shows the logo from R2 (12). Requirement: PP-PROFILE-M01.
+
+\reportfigure{figure-33-seq-room-image-upload.png}{0.8\textwidth}{Sequence S8 -- room image upload.}{fig:seq-8}
+% SRC: D19 §5
+\noindent\textbf{Explanatory note.} The provider chooses one or more images and the Web App posts them through the Gateway to Catalogue (1--3). Catalogue checks the owner, the room's status and the free slots before any processing (4), resizes each file to 1600~px with a 400~px thumbnail in WebP (5) and writes both to R2 (6). One transaction locks the room, counts again and saves the images with one outbox event (7). If it commits, the provider gets the image URLs and Search receives the new keys and cover thumbnail (8--10); if another request filled the slots meanwhile or the database fails, the files of this request are deleted and the provider gets an error (11--12). Requirements: PP-ROOM-S05, PP-SEARCH-S03.
+
+\reportfigure{figure-34-seq-image-read.png}{0.8\textwidth}{Sequence S9 -- reading and displaying images.}{fig:seq-9}
+% SRC: D19 §6
+\noindent\textbf{Explanatory note.} When a provider opens a room, Catalogue builds the image URLs from the stored keys and returns them, and the browser loads the images from R2 (1--5). When a CP customer opens a provider, the CP asks Search over Kafka; Search builds the image and logo URLs from the keys in its copy and replies, and the CP loads and caches the images from R2 (6--11). No image file passes through a PP service when images are read. Requirements: PP-ROOM-S05, PP-SEARCH-S03.
 
 \subsection*{H. Shared PMS Landscape (supporting)}
 \label{sec:appendix-pms}
@@ -261,6 +274,6 @@ Referenced from Section~\ref{sec:pms}.
 
 % FIG: sandbox/.../d18-pms-shared-design/03-pms-landscape-view.excalidraw.md (D18 working view, supporting)
 %      exported 2026-12-03 from main (61fafc9), SVG rendered at scale 2, white background
-\reportfigure{figure-32-pms-landscape-view.png}{\textwidth}{Shared PMS landscape: Squad 9, the PMS on Machine 5 and Squad 10 (supporting view, not one of the required C4 diagrams).}{fig:pms-landscape}
+\reportfigure{figure-35-pms-landscape-view.png}{\textwidth}{Shared PMS landscape: Squad 9, the PMS on Machine 5 and Squad 10 (supporting view, not one of the required C4 diagrams).}{fig:pms-landscape}
 % SRC: D18 §2, §4
-\noindent\textbf{Explanatory note.} Each portal connects only to its own squad's Kafka broker; the PMS is a client of both brokers and carries messages between them, so the complexity sits in the PMS and each of the four teams connects to one broker only. The PMS has its own user on each broker over TLS, may use only \texttt{pms.*} topics, and is accepted only from Machine~5. Blue boxes are built by our team; grey boxes by other teams. The subtitle of the working view records that the partner squad had not reviewed it when it was drawn; the PMS contract that carries the same design has since been merged as draft 0.1.
+\noindent\textbf{Explanatory note.} Each portal connects only to its own squad's Kafka broker; the PMS is a client of both brokers and carries messages between them, so the complexity sits in the PMS and each of the four teams connects to one broker only. The PMS has its own user on each broker over TLS, may use only \texttt{pms.*} topics, and is accepted only from Machine~5. Blue boxes are built by our team; grey boxes by other teams. The same design is written in the PMS contract agreed by both squads.

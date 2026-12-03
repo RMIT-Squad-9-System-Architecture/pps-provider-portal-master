@@ -86,6 +86,7 @@ Kafka Broker & All service-to-service messages, and messages with the CP and the
 Cloudflare R2 & External object storage for room images and provider logos, served by public URL & Image files; each bucket belongs to Catalogue or Account & -- \\
 \bottomrule
 \end{tabularx}
+\par\vspace{2pt}{\raggedright\footnotesize\textit{Inst.\ is short for Instances: the number of instances we plan to deploy.}\par}
 \end{table}
 
 Account, Search and Booking run two instances because each has a failover or redundancy requirement (PP-LOGIN-U06, PP-BOOK-U01, and at least two responders per Kafka request topic in the squad contract). Chapter~\ref{sec:backend} shows how the services and the infrastructure connect.
