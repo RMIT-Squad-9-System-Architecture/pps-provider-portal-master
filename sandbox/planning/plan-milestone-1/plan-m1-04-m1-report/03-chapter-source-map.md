@@ -43,29 +43,36 @@ Tên file trong cột "File xuất" là tên cố định mà `.tex` đang gọi
 
 | Mã | File xuất | Nguồn | Design | Trạng thái nguồn (2026-11-29) | Xuất từ commit |
 |---|---|---|---|---|---|
-| F01 | `c4-01-context.png` | [[technical-documents/c4/01-context-provider-portal\|C4 01 Context]] | D02 | Có, v0.3 đã duyệt; frontmatter còn `Draft` | Xuất trước 2026-12-03, xem comment `% FIG` trong `.tex` |
-| F02 | `erd-pp-all-services.png` | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d04-service-data-model/01-provider-portal-erd-all-services-v02.excalidraw\|ERD v02 tổng]] | D04 | Có, v0.2.1 chờ Bách review | `main` `61fafc9`, 2026-12-03 |
-| F03 | `erd-squad-merged.png` | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d16-squad-design-data-model/01-squad-data-model-walkthrough|D16 Walkthrough]] (SVG ở repo CP `9e9d2f3`) | D16 | Có, CP merge 2026-12-01 | `main` `61fafc9`, 2026-12-03 |
-| F04 | `c4-02-container-backend.png` | [[technical-documents/c4/02-container-provider-portal\|C4 02 Container]] | D08 | Có, v2 | Xuất trước 2026-12-03, xem comment `% FIG` trong `.tex` |
-| F05-0 | `c4-04-component-booking-view-0.png` | [[technical-documents/c4/04-booking-service-view-0-overview.excalidraw\|View 0]] | D10 | Có, v1 | `main` `61fafc9`, 2026-12-03 |
-| F05-1 | `c4-04-component-booking-view-1.png` | [[technical-documents/c4/04-booking-service-view-1-lifecycle.excalidraw\|View 1]] | D10 | Có, v1 | `main` `61fafc9`, 2026-12-03 |
-| F05-2 | `c4-04-component-booking-view-2.png` | [[technical-documents/c4/04-booking-service-view-2-escrow.excalidraw\|View 2]] | D10 | Có, v1 | `main` `61fafc9`, 2026-12-03 |
-| F05-3 | `c4-04-component-booking-view-3.png` | [[technical-documents/c4/04-booking-service-view-3-sync.excalidraw\|View 3]] | D10 | Có, v1 | `main` `61fafc9`, 2026-12-03 |
-| F06-0 | `c4-10-catalogue-service-view-0.png` | [[technical-documents/c4/10-catalogue-service-view-0-overview.excalidraw\|View 0]] | D20 | Có, vẽ 2026-12-01; PNG xuất 2026-12-03 | `main` `61fafc9`, 2026-12-03 |
-| F06-1 | `c4-10-catalogue-service-view-1.png` | [[technical-documents/c4/10-catalogue-service-view-1-places.excalidraw\|View 1]] | D20 | Có, vẽ 2026-12-01; PNG xuất 2026-12-03 | `main` `61fafc9`, 2026-12-03 |
-| F06-2 | `c4-10-catalogue-service-view-2.png` | [[technical-documents/c4/10-catalogue-service-view-2-rooms.excalidraw\|View 2]] | D20 | Có, vẽ 2026-12-01; PNG xuất 2026-12-03 | `main` `61fafc9`, 2026-12-03 |
-| F06-3 | `c4-10-catalogue-service-view-3.png` | [[technical-documents/c4/10-catalogue-service-view-3-images.excalidraw\|View 3]] | D20 | Có, vẽ 2026-12-01; PNG xuất 2026-12-03 | `main` `61fafc9`, 2026-12-03 |
-| F07 | `seq-09-1-booking-approval-escrow.png` | [[technical-documents/c4/09-sequence-feature-flows\|C4 09]] `09-1-*` | D14 | Có, v1 | `main` `61fafc9`, 2026-12-03 |
-| F08 | `seq-09-2-login-refresh-logout.png` | C4 09 `09-2-*` | D14 | Có, v1 | `main` `61fafc9`, 2026-12-03 |
-| F09 | `seq-09-3-booking-failover.png` | C4 09 `09-3-*` | D14 | Có, v1 | `main` `61fafc9`, 2026-12-03 |
-| F10 | `seq-09-4-search-es-fallback.png` | C4 09 `09-4-*` | D14 | Có, v1 | `main` `61fafc9`, 2026-12-03 |
-| F11 | `seq-09-5-pms-create.png` | C4 09 `09-5-*` | D14 | Có, v1 | `main` `61fafc9`, 2026-12-03 |
-| F12 | `seq-09-6-pms-publish.png` | C4 09 `09-6-*` | D14 | Có, v1 | `main` `61fafc9`, 2026-12-03 |
-| F13 | `c4-03-container-frontend.png` | [[technical-documents/c4/03-container-frontend\|C4 03 Frontend Container]] | D09 | Có, v1 đã duyệt | Xuất trước 2026-12-03, xem comment `% FIG` trong `.tex` |
-| F14 | `c4-06-component-booking-components.png` | [[technical-documents/c4/06-component-booking-components\|C4 06 Booking Components]] | D12 | Có, v1 đã duyệt | Xuất trước 2026-12-03, xem comment `% FIG` trong `.tex` |
-| F15 | `c4-07-component-headless.png` | [[technical-documents/c4/07-component-headless|C4 07 Headless]] | D13 | Có, C4 07 vẽ 2026-11-30 (S2-08) | Xuất trước 2026-12-03, xem comment `% FIG` trong `.tex` |
-| F16 | `c4-08-deployment.png` | [[technical-documents/c4/08-deployment-provider-portal\|C4 08 Deployment]] | D15 | Có, v1 | `main` `61fafc9`, 2026-12-03 |
-| F17 | `d18-pms-landscape-view.png` | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d18-pms-shared-design/03-pms-landscape-view.excalidraw\|D18 PMS Landscape View]] (hình hỗ trợ, không thuộc bộ C4 bắt buộc) | D18 | Có, bản làm việc 2026-11-29 | `main` `61fafc9`, 2026-12-03 |
+| F01 | `figure-1-c4-system-context.png` | [[technical-documents/c4/01-context-provider-portal\|C4 01 Context]] | D02 | Có, v0.3 đã duyệt; frontmatter còn `Draft` | Xuất trước 2026-12-03, xem comment `% FIG` trong `.tex` |
+| F02 | `figure-2-pp-erd-all-services.png` | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d04-service-data-model/01-provider-portal-erd-all-services-v02.excalidraw\|ERD v02 tổng]] | D04 | Có, v0.2.1 chờ Bách review | `main` `61fafc9`, 2026-12-03 |
+| F03 | `figure-3-squad-data-model.png` | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d16-squad-design-data-model/01-squad-data-model-walkthrough|D16 Walkthrough]] (SVG ở repo CP `9e9d2f3`) | D16 | Có, CP merge 2026-12-01 | `main` `61fafc9`, 2026-12-03 |
+| F04 | `figure-4-c4-container-backend.png` | [[technical-documents/c4/02-container-provider-portal\|C4 02 Container]] | D08 | Có, v2 | Xuất trước 2026-12-03, xem comment `% FIG` trong `.tex` |
+| F05-0 | `figure-18-booking-view-0-overview.png` (Appendix E) | [[technical-documents/c4/04-booking-service-view-0-overview.excalidraw\|View 0]] | D10 | Có, v1 | `main` `61fafc9`, 2026-12-03 |
+| F05-1 | `figure-19-booking-view-1-lifecycle.png` (Appendix E) | [[technical-documents/c4/04-booking-service-view-1-lifecycle.excalidraw\|View 1]] | D10 | Có, v1 | `main` `61fafc9`, 2026-12-03 |
+| F05-2 | `figure-20-booking-view-2-escrow.png` (Appendix E) | [[technical-documents/c4/04-booking-service-view-2-escrow.excalidraw\|View 2]] | D10 | Có, v1 | `main` `61fafc9`, 2026-12-03 |
+| F05-3 | `figure-21-booking-view-3-sync.png` (Appendix E) | [[technical-documents/c4/04-booking-service-view-3-sync.excalidraw\|View 3]] | D10 | Có, v1 | `main` `61fafc9`, 2026-12-03 |
+| F06-0 | `figure-22-catalogue-view-0-overview.png` (Appendix F) | [[technical-documents/c4/10-catalogue-service-view-0-overview.excalidraw\|View 0]] | D20 | Có, vẽ 2026-12-01; PNG xuất 2026-12-03 | `main` `61fafc9`, 2026-12-03 |
+| F06-1 | `figure-23-catalogue-view-1-places.png` (Appendix F) | [[technical-documents/c4/10-catalogue-service-view-1-places.excalidraw\|View 1]] | D20 | Có, vẽ 2026-12-01; PNG xuất 2026-12-03 | `main` `61fafc9`, 2026-12-03 |
+| F06-2 | `figure-24-catalogue-view-2-rooms.png` (Appendix F) | [[technical-documents/c4/10-catalogue-service-view-2-rooms.excalidraw\|View 2]] | D20 | Có, vẽ 2026-12-01; PNG xuất 2026-12-03 | `main` `61fafc9`, 2026-12-03 |
+| F06-3 | `figure-25-catalogue-view-3-images.png` (Appendix F) | [[technical-documents/c4/10-catalogue-service-view-3-images.excalidraw\|View 3]] | D20 | Có, vẽ 2026-12-01; PNG xuất 2026-12-03 | `main` `61fafc9`, 2026-12-03 |
+| F07 | `figure-26-seq-booking-approval-escrow.png` (Appendix G) | [[technical-documents/c4/09-sequence-feature-flows\|C4 09]] `09-1-*` | D14 | Có, v1 | `main` `61fafc9`, 2026-12-03 |
+| F08 | `figure-27-seq-login-refresh-logout.png` (Appendix G) | C4 09 `09-2-*` | D14 | Có, v1 | `main` `61fafc9`, 2026-12-03 |
+| F09 | `figure-28-seq-booking-failover.png` (Appendix G) | C4 09 `09-3-*` | D14 | Có, v1 | `main` `61fafc9`, 2026-12-03 |
+| F10 | `figure-29-seq-search-es-fallback.png` (Appendix G) | C4 09 `09-4-*` | D14 | Có, v1 | `main` `61fafc9`, 2026-12-03 |
+| F11 | `figure-30-seq-pms-create.png` (Appendix G) | C4 09 `09-5-*` | D14 | Có, v1 | `main` `61fafc9`, 2026-12-03 |
+| F12 | `figure-31-seq-pms-publish.png` (Appendix G) | C4 09 `09-6-*` | D14 | Có, v1 | `main` `61fafc9`, 2026-12-03 |
+| F13 | `figure-7-c4-container-frontend.png` | [[technical-documents/c4/03-container-frontend\|C4 03 Frontend Container]] | D09 | Có, v1 đã duyệt | Xuất trước 2026-12-03, xem comment `% FIG` trong `.tex` |
+| F14 | `figure-8-c4-component-fe-booking.png` | [[technical-documents/c4/06-component-booking-components\|C4 06 Booking Components]] | D12 | Có, v1 đã duyệt | Xuất trước 2026-12-03, xem comment `% FIG` trong `.tex` |
+| F15 | `figure-9-c4-component-fe-headless.png` | [[technical-documents/c4/07-component-headless|C4 07 Headless]] | D13 | Có, C4 07 vẽ 2026-11-30 (S2-08) | Xuất trước 2026-12-03, xem comment `% FIG` trong `.tex` |
+| F16 | `figure-10-c4-deployment.png` | [[technical-documents/c4/08-deployment-provider-portal\|C4 08 Deployment]] | D15 | Có, v1 | `main` `61fafc9`, 2026-12-03 |
+| F17 | `figure-32-pms-landscape-view.png` (Appendix H) | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d18-pms-shared-design/03-pms-landscape-view.excalidraw\|D18 PMS Landscape View]] (hình hỗ trợ, không thuộc bộ C4 bắt buộc) | D18 | Có, bản làm việc 2026-11-29 | `main` `61fafc9`, 2026-12-03 |
+| F05 | `figure-5-c4-component-booking-service.png` | [[technical-documents/c4/04-component-booking-service.excalidraw\|C4 04 Booking (đầy đủ)]] | D10 | Có, v1 | Render 2026-12-03 từ SVG |
+| F06 | `figure-6-c4-component-catalogue-service.png` | [[technical-documents/c4/10-component-catalogue-service.excalidraw\|C4 10 Catalogue (đầy đủ)]] | D20 | Có | Render 2026-12-03 từ SVG |
+| F04-V0..V4 | `figure-11` → `figure-15-container-view-*.png` (Appendix B) | `technical-documents/c4/02-container-view-*` | D08 | Có | Render 2026-12-03 từ SVG |
+| F18 | `figure-16-edge-security-view.png` (Appendix C) | `d07-edge-security-resilience/02-edge-security-view` | D07 | Bản làm việc | Render 2026-12-03 từ SVG |
+| F19 | `figure-17-erd-legend-common-tables.png` (Appendix D) | `d04/erd-per-service/01-legend-and-common-tables-v02` | D04 | Có | Render 2026-12-03 từ SVG |
+
+> Ngày 2026-12-03: mọi PNG render lại từ SVG Obsidian auto-export (Chrome headless, scale 2; hai ERD lớn scale thấp hơn) và đặt tên `figure-<số hình trong PDF>-<tên>.png`. Thân report chỉ giữ diagram bắt buộc (Context, ERD PP, squad ERD, BE container, 2 BE component đầy đủ, FE container, 2 FE component, deployment); view, sequence, legend, PMS landscape ở Appendix B → H, tham chiếu bằng macro `ppfig` (in đậm, có link). Thêm hay bớt hình thì đánh số lại tên file.
 
 ERD theo từng service (8 file trong `d04/erd-per-service/`) chưa có chỗ trong report; chờ PQ-204.
 

@@ -12,7 +12,7 @@ This chapter is the plan for Milestone~2, drawn now so that the architecture can
 
 % FIG F16: technical-documents/c4/08-deployment-provider-portal.excalidraw.md
 %      exported 2026-12-03 from main (61fafc9), SVG rendered at width 3200 px, scale 2, white background
-\reportfigure{c4-08-deployment.png}{\textwidth}{C4 Deployment diagram of the Provider Portal (Milestone 2 plan).}{fig:deployment}
+\reportfigure{figure-10-c4-deployment.png}{\textwidth}{C4 Deployment diagram of the Provider Portal (Milestone 2 plan).}{fig:deployment}
 % SRC: D15 §2 (machines and instances), §4 (network), §5 (backup), §6 (observability)
 \noindent\textbf{Explanatory note.} Each outer box is a virtual machine; the boxes inside are the Docker containers it runs. Users reach only two machines from the internet: the web server on Machine~3 (port 443) and an edge proxy on Machine~4 (port 443) that sends \texttt{api-pp} traffic to our Gateway and \texttt{api-cp} traffic to the CP's Gateway. Machines~1, 2 and~6 have no public address; they reach the internet through Cloud NAT and are administered over SSH tunnelled through Google's Identity-Aware Proxy. Every connection between our machines uses TLS from one internal certificate authority, and Kafka uses SASL over TLS. Table~\ref{tab:machines} lists what runs where.
 

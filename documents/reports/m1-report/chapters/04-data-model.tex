@@ -17,11 +17,9 @@
 %      synced 2026-11-30
 The lecturer accepts any ERD notation as long as it is used consistently, and because both teams of a squad must present the same data model, the notation has to be agreed with the Customer Portal (CP) team \cite{forum}. We use crow's-foot ERDs, and the CP team adopted our full set of conventions, so every Provider Portal (PP) diagram in this chapter and the merged squad model use the same symbols. Both teams draw in Excalidraw.
 
-% FIG F17: d04-service-data-model/erd-per-service/01-legend-and-common-tables-v02.excalidraw.md
-%      exported 2026-11-30 from main 2bb5dba (SVG rendered at scale 2, white background)
-\reportfigure{erd-legend.png}{\textwidth}{ERD legend and the two common tables present in every service database.}{fig:erd-legend}
-% SRC: erd-per-service/01-legend-and-common-tables-field-guide §1-§3
-\noindent\textbf{Explanatory note.} The upper frame is the legend that every ERD view in this chapter follows. On the left it shows the four crow's-foot line ends, followed by a solid line (a foreign key that the database enforces) and a dashed line (a reference by ID). The symbol next to a table says how many rows of that table relate to one row at the other end of the line. On the right it explains the key and type columns. It also lists the tag under each table name: \emph{shard} means one copy per country database, \emph{global} means the unsharded database of the same service, and \emph{reference data} means a small table copied to every shard. The lower frame shows the two tables that every service database contains. \texttt{outbox\_message} is written in the same transaction as the business change and later relayed to Kafka. \texttt{processed\_message} records which messages a consumer has already handled, so a message delivered twice is applied only once. Table~\ref{tab:erd-notation} summarises the notation.
+% Legend figure moved to Appendix D (supporting figure, not a required diagram).
+The legend that every ERD in this chapter follows, and the two common tables present in every service database, are shown in \appfig{fig:erd-legend}{D}.
+
 
 % SRC: erd-per-service/01-legend-and-common-tables-field-guide §1, §2; D04 02-data-model-walkthrough (Notation, stub rules)
 \begin{table}[H]
@@ -51,7 +49,7 @@ Key column: \texttt{PK}, \texttt{FK}, \texttt{UK}, \texttt{SK}, \texttt{RF} & Pr
 
 \subsection{Provider Portal Data Model (per Service Boundary)}
 % FIG F02: d04-service-data-model/01-provider-portal-erd-all-services-v02.excalidraw.md
-\reportfigure{erd-pp-all-services.png}{\textwidth}{Provider Portal ERD grouped by microservice (database per service).}{fig:erd-pp}
+\reportfigure{figure-2-pp-erd-all-services.png}{\textwidth}{Provider Portal ERD grouped by microservice (database per service).}{fig:erd-pp}
 % SRC: D04 02-data-model-walkthrough; erd-per-service/*-field-guide
 \noindent\textbf{Explanatory note.} The figure places the seven service databases side by side: Account and Catalogue in the first row, Booking and Search in the second, Rating and Event Notification in the third, and PMS Integration at the bottom. Each coloured frame is one service boundary and therefore one database (BE-U03). Solid lines stay inside a frame; every line that leaves a frame is dashed and ends at a grey ``ref only'' stub, because a service refers to another service's data only by ID. The per-service views, with a field guide for every table, are in the submission folder. Table~\ref{tab:erd-tables} lists the main tables and Table~\ref{tab:erd-coverage} shows how they support each feature group.
 
@@ -167,7 +165,7 @@ PMS Integration & One database & -- \\
 %      exported 2026-12-03 from CP main (9e9d2f3), SVG rendered at width 4200 px, scale 2, white background
 The lecturer asks each squad for one data model that merges both portals, and both teams must submit the same picture \cite{forum}. Figure~\ref{fig:erd-squad} is that model: the six Customer Portal services (Team~18) on the left and the seven Provider Portal services (Team~17) on the right, in one Excalidraw file with one legend and one copy of the common tables. The same file is placed in both teams' submission folders. At page width the table text is too small to read, so the full-size SVG is included in the submission folder for zooming.
 
-\reportfigure{erd-squad-merged.png}{\textwidth}{Squad data model (Customer Portal + Provider Portal).}{fig:erd-squad}
+\reportfigure{figure-3-squad-data-model.png}{\textwidth}{Squad data model (Customer Portal + Provider Portal).}{fig:erd-squad}
 % SRC: D16 walkthrough §2-§4
 \noindent\textbf{Explanatory note.} Read the header first: the shared legend, one copy of the two messaging tables (every database still owns its own copy) and a box listing all cross-team links. Below it, each team's frame contains its services exactly as each team reviewed them; they were copied, not redrawn. No table is shared between the teams. Every link between the two portals is a reference by ID to a grey stub whose label names the service that holds the real table, for example a CP order refers to the PP's \texttt{reservation} in Booking, and the PP's Rating refers to the CP's \texttt{review}. We kept stubs instead of drawing lines across the canvas, because such lines would run across many tables and the lecturer only asked that references be drawn consistently. Table~\ref{tab:squad-links} lists the cross-team keys.
 

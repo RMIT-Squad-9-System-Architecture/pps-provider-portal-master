@@ -5,7 +5,7 @@ tags: [design-walkthrough, kafka, integration, pps]
 status: proposed
 aliases: [D06 Walkthrough, Messaging and Integration]
 ---
-# D06 — Messaging & Integration (Kafka)
+# D06 - Messaging & Integration (Kafka)
 
 > [!abstract] Tóm tắt
 > D06 quy định Kafka cho bảy service PP, CP và PMS. Broker chung CP trên Máy 4, DB từng service giữ dữ liệu nghiệp vụ. Người dùng đã duyệt plan viết D06. Giao thức chi tiết team PP duyệt 2026-11-30 (PQ-52); thay đổi liên team đã chốt (PQ-53 ngày 2026-12-03, PQ-55 ngày 2026-12-02) và theo PMS contract.
