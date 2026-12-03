@@ -14,6 +14,7 @@ aliases: [Group Contract, Project Rules]
 | # | Thư mục | Nội dung |
 |---|---|---|
 | 01 | [[group-contract/pool/00-index\|Pool]] | Theo dõi điểm/đóng góp thành viên dựa trên bằng chứng |
+| 02 | [[group-contract/01-project-charter-milestone-1\|Project Charter - Milestone 1]] | Nháp Markdown của Project Charter; bản `.docx` ở `submissions/milestone-1/` |
 
 ## 🔗 Liên kết kiến thức
 - [[meeting-minutes/00-index|Meeting Minutes]]

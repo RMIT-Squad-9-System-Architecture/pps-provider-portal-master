@@ -26,6 +26,7 @@ aliases: [PPS Project Index, Provider Portal Vault Home]
 | 11 | `codebase/` | Vị trí clone repository ứng dụng; Git ignore toàn bộ |
 | 12 | [[c4-rules/00-index\|C4 Rules]] | Quy tắc bắt buộc khi vẽ/review C4 (Excalidraw, multi-instance) |
 | 13 | [[communications-chanel/00-index\|Communications Channel]] | Kênh liên lạc của nhóm/squad, insight cho report |
+| 14 | [[submissions/00-index\|Submissions]] | Bản cuối nộp Canvas theo milestone (charter, contribution, report) |
 
 ## 🔗 Liên kết kiến thức
 - [[AGENTS|Project Rules and State]]

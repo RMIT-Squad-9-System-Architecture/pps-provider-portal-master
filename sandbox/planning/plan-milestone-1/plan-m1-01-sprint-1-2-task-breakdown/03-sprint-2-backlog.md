@@ -64,7 +64,7 @@ Chuyển Sprint (2026-11-30): S2-04 → S2-13c gắn với design PLAN-M1-02 nê
 | S2-09 | BE container diagram v2 (khớp component + data model v2) | Luong Chi Bach | Tran Nhat Minh | 01/12 22:00 | 2 h | ARCH-D01, ARCH-D06 |
 | S2-10 | FE container diagram v2 | Tran Dinh Hai | Luong Chi Bach | 01/12 22:00 | 2 h | ARCH-D01, ARCH-D06 |
 | S2-11 | Chốt PMS contract với squad partner, mỗi bên giữ một bản trong repo | Tran Nhat Minh | Luong Chi Bach | 01/12 22:00 | 3 h | BE-U09, TW-S06, Forum D02 §1b |
-| S2-33 | Wireframe v2 thống nhất style (gộp 3 phần của S1-23) | Tran Dinh Hai | Luong Chi Bach | 01/12 22:00 | 3 h | TW-S07 (3), FE-M01, FE-M02 |
+| S2-33 | Wireframe v2 thống nhất style (gộp 3 phần của S1-23) | Tran Dinh Hai | Luong Chi Bach | 01/12 22:00 | 3 h | TW-S07 (3), FE-M01, FE-M02 ⚫ Bỏ 2026-12-02 (người dùng quyết định; issue đóng not planned, archive khỏi board) |
 
 ### 3.2. Giải trình
 
@@ -126,6 +126,25 @@ Nguồn: [[pps-provider-portal-master/meeting-minutes/sprint-1-22-11-2026/05-202
 Dọn board 2026-11-30 (người dùng duyệt): đóng Done S1-17 → S1-21 (#21 → #25), S1-10 (#14); đóng duplicate rồi archive S2-05, S2-06, S2-07, S2-09 (#34, #35, #36, #38), S2-12a → S2-13c (#42 → #47) vì trùng batch S1-27 (#76), S1-28 (#77), S1-29 (#78); đóng not planned rồi archive S2-01 → S2-03 (#30 → #32, D04 đã gộp ERD v0.2.1), S1-16 (#20, gộp vào S2-11 #40), S1-25 (#72), S1-35 (#97), #1. Giữ mở S2-08 (#37) và S2-10 (#39) vì #78 đã đóng mà sơ đồ chính thức D13 và FE container v2 chưa xong. Trace event announcement (từ S2-12c) chuyển về #76.
 
 Phân công khác từ Sprint 2 Planning: S2-04 (D16) chờ CP, Tran Nhat Minh giục Lam (hạn 02/12 12:00) (Forum D06: ghi deadline tích hợp và CP block trong stand-up); S2-11 (PMS integration) do Tran Dinh Hai phụ trách cùng team Vinh, Tran Nhat Minh hỗ trợ.
+
+### 3.6. Service owner cho Milestone 2 (2026-12-03)
+
+Nguồn: [[pps-provider-portal-master/meeting-minutes/sprint-2-30-11-2026/01-2026-11-30-sprint-planning|Sprint 2 Planning]], quyết định #5, #6 (bổ sung 2026-12-03, Luong Chi Bach chốt). Mỗi service có một owner chịu trách nhiệm code, test và tài liệu ở M2; task con theo sprint tạo ở từng buổi Sprint Planning M2 và link về issue owner. Ghi nhận M1 (task, Contribution Declaration M1) **không đổi**, vẫn theo bằng chứng GitHub.
+
+| ID | Service / phần việc | Owner | Hạn | Issue | Design nguồn |
+|---|---|---|---|---|---|
+| M2-01 | API Gateway | Luong Chi Bach | 13/01/2027 | [#145](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/145) | D07, D08 |
+| M2-02 | Account Service | Luong Chi Bach | 13/01/2027 | [#146](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/146) | D04 cụm A, D08, D19 |
+| M2-03 | i18n `en`/`vi`/`th` trên Web App (triển khai design F11; design M1 của Tran Dinh Hai, PR #125) | Luong Chi Bach | 13/01/2027 | [#147](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/147) | D09 F11 |
+| M2-04 | PMS Integration Service | Tran Dinh Hai + Tran Nhat Minh | 13/01/2027 | [#148](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/148) | D11, D18 |
+| M2-05 | Room Catalogue Service | Tran Nhat Minh | 13/01/2027 | [#149](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/149) | D20, D04 cụm B, D19 |
+| M2-06 | Search Service | Tran Nhat Minh | 13/01/2027 | [#150](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/150) | D05 §7, D06 |
+| M2-07 | Booking Service (Reservation + Payment/Escrow) | Tran Nhat Minh | 13/01/2027 | [#151](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/151) | D10, D04 cụm C |
+| M2-08 | Rating Service | Tran Dinh Hai | 13/01/2027 | [#152](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/152) | D04 cụm C, D06 |
+| M2-09 | Event Notification Service | Tran Dinh Hai | 13/01/2027 | [#153](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/153) | D04 cụm C, D06 |
+| M2-10 | Discovery Service | Tran Dinh Hai | 13/01/2027 | [#154](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/154) | D07 §4, D08 |
+
+Cách chia: Bách giữ cửa vào và danh tính (Gateway, Account) cùng i18n; PMS Integration chung hai người vì phụ thuộc Squad 10; sáu service còn lại chia 3-3 theo phần đã thiết kế ở M1 (Minh: cụm B và D10; Hải: Rating, Event Notification thuộc cụm C và Discovery). Reviewer, effort và sprint điền ở Sprint Planning M2. Ngày 2026-12-04 các issue này thành **Epic** và được tách User Story ở [[sandbox/planning/plan-milestone-2/plan-m2-02-epic-user-story-breakdown/00-index|PLAN-M2-02]].
 
 ## 4. Phụ thuộc và đường găng
 
@@ -256,7 +275,7 @@ Mỗi task tick **DoD chung D1-D5** ([[sandbox/planning/plan-milestone-1/plan-m1
 | S2-09 | [#38](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/38) | Backend container diagram v2 |
 | S2-10 | [#39](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/39) | Frontend container diagram v2 |
 | S2-11 | [#40](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/40) | Finalise PMS contract with the partner squad |
-| S2-33 | [#41](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/41) | Wireframes v2 - unify style across the three wireframe parts |
+| S2-33 | [#41](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/41) | Wireframes v2 - unify style across the three wireframe parts ⚫ Bỏ 2026-12-02 (người dùng quyết định; issue đóng not planned, archive khỏi board) |
 | S2-12a | [#42](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/42) | Feature trace: create room → store → publish to PMS |
 | S2-12b | [#43](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/43) | Feature trace: CP booking → PP approval → escrow → result |
 | S2-12c | [#44](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/44) | Feature trace: CP search → PP results; PP event announcement |
@@ -288,6 +307,7 @@ Mỗi task tick **DoD chung D1-D5** ([[sandbox/planning/plan-milestone-1/plan-m1
 | S2-32 | [#70](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/70) | Estimate M2 workload for Ultimo (HO-M1-02 #4) |
 | S2-35 | [#111](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/111) | Design image flow: logo and room image upload, storage and references |
 | S2-36 | [#112](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/112) | Report onboarding: repo workflow guide, report plan, LaTeX install |
+| M2-01 → M2-10 | [#145](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/145) → [#154](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/154) | `[EPIC M2-NN] <Service>` (đổi tên 2026-12-04; milestone "Milestone 2", Status Product Backlog, Deadline 13/01/2027; US con ở PLAN-M2-02; xem §3.6) |
 
 ## 🔗 Liên kết kiến thức
 - [[sandbox/planning/plan-milestone-1/plan-m1-01-sprint-1-2-task-breakdown/01-overview|PLAN-M1-01 Overview]]

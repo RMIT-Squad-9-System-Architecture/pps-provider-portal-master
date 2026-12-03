@@ -232,7 +232,7 @@ Câu hỏi còn mở: [[sandbox/planning/plan-milestone-1/plan-m1-02-system-desi
 | D14 | Luồng duyệt booking dùng §6 |
 | D17 | §10 |
 | S2-07 | Sơ đồ v1 là đầu ra; còn review |
-| S1-23c (#29) | Wireframe dùng §4, §7 |
+| ~~S1-23c (#29)~~ | ~~Wireframe dùng §4, §7~~ - task wireframe bỏ 2026-12-02 |
 
 ## 10. Chuẩn bị vấn đáp
 

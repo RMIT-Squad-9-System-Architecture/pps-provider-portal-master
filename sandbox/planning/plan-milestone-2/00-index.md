@@ -14,6 +14,7 @@ aliases: [Milestone 2 Planning]
 | ID | Folder plan | Nội dung |
 |---|---|---|
 | PLAN-M2-01 | [[sandbox/planning/plan-milestone-2/plan-m2-01-deployment-research/00-index\|Deployment Research]] | Nghiên cứu deploy cấp Ultimo: **phương án A (GCP, 10 VM) chốt 2026-11-25**, phân bổ service, mạng, Kubernetes, lộ trình tuyến tính GĐ0 → GĐ7, sổ câu hỏi PQ-101 trở đi |
+| PLAN-M2-02 | [[sandbox/planning/plan-milestone-2/plan-m2-02-epic-user-story-breakdown/00-index\|Epic & User Story Breakdown]] | 14 Epic (10 theo service owner chốt 2026-12-03 + 4 chung) và 67 User Story có requirement ID, wave, acceptance criteria; đã log lên board (#145 → #225) |
 
 ## 🔗 Liên kết kiến thức
 - [[assignment-requirements/milestone-2/01-milestone-2-overview|Milestone 2 Overview]]

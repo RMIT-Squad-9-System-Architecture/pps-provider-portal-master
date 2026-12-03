@@ -61,7 +61,7 @@ TW-S07 yêu cầu **mỗi** thành viên có sản phẩm nhận diện được
 |---|---|---|---|
 | 1. Data Model | S1-06, S1-17, S2-01, S2-04 | S1-18, S2-02, S2-17 | S1-19, S2-03, review S1-17 |
 | 2. System Architecture | S1-06, S1-20, S2-06, S2-09 | S1-16, S2-05, S2-08, S2-11 | S1-21, S2-07, S2-10 |
-| 3. UX/UI | S1-23a | S1-23b | S1-23c, S2-33 |
+| 3. UX/UI | - (S1-23a ⚫ bỏ 2026-12-02) | - (S1-23b ⚫ bỏ 2026-12-02) | S2-10, S2-08, S2-39 (S1-23c, S2-33 ⚫ bỏ 2026-12-02) |
 | 4. Technical Report | S2-15, S2-16, S2-13a | S2-17, S2-13b, S2-14 | S2-18, S2-19, S2-13c |
 | 5. FE / BE / Full Stack | Backend (BE container, BE component #2) | Full Stack (BE component #1 + FE headless) | Frontend (FE container, FE component #1) |
 

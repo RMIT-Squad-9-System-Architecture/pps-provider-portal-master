@@ -110,9 +110,9 @@ Mọi mục của [[meeting-minutes/sprint-1-22-11-2026/01-2026-11-22-sprint-pla
 | S1-20 | Backend container diagram v1 (Excalidraw) | Luong Chi Bach | Tran Nhat Minh | 28/11 22:00 | 6 h | ARCH-D01, ARCH-D05, BE-U01 → BE-U09, M1-P02 |
 | S1-21 | Frontend container diagram v1 + rationale kiến trúc FE (headless, tầng UI/hook/service/state) | Tran Dinh Hai | Luong Chi Bach | 28/11 22:00 | 5 h | ARCH-D01, FE-U01, FE-U02, FE-L01 → FE-L05 |
 | S1-22 | Traceability matrix: mọi ID `PP-*` (Ultimo + cấp dưới còn hiệu lực) → service → entity → sơ đồ | Tran Nhat Minh | Tran Dinh Hai | 28/11 22:00 | 4 h | AGENTS §3b.2, M1-P01 |
-| S1-23a | Wireframe v1 - đăng ký, đăng nhập, hồ sơ provider (2.1-2.3) | Luong Chi Bach | Tran Dinh Hai | 28/11 22:00 | 2 h | TW-S07 (3), FE-M01 |
-| S1-23b | Wireframe v1 - gói PMS, thông báo sự kiện (2.9, 2.10) | Tran Nhat Minh | Luong Chi Bach | 28/11 22:00 | 2 h | TW-S07 (3), FE-M01 |
-| S1-23c | Wireframe v1 - quản lý phòng, duyệt booking, giảm giá (2.4, 2.6, 2.8) | Tran Dinh Hai | Tran Nhat Minh | 28/11 22:00 | 3 h | TW-S07 (3), FE-M01 |
+| S1-23a | Wireframe v1 - đăng ký, đăng nhập, hồ sơ provider (2.1-2.3) | Luong Chi Bach | Tran Dinh Hai | 28/11 22:00 | 2 h | TW-S07 (3), FE-M01 ⚫ Bỏ 2026-12-02 (người dùng quyết định; issue đóng not planned, archive khỏi board) |
+| S1-23b | Wireframe v1 - gói PMS, thông báo sự kiện (2.9, 2.10) | Tran Nhat Minh | Luong Chi Bach | 28/11 22:00 | 2 h | TW-S07 (3), FE-M01 ⚫ Bỏ 2026-12-02 (người dùng quyết định; issue đóng not planned, archive khỏi board) |
+| S1-23c | Wireframe v1 - quản lý phòng, duyệt booking, giảm giá (2.4, 2.6, 2.8) | Tran Dinh Hai | Tran Nhat Minh | 28/11 22:00 | 3 h | TW-S07 (3), FE-M01 ⚫ Bỏ 2026-12-02 (người dùng quyết định; issue đóng not planned, archive khỏi board) |
 | S1-24 | Gửi tin nhắn hỏi giảng viên về điểm bất thường PP SRS (A04, A09; thêm 2026-11-24 từ walkthrough D01) | Luong Chi Bach | Tran Dinh Hai | 26/11 22:00 | 1 h | AGENTS §3d, §3e |
 | S1-25 | Thiết kế branding kit chung cho cả squad RoomScanner (CP + PP): logo, bảng màu, font hỗ trợ tiếng Việt + tiếng Thái, design token, hướng dẫn dùng (thêm 2026-11-24 theo yêu cầu người dùng) | [CẦN ĐIỀN] | [CẦN ĐIỀN] (1 PP + 1 CP) | [CẦN ĐIỀN] (nên trước S1-23a/b/c) | [CẦN ĐIỀN] | FE-M01, TW-S07 (3) |
 
@@ -344,9 +344,9 @@ Mỗi task tick **DoD chung D1-D5** ([[sandbox/planning/plan-milestone-1/plan-m1
 | S1-20 | [#24](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/24) | Backend container diagram v1 (Excalidraw) |
 | S1-21 | [#25](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/25) | Frontend container diagram v1 + FE architecture rationale (headless, UI/hook/service/state) |
 | S1-22 | [#26](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/26) | Traceability matrix: every PP-* ID → service → entity → diagram |
-| S1-23a | [#27](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/27) | Wireframes v1 - registration, login, provider profile (SRS 2.1-2.3) |
-| S1-23b | [#28](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/28) | Wireframes v1 - PMS package, event announcements (SRS 2.9, 2.10) |
-| S1-23c | [#29](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/29) | Wireframes v1 - room management, booking approval, discounts (SRS 2.4, 2.6, 2.8) |
+| S1-23a | [#27](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/27) | Wireframes v1 - registration, login, provider profile (SRS 2.1-2.3) ⚫ Bỏ 2026-12-02 (người dùng quyết định; issue đóng not planned, archive khỏi board) |
+| S1-23b | [#28](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/28) | Wireframes v1 - PMS package, event announcements (SRS 2.9, 2.10) ⚫ Bỏ 2026-12-02 (người dùng quyết định; issue đóng not planned, archive khỏi board) |
+| S1-23c | [#29](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/29) | Wireframes v1 - room management, booking approval, discounts (SRS 2.4, 2.6, 2.8) ⚫ Bỏ 2026-12-02 (người dùng quyết định; issue đóng not planned, archive khỏi board) |
 | S1-24 | [#71](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/71) | Send SRS clarification message to the lecturer (PMS subscription, escrow) |
 | S1-25 | [#72](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/72) | Design squad-wide branding kit for RoomScanner (CP + PP) |
 | S1-26 | [#75](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/75) | Design Batch 1 - D05, D06 (Data storage strategy; Messaging & integration (Kafka)) |
