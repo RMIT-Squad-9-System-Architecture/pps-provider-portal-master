@@ -16,7 +16,7 @@ aliases: [Submissions, Bản nộp]
 | # | File | Nguồn | Trạng thái |
 |---|---|---|---|
 | 01 | [ProjectCharter-Squad9-Team17.docx](milestone-1/ProjectCharter-Squad9-Team17.docx) | [[group-contract/01-project-charter-milestone-1\|Project Charter nháp]] | 🟡 2026-12-02: còn `[TO FILL]` (PM, Group A/B, tên đầy đủ giảng viên Tri Huynh, thời gian phản hồi) và chữ ký |
-| 02 | [TeamworkContribution-Squad9-Team17.xlsx](milestone-1/TeamworkContribution-Squad9-Team17.xlsx) | Biên bản họp ([[meeting-minutes/00-index\|Meeting Minutes]]) + issue, PR GitHub | 🟢 2026-12-02: điền đủ, 3 sheet (Tasks, Summary, GitHub Evidence); mọi task ghi đã hoàn thành theo yêu cầu người dùng; 4 việc report (S2-16 → S2-19, S2-43, S2-44) lấy ngày hoàn thành = ngày hạn, sửa nếu xong khác ngày |
+| 02 | [TeamworkContribution-Squad9-Team17.xlsx](milestone-1/TeamworkContribution-Squad9-Team17.xlsx) | Biên bản họp ([[meeting-minutes/00-index\|Meeting Minutes]]) + issue, PR GitHub | 🟢 2026-12-02: điền đủ, 3 sheet (Tasks, Summary, GitHub Evidence); mọi task ghi đã hoàn thành theo yêu cầu người dùng; 4 việc report (S2-16 → S2-19, S2-43, S2-44) lấy ngày hoàn thành = ngày hạn, sửa nếu xong khác ngày; 2026-12-03: thêm khối Milestone 2 (service owner M2-01 → M2-10, issue #145 → #154, hạn 13/01/2027, "Not started"); phần M1 không đổi |
 | 03 | Report PDF | `documents/reports/m1-report/` (PLAN-M1-04) | ⚪ Chưa đưa vào |
 
 ### Milestone 2
