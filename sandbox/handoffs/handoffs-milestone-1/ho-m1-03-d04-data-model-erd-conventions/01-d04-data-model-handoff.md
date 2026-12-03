@@ -30,7 +30,7 @@ created: 2026-11-24
 | State machines | [[sandbox/handoffs/handoffs-milestone-1/ho-m1-03-d04-data-model-erd-conventions/04-state-machines\|04-state-machines]] | SM-01 → SM-18, liên kết chéo theo mã bước |
 | Rationale | [[design-rationales/architecture-design-rationales/03-data-model-per-service-rationale\|Data Model per Service Rationale]] | Lựa chọn, phương án thay thế, trade-off |
 | Rationale shard vật lý + standby | [[design-rationales/architecture-design-rationales/04-physical-shard-and-booking-standby-rationale\|Physical Shard and Booking Standby]] | PQ-22, PQ-27 (2026-11-25); sửa cùng ngày ở PQ-44: 15 PostgreSQL ở Máy 6, không standby |
-| Rationale lưu trữ D05 | [[design-rationales/architecture-design-rationales/06-data-storage-strategy-rationale\|Data Storage Strategy Rationale]] + [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d05-data-storage-strategy/01-data-storage-strategy-walkthrough\|D05 Walkthrough]] | Giao thức ghi nhiều instance, Elasticsearch, cache theo phiên bản (đề xuất, PQ-48); cột và bảng mới vẽ vào ERD khi PQ-46 duyệt |
+| Rationale lưu trữ D05 | [[design-rationales/architecture-design-rationales/06-data-storage-strategy-rationale\|Data Storage Strategy Rationale]] + [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d05-data-storage-strategy/01-data-storage-strategy-walkthrough\|D05 Walkthrough]] | Giao thức ghi nhiều instance, Elasticsearch, cache theo phiên bản (✅ PQ-48, 2026-11-30); cột và bảng mới vẽ vào ERD (PQ-46 ✅ 2026-12-02, AGENTS §6.3 #13) |
 
 ## Gửi team CP
 

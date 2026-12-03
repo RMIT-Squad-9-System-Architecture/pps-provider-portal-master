@@ -226,7 +226,7 @@ Contract CP ghi rõ CP **được giữ URL ảnh và logo trong đơn đã lưu
 | I8 | Mẫu key ảnh phòng | 🔍 D04 chưa có mẫu. Ví dụ đang khác nhau: Kafka catalog `rooms/lotus/cover.webp`, contract `.../media/rooms/{id}/1.webp`, PMS draft `.../rooms/{id}/1.jpg` | Đề xuất mẫu §3.3; khi duyệt thì sửa ví dụ Kafka catalog và PMS draft (đuôi `.webp`). Ví dụ contract là URL minh họa, CP không phân tích URL nên không cần sửa |
 | I9 | Ai ghép URL, biến cấu hình | 🔍 Search, Event Notification, PMS Integration cũng ghép URL, nhưng registry chỉ gán `R2_*_PUBLIC_URL` cho Account, Catalogue. Contract dùng một domain mẫu `pp.roomscanner.example/media/...` | Đề xuất mở rộng phạm vi hai biến base URL cho ba service trên (không phải secret, chỉ đọc). Domain thật do cấu hình quyết định |
 | I10 | Consumer nào cần ảnh | 🔍 Booking (quote, reservation) và Rating không có trường ảnh trong contract hay D04. Search, Event, PMS Integration chỉ cần key | Ghi bảng §3.1; không service nào cần binary |
-| I14 | ARCH-D02 | 🔍 Forum D07: R2 là hệ thống ngoài, nên Catalogue gọi R2 trực tiếp ở S8 là bằng chứng cho điều kiện (3) nếu S2-06 chọn Catalogue | Không quyết thay S2-06; S2-06 dùng S8 làm bằng chứng nếu chọn Catalogue |
+| I14 | ARCH-D02 | 🔍 Forum D07: R2 là hệ thống ngoài, nên Catalogue gọi R2 trực tiếp ở S8 là bằng chứng cho điều kiện (3); người dùng duyệt D20 (Catalogue) làm BE component #2 ngày 2026-12-02 | D20 dùng S8 làm bằng chứng và dùng lại tên component ảnh của D19 |
 | - | S7 → S9 khớp D08, D09 | 🔍 Cạnh `account_r2`, `catalogue_r2`, `web_r2`, `cp_r2` của C4 02 và cạnh Profile, Property → R2 của C4 03 khớp ba sequence | Không phải sửa C4 02, C4 03 |
 
 ## 12. Phương án đã xét

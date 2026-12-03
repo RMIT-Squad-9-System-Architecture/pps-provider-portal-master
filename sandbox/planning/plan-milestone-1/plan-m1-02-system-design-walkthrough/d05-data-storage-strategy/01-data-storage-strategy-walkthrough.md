@@ -9,7 +9,7 @@ created: 2026-11-25
 # 🗄️ D05 - Walkthrough Data Storage Strategy
 
 > [!abstract] Tóm tắt
-> Provider Portal lưu dữ liệu ở **15 PostgreSQL, 4 Redis, 1 Elasticsearch** 🎁 trên Máy 6 (không hot standby) cùng 2 bucket ảnh R2, ước tính ~6.6 / 8 GB RAM và CPU 18% (demo) → 50% (trần contract, mức cao 111%); mỗi service có shard dùng ba instance `vn`, `th`, `global` và xác định thứ tự ghi, cách đối soát khi ghi qua hai nơi. Tìm kiếm `ALL` chạy trên PostgreSQL, `ANY` dùng Elasticsearch, lùi về PostgreSQL (B1) khi lỗi và **chuyển hẳn sang B1 khi chậm quá ngưỡng**; tên nhận chữ Latin và chữ Thái; cache search vô hiệu hóa theo phiên bản từng city. Bố trí đã chốt 2026-11-25; **giao thức ở §5 → §8 là đề xuất** (PQ-48), ngân sách CPU và các ngưỡng cũng vậy (PQ-62).
+> Provider Portal lưu dữ liệu ở **15 PostgreSQL, 4 Redis, 1 Elasticsearch** 🎁 trên Máy 6 (không hot standby) cùng 2 bucket ảnh R2, ước tính ~6.6 / 8 GB RAM và CPU 18% (demo) → 50% (trần contract, mức cao 111%); mỗi service có shard dùng ba instance `vn`, `th`, `global` và xác định thứ tự ghi, cách đối soát khi ghi qua hai nơi. Tìm kiếm `ALL` chạy trên PostgreSQL, `ANY` dùng Elasticsearch, lùi về PostgreSQL (B1) khi lỗi và **chuyển hẳn sang B1 khi chậm quá ngưỡng**; tên nhận chữ Latin và chữ Thái; cache search vô hiệu hóa theo phiên bản từng city. Bố trí đã chốt 2026-11-25; **giao thức ở §5 → §8** (PQ-48), ngân sách CPU và các ngưỡng (PQ-62) được team PP duyệt ngày 2026-11-30; số CPU và ngưỡng vẫn là ước tính, đo ở GĐ2.
 
 **Điều hướng:** ⬆ [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d05-data-storage-strategy/00-index|D05 Index]] · ← Prev [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d04-service-data-model/04-sharding-strategy-explained|Sharding Explained]] · [[design-rationales/architecture-design-rationales/06-data-storage-strategy-rationale|Rationale 06]]
 
@@ -37,14 +37,15 @@ created: 2026-11-25
 |---|---|---|---|
 | Q1 | Shard `vn`, `th` là hai instance PostgreSQL riêng cho Account, Catalogue, Search, Booking | Tran Dinh Hai (PS1 bản đầu, PQ-22) | ✅ 2026-11-25 |
 | Q2 | Phần `global` của mỗi service có shard là **instance riêng** → 4 x 3 + 3 = **15 PostgreSQL** (sửa PS1) | Tran Nhat Minh đề xuất, Tran Dinh Hai xác nhận (trực tiếp) | ✅ 2026-11-25 (PQ-44) |
-| Q3 | Giữ VN + TH; tên provider / branch / phòng nhập bằng **chữ Latin hoặc chữ Thái**, `q` tiếng Thái tách từ bằng **ICU4J trong Search Service** (sửa bản đầu chỉ cho chữ Latin); PostgreSQL là Search DB và phục vụ `ALL` | Tran Nhat Minh | ✅ 2026-11-25 (PQ-51); cách khớp §7 là đề xuất |
+| Q3 | Giữ VN + TH; tên provider / branch / phòng nhập bằng **chữ Latin hoặc chữ Thái**, `q` tiếng Thái tách từ bằng **ICU4J trong Search Service** (sửa bản đầu chỉ cho chữ Latin); PostgreSQL là Search DB và phục vụ `ALL` | Tran Nhat Minh | ✅ 2026-11-25 (PQ-51); cách khớp §7 duyệt 2026-11-30 (PQ-48) |
 | Q4 | **Không hot standby**; volume + WAL, tự khởi động lại, backup ngoài Máy 6 (sửa PS2) | như Q2 | ✅ 2026-11-25 (PQ-44) |
-| Q5 | Cache search vô hiệu hóa theo **phiên bản city** | Tran Nhat Minh | ✅ 2026-11-25; giao thức §8.2 là đề xuất |
-| Q6 | Phạm vi D05: walkthrough + rationale + đồng bộ note; SDD, ERD v03 làm sau | Tran Nhat Minh | ✅ 2026-11-25 |
+| Q5 | Cache search vô hiệu hóa theo **phiên bản city** | Tran Nhat Minh | ✅ 2026-11-25; giao thức §8.2 duyệt 2026-11-30 (PQ-48) |
+| Q6 | Phạm vi D05: walkthrough + rationale + đồng bộ note; SDD, ERD v03 làm sau | Tran Nhat Minh | ✅ 2026-11-25; SDD viết 2026-12-02 ([[technical-documents/sdd/02-data-storage\|SDD Data Storage]], PQ-49) |
 | Q7 | `ANY` dùng **Elasticsearch 1 node**, lỗi thì dùng FTS PostgreSQL (B1) | Tran Nhat Minh | ✅ 2026-11-25 |
 | Q8 | Mọi DB, Redis, Elasticsearch ở **Máy 6** (phương án (d) của PLAN-M2-01 PQ-119) | như Q2 | ✅ 2026-11-25 (PQ-119) |
 | PQ-43 | `room_directory_replica` ở Booking global | Tran Dinh Hai | ✅ dùng nguyên tên này |
-| PQ-62 | Ngân sách CPU Máy 6 (§3.2), ngưỡng ES → B1 (§7.8), ngưỡng vận hành (§9.5) | Chờ team PP | 📝 Đề xuất 2026-11-26; số đo ở GĐ2 |
+| PQ-48 | Giao thức §5 → §8 (G1 → G11) | Team PP | ✅ 2026-11-30 |
+| PQ-62 | Ngân sách CPU Máy 6 (§3.2), ngưỡng ES → B1 (§7.8), ngưỡng vận hành (§9.5) | Team PP | ✅ 2026-11-30; số ước tính, đo ở GĐ2 |
 | PQ-04 | BE-M07, BE-M08 còn bắt buộc ở Ultimo | Giả định, [[assignment-requirements/forum-qna/discussion-04/00-index\|Forum D04]] | ⏳ không chặn |
 
 Rationale: [[design-rationales/architecture-design-rationales/06-data-storage-strategy-rationale|06]] (Q1 → Q8 và giao thức) và [[design-rationales/architecture-design-rationales/04-physical-shard-and-booking-standby-rationale|04]] (PS1, PS2 đã sửa). Bản D03 và D04 chỗ nào khác note này thì note này thắng; hình Excalidraw D03 và ERD v0.2 **chưa** vẽ lại.
@@ -155,7 +156,7 @@ Mọi con số là ước tính theo giả định của [[sandbox/planning/plan
 
 ### 3.2. CPU
 
-Phần này là **ước tính, đề xuất** (PQ-62); chưa đo số nào. e2-standard-2 có 2 vCPU dùng liên tục được (không phải loại shared-core), nhưng trên E2 hai vCPU là **hai luồng của một core** ([GCP vCPU](https://docs.cloud.google.com/docs/compute-area/vcpus)): cả hai cùng bận thì mỗi luồng chậm đi. Chi phí mỗi thao tác dưới đây hiểu là lúc cả hai luồng bận.
+Phần này là **ước tính** (cách tính team duyệt 2026-11-30, PQ-62); chưa đo số nào. e2-standard-2 có 2 vCPU dùng liên tục được (không phải loại shared-core), nhưng trên E2 hai vCPU là **hai luồng của một core** ([GCP vCPU](https://docs.cloud.google.com/docs/compute-area/vcpus)): cả hai cùng bận thì mỗi luồng chậm đi. Chi phí mỗi thao tác dưới đây hiểu là lúc cả hai luồng bận.
 
 > CPU Máy 6 (vCPU) = phần nền + Σ (số thao tác mỗi giây x ms CPU mỗi thao tác) / 1000
 
@@ -281,7 +282,7 @@ Hai truy vấn fan-out ở Booking là có chủ đích: tiêu chí không giớ
 
 ## 5. Ghi dữ liệu qua nhiều instance
 
-Mọi giao thức trong mục này là **đề xuất** (PQ-48). Ký hiệu: **TX-S** = transaction ở shard, **TX-G** = transaction ở global. Ba sequence Mermaid trong note (§5.1, §5.3, §7.3) là bản nháp để đọc; sequence chính thức vẽ Excalidraw ở D14 (AGENTS §3a).
+Mọi giao thức trong mục này đã được team PP duyệt ngày 2026-11-30 (PQ-48). Ký hiệu: **TX-S** = transaction ở shard, **TX-G** = transaction ở global. Ba sequence Mermaid trong note (§5.1, §5.3, §7.3) là bản nháp để đọc; sequence chính thức vẽ Excalidraw ở D14 (AGENTS §3a).
 
 ### 5.1. Định danh và `account_directory`
 
@@ -364,12 +365,12 @@ sequenceDiagram
 | Tình huống | Xử lý |
 |---|---|
 | Cùng khóa và fingerprint, kể cả đổi `correlationId` | Dùng shard trong directory. Khóa và ràng buộc duy nhất trong TX-S chặn chạy song song cùng booking. Nếu đã có kết quả terminal (`OK` hoặc từ chối nghiệp vụ không retryable), bọc lại với correlation hiện tại. Lưu `request_response` ≥ 24 h theo contract §7–8. Nếu kết quả đã hết thời gian lưu, dùng kết quả còn xác minh được hoặc đối soát trước khi cho phép hiệu ứng mới. Search đọc thuần dùng Redis có TTL. |
-| Cùng khóa nhưng nội dung hoặc đích nghiệp vụ của request khác | Từ chối xung đột, giữ nguyên shard và fingerprint đã lưu, không tạo hold. Khác biệt chỉ do cache định tuyến không làm thay đổi đích nghiệp vụ. Đề xuất semantics chung ở PQ-52, cách biểu diễn lỗi với CP/PMS theo contract và PQ-53/55. |
+| Cùng khóa nhưng nội dung hoặc đích nghiệp vụ của request khác | Từ chối xung đột, giữ nguyên shard và fingerprint đã lưu, không tạo hold. Khác biệt chỉ do cache định tuyến không làm thay đổi đích nghiệp vụ. Semantics chung đã duyệt ở PQ-52 (2026-11-30), cách biểu diễn lỗi với CP/PMS theo contract và PQ-53/55 (đã chốt). |
 | Shard đã giữ chỗ lỗi hoặc chưa rõ TX-S đã commit | Giữ nguyên directory. Khi shard phục hồi, kiểm kết quả theo khóa tại shard đó; chỉ thử lại trên cùng shard nếu còn đủ ngân sách và lỗi có thể thử lại. Ngưỡng TX-S 7 s áp dụng khi deadline cho phép, ngắn hơn nếu chặng D06 còn ít thời gian. Reconciler cảnh báo và đối soát tại shard đã giữ chỗ. |
 | Lỗi sau TX-G, trước TX-S | Giữ dòng directory kể cả khi chưa có `reservation`. Tra booking chưa tồn tại vẫn trả 404. Job chỉ đánh dấu cần đối soát, không xóa để nhường lại khóa theo tuổi hoặc theo kết quả tra shard rỗng. |
 | `booking_global` khôi phục từ backup cũ | Tạm dừng tạo mới trong phạm vi phục hồi và chờ các TX-S đang chạy kết thúc hoặc bảo đảm chúng không còn quyền commit. Khôi phục cả khóa đã ghi directory nhưng chưa có `reservation` từ backup/WAL nếu còn. Đối chiếu các shard và bằng chứng request hoặc kết quả cũ để dựng lại đúng shard và fingerprint. Nếu chưa thể phân biệt khóa bị mất với khóa thực sự mới, giữ chặn tạo mới trong phạm vi chưa xác minh. Chỉ mở lại khi có bằng chứng đủ để bảo toàn binding cũ. |
 
-Giữ phòng vẫn là **một transaction trong một shard** (D03 R5): tồn kho, `room_replica`, `reservation`, escrow của một branch luôn cùng shard. Dòng directory nằm ngoài. Theo đề xuất PQ-52, ghi kết quả terminal cùng commit với hiệu ứng. Khi từ chối terminal sau một nhánh ghi dở, rollback nhánh bằng savepoint trong transaction giữ claim, rồi ghi kết quả terminal. Publish response sau commit và đợi ack trước commit offset request. Chi tiết khóa, deadline, response đến muộn và đối soát trường hợp CP chỉ còn `orderId` ở [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d06-messaging-integration/01-messaging-integration-walkthrough|D06]]. Contract đang có 10 s mỗi lần, 54 s danh nghĩa cả bốn lần. Chặng PMS nội bộ đề xuất ≤ 2 s theo deadline còn lại.
+Giữ phòng vẫn là **một transaction trong một shard** (D03 R5): tồn kho, `room_replica`, `reservation`, escrow của một branch luôn cùng shard. Dòng directory nằm ngoài. Theo PQ-52 (đã duyệt), ghi kết quả terminal cùng commit với hiệu ứng. Khi từ chối terminal sau một nhánh ghi dở, rollback nhánh bằng savepoint trong transaction giữ claim, rồi ghi kết quả terminal. Publish response sau commit và đợi ack trước commit offset request. Chi tiết khóa, deadline, response đến muộn và đối soát trường hợp CP chỉ còn `orderId` ở [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d06-messaging-integration/01-messaging-integration-walkthrough|D06]]. Contract đang có 10 s mỗi lần, 54 s danh nghĩa cả bốn lần. Chặng PMS nội bộ đề xuất ≤ 2 s theo deadline còn lại.
 
 ### 5.4. Các luồng khác
 
@@ -406,12 +407,12 @@ Consumer ghi vào nhiều shard xem §6.2.
 | `branch_count` | Đặt theo giá trị shard tính được, không cộng trừ |
 | Message trùng | Thấy trong `processed_message` thì bỏ qua thay đổi DB **nhưng vẫn tăng phiên bản cache** (§8.2) rồi mới ack: lần trước có thể chết giữa commit và `INCR` |
 
-### 6.3. Dựng lại bản sao đọc (D06, đề xuất PQ-52)
+### 6.3. Dựng lại bản sao đọc (D06, PQ-52 đã duyệt)
 
 - Năm topic full-state dùng `compact`: `pp.account.provider-changed`, `pp.catalogue.branch-changed`, `pp.catalogue.listing-changed`, `pp.booking.inventory-changed`, `pp.rating.summary-updated`. Snapshot mang phiên bản nguồn, thể hiện xóa/ngừng hiệu lực bằng trạng thái. `pp.booking.status-changed` là sự kiện nghiệp vụ giữ theo thời gian (`delete`).
 - PMS Integration cũng giữ bản sao từ ba topic provider, branch, phòng (D18-7, 2026-11-30, chờ Tran Nhat Minh review). Dựng lại ba bảng này theo cùng cách và chỉ ghi bản sao; việc gửi lại phòng lên Shared PMS đối soát riêng trước khi bật.
 - DB đọc mất nhưng nguồn và log còn lành: dừng group bị ảnh hưởng, dựng projection và kho dẫn xuất trống hoặc chứng minh đủ tập key, phát lại từ đầu đến watermark. Dùng `source_version` theo key và inbox mới cho lần dựng. Chạy ở chế độ chỉ cập nhật projection và dữ liệu dẫn xuất. Đối soát key, số lượng, phiên bản và trạng thái disable trước cắt chuyển.
-- DB nguồn rollback hoặc mất Kafka: dừng ghi/relay trong phạm vi ảnh hưởng, fence writer và routing cũ, đối soát nguồn với hiệu ứng bên ngoài và phần dữ liệu ngoài RPO. Phát snapshot nguồn vào generation mới có định danh ngoài miền backup hoặc cô lập topic/group bằng ACL. Dựng staging, gồm Redis/Elasticsearch nếu phụ thuộc, bắt kịp watermark, kiểm key mồ côi và phiên bản rồi mới cắt chuyển, giữ đường quay lại. Phiên bản Account phải tăng xuyên shard. Lịch sử request/outcome và hiệu ứng Booking/PayPal/CP/PMS cần đối soát riêng. **Phạm vi M2:** khi mất Máy 6 thì không chạy các bước này, vì M2 không có quy trình dựng lại Máy 6 (D15 V11, PQ-63, 2026-11-28); đoạn này còn là mô tả thiết kế theo đề xuất PQ-52.
+- DB nguồn rollback hoặc mất Kafka: dừng ghi/relay trong phạm vi ảnh hưởng, fence writer và routing cũ, đối soát nguồn với hiệu ứng bên ngoài và phần dữ liệu ngoài RPO. Phát snapshot nguồn vào generation mới có định danh ngoài miền backup hoặc cô lập topic/group bằng ACL. Dựng staging, gồm Redis/Elasticsearch nếu phụ thuộc, bắt kịp watermark, kiểm key mồ côi và phiên bản rồi mới cắt chuyển, giữ đường quay lại. Phiên bản Account phải tăng xuyên shard. Lịch sử request/outcome và hiệu ứng Booking/PayPal/CP/PMS cần đối soát riêng. **Phạm vi M2:** khi mất Máy 6 thì không chạy các bước này, vì M2 không có quy trình dựng lại Máy 6 (D15 V11, PQ-63, 2026-11-28); đoạn này còn là mô tả thiết kế theo PQ-52 (đã duyệt 2026-11-30).
 
 ## 7. Tìm kiếm
 
@@ -426,7 +427,7 @@ Giảng viên xác nhận được dùng Elasticsearch cho PP-SEARCH-M01 🎁 v�
 | Shard | Một shard theo `cityCode` (PP-SEARCH-U01) | như trái; index ES cũng tách theo nước |
 | `matchScore` | 0 | Số term khớp + số giá trị lọc khớp |
 
-**Chữ được nhập (Q3, sửa 2026-11-25 - PQ-51).** Tên provider, branch, phòng viết bằng **chữ Latin hoặc chữ Thái**, trộn được trong một tên, dùng được ở cả hai nước. FE và BE cùng kiểm khi tạo / sửa: chỉ nhận chữ Latin, chữ Thái, số, dấu câu, ký hiệu, khoảng trắng và phải có ít nhất một chữ cái hoặc số. Trước khi kiểm và lưu, cả hai bỏ ký tự rộng 0 (U+200B → U+200D, U+2060, U+FEFF; hay có trong chữ Thái dán từ nơi khác) **rồi mới** chuẩn hóa NFC. Bộ chữ đã chốt; luật ký tự chi tiết là đề xuất (G11). Luật này không áp cho `description`, địa chỉ và text tự do khác. Contract không giới hạn bộ chữ của tên và `q` nên không phải sửa, chỉ báo CP (PQ-47).
+**Chữ được nhập (Q3, sửa 2026-11-25 - PQ-51).** Tên provider, branch, phòng viết bằng **chữ Latin hoặc chữ Thái**, trộn được trong một tên, dùng được ở cả hai nước. FE và BE cùng kiểm khi tạo / sửa: chỉ nhận chữ Latin, chữ Thái, số, dấu câu, ký hiệu, khoảng trắng và phải có ít nhất một chữ cái hoặc số. Trước khi kiểm và lưu, cả hai bỏ ký tự rộng 0 (U+200B → U+200D, U+2060, U+FEFF; hay có trong chữ Thái dán từ nơi khác) **rồi mới** chuẩn hóa NFC. Bộ chữ đã chốt; luật ký tự chi tiết là đề xuất (G11). Luật này không áp cho `description`, địa chỉ và text tự do khác. Contract không giới hạn bộ chữ của tên và `q` nên không phải sửa, chỉ báo CP (PQ-47 đóng 2026-12-02, CP không phản đối).
 
 | Giá trị (đề xuất G11) | Do ai tính | Quy tắc | Dùng ở |
 |---|---|---|---|
@@ -509,7 +510,7 @@ sequenceDiagram
 | Không có `q` lẫn bộ lọc | Mọi provider còn phòng trong city, điểm 0 |
 | Số ứng viên vượt ngưỡng (đề xuất 2,000, đo ở M2) | Chuyển **B1**, **không cắt** danh sách (cắt theo điểm ES sẽ làm mất provider đứng đầu sau khi lọc còn phòng) |
 
-Đếm mỗi **giá trị** lọc một điểm là cách hiểu của PP về "number of matched terms and filters", hỏi CP ở PQ-47.
+Đếm mỗi **giá trị** lọc một điểm là cách hiểu của PP về "number of matched terms and filters", CP không phản đối (PQ-47 đóng 2026-12-02).
 
 ### 7.4. B1 - FTS PostgreSQL khi Elasticsearch không dùng được
 
@@ -543,7 +544,7 @@ Cùng danh sách term, cùng phép tính điểm: term Latin dùng `plainto_tsqu
 
 ### 7.8. Ngưỡng chuyển ES → B1
 
-Mục này là **đề xuất** (G12, PQ-62). ES chết hẳn thì dễ nhận ra; **ES chậm** tốn hơn vì request nào cũng chờ rồi vẫn phải chạy B1 (§3.2). Vì vậy có ba mức. Mọi tín hiệu tự động do **Search Service tự đo**, không cần biết CPU của Máy 6. ES và B1 cho cùng điểm khi dữ liệu đã đồng bộ; index còn trễ mà đổi engine giữa hai trang thì có thể lặp hoặc sót provider (§7.5).
+Mục này đã được team PP duyệt ngày 2026-11-30 (G12, PQ-62); số ngưỡng hiệu chỉnh sau khi đo ở GĐ2. ES chết hẳn thì dễ nhận ra; **ES chậm** tốn hơn vì request nào cũng chờ rồi vẫn phải chạy B1 (§3.2). Vì vậy có ba mức. Mọi tín hiệu tự động do **Search Service tự đo**, không cần biết CPU của Máy 6. ES và B1 cho cùng điểm khi dữ liệu đã đồng bộ; index còn trễ mà đổi engine giữa hai trang thì có thể lặp hoặc sót provider (§7.5).
 
 ```mermaid
 flowchart TB
@@ -676,7 +677,7 @@ Danh sách city (PP-API-01) nằm trong bộ nhớ Catalogue 24 h, không thêm 
 
 Backup: `pg_dump` từng instance lưu **ngoài Máy 6** ở nơi private, cộng snapshot ổ đĩa trước demo. Chốt ở D15 V1 (PQ-50 đã đóng): bucket R2 private `pp-db-backups`, `pg_dump` mỗi đêm, bucket lock và lifecycle 8 ngày. Giữ `login_attempt` 90 ngày vẫn là đề xuất của D04 R11.
 
-**Giới hạn chờ của CP.** Một request Kafka chờ 10 s mỗi lần, tối đa 4 lần với backoff 2, 4, 8 s: tổng danh nghĩa 54 s khi cả bốn lần đều timeout, xấp xỉ 14 s khi các phản hồi retryable đến ngay. DB phục hồi trước một lần gửi còn lại thì request có cơ hội chạy lại. Chính sách CP khi hết lượt mà kết quả chưa xác định chờ PQ-53.
+**Giới hạn chờ của CP.** Một request Kafka chờ 10 s mỗi lần, tối đa 4 lần với backoff 2, 4, 8 s: tổng danh nghĩa 54 s khi cả bốn lần đều timeout, xấp xỉ 14 s khi các phản hồi retryable đến ngay. DB phục hồi trước một lần gửi còn lại thì request có cơ hội chạy lại. Chính sách CP khi hết lượt mà kết quả chưa xác định đã chốt ở PQ-53 (2026-12-03).
 
 ### 9.3. Phản biện chính
 
@@ -699,7 +700,7 @@ Dồn 15 PostgreSQL, 4 Redis và Elasticsearch vào một VM 2 vCPU thì việc 
 
 ### 9.5. Ngưỡng vận hành Máy 6
 
-Các ngưỡng là **đề xuất** (PQ-62). Ngưỡng của ES ở §7.8. Service tự xử lý các hàng `Tự động` theo số đo tại chỗ. Với các hàng `Tay`, Cloud Monitoring cảnh báo theo ngưỡng để người vận hành xử lý và tra log trong Cloud Logging. CPU VM có sẵn từ Compute Engine. Ops Agent trên Máy 6 bổ sung RAM và dung lượng đĩa, còn service có trách nhiệm xuất số liệu truy vấn và tuổi outbox. Đo CPU và RAM của agent khi có VM Compute Engine ở GĐ2 hoặc GĐ3 để cập nhật ngân sách §3.2. Xem [[design-rationales/architecture-design-rationales/09-gcp-observability-rationale|Rationale 09]].
+Các ngưỡng đã được team PP duyệt ngày 2026-11-30 (PQ-62), hiệu chỉnh sau khi đo ở GĐ2. Ngưỡng của ES ở §7.8. Service tự xử lý các hàng `Tự động` theo số đo tại chỗ. Với các hàng `Tay`, Cloud Monitoring cảnh báo theo ngưỡng để người vận hành xử lý và tra log trong Cloud Logging. CPU VM có sẵn từ Compute Engine. Ops Agent trên Máy 6 bổ sung RAM và dung lượng đĩa, còn service có trách nhiệm xuất số liệu truy vấn và tuổi outbox. Đo CPU và RAM của agent khi có VM Compute Engine ở GĐ2 hoặc GĐ3 để cập nhật ngân sách §3.2. Xem [[design-rationales/architecture-design-rationales/09-gcp-observability-rationale|Rationale 09]].
 
 | Đo | Vàng | Đỏ | Khi đỏ | Cách |
 |---|---|---|---|---|
@@ -778,7 +779,7 @@ M1-P03 đòi 2 ưu và 2 hạn chế cho mỗi trong sáu thuộc tính (bảng 
 
 | Design | Việc |
 |---|---|
-| D06 | Group riêng mỗi shard cho projection, group chung theo service cho request/response; `parked_event`, DLT, full-state compact và quy trình dựng lại theo §6 (PQ-52); semantics idempotency với CP chờ PQ-53 |
+| D06 | Group riêng mỗi shard cho projection, group chung theo service cho request/response; `parked_event`, DLT, full-state compact và quy trình dựng lại theo §6 (PQ-52); semantics idempotency với CP ✅ PQ-53 |
 | D07 | Redis Revocation khi lỗi, ACL Redis, TLS và user Elasticsearch, `503` khi `account_global` chết; trần worker cho đường Kafka vì quota byte không chặn được 50 search/s (§3.2; D07 đã ở `main`, rà lại ở AGENTS §6.3 #4f) |
 | D08 | Vẽ cylinder theo shard + `global`, 4 Redis, **Elasticsearch là container riêng** nối Search; relay, indexer, applier, `SearchTermParser` (ICU4J) là component, không vẽ thành container |
 | D10, D11 | Repository theo shard; relay và reconciler trong BE component |
@@ -793,7 +794,7 @@ M1-P03 đòi 2 ưu và 2 hạn chế cho mỗi trong sáu thuộc tính (bảng 
 
 ## 13. Câu hỏi mở
 
-Không ghi câu hỏi ở note này: xem PQ-46, PQ-48, PQ-49 và PQ-62 (PQ-50 đóng ở D15, PQ-51 về tên tiếng Thái đã chốt) trong [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/00-index|📋 Pending Questions]].
+Không ghi câu hỏi ở note này: xem sổ PQ (PQ-46, PQ-49 đóng 2026-12-02; PQ-48, PQ-62 đóng 2026-11-30; PQ-50 đóng ở D15, PQ-51 về tên tiếng Thái đã chốt) trong [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/00-index|📋 Pending Questions]].
 
 ## 🔗 Liên kết kiến thức
 - [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d06-messaging-integration/01-messaging-integration-walkthrough|D06]] — giao thức messaging và khôi phục bản sao (PQ-52)

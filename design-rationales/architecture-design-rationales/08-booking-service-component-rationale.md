@@ -7,7 +7,7 @@ created: 2026-11-26
 # 🧾 Booking Service Component (D10) - Design Rationale
 
 > [!abstract] Tóm tắt
-> Ghi lý do của D10, component diagram thứ nhất của backend (ARCH-D02). **Đã chốt** (Tran Nhat Minh, 2026-11-26): tổ chức 18 component theo bốn tầng L1 có hàng điểm vào; sơ đồ gọn chỉ vẽ 9 element ngoài ranh giới; giữ PP-MONEY-M03; giữ API frontend của D12 §5 (PQ-60). Phần D10 lấy từ D07 đã duyệt (PQ-61, 2026-11-28). Phần lấy từ D05, D06 vẫn là **đề xuất** (PQ-48, PQ-52), phía CP chờ PQ-53 (quota đã chốt, K75), phía PMS chờ PQ-55. Vì vậy rationale này để `proposed` tới khi team review D10.
+> Ghi lý do của D10, component diagram thứ nhất của backend (ARCH-D02). **Đã chốt** (Tran Nhat Minh, 2026-11-26): tổ chức 18 component theo bốn tầng L1 có hàng điểm vào; sơ đồ gọn chỉ vẽ 9 element ngoài ranh giới; giữ PP-MONEY-M03; giữ API frontend của D12 §5 (PQ-60). Phần D10 lấy từ D07 đã duyệt (PQ-61, 2026-11-28). Phần lấy từ D05 đã duyệt (PQ-48, 2026-11-30); phần D06 đã duyệt (PQ-52, 2026-11-30), phía CP đã đồng ý (PQ-53: quota K75, phần còn lại 2026-12-03), phía PMS PQ-55 đã đóng. Vì vậy rationale này để `proposed` tới khi team review D10.
 
 **Điều hướng:** [[design-rationales/00-index|Design Rationales]] · [[design-rationales/architecture-design-rationales/00-index|Architecture Rationale Index]] · ← Prev [[design-rationales/architecture-design-rationales/07-edge-security-resilience-rationale|Edge, Security & Resilience]] · Next → [[design-rationales/architecture-design-rationales/12-pms-integration-component-rationale|PMS Integration Component]]
 
@@ -33,12 +33,12 @@ Quy trình chốt: deep interview sáu vòng (độ mơ hồ cuối 16%), rồi 
 | # | Quyết định | Ai chốt, khi nào |
 |---|---|---|
 | D10-1 | **18 component theo bốn tầng L1**, có hàng điểm vào gồm Security Filter, Booking REST Controller, Partner Booking Controller, Booking Request Listener, Replica Event Listener và Booking Scheduler. Service: Reservation, Escrow, Replica Projection. Domain Model: Reservation, Room Night Inventory, Escrow Transaction, Payment Operation. Repository: Shard Booking, Booking Directory, Shard Routing Cache Client. Hạ tầng: Outbox Relay & Applier, PayPal Client | Tran Nhat Minh, 2026-11-26 (Q1, xác nhận lệch Q1 của plan v3) |
-| D10-2 | **Idempotency nằm trong Reservation Service**: `request_response` ghi trong cùng giao dịch shard với tồn kho, booking và outbox | Như trên; căn cứ D06 §4.6 (📝 PQ-52) |
+| D10-2 | **Idempotency nằm trong Reservation Service**: `request_response` ghi trong cùng giao dịch shard với tồn kho, booking và outbox | Như trên; căn cứ D06 §4.6 (✅ PQ-52) |
 | D10-3 | **Reconciler và job release gộp thành Booking Scheduler** ở hàng điểm vào, gọi xuống Reservation Service và Escrow Service | Như trên |
 | D10-4 | **Sơ đồ gọn**: ngoài ranh giới chỉ vẽ API Gateway, Discovery Service, Kafka Broker, `booking_vn`, `booking_th`, `booking_global`, Booking Routing Cache, PayPal Sandbox, Customer Portal. Search, Catalogue, Account, PMS Integration được mô tả qua các quan hệ Kafka trong đặc tả §5. | Tran Nhat Minh, 2026-11-26 (Q6) |
 | D10-5 | **Giữ PP-MONEY-M03**: báo `funds.status` cho CP trong `rs.booking.outcome` (SM-11) và giữ tham chiếu PayPal trong `payment_operation`. Đây là giả định của nhóm, đề xuất hỏi giảng viên | Tran Nhat Minh, 2026-11-26 (Q4) |
 | D10-6 | **API REST cho frontend**: giữ D12 §5, thêm lặp lại an toàn, luật `409 VERSION_CONFLICT`, `504 OUTCOME_UNKNOWN` | Tran Nhat Minh, 2026-11-26 (PQ-60); phần lặp lại theo D07 ✅ PQ-61 (2026-11-28) |
-| D10-7 | **Phản hồi Kafka publish sau commit** từ Booking Request Listener; outbox chỉ cho sự kiện | Theo D06 §4.6 (📝 PQ-52) |
+| D10-7 | **Phản hồi Kafka publish sau commit** từ Booking Request Listener; outbox chỉ cho sự kiện | Theo D06 §4.6 (✅ PQ-52) |
 | D10-8 | **Vẽ bằng script** từ spec JSON trong note đặc tả (plan v3, phương án A4), kiểm bằng script AC-30 và ảnh render | Plan v3, Tran Nhat Minh duyệt thực hiện 2026-11-26 |
 
 Phản hồi ngày 2026-11-26 dẫn đến việc vẽ bốn khung nét đứt cho các tầng L1. PayPal Client và Outbox Relay & Applier nằm ngoài bốn khung tầng, trong ranh giới Booking Service.
@@ -88,9 +88,9 @@ Rủi ro mở: D05, D06 chưa duyệt (PQ-48, PQ-52); D07 đã duyệt (PQ-61). 
 | Phần | Trạng thái |
 |---|---|
 | D10-1 → D10-6 | ✅ Tran Nhat Minh chốt 2026-11-26 |
-| D10-7 | 📝 Theo D06, chờ PQ-52 |
-| Phần D05, D07 dùng trong D10 | 📝 PQ-48 · ✅ PQ-61 (D07) |
-| Phía CP, PMS | 🤝 PQ-53, PQ-55 |
+| D10-7 | ✅ Theo D06 (PQ-52, 2026-11-30) |
+| Phần D05, D07 dùng trong D10 | ✅ PQ-61 (D07), PQ-48 |
+| Phía CP, PMS | ✅ PQ-53, PQ-55 |
 | Review của team cho D10 | ⏳ Chưa có |
 
 ## 7. Vị trí sơ đồ (2026-11-30)

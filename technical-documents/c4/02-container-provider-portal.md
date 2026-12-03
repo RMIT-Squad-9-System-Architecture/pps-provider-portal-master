@@ -23,7 +23,7 @@ Provider Web App là điểm vào ở cấp ứng dụng của sơ đồ backend
 
 ### View chia theo CL-03
 
-Người dùng duyệt năm view ngày 2026-11-30 ([[assignment-requirements/clarifications/03-2026-11-30-c4-diagram-views|CL-03]]). Sơ đồ đầy đủ ở trên vẫn là sơ đồ nộp: ARCH-D01 yêu cầu đúng một backend container diagram, còn CL-03 trả lời với ví dụ ở mức Component ([[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/01-lecturer-questions|PQ-67]], chưa gửi).
+Người dùng duyệt năm view ngày 2026-11-30 ([[assignment-requirements/clarifications/03-2026-11-30-c4-diagram-views|CL-03]]). Sơ đồ đầy đủ ở trên vẫn là sơ đồ nộp: ARCH-D01 yêu cầu đúng một backend container diagram, còn CL-03 trả lời với ví dụ ở mức Component. Người dùng bỏ câu hỏi giảng viên về việc này (PQ-67, 2026-12-02), nên năm view là bản tham chiếu.
 
 | View | Nội dung |
 |---|---|
@@ -40,7 +40,7 @@ Tên container, mô tả và nhãn quan hệ lấy từ spec ở §3. Cách đ�
 | Luồng | Đường đi trên sơ đồ | Requirement và nguồn |
 |---|---|---|
 | Tài khoản, xác thực, hồ sơ | Provider → Web App → Gateway → Account. Account dùng PostgreSQL, hai Redis riêng, SMTP gửi kích hoạt, Google OIDC và bucket `pp-provider-logos`. Account phát snapshot provider qua Kafka cho Search, Booking và Event Notification. Account là nơi duy nhất phát JWE (E3 ✅) và ghi trạng thái thu hồi vào Token Revocation Store. | PP-REG-S01/S03/U01/U03, PP-LOGIN-M03/M04/U04, PP-PROFILE-M01 · D03 §3/R7/R9, D05 §2 |
-| Tạo và tìm phòng | Web App → Gateway → Catalogue → DB sở hữu và bucket `pp-room-images`. Catalogue → Kafka → Search/Booking (branch/listing) và PMS Integration (branch/listing); Account → Kafka → PMS Integration (provider). PMS Integration giữ ba bản sao trong `pms_integration` (D18-7). CP gọi Gateway → Catalogue cho PP-API-01, gửi search qua Kafka tới Search. Search dùng PostgreSQL, Redis và Elasticsearch cho `ANY` 🎁. | PP-ROOM-S02/S05/U02, PP-SEARCH-U01/U02, PP-SEARCH-M01 🎁 · D03 §6/§8, D05 §7, D06 §2–3 |
+| Tạo và tìm phòng | Web App → Gateway → Catalogue → DB sở hữu và bucket `pp-room-images`. Catalogue → Kafka → Search/Booking (branch/listing) và PMS Integration (branch/listing); Account → Kafka → PMS Integration (provider). PMS Integration giữ ba bản sao trong `pms_integration` (D18-7). CP gọi Gateway → Catalogue cho PP-API-01, gửi search qua Kafka tới Search. Search dùng PostgreSQL, Redis và Elasticsearch cho `ANY` 🎁. | PP-ROOM-S02/S05/U02, PP-API-01, PP-SEARCH-U01/U02, PP-SEARCH-M01 🎁 · D03 §6/§8, D05 §7, D06 §2–3 · ARCH-D02 qua [[technical-documents/c4/10-component-catalogue-service\|D20]] (Forum D10: Gateway chỉ forward vẫn là trực tiếp) |
 | Booking, tồn kho và escrow | CP gửi quote/create/cancel/eligibility qua Kafka → Booking. Web App duyệt qua Gateway → Booking. CP tra trạng thái qua REST PP-API-09. Booking giữ phòng ở PostgreSQL của đúng shard, trả phản hồi/outcome qua Kafka, phát snapshot tồn kho cho Search/Catalogue và gọi PayPal để release/refund escrow 🎁. | PP-BOOK-S01/S02/U01, PP-ROOM-S04, PP-MONEY-S01/U01 🎁 · D03 R3/R5, D05 §5.3, D06 §2–4 |
 | Rating và thông báo | Web App → Gateway → Rating; Rating trao đổi request/response với CP qua Kafka và phát rating summary cho Search. Event Notification đọc favorite từ CP, nhận snapshot provider từ Account, hỏi Search top providers rồi gửi notification về CP. | PP-RATING-U01/U02, PP-EVENT-U01/U02 🎁 · D03 §6, D06 §2–3 |
 | Chia sẻ phòng và booking PMS | Web App → Gateway → PMS Integration cho gói PMS, thanh toán qua PayPal. PMS Integration nhận provider, branch và listing, ghép từ bản sao (D18-7), phát publish/withdraw lên Shared PMS qua Kafka, rồi chuyển quote/create/cancel của PMS tới Booking qua ba cặp request/response nội bộ. Booking → Kafka → PMS Integration → Kafka → Shared PMS cho outcome. Status, rating và nhánh đối soát ngoài PP theo contract đề xuất. | BE-U09, PP-PMS-S01/S02, INT-U01/U02 · D03 R8, D06 §3/§7, Forum D02 |
@@ -59,13 +59,13 @@ Tên container, mô tả và nhãn quan hệ lấy từ spec ở §3. Cách đ�
 | Account Service x 2 | Manages identity and provider profiles | Only issuer of JWE; identity and profiles | ✅ E3 (PQ-61) |
 | Token Revocation Store | Stores token revocations | Revocations, fail closed | ✅ E1 |
 | Provider Web App | Manages provider operations | Access token in memory, refresh cookie | ✅ E2 |
-| Kafka Broker | One broker shared with Customer Portal | Shared with CP; topic ACLs and quotas | 📝 D06 §8 (PQ-52) · ✅ quota (CP K75) |
+| Kafka Broker | One broker shared with Customer Portal | Shared with CP; topic ACLs and quotas | ✅ D06 §8 (PQ-52) · ✅ quota (CP K75) |
 | Web App → Gateway | Calls portal API | Calls API + JWE | ✅ E2 |
 | Customer Portal → Gateway | Gets cities and booking status | Gets cities, status with key | Partner key theo contract (INT-M03) · ✅ secret Gateway → service E12 (PQ-61) |
 | Gateway → Token Revocation Store | Reads revocation status | Reads revoked:* only | ✅ D03 R7, E1 |
-| Customer Portal, Shared PMS → Kafka | `[Kafka]` | `[Kafka, SASL_SSL]` | 📝 D06 §8 (PQ-52) · ✅ TLS D15 V5 |
+| Customer Portal, Shared PMS → Kafka | `[Kafka]` | `[Kafka, SASL_SSL]` | ✅ D06 §8 (PQ-52) · ✅ TLS D15 V5 |
 
-Các đường gọi service → Discovery giữ nhãn bắt buộc của L2. Nhãn kênh theo D15 V5 (TLS mọi chặng qua VM): Gateway → service và service → Discovery là `[HTTPS]`, Kafka là `SASL_SSL`. Hành vi CP/PMS khi kết quả đến muộn vẫn chờ PQ-53/55. Các mục được theo dõi tại [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/00-index|Pending Questions]].
+Các đường gọi service → Discovery giữ nhãn bắt buộc của L2. Nhãn kênh theo D15 V5 (TLS mọi chặng qua VM): Gateway → service và service → Discovery là `[HTTPS]`, Kafka là `SASL_SSL`. Hành vi CP/PMS khi kết quả đến muộn đã chốt ở PQ-53/55. Các mục được theo dõi tại [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/00-index|Pending Questions]].
 
 ## 3. Đặc tả sơ đồ
 
@@ -82,7 +82,7 @@ Mã container thống nhất với D03 và D02; mã kho PostgreSQL theo datasour
     {"id": "discovery_service", "kind": "container", "external": false, "name": "Discovery Service", "covers": ["BE-U06"], "tech": "Eureka", "desc": "One credential per service", "variant": "standard", "parent": "provider_portal", "instances": "2", "scaling": "fixed"},
     {"id": "kafka_broker", "kind": "container", "external": false, "name": "Kafka Broker", "covers": ["BE-U02", "BE-U09", "INT-U01"], "tech": "Kafka KRaft", "desc": "Shared with CP; topic ACLs and quotas", "variant": "queue", "parent": "provider_portal", "instances": "1", "scaling": "fixed"},
     {"id": "account_service", "kind": "container", "external": false, "name": "Account Service", "covers": ["BE-U01", "PP-REG-S01", "PP-LOGIN-S01", "PP-LOGIN-M01", "PP-PROFILE-S01"], "tech": "Spring Boot", "desc": "Only issuer of JWE; identity and profiles", "variant": "standard", "parent": "provider_portal", "instances": "2", "scaling": "fixed"},
-    {"id": "catalogue_service", "kind": "container", "external": false, "name": "Catalogue Service", "covers": ["BE-U01", "PP-ROOM-S02", "PP-ROOM-S04", "PP-DISCOUNT-S02"], "tech": "Spring Boot", "desc": "Manages branches, rooms and discounts", "variant": "standard", "parent": "provider_portal", "instances": "1", "scaling": "fixed"},
+    {"id": "catalogue_service", "kind": "container", "external": false, "name": "Catalogue Service", "covers": ["BE-U01", "PP-API-01", "PP-ROOM-S02", "PP-ROOM-S04", "PP-DISCOUNT-S02"], "tech": "Spring Boot", "desc": "Manages branches, rooms and discounts", "variant": "standard", "parent": "provider_portal", "instances": "1", "scaling": "fixed"},
     {"id": "search_service", "kind": "container", "external": false, "name": "Search Service", "covers": ["BE-U01", "PP-SEARCH-U02", "PP-ROOM-U02", "PP-SEARCH-M01"], "tech": "Spring Boot", "desc": "Reads room and provider search projections", "variant": "standard", "parent": "provider_portal", "instances": "2", "scaling": "fixed"},
     {"id": "booking_service", "kind": "container", "external": false, "name": "Booking Service", "covers": ["BE-U01", "PP-BOOK-S02", "PP-BOOK-U01", "PP-MONEY-U01"], "tech": "Spring Boot", "desc": "Holds rooms and manages reservations and escrow", "variant": "standard", "parent": "provider_portal", "instances": "2", "scaling": "fixed"},
     {"id": "rating_service", "kind": "container", "external": false, "name": "Rating Service", "covers": ["BE-U01", "PP-RATING-U01", "PP-RATING-U02"], "tech": "Spring Boot", "desc": "Requests ratings and publishes rating summaries", "variant": "standard", "parent": "provider_portal", "instances": "1", "scaling": "fixed"},
@@ -93,7 +93,7 @@ Mã container thống nhất với D03 và D02; mã kho PostgreSQL theo datasour
     {"id": "email_service", "kind": "system", "external": true, "name": "Email Service", "covers": ["PP-REG-S03"], "tech": "SMTP service", "desc": "Delivers account activation emails"},
     {"id": "customer_portal", "kind": "system", "external": true, "name": "Customer Portal", "covers": ["INT-U01", "PP-SEARCH-U02", "PP-BOOK-S01"], "tech": "RoomScanner partner", "desc": "Searches, books, pays and collects reviews"},
     {"id": "payment_gateway", "kind": "system", "external": true, "name": "PayPal Sandbox", "covers": ["PP-MONEY-U01", "PP-PMS-S01"], "tech": "Payment gateway", "desc": "Handles escrow and PMS fees"},
-    {"id": "shared_pms", "kind": "system", "external": true, "name": "Shared PMS", "covers": ["BE-U09", "PP-PMS-S02"], "tech": "Cross-squad partner", "desc": "Publishes bookable rooms across squads"},
+    {"id": "shared_pms", "kind": "system", "external": true, "name": "Shared PMS", "covers": ["BE-U09", "PP-PMS-S02"], "tech": "Shared by both squads", "desc": "Publishes bookable rooms across squads"},
     {"id": "account_vn", "kind": "container", "external": false, "name": "account_vn", "covers": ["BE-U03", "PP-REG-U03"], "tech": "PostgreSQL", "desc": "VN account data", "variant": "db", "parent": "provider_portal", "instances": "1", "scaling": "fixed"},
     {"id": "account_th", "kind": "container", "external": false, "name": "account_th", "covers": ["BE-U03", "PP-REG-U03"], "tech": "PostgreSQL", "desc": "TH account data", "variant": "db", "parent": "provider_portal", "instances": "1", "scaling": "fixed"},
     {"id": "account_global", "kind": "container", "external": false, "name": "account_global", "covers": ["BE-U03", "PP-LOGIN-U04"], "tech": "PostgreSQL", "desc": "Account directory", "variant": "db", "parent": "provider_portal", "instances": "1", "scaling": "fixed"},
@@ -138,7 +138,7 @@ Mã container thống nhất với D03 và D02; mã kho PostgreSQL theo datasour
     {"id": "use_pms_integration", "from": "pms_integration_service", "to": "pms_integration", "label": "Uses", "tech": "JDBC", "covers": ["BE-U03", "PP-PMS-S01", "PP-PMS-S02"]},
     {"id": "gateway_account_service", "from": "api_gateway", "to": "account_service", "label": "Routes identity and profiles", "tech": "HTTPS", "covers": ["BE-U05", "BE-U08", "PP-LOGIN-S01", "PP-LOGIN-U06", "PP-PROFILE-S01"]},
     {"id": "discovery_account_service", "from": "account_service", "to": "discovery_service", "label": "Registers / sends heartbeat", "tech": "HTTPS", "covers": ["BE-U06"]},
-    {"id": "gateway_catalogue_service", "from": "api_gateway", "to": "catalogue_service", "label": "Routes catalogue requests", "tech": "HTTPS", "covers": ["BE-U05", "PP-ROOM-S02", "PP-DISCOUNT-S01"]},
+    {"id": "gateway_catalogue_service", "from": "api_gateway", "to": "catalogue_service", "label": "Routes catalogue requests", "tech": "HTTPS", "covers": ["BE-U05", "PP-API-01", "PP-ROOM-S02", "PP-DISCOUNT-S01"]},
     {"id": "discovery_catalogue_service", "from": "catalogue_service", "to": "discovery_service", "label": "Registers / sends heartbeat", "tech": "HTTPS", "covers": ["BE-U06"]},
     {"id": "discovery_search_service", "from": "search_service", "to": "discovery_service", "label": "Registers / sends heartbeat", "tech": "HTTPS", "covers": ["BE-U06"]},
     {"id": "gateway_booking_service", "from": "api_gateway", "to": "booking_service", "label": "Routes booking requests", "tech": "HTTPS", "covers": ["BE-U05", "BE-U07", "PP-BOOK-S02", "PP-BOOK-U01"]},

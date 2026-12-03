@@ -36,8 +36,8 @@ created: 2026-11-26
 | Đầu vào | Dùng ở D15 | Trạng thái |
 |---|---|---|
 | Phương án A, 10 VM, 3 tài khoản, mạng 10.10 / 10.20 / 10.30 | Khung node của sơ đồ | ✅ PQ-104 |
-| D05: 15 PostgreSQL + 4 Redis + ES ở Máy 6, port, RAM, `cpus`, `cpu_shares` | §3 | ✅ bố trí (PQ-44, PQ-119) · 📝 số (PQ-62) |
-| D06: Kafka, SASL/SCRAM qua TLS, retention, khôi phục bản sao | §4, §5 | 📝 PQ-52 |
+| D05: 15 PostgreSQL + 4 Redis + ES ở Máy 6, port, RAM, `cpus`, `cpu_shares` | §3 | ✅ bố trí (PQ-44, PQ-119) · ✅ số (PQ-62, ước tính, đo ở GĐ2) |
+| D06: Kafka, SASL/SCRAM qua TLS, retention, khôi phục bản sao | §4, §5 | ✅ PQ-52 |
 | D07: Gateway, Discovery, Token Revocation Store, E1, E2 | §4 | ✅ E1 → E13 (phần khác PQ-61, 2026-11-28) |
 | D08: id container, kho theo service | Id trên sơ đồ | 🟡 v2 chờ review |
 | D09: nginx x 1 ở Máy 3, `config.json` lúc chạy, CSP | §2, §4 | ✅ PQ-58 (2026-11-28) |
@@ -73,14 +73,14 @@ Mỗi máy backend chạy 5 instance, khoảng 4.5 / 8 GB RAM (PLAN-M2-01 §2, �
 
 ![[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d15-deployment-view/03-machine-6-data-view.excalidraw]]
 
-Phần này đưa D05 §2, §3, §12 vào cấu hình Compose. Số liệu vẫn là đề xuất của D05 (PQ-62), không phải số D15 tự đặt.
+Phần này đưa D05 §2, §3, §12 vào cấu hình Compose. Số liệu là ước tính của D05, team PP duyệt 2026-11-30 (PQ-62), không phải số D15 tự đặt; đo ở GĐ2.
 
 | Hạng mục | Giá trị | Nguồn |
 |---|---|---|
 | PostgreSQL `initdb` | `--encoding=UTF8 --lc-collate=C --lc-ctype=en_US.UTF-8`; image `postgres` bản Debian, không dùng `-alpine` | ✅ V2 |
 | Kiểm chữ Thái | `SELECT show_trgm('โรงแรม');` ở GĐ2. Có trigram thì giữ; không có thì ghi lại, `LIKE` vẫn đúng | V2, D05 §7.2 |
 | PostgreSQL mỗi instance | `shared_buffers` 64 MB, `max_connections` 30, `jit = off`, `max_parallel_workers_per_gather = 0`, `autovacuum_max_workers = 1`, `ssl = on` | D05 §3.1, §3.2; V5 |
-| Giới hạn container | RAM 300 MB mỗi PostgreSQL, 100 MB mỗi Redis, 1 GB Elasticsearch (heap 512 MB); `cpus` và `cpu_shares` theo bảng D05 §3.2 | 📝 D05, PQ-62 |
+| Giới hạn container | RAM 300 MB mỗi PostgreSQL, 100 MB mỗi Redis, 1 GB Elasticsearch (heap 512 MB); `cpus` và `cpu_shares` theo bảng D05 §3.2 | ✅ D05, PQ-62 |
 | Healthcheck | 30 s; `pg_isready`, `redis-cli ping`, `_cluster/health` | D05 §3.2 |
 | Redis | User `default` tắt, user ACL theo SDD §7; Token Revocation Store bật AOF `appendfsync always` | D07 |
 | Elasticsearch | `node.processors: 1`, tắt monitoring và ML, HTTPS, user chỉ quyền `pp-rooms-*`; máy chủ đặt `vm.max_map_count=262144` | D05 §3.2, §12 |
@@ -139,7 +139,7 @@ Firewall theo ma trận N1 → N12 của [[sandbox/planning/plan-milestone-2/pla
 
 ## 6. Quan sát
 
-**V4 (✅ Tran Dinh Hai chốt 2026-11-28 theo đề xuất của Tran Nhat Minh ở Rationale 09 (2026-11-27); ngưỡng chờ PQ-62):**
+**V4 (✅ Tran Dinh Hai chốt 2026-11-28 theo đề xuất của Tran Nhat Minh ở Rationale 09 (2026-11-27); ngưỡng duyệt 2026-11-30, PQ-62):**
 
 | Phần | Cách làm |
 |---|---|
@@ -151,7 +151,7 @@ Firewall theo ma trận N1 → N12 của [[sandbox/planning/plan-milestone-2/pla
 | SLO (D02 §5.4) | 99% search trả trong 2 s; outcome booking tới CP trong 30 s; không mất `rs.booking.outcome` (tuổi outbox) |
 | Dữ liệu ra ngoài | Log không chứa mật khẩu, token, email, số điện thoại; khóa log bằng `X-Request-Id`, `correlationId` |
 
-Ngưỡng cụ thể (CPU 70% / 85%, p95 search, tuổi outbox) vẫn là đề xuất của D05, chờ team ở PQ-62.
+Ngưỡng cụ thể (CPU 70% / 85%, p95 search, tuổi outbox) là ngưỡng của D05, team PP duyệt 2026-11-30 (PQ-62); hiệu chỉnh sau khi đo ở GĐ2.
 
 ## 7. Compose, image và thứ tự bật
 
@@ -226,7 +226,7 @@ D15 không thêm drill mới; các drill sau chứng minh thiết kế này:
 
 ## 13. Câu hỏi mở
 
-Không ghi câu hỏi ở note này: xem PQ-62 (ngưỡng) trong [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/00-index|📋 Pending Questions]] và PQ-107, PQ-108, PQ-109, PQ-110, PQ-113, PQ-117 trong [[sandbox/planning/plan-milestone-2/plan-m2-01-deployment-research/09-pending-questions/00-index|sổ PLAN-M2-01]].
+Không ghi câu hỏi ở note này: xem (PQ-62 về ngưỡng đã đóng 2026-11-30) trong [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/00-index|📋 Pending Questions]] và PQ-107, PQ-108, PQ-109, PQ-110, PQ-113, PQ-117 trong [[sandbox/planning/plan-milestone-2/plan-m2-01-deployment-research/09-pending-questions/00-index|sổ PLAN-M2-01]].
 
 ## 🔗 Liên kết kiến thức
 - [[technical-documents/c4/08-deployment-provider-portal|C4 Deployment - Provider Portal]]

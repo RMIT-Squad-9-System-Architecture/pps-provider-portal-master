@@ -2,10 +2,58 @@
 % Chapter 10 -- Teamwork and Process Evidence
 % SOURCES (PLAN-M1-04 §03 row 10) -- not a design chapter, so PLAN-M1-02 is
 % not the source here; evidence only:
-%   GitHub Project board, meeting-minutes/, communications-chanel/,
-%   PLAN-M1-01 backlog, group-contract/, Forum D02 (board columns), Forum D06
+%   communications-chanel/01-communication-channels
+%   meeting-minutes/sprint-1-22-11-2026/*, sprint-2-30-11-2026/* (raw minutes)
+%   PLAN-M1-01 01-overview §5 (Definition of Done), 02/03 sprint backlogs
+%   HO-M1-01 (API contract), Forum D02 (board columns), Forum D06 (squad model deadline)
+% RULE (AGENTS §3h): tasks and outcomes come from the minutes; no contribution is
+%   claimed here. Individual contributions are in the Contribution Declaration.
 % =============================================================================
 \section{Teamwork and Process Evidence}
 \label{sec:teamwork}
-% SRC: GitHub Project board; meeting-minutes/; communications-chanel/; Forum D02, Forum D06
-\tofill{GitHub Project board (columns incl. Documentation and Retrospective Meeting), DoD checkboxes, API contract repository, stand-up and retrospective evidence, Project Charter, Contribution Declaration.}
+% SRC: meeting-minutes/sprint-1-22-11-2026/01-2026-11-22-sprint-planning (one-week sprints)
+The team works in one-week sprints. Each sprint opens with a planning meeting and closes with a retrospective, with stand-ups in between; the minutes of every meeting are posted in the Documentation column of the GitHub Project board, which also holds the backlog tasks and is the official record of the work. This chapter summarises the process; the Contribution Declaration submitted with this report lists each member's tasks with GitHub evidence.
+
+% SRC: communications-chanel/01-communication-channels §1
+\paragraph{Communication.} Microsoft Teams is used for meetings, stand-ups (sometimes asynchronously, as a thread in which each member posts what they did, will do and what blocks them) and task announcements. A team Messenger group is used for technical discussion and review inside the team, and a squad Messenger group for integration topics with the Customer Portal team.
+
+% SRC: PLAN-M1-01 01-overview §5 (D1-D5); Forum D02 (board, columns)
+\paragraph{Task management and Definition of Done.} Every task is a GitHub issue on the GitHub Project board, with an assignee, a reviewer, a deadline and an effort estimate, as the lecturer requires \cite{forum}. Each issue carries a checkbox Definition of Done (TW-U01):
+\begin{itemize}
+  \item D1: assignee, reviewer, deadline and effort filled in, and the issue is on the board;
+  \item D2: the work is committed or in a pull request, linked from the issue;
+  \item D3: the reviewer has reviewed it, and both the feedback and how the owner handled it are written in the issue or pull request;
+  \item D4: the related indexes, technical documents and design rationales are updated;
+  \item D5: the issue moved through In Progress, Review, Staging and Done without skipping a column;
+\end{itemize}
+plus the task's own criteria from the sprint backlog. Stand-up minutes go to the board's Documentation column and retrospective minutes to the Retrospective Meeting column.
+
+% SRC: meeting-minutes sprint 1 (22/11 planning, 24/11 stand-up, 27/11 lecturer meeting, 28/11 team meeting,
+%      30/11 retrospective) and sprint 2 (30/11 planning, 01/12 stand-up)
+\paragraph{How the sprints ran.} Table~\ref{tab:meetings} lists the meetings recorded so far and what each decided.
+
+\begin{table}[H]
+\centering
+\caption{Meetings of Milestone 1 and their main outcomes.}
+\label{tab:meetings}
+\small
+\begin{tabularx}{\textwidth}{@{}L{2.0cm}L{3.0cm}X@{}}
+\toprule
+\textbf{Date} & \textbf{Meeting} & \textbf{Main outcome} \\
+\midrule
+22/11/2026 & Sprint 1 planning & One-week sprint rhythm; working rules for the repository; ambiguities in the brief; five actions: choose the countries, research hosting, a Kubernetes practice service, the first design and data model draft, questions for the lecturer \\
+24/11/2026 & Stand-up & Deployment strategy for Milestone~2; the PP designs the PMS proactively and hands it to the other teams; designs D05 to D18 split into three batches with deadlines \\
+27/11/2026 & Progress meeting with the lecturer & The lecturer judged the way the team organises and manages work as fine and asked for a better presentation; the lecturer was added to the GitHub Project board \\
+28/11/2026 & Team meeting & Open design deadlines moved to 29/11; monitoring kept to managed Google Cloud services; consultation requests and a question on splitting diagrams into views prepared \\
+30/11/2026 & Sprint 1 retrospective & Audit of Sprint~1 designs, readability fixes to the container diagram, unfinished work carried over to Sprint~2 \\
+30/11/2026 & Sprint 2 planning & Image upload flow design, report set-up, squad data model deadline for the CP, PMS integration owner \\
+01/12/2026 & Stand-up (asynchronous) & Impact of new forum answers and announcements on the design, consultation booking, client-side multi-language design, PMS integration progress, closing design decisions for the report \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% SRC: HO-M1-01 (contract v0.2.0); D16 walkthrough §1 (contract 1.0.0 merged d290c63); D18 (pms-master PRs #6, #11)
+\paragraph{Working with the partner teams.} The API contract with the CP lives in a shared repository; every change goes through a pull request reviewed by both teams, and version 1.0.0, with JSON request and response examples for each endpoint and topic (TW-U04), was merged on 1 December 2026. The squad data model was merged by the CP team from both teams' models before the integration deadline of 2 December set at our Sprint~2 planning (Section~\ref{sec:squad-model}). For the PMS, our team wrote the Provider Portals part of the contract with the partner squad in the shared PMS repository.
+
+% SRC: Project Charter (group-contract/), Contribution Declaration (templates/04-...): submitted separately
+\paragraph{Other teamwork deliverables.} The Project Charter (vision, success metrics, risks, milestones and team rules) and the Contribution Declaration are submitted as separate documents with this report.

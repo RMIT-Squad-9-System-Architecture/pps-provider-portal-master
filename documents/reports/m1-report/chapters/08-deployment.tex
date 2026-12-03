@@ -1,15 +1,49 @@
 % =============================================================================
 % Chapter 8 -- Deployment Design
 % SOURCES (PLAN-M1-04 §03 row 08):
-%   D15 01-deployment-view-walkthrough (V1..V12)  FIG F16 c4/08
+%   D15 01-deployment-view-walkthrough §2-§10 (V1-V12)  FIG F16 c4/08
 %   Forum D02 (Machine 4 shared Kafka + API Gateway + Service Discovery; 5 machines = HD)
+%   PQ log cleared 2026-12-03 (R18). Machine 6 CPU and RAM figures stay estimates (PQ-62), measured in M2.
 % =============================================================================
 \section{Deployment Design}
 \label{sec:deploy}
-% SRC: D15 01-deployment-view-walkthrough
-\tofill{Planned machine allocation for Milestone 2 (Machine 4: Kafka + API Gateway + Service Discovery shared with CP).}
+% SRC: D15 §1, §2; Forum D02; AGENTS §3f (option A)
+This chapter is the plan for Milestone~2, drawn now so that the architecture can be checked against the machines it will run on. The squad deploys on ten virtual machines in Google Cloud (region asia-southeast1), spread over three accounts: one for the CP, one for the PP and one for the machines both teams share. Every service, database, cache and the frontend runs in Docker. Following the course plan, each team uses Machines~1 and~2 for backend services and Machine~3 for the frontend; Machine~4 (Kafka, API Gateway and Service Discovery) and Machine~5 (the shared PMS) serve the whole squad, which the lecturer confirmed is enough \cite{forum}; and each team adds a Machine~6 for its databases.
 
 % FIG F16: technical-documents/c4/08-deployment-provider-portal.excalidraw.md
-\reportfigure{c4-08-deployment.png}{\textwidth}{C4 Deployment diagram of the Provider Portal (Milestone 2 plan).}{fig:deployment}
-% SRC: D15 01-deployment-view-walkthrough
-\noindent\textbf{Explanatory note.} \tofill{Machines, containers per machine, backup, TLS, monitoring.}
+%      exported 2026-12-03 from main (61fafc9), SVG rendered at width 3200 px, scale 2, white background
+\reportfigure{figure-10-c4-deployment.png}{\textwidth}{C4 Deployment diagram of the Provider Portal (Milestone 2 plan).}{fig:deployment}
+% SRC: D15 §2 (machines and instances), §4 (network), §5 (backup), §6 (observability)
+\noindent\textbf{Explanatory note.} Each outer box is a virtual machine; the boxes inside are the Docker containers it runs. Users reach only two machines from the internet: the web server on Machine~3 (port 443) and an edge proxy on Machine~4 (port 443) that sends \texttt{api-pp} traffic to our Gateway and \texttt{api-cp} traffic to the CP's Gateway. Machines~1, 2 and~6 have no public address; they reach the internet through Cloud NAT and are administered over SSH tunnelled through Google's Identity-Aware Proxy. Every connection between our machines uses TLS from one internal certificate authority, and Kafka uses SASL over TLS. Table~\ref{tab:machines} lists what runs where.
+
+% SRC: D15 §2, §10
+\begin{table}[H]
+\centering
+\caption{Machine allocation of the Provider Portal.}
+\label{tab:machines}
+\small
+\begin{tabularx}{\textwidth}{@{}L{1.8cm}X X@{}}
+\toprule
+\textbf{Machine} & \textbf{Containers} & \textbf{Reason} \\
+\midrule
+Machine 1 & Account 1/2, Booking 1/2, Search 1/2, Catalogue, Rating & Services with failover requirements run on both backend machines \\
+Machine 2 & Account 2/2, Booking 2/2, Search 2/2, Event Notification, PMS Integration & PMS Integration is apart from Catalogue, so losing Machine~1 keeps the PMS flow \\
+Machine 3 & Web server (nginx) serving the React app & Frontend separated from backend (DEP-U03) \\
+Machine 4 (shared) & Edge proxy, API Gateway, two Discovery peers, Kafka broker (and the CP's Gateway) & Shared infrastructure (DEP-U04) \\
+Machine 5 (shared) & Shared PMS and its database & Hosted by our squad (DEP-U05) \\
+Machine 6 & 15 PostgreSQL, 4 Redis, 1 Elasticsearch & All PP data stores on one data machine (DEP-U02) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% SRC: D15 §2 (single-instance services, V6), §3 (Machine 6), §5 (V1, V11), §6 (V4), §7 (V9, V10), §8 (V12), §9 (drills)
+\paragraph{Key deployment decisions.}
+\begin{itemize}
+  \item \textbf{Redundancy.} Account, Booking and Search run one instance on each backend machine. If Machine~1 stops, they keep working on Machine~2, and the single-instance Catalogue and Rating return a controlled \texttt{503} through the Gateway's per-instance circuit breaker (PP-LOGIN-U06, PP-BOOK-U01, BE-U07, BE-U08).
+  \item \textbf{Data machine.} Each store has memory and CPU limits and a CPU priority, so Booking, Account and Redis are served before search when the machine is busy. Databases use UTF-8 with a character setting that supports Thai text. These limits come from the storage design and are estimates to be measured in Milestone~2.
+  \item \textbf{Backup.} Every night each of the 15 databases is dumped to a private R2 bucket outside Google Cloud. A bucket lock keeps each copy for 8 days, so even a compromised machine cannot delete it; an alert fires if the newest copy is older than 26 hours; the data machine's disk is snapshotted before each demo. In the worst case (a lost disk) up to 24 hours of data can be lost. There is no standby: losing Machine~6 stops the PP, an accepted trade-off of the design.
+  \item \textbf{Observability.} Google Cloud Monitoring and Cloud Logging with the Ops Agent on Machines~1, 2 and~6. Logs carry the request ID and correlation ID so one flow can be followed across services, and never contain passwords, tokens, emails or phone numbers. Alerts cover CPU, memory, disk, backup age and PMS bookings waiting for an outcome longer than 30 minutes.
+  \item \textbf{Release.} One Compose file per machine; images are built by GitHub Actions and pulled from the GitHub Container Registry. Machines start in the order 6, 4, 5, 1 and 2, then 3, and services retry until their dependencies are up. Updates go to Machine~2 first and then Machine~1, so Account and Booking always keep one instance; database migrations stay backward compatible with the previous version.
+  \item \textbf{Kubernetes (bonus).} If Docker Compose is stable in time, a lightweight k3s cluster keeps exactly the same allocation, with the Gateway as the only entry point (DEP-U06).
+  \item \textbf{Proof.} Planned drills stop an instance or a machine, stop Kafka, scan open ports, rebuild a machine from GitHub, check that no secret is in Git history, and restore a database from backup.
+\end{itemize}

@@ -8,7 +8,7 @@ aliases: [PMS Integration Service Component Diagram, D11 C4 Component]
 # ✏️ D11 — Sơ đồ Component: PMS Integration Service
 
 > [!abstract] Tóm tắt
-> Sơ đồ C4 Component của PMS Integration Service theo bốn tầng L1, sinh bằng script từ spec JSON trong đặc tả D11 (2026-11-26). Giao thức với Shared PMS là PP đề xuất chờ CP và Squad 10 (PQ-42); phần lấy từ D05, D06, D07 chờ PQ-48, PQ-52, PQ-61.
+> Sơ đồ C4 Component của PMS Integration Service theo bốn tầng L1, sinh bằng script từ spec JSON trong đặc tả D11 (2026-11-26). Giao thức với Shared PMS là PP đề xuất chờ CP và Squad 10 (PQ-42); phần lấy từ D05, D06, D07 đã duyệt (PQ-48, PQ-52 ngày 2026-11-30; PQ-61 ngày 2026-11-28).
 
 **Điều hướng:** ⬆ [[technical-documents/c4/00-index|C4 Architecture]] · [[technical-documents/c4/05-component-pms-integration-service|Đặc tả D11]]
 
@@ -176,7 +176,7 @@ Charges the 200 USD yearly PMS plan ^wgx8JMEK
 
 Shared PMS ^rcIGJnpL
 
-[External System: Cross-squad partner] ^FQjJt4c3
+[External System: Shared by both squads] ^FQjJt4c3
 
 Shares rooms and bookings across squads ^7I42kWyH
 
@@ -5118,13 +5118,13 @@ Maps ^LsrcMpLb
 			"locked": false,
 			"id": "FQjJt4c3",
 			"type": "text",
-			"x": 4963.75,
+			"x": 4955.95,
 			"y": 1475.8683882492705,
-			"width": 296.4,
+			"width": 312,
 			"height": 18.75,
-			"text": "[External System: Cross-squad partner]",
-			"originalText": "[External System: Cross-squad partner]",
-			"rawText": "[External System: Cross-squad partner]",
+			"text": "[External System: Shared by both squads]",
+			"originalText": "[External System: Shared by both squads]",
+			"rawText": "[External System: Shared by both squads]",
 			"fontSize": 15,
 			"fontFamily": 7,
 			"textAlign": "center",

@@ -54,7 +54,7 @@ Partner Event Listener
 Reads Shared PMS results ^t14d448c
 
 Shared PMS
-[External System: Cross-squad partner]
+[External System: Shared by both squads]
 Shares rooms across squads ^tcfc4229
 
 Listing change ^tf77f872
@@ -1083,13 +1083,13 @@ Container ^t8af1d22
    "locked": false,
    "id": "tcfc4229",
    "type": "text",
-   "x": 1753.5,
+   "x": 1748.27,
    "y": 144.375,
-   "width": 199,
+   "width": 209.47,
    "height": 42,
-   "text": "Shared PMS\n[External System: Cross-squad partner]\nShares rooms across squads",
-   "originalText": "Shared PMS\n[External System: Cross-squad partner]\nShares rooms across squads",
-   "rawText": "Shared PMS\n[External System: Cross-squad partner]\nShares rooms across squads",
+   "text": "Shared PMS\n[External System: Shared by both squads]\nShares rooms across squads",
+   "originalText": "Shared PMS\n[External System: Shared by both squads]\nShares rooms across squads",
+   "rawText": "Shared PMS\n[External System: Shared by both squads]\nShares rooms across squads",
    "fontSize": 11,
    "fontFamily": 7,
    "textAlign": "center",

@@ -5,10 +5,10 @@ tags: [design-walkthrough, kafka, integration, pps]
 status: proposed
 aliases: [D06 Walkthrough, Messaging and Integration]
 ---
-# D06 — Messaging & Integration (Kafka)
+# D06 - Messaging & Integration (Kafka)
 
 > [!abstract] Tóm tắt
-> D06 quy định Kafka cho bảy service PP, CP và PMS. Broker chung CP trên Máy 4, DB từng service giữ dữ liệu nghiệp vụ. Người dùng đã duyệt plan viết D06. Giao thức chi tiết chờ PP duyệt qua PQ-52; thay đổi liên team chờ PQ-53/55 và PMS contract.
+> D06 quy định Kafka cho bảy service PP, CP và PMS. Broker chung CP trên Máy 4, DB từng service giữ dữ liệu nghiệp vụ. Người dùng đã duyệt plan viết D06. Giao thức chi tiết team PP duyệt 2026-11-30 (PQ-52); thay đổi liên team đã chốt (PQ-53 ngày 2026-12-03, PQ-55 ngày 2026-12-02) và theo PMS contract.
 
 **Điều hướng:** ⬆ [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d06-messaging-integration/00-index|D06]] · [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/00-index|PLAN-M1-02]] · [[technical-documents/external-systems/01-pp-kafka-message-catalog|Catalog JSON]]
 
@@ -17,12 +17,12 @@ aliases: [D06 Walkthrough, Messaging and Integration]
 | Nguồn | Áp dụng |
 |---|---|
 | D03 §6, R2/R8/R13/R15 | Bảy service, Kafka nội bộ, PMS chỉ qua PMS Integration, một broker |
-| D05 §5–6, PQ-48 | Directory dẫn tới DB shard, outbox cùng transaction nghiệp vụ, inbox, parked event. Phương án mở rộng D06 ghi theo PQ-52 |
+| D05 §5–6, PQ-48 | Directory dẫn tới DB shard, outbox cùng transaction nghiệp vụ, inbox, parked event. Phương án mở rộng D06 ghi theo PQ-52 (✅ 2026-11-30) |
 | PR #3 contract `5e71144` | Bản nháp đối chiếu `00-conventions.md` §7–9, `02-kafka-topics.md`, `pp-provided/02-booking-payment.md`, `03-quality-attributes.md`. So lại trước khi gửi đề xuất |
 | PQ-12/13/32/33/41/42 | PMS sao chép listing tĩnh, chuyển tiếp booking về PP sở hữu; thanh toán đối tác theo phân công hiện có; tên/luồng liên squad vẫn đề xuất |
 | Forum D02 §1b, CL-01 | PP publish phòng lên PMS; mock khi partner trễ; giữ 🎁 escrow, FTS và event favorite |
 
-Q0–Q5 của plan giữ đủ sáu phần thiết kế, ba cặp PMS nội bộ, chính sách lỗi theo loại, user Kafka theo service và compact full state cho bản sao đọc. Chi tiết cấu hình, ACL, schema, thứ tự publish, recovery và thay đổi DB dưới đây là đề xuất PQ-52/53/54/55. Kafka xử lý giao nhận ít nhất một lần. Các thao tác DB, PayPal và nghiệp vụ dùng khóa idempotency riêng.
+Q0–Q5 của plan giữ đủ sáu phần thiết kế, ba cặp PMS nội bộ, chính sách lỗi theo loại, user Kafka theo service và compact full state cho bản sao đọc. Chi tiết cấu hình, ACL, schema, thứ tự publish, recovery và thay đổi DB dưới đây: phần nội bộ PP đã duyệt (PQ-52, 2026-11-30), phần liên team và ERD đã chốt (PQ-53, PQ-54, PQ-55). Kafka xử lý giao nhận ít nhất một lần. Các thao tác DB, PayPal và nghiệp vụ dùng khóa idempotency riêng.
 
 ## 2. Contract CP có 22 topic
 
@@ -85,7 +85,7 @@ Request group `pp-{booking,search}-requests` nghe cả cặp CP và PP của ser
 | **Kiểm tra phản hồi trước khi dùng.** Đối chiếu topic, nguồn, loại, correlation và operation. Kết quả cuối từ lần gửi cũ vẫn dùng được khi còn `pending`. | Gắn kết quả vào đúng yêu cầu và tránh gửi thừa do lỗi tạm thời của lần cũ. | Phản hồi sai luồng, đến muộn hoặc đến đảo thứ tự. |
 | **Giữ shard gốc cho booking create.** Lần ghi directory đầu tiên giữ shard và fingerprint. Retry khớp payload dùng lại shard đó. Đổi payload hoặc đích thì trả xung đột. | Cùng một khóa đặt phòng luôn tra cứu và ghi trên cùng shard. | Giữ phòng trùng khi cache đổi, shard tạm lỗi hoặc cùng khóa được dùng với payload khác. |
 | **Lưu kết quả cùng giao dịch nghiệp vụ.** Ghi booking, kết quả cuối và outbox cần thiết trong một giao dịch. Chờ Kafka ack phản hồi rồi mới commit offset. | Lần xử lý lại đọc kết quả đã lưu và trả phản hồi, kể cả khi correlation mới. | Tiến trình chết sau khi giữ phòng nhưng trước Kafka ack hoặc commit offset. |
-| **Đối soát khi create/cancel chưa rõ kết quả.** Kiểm tra deadline trước khi tạo hiệu ứng mới. Lưu bằng chứng nếu create/cancel đã đóng mà kết quả còn bất định. | Booking có thể đã commit trước khi bên gửi hết lượt chờ. Cách đối soát với CP/PMS chờ PQ-53/PQ-55. | Mất phản hồi create, giữ phòng mới sau deadline hoặc hủy nhầm booking đã commit. |
+| **Đối soát khi create/cancel chưa rõ kết quả.** Kiểm tra deadline trước khi tạo hiệu ứng mới. Lưu bằng chứng nếu create/cancel đã đóng mà kết quả còn bất định. | Booking có thể đã commit trước khi bên gửi hết lượt chờ. Cách đối soát với CP/PMS đã chốt ở PQ-53/PQ-55. | Mất phản hồi create, giữ phòng mới sau deadline hoặc hủy nhầm booking đã commit. |
 
 ### 4.1. Thời gian chờ và gửi lại theo luồng
 
@@ -121,7 +121,7 @@ Request group `pp-{booking,search}-requests` nghe cả cặp CP và PP của ser
 Dùng quy tắc [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d05-data-storage-strategy/01-data-storage-strategy-walkthrough#5.3. Tạo booking và gửi lại|D05 §5.3]].
 - TX-G đầu tiên ghi shard và `request_fingerprint` theo `booking_id`; chỉ sau khi xác nhận commit mới được ghi shard.
 - Retry khớp payload dùng shard đã ghi, kể cả cache đổi. Cùng khóa nhưng khác payload hoặc đích yêu cầu thì trả xung đột và giữ binding cũ.
-- Shard tạm lỗi hoặc commit chưa rõ thì thử lại hoặc đối soát trên shard đã ghi, kể cả khi hết thời gian chờ response. Giữ nguyên envelope ngoài và chờ PQ-53/55 chốt cách biểu diễn lỗi.
+- Shard tạm lỗi hoặc commit chưa rõ thì thử lại hoặc đối soát trên shard đã ghi, kể cả khi hết thời gian chờ response. Giữ nguyên envelope ngoài và theo PQ-53/55 (đã chốt) về cách biểu diễn lỗi.
 
 ### 4.6. Ghi kết quả và commit offset
 
@@ -137,7 +137,7 @@ Dùng quy tắc [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-wal
 - Proposed guard tính tuổi từ `sentAt` từng attempt, kiểm clock skew, các chặng nội bộ mang `deadlineAt` UTC và dùng monotonic timer cục bộ. Kiểm ngân sách trước chạy và trước hiệu ứng mới.
 - Request đến sau giờ vẫn có thể đọc kết quả đã commit nếu contract cho phép; không tạo hold mới. `sentAt` của lần gửi lại mới không biểu diễn deadline tổng CP.
 - PP có thể commit ngay trước CP hết lần 4. PP-API-09 hiện là REST lookup theo `bookingId`; CP chỉ có `orderId` khi mất create response.
-- PQ-53 đưa đề xuất lookup theo orderId hoặc đối soát outcome tương quan, trạng thái bất định, owner quyết định hủy/nhả hold và escrow.
+- PQ-53 (✅ 2026-12-03) chốt đề xuất lookup theo orderId hoặc đối soát outcome tương quan, trạng thái bất định, owner quyết định hủy/nhả hold và escrow.
 - Chạm timeout không đồng nghĩa hủy. PQ-55 xử lý cùng bài toán ở chặng PMS, không mặc định giải phóng phòng.
 
 ## 5. Consumer, lỗi, DLT và broker outage
@@ -238,7 +238,7 @@ Dùng quy tắc [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-wal
 
 ### 6.5. DB nguồn restore cũ hoặc mất Kafka
 
-> **Phạm vi M2 (D15 V11, PQ-63, 2026-11-28):** khi mất Máy 6, M2 không dựng lại Máy 6 và không chạy các bước dưới; Provider Portal dừng, dữ liệu còn ở bucket R2 ngoài GCP. Các bước giữ làm mô tả thiết kế cho DB nguồn restore cũ hoặc mất Kafka, vẫn là đề xuất PQ-52.
+> **Phạm vi M2 (D15 V11, PQ-63, 2026-11-28):** khi mất Máy 6, M2 không dựng lại Máy 6 và không chạy các bước dưới; Provider Portal dừng, dữ liệu còn ở bucket R2 ngoài GCP. Các bước giữ làm mô tả thiết kế cho DB nguồn restore cũ hoặc mất Kafka, team PP duyệt 2026-11-30 (PQ-52).
 
 - Người vận hành được PP duyệt điều phối. Cô lập phạm vi (đóng ghi/relay, fence producer cũ và dừng group), xác nhận snapshot authoritative nhất, WAL/backup còn lại, directory và hiệu ứng bên ngoài.
 - Chọn generation mới từ registry vận hành nằm ngoài DB đã restore hoặc topic/group mới có ACL riêng, cùng broker nếu còn. Ops chọn registry ngoài vùng restore để chỉ có một generation đang phục vụ; client dùng mapping cấu hình topic/group của generation đó, gồm grant mới.
@@ -296,7 +296,7 @@ Phần PMS ở §3 và §7 sửa ngày 2026-11-30 theo D18-7 → D18-9 (Tran Din
 | `pp-admin` | DLT của PP theo group `pp-admin-dlt`, quarantine qua quyền vận hành | Replay qua endpoint/worker được uỷ quyền, không ghi trực tiếp vào compact stream |
 | CP / PMS | Chỉ đúng luồng `rs.*` / `pms.*` tương ứng | Chỉ đúng luồng partner, không được `pp.*` |
 
-Mỗi service đọc topic nguồn có quyền write DLT tương ứng trong catalog. PP dùng Kafka nội bộ và `rs.*`/luồng PMS được grant, không đọc `cp.*`. DLT của PMS chỉ sau khi contract xác nhận. Không trao đổi password, token, passport, card hoặc credential provider; dữ liệu payee chỉ Booking được dùng; Search, Event và PMS Integration đọc cùng topic `provider-changed` nhưng không ghi trường này (catalog và PQ-52). PR #3 đang tính quota 5 MiB/s theo một principal PP, nhiều principal không tự chia chung một bucket. PQ-53 đề xuất giữ ngân sách tổng, phân bổ/đo theo D07. Nếu CP chọn một user PP, đổi cấu hình credential và grant hợp nhất cho PP, giữ topic, group, payload, partition và chức năng; ghi nhận blast radius lớn hơn.
+Mỗi service đọc topic nguồn có quyền write DLT tương ứng trong catalog. PP dùng Kafka nội bộ và `rs.*`/luồng PMS được grant, không đọc `cp.*`. DLT của PMS chỉ sau khi contract xác nhận. Không trao đổi password, token, passport, card hoặc credential provider; dữ liệu payee chỉ Booking được dùng; Search, Event và PMS Integration đọc cùng topic `provider-changed` nhưng không ghi trường này (catalog và PQ-52). PR #3 đang tính quota 5 MiB/s theo một principal PP, nhiều principal không tự chia chung một bucket. PQ-53 (quota ✅ K75) giữ ngân sách tổng, phân bổ/đo theo D07. Nếu CP chọn một user PP, đổi cấu hình credential và grant hợp nhất cho PP, giữ topic, group, payload, partition và chức năng; ghi nhận blast radius lớn hơn.
 
 ## 9. Truy vết và bàn giao
 

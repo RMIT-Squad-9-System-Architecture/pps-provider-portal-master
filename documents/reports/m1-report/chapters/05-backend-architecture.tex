@@ -4,60 +4,217 @@
 %   D07 01-edge-security-resilience-walkthrough (+ technical-documents/sdd/01)
 %   D08 01-backend-container-walkthrough   FIG F04 c4/02
 %   D10 01-booking-service-walkthrough     FIG F05 c4/04
-%   D11 01-pms-integration-walkthrough     FIG F06 c4/05
+%   D20 01-catalogue-walkthrough           FIG F06 c4/10 (replaces the PMS Integration diagram, R17)
 %   D14 01-feature-flow-traces-walkthrough FIG F07..F12 c4/09-1..09-6
 % =============================================================================
 \section{Backend Architecture}
 \label{sec:backend}
 \subsection{C4 Container Diagram}
 % FIG F04: technical-documents/c4/02-container-provider-portal.excalidraw.md
-\reportfigure{c4-02-container-backend.png}{\textwidth}{C4 Container diagram of the Provider Portal.}{fig:container}
-% SRC: D08 01-backend-container-walkthrough
-\noindent\textbf{Explanatory note.} \tofill{Trace representative feature flows across layers, services and stores (M1-P02).}
+% Wide diagram (about 2:1): upright, widened into the side margins (8 mm from the
+% paper edge) so the labels stay readable. Same caption and label as \reportfigure.
+\begin{figure}[H]
+\centering
+\IfFileExists{figures/figure-4-c4-container-backend.png}%
+  {\makebox[\textwidth][c]{\includegraphics[width=\dimexpr\paperwidth-16mm\relax,keepaspectratio]{figures/figure-4-c4-container-backend.png}}}%
+  {\fbox{\parbox[c][4cm][c]{0.9\textwidth}{\centering\small
+    \textbf{[FIGURE PENDING]}\\[1mm]\texttt{figures/figure-4-c4-container-backend.png}}}}%
+\caption{C4 Container diagram of the Provider Portal.}
+\label{fig:container}
+\end{figure}
+% SRC: technical-documents/c4/02-container-provider-portal §1 (notation), §2 (trace table); D08 01-backend-container-walkthrough
+%      synced 2026-11-30 from commit b9ef5bd
+% SRC: D08 01-backend-container-walkthrough §3 (views, CL-03); full diagram stays the submitted one (ARCH-D01)
+Figure~\ref{fig:container} is the single backend container diagram of the PP (ARCH-D01). \textbf{The breakdown views of this diagram are in} \appfigs{fig:container-view-0}{fig:container-view-4}{B}. To make it easier to read, the appendix splits the same diagram into five views: an overview, then access and identity, rooms and search, booking with payment and PMS, and ratings with notifications. Each view keeps the same container names and relationship labels, so every flow in Table~\ref{tab:container-trace} can be read within one picture.
+
+\noindent\textbf{Explanatory note.} Solid lines are synchronous calls; dashed lines are Kafka producer or consumer links. Overlapping boxes mark several instances of the same container. Rate limiting, token checks and circuit breakers are policies inside the API Gateway, so they are written in its box rather than drawn as separate containers. Table~\ref{tab:container-trace} traces the main feature flows across the diagram (M1-P02).
+
+\begin{table}[H]
+\centering
+\caption{Feature flows traced across the backend containers.}
+\label{tab:container-trace}
+\small
+\begin{tabularx}{\textwidth}{@{}L{2.4cm}X L{3.0cm}@{}}
+\toprule
+\textbf{Flow} & \textbf{Path on the diagram} & \textbf{Requirements} \\
+\midrule
+Account and sign-in & Provider $\rightarrow$ Web App $\rightarrow$ Gateway $\rightarrow$ Account. Account uses its own PostgreSQL, two Redis stores (account routing, token revocation), email for activation, Google sign-in and the logo bucket, and publishes provider changes over Kafka. It is the only service that issues tokens & PP-REG-S01, S03, U01, U03; PP-LOGIN-M03, M04, U04; PP-PROFILE-M01 \\
+Rooms and search & Web App $\rightarrow$ Gateway $\rightarrow$ Catalogue $\rightarrow$ its database and the image bucket. Catalogue publishes branch and room changes to Search, Booking and PMS Integration. The CP gets cities from Catalogue through the Gateway and sends searches to Search over Kafka; Search uses PostgreSQL, Redis and Elasticsearch (bonus) & PP-ROOM-S02, S05, U02; PP-SEARCH-U01, U02, M01 \\
+Booking and escrow & The CP sends quote, create, cancel and eligibility requests to Booking over Kafka and checks booking status over REST; the provider approves through the Gateway. Booking holds the room in the right shard, reports outcomes over Kafka, publishes availability to Search and Catalogue, and calls PayPal to release or refund escrow (bonus) & PP-BOOK-S01, S02, U01; PP-ROOM-S04; PP-MONEY-S01, U01 \\
+Ratings and events & Web App $\rightarrow$ Gateway $\rightarrow$ Rating; Rating exchanges requests with the CP over Kafka and pushes summaries to Search. Event Notification (bonus) reads favourites from the CP, asks Search for the top providers and sends notifications back to the CP & PP-RATING-U01, U02; PP-EVENT-U01, U02 \\
+PMS sharing & Web App $\rightarrow$ Gateway $\rightarrow$ PMS Integration for the subscription, paid through PayPal. PMS Integration publishes and withdraws rooms on the Shared PMS over Kafka and forwards PMS bookings to Booking; outcomes return the same way & BE-U09; PP-PMS-S01, S02; INT-U01, U02 \\
+API Gateway & Every REST call, from the Web App or from the CP, enters through one API Gateway (Spring Cloud Gateway); no service is exposed directly. It routes only to Account, Catalogue, Booking, Rating and PMS Integration (Search and Event Notification are reached through Kafka only), limits request rates by IP, partner key and provider (\texttt{429} with \texttt{Retry-After}) and checks the CP's partner key. It is stateless and runs as one instance that Docker restarts & BE-U04, BE-U05; INT-M03 \\
+Tokens & The Gateway checks the encrypted token and reads revocations from the Token Revocation Store. If that store does not answer, the request is rejected (\texttt{503}). Each service checks the token again & PP-LOGIN-M01, M03, M04 \\
+Service discovery & All seven services register with the Discovery Service (Eureka) and send heartbeats, each with its own credential, so an unknown service cannot register. The Gateway asks Discovery for the live instances of a service before routing. Discovery runs as two peers that copy the registry to each other, so losing one does not stop routing & BE-U05, BE-U06 \\
+Routing and failover & The Gateway keeps a circuit breaker for every instance it routes to, skips instances whose breaker is open and returns \texttt{503} at once when none is left; Kafka requests to Booking move to the other instance in the same consumer group & BE-U07, BE-U08; PP-LOGIN-U06; PP-BOOK-U01 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% SRC: D06 01-messaging-integration-walkthrough §3, §5, §6, §8; D05 §6 (outbox / inbox)
+%      PQ-48 (D05) and PQ-52 (D06 internal protocol) approved by the PP team 2026-11-30;
+%      CP-side semantics and ACL for rs.* topics remain with PQ-53. synced 2026-11-30
+Each service reads and writes only its own PostgreSQL and shares state through Kafka; the search index can be rebuilt from PostgreSQL (BE-U01--U03). The internal Kafka protocol works as follows:
+\begin{itemize}
+  \item \textbf{Full-state topics.} Provider, branch, room, availability and rating changes are published as complete snapshots keyed by their ID, each with a rising version number. Kafka keeps only the latest snapshot per key, so a copy that is lost can be rebuilt by replaying the topic. Each country database of Search and Booking reads these topics in its own consumer group.
+  \item \textbf{Safe publishing and consuming.} A change and its message are saved in one transaction (outbox), and a relay sends the message afterwards. Consumers record handled messages, so a duplicate is applied only once.
+  \item \textbf{Failure handling.} Temporary failures pause only the affected partition and retry. A malformed message goes to a dead-letter topic, and an unclear failure is retried at most three times. A child record that arrives before its parent is parked until the parent appears.
+  \item \textbf{Access control.} Each service connects with its own credential over TLS. It may write only to the topics it owns and read only the topics it consumes, so a service cannot impersonate another. The CP and the PMS are limited to their own \texttt{rs.*} and \texttt{pms.*} topics and cannot read internal \texttt{pp.*} topics.
+\end{itemize}
+How the two portals handle requests whose waiting time has expired, and the CP's own Kafka permissions, are agreed with the CP in the squad contract: a late answer is never applied twice, because each request carries a business key such as the CP's order ID, and the PP records the outcome so that a resend reads it back.
 
 \subsection{Edge, Security and Resilience}
 \label{sec:edge}
-% SRC: D07 01-edge-security-resilience-walkthrough; technical-documents/sdd/01-edge-security-resilience
-\tofill{API Gateway, Service Discovery with credentials, rate limit, circuit breaker, JWE and Redis revocation, failover (decisions E1--E13).}
+% SRC: D07 01-edge-security-resilience-walkthrough §2-§10; D15 V6 (breaker for single-instance services, PQ-63) (E1-E13; team approved 2026-11-28, E4 kept as proposed by Tran Dinh Hai, closed-history PQ-61;
+%      Kafka quota split agreed with CP 2026-11-28); synced 2026-11-30 from commit 326b79d
+The PP has two entry points: REST calls pass through the API Gateway, Kafka messages from the CP and the PMS go straight to the broker, so each has its own protection. Table~\ref{tab:edge} lists the decisions; \appfig{fig:edge-view}{C} shows both entry points in one view, and sequences S2 and S3 (Section~\ref{sec:flows}) walk through sign-in, logout and failover. Thresholds and timeouts are defaults, to be measured in Milestone~2.
+
+\begin{table}[H]
+\centering
+\caption{Edge, security and resilience decisions.}
+\label{tab:edge}
+\small
+\begin{tabularx}{\textwidth}{@{}L{2.5cm}X X@{}}
+\toprule
+\textbf{Concern} & \textbf{Decision} & \textbf{Why / trade-off} \\
+\midrule
+\multicolumn{3}{@{}l}{\textit{Gateway and discovery}} \\
+Request path & Check route, rate limit, identity, revocation, per-provider limit, healthy instance, in that order; forward only if all pass & Cheap checks first; bad requests stop at the edge (BE-U05) \\
+Authorization & Three layers: Gateway (token valid, not revoked), service filter (issued by Account, right role), business layer (provider owns the record) & Identity is read from the token, never from a plain header that can be forged inside the network \\
+Discovery & Two Eureka peers; one credential per service, valid only for its own name & A compromised service cannot register as Account and collect passwords (BE-U06) \\
+Self-preservation & Switched off & With ten instances, one machine down removes half; Eureka would keep the dead ones listed \\
+Readiness & Reports the process only, not its databases & One failed country shard must not mark both Booking instances unhealthy \\
+No instance left & \texttt{503} at once; if both Eureka peers fail, use the last known list & Fast, controlled failure (BE-U07) \\
+\midrule
+\multicolumn{3}{@{}l}{\textit{Rate limiting (Table~\ref{tab:ratelimit})}} \\
+REST counters & In the Gateway's memory & No extra Redis on every request; counters reset when the Gateway restarts \\
+Kafka & Byte quota at the broker, 5~MiB/s in total for PP, agreed with the CP & Kafka cannot return \texttt{429} \\
+Sign-in & IP limit set above the account lock (five failures in 60~s) & IP limit stops one machine trying many accounts; the lock stops many machines trying one (PP-LOGIN-M02) \\
+\midrule
+\multicolumn{3}{@{}l}{\textit{Tokens and sessions}} \\
+Access token & JWE, 15~minutes, kept in browser memory; inside it, a JWT signed by Account & Services need the key to decrypt; the signature keeps token creation with Account only (PP-LOGIN-M01) \\
+Refresh token & Random string, 7~days, \texttt{HttpOnly} cookie, only its hash stored; rotated on each use & Scripts cannot read it; reuse of an old one after 10~s revokes the session as theft (PP-LOGIN-U02) \\
+Logout & Revokes the whole session in the Token Revocation Store, for local and Google sign-in & A session may hold several unexpired access tokens after refreshes (PP-LOGIN-M03, M04) \\
+Store unavailable & Fail closed: \texttt{503} & A revoked token never passes; cost: every signed-in API depends on Machine~6 \\
+Store loses data & The Gateway requires a ready marker, which Account sets after rewriting recent revocations from the database & An empty store must not be read as ``nothing revoked'' (PP-LOGIN-M03, M04) \\
+Account lock & Does not end open sessions & Otherwise anyone who knows a provider's email could log them out \\
+\midrule
+\multicolumn{3}{@{}l}{\textit{Circuit breakers and failover}} \\
+Breaker & One per instance behind the Gateway; only connection errors, timeouts and \texttt{5xx} count & Account and Booking: a breaker per route would let one hung instance block the healthy one (BE-U08, PP-LOGIN-U06). Single-instance Catalogue, Rating, PMS Integration: return \texttt{503} at once instead of waiting for a timeout, and retry when the machine is back \\
+Resend & At most once, to another instance, only if the first never received the request & A timed-out write may already have counted a failed sign-in or approved a booking \\
+Booking failover & Receptionist: Gateway moves the call to the second instance. CP: Kafka gives the dead instance's partitions to the other one in about 10~s; the repeated \texttt{orderId} stops duplicates & Both entry points fail over and neither client changes (PP-BOOK-U01); a timed-out approval is re-read, not resent \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Rate limits at each entry point (BE-U04).}
+\label{tab:ratelimit}
+\small
+\begin{tabularx}{\textwidth}{@{}L{3.4cm}L{3.0cm}X L{2.6cm}@{}}
+\toprule
+\textbf{Entry point} & \textbf{Scope} & \textbf{Threshold} & \textbf{Response} \\
+\midrule
+REST from the CP & Partner key, per API group & 50 and 10 requests/s (squad contract) & \texttt{429} + \texttt{Retry-After} \\
+REST, not signed in & IP, per \texttt{/auth} route & e.g.\ sign-in 20 requests per 60~s & \texttt{429} + \texttt{Retry-After} \\
+REST, signed in & Provider & 30 requests/s & \texttt{429} + \texttt{Retry-After} \\
+Kafka from the CP & CP's broker identity & Byte quota, 5~MiB/s in total for PP & Broker slows down, no rejection \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Behaviour when a component fails.}
+\label{tab:failure}
+\small
+\begin{tabularx}{\textwidth}{@{}L{4.0cm}X@{}}
+\toprule
+\textbf{Failure} & \textbf{What the user sees} \\
+\midrule
+One Account or Booking instance & Nothing; at most one slower request \\
+Both Account instances & Sign-in and refresh return \texttt{503}; signed-in users keep working until their token expires \\
+Catalogue, Rating or PMS Integration & Only that feature returns \texttt{503} \\
+One or both Eureka peers & Nothing, until instances change address or the Gateway restarts \\
+Token Revocation Store & Signed-in APIs return \texttt{503}; partner APIs and sign-in still work \\
+One country shard & That country gets \texttt{503}; the other is unaffected \\
+Kafka broker & REST works; CP and PMS flows pause and resume from the outbox \\
+API Gateway & All REST stops; CP--PP traffic over Kafka continues; Docker restarts it \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\noindent\textbf{Known limits.} Fail closed makes the Token Revocation Store, which shares Machine~6 with all databases, a dependency of every signed-in API; failing open would gain little, since the services cannot answer without Machine~6 anyway. Redundancy is at service level, as PP-BOOK-U01 asks: both Booking instances share databases without a standby.
 
 \subsection{C4 Component Diagrams}
-% FIG F05-0: technical-documents/c4/04-booking-service-view-0-overview.excalidraw.md
-\reportfigure{c4-04-component-booking-view-0.png}{\textwidth}{C4 Component diagram -- Booking Service, overview.}{fig:component-booking}
-% FIG F05-1: technical-documents/c4/04-booking-service-view-1-lifecycle.excalidraw.md
-\reportfigure{c4-04-component-booking-view-1.png}{\textwidth}{C4 Component diagram -- Booking Service, booking lifecycle.}{fig:component-booking-1}
-% FIG F05-2: technical-documents/c4/04-booking-service-view-2-escrow.excalidraw.md
-\reportfigure{c4-04-component-booking-view-2.png}{\textwidth}{C4 Component diagram -- Booking Service, escrow and payment.}{fig:component-booking-2}
-% FIG F05-3: technical-documents/c4/04-booking-service-view-3-sync.excalidraw.md
-\reportfigure{c4-04-component-booking-view-3.png}{\textwidth}{C4 Component diagram -- Booking Service, replica sync and outbox.}{fig:component-booking-3}
-% SRC: D10 01-booking-service-walkthrough
-\noindent\textbf{Explanatory note.} \tofill{Controller $\rightarrow$ Service $\rightarrow$ Domain Model $\leftarrow$ Repository $\rightarrow$ database.}
+\label{sec:components}
+% SRC: D10 01-booking-service-walkthrough §0 (Q1, Q6); D20 01-catalogue-walkthrough §0, §1, §4, §9;
+%      Forum D07, Forum D10 (ARCH-D02 partner and external-system conditions); CL-03 (views)
+We zoom into two services (ARCH-D02). \textbf{Booking Service} is the heart of the PP: it talks to the partner portal over Kafka, to the receptionist through the Gateway, and to PayPal. \textbf{Catalogue Service} is where providers manage what they rent out; it talks directly to the partner portal through the Gateway (the list of cities) and to an external system, Cloudflare R2, for room images. The lecturer confirmed that a Gateway that only authenticates, rate-limits and forwards still counts as direct communication with the partner \cite{forum}. Both diagrams follow the same four layers: entry points (controllers and Kafka listeners) call \emph{services}, services work on \emph{domain models}, and \emph{repositories} map the domain to tables and pick the right country shard (Controller $\rightarrow$ Service $\rightarrow$ Domain Model $\leftarrow$ Repository $\rightarrow$ database). Each figure below is the complete component diagram of its service. Because both are dense, each is also split into an overview and three views, as the lecturer allowed for complex diagrams; the views repeat the same component names and are kept in the Appendix.
 
-% FIG F06-0: technical-documents/c4/05-pms-integration-view-0-overview.excalidraw.md
-\reportfigure{c4-05-component-pms-integration-view-0.png}{\textwidth}{C4 Component diagram -- PMS Integration Service, overview.}{fig:component-pms}
-% FIG F06-1: technical-documents/c4/05-pms-integration-view-1-plan.excalidraw.md
-\reportfigure{c4-05-component-pms-integration-view-1.png}{\textwidth}{C4 Component diagram -- PMS Integration Service, PMS plan.}{fig:component-pms-1}
-% FIG F06-2: technical-documents/c4/05-pms-integration-view-2-publication.excalidraw.md
-\reportfigure{c4-05-component-pms-integration-view-2.png}{\textwidth}{C4 Component diagram -- PMS Integration Service, room publication.}{fig:component-pms-2}
-% FIG F06-3: technical-documents/c4/05-pms-integration-view-3-relay.excalidraw.md
-\reportfigure{c4-05-component-pms-integration-view-3.png}{\textwidth}{C4 Component diagram -- PMS Integration Service, partner booking relay.}{fig:component-pms-3}
-% SRC: D11 01-pms-integration-walkthrough
-\noindent\textbf{Explanatory note.} \tofill{Controller $\rightarrow$ Service $\rightarrow$ Domain Model $\leftarrow$ Repository $\rightarrow$ database.}
+\subsubsection{Booking Service}
+% FIG: technical-documents/c4/04-component-booking-service.excalidraw.md (full diagram, ARCH-D02)
+%      rendered 2026-12-03 from the Obsidian SVG export, scale 2, white background
+\reportfigure{figure-5-c4-component-booking-service.png}{\textwidth}{C4 Component diagram -- Booking Service.}{fig:component-booking}
+% SRC: D10 §0 (18 components, Q1), §6, §7
+\noindent\textbf{Explanatory note.} Booking Service has two instances and 18 components. The top row holds the entry points: a Security Filter that re-checks the token, a REST controller for the receptionist, a partner controller for the CP's status lookup, two Kafka listeners (requests from the CP and the PMS, replies and events) and a Booking Scheduler for timed work. Three services hold the logic: Reservation Service (quote, create, approve, cancel, and the idempotency check, which must be saved in the same transaction as the booking), Escrow Service, and Replica Projection Service (keeps local copies of rooms and providers). Four domain models (Reservation, Room Night Inventory, Escrow Transaction, Payment Operation) are reached through three repositories: one for the global directory, one for the country shards and a client for the Redis routing cache. Two infrastructure components send events (Outbox Relay \& Applier) and call PayPal (PayPal Client). Outside the boundary we draw only the nine elements Booking talks to directly; other PP services appear on Kafka labels.
+
+The booking lifecycle, escrow with payment, and replica sync with the outbox are each explained on their own view in \appfigs{fig:component-booking-0}{fig:component-booking-3}{E}.
+
+\subsubsection{Catalogue Service}
+% FIG: technical-documents/c4/10-component-catalogue-service.excalidraw.md (full diagram, ARCH-D02)
+%      rendered 2026-12-03 from the Obsidian SVG export, scale 2, white background.
+% Wide diagram (about 2:1): widened into the side margins like the container diagram.
+\begin{figure}[H]
+\centering
+\IfFileExists{figures/figure-6-c4-component-catalogue-service.png}%
+  {\makebox[\textwidth][c]{\includegraphics[width=\dimexpr\paperwidth-16mm\relax,keepaspectratio]{figures/figure-6-c4-component-catalogue-service.png}}}%
+  {\fbox{\parbox[c][4cm][c]{0.9\textwidth}{\centering\small
+    \textbf{[FIGURE PENDING]}\\[1mm]\texttt{figures/figure-6-c4-component-catalogue-service.png}}}}%
+\caption{C4 Component diagram -- Catalogue Service.}
+\label{fig:component-catalogue}
+\end{figure}
+% SRC: D20 §0, §7, §8
+\noindent\textbf{Explanatory note.} Catalogue Service has 22 components in the same four layers. Every request passes the Security Filter, which re-checks the token, the provider's ownership and, for the CP's call, a secret that proves the request came through the Gateway. Controllers for locations, branches, rooms, images and discounts delegate to one service each; the services work on the City, Branch, Room Listing, Room Image and Discount Package models; one Catalogue Repository maps them to the Vietnam, Thailand and global databases. Three infrastructure components complete the picture: an Object Storage Client that writes images to R2, an Outbox Relay that publishes branch and room changes to Kafka, and an Inventory Event Listener that receives Booking's availability changes. Catalogue calls no other service over REST.
+
+The direct link to the partner (cities and branches), rooms with archive and discounts, and room images are each explained on their own view in \appfigs{fig:component-catalogue-0}{fig:component-catalogue-3}{F}.
 
 \subsection{Feature Flow Traces}
 \label{sec:flows}
-% SRC: D14 01-feature-flow-traces-walkthrough (S1..S6); technical-documents/c4/09-sequence-feature-flows
-\tofill{One sentence per flow: which requirement it proves and which containers it crosses.}
+% SRC: D14 01-feature-flow-traces-walkthrough §0 (Q1-Q5), §1-§6; technical-documents/c4/09-sequence-feature-flows
+% FIG F07..F12: technical-documents/c4/09-1 .. 09-6 *.excalidraw.md, exported 2026-12-03 from main (61fafc9)
+The container diagram shows which containers can talk; six sequence diagrams show the order in which they talk for the flows that matter most (M1-P02). Solid arrows are synchronous calls, dashed arrows are replies or Kafka messages, and each diagram has one \texttt{alt} frame for its main failure branch. S1 is the main flow; S2 and S3 prove the security and failover requirements; S4 proves search; S5 and S6 prove the PMS integration. They support the container diagram and are not among the required C4 diagrams, so they are kept, with their explanatory notes, in \appfigs{fig:seq-1}{fig:seq-6}{G}:
+\begin{itemize}
+  \item S1, booking approval with escrow (the main flow): \appfig{fig:seq-1}{G};
+  \item S2, login, refresh and logout: \appfig{fig:seq-2}{G};
+  \item S3, booking service failover: \appfig{fig:seq-3}{G};
+  \item S4, search with Elasticsearch fallback: \appfig{fig:seq-4}{G};
+  \item S5, a booking created through the PMS: \appfig{fig:seq-5}{G};
+  \item S6, publishing rooms to the PMS: \appfig{fig:seq-6}{G}.
+\end{itemize}
 
-% FIG F07..F12: technical-documents/c4/09-1 .. 09-6 *.excalidraw.md
-\reportfigure{seq-09-1-booking-approval-escrow.png}{\textwidth}{Sequence S1 -- booking approval with escrow.}{fig:seq-1}
-\noindent\textbf{Explanatory note.} \tofill{from D14 S1.}
-\reportfigure{seq-09-2-login-refresh-logout.png}{\textwidth}{Sequence S2 -- login, refresh and logout.}{fig:seq-2}
-\noindent\textbf{Explanatory note.} \tofill{from D14 S2.}
-\reportfigure{seq-09-3-booking-failover.png}{\textwidth}{Sequence S3 -- booking service failover.}{fig:seq-3}
-\noindent\textbf{Explanatory note.} \tofill{from D14 S3.}
-\reportfigure{seq-09-4-search-es-fallback.png}{\textwidth}{Sequence S4 -- search with Elasticsearch fallback.}{fig:seq-4}
-\noindent\textbf{Explanatory note.} \tofill{from D14 S4 (providers first, rooms of one provider after selection -- Forum D05).}
-\reportfigure{seq-09-5-pms-create.png}{\textwidth}{Sequence S5 -- booking created through the PMS.}{fig:seq-5}
-\noindent\textbf{Explanatory note.} \tofill{from D14 S5.}
-\reportfigure{seq-09-6-pms-publish.png}{\textwidth}{Sequence S6 -- publishing rooms to the PMS.}{fig:seq-6}
-\noindent\textbf{Explanatory note.} \tofill{from D14 S6.}
+\subsection{Image Flow}
+\label{sec:images}
+% SRC: D19 02-image-flow-walkthrough §2 (six questions), §3, §4 (S7), §5 (S8), §6 (S9), §7, §8, §9, §10, §12
+%      PQ log cleared 2026-12-03 (R18): D19 proposals written as decided.
+% FIG F20..F22: d19-image-flow/03..05 *.excalidraw.md, rendered 2026-12-03 from the SVG export
+Provider logos and room images follow one rule: the file goes through the backend once, when it is uploaded, and is never sent between services afterwards. The service that owns the image receives it, checks it, resizes and compresses it, and writes it to Cloudflare R2; services then pass only the image's \emph{object key} (its name in R2), and every reader downloads the image straight from R2 by public URL. Table~\ref{tab:images} summarises the three flows; their sequence diagrams are \appfigs{fig:seq-7}{fig:seq-9}{G}.
+
+\begin{table}[H]
+\centering
+\caption{Image flows: logo upload, room image upload and reading images.}
+\label{tab:images}
+\small
+\begin{tabularx}{\textwidth}{@{}L{2.6cm}X L{2.6cm}@{}}
+\toprule
+\textbf{Flow} & \textbf{What happens} & \textbf{Requirements} \\
+\midrule
+Logo upload (S7) & The provider sends one file through the Gateway to Account. Account checks the real file type and size, removes photo metadata (which can hold a GPS location), crops the centre to a 256$\times$256 square and encodes it as WebP. It writes the file to the logo bucket, then saves the new key and an outbox event in one transaction, so Search, Booking and PMS Integration update their copies. A new logo gets a new key; the old file is kept because the CP may still show it in saved bookings & PP-PROFILE-M01 \\
+Room image upload (S8) & The provider sends one to ten files for a room. Catalogue first checks that the room is theirs, active and has free slots, so no time is spent resizing a request that will be refused. Each file becomes a 1600~px image and a 400~px thumbnail in WebP, written to the room image bucket. One transaction then locks the room, counts its images again and saves the whole batch with one outbox event: the provider gets all or nothing, and Search and the PMS receive one change instead of one per image & PP-ROOM-S05, PP-SEARCH-S03 \\
+Reading images (S9) & Catalogue and Search build each URL from a public base address and the stored key. The Web App and the CP download images directly from R2 and may cache them for a long time, because a key is never reused for a different picture & PP-ROOM-S05, PP-SEARCH-S03 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{Safety rules.} Files of type JPEG, PNG or WebP up to 5~MB are accepted, the type being read from the file's content rather than its name, and very large pictures are refused before decoding so that they cannot exhaust memory. Only Account can write the logo bucket and only Catalogue the room image bucket, each with its own storage credential. The file is written to R2 \emph{before} the database: if the database write then fails, the new file is deleted, so the worst case is an unused file, never a room that points to a missing image. A daily job in each service removes files older than 24 hours that no record points to. \emph{Trade-off:} uploading through the backend costs bandwidth and processor time on our backend machines, compared with letting the browser upload straight to R2. We accept this because the image is checked and resized before it is stored, the storage credentials never leave the backend, and no extra ``processing'' state or background worker is needed.

@@ -48,7 +48,7 @@ Service xuất phân bố độ trễ của Search và thời gian giao kết qu
 
 - **GĐ2:** kiểm thử cách lấy p95 Search, tuổi outbox và truy vấn log tương quan với workload sẵn có hoặc dữ liệu mẫu.
 - **GĐ3 → GĐ4:** xác minh agent, CPU/RAM Máy 6, log Docker ở project đích và số đo ứng dụng trên service thật. Đối chiếu phần CPU/RAM của agent với ngân sách máy.
-- **GĐ5:** kiểm chứng cảnh báo DLT, outbox và đối chiếu log bằng drill trên môi trường demo. Ngưỡng vận hành và người gỡ `MANUAL` còn chờ PQ-62.
+- **GĐ5:** kiểm chứng cảnh báo DLT, outbox và đối chiếu log bằng drill trên môi trường demo. Ngưỡng vận hành và người gỡ `MANUAL` (người vận hành) team PP duyệt 2026-11-30 (PQ-62).
 
 Người dùng chốt công cụ trong yêu cầu cập nhật thiết kế ngày 2026-11-27. Các bước trên là tiêu chí kiểm chứng triển khai.
 

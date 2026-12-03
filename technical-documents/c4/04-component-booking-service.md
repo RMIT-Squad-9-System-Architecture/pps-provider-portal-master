@@ -8,7 +8,7 @@ created: 2026-11-26
 # 🧾 C4 L3 - Booking Service (Backend component 1/2)
 
 > [!abstract] Tóm tắt
-> Component diagram của **Booking Service** (D10), backend component diagram thứ nhất của ARCH-D02. Sơ đồ chia theo bốn tầng L1: một hàng điểm vào (Controller), Service, Domain Model và Repository, cộng hai component hạ tầng. Booking nói chuyện với đối tác **Customer Portal** (Kafka và PP-API-09 qua Gateway) và hệ thống ngoài **PayPal Sandbox** (escrow 🎁). Bản v1 ngày 2026-11-26. API REST cho frontend đã được Tran Nhat Minh xác nhận (PQ-60). Phần lấy từ D07 đã duyệt (PQ-61, 2026-11-28), quota với CP đã chốt (K75). Phần lấy từ D05, D06 vẫn là đề xuất (PQ-48, PQ-52); kết quả chưa rõ với CP chờ PQ-53; phía PMS chờ PQ-55.
+> Component diagram của **Booking Service** (D10), backend component diagram thứ nhất của ARCH-D02. Sơ đồ chia theo bốn tầng L1: một hàng điểm vào (Controller), Service, Domain Model và Repository, cộng hai component hạ tầng. Booking nói chuyện với đối tác **Customer Portal** (Kafka và PP-API-09 qua Gateway) và hệ thống ngoài **PayPal Sandbox** (escrow 🎁). Bản v1 ngày 2026-11-26. API REST cho frontend đã được Tran Nhat Minh xác nhận (PQ-60). Phần lấy từ D07 đã duyệt (PQ-61, 2026-11-28), quota với CP đã chốt (K75). Phần lấy từ D05 đã duyệt (PQ-48, 2026-11-30); phần D06 đã duyệt (PQ-52, 2026-11-30); kết quả chưa rõ với CP đã chốt (PQ-53, CP đồng ý 2026-12-03); phía PMS PQ-55 đã đóng.
 
 **Điều hướng:** ⬆ [[technical-documents/c4/00-index|C4 Architecture]] · [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d10-be-component-reservation-payment/01-booking-service-walkthrough|D10 Walkthrough]] · ← [[technical-documents/c4/02-container-provider-portal|D08 Backend Container]]
 
@@ -62,20 +62,20 @@ Cột "Trạng thái" cho biết căn cứ của trách nhiệm đó: ✅ là đ
 | Security Filter (`security_filter`) | Điểm vào (Controller) | Re-checks JWE; verifies Gateway secret on partner calls | `[Component: Spring Security]` | HTTPS (từ Gateway) | PP-LOGIN-M01, BE-S03, INT-M03 | ✅ D07 E3, E12 (PQ-61) |
 | Booking REST Controller (`booking_rest_controller`) | Điểm vào (Controller) | Serves receptionist booking API from D12 | `[Component: Spring MVC]` | REST | PP-BOOK-S02, PP-MONEY-S01, FE-L04, PP-ROOM-M02 | ✅ API PQ-60; ✅ hành vi lặp lại D07 (PQ-61) |
 | Partner Booking Controller (`partner_booking_controller`) | Điểm vào (Controller) | Serves PP-API-09 booking status to Customer Portal | `[Component: Spring MVC]` | REST | PP-API-09, PP-MONEY-M03 | ✅ PP-API-09 trong contract |
-| Booking Request Listener (`booking_request_listener`) | Điểm vào (Controller) | Consumes CP and PMS requests as one group | `[Component: Spring Kafka]` | Kafka | PP-BOOK-S01, PP-BOOK-U01, BE-U09, INT-U01 | 📝 D06 §3, §4 (PQ-52) |
-| Replica Event Listener (`replica_event_listener`) | Điểm vào (Controller) | Consumes provider, branch and listing changes per shard | `[Component: Spring Kafka]` | Kafka | BE-U02, BE-U03 | 📝 D06 §3 (PQ-52) |
-| Booking Scheduler (`booking_scheduler`) | Điểm vào (Controller) | Triggers escrow release and reconciliation runs | `[Component: Spring Scheduling]` | Lịch nội bộ | PP-MONEY-U01, PP-BOOK-U01 | ✅ R13 release ngày check-in (Q-D04-3) · 📝 reconciler D05 §5.3 (PQ-48) |
-| Reservation Service (`reservation_service`) | Service | Holds, approves, cancels; stores result in same transaction | `[Component: Spring Boot]` | in-process | PP-BOOK-S01, PP-BOOK-S02, PP-MONEY-S01, PP-DISCOUNT-S02, PP-API-06, PP-ROOM-M02 | ✅ PQ-37 · 📝 SM-08 (HO-M1-03), giao dịch shard D05 (PQ-48) |
+| Booking Request Listener (`booking_request_listener`) | Điểm vào (Controller) | Consumes CP and PMS requests as one group | `[Component: Spring Kafka]` | Kafka | PP-BOOK-S01, PP-BOOK-U01, BE-U09, INT-U01 | ✅ D06 §3, §4 (PQ-52) |
+| Replica Event Listener (`replica_event_listener`) | Điểm vào (Controller) | Consumes provider, branch and listing changes per shard | `[Component: Spring Kafka]` | Kafka | BE-U02, BE-U03 | ✅ D06 §3 (PQ-52) |
+| Booking Scheduler (`booking_scheduler`) | Điểm vào (Controller) | Triggers escrow release and reconciliation runs | `[Component: Spring Scheduling]` | Lịch nội bộ | PP-MONEY-U01, PP-BOOK-U01 | ✅ R13 release ngày check-in (Q-D04-3) · ✅ reconciler D05 §5.3 (PQ-48) |
+| Reservation Service (`reservation_service`) | Service | Holds, approves, cancels; stores result in same transaction | `[Component: Spring Boot]` | in-process | PP-BOOK-S01, PP-BOOK-S02, PP-MONEY-S01, PP-DISCOUNT-S02, PP-API-06, PP-ROOM-M02 | ✅ PQ-37 · 📝 SM-08 (HO-M1-03) · ✅ giao dịch shard D05 (PQ-48) |
 | Escrow Service (`escrow_service`) | Service | Holds, releases, refunds funds; derives funds status | `[Component: Spring Boot]` | in-process | PP-MONEY-U01, PP-MONEY-M03 | ✅ R13 (Q-D04-3) · 📝 R13a, SM-09 (HO-M1-03) |
-| Replica Projection Service (`replica_projection_service`) | Service | Applies provider, room and listing replicas | `[Component: Spring Boot]` | in-process | BE-U02, BE-U03 | 📝 D05 §6, D06 §6 (PQ-48, PQ-52) |
+| Replica Projection Service (`replica_projection_service`) | Service | Applies provider, room and listing replicas | `[Component: Spring Boot]` | in-process | BE-U02, BE-U03 | ✅ D05 §6 (PQ-48) · ✅ D06 §6 (PQ-52) |
 | Reservation (`reservation_model`) | Domain Model | SM-08 lifecycle, guests, quotes, archive, location | `[Component: Domain Model]` | in-process | PP-BOOK-S02, PP-MONEY-S01, PP-ROOM-M02 | ✅ PQ-13, PQ-37 · 📝 SM-08 (HO-M1-03) |
 | Room Night Inventory (`inventory_model`) | Domain Model | SM-07 held and confirmed nights, room replicas | `[Component: Domain Model]` | in-process | PP-BOOK-S02, PP-ROOM-S04 | 📝 SM-07 (HO-M1-03) |
 | Escrow Transaction (`escrow_model`) | Domain Model | SM-09 lifecycle, payee, SM-11 funds status | `[Component: Domain Model]` | in-process | PP-MONEY-U01, PP-MONEY-M03 | 📝 SM-09, SM-11 (HO-M1-03) |
 | Payment Operation (`payment_model`) | Domain Model | SM-10 PayPal operation with idempotency key | `[Component: Domain Model]` | in-process | PP-MONEY-U01 | 📝 SM-10 (HO-M1-03) |
-| Shard Booking Repository (`shard_repository`) | Repository | Maps domain to vn and th shard tables | `[Component: Spring Data JDBC]` | JDBC | BE-U03, PP-BOOK-S02 | ✅ shard PQ-44; 📝 outbox D05 (PQ-48) |
-| Booking Directory Repository (`directory_repository`) | Repository | Maps booking and room locations in global | `[Component: Spring Data JDBC]` | JDBC | BE-U03, BE-M07 | 📝 ghi directory trước D05 §5.3 (PQ-48) |
+| Shard Booking Repository (`shard_repository`) | Repository | Maps domain to vn and th shard tables | `[Component: Spring Data JDBC]` | JDBC | BE-U03, PP-BOOK-S02 | ✅ shard PQ-44; ✅ outbox D05 (PQ-48) |
+| Booking Directory Repository (`directory_repository`) | Repository | Maps booking and room locations in global | `[Component: Spring Data JDBC]` | JDBC | BE-U03, BE-M07 | ✅ ghi directory trước D05 §5.3 (PQ-48) |
 | Shard Routing Cache Client (`routing_cache_client`) | Repository | Caches booking and room shard routes | `[Component: Lettuce]` | RESP | BE-M07, BE-M08 | ✅ Redis PQ-44, PQ-119 |
-| Outbox Relay & Applier (`outbox_relay`) | Hạ tầng | Publishes outbox to Kafka; applies global room directory | `[Component: Spring Boot]` | Kafka, JDBC | BE-U02, INT-U02, PP-MONEY-M03 | 📝 D05 §5.3, D06 §6 (PQ-48, PQ-52) |
+| Outbox Relay & Applier (`outbox_relay`) | Hạ tầng | Publishes outbox to Kafka; applies global room directory | `[Component: Spring Boot]` | Kafka, JDBC | BE-U02, INT-U02, PP-MONEY-M03 | ✅ D05 §5.3 (PQ-48) · ✅ D06 §6 (PQ-52) |
 | PayPal Client (`paypal_client`) | Hạ tầng | Calls PayPal with breaker and idempotency key | `[Component: Resilience4j + HTTP]` | HTTPS | PP-MONEY-U01 | 📝 R13a |
 | API Gateway (`api_gateway`) | Ngoài ranh giới | Routes /bookings and partner status to Booking | `[Container: Spring Cloud Gateway]` | HTTPS | BE-U05, BE-U07 | ✅ D07 (PQ-61) |
 | Discovery Service x 2 (`discovery_service`) | Ngoài ranh giới | One credential per service | `[Container: Eureka]` | HTTPS | BE-U06 | ✅ D07 E9 (PQ-61) |
@@ -85,13 +85,13 @@ Cột "Trạng thái" cho biết căn cứ của trách nhiệm đó: ✅ là đ
 | booking_global (`booking_global`) | Ngoài ranh giới | Booking and room directories | `[Container: PostgreSQL]` | JDBC | BE-U03, BE-M07 | ✅ PQ-44, PQ-119 |
 | Booking Routing Cache (`booking_routing_cache`) | Ngoài ranh giới | Maps bookings and rooms to shards | `[Container: Redis]` | RESP | BE-M07, BE-M08 | ✅ PQ-44, PQ-119 |
 | PayPal Sandbox (`payment_gateway`) | Ngoài ranh giới | Holds escrow, releases and refunds | `[External System: Payment gateway]` | HTTPS | PP-MONEY-U01, ARCH-D02 | ✅ Q-03 (CP làm Authorize + Capture) |
-| Customer Portal (`customer_portal`) | Ngoài ranh giới | Books rooms, pays and reads booking status | `[External System: RoomScanner partner]` | Kafka, HTTPS | INT-U01, PP-BOOK-S01, ARCH-D02 | 🤝 contract PR #3; PQ-53 |
+| Customer Portal (`customer_portal`) | Ngoài ranh giới | Books rooms, pays and reads booking status | `[External System: RoomScanner partner]` | Kafka, HTTPS | INT-U01, PP-BOOK-S01, ARCH-D02 | contract PR #3; ✅ PQ-53 |
 
 **Bảng gán bảng dữ liệu vào Domain Model.** Bốn box Domain Model phủ đủ 11 bảng trong [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d04-service-data-model/erd-per-service/06-booking-service-field-guide|field guide Booking]], cộng hai bảng hạ tầng.
 
 | Domain Model | Bảng | Ghi chú |
 |---|---|---|
-| Reservation | `reservation`, `reservation_guest`, `booking_quote`, `workflow_archive`, `booking_directory` (global), `request_response` | `request_response` là kết quả cuối, ghi trong cùng giao dịch shard (📝 D06 §4, PQ-52) |
+| Reservation | `reservation`, `reservation_guest`, `booking_quote`, `workflow_archive`, `booking_directory` (global), `request_response` | `request_response` là kết quả cuối, ghi trong cùng giao dịch shard (✅ D06 §4, PQ-52) |
 | Room Night Inventory | `room_night_inventory`, `room_replica`, `room_directory_replica` (global) | SM-07 |
 | Escrow Transaction | `escrow_transaction`, `provider_replica` (payee) | SM-09, SM-11 |
 | Payment Operation | `payment_operation` | SM-10, khóa idempotency `{bookingId}-{type}-{attempt}` |
@@ -1070,7 +1070,7 @@ Booking Service chạy 2 instance ở Máy 1 và Máy 2 theo D03 và PLAN-M2-01;
 
 ### 3. Resilience
 
-**Kafka.** Booking Request Listener nhận `rs.booking.*.request` và `pp.pms.*.request` trong một group `pp-booking-requests`; khi một instance chết, partition chuyển sang instance kia (PP-BOOK-U01). Kết quả cuối, thay đổi tồn kho và outbox ghi trong **một giao dịch shard**, nên gửi lại cùng `orderId` hoặc `cancel-{bookingId}` nhận đúng kết quả đã lưu; offset chỉ commit sau khi Kafka xác nhận (📝 D06 §4, PQ-52). Replica Event Listener dùng group theo shard `pp-booking-{vn,th}`. Retry và DLT theo D06 §5.
+**Kafka.** Booking Request Listener nhận `rs.booking.*.request` và `pp.pms.*.request` trong một group `pp-booking-requests`; khi một instance chết, partition chuyển sang instance kia (PP-BOOK-U01). Kết quả cuối, thay đổi tồn kho và outbox ghi trong **một giao dịch shard**, nên gửi lại cùng `orderId` hoặc `cancel-{bookingId}` nhận đúng kết quả đã lưu; offset chỉ commit sau khi Kafka xác nhận (✅ D06 §4, PQ-52). Replica Event Listener dùng group theo shard `pp-booking-{vn,th}`. Retry và DLT theo D06 §5.
 
 **Circuit breaker.** PayPal Client bọc mọi lời gọi PayPal bằng Resilience4j: timeout 5 s, cửa sổ 10 lời gọi, mở khi lỗi từ 50%, chờ 30 s, 2 lời gọi thử; lỗi `4xx` không tính (📝 R13a). Khi breaker mở, lễ tân vẫn duyệt hoặc hủy được, Escrow Service ghi thao tác tiền `REQUESTED` và CP thấy `funds.status = PENDING`. Breaker theo từng instance và gửi lại một lần ở Gateway thuộc D07 (✅ PQ-61).
 

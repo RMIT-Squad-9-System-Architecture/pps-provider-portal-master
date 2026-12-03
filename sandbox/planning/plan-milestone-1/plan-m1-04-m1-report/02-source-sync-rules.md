@@ -6,7 +6,7 @@ aliases: [PLAN-M1-04 Source Sync Rules, Quy tắc đồng bộ report M1]
 # 🔒 PLAN-M1-04 - Quy tắc đồng bộ nguồn cho report M1
 
 > [!abstract] Tóm tắt
-> **Strictly follow, không có ngoại lệ.** Nội dung kỹ thuật của report M1 (chương 1 → 9, abstract, appendix phần contract) **chỉ được lấy từ** [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/00-index|PLAN-M1-02 System Design Walkthrough]] (D01 → D18 và sổ câu hỏi `03-pending-questions/`). Report không bao giờ đi trước walkthrough: thiếu hoặc sai thì sửa walkthrough trước, report sau. Văn phong (R13): xuyên suốt report viết dễ hiểu cho người đọc, chỉ đi vào low level khi thật cần. Quy tắc này được dẫn lại ở AGENTS.md §3g.
+> **Strictly follow, không có ngoại lệ.** Nội dung kỹ thuật của report M1 (chương 1 → 9, abstract, appendix phần contract) **chỉ được lấy từ** [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/00-index|PLAN-M1-02 System Design Walkthrough]] (D01 → D18 và sổ câu hỏi `03-pending-questions/`). Report không bao giờ đi trước walkthrough: thiếu hoặc sai thì sửa walkthrough trước, report sau. Văn phong (R13): xuyên suốt report viết dễ hiểu cho người đọc, chỉ đi vào low level khi thật cần. Bỏ D11, dùng D20 làm BE component diagram thứ hai (R17); sổ PQ PLAN-M1-02 đã clear, viết như quyết định đã chốt (R18). Quy tắc này được dẫn lại ở AGENTS.md §3g.
 
 **Điều hướng:** [[sandbox/planning/plan-milestone-1/plan-m1-04-m1-report/00-index|🏠 PLAN-M1-04]] · ← Prev [[sandbox/planning/plan-milestone-1/plan-m1-04-m1-report/01-overview|Overview]] · Next → [[sandbox/planning/plan-milestone-1/plan-m1-04-m1-report/03-chapter-source-map|Chapter Source Map]]
 
@@ -28,7 +28,7 @@ aliases: [PLAN-M1-04 Source Sync Rules, Quy tắc đồng bộ report M1]
 |---|---|---|
 | R1 | **Một nguồn.** Mỗi câu kỹ thuật, dòng bảng, hình trong report phải có nguồn trong PLAN-M1-02. Không có nguồn thì không viết | Mọi khối có comment `% SRC: Dnn <note>`; mọi hình có `% FIG Fnn` |
 | R2 | **Upstream trước.** Người viết thấy thiếu hoặc sai: sửa note walkthrough (hoặc mở PQ mới trong sổ PLAN-M1-02) trước, rồi mới sửa report. Không vá trực tiếp trong `.tex` | Diff `.tex` không có nội dung mà note nguồn chưa có |
-| R3 | **Chỉ viết như quyết định khi đã chốt.** PQ còn mở: viết là *proposed* và nêu điều kiện; giả định chờ giảng viên: viết *assumption, awaiting lecturer confirmation (Forum D04)*. Walkthrough chưa có (D16, D17, D18 tại 2026-11-29): dùng `\blocked{...}`, không tự viết | `grep -c "\\blocked"` khớp với số ô 🔴 ở bảng chương |
+| R3 | **Chỉ viết như quyết định khi đã chốt.** Từ 2026-12-03 sổ PQ PLAN-M1-02 đã clear, xem R18. PQ còn mở: viết là *proposed* và nêu điều kiện; giả định chờ giảng viên: viết *assumption, awaiting lecturer confirmation (Forum D04)*. Walkthrough chưa có (D16, D17, D18 tại 2026-11-29): dùng `\blocked{...}`, không tự viết | `grep -c "\\blocked"` khớp với số ô 🔴 ở bảng chương |
 | R4 | **Requirement mới thắng.** Clarification hoặc forum ✅ mâu thuẫn walkthrough: dừng, sửa walkthrough theo AGENTS §3d.5, §3e.4, rồi đồng bộ lại report | Trích `CL-NN` / `Forum DNN` ở cột Source |
 | R5 | **Chỉ đồng bộ từ `main`.** Nội dung đang nằm trên nhánh hay PR chưa merge thì chưa đưa vào report | Ghi commit `main` ở cột "Đồng bộ tại" |
 | R6 | **Hình là bản xuất của file nguồn.** Xuất PNG từ file Excalidraw trong sổ hình (F01 → F16), đúng tên file, không chỉnh tay. File nguồn đổi thì xuất lại | Sổ hình ghi commit của file nguồn lúc xuất |
@@ -39,6 +39,11 @@ aliases: [PLAN-M1-04 Source Sync Rules, Quy tắc đồng bộ report M1]
 | R11 | **Format cố định.** Không sửa `preamble.tex` (lề, font, caption, header). Mọi hình đi kèm đoạn "Explanatory note", mọi bảng dùng booktabs có caption | So với `templates/05-milestone-1-report-template/00-index.md` |
 | R12 | **Cổng xuất bản.** Chỉ xuất PDF nộp bài khi: 0 `\tofill`, 0 `\blocked`, 0 "FIGURE PENDING", mọi chương 🟢 và mốc đồng bộ mới hơn commit cuối của nguồn | Checklist ở Build & Export §4 |
 | R13 | **Dễ hiểu trước, low level chỉ khi thật cần.** Xuyên suốt report viết cho người đọc hiểu được ngay: nói hệ thống làm gì và vì sao. Chi tiết low level chỉ đưa vào khi nó là lý do của một quyết định hoặc rubric đòi | Xem §3; rà ở cross-review S2-20 |
+| R14 | **Không dùng em dash.** Strictly follow: không dùng ký tự em dash U+2014 trong Markdown, LaTeX, Mermaid, bảng, chú thích, tiêu đề hoặc nhãn thuộc PLAN-M1-04. Dùng dấu hai chấm, dấu phẩy, dấu chấm phẩy, ngoặc đơn hoặc dấu gạch nối | Kiểm `grep -r` ký tự em dash trong folder PLAN-M1-04 trước khi cross-review |
+| R15 | **Không thêm giả định giới hạn trang.** Không có tối đa hoặc tối thiểu số trang trong nguồn M1 và template hiện có. Dùng yêu cầu định dạng A4 và độ đủ đầy rubric làm cổng chất lượng | Không rút gọn hoặc mở rộng chỉ để đạt số trang giả định |
+| R16 | **Sơ đồ có mặt trong report và trong bộ nộp.** Nhúng bản hình C4/data model vào report; giữ file gốc và SVG có thể mở trong thư mục submission để dùng trong phỏng vấn theo M1-P04 | Checklist submission kiểm đủ hình trong report, nguồn trong thư mục nộp và link không lỗi |
+| R17 | **Bỏ D11, dùng D20.** Strictly follow (người dùng chốt 2026-12-03). Report không lấy [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d11-be-component-room-catalogue-pms/00-index\|D11 PMS Integration]] làm nguồn, không nhúng hình C4 05, không có mục component diagram của PMS Integration Service. BE component diagram thứ hai (ARCH-D02) là [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d20-be-component-catalogue/00-index\|D20 Catalogue Service]] (C4 10, hình F06-0 → F06-3), theo quyết định ngày 2026-12-02 (Forum D07, D10). Chỗ trước đây trích D11 thì thay bằng D20; nội dung tích hợp PMS ở chương 7 lấy từ D06, D18 và Kafka catalog | `grep -rn "D11\|c4-05" documents/reports/m1-report` ra 0 dòng |
+| R18 | **Pending questions đã clear.** Người dùng xác nhận 2026-12-03: mọi câu hỏi trong [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/00-index\|sổ PQ của PLAN-M1-02]] đã giải quyết. Report viết các điểm đó như quyết định đã chốt, không ghi *proposed* hay `\blocked{}` chỉ vì PQ còn mở (thay phần PQ của R3), và không nhắc mã PQ trong câu văn (R13). Không áp dụng cho PQ-201 → PQ-205 của PLAN-M1-04 (thông tin trang bìa, người viết, tên file nộp). Số ước tính chưa đo (CPU, ngưỡng, RAM) vẫn ghi là ước tính, đo ở Milestone 2 | Rà `grep -n "proposed\|blocked" documents/reports/m1-report/chapters/*.tex`; mỗi chỗ còn lại phải có lý do khác PQ |
 
 ## 3. Văn phong (R13)
 
@@ -81,4 +86,4 @@ flowchart LR
 - [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/00-index|PLAN-M1-02 Pending Questions]]
 - [[assignment-requirements/forum-qna/00-index|Forum Q&A]]
 - [[assignment-requirements/clarifications/00-index|Clarifications]]
-- [[AGENTS|Project Rules]] — §3, §3d, §3e, §3g
+- [[AGENTS|Project Rules]]: §3, §3d, §3e, §3g

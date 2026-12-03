@@ -5,18 +5,88 @@
 %   D03 01-service-decomposition-walkthrough
 %   FIG technical-documents/c4/01-context-provider-portal (F01)
 % =============================================================================
+\clearpage
 \section{System Overview}
 \label{sec:overview}
 \subsection{C4 System Context Diagram}
 \label{sec:context}
-% SRC: D02 01-system-context-walkthrough
-\tofill{One sentence introducing the figure.}
+% SRC: D02 01-system-context-walkthrough §2, §3 (C1-C15); technical-documents/c4/01-context-provider-portal §1, §2
+Figure~\ref{fig:context} places the Provider Portal among the people who use it, the partner portal of our squad, the shared PMS, and the third-party services it depends on.
 
 % FIG F01: technical-documents/c4/01-context-provider-portal.excalidraw.md
-\reportfigure{c4-01-context.png}{0.95\textwidth}{C4 System Context diagram of the Provider Portal.}{fig:context}
-\noindent\textbf{Explanatory note.} \tofill{Actors, external systems (Customer Portal, PMS, partner squad, email, payment), and key relationships.}
+% Wide diagram (about 2:1): upright, widened into the side margins (8 mm from the
+% paper edge) so the labels stay readable. Same caption and label as \reportfigure.
+\begin{figure}[H]
+\centering
+\IfFileExists{figures/figure-1-c4-system-context.png}%
+  {\makebox[\textwidth][c]{\includegraphics[width=\dimexpr\paperwidth-16mm\relax,keepaspectratio]{figures/figure-1-c4-system-context.png}}}%
+  {\fbox{\parbox[c][4cm][c]{0.9\textwidth}{\centering\small
+    \textbf{[FIGURE PENDING]}\\[1mm]\texttt{figures/figure-1-c4-system-context.png}}}}%
+\caption{C4 System Context diagram of the Provider Portal.}
+\label{fig:context}
+\end{figure}
+% SRC: technical-documents/c4/01-context-provider-portal §2 (elements, boundaries), §3 (relationships 1-16), §7 (O1-O6);
+%      D02 01-system-context-walkthrough §3 C1-C15, §4
+\noindent\textbf{Explanatory note.} The diagram has one system in scope, the Provider Portal, built as a React single-page application on top of Spring Boot microservices. Solid lines are synchronous calls; dashed lines are Kafka messages. Dashed frames only group systems by who owns them: our squad (Provider Portal and Customer Portal), third-party services, and the PMS network shared with the partner squad. They are grouping boundaries, not containers, so the diagram stays at the Context level.
+
+Table~\ref{tab:context-elements} explains each element around the Provider Portal and how it interacts with the PP.
+
+\begin{table}[H]
+\centering
+\caption{Elements of the System Context diagram and their interactions with the Provider Portal.}
+\label{tab:context-elements}
+\small
+\begin{tabularx}{\textwidth}{@{}L{2.2cm}L{2.5cm}X L{3.0cm}@{}}
+\toprule
+\textbf{Group} & \textbf{Element} & \textbf{Role and interaction with the PP} & \textbf{Requirements} \\
+\midrule
+People & Accommodation Provider & The only person who uses the PP. It holds one account, which the receptionist also uses to manage rooms and approve bookings & PP-REG-S01, PP-ROOM-S01 \\
+ & Guest & Drawn to show that guests reach the PP only through the Customer Portal, which lets a booking be traced end to end & M1-P02 \\
+\midrule
+Partner portal & Customer Portal & Sends search, quote, booking, cancellation and eligibility requests to the PP over Kafka; the PP replies on separate response topics. The PP also uses Kafka to ask the CP for rating statistics and to publish event notices. Two lookups, the list of cities and the status of a booking, are plain REST calls, as agreed in the squad API contract & INT-U01, INT-U02, PP-RATING-U01, PP-EVENT-U01 \\
+\midrule
+Shared PMS network & Shared PMS & The PP publishes its shared rooms to the PMS, which keeps a copy so the partner squad can still see them while the PP is down. When a partner-squad customer books one of our rooms, the PMS forwards the booking to the PP, because the PP owns the reservation and the receptionist still approves it. The message format is fixed in the PMS contract that both squads keep & PP-PMS-S02, BE-U09 \\
+ & Partner Squad RoomScanner & Shares its own rooms through the PMS and reads the rooms the PP has published & BE-U09 \\
+\midrule
+Third-party services & Google Identity & Single sign-on provider for sign-up and sign-in & PP-REG-U01, PP-LOGIN-U01 \\
+ & Email Service & Delivers account activation links & PP-REG-S03 \\
+ & PayPal Sandbox & Holds escrow payments: the CP authorises and captures the guest's payment, and the PP later releases it to the provider or refunds the guest. The provider also approves the 200~USD PMS subscription payment on PayPal & PP-MONEY-U01 (bonus), PP-PMS-S01 \\
+ & Cloudflare R2 & Stores room images and provider logos and serves them through public URLs & PP-ROOM-S05, PP-PROFILE-M01 \\
+\bottomrule
+\end{tabularx}
+\end{table}
 
 \subsection{Service Decomposition}
 \label{sec:decomposition}
-% SRC: D03 01-service-decomposition-walkthrough (service list, data ownership)
-\tofill{Bounded contexts and the list of microservices with the data each owns.}
+% SRC: D03 01-service-decomposition-walkthrough §2 (T1, T2, T4), §3 (service list, instances), §4 (data ownership)
+%      synced 2026-11-30 from commit 62c5d7b
+The PP backend is split into seven business microservices (Table~\ref{tab:services}). Each service owns its data in its own database and never reads another service's database (BE-U03); services that need the data keep a read-only copy refreshed by Kafka events, and services talk to each other only through Kafka (BE-U02). We drew the boundaries so that each business rule is checked inside one service and one transaction, each Kafka topic agreed with the CP has exactly one owner, and each external system is called by as few services as possible.
+
+\begin{table}[H]
+\centering
+\caption{Provider Portal microservices and infrastructure, their responsibilities and the data they own.}
+\label{tab:services}
+\small
+\begin{tabularx}{\textwidth}{@{}L{2.3cm}X L{4.4cm}c@{}}
+\toprule
+\textbf{Service} & \textbf{Responsibility} & \textbf{Data it owns} & \textbf{Inst.} \\
+\midrule
+Account & Registration, activation, sign-in (email, phone, Google), encrypted tokens and revocation on logout, public profile and logo, the provider's PayPal payee & Accounts, profiles, refresh tokens; sharded by country of residence & 2 \\
+Catalogue & Branches, room listings and quantities, room images, amenities, room archive, discount packages, list of cities & Branches, rooms, images, discounts; sharded by the branch's country & 1 \\
+Search & Answers CP searches for providers and rooms (filters, full-text search (bonus), pagination); gives Event Notification the top two providers of a city & No primary data: a read model built from copies of providers, rooms, availability and ratings & 2 \\
+Booking & Quote, booking, room hold, approval by the owning provider, cancellation, outcome to the CP, bookings forwarded by the PMS; escrow release and refund with PayPal (bonus) & Reservations, real room availability, escrow payments; sharded by the branch's country & 2 \\
+Rating & Requests rating statistics from the CP over Kafka, matches replies, resends, pushes summaries to Search & A cached copy of the CP's ratings (the CP owns them) & 1 \\
+Event Notification (bonus) & Schedules favourite-region events from the CP, asks Search for the top two providers, publishes one notification per favourite & Notification schedules & 1 \\
+PMS Integration & PMS subscription (200~USD per year via PayPal), publishing and withdrawing shared rooms, forwarding PMS bookings to Booking & Subscriptions, their payments, room publications & 1 \\
+\midrule
+\multicolumn{4}{@{}l}{\textit{Infrastructure (not business services)}} \\
+API Gateway & Single entry for all REST calls from the Web App and the CP; routes through Discovery, limits request rates, checks tokens and the CP's partner key, breaks circuits per instance & None; rate counters are kept in memory & 1 \\
+Discovery Service & Every service registers and sends heartbeats with its own credential; the Gateway looks up live instances here & Registry of live instances, copied between the two peers & 2 \\
+Kafka Broker & All service-to-service messages, and messages with the CP and the Shared PMS & Topics; one broker shared with the CP & 1 \\
+Cloudflare R2 & External object storage for room images and provider logos, served by public URL & Image files; each bucket belongs to Catalogue or Account & -- \\
+\bottomrule
+\end{tabularx}
+\par\vspace{2pt}{\raggedright\footnotesize\textit{Inst.\ is short for Instances: the number of instances we plan to deploy.}\par}
+\end{table}
+
+Account, Search and Booking run two instances because each has a failover or redundancy requirement (PP-LOGIN-U06, PP-BOOK-U01, and at least two responders per Kafka request topic in the squad contract). Chapter~\ref{sec:backend} shows how the services and the infrastructure connect.
