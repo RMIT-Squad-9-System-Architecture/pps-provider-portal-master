@@ -16,6 +16,7 @@
 \usepackage{enumitem}
 \usepackage{listings}
 \usepackage[hidelinks]{hyperref}
+\usepackage{xurl} % long URLs (Appendix I) may break at any character
 \usepackage[table]{xcolor}
 \usepackage{setspace}
 \usepackage{float}
@@ -25,6 +26,8 @@
 \setlist{nosep}
 \setlength{\parindent}{0pt}
 \newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+% X columns are ragged right like L columns: long \texttt table names otherwise leave underfull lines
+\renewcommand{\tabularxcolumn}[1]{>{\raggedright\arraybackslash}p{#1}}
 \lstset{basicstyle=\ttfamily\small,breaklines=true,columns=fullflexible,keepspaces=true,frame=single,xleftmargin=4pt,xrightmargin=4pt}
 
 % ---------------- Placeholder markers ----------------------------------------
@@ -38,6 +41,8 @@
 \newcommand{\tofill}[1]{\textbf{[TO FILL: #1]}}
 \newcommand{\blocked}[1]{\textbf{\textcolor{red}{[BLOCKED: #1]}}}
 \newcommand{\pending}[1]{\textbf{\textcolor{orange}{[PENDING: #1]}}}
+% Link to an issue of the PP repository on the GitHub Project board, printed as #NN.
+\newcommand{\issuelink}[1]{\href{https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/#1}{\##1}}
 
 % ---------------- Figure macro -----------------------------------------------
 % \reportfigure{<file in figures/ with extension>}{<width>}{<caption>}{<label>}

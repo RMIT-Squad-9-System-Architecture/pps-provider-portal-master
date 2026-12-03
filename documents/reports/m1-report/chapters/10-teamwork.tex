@@ -18,7 +18,7 @@ The team works in one-week sprints. Each sprint opens with a planning meeting an
 \paragraph{Communication.} Microsoft Teams is used for meetings, stand-ups (sometimes asynchronously, as a thread in which each member posts what they did, will do and what blocks them) and task announcements. A team Messenger group is used for technical discussion and review inside the team, and a squad Messenger group for integration topics with the Customer Portal team.
 
 % SRC: PLAN-M1-01 01-overview §5 (D1-D5); Forum D02 (board, columns)
-\paragraph{Task management and Definition of Done.} Every task is a GitHub issue on the GitHub Project board, with an assignee, a reviewer, a deadline and an effort estimate, as the lecturer requires \cite{forum}. Each issue carries a checkbox Definition of Done (TW-U01):
+\paragraph{Task management and Definition of Done.} Every task is a GitHub issue on the GitHub Project board (\url{https://github.com/orgs/RMIT-Squad-9-System-Architecture/projects/1}), with an assignee, a reviewer, a deadline and an effort estimate, as the lecturer requires \cite{forum}; the lecturer has access to the board. Figures~\ref{fig:board-view} and~\ref{fig:board-table} show its two views and Table~\ref{tab:board-links} (Appendix~I) lists direct links to it and to the repositories. Each issue carries a checkbox Definition of Done (TW-U01):
 \begin{itemize}
   \item D1: assignee, reviewer, deadline and effort filled in, and the issue is on the board;
   \item D2: the work is committed or in a pull request, linked from the issue;
@@ -26,31 +26,53 @@ The team works in one-week sprints. Each sprint opens with a planning meeting an
   \item D4: the related indexes, technical documents and design rationales are updated;
   \item D5: the issue moved through In Progress, Review, Staging and Done without skipping a column;
 \end{itemize}
-plus the task's own criteria from the sprint backlog. Stand-up minutes go to the board's Documentation column and retrospective minutes to the Retrospective Meeting column.
+plus the task's own criteria from the sprint backlog. Meeting minutes are posted to the board's Documentation column within 24 hours. Figure~\ref{fig:board-issue} shows one finished task with its checkbox Definition of Done and its board fields.
 
-% SRC: meeting-minutes sprint 1 (22/11 planning, 24/11 stand-up, 27/11 lecturer meeting, 28/11 team meeting,
-%      30/11 retrospective) and sprint 2 (30/11 planning, 01/12 stand-up)
-\paragraph{How the sprints ran.} Table~\ref{tab:meetings} lists the meetings recorded so far and what each decided.
+% SCREENSHOT PLACEHOLDERS: drop the PNG files into figures/ with exactly these names and rebuild;
+% until then the macro prints a framed "FIGURE PENDING" box.
+\reportfigure{figure-36a-board-view.png}{\textwidth}{Board View of the GitHub Project board: one column per status.}{fig:board-view}
+
+\noindent\textbf{Explanatory note.} Each card is one GitHub issue. The Board View groups the cards by status, from Product Backlog through Sprint Backlog, In-Progress and Review to the columns on the right (Figure~\ref{fig:board-minutes}). At the time of the screenshot Milestone~1 is finished, so the Product Backlog already holds the Milestone~2 Epics (API Gateway, Account Service, multi-language web app, PMS Integration Service), each with a progress bar over its user stories.
+
+\reportfigure{figure-36b-table-view.png}{\textwidth}{Table View of the GitHub Project board with the status options.}{fig:board-table}
+
+\noindent\textbf{Explanatory note.} The Table View lists every issue in creation order with its assignee and status, starting with the Sprint~1 planning minutes and the first Sprint~1 tasks. The open status menu shows the eight columns of the workflow: Product Backlog, Sprint Backlog, In-Progress, Review, Staging, Deployment, Done and Documentation; Deployment is used from Milestone~2, when services are deployed.
+
+\reportfigure{figure-37-board-issue-dod.png}{\textwidth}{A finished task (issue \#24, backend container diagram) with its checkbox Definition of Done and board fields.}{fig:board-issue}
+
+\noindent\textbf{Explanatory note.} The issue body holds the common Definition of Done D1 to D5 and the task's own criteria, all ticked once their evidence existed; each item names the requirement it serves. The side panel shows the board fields: status Done, deadline 28 November 2026, effort 6 hours, the task reviewer (Tran Nhat Minh), Sprint~1 and Milestone~1.
+
+% SRC: meeting-minutes sprint 1 (22/11 planning, 24/11 stand-up, 27/11 lecturer meeting, 28/11 stand-up,
+%      30/11 retrospective) and sprint 2 (30/11 planning, 01/12 and 02/12 stand-ups, 02/12 squad meetings);
+%      board issues #4, #82, #95, #98, #114, #115, #132, #140, #141, #142 (Documentation column)
+\paragraph{How the sprints ran.} Table~\ref{tab:meetings} lists every meeting of Milestone~1; each row links to its minutes on the GitHub Project board (Documentation column), and Figure~\ref{fig:board-minutes} shows that column.
 
 \begin{table}[H]
 \centering
-\caption{Meetings of Milestone 1 and their main outcomes.}
+\caption{Meetings of Milestone 1, their main outcomes and their minutes on the GitHub Project board.}
 \label{tab:meetings}
 \small
-\begin{tabularx}{\textwidth}{@{}L{2.0cm}L{3.0cm}X@{}}
+\begin{tabularx}{\textwidth}{@{}L{1.8cm}L{2.8cm}XL{1.5cm}@{}}
 \toprule
-\textbf{Date} & \textbf{Meeting} & \textbf{Main outcome} \\
+\textbf{Date} & \textbf{Meeting} & \textbf{Main outcome} & \textbf{Minutes} \\
 \midrule
-22/11/2026 & Sprint 1 planning & One-week sprint rhythm; working rules for the repository; ambiguities in the brief; five actions: choose the countries, research hosting, a Kubernetes practice service, the first design and data model draft, questions for the lecturer \\
-24/11/2026 & Stand-up & Deployment strategy for Milestone~2; the PP designs the PMS proactively and hands it to the other teams; designs D05 to D18 split into three batches with deadlines \\
-27/11/2026 & Progress meeting with the lecturer & The lecturer judged the way the team organises and manages work as fine and asked for a better presentation; the lecturer was added to the GitHub Project board \\
-28/11/2026 & Team meeting & Open design deadlines moved to 29/11; monitoring kept to managed Google Cloud services; consultation requests and a question on splitting diagrams into views prepared \\
-30/11/2026 & Sprint 1 retrospective & Audit of Sprint~1 designs, readability fixes to the container diagram, unfinished work carried over to Sprint~2 \\
-30/11/2026 & Sprint 2 planning & Image upload flow design, report set-up, squad data model deadline for the CP, PMS integration owner \\
-01/12/2026 & Stand-up (asynchronous) & Impact of new forum answers and announcements on the design, consultation booking, client-side multi-language design, PMS integration progress, closing design decisions for the report \\
+22/11/2026 & Sprint 1 planning & One-week sprint rhythm; working rules for the repository; ambiguities in the brief; five actions: choose the countries, research hosting, a Kubernetes practice service, the first design and data model draft, questions for the lecturer & \issuelink{4} \\
+24/11/2026 & Stand-up & Deployment strategy for Milestone~2; the PP designs the PMS proactively and hands it to the other teams; designs D05 to D18 split into three batches with deadlines & \issuelink{82} \\
+27/11/2026 & Progress meeting with the lecturer & The lecturer judged the way the team organises and manages work as fine and asked for a better presentation; the lecturer was added to the GitHub Project board & \issuelink{95} \\
+28/11/2026 & Stand-up & Open design deadlines moved to 29/11; monitoring kept to managed Google Cloud services; consultation requests and a question on splitting diagrams into views prepared & \issuelink{98} \\
+30/11/2026 & Sprint 1 retrospective & Audit of Sprint~1 designs, readability fixes to the container diagram, unfinished work carried over to Sprint~2 & \issuelink{115} \\
+30/11/2026 & Sprint 2 planning & Image upload flow design, report set-up, squad data model deadline for the CP, PMS integration owner & \issuelink{114} \\
+01/12/2026 & Stand-up (asynchronous) & Impact of new forum answers and announcements on the design, consultation booking, client-side multi-language design, PMS integration progress, closing design decisions for the report & \issuelink{132} \\
+02/12/2026 & Stand-up (on campus) & All remaining open design questions closed before the report freeze; report chapters and submission tasks split between the three members; meeting with the CP team booked & \issuelink{140} \\
+02/12/2026 & Squad meeting with the CP team & Both teams checked the merged squad data model entity by entity; the two versions match and it is final for Milestone~1 & \issuelink{142} \\
+02/12/2026 & Meeting with Squad 10 & Squad~10 builds on the PMS design our squad started; both squads work in one shared PMS repository through pull requests & \issuelink{141} \\
 \bottomrule
 \end{tabularx}
 \end{table}
+
+\reportfigure{figure-38-board-documentation-column.png}{0.85\textwidth}{Done and Documentation columns of the GitHub Project board.}{fig:board-minutes}
+
+\noindent\textbf{Explanatory note.} The Done column holds the 67 finished tasks of Milestone~1. Each of the 10 cards in the Documentation column is the minutes of one meeting in Table~\ref{tab:meetings}, written from the same template (agenda, did / do / blocks per member for stand-ups, decisions, action items with owner and deadline) and posted within 24 hours of the meeting.
 
 % SRC: HO-M1-01 (contract v0.2.0); D16 walkthrough §1 (contract 1.0.0 merged d290c63); D18 (pms-master PRs #6, #11)
 \paragraph{Working with the partner teams.} The API contract with the CP lives in a shared repository; every change goes through a pull request reviewed by both teams, and version 1.0.0, with JSON request and response examples for each endpoint and topic (TW-U04), was merged on 1 December 2026. The squad data model was merged by the CP team from both teams' models before the integration deadline of 2 December set at our Sprint~2 planning (Section~\ref{sec:squad-model}). For the PMS, our team wrote the Provider Portals part of the contract with the partner squad in the shared PMS repository.

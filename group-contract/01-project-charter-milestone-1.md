@@ -26,7 +26,7 @@ status: draft
 | Squad name | Squad 9 - RoomScanner (Group [TO FILL: A or B]) |
 | Team code | Team 17 - Provider Portal (partner team: Team 18 - Customer Portal) |
 | Project manager | [TO FILL: team representative; Luong Chi Bach facilitates all sprint meetings] |
-| Team members | Luong Chi Bach (s4029308) · Tran Nhat Minh (s3977767) · Tran Dinh Hai (s4041605) |
+| Team members | Luong Chi Bach (s4029308) · Tran Nhat Minh (s3977767) · Tran Dinh Hai (s3944192) |
 | Stakeholders | Lecturers: Trinh Tuan Dat; [TO FILL: full name of Tri Huynh]. Partner teams: Team 18 (Customer Portal, Squad 9); Squad 10 (Teams 19, 20) for the shared PMS |
 | Expected start date | 22 November 2026 (Sprint 1 Planning) |
 | Expected date of completion | 13 January 2027, 18:00 (Milestone 2 deadline) |
@@ -80,7 +80,7 @@ By signing below, each member commits to the objectives, rules, and guidelines o
 
 | Member 1 | Member 2 | Member 3 |
 |---|---|---|
-| Luong Chi Bach (s4029308) | Tran Nhat Minh (s3977767) | Tran Dinh Hai (s4041605) |
+| Luong Chi Bach (s4029308) | Tran Nhat Minh (s3977767) | Tran Dinh Hai (s3944192) |
 | [TO FILL: signature] | [TO FILL: signature] | [TO FILL: signature] |
 
 ## 🔗 Liên kết kiến thức

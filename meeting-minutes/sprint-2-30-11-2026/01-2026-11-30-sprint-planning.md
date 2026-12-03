@@ -25,7 +25,7 @@ github-board-uploaded: true
 | Ngày / giờ | 2026-11-30, [CẦN ĐIỀN: HH:mm-HH:mm] |
 | Loại họp | Sprint Planning (Sprint 2), họp gộp với Sprint 1 Retrospective |
 | Kênh | [CẦN ĐIỀN] |
-| Có mặt | [CẦN ĐIỀN: xác nhận] 1. Luong Chi Bach (s4029308)<br>2. Tran Nhat Minh (s3977767)<br>3. Tran Dinh Hai (s4041605) |
+| Có mặt | [CẦN ĐIỀN: xác nhận] 1. Luong Chi Bach (s4029308)<br>2. Tran Nhat Minh (s3977767)<br>3. Tran Dinh Hai (s3944192) |
 | Vắng (lý do) | [CẦN ĐIỀN] |
 | Chủ trì / Thư ký | Luong Chi Bach (s4029308) / Luong Chi Bach (s4029308) |
 

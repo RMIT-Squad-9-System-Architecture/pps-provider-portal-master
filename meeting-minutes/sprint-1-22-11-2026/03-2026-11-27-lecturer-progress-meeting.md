@@ -31,7 +31,7 @@ github-board-uploaded: true
 | Ngày / giờ | 2026-11-27, [CẦN ĐIỀN: HH:mm-HH:mm] |
 | Loại họp | Lecturer meeting (Progress Meeting tuần 5, [[assignment-requirements/milestone-1/02-milestone-1-progress-meeting\|thông báo]]) |
 | Kênh | Microsoft Teams - kênh của giảng viên |
-| Có mặt | Giảng viên: Trinh Tuan Dat (`DatTrinhRMIT`)<br>Team: 1. Luong Chi Bach (s4029308)<br>2. Tran Nhat Minh (s3977767)<br>3. Tran Dinh Hai (s4041605) |
+| Có mặt | Giảng viên: Trinh Tuan Dat (`DatTrinhRMIT`)<br>Team: 1. Luong Chi Bach (s4029308)<br>2. Tran Nhat Minh (s3977767)<br>3. Tran Dinh Hai (s3944192) |
 | Vắng (lý do) | Không |
 | Chủ trì / Thư ký | Luong Chi Bach (s4029308) / Luong Chi Bach (s4029308) |
 

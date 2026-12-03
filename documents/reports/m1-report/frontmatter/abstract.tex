@@ -1,4 +1,11 @@
 % SRC: written LAST, only from chapters already synced (PLAN-M1-04 §03, row 00), 2026-12-03
 \section*{Abstract}
 \noindent This report presents the Milestone~1 design of the Provider Portal, the subsystem of the RoomScanner ecosystem in which accommodation providers in Vietnam and Thailand manage their profile, branches, rooms, discounts and bookings. Every area targets the Ultimo tier. The backend consists of seven microservices, each owning its data, behind an API Gateway with rate limiting and circuit breakers, registered in a credentialed service discovery, and communicating through Kafka using an outbox so that no event is lost. Data is split into Vietnam, Thailand and global shards, with Redis for sessions and token revocation and Elasticsearch for full-text search. The Customer Portal reaches the Provider Portal through Kafka request/response with correlation IDs and bounded resends; payments are held in PayPal escrow until check-in. The mandatory shared PMS, built with a partner squad, lets our providers publish rooms and receive partner bookings. The frontend uses headless components. The report explains the trade-offs accepted for this, notably a single data machine without standby and estimates still to be measured in Milestone~2.
+
+\vspace{6mm}
+% Requested by the team 2026-12-04: full-size diagrams on OneDrive and in the submission folder
+\noindent\fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule}{%
+\textbf{Note on the diagrams.} Some diagrams are large and may be hard to read at page size. The full-resolution image of every figure in this report is available in our shared OneDrive folder:\\
+\url{https://rmiteduau-my.sharepoint.com/:f:/g/personal/s4029308_rmit_edu_vn/IgCQrI4nF5sfS5M2S4iZ81dnAf51WGtZTWXywlR1TCW55_Q?e=jaapl2}\\
+The same files are also submitted with this report in the \texttt{diagrams} folder.}}
 \newpage

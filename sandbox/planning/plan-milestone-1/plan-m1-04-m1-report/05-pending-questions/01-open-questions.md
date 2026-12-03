@@ -13,7 +13,7 @@ aliases: [PLAN-M1-04 Open Questions]
 | Mã | Câu hỏi | Đề xuất / giả định đang dùng | Ai chốt | Trạng thái |
 |---|---|---|---|---|
 | PQ-201 | Trang bìa: tên môn, tên school, tên team, nhãn squad, campus ghi thế nào? | Squad: "Squad 9" (theo forum D03, D04). Các trường khác giữ `[TO FILL]` | Người dùng | ⏳ Mở |
-| PQ-202 | Danh sách thành viên và mã sinh viên trên trang bìa | Đã biết từ forum: Luong Chi Bach (s4029308), Tran Dinh Hai (s4041605). Tran Nhat Minh và thành viên khác (nếu có) chờ xác nhận | Người dùng | ⏳ Mở |
+| PQ-202 | Danh sách thành viên và mã sinh viên trên trang bìa | Luong Chi Bach (s4029308), Tran Nhat Minh (s3977767), Tran Dinh Hai (s3944192). 2026-12-04: người dùng xác nhận MSSV của Tran Dinh Hai là s3944192 (bài forum D02, D04 ký s4041605, giữ nguyên vì là trích dẫn) | Người dùng | ⏳ Mở |
 | PQ-203 | Ai viết chương 7 (Integration & PMS), 8 (Deployment), 9 (Quality attributes)? Backlog S2-16 → S2-18 chưa giao | Theo người làm design: 7 → Tran Nhat Minh (D06, D11), 8 → Tran Dinh Hai (D15), 9 → người làm D17 | Team | ⏳ Mở |
 | PQ-204 | Có đưa 8 ERD theo từng service vào report không? | Đưa vào Appendix (mỗi service một hình), thân bài chỉ để ERD tổng F02 | Người dùng | ⏳ Mở |
 | PQ-205 | Tên file PDF và cấu trúc folder trong zip nộp | `PP-Squad9-M1-Report.pdf` trong folder của team PP | Người dùng | ⏳ Mở |
