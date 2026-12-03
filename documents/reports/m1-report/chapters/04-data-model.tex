@@ -4,34 +4,196 @@
 %   D04 02-data-model-walkthrough, 04-sharding-strategy-explained,
 %       erd-per-service/*-field-guide, 01-provider-portal-erd-all-services-v02
 %   D05 01-data-storage-strategy-walkthrough
-%   D16 (squad data model)  -> EMPTY on 2026-11-29: BLOCKED
+%   D16 (squad data model)  -> walkthrough still EMPTY on 2026-11-30: BLOCKED
+%       (CP merged the squad ERD in cps-customer-portal-master PR #126;
+%        awaiting Bach review and CP conflict fix)
 %   Forum D01 (notation, merged squad model), Forum D05 (quantity),
 %   Forum D06 (identical squad model, integration deadline)
 % =============================================================================
 \section{Data Model}
 \label{sec:datamodel}
 \subsection{Notation and Conventions}
-% SRC: D04 02-data-model-walkthrough; erd-per-service/01-legend-and-common-tables-field-guide; Forum D01
-\tofill{Single ERD notation agreed with the Customer Portal team; how cross-service references are drawn (reference-by-ID vs FK) -- used consistently \cite{forum}.}
+% SRC: Forum D01 02-answer (Q1-Q3); 03-pending-questions/06-cp-alignment-2026-11-24 C1, C3 (CP K45, K46; PQ-07 closed)
+%      synced 2026-11-30
+The notation is aligned with our partner team in the same squad, the Customer Portal (CP) team (Team~18). We use crow's-foot ERDs, and the CP team adopted our full set of conventions, so every Provider Portal (PP) diagram in this chapter and the merged squad model use the same symbols. Both teams draw in Excalidraw.
+
+% Legend figure moved to Appendix D (supporting figure, not a required diagram).
+The legend that every ERD in this chapter follows, and the two common tables present in every service database, are shown in \appfig{fig:erd-legend}{D}.
+
+
+% SRC: erd-per-service/01-legend-and-common-tables-field-guide §1, §2; D04 02-data-model-walkthrough (Notation, stub rules)
+\begin{table}[H]
+\centering
+\caption{ERD notation used by both portals of the squad.}
+\label{tab:erd-notation}
+\small
+\begin{tabularx}{\textwidth}{@{}L{4.2cm}X@{}}
+\toprule
+\textbf{Symbol} & \textbf{Meaning} \\
+\midrule
+Crow's-foot line ends & How many rows on that side relate to one row on the other side: exactly one, zero or one, one or many, zero or many \\
+Solid line & Foreign key inside the same database; the database enforces it \\
+Dashed line & Reference by ID with no database constraint: to another service, between the global and the country parts of one service, or to object storage \\
+Grey stub table with a dashed border & A ``ref only'' copy of another service's table showing just its key. It sits outside the service boundary, with one frame per referenced service \\
+Key column: \texttt{PK}, \texttt{FK}, \texttt{UK}, \texttt{SK}, \texttt{RF} & Primary key, foreign key in the same database, unique key, shard key (the column that decides which country database holds the row), and reference by ID. Combinations such as \texttt{PK,FK} carry both meanings \\
+\texttt{ENUM(A, B, C)} & Lists every allowed value, spelled as in the squad API contract \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% SRC: D04 02-data-model-walkthrough (cross-service references, replicated reference tables); Forum D01 Q2, Q3
+\paragraph{Cross-service references.} Each microservice owns its database (BE-U03), so the ERD is grouped into one boundary per service, as the lecturer suggested \cite{forum}. A foreign key cannot cross a service boundary. A column that points to another service's data is therefore marked \texttt{RF} and drawn as a dashed line to a grey stub of that table: we use reference by ID, never a cross-service foreign key. The lecturer accepts either style when it is applied consistently \cite{forum}, and we apply this one in every diagram. Solid foreign-key lines appear only inside one database, for example between a branch and its rooms. The small reference tables of countries and cities are copied into every country database, so they keep solid lines there.
+
+% SRC: 06-cp-alignment-2026-11-24 C1 (CP K45)
+\paragraph{Naming.} Tables use singular \texttt{snake\_case} names. Archived records live in tables named \texttt{archived\_<name>}. Every database contains the same two messaging tables, \texttt{outbox\_message} and \texttt{processed\_message}, which Section~\ref{sec:storage} explains.
 
 \subsection{Provider Portal Data Model (per Service Boundary)}
 % FIG F02: d04-service-data-model/01-provider-portal-erd-all-services-v02.excalidraw.md
-\reportfigure{erd-pp-all-services.png}{\textwidth}{Provider Portal ERD grouped by microservice (database per service).}{fig:erd-pp}
+\reportfigure{figure-2-pp-erd-all-services.png}{\textwidth}{Provider Portal ERD grouped by microservice (database per service).}{fig:erd-pp}
 % SRC: D04 02-data-model-walkthrough; erd-per-service/*-field-guide
-\noindent\textbf{Explanatory note.} \tofill{Entities, relationships, how each mandatory feature is supported (M1-D01, M1-P01).}
+\noindent\textbf{Explanatory note.} The figure places the seven service databases side by side: Account and Catalogue in the first row, Booking and Search in the second, Rating and Event Notification in the third, and PMS Integration at the bottom. Each coloured frame is one service boundary and therefore one database (BE-U03). Solid lines stay inside a frame; every line that leaves a frame is dashed and ends at a grey ``ref only'' stub, because a service refers to another service's data only by ID. The per-service views, with a field guide for every table, are in the submission folder. Table~\ref{tab:erd-tables} lists the main tables and Table~\ref{tab:erd-coverage} shows how they support each feature group.
+
+% SRC: D04 02-data-model-walkthrough §3 (tables per service), §4 (cross-service references)
+\begin{table}[H]
+\centering
+\caption{Main tables per service (shard = one copy per country database; global = the unsharded database).}
+\label{tab:erd-tables}
+\small
+\begin{tabularx}{\textwidth}{@{}L{2.6cm}X@{}}
+\toprule
+\textbf{Service} & \textbf{Tables and their purpose} \\
+\midrule
+Account & Shard: \texttt{provider\_account} (all registration fields), \texttt{provider\_profile}, \texttt{sso\_identity} (Google link), \texttt{activation\_token}, \texttt{login\_attempt}, \texttt{account\_lock}, \texttt{refresh\_token}. Global: \texttt{account\_directory} (unique email and phone across the subsystem, and which shard holds the account), \texttt{country\_shard\_map}, \texttt{shard\_migration} \\
+Catalogue & Shard: \texttt{branch}, \texttt{room\_listing} (quantity = number of rooms of one room type), \texttt{room\_image}, \texttt{room\_amenity}, \texttt{archived\_room\_listing}; reference data \texttt{country}, \texttt{city} copied to every shard. Global: \texttt{discount\_package}, \texttt{room\_directory} \\
+Search & Shard: provider, branch and room search documents, \texttt{room\_night\_availability}, \texttt{rating\_summary\_snapshot}. Global: \texttt{provider\_shard\_directory}. All rows are copies fed by events \\
+Booking & Shard: \texttt{reservation}, \texttt{reservation\_guest}, \texttt{booking\_quote}, \texttt{room\_night\_inventory}, \texttt{workflow\_archive}, \texttt{escrow\_transaction} and \texttt{payment\_operation} (bonus), plus read copies of rooms and providers. Global: \texttt{booking\_directory}, \texttt{room\_directory\_replica} \\
+Rating & \texttt{rating\_request} (correlation ID, retry count), statistics results per subcategory and predefined option, \texttt{review\_snapshot}, \texttt{provider\_rating\_summary} \\
+Event Notification & \texttt{event\_favorite\_schedule}, \texttt{event\_suggestion}, \texttt{suggested\_provider} (bonus) \\
+PMS Integration & \texttt{pms\_subscription}, \texttt{pms\_subscription\_payment}, \texttt{shared\_room\_publication}, \texttt{pms\_forwarded\_booking}, \texttt{partner\_rating\_snapshot}, and read copies of listings, branches and providers used to build what is published \\
+Every service & \texttt{outbox\_message}, \texttt{processed\_message} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% SRC: D04 02-data-model-walkthrough §6 (requirement coverage)
+\begin{table}[H]
+\centering
+\caption{How the data model supports each feature group.}
+\label{tab:erd-coverage}
+\small
+\begin{tabularx}{\textwidth}{@{}L{2.4cm}L{3.6cm}X@{}}
+\toprule
+\textbf{Feature group} & \textbf{Requirements} & \textbf{Where the data lives} \\
+\midrule
+Registration & PP-REG-S01--S04, M03, U01--U03 & \texttt{provider\_account}; uniqueness in \texttt{account\_directory}; \texttt{activation\_token}; \texttt{sso\_identity} (password is optional for Google accounts) \\
+Sign-in & PP-LOGIN-S01, M01--M04, U01--U04 & Failed-login counter and revocations in Redis; \texttt{login\_attempt}, \texttt{account\_lock}, \texttt{refresh\_token} \\
+Profile & PP-PROFILE-S01, M01, U01, U02 & \texttt{provider\_profile}, logo object key, \texttt{shard\_migration} when the country of residence changes \\
+Rooms & PP-ROOM-S01--S06, M01, M02 & \texttt{branch} with \texttt{city}, \texttt{room\_listing}, \texttt{room\_image}, seven fixed amenities, \texttt{archived\_room\_listing}, \texttt{workflow\_archive} \\
+Search & PP-SEARCH-S01--S03, M01 (bonus), M02, U01 & Search documents per shard, availability per night, rating snapshot; trigram index for \emph{ALL}, Elasticsearch with PostgreSQL fallback for \emph{ANY} \\
+Booking and money & PP-BOOK-S01, S02, U01; PP-MONEY-S01, M03, U01 (bonus) & \texttt{reservation}, \texttt{reservation\_guest}, \texttt{room\_night\_inventory}, \texttt{booking\_quote}, \texttt{escrow\_transaction}, \texttt{payment\_operation}, \texttt{booking\_directory} \\
+Ratings & PP-RATING-S01, M01, U01, U02 & \texttt{rating\_request} and the statistics tables, \texttt{review\_snapshot} \\
+Discounts & PP-DISCOUNT-S01, S02 & \texttt{discount\_package}; one package per room; the applied discount is frozen in the quote \\
+PMS & PP-PMS-S01, S02; BE-U09 & \texttt{pms\_subscription}, its payments, \texttt{shared\_room\_publication}, \texttt{pms\_forwarded\_booking} \\
+Events & PP-EVENT-S01, S02, U01, U02 (bonus) & \texttt{event\_favorite\_schedule}, \texttt{event\_suggestion}, \texttt{suggested\_provider} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% SRC: D04 02-data-model-walkthrough §5 (patterns and trade-offs)
+\paragraph{Design patterns in the model.} A few recurring patterns explain most of the columns in the figure:
+\begin{itemize}
+  \item \textbf{Soft delete and archive tables.} Branches, images and accounts carry a deletion timestamp, so history and references survive a delete. Archived rooms move to a separate table, as PP-ROOM-S04 requires, so queries on active rooms never read archived rows. \emph{Cost:} every query must filter deleted rows, and the move must happen in one transaction.
+  \item \textbf{Object keys instead of images.} Databases store only the key of an image in R2; the public URL is built when reading, so changing the bucket or adding a CDN needs no data change.
+  \item \textbf{Shard directories.} When a request carries only an ID, a small global directory (cached in Redis) says which country shard holds the row, so no service scans every shard (PP-LOGIN-U03, PP-SEARCH-U01, BE-M07).
+  \item \textbf{Local read copies with a source version.} Booking keeps its own copy of rooms and providers so that it can hold a room in one local transaction; the version number lets it ignore events that arrive late. \emph{Cost:} copies lag the source by a few seconds.
+  \item \textbf{Snapshots.} The discount applied to a quote, the guest details of a booking and the listing published to the PMS are frozen as JSON at the moment of the decision, so a later policy change does not alter an existing booking.
+  \item \textbf{Optimistic locking and idempotency keys.} Aggregates carry a version, so two Booking instances cannot overwrite each other (the loser receives \texttt{409}). Payment operations, the CP's order ID, the PMS booking ID and correlation IDs are unique keys, so a repeated PayPal call or Kafka message takes effect only once.
+  \item \textbf{State machines.} Every status column follows a documented state machine, which also defines how state changes flow between services.
+\end{itemize}
 
 \subsection{Storage and Sharding Strategy}
 \label{sec:storage}
-% SRC: D05 01-data-storage-strategy-walkthrough; D04 04-sharding-strategy-explained; CL-02 (Elasticsearch)
-\tofill{Database engine per service, country shards, full-text search, Redis cache; only decisions marked closed in D05 / PQ log.}
+% SRC: D05 01-data-storage-strategy-walkthrough §1-§9, §11; D04 04-sharding-strategy-explained; CL-02 (Elasticsearch)
+%      Decisions: Q1-Q8, PQ-22, PQ-44, PQ-51, PQ-119 (closed 2026-11-25); G1-G11 (PQ-48) and G12 / CPU budget (PQ-62)
+%      approved by the PP team 2026-11-30. CPU figures remain estimates until measured in phase 2.
+%      synced 2026-11-30
+This section explains where each service keeps its data, how data is split by country, how full-text search works, and what Redis caches. Every store is private to the service that owns it: each one has its own credentials, and no other service can connect to it (BE-U03).
+
+% SRC: D05 §2.1, §2.2, §3 (Machine 6, no standby, backup), Q1, Q2, Q4, Q7, Q8
+\paragraph{Database engine per service.} Every service stores its business data in PostgreSQL. The four services that hold country data split it into a Vietnam database, a Thailand database and a separate \emph{global} database for lookups that do not yet know the country. The other three services keep a single database (Table~\ref{tab:stores}). In total the PP runs 15 PostgreSQL databases, 4 Redis stores and one Elasticsearch node. All of them run on one data machine (Machine 6) without hot standby: data is kept on persistent volumes with the write-ahead log, containers restart on their own, and backups go to a private bucket outside Machine 6. Room images and provider logos are stored in Cloudflare R2, not in a database.
+
+\begin{table}[H]
+\centering
+\caption{Data stores owned by each Provider Portal service.}
+\label{tab:stores}
+\small
+\begin{tabularx}{\textwidth}{@{}L{2.6cm}L{4.4cm}X@{}}
+\toprule
+\textbf{Service} & \textbf{PostgreSQL} & \textbf{Other stores} \\
+\midrule
+Account & Vietnam, Thailand, global & Redis Token Revocation Store (revoked tokens, failed-login counters); Redis Account Routing Cache; R2 bucket for logos \\
+Catalogue & Vietnam, Thailand, global & R2 bucket for room images \\
+Search & Vietnam, Thailand, global & Elasticsearch (bonus full-text search); Redis Search Cache \\
+Booking & Vietnam, Thailand, global & Redis Booking Routing Cache \\
+Rating & One database & -- \\
+Event Notification & One database & -- \\
+PMS Integration & One database & -- \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% SRC: D05 §4.1, §4.2; D04 04-sharding-strategy-explained §7; PQ-24, PQ-26
+\paragraph{Country shards.} A \emph{shard} is one country's slice of a service's data, kept in its own database. Catalogue, Search and Booking shard by the country of the branch, which never changes, so a search in one city and a booking for one room touch only one shard (PP-SEARCH-U01). Account shards by the provider's country of residence through a mapping table, so residents of other countries can be assigned to an existing shard, and a provider who moves can be migrated to the other shard. A request finds its shard in one of three ways: from the first two letters of the city code, from a Redis routing cache keyed by ID, or, when the cache misses, from a directory table in the global database. The receptionist's booking list covers both countries, so Booking queries the two shards in parallel. If one shard fails, the caller gets a retryable error instead of a partial list.
+
+% SRC: D05 §5.1, §5.3, §6.1 (G1-G11, approved 2026-11-30, PQ-48)
+\paragraph{Writing across databases.} Some operations write both to the global directory and to a country shard. These writes cannot share one transaction, so each flow fixes the order: the directory entry is written first and then the shard, and a reconciler repairs any half-finished write. For a new booking, the booking ID is derived from the CP's order ID. The first successful write fixes the shard, so when the CP resends the same request it reaches the same shard and cannot hold the room twice. Every database also contains an outbox table: a business change and its event are saved in one transaction, and a relay publishes the event to Kafka afterwards. As a result, no event is lost and no event is sent for a change that was rolled back.
+
+% SRC: D05 §7.1-§7.4, §7.6, §7.8 (G12, approved 2026-11-30, PQ-62); CL-02; PQ-51
+\paragraph{Full-text search.} The contract defines two search modes. \emph{ALL} matches the query as a substring of the provider name together with every filter; PostgreSQL answers it with a trigram index. \emph{ANY} (the bonus feature PP-SEARCH-M01) splits the query into terms and ranks providers by how many terms and filters they match. The lecturer confirmed by direct clarification that Elasticsearch may be used for this, provided we explain the choice. Elasticsearch holds only a derived index: PostgreSQL stays the source of truth, and an indexer rebuilds each document from PostgreSQL after every change. If Elasticsearch fails or becomes too slow, the same query runs on PostgreSQL full-text search with the same scoring. A circuit breaker switches to PostgreSQL for 30 seconds when at least half of the last 20 calls fail or take longer than 200~ms. Repeated trips, or a search index that lags behind, switch search to PostgreSQL until Elasticsearch passes a series of trial queries. A second switch within an hour stays in place until an operator clears it. Provider, branch and room names may be written in Latin or Thai script. Thai has no spaces between words, so Search splits the Thai part of the query into words with ICU4J and matches each word inside the stored name.
+
+% SRC: D05 §8.1, §8.2 (Q5)
+\paragraph{Redis cache.} Search caches result pages for 60 seconds under a key that contains a version number for each city. When a room or provider in that city changes, the version goes up and the old pages are simply no longer read; there is no need to find and delete them. The routing caches map emails, phone numbers and IDs to shards for 24 hours, and email and phone keys are hashed so they reveal no personal data. If a cache fails, the service reads the database instead and only gets slower. The one exception is the Token Revocation Store: without it, revoked tokens cannot be checked, so the Gateway rejects requests with a temporary \texttt{503} error.
+
+% SRC: D05 §3.2, §9.1, §9.5, §11 (PQ-62: budget approved, figures estimated)
+\paragraph{Capacity and failure.} Machine 6 has two vCPUs. Our estimate (not yet measured) is that it runs at about 18\% CPU in the demo and 50\% at the contract's peak load, but above 100\% in a pessimistic case. We will measure it in Milestone~2 before treating 50 searches per second as a commitment. Losing one country database stops only that country's data for that service. Losing a global database stops new accounts, rooms or bookings in both countries but leaves existing lookups that hit the cache working. Losing Machine 6 stops the whole PP, which is the main trade-off of keeping every store on one machine.
 
 \subsection{Squad Data Model (Merged CP + PP)}
-% SRC: D16 -- no walkthrough yet; Forum D01 Q4, Forum D06
-\blocked{D16 squad data model walkthrough is empty. Write only after D16 records the merged CP + PP model agreed with CP. The image must be identical to the one in the CP report (Forum D06). If too large, place the image in the submission folder and add a hyperlink here \cite{forum}.}
-% FIG F03: D16 merged squad ERD (not produced yet)
-\reportfigure{erd-squad-merged.png}{\textwidth}{Squad data model (Customer Portal + Provider Portal).}{fig:erd-squad}
-\noindent\textbf{Explanatory note.} \blocked{shared identifiers and ownership, from D16.}
+\label{sec:squad-model}
+% SRC: D16 01-squad-data-model-walkthrough (summarises CP repo technical-documents/sdd/17-squad-data-model.md,
+%      CP PR #126 merged 2026-12-01 as 80baa6c, cross-checked 2026-12-02); Forum D01 Q4, Forum D06
+% FIG F03: cps-customer-portal-master technical-documents/sdd/images/squad-erd.excalidraw.svg
+%      exported 2026-12-03 from CP main (9e9d2f3), SVG rendered at width 4200 px, scale 2, white background
+The squad data model merges both portals and is identical to the one the CP team submits. Figure~\ref{fig:erd-squad} is that model: the six Customer Portal services (Team~18) on the left and the seven Provider Portal services (Team~17) on the right, in one Excalidraw file with one legend and one copy of the common tables. The same file is placed in both teams' submission folders. At page width the table text is too small to read, so the full-size SVG is included in the submission folder for zooming.
+
+\reportfigure{figure-3-squad-data-model.png}{\textwidth}{Squad data model (Customer Portal + Provider Portal).}{fig:erd-squad}
+% SRC: D16 walkthrough §2-§4
+\noindent\textbf{Explanatory note.} Read the header first: the shared legend, one copy of the two messaging tables (every database still owns its own copy) and a box listing all cross-team links. Below it, each team's frame contains its services exactly as each team reviewed them; they were copied, not redrawn. No table is shared between the teams. Every link between the two portals is a reference by ID to a grey stub whose label names the service that holds the real table, for example a CP order refers to the PP's \texttt{reservation} in Booking, and the PP's Rating refers to the CP's \texttt{review}. We kept stubs instead of drawing lines across the canvas, because such lines would run across many tables and the lecturer only asked that references be drawn consistently. Table~\ref{tab:squad-links} lists the cross-team keys.
+
+% SRC: D16 walkthrough §3 (cross-team references), §4 (trace test)
+\begin{table}[H]
+\centering
+\caption{Cross-team references in the squad data model.}
+\label{tab:squad-links}
+\small
+\begin{tabularx}{\textwidth}{@{}L{3.0cm}L{3.0cm}L{2.4cm}X@{}}
+\toprule
+\textbf{Real table} & \textbf{Owner} & \textbf{Contract field} & \textbf{Referenced by} \\
+\midrule
+\texttt{provider\_account} & PP Account & \texttt{providerId} & CP orders, reviews and provider directory \\
+\texttt{reservation} & PP Booking & \texttt{bookingId} & CP orders and reviews \\
+\texttt{booking\_quote} & PP Booking & \texttt{quoteId} & CP quote snapshot \\
+\texttt{room\_listing} & PP Catalogue & \texttt{roomId} & CP quote snapshot \\
+\texttt{customer\_order} & CP Order & \texttt{orderId} & PP \texttt{reservation} \\
+\texttt{customer\_account} & CP Identity & \texttt{customerId} & PP \texttt{reservation\_guest} \\
+\texttt{review} & CP Review & \texttt{reviewId} & PP \texttt{review\_snapshot} \\
+\texttt{event\_favorite} & CP Premium & \texttt{favoriteId} & PP \texttt{event\_favorite\_schedule} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% SRC: D16 walkthrough §4 (trace test 21/21), §5 (copied data), §6 (decisions)
+\paragraph{Trace test.} To check that nothing is missing, the squad followed a booking (quote, create, outcome, a booking on a partner-squad room through the PMS), a review (eligibility, statistics, review pages, deletion) and an event favourite (favourite, suggestion, withdrawal) across both portals. For each of the 21 steps, the identifier is stored on both sides with the same type and with the snake\_case form of its contract name; all 21 pass. Data copied from the other team, such as the CP's snapshot of a quote or our copy of rating statistics, is marked with its source and is never written back: the team that publishes the data owns it. \emph{Trade-off:} a reader follows a stub to the other frame by name, using the cross-team box as an index, and a rename on one side must be announced to the other team.
 
 \paragraph{Integration deadline.}
-% SRC: D16 (deadline given to CP); meeting-minutes stand-ups before and on that date; Forum D06
-\blocked{Record the data-model integration deadline given to the CP team and the stand-up minutes that note any blockage (Forum D06). Source: D16.}
+% SRC: meeting-minutes/sprint-2-30-11-2026/01-2026-11-30-sprint-planning; PLAN-M1-01 03-sprint-2-backlog (S2-04); D16 walkthrough §1
+The merged model was built by the CP team from both teams' all-services files, with our review on the same pull request. At the Sprint~2 planning meeting (30 November 2026) we set the integration deadline for the CP at 12:00 on 2 December 2026. The CP merged the squad model on 1 December 2026 and both teams cross-checked it against their own models and the API contract on 2 December, so the deadline was met and no blockage by the CP needed to be recorded.

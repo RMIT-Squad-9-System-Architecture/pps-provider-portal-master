@@ -18,6 +18,10 @@
 \documentclass[11pt,a4paper]{article}
 \input{metadata}
 \input{preamble}
+% Reference to a supporting figure kept in the Appendix: always bold and linked.
+% \appfig{<fig label>}{<appendix letter>}, \appfigs{<first>}{<last>}{<letter>}
+\newcommand{\appfig}[2]{\textbf{\hyperref[#1]{Figure~\ref*{#1} (Appendix~#2)}}}
+\newcommand{\appfigs}[3]{\textbf{\hyperref[#1]{Figures~\ref*{#1}--\ref*{#2} (Appendix~#3)}}}
 
 \begin{document}
 

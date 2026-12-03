@@ -17,10 +17,9 @@ aliases: [PLAN-M1-02 D16, Squad Data Model, Squad System Design & Data Model]
 
 ## 📚 Danh sách
 
-Chưa có note walkthrough nào; thêm note khi bắt đầu walkthrough D16.
-
 | # | Note | Nội dung |
 |---|---|---|
+| 01 | [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d16-squad-design-data-model/01-squad-data-model-walkthrough\|Squad Data Model Walkthrough]] | Bản gộp CP + PP đã merge (CP PR #126), tham chiếu liên team, trace test 21/21, hạn tích hợp |
 
 ## 🔗 Liên kết kiến thức
 - [[design-rationales/geography-design-rationales/03-administrative-division-model#3. Danh sách city đề xuất|Geo Model §3]] - đầu vào S1-02: danh sách `cityCode` dùng chung CP + PP (✅ CP duyệt đủ 12 mã ngày 2026-11-24, CP C5)

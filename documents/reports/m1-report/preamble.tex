@@ -31,9 +31,13 @@
 % \tofill{...}   content not written yet (source exists, writer has not synced)
 % \blocked{...}  source in PLAN-M1-02 is not ready (missing / open PQ); do NOT
 %                write content until the walkthrough is updated (PLAN-M1-04 §02)
-% Both must be zero before export (PLAN-M1-04 §04 release check).
+% \pending{...}  source exists but still awaits team review or a partner
+%                (CP / Squad 10); may be written, open parts as "proposed"
+% All three must be zero before export (PLAN-M1-04 §04 release check).
+% \tofill texts start with READY when the source is enough to write now.
 \newcommand{\tofill}[1]{\textbf{[TO FILL: #1]}}
 \newcommand{\blocked}[1]{\textbf{\textcolor{red}{[BLOCKED: #1]}}}
+\newcommand{\pending}[1]{\textbf{\textcolor{orange}{[PENDING: #1]}}}
 
 % ---------------- Figure macro -----------------------------------------------
 % \reportfigure{<file in figures/ with extension>}{<width>}{<caption>}{<label>}
@@ -43,7 +47,7 @@
 \begin{figure}[H]
 \centering
 \IfFileExists{figures/#1}%
-  {\includegraphics[width=#2,keepaspectratio]{figures/#1}}%
+  {\includegraphics[width=#2,height=0.8\textheight,keepaspectratio]{figures/#1}}%
   {\fbox{\parbox[c][4cm][c]{0.9\textwidth}{\centering\small
     \textbf{[FIGURE PENDING]}\\[1mm]\texttt{figures/\detokenize{#1}}}}}%
 \caption{#3}

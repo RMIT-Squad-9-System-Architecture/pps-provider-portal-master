@@ -1,33 +1,104 @@
 % =============================================================================
 % Chapter 7 -- Integration and PMS
 % SOURCES (PLAN-M1-04 §03 row 07):
-%   D06 01-messaging-integration-walkthrough
+%   D06 01-messaging-integration-walkthrough §2, §3, §4, §5, §7
 %   technical-documents/external-systems/01-pp-kafka-message-catalog
-%   D11 01-pms-integration-walkthrough
-%   D18 PMS shared design -> EMPTY on 2026-11-29: BLOCKED
-%   Forum D02 (PMS connected by all 4 teams, mock partner), Forum D05 (PMS mandatory at Ultimo)
+%   D18 01-pms-shared-design-walkthrough §2-§12 (D18-1..D18-20), 02-pms-contract-provider-portals-draft
+%   Forum D02 (PMS connected by all 4 teams, mock partner), Forum D03 (PMS subscription),
+%   Forum D05 (PMS mandatory at Ultimo)
+% R17: D11 is not a source; PMS content comes from D06, D18 and the Kafka catalog.
+% R18: PQ log cleared 2026-12-03: written as decided (incl. PQ-42, PQ-53, PQ-55).
 % =============================================================================
 \section{Integration and PMS}
 \label{sec:integration}
-% SRC: D06 01-messaging-integration-walkthrough
-\tofill{Kafka topics, request/response correlation, resend (INT-U01--INT-U03).}
+% SRC: D06 §2 (22 topics), §4 (request/response rules), §4.1 (timeouts); INT-U01..U03
+The PP integrates with two partners: the Customer Portal of our squad, and, through the shared PMS, the portals of the partner squad. At Ultimo both integrations use Kafka request/response with real partners (INT-U01): every request goes on one topic and its reply on another, and a \emph{correlation ID} copied from the request into the reply lets the caller match them (INT-U02). Requests that time out are resent with limits (INT-U03). Only two lookups stay on REST through the API Gateway, as the squad contract fixes: the list of cities and a booking's status.
 
-% SRC: D06 01-messaging-integration-walkthrough; technical-documents/external-systems/01-pp-kafka-message-catalog
+\paragraph{Rules for every request/response exchange.} These rules make retries safe, which is the core of reliable integration:
+\begin{itemize}
+  \item \textbf{Save before sending.} The caller stores the pending request before publishing it, so a restart can continue from the stored state.
+  \item \textbf{Resend with limits.} A resend keeps the correlation ID and the business key, with a new message ID. The CP waits 10 seconds per attempt and resends after 2, 4 and 8 seconds, at most four attempts in total.
+  \item \textbf{One business key, one effect.} The receiver identifies a request by its business key (the CP's order ID for a new booking, \texttt{cancel-\{bookingId\}} for a cancellation, the PMS booking ID for a partner booking) and a fingerprint of its content. The same key with the same content returns the stored result; the same key with different content is a conflict.
+  \item \textbf{Result, state and outbox in one transaction.} The booking, its final result and the outgoing messages are saved together; the Kafka offset is committed only after the reply is acknowledged. If an instance dies in between, the other one reads the stored result and replies again.
+  \item \textbf{Timeout is not cancellation.} A booking may commit just before the caller gives up. The outcome is then reconciled with the CP (lookup by order ID or the correlated outcome message) instead of releasing the room or refunding by assumption.
+  \item \textbf{Failures are isolated.} A temporary error pauses only the affected partition; a malformed message goes to a dead-letter topic for investigation and replay.
+\end{itemize}
+
+% SRC: D06 §2 (CP contract topics), §3 (PP topics and groups); Kafka catalog
 \begin{table}[H]
 \centering
-\caption{Integration messages.}
+\caption{Integration messages of the Provider Portal (request/response pairs grouped on one row).}
 \label{tab:messages}
 \small
-\begin{tabularx}{\textwidth}{@{}L{3.2cm}L{3.0cm}X@{}}
+\begin{tabularx}{\textwidth}{@{}L{5.3cm}L{3.3cm}X@{}}
 \toprule
 \textbf{Topic / endpoint} & \textbf{Producer $\rightarrow$ Consumer} & \textbf{Purpose} \\
 \midrule
-\tofill{topic} & \tofill{A $\rightarrow$ B} & \tofill{purpose} \\
+\multicolumn{3}{@{}l}{\textit{With the Customer Portal (squad contract)}} \\
+\texttt{rs.search.providers.*} & CP $\rightarrow$ Search $\rightarrow$ CP & Providers in a city with rating and price range (PP-SEARCH-U02) \\
+\texttt{rs.search.rooms.*} & CP $\rightarrow$ Search $\rightarrow$ CP & Available rooms of the selected provider \\
+\texttt{rs.booking.quote.*} & CP $\rightarrow$ Booking $\rightarrow$ CP & Price, discount and total for a room and dates \\
+\texttt{rs.booking.create.*} & CP $\rightarrow$ Booking $\rightarrow$ CP & Create a booking, keyed by the CP's order ID (PP-BOOK-S01) \\
+\texttt{rs.booking.cancel.*} & CP $\rightarrow$ Booking $\rightarrow$ CP & Guest cancellation \\
+\texttt{rs.booking.eligibility.*} & CP $\rightarrow$ Booking $\rightarrow$ CP & Which completed stays a guest may review \\
+\texttt{rs.booking.outcome} & Booking $\rightarrow$ CP & Approval, cancellation and escrow state (PP-MONEY-M03) \\
+\texttt{rs.rating.statistics.*}, \texttt{.summaries.*}, \texttt{.reviews.*} & Rating $\rightarrow$ CP $\rightarrow$ Rating & Rating statistics and reviews owned by the CP (PP-RATING-U01) \\
+\texttt{rs.event.favorite} & CP $\rightarrow$ Event Notification & A guest's favourite regional event (bonus) \\
+\texttt{rs.event.notification} & Event Notification $\rightarrow$ CP & Two top-rated providers for the event (bonus, PP-EVENT-U01, U02) \\
+REST \texttt{GET /locations/cities} & CP $\rightarrow$ Gateway $\rightarrow$ Catalogue & Cities served by the PP (PP-API-01) \\
+REST booking status & CP $\rightarrow$ Gateway $\rightarrow$ Booking & Status of one booking (PP-API-09) \\
+\midrule
+\multicolumn{3}{@{}l}{\textit{Inside the Provider Portal}} \\
+\texttt{pp.account.provider-changed} & Account $\rightarrow$ Search, Booking, Event, PMS Int. & Latest provider snapshot, compacted by provider \\
+\texttt{pp.catalogue.branch-changed}, \texttt{.listing-changed} & Catalogue $\rightarrow$ Search, Booking, PMS Int. & Latest branch and room snapshots \\
+\texttt{pp.booking.inventory-changed} & Booking $\rightarrow$ Search, Catalogue & Availability per room \\
+\texttt{pp.booking.status-changed} & Booking $\rightarrow$ PMS Integration & Decisions on PMS bookings \\
+\texttt{pp.rating.summary-updated} & Rating $\rightarrow$ Search & Rating summary per provider \\
+\texttt{pp.search.top-providers.*} & Event $\rightarrow$ Search $\rightarrow$ Event & Top two providers of a city \\
+\texttt{pp.pms.quote.*}, \texttt{.booking-create.*}, \texttt{.booking-cancel.*} & PMS Integration $\rightarrow$ Booking $\rightarrow$ PMS Int. & Partner-squad requests forwarded to the owner of the inventory \\
+\midrule
+\multicolumn{3}{@{}l}{\textit{With the shared PMS}} \\
+\texttt{pms.listing.publish.*}, \texttt{.withdraw.*} & PMS Integration $\rightarrow$ PMS $\rightarrow$ PMS Int. & Publish or withdraw a shared room \\
+\texttt{pms.reservation.quote.*}, \texttt{.create.*}, \texttt{.cancel.*} & PMS $\rightarrow$ PMS Integration $\rightarrow$ PMS & Partner-squad quote, booking and cancellation \\
+\texttt{pms.reservation.outcome} & PMS Integration $\rightarrow$ PMS & The receptionist's decision on a partner booking \\
+\texttt{pms.rating.snapshot} & PMS $\rightarrow$ PMS Integration & Partner-squad rating summary per provider \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
+The squad API contract in the appendix has the JSON examples of the CP topics (TW-U04).
+
 \subsection{Property Management System (PMS)}
 \label{sec:pms}
-% SRC: D18 (empty) + D11 01-pms-integration-walkthrough; Forum D02, Forum D05
-\blocked{D18 PMS shared design is a placeholder. PMS is mandatory at Ultimo (Forum D05): PP publishes rooms to the PMS, PMS contract agreed with the partner squad, mock partner application plan \cite{forum}. Write after D18 is filled; open PQ-42, PQ-55, PQ-64.}
+% SRC: D18 §1 (inputs), §2 (modules, Machine 5, brokers); Forum D02, Forum D05
+At Ultimo the PMS is mandatory, not a bonus: our squad and the partner squad (Squad~10) build it together, all four teams contribute and connect to it, and the PP must publish its rooms to it \cite{forum}. The PMS is a modular monolith with one PostgreSQL database on Machine~5, hosted by our squad. Each team builds one module: Listing Publication (Squad~10 PP) keeps the copy of shared rooms, Listing Search (our CP) searches it, \textbf{Booking Relay (our team)} forwards quotes, bookings and cancellations to the portal that owns the room and reconciles unknown outcomes, and Rating Sharing (Squad~10 CP) shares partner ratings. Inside the PP, the PMS Integration Service is the only service that speaks the PMS protocol. The PMS contract is written by both squads; our team wrote the Provider Portals part, and each squad keeps a copy in its repository.
+
+% PMS landscape figure moved to Appendix H (supporting view, not a required C4 diagram).
+Each portal connects only to its own squad's Kafka broker, and the PMS is a client of both brokers and carries messages between them; the whole landscape is shown in \appfig{fig:pms-landscape}{H}.
+
+
+% SRC: D18 §3 (data), §4 (timing), §5 (publish), §6 (partner booking), §7 (unknown result), §8 (money),
+%      §9 (rating), §10 (subscription), §11 (mock)
+\begin{table}[H]
+\centering
+\caption{PMS design decisions on the Provider Portal side.}
+\label{tab:pms}
+\small
+\begin{tabularx}{\textwidth}{@{}L{2.6cm}X@{}}
+\toprule
+\textbf{Topic} & \textbf{Decision and reason} \\
+\midrule
+Shared data & The PMS keeps only static room data (name, type, description, city, address, public images, amenities, base price in USD, room count, a version number, subscription end). Availability and final price are always asked from the owning PP at quote time, so the PMS can never sell a room that is no longer free. Guest details travel with a booking but are not kept once the outcome is final \\
+Publishing rooms & A provider with an active subscription marks a room as shared; PMS Integration saves the publication and its outbox row together and sends the complete room record with a higher version on every change, so the PMS never merges fields and ignores older versions. Rooms are withdrawn when sharing is turned off, the room is archived or the subscription ends (\appfig{fig:seq-6}{G}) \\
+Partner bookings & A customer of the partner squad books one of our rooms through the PMS. PMS Integration checks that the room is published and the subscription active, Booking holds the room once and stores the booking as paid to the partner squad, and the receptionist approves it as usual (\appfig{fig:seq-5}{G}). The partner squad collects and refunds the money, so no escrow or PayPal call happens on our side \\
+Timing & The CP waits 10 seconds per attempt; the PMS waits 3 seconds for the owning PP and resends once, so the answer still fits in the CP's 10 seconds. Each forwarded booking carries a deadline (sending time plus 30 seconds, with 5 seconds of clock tolerance) after which the owner must not create it \\
+Unknown results & A timeout is never treated as a cancellation. If no answer arrives, the CP receives ``outcome unknown'' and Booking Relay keeps asking the owner with the same key, every minute for 30 minutes and then about every 10 minutes. A request that reaches our PP after its deadline is recorded as closed, so ``booking not found'' from us is a final answer. The guest may wait or cancel; the CP refunds only after a final cancelled or failed outcome \\
+Partner ratings & The PMS sends a rating summary per provider, because reviews in our squad are about the whole provider. The receptionist sees it on the PMS page while the subscription is active \\
+Subscription & 200~USD per year paid with PayPal (PP-PMS-S01). It can be renewed in the last 30 days, and the new period starts the day after the old one ends, so rooms never disappear from the partner platform. When it expires, rooms are withdrawn and new bookings are blocked, while existing bookings continue, as the lecturer's answer requires \cite{forum} (PP-PMS-S02) \\
+Mock partner & If Squad~10 is late, our squad runs a mock portal of Squad~10 that sends and receives the same \texttt{pms.*} messages, including duplicates, late replies and timeouts, plus fallback modules and a second broker, as the lecturer allows \cite{forum} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% SRC: D18 §12 (requirement coverage)
+\noindent\textbf{Requirement coverage.} BE-U09: the PP reaches the partner squad's ecosystem only through the PMS over Kafka. INT-U01: real partner services for publishing rooms, receiving bookings and receiving ratings. INT-U02: one request topic and one reply topic per exchange, with the correlation ID kept across both hops. INT-U03: bounded resends and reconciliation by the same key. PP-PMS-S01, S02: paid subscription, and sharing and partner bookings only while it is active. DEP-U05: the PMS and its database on the shared Machine~5.
