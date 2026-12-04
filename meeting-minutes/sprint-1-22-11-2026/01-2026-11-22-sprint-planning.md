@@ -25,7 +25,7 @@ github-board-uploaded: true
 | Ngày / giờ | 2026-11-22, [CẦN ĐIỀN: HH:mm-HH:mm] |
 | Loại họp | Sprint Planning (Sprint 1) |
 | Kênh | Microsoft Teams - PPS Channel |
-| Có mặt | 1. Luong Chi Bach (s4029308)<br>2. Tran Nhat Minh (s3977767)<br>3. Tran Dinh Hai (s3944192) |
+| Có mặt | 1. Luong Chi Bach (s4029308)<br>2. Tran Nhat Minh (s3977767)<br>3. Tran Dinh Hai (s4041605) |
 | Vắng (lý do) | Không |
 | Chủ trì / Thư ký | Luong Chi Bach (s4029308) / Luong Chi Bach (s4029308) |
 

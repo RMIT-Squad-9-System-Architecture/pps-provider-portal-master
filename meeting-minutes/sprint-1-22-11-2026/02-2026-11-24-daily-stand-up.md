@@ -31,7 +31,7 @@ github-board-uploaded: true
 | Loại họp | Stand-up (daily meeting, Sprint 1) |
 | Kênh | Microsoft Teams - PPS Channel |
 | Record | [Bản ghi buổi họp (SharePoint)](https://rmiteduau.sharepoint.com/:v:/s/8-Knights-Squad-SA-PPS-Product-Portal/IQBq7ZjJ8kKrQZdZEvs4oR81AfHc7L60QrbR1Zqe3EDQXR8?e=CkXn70) |
-| Có mặt | 1. Luong Chi Bach (s4029308)<br>2. Tran Nhat Minh (s3977767)<br>3. Tran Dinh Hai (s3944192) |
+| Có mặt | 1. Luong Chi Bach (s4029308)<br>2. Tran Nhat Minh (s3977767)<br>3. Tran Dinh Hai (s4041605) |
 | Vắng (lý do) | Không |
 | Chủ trì / Thư ký | Luong Chi Bach (s4029308) / Luong Chi Bach (s4029308) |
 

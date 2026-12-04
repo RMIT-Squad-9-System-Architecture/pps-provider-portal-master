@@ -25,7 +25,7 @@ github-board-uploaded: true
 | Ngày / giờ | 2026-12-01, [CẦN ĐIỀN: giờ đăng post] |
 | Loại họp | Stand-up (daily async, Sprint 2) |
 | Kênh | Microsoft Teams - post "[SPRINT - 2] ALO ALO HÀNG NÓNG UPDATE REQUIREMENT + (DAILY 01/12/2026)" (đính kèm `main.pdf`, report draft); thành viên trả lời dưới thread |
-| Có mặt | 1. Luong Chi Bach (s4029308)<br>2. Tran Nhat Minh (s3977767)<br>3. Tran Dinh Hai (s3944192) |
+| Có mặt | 1. Luong Chi Bach (s4029308)<br>2. Tran Nhat Minh (s3977767)<br>3. Tran Dinh Hai (s4041605) |
 | Vắng (lý do) | Không |
 | Chủ trì / Thư ký | Luong Chi Bach (s4029308) / Luong Chi Bach (s4029308) |
 

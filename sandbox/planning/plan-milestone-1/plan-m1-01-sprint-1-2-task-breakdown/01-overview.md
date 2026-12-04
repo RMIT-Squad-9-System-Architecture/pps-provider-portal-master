@@ -89,7 +89,7 @@ Danh sách thành viên lấy từ biên bản Sprint 1 Planning (3 người có
 |---|---|---|---|---|
 | Luong Chi Bach | s4029308 | Architecture lead: service decomposition, BE container, BE component #2, squad data model, report integrator | Backend | Đầu mối ERD gộp với CP |
 | Tran Nhat Minh | s3977767 | Integration & DevOps: chọn quốc gia, VPS, PMS contract, BE component #1, FE headless component, traceability, nộp bài | Backend + Frontend (Full Stack) | Đầu mối PMS contract, city list, payment gateway |
-| Tran Dinh Hai | s3944192 | Frontend & Process lead: FE container, FE component #1, UX/UI, Project Charter, GitHub Project, Contribution Declaration | Frontend | Đầu mối API contract follow-up, clarifications |
+| Tran Dinh Hai | s4041605 | Frontend & Process lead: FE container, FE component #1, UX/UI, Project Charter, GitHub Project, Contribution Declaration | Frontend | Đầu mối API contract follow-up, clarifications |
 
 > [!note] Nếu team có thêm thành viên
 > Team chuẩn 4-5 người. Nếu có thành viên thứ 4/5 chưa có trong biên bản, chia lại theo [[sandbox/planning/plan-milestone-1/plan-m1-01-sprint-1-2-task-breakdown/04-workload-and-coverage#5. Cách chia lại khi có thêm thành viên|Workload §5]] - không tự thêm tên khi chưa có xác nhận.

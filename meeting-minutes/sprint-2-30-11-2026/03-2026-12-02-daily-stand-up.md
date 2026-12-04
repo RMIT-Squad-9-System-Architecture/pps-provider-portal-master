@@ -25,7 +25,7 @@ github-board-uploaded: true
 | Ngày / giờ | 2026-12-02, 10:00–10:30 |
 | Loại họp | Stand-up (daily, Sprint 2) |
 | Kênh | Offline - campus, phòng 1.3B.0006 (phòng học tutorial) |
-| Có mặt | 1. Luong Chi Bach (s4029308)<br>2. Tran Nhat Minh (s3977767)<br>3. Tran Dinh Hai (s3944192) |
+| Có mặt | 1. Luong Chi Bach (s4029308)<br>2. Tran Nhat Minh (s3977767)<br>3. Tran Dinh Hai (s4041605) |
 | Vắng (lý do) | Không |
 | Chủ trì / Thư ký | Luong Chi Bach (s4029308) / Luong Chi Bach (s4029308) |
 

@@ -25,7 +25,7 @@ github-board-uploaded: true
 | Ngày / giờ | 2026-12-02, 20:00–20:45 |
 | Loại họp | Squad meeting (liên squad: Squad 9 và Squad 10) |
 | Kênh | Microsoft Teams |
-| Có mặt | **Squad 9 - Team 17 (PP):** Luong Chi Bach (s4029308), Tran Nhat Minh (s3977767), Tran Dinh Hai (s3944192)<br>**Squad 9 - Team 18 (CP):** đại diện Team 18<br>**Squad 10:** đại diện Team 19 và Team 20 |
+| Có mặt | **Squad 9 - Team 17 (PP):** Luong Chi Bach (s4029308), Tran Nhat Minh (s3977767), Tran Dinh Hai (s4041605)<br>**Squad 9 - Team 18 (CP):** đại diện Team 18<br>**Squad 10:** đại diện Team 19 và Team 20 |
 | Vắng (lý do) | Không |
 | Chủ trì / Thư ký | Luong Chi Bach (s4029308) / Luong Chi Bach (s4029308) |
 
