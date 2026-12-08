@@ -2,7 +2,7 @@
 tags: [moc, assignment-requirements, translation, vi, pps]
 aliases: [Bản dịch tiếng Việt, Vietnamese Translations]
 ---
-# 🇻🇳 Bản dịch tiếng Việt — Mục lục
+# 🇻🇳 Bản dịch tiếng Việt - Mục lục
 
 > [!abstract] Phạm vi
 > Bản dịch tiếng Việt của các tài liệu yêu cầu chính thức (3 PDF + 2 milestone overview) để đọc hiểu nhanh. Mã ID yêu cầu và thuật ngữ cấp độ (Simplex/Medium/Ultimo) giữ nguyên tiếng Anh. **Bản gốc tiếng Anh luôn là nguồn chính thức** khi chấm điểm hoặc có tranh chấp về nghĩa.

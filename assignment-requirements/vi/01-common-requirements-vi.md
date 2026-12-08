@@ -2,10 +2,10 @@
 tags: [assignment-requirements, translation, vi, common-requirements, pps]
 aliases: [Common Requirements VI, Yêu cầu chung tiếng Việt]
 ---
-# 📘 RoomScanner — Đặc tả Yêu cầu Kỹ thuật Chung (bản tiếng Việt)
+# 📘 RoomScanner - Đặc tả Yêu cầu Kỹ thuật Chung (bản tiếng Việt)
 
 > [!abstract] Tóm tắt
-> Bản dịch tiếng Việt của `CommonRequirements_v1.0.pdf`: yêu cầu chung cho cả squad về Milestone 1/2, C4, teamwork, kiến trúc backend/frontend, deployment, tích hợp và mức phạt. Bản dịch chỉ để đọc hiểu — **khi chấm điểm/đối chiếu, PDF tiếng Anh là nguồn chính thức**. Mã ID (M1-D01, BE-M07…) giữ nguyên để tra cứu chéo.
+> Bản dịch tiếng Việt của `CommonRequirements_v1.0.pdf`: yêu cầu chung cho cả squad về Milestone 1/2, C4, teamwork, kiến trúc backend/frontend, deployment, tích hợp và mức phạt. Bản dịch chỉ để đọc hiểu - **khi chấm điểm/đối chiếu, PDF tiếng Anh là nguồn chính thức**. Mã ID (M1-D01, BE-M07…) giữ nguyên để tra cứu chéo.
 
 **Điều hướng:** [[assignment-requirements/vi/00-index|🏠 Bản dịch tiếng Việt]] · Next → [[assignment-requirements/vi/02-customer-portal-srs-vi|Customer Portal SRS]] · Nguồn: [CommonRequirements_v1.0.pdf](../CommonRequirements_v1.0.pdf)
 
@@ -40,16 +40,16 @@ aliases: [Common Requirements VI, Yêu cầu chung tiếng Việt]
 
 Các thuật ngữ sau được giữ tiếng Anh trong bản dịch vì là tên cấp độ/khái niệm kỹ thuật được chấm theo đúng chữ:
 
-| Thuật ngữ | Nghĩa trong tài liệu |
-|---|---|
-| **Simplex / Medium / Ultimo** | Ba cấp độ yêu cầu (cơ bản → trung bình → nâng cao). Cấp cao hơn có thể **thay thế** cách làm của cấp thấp, không nhất thiết cộng dồn. |
-| **Squad / Team** | Squad = 2 team (4–5 SV/team). Một team làm Customer Portal (CP), team còn lại làm Provider Portal (PP). |
+| Thuật ngữ                            | Nghĩa trong tài liệu                                                                                                                                                                                                                                                                |
+| ------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Simplex / Medium / Ultimo**        | Ba cấp độ yêu cầu (cơ bản → trung bình → nâng cao). Cấp cao hơn có thể **thay thế** cách làm của cấp thấp, không nhất thiết cộng dồn.                                                                                                                                               |
+| **Squad / Team**                     | Squad = 2 team (4–5 SV/team). Một team làm Customer Portal (CP), team còn lại làm Provider Portal (PP).                                                                                                                                                                             |
 | **Provider / Customer** (người dùng) | **Provider** = nhà cung cấp chỗ ở cho thuê phòng (Resort, Hotel, Motel/Hostel, Homestay); 1 tài khoản/provider, do **lễ tân** dùng; có nhiều chi nhánh → phòng. **Customer** = khách du lịch tìm và đặt phòng (Standard hoặc Premium). CP còn có **admin** quản lý sự kiện khu vực. |
-| **Host / Partner** | Host = subsystem của team đang được chấm; Partner = subsystem của team còn lại trong cùng squad. |
-| **PMS** (Property Management System) | Hệ thống quản lý chỗ ở dùng chung giữa các squad (tính năng nâng cao, liên hệ sinh thái). |
-| **Primary Resource** | Tài nguyên chính do subsystem sở hữu (CP: review/rating; PP: reservation/booking). |
-| **API contract** | Hợp đồng API giữa 2 team, lưu ở repository riêng trong GitHub Organization của squad. |
-| **Definition of Done (DoD)** | Danh sách checkbox điều kiện hoàn thành của một task. |
+| **Host / Partner**                   | Host = subsystem của team đang được chấm; <br>Partner = subsystem của team còn lại trong cùng squad.                                                                                                                                                                                |
+| **PMS** (Property Management System) | Hệ thống quản lý chỗ ở dùng chung giữa các squad (tính năng nâng cao, liên hệ sinh thái).                                                                                                                                                                                           |
+| **Primary Resource**                 | Tài nguyên chính do subsystem sở hữu (CP: review/rating; PP: reservation/booking).                                                                                                                                                                                                  |
+| **API contract**                     | Hợp đồng API giữa 2 team, lưu ở repository riêng trong GitHub Organization của squad.                                                                                                                                                                                               |
+| **Definition of Done (DoD)**         | Danh sách checkbox điều kiện hoàn thành của một task.                                                                                                                                                                                                                               |
 
 ### 0.1. 💡 Giải thích Simplex / Medium / Ultimo *(ghi chú của người dịch)*
 
@@ -73,16 +73,16 @@ Các thuật ngữ sau được giữ tiếng Anh trong bản dịch vì là tê
 | Tích hợp (§7) | Được dùng mock partner | REST với partner thật, có xác thực | Kafka request/response |
 | Teamwork (§4) | API contract trừu tượng, stand-up | Contract có kiểu JSON, reviewer cùng owner | DoD checkbox, < 10% task Done không hợp lệ, ví dụ JSON |
 
-**Hai kiểu "lên cấp" — đây là chỗ dễ hiểu nhầm nhất:**
+**Hai kiểu "lên cấp" - đây là chỗ dễ hiểu nhầm nhất:**
 
-| Kiểu | Ý nghĩa | Ví dụ |
-|---|---|---|
-| **Cộng thêm** | Cấp cao giữ những gì cấp thấp có và làm thêm | Đăng ký: Simplex tạo tài khoản → Medium **thêm** validate password/email/phone → Ultimo **thêm** SSO + shard |
-| **Thay thế** | Cấp cao bỏ cách làm cũ, chỉ cần demo bản mới | Token: JWS → **JWE thay JWS**. Thanh toán: mô phỏng → sandbox trực tiếp → **escrow thay** trực tiếp. Kênh gợi ý sự kiện: REST → Socket → Kafka. Backend: N-Tier → Monolith → Microservices |
+| Kiểu          | Ý nghĩa                                      | Ví dụ                                                                                                                                                                                      |
+| ------------- | -------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **Cộng thêm** | Cấp cao giữ những gì cấp thấp có và làm thêm | Đăng ký: Simplex tạo tài khoản → Medium **thêm** validate password/email/phone → Ultimo **thêm** SSO + shard                                                                               |
+| **Thay thế**  | Cấp cao bỏ cách làm cũ, chỉ cần demo bản mới | Token: JWS → **JWE thay JWS**. Thanh toán: mô phỏng → sandbox trực tiếp → **escrow thay** trực tiếp. Kênh gợi ý sự kiện: REST → Socket → Kafka. Backend: N-Tier → Monolith → Microservices |
 
 Bản gốc nói rõ: *"Preserve applicable behavior when refining a feature. Where a higher tier replaces an implementation, demonstrate the replacement rather than both versions."*
 
-**Ví dụ trọn một tính năng — Đăng nhập PP (§2.2 PP SRS):**
+**Ví dụ trọn một tính năng - Đăng nhập PP (§2.2 PP SRS):**
 
 | Cấp | Phải có |
 |---|---|
@@ -106,16 +106,16 @@ Simplex, Medium và Ultimo xác định yêu cầu đạt được riêng cho t�
 
 Chọn công nghệ hỗ trợ kiến trúc đã chọn:
 
-| # | Hạng mục | Công nghệ được phép |
-|---|---|---|
-| a | Frontend | Framework dựa trên React: React, Vite hoặc Next.js |
-| b | Backend | Spring Boot, Nest.js, hoặc Node.js với ExpressJS |
-| c | Database | MySQL, MongoDB hoặc PostgreSQL |
-| d | Cache / Broker | Redis cho caching; Kafka cho tích hợp message-broker và giao tiếp giữa các microservice |
-| e | Container hóa | Docker và Docker Compose cho phần container hóa bắt buộc |
-| f | Điều phối | Kubernetes là công cụ điều phối microservice **được cộng điểm thưởng** |
+| #   | Hạng mục       | Công nghệ được phép                                                                     |
+| --- | -------------- | --------------------------------------------------------------------------------------- |
+| a   | Frontend       | Framework dựa trên React: React, Vite hoặc Next.js                                      |
+| b   | Backend        | Spring Boot, Nest.js, hoặc Node.js với ExpressJS                                        |
+| c   | Database       | MySQL, MongoDB hoặc PostgreSQL                                                          |
+| d   | Cache / Broker | Redis cho caching; Kafka cho tích hợp message-broker và giao tiếp giữa các microservice |
+| e   | Container hóa  | Docker và Docker Compose cho phần container hóa bắt buộc                                |
+| f   | Điều phối      | Kubernetes là công cụ điều phối microservice **được cộng điểm thưởng**                  |
 
-> 💡 *Ghi chú của người dịch — mức độ "bắt buộc" của từng dòng* (đọc theo câu chữ bản gốc, không phải quy định thêm):
+> 💡 *Ghi chú của người dịch - mức độ "bắt buộc" của từng dòng* (đọc theo câu chữ bản gốc, không phải quy định thêm):
 >
 > | Hạng mục | Cách viết trong bản gốc | Cách hiểu |
 > |---|---|---|
@@ -128,20 +128,20 @@ Chọn công nghệ hỗ trợ kiến trúc đã chọn:
 >
 > Muốn dùng công nghệ ngoài danh sách đóng → hỏi giảng viên và lưu lại xác nhận trước khi chốt.
 
-## 2. Milestone 1 — Thiết kế và thuyết trình
+## 2. Milestone 1 - Thiết kế và thuyết trình
 
 Milestone 1 trình bày thiết kế subsystem được đề xuất và cách nó tích hợp với subsystem đối tác. Ngày nộp do giảng viên cung cấp; các hạn tương đối dưới đây vẫn áp dụng.
 
 Chọn **cấp kiến trúc backend và frontend độc lập** với nhau. Áp dụng quy tắc cấp và thay thế của từng tính năng; đừng giả định rằng mọi tính năng/kiến trúc cấp cao đều đòi hỏi mọi cách triển khai của cấp thấp.
 
-| ID | Yêu cầu |
-|---|---|
-| M1-D01 | Nộp báo cáo thiết kế, **data model hoàn chỉnh** và các sơ đồ C4 bắt buộc nêu ở Mục 2.1. Giải thích các entity, quan hệ và mức độ bao phủ tính năng. **Độ hoàn chỉnh của data model được chấm**; giải trình các quyết định về database và kiến trúc trong buổi thuyết trình. |
-| M1-D02 | Nộp **Project Charter trước Milestone 1**. Chuẩn bị API contract của milestone, task record trên GitHub, biên bản stand-up, bằng chứng Sprint review và bản khai đóng góp chính xác theo yêu cầu Teamwork. |
-| M1-P01 | Đảm bảo data model hỗ trợ các tính năng bắt buộc thông qua entity, dữ liệu và quan hệ của nó. |
+| ID     | Yêu cầu                                                                                                                                                                                                                                                                                                                                                                                            |
+| ------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| M1-D01 | Nộp báo cáo thiết kế, **data model hoàn chỉnh** và các sơ đồ C4 bắt buộc nêu ở Mục 2.1. Giải thích các entity, quan hệ và mức độ bao phủ tính năng. **Độ hoàn chỉnh của data model được chấm**; giải trình các quyết định về database và kiến trúc trong buổi thuyết trình.                                                                                                                        |
+| M1-D02 | Nộp **Project Charter trước Milestone 1**. Chuẩn bị API contract của milestone, task record trên GitHub, biên bản stand-up, bằng chứng Sprint review và bản khai đóng góp chính xác theo yêu cầu Teamwork.                                                                                                                                                                                         |
+| M1-P01 | Đảm bảo data model hỗ trợ các tính năng bắt buộc thông qua entity, dữ liệu và quan hệ của nó.                                                                                                                                                                                                                                                                                                      |
 | M1-P02 | Container Diagram phải cho phép **lần theo (trace) các luồng tính năng tiêu biểu** qua các tầng, module, service và kho dữ liệu của frontend và backend, cùng với tương tác với partner và hệ thống bên ngoài khi có. <br><br>Tùy chọn: bạn có thể ghi lại giải thích các quyết định thiết kế trong báo cáo để giải trình nhất quán các sơ đồ kiến trúc và data model đã nộp trong buổi phỏng vấn. |
-| M1-P03 | Giải trình **hai ưu điểm và hai hạn chế** từ thiết kế kiến trúc và data model cho **mỗi** chất lượng phần mềm sau: **maintainability, extensibility, resilience, scalability, security, performance**. Dùng ví dụ cụ thể từ hệ thống đề xuất để giải thích lợi ích và trade-off của từng khía cạnh. |
-| M1-P04 | Chuẩn bị tài liệu thuyết trình chuyên nghiệp, tổ chức rõ ràng, dễ đọc, gồm data model, sơ đồ, báo cáo và slide (nếu có). Dùng thuật ngữ và chi tiết thiết kế nhất quán; **tìm và mở các file liên quan một cách trơn tru** khi thuyết trình. |
+| M1-P03 | Giải trình **hai ưu điểm và hai hạn chế** từ thiết kế kiến trúc và data model cho **mỗi** chất lượng phần mềm sau: **maintainability, extensibility, resilience, scalability, security, performance**. Dùng ví dụ cụ thể từ hệ thống đề xuất để giải thích lợi ích và trade-off của từng khía cạnh.                                                                                                |
+| M1-P04 | Chuẩn bị tài liệu thuyết trình chuyên nghiệp, tổ chức rõ ràng, dễ đọc, gồm data model, sơ đồ, báo cáo và slide (nếu có). Dùng thuật ngữ và chi tiết thiết kế nhất quán; **tìm và mở các file liên quan một cách trơn tru** khi thuyết trình.                                                                                                                                                       |
 
 **Bằng chứng bắt buộc:** Báo cáo thiết kế và data model hoàn chỉnh; đúng bộ sơ đồ quy định ở phần Kiến trúc; bài thuyết trình có trace tính năng và 6 giải trình thuộc tính chất lượng; Project Charter; API contract và hồ sơ teamwork/đóng góp. **Stage Deployment không bắt buộc ở Milestone 1.**
 
@@ -160,7 +160,7 @@ Với các sơ đồ này, chọn tầng N-Tier, module hoặc microservice liê
 | ARCH-D05 | Ghi ngắn gọn **trách nhiệm** của component/container, **công nghệ** áp dụng và **kênh giao tiếp** dùng giao thức REST, Socket hoặc Kafka. |
 | ARCH-D06 | Sơ đồ rõ ràng, nhất quán với kiến trúc frontend/backend đã chọn và với ranh giới tầng/module/service. |
 
-## 3. Milestone 2 — Triển khai và thuyết trình
+## 3. Milestone 2 - Triển khai và thuyết trình
 
 Milestone 2 bàn giao subsystem đã triển khai và demo các tính năng bắt buộc, giao diện với partner, kiến trúc đã chọn và deployment. **Ngoài API Contract, không yêu cầu báo cáo ở Milestone này.**
 
@@ -246,7 +246,7 @@ Chọn cấp backend và frontend **độc lập**; ví dụ backend Ultimo có 
 
 N-Tier, modular monolith và microservice là các **lựa chọn thay thế** cho backend. Kiểu frontend cấp cao cũng thay thế kiểu cấp thấp; các quy tắc tầng chung và yêu cầu component được tham chiếu rõ vẫn áp dụng.
 
-### 5.1. Backend Simplex — N-Tier
+### 5.1. Backend Simplex - N-Tier
 
 | ID | Yêu cầu |
 |---|---|
@@ -255,7 +255,7 @@ N-Tier, modular monolith và microservice là các **lựa chọn thay thế** c
 | BE-S03 | Tổ chức riêng các concern nằm ngoài các tầng, gồm cấu hình cookie, phần triển khai bảo mật và request filter. |
 | BE-S04 | Endpoint tới Backend Service phải được cung cấp theo kiến trúc **REST API**. |
 
-### 5.2. Backend Medium — Modular Monolith
+### 5.2. Backend Medium - Modular Monolith
 
 | ID | Yêu cầu |
 |---|---|
@@ -267,19 +267,19 @@ N-Tier, modular monolith và microservice là các **lựa chọn thay thế** c
 | BE-M06 | Tách **internal DTO và external DTO**. Module khác có thể dùng external DTO; internal DTO chỉ dùng trong module sở hữu nó. |
 | BE-M07 | **Shard dữ liệu Primary Resource** và thực thi truy vấn trên các shard liên quan. |
 | BE-M08 | Áp dụng **caching backend bằng Redis** để giảm truy xuất/tính toán lặp lại. Xác định dữ liệu được cache, đường truy cập, và cơ chế hết hạn (expiry) hoặc vô hiệu hóa (invalidation) để kết quả cache vẫn đúng sau khi dữ liệu gốc thay đổi. |
-### 5.3. Backend Ultimo — Microservices
+### 5.3. Backend Ultimo - Microservices
 
-| ID | Yêu cầu |
-|---|---|
-| BE-U01 | Dùng microservice với bounded context cho từng năng lực nghiệp vụ hoặc nhóm năng lực liên quan. Bên trong, một service có thể dùng tầng N-Tier, các module năng lực nghiệp vụ thỏa BE-M01 → BE-M06, hoặc pattern phù hợp khác. |
-| BE-U02 | Các microservice giao tiếp với nhau **qua Kafka message broker**. Định tuyến qua API Gateway **không thay thế** giao tiếp liên service dựa trên broker này. |
-| BE-U03 | Mỗi microservice **sở hữu database riêng** (một hoặc nhiều) và có **connection string riêng** cho microservice đó. |
-| BE-U04 | **Rate-limit** các request đi vào hệ thống microservice. Định nghĩa phạm vi request, ngưỡng cấu hình, cửa sổ thời gian và phản hồi khi vượt giới hạn. |
-| BE-U05 | Dùng **API Gateway** làm điểm vào có kiểm soát, định tuyến request tới microservice backend phù hợp. |
+| ID     | Yêu cầu                                                                                                                                                                                                                                                     |
+| ------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| BE-U01 | Dùng microservice với bounded context cho từng năng lực nghiệp vụ hoặc nhóm năng lực liên quan. Bên trong, một service có thể dùng tầng N-Tier, các module năng lực nghiệp vụ thỏa BE-M01 → BE-M06, hoặc pattern phù hợp khác.                              |
+| BE-U02 | Các microservice giao tiếp với nhau **qua Kafka message broker**. Định tuyến qua API Gateway **không thay thế** giao tiếp liên service dựa trên broker này.                                                                                                 |
+| BE-U03 | Mỗi microservice **sở hữu database riêng** (một hoặc nhiều) và có **connection string riêng** cho microservice đó.                                                                                                                                          |
+| BE-U04 | **Rate-limit** các request đi vào hệ thống microservice. Định nghĩa phạm vi request, ngưỡng cấu hình, cửa sổ thời gian và phản hồi khi vượt giới hạn.                                                                                                       |
+| BE-U05 | Dùng **API Gateway** làm điểm vào có kiểm soát, định tuyến request tới microservice backend phù hợp.                                                                                                                                                        |
 | BE-U06 | Dùng **service discovery** để tìm các instance microservice khả dụng. Chặn service không tin cậy truy cập service discovery bằng cách **bắt buộc credential khi kết nối**. API gateway phải dùng thông tin service đã discover khi định tuyến REST request. |
-| BE-U07 | Xử lý có kiểm soát khi đích backend không khả dụng, thông qua thiết kế gateway và service discovery, kể cả khi không còn instance phù hợp nào. |
-| BE-U08 | Áp dụng **circuit breaker** để fail fast khi login service không khả dụng, thăm dò (probe) trạng thái service và tự động tiếp tục định tuyến tới service khỏe/đã phục hồi. |
-| BE-U09 | Giao tiếp với các hệ sinh thái khác qua **Property Management System** bằng message broker như Kafka. |
+| BE-U07 | Xử lý có kiểm soát khi đích backend không khả dụng, thông qua thiết kế gateway và service discovery, kể cả khi không còn instance phù hợp nào.                                                                                                              |
+| BE-U08 | Áp dụng **circuit breaker** để fail fast khi login service không khả dụng, thăm dò (probe) trạng thái service và tự động tiếp tục định tuyến tới service khỏe/đã phục hồi.                                                                                  |
+| BE-U09 | Giao tiếp với các hệ sinh thái khác qua **Property Management System** bằng message broker như Kafka.                                                                                                                                                       |
 
 ### 5.4. Quy tắc tầng Frontend (áp dụng mọi cấp)
 
@@ -291,7 +291,7 @@ N-Tier, modular monolith và microservice là các **lựa chọn thay thế** c
 | FE-L04 | Đóng gói giao tiếp backend API và xử lý request/response trong **tầng service**. |
 | FE-L05 | Nếu dùng quản lý state toàn cục, đặt store, định nghĩa shared-state và logic cập nhật trong **tầng state-management riêng**. Hook điều phối việc UI truy cập tầng đó. |
 
-### 5.5. Frontend Simplex — N-Tier
+### 5.5. Frontend Simplex - N-Tier
 
 | ID | Yêu cầu |
 |---|---|
@@ -299,7 +299,7 @@ N-Tier, modular monolith và microservice là các **lựa chọn thay thế** c
 | FE-S02 | Tổ chức riêng utility và configuration nằm ngoài các tầng đó. |
 | FE-S03 | Cung cấp một **class REST HTTP helper dùng chung** hỗ trợ GET, POST, PUT, PATCH, DELETE, gồm header và request body. Service của component phải dùng helper này cho các REST request tương ứng. |
 
-### 5.6. Frontend Medium — Component được module hóa
+### 5.6. Frontend Medium - Component được module hóa
 
 | ID | Yêu cầu |
 |---|---|
@@ -307,7 +307,7 @@ N-Tier, modular monolith và microservice là các **lựa chọn thay thế** c
 | FE-M02 | Đóng gói mỗi component tái sử dụng gồm phần trình bày HTML/JSX, subcomponent, lời gọi service, event handler và CSS khi có. Đặt các phần này trong **các file riêng trong package**, không gộp vào một file JavaScript. |
 | FE-M03 | Giữ tách biệt UI, hook và service trong component package. Lời gọi backend đặt trong file service, điều phối hành vi qua hook, trình bày trong file UI, và global state ở tầng riêng. |
 
-### 5.7. Frontend Ultimo — Headless Component
+### 5.7. Frontend Ultimo - Headless Component
 
 | ID | Yêu cầu |
 |---|---|
@@ -320,31 +320,31 @@ Một **máy (machine)** là một PC vật lý hoặc một instance VM riêng 
 
 Phân bổ máy chi tiết dưới đây là giá trị đã được giảng viên duyệt. Việc tách frontend/backend và mọi yêu cầu container hóa áp dụng rõ ràng vẫn còn hiệu lực.
 
-### 6.1. Simplex — Một máy
+### 6.1. Simplex - Một máy
 
 | ID | Yêu cầu |
 |---|---|
 | DEP-S01 | Toàn bộ hệ sinh thái, gồm subsystem của cả hai team và các service hỗ trợ, **có thể deploy trên một máy**. |
 
-### 6.2. Medium — Nhiều máy
+### 6.2. Medium - Nhiều máy
 
 | ID | Yêu cầu |
 |---|---|
 | DEP-M01 | Phân tán hệ thống trên **nhiều PC vật lý hoặc VM được kết nối**. Ví dụ: frontend và backend của RB ở một máy; frontend và backend của RM ở máy khác. Các subsystem giao tiếp qua mạng để cung cấp chức năng bắt buộc. |
 | DEP-M02 | **Dockerize** mọi monolith/microservice, database, cache và frontend. |
 
-### 6.3. Ultimo — Năm máy mỗi team
+### 6.3. Ultimo - Năm máy mỗi team
 
 Mỗi team dùng **ít nhất năm máy riêng biệt**. Máy 1–3 dành riêng cho team đó; Máy 4 và 5 có thể dùng chung. Nếu cả hai team dùng cách phân bổ này và dùng chung Máy 4, 5 thì squad dùng ít nhất **tám máy**: 4 backend, 2 frontend, 1 hạ tầng dùng chung và 1 máy PMS dùng chung.
 
-| ID | Yêu cầu |
-|---|---|
-| DEP-U01 | Deploy hệ thống microservice của mỗi team trên ít nhất năm máy riêng biệt theo phân bổ dưới đây. |
-| DEP-U02 | **Máy 1 và 2**: microservice backend của team. Database và/hoặc cache có thể (tùy chọn) đặt trên các máy backend này. |
-| DEP-U03 | **Máy 3**: frontend của team, tách khỏi các máy backend. |
-| DEP-U04 | **Máy 4**: Kafka, API Gateway và Service Discovery cùng nhau. Hai team có thể dùng chung máy này. |
+| ID      | Yêu cầu                                                                                                                                          |
+| ------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| DEP-U01 | Deploy hệ thống microservice của mỗi team trên ít nhất năm máy riêng biệt theo phân bổ dưới đây.                                                 |
+| DEP-U02 | **Máy 1 và 2**: microservice backend của team. Database và/hoặc cache có thể (tùy chọn) đặt trên các máy backend này.                            |
+| DEP-U03 | **Máy 3**: frontend của team, tách khỏi các máy backend.                                                                                         |
+| DEP-U04 | **Máy 4**: Kafka, API Gateway và Service Discovery cùng nhau. Hai team có thể dùng chung máy này.                                                |
 | DEP-U05 | **Máy 5**: Property Management System và (nếu có) database và/hoặc cache hỗ trợ nó. Hai team và (các) squad đối tác **phải** dùng chung máy này. |
-| DEP-U06 | **Điểm thưởng:** dùng Kubernetes để điều phối giao tiếp giữa frontend, microservice, hạ tầng và Kafka. |
+| DEP-U06 | **Điểm thưởng:** dùng Kubernetes để điều phối giao tiếp giữa frontend, microservice, hạ tầng và Kafka.                                           |
 
 ```mermaid
 flowchart LR

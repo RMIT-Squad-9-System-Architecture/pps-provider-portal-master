@@ -41,14 +41,14 @@ created: 2026-11-24
 
 ## 2. Tiêu chí chia service
 
-| # | Tiêu chí | Vì sao |
-|---|---|---|
-| T1 | Mỗi ràng buộc nghiệp vụ kiểm tra được trong **một** service, **một** transaction | BE-U01, BE-U03; tránh giao dịch phân tán cho việc cốt lõi (giữ phòng, chuyển shard tài khoản) |
-| T2 | Mỗi topic `rs.*` của contract có đúng **một** service PP sở hữu | Contract §8.4: bên consume tạo topic; dễ trace và giải trình |
-| T3 | Yêu cầu vận hành đặc thù nằm gọn trong một service: dự phòng booking, circuit breaker login, shard tài khoản, shard search | PP-BOOK-U01, PP-LOGIN-U06, PP-REG-U03, PP-SEARCH-U01 |
-| T4 | Hệ thống ngoài có ít service gọi nhất có thể (Google/Email → Account; PayPal → Booking và PMS Integration; PMS → PMS Integration) | Ít chỗ giữ credential, retry và circuit breaker |
-| T5 | Có ≥ 2 service vừa nói chuyện nội bộ, vừa với CP, vừa với hệ thống ngoài để vẽ 2 BE component diagram | ARCH-D02 (D10, D11) |
-| T6 | Ba người, mỗi người sở hữu trọn vài service giải thích được khi phỏng vấn | TW-S07, rubric Presentation |
+| #   | Tiêu chí                                                                                                                          | Vì sao                                                                                        |
+| --- | --------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
+| T1  | Mỗi ràng buộc nghiệp vụ kiểm tra được trong **một** service, **một** transaction                                                  | BE-U01, BE-U03; tránh giao dịch phân tán cho việc cốt lõi (giữ phòng, chuyển shard tài khoản) |
+| T2  | Mỗi topic `rs.*` của contract có đúng **một** service PP sở hữu                                                                   | Contract §8.4: bên consume tạo topic; dễ trace và giải trình                                  |
+| T3  | Yêu cầu vận hành đặc thù nằm gọn trong một service: dự phòng booking, circuit breaker login, shard tài khoản, shard search        | PP-BOOK-U01, PP-LOGIN-U06, PP-REG-U03, PP-SEARCH-U01                                          |
+| T4  | Hệ thống ngoài có ít service gọi nhất có thể (Google/Email → Account; PayPal → Booking và PMS Integration; PMS → PMS Integration) | Ít chỗ giữ credential, retry và circuit breaker                                               |
+| T5  | Có ≥ 2 service vừa nói chuyện nội bộ, vừa với CP, vừa với hệ thống ngoài để vẽ 2 BE component diagram                             | ARCH-D02 (D10, D11)                                                                           |
+| T6  | Ba người, mỗi người sở hữu trọn vài service giải thích được khi phỏng vấn                                                         | TW-S07, rubric Presentation                                                                   |
 
 ## 3. Danh mục service
 
