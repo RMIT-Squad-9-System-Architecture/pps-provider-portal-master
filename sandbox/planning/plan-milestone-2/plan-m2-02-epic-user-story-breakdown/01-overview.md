@@ -82,7 +82,7 @@ aliases: [PLAN-M2-02 Overview, M2 Epic and User Story Overview]
 | Nhãn | `epic`, `user-story` |
 | Quan hệ | US là sub-issue của Epic (thanh "Sub-issues progress" trên board) |
 | Milestone / Status / Deadline | "Milestone 2" · Product Backlog · 13/01/2027 |
-| Sprint, Reviewer, Effort | Điền ở từng Sprint Planning M2 (field Sprint hiện chỉ có Sprint 1, 2) |
+| Sprint, Reviewer, Effort | Sprint đã gán 2026-12-09 theo [[sandbox/planning/plan-milestone-2/plan-m2-04-sprint-task-breakdown/02-sprint-allocation\|PLAN-M2-04 Sprint Allocation]] (field Sprint có thêm Sprint 3 → 7); reviewer, effort điền ở từng Sprint Planning M2 |
 | Task kỹ thuật nhỏ | Tạo khi vào sprint, làm sub-issue của US |
 
 ## 6. Còn để ngỏ

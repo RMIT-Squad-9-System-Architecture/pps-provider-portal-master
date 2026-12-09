@@ -2,7 +2,7 @@
 tags: [project-rules, pps]
 aliases: [PPS Project Rules, PPS Agent Instructions]
 ---
-# 🧭 PPS Provider Portal — Project Rules
+# 🧭 PPS Provider Portal - Project Rules
 
 > [!abstract] Phạm vi
 > Quy định cấu trúc, trạng thái dự án và cách làm việc trong repository master của PPS Provider Portal. Các quy định này áp dụng cho mọi contributor và mọi tác nhân tự động.
@@ -135,6 +135,7 @@ Mọi thư mục dùng để chứa tài liệu Markdown phải có `00-index.md
 6b. **Plan/handoff có đầu ra nằm ngoài `sandbox/`** (slide, tài liệu, sơ đồ, file xuất) thì `00-index.md` và note chính phải có mục `## 📦 Output` link tới mục lục của đầu ra và từng file chính: wikilink cho note `.md`, link Markdown đường dẫn tương đối cho `.html`, `.pptx`, `.pdf`. Không chỉ ghi tên file dạng code. Mẫu: [[sandbox/handoffs/handoffs-milestone-1/ho-m1-08-progress-meeting-slides/00-index\|HO-M1-08]].
 7. **Pending questions tập trung một chỗ.** Mỗi plan có câu hỏi mở / quyết định chờ duyệt thì gom vào **một folder** `NN-pending-questions/` trong folder plan (ví dụ [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/00-index|PLAN-M1-02 Pending Questions]]), chia note theo nhóm người chốt, mã `PQ-NN`. Note design / walkthrough **không** giữ bảng câu hỏi riêng, chỉ để một dòng trỏ về folder này.
 8. **Sau mỗi giai đoạn trong plan hoàn thành** (ví dụ xong walkthrough một design D-NN, xong một sprint, hay nhận trả lời giảng viên / CP): rà và **cập nhật toàn bộ pending questions** cùng đợt - thêm câu hỏi mới phát sinh, đổi trạng thái, chuyển mục đã chốt sang lịch sử kèm nguồn chốt, cập nhật dashboard (số mục mở, design bị chặn) và bảng tra mã gốc. Chưa cập nhật pending questions thì giai đoạn chưa được coi là xong.
+9. **Plan mới phải có mục `## 🧭 Design Source`** trong `00-index.md` trỏ về PLAN-M1-02; thay đổi design sửa trong PLAN-M1-02, không mở plan mới (§3k).
 
 ## 3d. Quy tắc bắt buộc: đọc và ghi `clarifications/`
 
@@ -235,6 +236,30 @@ Mọi thư mục dùng để chứa tài liệu Markdown phải có `00-index.md
 2. **Một nguồn:** sửa nội dung ở nơi nguồn (nháp charter, report, biên bản) rồi xuất lại vào `submissions/`; không sửa tay bản nộp cho khác nguồn.
 3. **Không bịa:** ô chưa có căn cứ ghi `[TO FILL: ...]`; chỉ nộp khi không còn ô này. Đóng góp chỉ ghi khi có biên bản và bằng chứng GitHub (§3h). Username GitHub không chứa họ tên nên luôn ghi họ tên đầy đủ kèm username (TW-E01): `lbibi1805-dot` = Luong Chi Bach, `Nekoishere` = Tran Nhat Minh, `hai0w0` (tên commit "Brian Tran") = Tran Dinh Hai.
 4. Cập nhật `submissions/00-index.md` (trạng thái từng file) và dòng "Bản nộp M1" ở §1 cùng đợt với mỗi lần xuất lại. M2 nộp **hai** Contribution Declaration (mỗi team một bản).
+
+## 3j. Quy tắc bắt buộc: breakdown sprint M2 (PLAN-M2-04) đi theo squad planning (PLAN-M2-03)
+
+**Strictly follow — không có ngoại lệ.** Người dùng quyết định ngày 2026-12-09.
+
+[[sandbox/planning/plan-milestone-2/plan-m2-03-squad-milestone-planning/00-index|PLAN-M2-03 Squad Milestone Planning]] là **thượng nguồn** của lịch M2; [[sandbox/planning/plan-milestone-2/plan-m2-04-sprint-task-breakdown/00-index|PLAN-M2-04 Sprint Task Breakdown]] chỉ chuyển lịch đó thành sprint, Epic/US theo sprint và task trên GitHub Project.
+
+1. **PLAN-M2-03 đổi thì PLAN-M2-04 đổi cùng đợt.** Mọi thay đổi về tuần, ngày, cổng G1 → G5, phụ thuộc D-NN hay việc của Squad 9 trong một tuần phải được đồng bộ sang PLAN-M2-04 (bảng tuần → sprint, Sprint Allocation, backlog sprint đang chạy) **và** board (field Sprint, deadline, task) trong cùng đợt sửa. Chưa đồng bộ thì thay đổi ở PLAN-M2-03 chưa được coi là xong. Cách áp dụng từng loại thay đổi: [[sandbox/planning/plan-milestone-2/plan-m2-04-sprint-task-breakdown/01-overview#3. Quy tắc đồng bộ với PLAN-M2-03|PLAN-M2-04 Overview §3]].
+2. **Một chiều:** không đổi lịch ngay trong PLAN-M2-04 hay trên board; sửa PLAN-M2-03 trước rồi đồng bộ xuống.
+3. Mỗi lần đồng bộ ghi một dòng vào nhật ký ở Overview §5 của PLAN-M2-04 và cập nhật dòng PLAN-M2-04 trong [[sandbox/status-tracking|Status Tracking]].
+4. Task bỏ không xóa issue: đóng "not planned" kèm lý do. Việc mới không có US thì mở PQ trong PLAN-M2-04 (từ PQ-401), chỉ tạo US khi người dùng đồng ý.
+5. Assignee và reviewer chỉ điền khi có biên bản (§3h); task tạo mới để trống.
+6. PLAN-M2-02 (Epic, US) đổi phạm vi thì Sprint Allocation của PLAN-M2-04 cũng phải cập nhật cùng đợt.
+
+## 3k. Quy tắc bắt buộc: PLAN-M1-02 là nguồn chuẩn về design và logic
+
+**Strictly follow — không có ngoại lệ.** Người dùng quyết định ngày 2026-12-10.
+
+[[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/00-index|PLAN-M1-02 System Design Walkthrough]] (walkthrough D01 → D20, sổ PQ, `terms/`) là **source of truth** về design và logic của hệ thống cho mọi việc: thiết kế, code, deploy, lập kế hoạch, report, review và trả lời câu hỏi về hệ thống.
+
+1. **Tra trước khi làm:** trước khi làm bất kỳ việc gì đụng tới design/logic, đọc walkthrough D-NN liên quan trong PLAN-M1-02. Tài liệu khác (`technical-documents/`, `design-rationales/`, plan khác, code) khác PLAN-M1-02 thì theo PLAN-M1-02, rồi sửa tài liệu lệch hoặc báo người dùng. Thứ tự ưu tiên về requirement vẫn theo §3d, §3e (clarification, forum đứng trên design).
+2. **Plan mới phải link về PLAN-M1-02:** mọi plan mới tạo (§3c) phải có trong `00-index.md` của plan đó một mục `## 🧭 Design Source` link tới [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/00-index|PLAN-M1-02]] và tới walkthrough D-NN cụ thể mà plan dựa vào. Plan chỉ dẫn chiếu design, không chép lại hay định nghĩa design riêng.
+3. **Đổi design thì sửa PLAN-M1-02, không mở plan mới:** mọi thay đổi về design/logic sửa thẳng vào walkthrough D-NN tương ứng (chưa có D-NN phù hợp thì thêm folder `dNN-<slug>/` mới **trong** PLAN-M1-02); câu hỏi hay quyết định chờ duyệt ghi vào `03-pending-questions/` (§3c.7). Không tạo plan mới chỉ để chứa thay đổi design.
+4. **Đồng bộ xuôi cùng đợt:** sửa PLAN-M1-02 xong thì cập nhật cùng đợt các nơi dùng nó: sơ đồ và đặc tả trong `technical-documents/`, rationale, D-NN phụ thuộc theo [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/02-dependency-matrix|Dependency Matrix]] (và §6.11 với D19), plan đang dẫn chiếu, report theo §3g.
 
 ## 4. Quy trình cập nhật và lưu vết
 

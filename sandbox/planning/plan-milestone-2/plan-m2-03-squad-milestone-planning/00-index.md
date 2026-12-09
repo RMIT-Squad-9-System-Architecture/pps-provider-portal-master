@@ -34,7 +34,11 @@ flowchart LR
     style E fill:#d6eaf8,stroke:#2980b9,color:#1a1a1a
 ```
 
+> [!warning] Đổi plan này thì đổi PLAN-M2-04
+> [[sandbox/planning/plan-milestone-2/plan-m2-04-sprint-task-breakdown/00-index|PLAN-M2-04 Sprint Task Breakdown]] và board đi theo lịch ở đây. Sửa tuần, ngày, cổng, phụ thuộc hay việc theo tuần thì đồng bộ PLAN-M2-04 và board cùng đợt (AGENTS §3j).
+
 ## 🔗 Liên kết kiến thức
+- [[sandbox/planning/plan-milestone-2/plan-m2-04-sprint-task-breakdown/00-index|PLAN-M2-04 Sprint Task Breakdown]] - hạ nguồn: sprint, Epic/US theo sprint, task
 - [[sandbox/planning/plan-milestone-2/plan-m2-01-deployment-research/00-index|PLAN-M2-01 Deployment Research]] - nguồn duy nhất cho việc deploy (AGENTS §3f)
 - [[sandbox/planning/plan-milestone-2/plan-m2-02-epic-user-story-breakdown/00-index|PLAN-M2-02 Epic & User Story Breakdown]] - phạm vi tính năng
 - [[assignment-requirements/milestone-2/01-milestone-2-overview|Milestone 2 Overview]]

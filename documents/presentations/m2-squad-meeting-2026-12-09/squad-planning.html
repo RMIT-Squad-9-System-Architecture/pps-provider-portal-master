@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Họp squad 09/12 · Gantt &amp; tích hợp PMS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0B1E3F; --surface:#132B55; --line:#3B5A92; --text:#FFFFFF; --muted:#C9D6EE;
+  --accent:#FF3355; --ok:#2ECC71; --wip:#F4C542; --todo:#6B7FA6;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;overflow:hidden}
+#viewport{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+#stage{width:1920px;height:1080px;position:relative;flex:none;transform-origin:center}
+.slide{position:absolute;inset:0;padding:90px 120px;display:flex;flex-direction:column;opacity:0;visibility:hidden;transition:opacity .3s}
+.slide.active{opacity:1;visibility:visible}
+h1{font-size:96px;font-weight:800;letter-spacing:-2px;line-height:1.05}
+h2{font-size:56px;font-weight:800;letter-spacing:-1px;margin-bottom:40px}
+.kicker{font-size:26px;font-weight:800;color:var(--accent);letter-spacing:3px;text-transform:uppercase;margin-bottom:16px}
+.muted{color:var(--muted)}
+.body{flex:1;position:relative;display:flex;align-items:center;justify-content:center}
+svg text{font-family:Inter,sans-serif;fill:var(--text)}
+[data-step]{opacity:0;transform:translateY(16px);transition:opacity .4s ease,transform .4s ease}
+[data-step].shown{opacity:1;transform:none}
+svg [data-step]{transform:none}
+path.draw{stroke-dasharray:1200;stroke-dashoffset:1200;transition:stroke-dashoffset .7s ease,opacity .2s}
+path.draw.shown{stroke-dashoffset:0}
+@media (prefers-reduced-motion:reduce){[data-step],path.draw{transition:opacity .2s;transform:none!important;stroke-dashoffset:0}}
+.logo-badge{position:absolute;top:36px;right:48px;background:#fff;border-radius:10px;padding:6px 10px;height:58px;display:flex;align-items:center}
+.logo-badge img{height:46px}
+.sec-tag{position:absolute;top:44px;left:120px;font-size:20px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--muted)}
+.sec-tag b{color:var(--accent);margin-right:10px}
+#pageno{position:fixed;right:24px;bottom:16px;color:var(--muted);font-size:14px;z-index:5}
+#progress{position:fixed;left:0;bottom:0;height:4px;background:var(--accent);transition:width .3s;z-index:5}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:20px}
+.diagram{background:#fff;border-radius:20px;padding:20px;display:flex;align-items:center;justify-content:center}
+.diagram img{max-width:1640px;max-height:760px;display:block}
+.big{font-size:140px;font-weight:800;line-height:1}
+.label{font-size:28px;color:var(--muted);margin-top:8px}
+.row{display:flex;gap:48px;align-items:center;justify-content:center;width:100%}
+.pill{display:inline-block;padding:8px 20px;border-radius:999px;font-size:22px;font-weight:800}
+.toc{display:flex;flex-direction:column;gap:18px;width:1300px}
+.toc .item{display:flex;align-items:center;gap:36px;padding:20px 40px}
+.toc .num{font-size:64px;font-weight:800;color:var(--accent);width:110px}
+.toc .t{font-size:44px;font-weight:800}
+.toc .s{font-size:24px;color:var(--muted);margin-top:4px}
+.section{justify-content:center}
+.section .num{font-size:220px;font-weight:800;color:var(--accent);line-height:1;letter-spacing:-6px}
+.chip{display:inline-block;padding:22px 40px;border-radius:18px;font-size:52px;font-weight:800;background:var(--surface);border:3px solid var(--line)}
+.tile{width:360px;height:380px;padding:36px 32px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;text-align:center}
+.tile .t{font-size:38px;font-weight:800}
+.tile .s{font-size:24px;color:var(--muted);line-height:1.4}
+</style>
+<style>
+.toc.compact{gap:14px}
+.toc.compact .item{padding:12px 40px}
+.toc.compact .num{font-size:52px}
+.toc.compact .t{font-size:38px}
+.toc.compact .s{font-size:22px}
+.matrix{display:grid;grid-template-columns:230px repeat(5,1fr);gap:14px;width:1680px}
+.matrix .h{padding:16px 18px;border-radius:14px;font-size:26px;font-weight:800;text-align:center}
+.matrix .h small{display:block;font-size:20px;font-weight:600;opacity:.85;margin-top:4px}
+.matrix .who{padding:22px 20px;border-radius:14px;font-size:30px;font-weight:800;display:flex;align-items:center}
+.matrix .c{padding:20px 18px;font-size:24px;font-weight:600;line-height:1.35;display:flex;align-items:center}
+.matrix .c.key{border:3px solid #FF3355}
+.dep{display:grid;grid-template-columns:130px 1fr 260px 420px;gap:28px;align-items:center;padding:26px 36px;width:1680px}
+.dep.fb{grid-template-columns:130px 520px 1fr}
+.dep .code{font-size:40px;font-weight:800;color:var(--accent)}
+.dep .name{font-size:34px;font-weight:800}
+.dep .date{font-size:30px;font-weight:800;color:var(--wip)}
+.dep .fall{font-size:30px;color:var(--muted)}
+.stack{display:flex;flex-direction:column;gap:20px}
+.grid3{display:grid;grid-template-columns:repeat(3,520px);gap:32px;justify-content:center}
+.grid4{display:grid;grid-template-columns:repeat(4,390px);gap:28px;justify-content:center}
+.box{padding:32px 34px}
+.box .n{font-size:26px;font-weight:800;color:var(--accent);letter-spacing:2px}
+.box .t{font-size:36px;font-weight:800;margin-top:10px;line-height:1.2}
+.box .s{font-size:24px;color:var(--muted);margin-top:12px;line-height:1.4}
+.act{display:grid;grid-template-columns:240px 1fr;gap:32px;align-items:center;padding:22px 36px;width:1500px}
+.act .t{font-size:32px;font-weight:800}
+</style>
+<style>
+.gframe{position:relative;width:1680px;height:840px;background:#fff;border-radius:20px;overflow:hidden}
+.gwrap{position:absolute;inset:0;transform-origin:0 0;transition:transform 1.1s cubic-bezier(.4,0,.2,1)}
+.gwrap img{position:absolute;left:389px;top:0;height:840px;width:auto;display:block}
+.ghl{position:absolute;left:383px;top:44px;width:378px;height:172px;border:3px solid #FF3355;border-radius:6px;box-shadow:0 0 0 2000px rgba(11,30,63,.35)}
+.ghl.shown{transform:none}
+.ztrig{display:block;width:0;height:0}
+.ztrig.shown ~ .gwrap{transform:translate(-1480px,-120px) scale(4)}
+.ztrig.shown ~ .gwrap .ghl{box-shadow:none;border-width:1px}
+</style>
+</head>
+<body>
+<div id="viewport"><div id="stage">
+
+<!-- 1 Title -->
+<section class="slide" style="justify-content:center">
+  <div data-step="1" style="background:#fff;border-radius:16px;padding:14px 22px;width:max-content;margin-bottom:64px"><img src="assets/rmit-logo.png" alt="RMIT University" style="height:120px;display:block"></div>
+  <div data-step="1" class="kicker">EEET2582 System Architecture · Milestone 2 · Sprint 3</div>
+  <h1 data-step="1">Kế hoạch squad<br><span class="muted" style="font-weight:600">Gantt &amp; tích hợp PMS</span></h1>
+  <div data-step="2" style="margin-top:56px;font-size:32px;display:flex;gap:24px;align-items:center" class="muted">Squad 9 · Squad 10 · Squad 4 · 09/12/2026 <span class="pill" style="background:#F4C542;color:#0B1E3F">Bản nháp · ngày là đề xuất</span></div>
+</section>
+
+<section class="slide">
+  <div class="logo-badge"><img src="assets/rmit-logo.png" alt="RMIT"></div>
+  <h2>Milestone 2 trên một trang</h2>
+  <div class="body">
+    <div class="gframe">
+      <i class="ztrig" data-step="2"></i>
+      <div class="gwrap">
+        <img src="assets/diagrams/03-gantt-m2-5-weeks-v3.excalidraw.svg" alt="Gantt v3: 5 tuần, 3 squad">
+        <div class="ghl" data-step="1"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="logo-badge"><img src="assets/rmit-logo.png" alt="RMIT"></div>
+  <h2>Squad 4 → Squad 9 → Squad 4 → Squad 10</h2>
+  <div class="body">
+  <svg width="1680" height="660" viewBox="0 0 1680 660">
+    <defs><marker id="af" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#fff"/></marker></defs>
+    <g data-step="1">
+      <rect x="0" y="0" width="1680" height="210" rx="18" fill="#132B55"/><rect x="0" y="220" width="1680" height="210" rx="18" fill="#10264B"/><rect x="0" y="440" width="1680" height="210" rx="18" fill="#132B55"/>
+      <text x="100" y="115" text-anchor="middle" font-size="30" font-weight="800" style="fill:#F4C542">Squad 4</text>
+      <text x="100" y="322" text-anchor="middle" font-size="30" font-weight="800" style="fill:#FF3355">Squad 9</text><text x="100" y="356" text-anchor="middle" font-size="22" style="fill:#C9D6EE">giữ PMS</text>
+      <text x="100" y="555" text-anchor="middle" font-size="30" font-weight="800" style="fill:#4EA1FF">Squad 10</text>
+      <rect x="220" y="45" width="260" height="120" rx="20" fill="#8A7209"/><text x="350" y="96" text-anchor="middle" font-size="28" font-weight="800">1 Đầu vào</text><text x="350" y="134" text-anchor="middle" font-size="22">dữ liệu + yêu cầu PMS</text>
+    </g>
+    <path class="draw" data-step="2" d="M480 105 C520 105 520 325 552 325" stroke="#fff" stroke-width="5" fill="none" marker-end="url(#af)"/>
+    <g data-step="2"><rect x="560" y="265" width="280" height="120" rx="20" fill="#E60028"/><text x="700" y="316" text-anchor="middle" font-size="28" font-weight="800">2 Đổi PMS</text><text x="700" y="354" text-anchor="middle" font-size="22">PR · v1.x · changelog</text></g>
+    <path class="draw" data-step="3" d="M840 325 C880 325 880 105 912 105" stroke="#fff" stroke-width="5" fill="none" marker-end="url(#af)"/>
+    <g data-step="3"><rect x="920" y="45" width="300" height="120" rx="20" fill="#8A7209"/><text x="1070" y="96" text-anchor="middle" font-size="28" font-weight="800">3 Tích hợp</text><text x="1070" y="134" text-anchor="middle" font-size="22">chỉnh design nếu cần</text></g>
+    <path class="draw" data-step="4" d="M840 325 C880 325 880 545 912 545" stroke="#fff" stroke-width="5" fill="none" marker-end="url(#af)"/>
+    <g data-step="4"><rect x="920" y="485" width="300" height="120" rx="20" fill="#1F5FA8"/><text x="1070" y="536" text-anchor="middle" font-size="28" font-weight="800">4 Đánh giá</text><text x="1070" y="574" text-anchor="middle" font-size="22">tác động lên design</text></g>
+    <path class="draw" data-step="4" d="M1220 545 H1272" stroke="#fff" stroke-width="5" fill="none" marker-end="url(#af)"/>
+    <g data-step="4"><path d="M1360 485 L1440 545 L1360 605 L1280 545 z" fill="#132B55" stroke="#4EA1FF" stroke-width="4"/><text x="1360" y="553" text-anchor="middle" font-size="22" font-weight="800">Ảnh hưởng?</text></g>
+    <path class="draw" data-step="5" d="M1440 545 H1462" stroke="#fff" stroke-width="5" fill="none" marker-end="url(#af)"/>
+    <text data-step="5" x="1464" y="528" text-anchor="end" font-size="20" font-weight="800" style="fill:#C9D6EE">Có</text>
+    <g data-step="5"><rect x="1470" y="485" width="200" height="120" rx="20" fill="#1F5FA8"/><text x="1570" y="536" text-anchor="middle" font-size="26" font-weight="800">5 Đổi theo</text><text x="1570" y="574" text-anchor="middle" font-size="20">theo contract mới</text></g>
+    <path class="draw" data-step="6" d="M1360 485 V392" stroke="#fff" stroke-width="5" fill="none" marker-end="url(#af)"/>
+    <text data-step="6" x="1376" y="452" font-size="20" font-weight="800" style="fill:#C9D6EE">Không</text>
+    <path class="draw" data-step="6" d="M1570 485 V392" stroke="#fff" stroke-width="5" fill="none" marker-end="url(#af)"/>
+    <path class="draw" data-step="6" d="M1220 105 H1470 V257" stroke="#fff" stroke-width="5" fill="none" marker-end="url(#af)"/>
+    <g data-step="6"><rect x="1300" y="265" width="370" height="120" rx="20" fill="#2ECC71"/><text x="1485" y="316" text-anchor="middle" font-size="28" font-weight="800" style="fill:#0B1E3F">6 Merge + Gantt</text><text x="1485" y="354" text-anchor="middle" font-size="22" style="fill:#0B1E3F">merge contract · cập nhật plan</text></g>
+  </svg>
+  </div>
+</section>
+
+<section class="slide section">
+  <div class="logo-badge"><img src="assets/rmit-logo.png" alt="RMIT"></div>
+  <h1 data-step="1">Hỏi đáp</h1>
+  <div data-step="2" class="muted" style="font-size:32px;margin-top:32px">Cảm ơn · hẹn gặp ở buổi kickoff</div>
+</section>
+
+</div></div>
+<div id="pageno"></div><div id="progress"></div>
+
+<script>
+/* section tags */
+const SEC={};
+document.querySelectorAll('.slide[data-sec]:not(.section)').forEach(s=>{
+  const t=document.createElement('div');t.className='sec-tag';t.innerHTML=`<b>${s.dataset.sec}</b>${SEC[s.dataset.sec]}`;s.prepend(t);
+});
+/* deck engine */
+const slides=[...document.querySelectorAll('.slide')];
+let cur=0,step=0;
+const maxStep=sl=>Math.max(0,...[...sl.querySelectorAll('[data-step]')].map(e=>+e.dataset.step));
+function render(){
+  slides.forEach((s,i)=>s.classList.toggle('active',i===cur));
+  slides[cur].querySelectorAll('[data-step]').forEach(e=>e.classList.toggle('shown',+e.dataset.step<=step));
+  document.getElementById('pageno').textContent=(cur+1)+' / '+slides.length;
+  document.getElementById('progress').style.width=((cur+1)/slides.length*100)+'%';
+  history.replaceState(null,'','#'+(cur+1));
+}
+function go(i,atEnd){cur=Math.max(0,Math.min(slides.length-1,i));step=atEnd?maxStep(slides[cur]):0;render();}
+function next(){if(step<maxStep(slides[cur])){step++;render();}else if(cur<slides.length-1)go(cur+1);}
+function prev(){if(step>0){step--;render();}else if(cur>0)go(cur-1,true);}
+document.addEventListener('keydown',e=>{
+  if(['ArrowRight','ArrowDown',' ','PageDown','Enter'].includes(e.key)){e.preventDefault();next();}
+  else if(['ArrowLeft','ArrowUp','PageUp','Backspace'].includes(e.key)){e.preventDefault();prev();}
+  else if(e.key==='Home')go(0);else if(e.key==='End')go(slides.length-1);
+  else if(e.key==='f'||e.key==='F'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();}
+});
+document.addEventListener('click',e=>{(e.clientX<innerWidth/3)?prev():next();});
+function fit(){const k=Math.min(innerWidth/1920,innerHeight/1080);document.getElementById('stage').style.transform=`scale(${k})`;}
+addEventListener('resize',fit);fit();
+const h0=parseInt(location.hash.slice(1));go(isNaN(h0)?0:h0-1,location.hash.endsWith('!'));
+</script>
+</body>
+</html>

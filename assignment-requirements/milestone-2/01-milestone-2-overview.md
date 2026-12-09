@@ -2,7 +2,7 @@
 tags: [assignment-requirements, milestone-2, pps]
 aliases: [Milestone 2 Overview]
 ---
-# Milestone 2 — Assessment Overview
+# Milestone 2 - Assessment Overview
 
 > [!abstract] Tóm tắt
 > Nguồn mô tả assessment Milestone 2, lịch nộp, deliverables và rubric. Giữ nguyên nội dung assessment làm chuẩn đối chiếu khi lập kế hoạch.
