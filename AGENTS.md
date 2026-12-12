@@ -169,6 +169,9 @@ Mọi thư mục dùng để chứa tài liệu Markdown phải có `00-index.md
    - **D08 — Headless:** được dùng Radix, Base UI, ShadCN; headless phải để Business UI tùy biến theo trang.
    - **Forum Discussion 09 — Mức chi tiết ERD:** quan hệ cross-team chỉ bắt buộc thể hiện rõ giữa entities; field tham gia quan hệ là khuyến khích để dễ đọc, không bắt buộc nếu làm diagram phức tạp.
    - **Forum Discussion 10 — Direct communication qua Gateway/Kafka:** API Gateway chỉ xác thực, giới hạn tốc độ và forward request vẫn được coi là giao tiếp trực tiếp với partner subsystem. Kafka request/response trực tiếp giữa partner và microservice PP cũng thỏa ARCH-D02. Catalogue qua PP-API-01 đạt điều kiện partner nếu Gateway không thêm service nghiệp vụ trung gian.
+   - **Forum Discussion 11 — Ultra HD và PMS liên squad:** PMS "Ultra HD" thuộc Ultimo và **phải làm với squad khác**; mock **không** được tính cho PMS (thay phần mock của D02 cho riêng PMS). CP phải hiển thị provider và phòng của PP squad partner; team nào bỏ PMS cũng không ảnh hưởng team khác. Rating/review phải hiển thị cho khách nền tảng partner để đạt điểm tối đa. Thanh toán cho booking liên squad là Ultra HD: nhóm tự đề xuất rồi thảo luận với giảng viên.
+   - **Forum Discussion 12a — Dữ liệu khách:** CP gửi kèm dữ liệu khách trong booking request; PP được lưu thông tin liên lạc tối thiểu trong Booking để khỏi hỏi lại CP; bỏ qua luật lưu giữ dữ liệu khách của Pháp, Đức.
+   - **Forum Discussion 12b — Kafka thay REST:** search và booking request CP → PP giữ Kafka như SRS. Lý do: nhiều service nghe chung topic (ví dụ Room và Analytics), giảm coupling, scale bằng consumer group và partition thay vì discovery server.
 
 ## 3f. Quy tắc bắt buộc: deploy M2 làm tuyến tính theo PLAN-M2-01
 
