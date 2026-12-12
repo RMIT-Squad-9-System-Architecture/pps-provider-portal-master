@@ -27,6 +27,7 @@ aliases: [Architecture Design Rationales]
 | 12 | [[design-rationales/architecture-design-rationales/12-pms-integration-component-rationale\|PMS Integration Component Rationale]] | D11: 18 component theo L1 (D11-10), sơ đồ gọn, họ topic `pms.*` trên sơ đồ (Tran Nhat Minh chốt 2026-11-26); Relay Service gửi thẳng lên Kafka và mũi tên lấy từ state machine là đề xuất của plan; giao thức với Shared PMS chờ PQ-42 |
 | 13 | [[design-rationales/architecture-design-rationales/13-quality-attribute-justification-rationale\|Quality Attribute Justification Rationale]] | D17: dạng một điểm, ràng buộc nguồn, quy tắc chọn 24 điểm, Máy 6 ở hai hạn chế (Tran Nhat Minh chốt 2026-11-29); nội dung chờ review |
 | 15 | [[design-rationales/architecture-design-rationales/15-catalogue-component-rationale\|Catalogue Component Rationale]] | D20: đề xuất Catalogue làm backend component diagram thứ hai theo Forum D07 (2026-12-01); Tran Nhat Minh duyệt 2026-12-02 |
+| 16 | [[design-rationales/architecture-design-rationales/16-git-flow-and-environment-promotion-rationale\|Git Flow & Environment Promotion Rationale]] | Git flow `develop` → `main` (team chốt 2026-12-09); phần còn lại người dùng duyệt 2026-12-12, chỉ SA merge lên `main` |
 
 ## 🔗 Liên kết kiến thức
 - [[AGENTS|Project Rules]]

@@ -6,7 +6,7 @@ aliases: [PLAN-M2-01 Pending Questions, Câu hỏi chờ chốt PLAN-M2-01]
 # 📋 PLAN-M2-01 - Sổ câu hỏi - Mục lục
 
 > [!abstract] Phạm vi
-> Nơi duy nhất chứa câu hỏi mở của PLAN-M2-01, chia theo người chốt. Mã bắt đầu từ **PQ-101** để không trùng PQ-01 → PQ-43 của PLAN-M1-02; tăng dần, không tái sử dụng, **mã kế tiếp PQ-120**. Chốt một mục = chuyển dòng sang note Đã chốt kèm nguồn, sửa tài liệu liên quan cùng đợt (AGENTS §3c.8).
+> Nơi duy nhất chứa câu hỏi mở của PLAN-M2-01, chia theo người chốt. Mã bắt đầu từ **PQ-101** để không trùng PQ-01 → PQ-43 của PLAN-M1-02; tăng dần, không tái sử dụng, **mã kế tiếp PQ-121**. Chốt một mục = chuyển dòng sang note Đã chốt kèm nguồn, sửa tài liệu liên quan cùng đợt (AGENTS §3c.8).
 
 **Điều hướng:** ⬆ [[sandbox/planning/plan-milestone-2/plan-m2-01-deployment-research/00-index|PLAN-M2-01]] · [[sandbox/status-tracking|Status Tracking]]
 
@@ -18,13 +18,13 @@ aliases: [PLAN-M2-01 Pending Questions, Câu hỏi chờ chốt PLAN-M2-01]
 | 02 | [[sandbox/planning/plan-milestone-2/plan-m2-01-deployment-research/09-pending-questions/02-pp-team\|Team PP / người dùng]] | Team PP, người dùng | Tài khoản, domain, đường ra, registry, go/no-go k3s, cách lùi, FE → Gateway | 7 (2 chặn GĐ1) |
 | 03 | [[sandbox/planning/plan-milestone-2/plan-m2-01-deployment-research/09-pending-questions/03-cp-team\|Team CP]] | Team CP | Xác nhận phương án A, dung lượng CP | 2 (1 chặn GĐ1) |
 | 04 | [[sandbox/planning/plan-milestone-2/plan-m2-01-deployment-research/09-pending-questions/04-partner-squad\|Squad đối tác]] | Hai squad | Host Máy 5, đường Kafka, cách truy cập | 3 (không chặn GĐ1, chặn GĐ3) |
-| 05 | [[sandbox/planning/plan-milestone-2/plan-m2-01-deployment-research/09-pending-questions/05-closed-history\|Đã chốt]] | - | Lịch sử | 5 mục |
+| 05 | [[sandbox/planning/plan-milestone-2/plan-m2-01-deployment-research/09-pending-questions/05-closed-history\|Đã chốt]] | - | Lịch sử | 6 mục |
 
-**Dashboard (2026-11-29):** 14 mở · 5 đóng (PQ-101, PQ-104, PQ-110, PQ-117, PQ-119) · 3 chặn GĐ1 (PQ-105, 106, 111).
+**Dashboard (2026-12-12):** 14 mở · 6 đóng (PQ-101, PQ-104, PQ-110, PQ-117, PQ-119, PQ-120) · 3 chặn GĐ1 (PQ-105, 106, 111).
 
 ```mermaid
 flowchart LR
-    L["Hỏi thầy<br/>2"] --> H["Đã chốt<br/>5"]
+    L["Hỏi thầy<br/>2"] --> H["Đã chốt<br/>6"]
     PP["Team PP<br/>7"] --> H
     CP["Team CP<br/>2"] --> H
     SQ["Squad đối tác<br/>3"] --> H
