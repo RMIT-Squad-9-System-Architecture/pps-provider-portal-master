@@ -71,6 +71,7 @@ Mọi thư mục dùng để chứa tài liệu Markdown phải có `00-index.md
 
 **Strictly follow `obsidian-skills/` khi tạo hoặc chỉnh sửa bất kỳ tài liệu nào trong dự án — không có ngoại lệ.** Trước khi viết, đọc `obsidian-skills/obsidian-skills/04-vault-conventions.md`; nếu dùng Mermaid hoặc chart, đồng thời làm theo `03-mermaid-guidelines.md`, `01-obsidian-charts.md` và/hoặc `02-obsidian-chartsview.md`.
 
+- **Cấm dùng dấu em-dash (`—`, U+2014)** khi viết code (kể cả comment, chuỗi, commit message) và khi soạn bất kỳ tài liệu nào (note Obsidian, LaTeX, charter, report, biên bản bổ sung, `.docx`). Thay bằng dấu `:`, `,`, `;`, ngoặc đơn, hoặc gạch nối `-` có khoảng trắng hai bên. Áp dụng cho mọi nội dung mới hoặc đoạn đang sửa; xem [[obsidian-skills/04-vault-conventions#4. 🚫 Không dùng em-dash|Vault Conventions §4]].
 - Note nội dung phải theo thứ tự: frontmatter, một H1, callout `[!abstract]` tóm tắt, điều hướng, nội dung, và `## 🔗 Liên kết kiến thức`.
 - `00-index.md` là mục lục, không phải note nội dung: có frontmatter `tags: [moc, ...]`, H1, abstract, link lên index cha và bảng danh sách các note/thư mục con.
 - Dùng wikilink đường dẫn đầy đủ theo quy ước vault; cập nhật index của thư mục và index cha khi thêm, đổi tên hoặc xóa tài liệu.
