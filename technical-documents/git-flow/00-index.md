@@ -16,6 +16,7 @@ aliases: [Git Flow, Quy trình Git]
 | 01 | [[technical-documents/git-flow/01-branching-model\|Branching Model]] | Sơ đồ checkout → merge, loại nhánh, ai được merge, quy ước |
 | 02 | [[technical-documents/git-flow/02-environments-and-promotion\|Environments & Promotion]] | Nhánh nào lên môi trường nào, test ở đâu, image và tag |
 | 03 | [[technical-documents/git-flow/03-release-and-freeze\|Release & Freeze]] | Release theo sprint, hotfix, rollback, đóng băng |
+| 04 | [[technical-documents/git-flow/04-ci-and-branch-health\|CI & Branch Health]] | CI chạy khi nào, xem nhánh khỏe, chạy lại, xử lý `develop` đỏ, xem đóng góp |
 
 ## 🔗 Liên kết kiến thức
 - [[technical-documents/devops/00-index|DevOps registry]]

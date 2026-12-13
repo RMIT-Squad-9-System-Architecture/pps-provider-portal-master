@@ -50,8 +50,8 @@ SA: `[CẦN ĐIỀN: họ tên + GitHub username]`. Ví dụ tên nhánh: `featu
 | Commit | `feat(booking): S4-03 add quote endpoint` (Conventional Commits + mã task), không em-dash, không secret |
 | Cách merge | Chỉ merge commit (giữ commit từng người cho thống kê GitHub) |
 | Nhánh mặc định | `develop` |
-| Bảo vệ `develop` | PR + 1 review + CI xanh, chặn push thẳng |
-| Bảo vệ `main` | PR + 1 review + CI xanh, nguồn chỉ `develop` hoặc `hotfix/*` (check `release-source`), **chỉ SA được merge** (ruleset: hạn chế cập nhật `main`, chỉ SA trong danh sách cho phép) |
+| Bảo vệ `develop`, `main` | **Chặn push thẳng**: mọi thay đổi vào hai nhánh phải qua PR; chặn force push và xóa nhánh. Không bắt buộc số review, không bắt buộc CI xanh: CI chạy trên PR để **tham khảo** (người dùng chốt 2026-12-12, thay bản cũ "PR + 1 review + CI xanh"). Cách bật: [[sandbox/planning/plan-milestone-2/plan-m2-07-repository-initialization/03-github-setup/02-branch-protection\|Branch Protection]] |
+| Merge vào `main` | Quy ước: chỉ SA merge, nguồn là `develop` hoặc `hotfix/*`. Không cài thành rule chặn (2026-12-12) |
 | PR template | Task, `Closes #issue`, requirement ID, cách test |
 | Repo private | Kiểm gói GitHub khi tạo repo; không bảo vệ được thì xin GitHub Team qua Education, lùi về quy ước + workflow cảnh báo push thẳng |
 

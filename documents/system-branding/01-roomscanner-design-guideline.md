@@ -31,6 +31,7 @@ Phong cách flat ở Brand v2 khớp với đề xuất trong [[design-rationale
 | `media-assets/roomscanner-ui-v2/pp-02-tokens.svg` | Token PP: màu light/dark, blue scale, typography, spacing, radius, elevation |
 | `media-assets/roomscanner-ui-v2/pp-03-components-light.svg` | Component PP, theme light |
 | `media-assets/roomscanner-ui-v2/pp-03-components-dark.svg` | Component PP, theme dark |
+| `media-assets/roomscanner-ui-v2/pp-04-typography-thai.svg` | Mock chữ Thái: font stack, type scale Latin + Thái, component light/dark, kiểm dấu không bị cắt (thêm 2026-12-12, PQ-806; không thuộc bộ gốc Brand v2) |
 | `media-assets/roomscanner-ui-v2/cp-01-logo.svg` → `cp-03-*` | Bộ tương ứng cho Customer Portal |
 | `media-assets/roomscanner-ui-v2/logo-assets/` | Logo rời: `pp-` / `cp-` × `mark` / `lockup` × `light` / `dark` |
 
@@ -109,8 +110,24 @@ Font: **Inter**. Dùng tabular numbers cho giá, điểm, số lượng. Tối �
 | Label | 13/16 | 600 |
 | Caption | 12/16 | 400 |
 
-> [!warning] Chữ Thái chưa được giải quyết
-> Inter không có chữ Thái, trong khi D12 (PQ-51, S1-25) yêu cầu branding chọn font hiển thị được tên chữ Thái. Bộ Brand v2 chưa nêu font dự phòng. Cần team chốt một font fallback có chữ Thái (ví dụ họ Noto Sans Thai) trước khi code form tên; đến lúc đó không tự chọn thay team.
+### 4.1. Font chữ Thái (fallback)
+
+> [!success] Đã chốt 2026-12-12 (PQ-806, PLAN-M2-07)
+> Inter không có chữ Thái, nên dùng **Noto Sans Thai** làm font dự phòng. Trình duyệt tự lấy glyph Thái từ Noto Sans Thai, chữ Latin và số vẫn là Inter. Đáp ứng yêu cầu hiển thị tên chữ Thái của D12 (PQ-51, S1-25).
+
+| Mục | Quy tắc |
+|---|---|
+| Font stack | `"Inter", "Noto Sans Thai", system-ui, sans-serif` |
+| Weight | Dùng đúng 3 weight của bảng §4: 400, 600, 700 (Noto Sans Thai có đủ) |
+| Nạp font (frontend) | Tự host qua `@fontsource/inter` và `@fontsource/noto-sans-thai`; Noto Sans Thai khai báo `unicode-range: U+0E01-0E5B, U+200C-200D, U+25CC` để chỉ tải khi trang có chữ Thái |
+| Line-height | Giữ thang §4; chữ Thái có dấu trên và dưới, kiểm không bị cắt ở Body 14/20, Label 13/16, Caption 12/16 và trong input, badge (chiều cao cố định) |
+| Tabular numbers | Số vẫn hiển thị bằng Inter (`font-variant-numeric: tabular-nums`) |
+| Tài liệu, slide | Cùng stack; file xuất (`.pdf`, `.pptx`) có chữ Thái phải nhúng Noto Sans Thai |
+| Logo | Không đổi: chữ trong logo đã outline, không phụ thuộc font |
+
+Mock trực quan: ![[documents/system-branding/media-assets/roomscanner-ui-v2/pp-04-typography-thai.svg]]
+
+Mẫu kiểm khi code: tên phòng `Deluxe ห้องดีลักซ์ วิวทะเล` và tên provider `โรงแรมกรุงเทพ Riverside` phải hiển thị đủ dấu, cùng baseline với chữ Latin.
 
 ## 5. Spacing, radius, elevation
 

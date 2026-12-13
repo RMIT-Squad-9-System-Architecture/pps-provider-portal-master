@@ -17,7 +17,7 @@ aliases: [System Branding]
 | # | Tài liệu | Nội dung |
 |---|---|---|
 | 01 | [[documents/system-branding/01-roomscanner-design-guideline\|RoomScanner Design Guideline]] | Token màu, typography, spacing, logo, component của Brand v2 cho PP và CP |
-| 02 | `media-assets/roomscanner-ui-v2/` | File gốc Brand v2: `pp-01..03`, `cp-01..03` (SVG) và `logo-assets/` (mark, lockup, light/dark) |
+| 02 | `media-assets/roomscanner-ui-v2/` | File gốc Brand v2: `pp-01..03`, `cp-01..03` (SVG) và `logo-assets/` (mark, lockup, light/dark); thêm `pp-04-typography-thai.svg` (mock chữ Thái, PQ-806) |
 
 ## 🔗 Liên kết kiến thức
 - [[documents/00-index|Documents]]

@@ -9,7 +9,7 @@ updated: 2026-12-12
 > [!abstract] TL;DR
 > Release theo cổng sprint (duyệt 2026-12-12), chỉ SA merge lên `main`, mọi repo cùng số phiên bản. Hotfix từ `main`, back-merge `develop` cùng ngày. Từ G5 chỉ hotfix.
 
-**Điều hướng:** [[technical-documents/git-flow/00-index|🏠 Git Flow]] · ← Prev [[technical-documents/git-flow/02-environments-and-promotion|Environments]]
+**Điều hướng:** [[technical-documents/git-flow/00-index|🏠 Git Flow]] · ← Prev [[technical-documents/git-flow/02-environments-and-promotion|Environments]] · Next → [[technical-documents/git-flow/04-ci-and-branch-health|CI & Branch Health]]
 
 ## 1. Lịch theo sprint
 

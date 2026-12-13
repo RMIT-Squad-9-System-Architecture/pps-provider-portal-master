@@ -11,10 +11,11 @@ aliases: [DevOps and Deployment Configuration]
 
 ## 📚 Danh sách
 
-Chưa có quy trình deploy nào được xác nhận. Registry bên dưới có biến của kho ảnh Cloudflare R2, của edge, security (D07) và của kho dữ liệu, backup, TLS, đo (D15). Sơ đồ deploy: [[technical-documents/c4/08-deployment-provider-portal|C4 Deployment]].
+Chưa có quy trình deploy nào được xác nhận; đã có môi trường **local** (Compose trong repo `pps-deploy`, 2026-12-12). Registry bên dưới có biến của kho ảnh Cloudflare R2, của edge, security (D07) và của kho dữ liệu, backup, TLS, đo (D15), cùng biến mà code các repo đã dùng (mục "Biến từ cấu hình thực tế"). Sơ đồ deploy: [[technical-documents/c4/08-deployment-provider-portal|C4 Deployment]].
 
 | # | Tài liệu | Nội dung |
 |---|---|---|
+| 01 | [[technical-documents/devops/01-local-environment\|Local Environment]] | Chạy cả Provider Portal trên laptop bằng Compose của `pps-deploy`: container, port, lệnh, khác biệt so với deploy |
 
 ## 📋 Deploy variable registry
 
@@ -23,9 +24,9 @@ Trước lần deploy đầu tiên, khai báo từng biến bằng các trườn
 | Variable | Purpose | Environment/scope | Required | Source/owner | Value constraints/default | Secret? | Change impact |
 |---|---|---|---|---|---|---|---|
 | `R2_ENDPOINT` | Endpoint S3 API của Cloudflare R2 | Catalogue Service, Account Service; mọi môi trường | Bắt buộc | Tài khoản Cloudflare của team | `https://<account-id>.r2.cloudflarestorage.com`; đổi sang S3/MinIO chỉ cần đổi biến này | Không | Đổi nhà cung cấp kho ảnh |
-| `R2_ROOM_IMAGES_BUCKET` | Bucket ảnh phòng, chỉ Catalogue ghi | Catalogue Service | Bắt buộc | Catalogue owner | Mặc định `pp-room-images`; dev dùng `pp-room-images-dev` | Không | Mất liên kết ảnh cũ nếu đổi mà không chép object |
-| `R2_PROVIDER_LOGOS_BUCKET` | Bucket logo provider, chỉ Account ghi | Account Service | Bắt buộc | Account owner | Mặc định `pp-provider-logos`; dev dùng `pp-provider-logos-dev` | Không | Như trên |
-| `R2_CATALOGUE_ACCESS_KEY_ID` / `R2_CATALOGUE_SECRET_ACCESS_KEY` | Credential R2 của Catalogue, chỉ có quyền trên bucket ảnh phòng | Catalogue Service | Bắt buộc | Cloudflare dashboard (API token theo bucket) | Không dùng chung với service khác (BE-U03) | **Có** | Xoay khóa cần redeploy Catalogue |
+| `R2_ROOM_IMAGES_BUCKET` | Bucket ảnh phòng, chỉ Catalogue ghi | Catalogue Service | Bắt buộc | Catalogue owner | Mặc định `pp-room-images` (prod); dev dùng `pp-room-images-dev`, local dùng `pp-room-images-local` (local gọi R2 thật, 2026-12-12) | Không | Mất liên kết ảnh cũ nếu đổi mà không chép object |
+| `R2_PROVIDER_LOGOS_BUCKET` | Bucket logo provider, chỉ Account ghi | Account Service | Bắt buộc | Account owner | Mặc định `pp-provider-logos` (prod); dev dùng `pp-provider-logos-dev`, local dùng `pp-provider-logos-local` | Không | Như trên |
+| `R2_CATALOGUE_ACCESS_KEY_ID` / `R2_CATALOGUE_SECRET_ACCESS_KEY` | Credential R2 của Catalogue, chỉ có quyền trên bucket ảnh phòng | Catalogue Service | Bắt buộc | Cloudflare dashboard (API token theo bucket) | Không dùng chung với service khác (BE-U03); mỗi môi trường một token chỉ có quyền trên bucket của môi trường đó | **Có** | Xoay khóa cần redeploy Catalogue |
 | `R2_ACCOUNT_ACCESS_KEY_ID` / `R2_ACCOUNT_SECRET_ACCESS_KEY` | Credential R2 của Account, chỉ có quyền trên bucket logo | Account Service | Bắt buộc | Cloudflare dashboard (API token theo bucket) | Không dùng chung với service khác | **Có** | Xoay khóa cần redeploy Account |
 | `R2_ROOM_IMAGES_PUBLIC_URL` / `R2_PROVIDER_LOGOS_PUBLIC_URL` | Base URL công khai của hai bucket; URL ảnh trả cho FE và CP = base URL + object key | Catalogue Service / Account Service | Bắt buộc | Cloudflare dashboard (bật public access hoặc custom domain cho bucket) | `https://<domain>`, không có dấu `/` cuối; dev dùng domain của bucket `-dev` | Không | Thay `R2_SIGNED_URL_TTL` (bỏ 2026-11-24 theo CP P1: URL không hết hạn để CP cache được). Đổi domain thì URL CP đã cache sẽ hỏng - giữ domain cũ hoạt động khi chuyển |
 | `PP_FE_ORIGIN` | Origin được CORS cho phép | Gateway, Account | Bắt buộc | D15 (PQ-106) | `https://<host>`, không có `/` cuối | Không | Sai thì FE không đăng nhập được |
@@ -56,6 +57,24 @@ Trước lần deploy đầu tiên, khai báo từng biến bằng các trườn
 | `CLOUDFLARE_DNS_API_TOKEN` | Cấp và gia hạn chứng chỉ Let's Encrypt kiểu DNS-01 cho `app-pp`, `api-pp` | Máy 3, Edge Proxy ở Máy 4 | Bắt buộc nếu domain ở Cloudflare | D15 V5, PQ-106 | Chỉ quyền sửa DNS của zone đó | **Có** | Lộ thì kẻ khác xin được chứng chỉ cho domain |
 
 Các dòng trên đến từ thiết kế **đề xuất** [[design-rationales/architecture-design-rationales/02-system-context-and-service-decomposition-rationale|SD11]] (2026-11-24), chưa có cấu hình thực tế; chốt lại khi team duyệt D03 và tạo tài khoản R2 ở M2. Hai dòng `PP_API_BASE_URL`, `GOOGLE_CLIENT_ID` đến từ [[design-rationales/frontend-design-rationales/02-frontend-architecture-rationale|D09]] (team duyệt 2026-11-28, PQ-58). Các dòng từ `PP_FE_ORIGIN` tới `RATE_LIMIT_*` đến từ thiết kế [[design-rationales/architecture-design-rationales/07-edge-security-resilience-rationale|D07]] (2026-11-25): team duyệt 2026-11-28 (PQ-61), giá trị là mặc định đo ở GĐ2, trừ `ACCESS_TOKEN_TTL` và `REFRESH_TOKEN_TTL` đã chốt; chưa có cấu hình thực tế. Các dòng từ `PP_DB_<DATASOURCE>_URL` tới `PP_INTERNAL_CA_CERT` đến từ [[design-rationales/architecture-design-rationales/11-deployment-view-rationale|D15]] (2026-11-26): mẫu tên (V3), backup (V1), locale (V2) và TLS của PP (V5) do Tran Dinh Hai chốt; V4 không thêm biến, Ops Agent cấu hình theo mục "Cấu hình giám sát GCP" (Rationale 09); port, IP và giá trị khác chốt ở GĐ3. Không thêm dòng nếu biến chưa được xác nhận từ thiết kế hoặc cấu hình thực tế.
+
+### Biến từ cấu hình thực tế (PLAN-M2-07, 2026-12-12)
+
+Code init của 9 repo Spring (PR #1 mỗi repo) và Compose local của `pps-deploy` đọc các biến ở bảng trên theo đúng tên, chỉ dùng tập con cần cho local: `PP_DB_<DATASOURCE>_URL` / `_USERNAME` / `_PASSWORD` (mới nối datasource `global` hoặc datasource duy nhất), `PP_KAFKA_BOOTSTRAP_SERVERS`, `PP_REDIS_ACCOUNT_ROUTING_URL`, `PP_REDIS_SEARCH_CACHE_URL`, `PP_REDIS_BOOKING_ROUTING_URL`, `REVOCATION_REDIS_URL`, `PP_SEARCH_ES_URL`, `EUREKA_URLS` / `EUREKA_USERNAME` / `EUREKA_PASSWORD`, `R2_ENDPOINT`, `R2_ROOM_IMAGES_BUCKET`, `R2_CATALOGUE_ACCESS_KEY_ID` / `R2_CATALOGUE_SECRET_ACCESS_KEY`, `JWE_ENC_KEYS` / `JWE_ACTIVE_KID`, `GOOGLE_CLIENT_ID`. `EUREKA_URLS` là danh sách URL ngăn bằng dấu phẩy, mỗi URL có credential dạng `http://<user>:<password>@<host>:<port>/eureka/`; bỏ trống thì service ghép từ `EUREKA_USERNAME`, `EUREKA_PASSWORD` với `localhost` (IDE) hoặc `discovery` (Compose). Biến mới, chưa có trong bảng trên:
+
+| Variable | Purpose | Environment/scope | Required | Source/owner | Value constraints/default | Secret? | Change impact |
+|---|---|---|---|---|---|---|---|
+| `SERVER_PORT` | Port HTTP của service | Mọi service Spring | Tùy chọn | PLAN-M2-07 §2 | Discovery 8761, Gateway 8080, Account 8081 → PMS Integration 8087; Dockerfile đặt sẵn | Không | Đổi thì đổi cả `EXPOSE`, healthcheck, Compose |
+| `SPRING_PROFILES_ACTIVE` | Chọn profile cấu hình | Mọi service Spring | Bắt buộc ở `dev`, `prod` | PLAN-M2-07 §6.8 | `local` (mặc định khi trống: laptop, test, Compose local), `dev` (nhánh `develop`), `prod` (nhánh `main`). Chỉ `local` có giá trị mặc định cho host và credential; `dev`, `prod` thiếu biến thì không khởi động | Không | Sai profile thì service tìm sai host hoặc thiếu Kafka `SASL_SSL` |
+| `EUREKA_HOSTNAME` | Hostname Eureka tự quảng bá | Discovery | Tùy chọn | Code init | Mặc định `localhost`; Compose đặt `discovery` | Không | Sai thì peer không thấy nhau (khi có 2 peer) |
+| `EUREKA_SELF_PRESERVATION` | Bật self preservation | Discovery | Tùy chọn | Code init | Mặc định `false` cho local; deploy nên `true` | Không | `false` ở deploy dễ xóa nhầm instance khi mạng chập chờn |
+| `FEIGN_CONNECT_TIMEOUT_MS` / `FEIGN_READ_TIMEOUT_MS` | Timeout mặc định của Feign client | 7 service nghiệp vụ | Tùy chọn | PLAN-M2-07 §4.2 | `2000` / `5000`; timeout theo đích ghi đè ở task tính năng (D07) | Không | Dài quá thì breaker mở chậm |
+| `SMTP_HOST` / `SMTP_PORT` / `SMTP_USERNAME` / `SMTP_PASSWORD` | Gửi mail | Account, Event Notification | Bắt buộc khi gửi mail | Owner service | Local: Mailpit `localhost:1025` (Compose `mailpit`); deploy: chờ chọn nhà cung cấp | **Có** (password) | Sai thì không gửi được mail kích hoạt, thông báo |
+| `GOOGLE_CLIENT_SECRET` | Client secret OAuth Google | **Chỉ** Account | Bắt buộc khi bật SSO | Google Console | Trống tới khi làm SSO (PQ-11) | **Có** | Lộ thì kẻ khác giả được client PP |
+| `PAYPAL_BASE_URL` / `PAYPAL_CLIENT_ID` / `PAYPAL_CLIENT_SECRET` | Gọi PayPal Sandbox cho escrow | Booking | Bắt buộc khi làm escrow | Booking owner | Mặc định `https://api-m.sandbox.paypal.com`; credential trống tới khi làm escrow | **Có** (secret) | Sai thì không thu, hoàn tiền được |
+| `PP_LOCAL_DB_USERNAME` / `PP_LOCAL_DB_PASSWORD` | Một user cho 15 database local | **Chỉ** Compose local (`pps-deploy/local`) | Bắt buộc ở local | `local/.env` | Không dùng ở deploy (deploy theo `PP_DB_<DATASOURCE>_*`) | Giá trị local | Đổi sau khi đã tạo volume thì phải `down -v` |
+| `COMPOSE_PROFILES` | Chọn nhóm container | **Chỉ** Compose local | Tùy chọn | `local/.env` | `app` (cả stack) hoặc `infra` (chỉ hạ tầng) | Không | - |
+| `VITE_API_BASE_URL` / `VITE_USE_MOCK_AUTH` | URL Gateway và bật account pool mock, truyền **lúc build** frontend | Provider Web App | Tùy chọn | PLAN-M2-07 §5, §6.3 | `http://localhost:8080` / `true` ở local. Tạm thời thay `PP_API_BASE_URL` (đọc lúc khởi động) tới task deploy | Không | Sai thì frontend gọi sai backend |
 
 ## Cấu hình giám sát GCP
 

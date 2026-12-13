@@ -83,7 +83,7 @@ Phần này đưa D05 §2, §3, §12 vào cấu hình Compose. Số liệu là �
 | Giới hạn container | RAM 300 MB mỗi PostgreSQL, 100 MB mỗi Redis, 1 GB Elasticsearch (heap 512 MB); `cpus` và `cpu_shares` theo bảng D05 §3.2 | ✅ D05, PQ-62 |
 | Healthcheck | 30 s; `pg_isready`, `redis-cli ping`, `_cluster/health` | D05 §3.2 |
 | Redis | User `default` tắt, user ACL theo SDD §7; Token Revocation Store bật AOF `appendfsync always` | D07 |
-| Elasticsearch | `node.processors: 1`, tắt monitoring và ML, HTTPS, user chỉ quyền `pp-rooms-*`; máy chủ đặt `vm.max_map_count=262144` | D05 §3.2, §12 |
+| Elasticsearch | Image đời **9.x**, cùng đời client của Spring Boot 4.2 (ghi 2026-12-12); `node.processors: 1`, tắt monitoring và ML, HTTPS, user chỉ quyền `pp-rooms-*`; máy chủ đặt `vm.max_map_count=262144` | D05 §2.2, §3.2, §12 |
 | Flyway | Mỗi datasource một user migration riêng, chạy khi service khởi động | D05 §2.1 |
 | Volume | Mỗi kho một Docker volume có tên | D05 §9.2 |
 
