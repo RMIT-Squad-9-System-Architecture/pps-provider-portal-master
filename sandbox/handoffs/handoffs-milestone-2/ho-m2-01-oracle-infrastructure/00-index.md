@@ -17,7 +17,7 @@ aliases: [HO-M2-01, Oracle Infrastructure Handoff]
 | 01 | [[sandbox/handoffs/handoffs-milestone-2/ho-m2-01-oracle-infrastructure/01-oracle-infrastructure-handoff\|Oracle Infrastructure Handoff]] | Hiện trạng 10 VM, việc đã làm, đầu ra cho CI/CD (quy tắc deploy R1 → R9, biến hạ tầng), việc còn chờ W1 → W10, tài liệu đã đồng bộ L1 → L6 |
 | 02 | [[sandbox/handoffs/handoffs-milestone-2/ho-m2-01-oracle-infrastructure/02-final-plan-ha-tang-m2-squad9\|Final Plan hạ tầng M2]] | Bản chốt phía PP gửi CP ngày 2026-12-13, cập nhật 2026-12-14 (một môi trường main, `roomscanner.me`) |
 | 03 | [Chia máy cho team PP và CP (xlsx)](03-chia-may-pp-cp.xlsx) | Bảng phân bổ 10 VM, khớp mục 2 của Final Plan |
-| 04 | [[sandbox/handoffs/handoffs-milestone-2/ho-m2-01-oracle-infrastructure/04-oracle-infrastructure-overview.excalidraw\|Sơ đồ tổng quan hạ tầng]] | Excalidraw: 10 VM theo tài khoản, luồng người dùng, CI/CD, luồng chờ PQ-125 |
+| 04 | [[sandbox/handoffs/handoffs-milestone-2/ho-m2-01-oracle-infrastructure/04-oracle-infrastructure-overview.excalidraw\|Sơ đồ tổng quan hạ tầng]] | Excalidraw kiểu C4 Deployment như Figure 10 report M1: PP trái, phần dùng chung giữa, CP phải; không ghi tài khoản; dùng được cho report M2 |
 
 ## 🧭 Thứ tự đọc
 
