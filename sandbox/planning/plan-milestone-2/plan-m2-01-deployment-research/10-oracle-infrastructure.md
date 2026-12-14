@@ -56,8 +56,8 @@ Thông số, IAM, quota và trạng thái từng máy: [[sandbox/handoffs/handof
 |---|---|---|
 | [[sandbox/planning/plan-milestone-2/plan-m2-01-deployment-research/03-vm-options/00-index\|03 VM Options]] | 3 tài khoản GCP, e2-standard-2 / e2-small / e2-medium, Singapore | Oracle A1.Flex ARM 6 GB và 12 GB, Singapore và Singapore West (§3) |
 | [[sandbox/planning/plan-milestone-2/plan-m2-01-deployment-research/04-service-placement-and-capacity\|04 Placement]] | Ngân sách RAM theo loại máy GCP | Container giữ nguyên chỗ; ngân sách RAM theo VM 6 GB (khoảng 4,5 GB trống sau hệ điều hành) và 12 GB, đo lại khi deploy |
-| [[sandbox/planning/plan-milestone-2/plan-m2-01-deployment-research/05-network-and-security\|05 Network]] | VPC peering A-C, B-C; SSH qua IAP; Cloud NAT | Chờ PQ-125 (S3-20): Tailscale hay mở cổng public theo danh sách IP. Tường lửa 2 lớp: security list và `firewalld` |
-| [[sandbox/planning/plan-milestone-2/plan-m2-01-deployment-research/06-kubernetes-bonus\|06 Kubernetes]] | k3s trên 10 VM GCP | Vẫn là điểm cộng sau Compose; node ARM, nối qua mạng chọn ở PQ-125 |
+| [[sandbox/planning/plan-milestone-2/plan-m2-01-deployment-research/05-network-and-security\|05 Network]] | VPC peering A-C, B-C; SSH qua IAP; Cloud NAT | Tailscale (PQ-125, chốt 2026-12-14); cổng 22 giữ mở, chỉ nhận khóa. Tường lửa 2 lớp: security list và `firewalld` |
+| [[sandbox/planning/plan-milestone-2/plan-m2-01-deployment-research/06-kubernetes-bonus\|06 Kubernetes]] | k3s trên 10 VM GCP | Vẫn là điểm cộng sau Compose; node ARM, nối qua Tailscale (PQ-125) |
 | [[sandbox/planning/plan-milestone-2/plan-m2-01-deployment-research/08-risks-and-drills\|08 Risks]] | Rủi ro credit, quota trial GCP | Rủi ro mới ở §7 |
 | [[design-rationales/architecture-design-rationales/09-gcp-observability-rationale\|Rationale 09]] | Cloud Monitoring, Cloud Logging, Ops Agent | Chờ PQ-124 (đề xuất trong Rationale 09) |
 
@@ -79,7 +79,7 @@ Thông số, IAM, quota và trạng thái từng máy: [[sandbox/handoffs/handof
 |---|---|
 | GĐ0 Chốt đầu vào | 🟢 Phương án (PQ-121), domain (PQ-106), môi trường (PQ-122) đã chốt |
 | GĐ1 Tài khoản, quota, domain | 🟡 Tài khoản PP, 4 VM, IAM, quota, budget xong 2026-12-13; còn DNS (W5), quyền SSH Máy 4 và Máy 6 PP, CP xác nhận Final Plan |
-| GĐ2 → GĐ7 | Giữ thứ tự ở [[sandbox/planning/plan-milestone-2/plan-m2-01-deployment-research/02-roadmap\|Roadmap]]; GĐ3 cần PQ-125 |
+| GĐ2 → GĐ7 | Giữ thứ tự ở [[sandbox/planning/plan-milestone-2/plan-m2-01-deployment-research/02-roadmap\|Roadmap]]; PQ-125 (cần cho GĐ3) đã chốt Tailscale 2026-12-14 |
 
 Quy tắc release (CI xanh, tag SHA, rolling deploy, health check và tự quay về, migration chỉ thêm, đóng băng 10/01): [[sandbox/handoffs/handoffs-milestone-2/ho-m2-01-oracle-infrastructure/01-oracle-infrastructure-handoff#4.1. Quy tắc deploy (Luong Chi Bach chốt 2026-12-13, review PR #249)|HO-M2-01 §4.1]].
 

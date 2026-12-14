@@ -13,7 +13,7 @@ updated: 2026-12-13
 **Điều hướng:** ⬆ [[sandbox/handoffs/handoffs-milestone-2/ho-m2-01-oracle-infrastructure/00-index|HO-M2-01]] · [[sandbox/handoffs/handoffs-milestone-2/00-index|Milestone 2 Handoffs]]
 
 > [!info] Đã cập nhật so với bản gửi CP ngày 2026-12-13
-> Tên miền `roomscanner-s9.me` → `roomscanner.me`; bỏ `roomscanner-s9.tech` (chỉ một môi trường main, PQ-122); Tailscale → chưa chốt (PQ-125, S3-20); iptables trong Ubuntu → `firewalld` trong Oracle Linux 9.8 (VM tài khoản PP).
+> Tên miền `roomscanner-s9.me` → `roomscanner.me`; bỏ `roomscanner-s9.tech` (chỉ một môi trường main, PQ-122); Tailscale → đã chốt (PQ-125, 2026-12-14); iptables trong Ubuntu → `firewalld` trong Oracle Linux 9.8 (VM tài khoản PP).
 
 Người soạn: Tran Dinh Hai (PP) · 13/12/2026 · Trạng thái: **bản chốt phía PP, chờ CP xác nhận các mục ở phần 6**
 
@@ -68,8 +68,8 @@ Ghi chú:
 
 | Mục | Nội dung |
 |---|---|
-| Nối các VM | **Chưa chốt** (PQ-125, S3-20): Tailscale (mạng riêng của squad) hay mở cổng public theo danh sách IP. Singapore và Singapore West cách nhau khoảng 2 ms; từ Việt Nam khoảng 60 ms |
-| Cổng mở ra Internet | Máy 4: 443 (HTTPS), 9093 (Kafka). Máy 3 PP, Máy 3 CP: 443. Máy 5: cổng PMS, giới hạn IP squad đối tác. **Các máy khác chặn hết**; SSH tùy PQ-125 |
+| Nối các VM | **Tailscale** (PQ-125, chốt 2026-12-14): mạng riêng của squad, máy vào bằng khóa có tag, mở UDP 41641. Singapore và Singapore West cách nhau khoảng 2 ms; từ Việt Nam khoảng 60 ms |
+| Cổng mở ra Internet | Máy 4: 443 (HTTPS), 9093 (Kafka). Máy 3 PP, Máy 3 CP: 443. Máy 5: cổng PMS, giới hạn IP squad đối tác. **Các máy khác chặn hết**, trừ cổng 22 (SSH, chỉ nhận khóa) và UDP 41641 (Tailscale) |
 | Oracle có 2 lớp chặn cổng | Mở ở **cả** security list (trên web) **và** tường lửa trong máy (`firewalld` trên Oracle Linux, iptables/ufw trên Ubuntu) |
 | Tên miền | `roomscanner.me` (môi trường main): `app-pp`, `api-pp`, `app-cp`, `api-cp` |
 | CP frontend và API cùng site | `app-cp` và `api-cp` chung domain (K68 giữ) |

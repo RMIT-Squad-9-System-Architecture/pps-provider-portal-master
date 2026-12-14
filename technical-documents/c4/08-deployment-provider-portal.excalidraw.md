@@ -8,7 +8,7 @@ aliases: [Provider Portal Deployment Diagram, C4 Deployment Provider Portal]
 # ✏️ D15 - Sơ đồ Deployment
 
 > [!abstract] Tóm tắt
-> Sơ đồ C4 Deployment của Provider Portal cho Milestone 2. **Bản v2 (2026-12-14): hạ tầng Oracle Cloud** (PQ-121): 10 VM A1.Flex ARM64, một môi trường main, các máy nối nhau qua Tailscale (giả định, PQ-125). Bố cục giữ nguyên bản v1 (2026-11-26, GCP); đổi nhãn khung, loại máy, Cloud NAT thành Internet Gateway, giám sát chờ PQ-124. Đổi sang mở cổng public thì chỉ sửa nhãn khung Oracle Cloud và dòng chú giải về Tailscale. Dữ liệu lưu `json` thường (bản v1 lưu nén).
+> Sơ đồ C4 Deployment của Provider Portal cho Milestone 2. **Bản v2 (2026-12-14): hạ tầng Oracle Cloud** (PQ-121): 10 VM A1.Flex ARM64, một môi trường main, các máy nối nhau qua Tailscale (PQ-125, chốt 2026-12-14). Bố cục giữ nguyên bản v1 (2026-11-26, GCP); đổi nhãn khung, loại máy, Cloud NAT thành Internet Gateway, giám sát chờ PQ-124. Nhãn đường vào Máy 1, 2, 6 ghi chỉ nhận SSH và Tailscale. Dữ liệu lưu `json` thường (bản v1 lưu nén).
 
 **Điều hướng:** ⬆ [[technical-documents/c4/00-index|C4 Architecture]] · [[technical-documents/c4/08-deployment-provider-portal|Đặc tả D15]]
 
@@ -22,7 +22,7 @@ aliases: [Provider Portal Deployment Diagram, C4 Deployment Provider Portal]
 ## Text Elements
 [Deployment Diagram] Provider Portal ^d5d3db17
 
-RoomScanner Squad 9 | Team 17 | 2026-12-14 | D15 v2 (Oracle) | Docker Compose on 10 Oracle Cloud VMs, ARM64, one main environment (Milestone 2) | V1-V12 decided 2026-11-28; v2: Oracle (PQ-121), Tailscale assumed (PQ-125), monitoring pending (PQ-124) ^e9a23cbc
+RoomScanner Squad 9 | Team 17 | 2026-12-14 | D15 v2 (Oracle) | Docker Compose on 10 Oracle Cloud VMs, ARM64, one main environment (Milestone 2) | V1-V12 decided 2026-11-28; v2: Oracle (PQ-121), Tailscale (PQ-125), monitoring pending (PQ-124) ^e9a23cbc
 
 Provider's computer
 [Deployment Node: web browser] ^caa8da28
@@ -185,8 +185,8 @@ Internet Gateway ^67f65c9a
 Oracle VCN] ^5272555a
 
 Outbound only;
-no inbound to
-machines 1, 2, 6
+no inbound except
+SSH, Tailscale
 (PQ-125) ^9b05bc47
 
 Catalogue stores ^a931eb32
@@ -492,8 +492,8 @@ No crossing lines; arrows between VMs go over Tailscale ^632c1872
 			"updated": 1796544532752,
 			"link": null,
 			"locked": false,
-			"text": "RoomScanner Squad 9 | Team 17 | 2026-12-14 | D15 v2 (Oracle) | Docker Compose on 10 Oracle Cloud VMs, ARM64, one main environment (Milestone 2) | V1-V12 decided 2026-11-28; v2: Oracle (PQ-121), Tailscale assumed (PQ-125), monitoring pending (PQ-124)",
-			"originalText": "RoomScanner Squad 9 | Team 17 | 2026-12-14 | D15 v2 (Oracle) | Docker Compose on 10 Oracle Cloud VMs, ARM64, one main environment (Milestone 2) | V1-V12 decided 2026-11-28; v2: Oracle (PQ-121), Tailscale assumed (PQ-125), monitoring pending (PQ-124)",
+			"text": "RoomScanner Squad 9 | Team 17 | 2026-12-14 | D15 v2 (Oracle) | Docker Compose on 10 Oracle Cloud VMs, ARM64, one main environment (Milestone 2) | V1-V12 decided 2026-11-28; v2: Oracle (PQ-121), Tailscale (PQ-125), monitoring pending (PQ-124)",
+			"originalText": "RoomScanner Squad 9 | Team 17 | 2026-12-14 | D15 v2 (Oracle) | Docker Compose on 10 Oracle Cloud VMs, ARM64, one main environment (Milestone 2) | V1-V12 decided 2026-11-28; v2: Oracle (PQ-121), Tailscale (PQ-125), monitoring pending (PQ-124)",
 			"fontSize": 16,
 			"fontFamily": 7,
 			"textAlign": "left",
@@ -501,7 +501,7 @@ No crossing lines; arrows between VMs go over Tailscale ^632c1872
 			"containerId": null,
 			"lineHeight": 1.15,
 			"autoResize": true,
-			"rawText": "RoomScanner Squad 9 | Team 17 | 2026-12-14 | D15 v2 (Oracle) | Docker Compose on 10 Oracle Cloud VMs, ARM64, one main environment (Milestone 2) | V1-V12 decided 2026-11-28; v2: Oracle (PQ-121), Tailscale assumed (PQ-125), monitoring pending (PQ-124)",
+			"rawText": "RoomScanner Squad 9 | Team 17 | 2026-12-14 | D15 v2 (Oracle) | Docker Compose on 10 Oracle Cloud VMs, ARM64, one main environment (Milestone 2) | V1-V12 decided 2026-11-28; v2: Oracle (PQ-121), Tailscale (PQ-125), monitoring pending (PQ-124)",
 			"hasTextLink": false,
 			"index": "a1",
 			"created": null,
@@ -4886,8 +4886,8 @@ No crossing lines; arrows between VMs go over Tailscale ^632c1872
 			"updated": 1796544532752,
 			"link": null,
 			"locked": false,
-			"text": "Outbound only;\nno inbound to\nmachines 1, 2, 6\n(PQ-125)",
-			"originalText": "Outbound only;\nno inbound to\nmachines 1, 2, 6\n(PQ-125)",
+			"text": "Outbound only;\nno inbound except\nSSH, Tailscale\n(PQ-125)",
+			"originalText": "Outbound only;\nno inbound except\nSSH, Tailscale\n(PQ-125)",
 			"fontSize": 12,
 			"fontFamily": 7,
 			"textAlign": "center",
@@ -4895,7 +4895,7 @@ No crossing lines; arrows between VMs go over Tailscale ^632c1872
 			"containerId": null,
 			"lineHeight": 1.15,
 			"autoResize": true,
-			"rawText": "Outbound only;\nno inbound to\nmachines 1, 2, 6\n(PQ-125)",
+			"rawText": "Outbound only;\nno inbound except\nSSH, Tailscale\n(PQ-125)",
 			"hasTextLink": false,
 			"index": "b0h",
 			"created": null,

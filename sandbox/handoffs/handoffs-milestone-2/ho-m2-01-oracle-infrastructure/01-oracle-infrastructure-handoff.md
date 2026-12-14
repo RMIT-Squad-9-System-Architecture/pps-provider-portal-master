@@ -13,7 +13,7 @@ updated: 2026-12-14
 **Điều hướng:** ⬆ [[sandbox/handoffs/handoffs-milestone-2/ho-m2-01-oracle-infrastructure/00-index|HO-M2-01]] · [[sandbox/handoffs/handoffs-milestone-2/00-index|Milestone 2 Handoffs]] · [[sandbox/status-tracking|Status Tracking]] · Plan: [[sandbox/planning/plan-milestone-2/plan-m2-01-deployment-research/10-oracle-infrastructure|PLAN-M2-01 §10 Hạ tầng Oracle]]
 
 > [!info] Quyết định đã ghi vào plan
-> Đổi sang Oracle (PQ-121), một môi trường main (PQ-122), một tài khoản Pay-As-You-Go không đóng tiền (PQ-123) đã ghi ở [[sandbox/planning/plan-milestone-2/plan-m2-01-deployment-research/09-pending-questions/05-closed-history|sổ PQ PLAN-M2-01]] và [[design-rationales/architecture-design-rationales/05-deployment-hosting-rationale|Rationale 05]]. Cách giám sát mới (PQ-124) và cách nối mạng (PQ-125, S3-20) còn mở.
+> Đổi sang Oracle (PQ-121), một môi trường main (PQ-122), một tài khoản Pay-As-You-Go không đóng tiền (PQ-123) đã ghi ở [[sandbox/planning/plan-milestone-2/plan-m2-01-deployment-research/09-pending-questions/05-closed-history|sổ PQ PLAN-M2-01]] và [[design-rationales/architecture-design-rationales/05-deployment-hosting-rationale|Rationale 05]]. Cách giám sát mới (PQ-124) còn mở; cách nối mạng đã chốt Tailscale (PQ-125, 2026-12-14).
 
 ## 1. Vì sao đổi sang Oracle
 
@@ -123,7 +123,7 @@ Ngoài ra (hạ tầng):
 | C1 | User `deploy` riêng cho GitHub Actions trên Máy 1, 2, 3 PP | Nhóm `docker`, **không sudo**, khóa ed25519 riêng không passphrase; private key chỉ ở GitHub Secrets |
 | C2 | Image build cho `linux/arm64` | Máy A1 là ARM; image x86 (amd64) của laptop thường không chạy. Dùng `docker buildx` |
 | C3 | Registry | GHCR private, VM pull bằng token chỉ đọc (PQ-108) |
-| C4 | SSH từ GitHub Actions | Cổng 22 hiện mở ra Internet (chỉ nhận khóa). Nếu S3-20 chọn Tailscale và đóng cổng 22 thì workflow thêm bước nối Tailscale |
+| C4 | SSH từ GitHub Actions | Cổng 22 mở ra Internet (chỉ nhận khóa). PQ-125 chốt Tailscale cho lưu lượng giữa các VM và giữ cổng 22, nên workflow SSH qua IP public, không cần bước nối Tailscale |
 | C5 | Máy 6 PP (database) | Không cần CI: dựng bằng tay một lần; migration chạy từ service (Flyway) |
 
 ### 4.2. Biến hạ tầng sinh ra
@@ -132,7 +132,7 @@ Mỗi dòng một biến theo [[technical-documents/devops/00-index|DevOps regis
 
 | Biến | Dùng ở | Ai giữ giá trị | Cách giao | Phụ thuộc | Trạng thái |
 |---|---|---|---|---|---|
-| `DEPLOY_SSH_HOST_M1`, `DEPLOY_SSH_HOST_M2`, `DEPLOY_SSH_HOST_M3` (đề xuất thêm vào registry) | Workflow deploy | Tran Dinh Hai | Ghi vào env pool | W1 (IP public hay IP Tailscale) | 🟡 Đã điền IP public 2026-12-14; đổi sang IP Tailscale nếu W1 chốt Tailscale |
+| `DEPLOY_SSH_HOST_M1`, `DEPLOY_SSH_HOST_M2`, `DEPLOY_SSH_HOST_M3` (đề xuất thêm vào registry) | Workflow deploy | Tran Dinh Hai | Ghi vào env pool | Không | ✅ Đã điền IP public 2026-12-14; giữ IP public vì cổng 22 vẫn mở (PQ-125) |
 | `DEPLOY_SSH_USER`, `DEPLOY_SSH_KEY`, `DEPLOY_SSH_KNOWN_HOSTS` (đề xuất thêm) | Workflow deploy | Tran Dinh Hai tạo user; Luong Chi Bach giữ private key | User, known hosts: ghi vào env pool. `DEPLOY_SSH_KEY`: **bí mật**, chỉ Luong Chi Bach giữ, nhập thẳng vào GitHub Secrets của `pps-deploy` | W3 | 🟡 Đã điền user `deploy` và host key 2026-12-14; user tạo ở W3 |
 | `PP_KAFKA_BOOTSTRAP_SERVERS` | 7 service PP | Tran Dinh Hai | Ghi vào env pool | W1, W6 | ⏳ |
 | `PP_INTERNAL_CA_CERT` | Mọi container PP | Tran Dinh Hai (khóa CA giữ ngoài VM) | Chứng chỉ CA (công khai): ghi vào env pool; khóa CA không giao | W6 | ✅ Đã điền vào env pool 2026-12-14 (CA nội bộ PP, EC P-256, hiệu lực tới 18/01/2028) |
@@ -143,7 +143,7 @@ Mỗi dòng một biến theo [[technical-documents/devops/00-index|DevOps regis
 | `PP_FE_ORIGIN`, `PP_API_BASE_URL` | Gateway, Account, Web App | Tran Dinh Hai | Ghi vào env pool | W5 (`app-pp`, `api-pp` trên `roomscanner.me`) | ✅ Đã điền vào env pool 2026-12-14 |
 | `TRUSTED_PROXY_CIDRS` | Gateway | Tran Dinh Hai | Ghi vào env pool | W1, W6 (Edge Proxy) | ⏳ |
 | `CLOUDFLARE_DNS_API_TOKEN` | Máy 3, Edge Proxy | Luong Chi Bach (chủ domain) | **Bí mật**: ghi vào env pool (chỉ squad xem), người làm CI/CD chép vào GitHub Secrets của `pps-deploy`; không ghi vào repo, PR, issue | W5: domain ở Namecheap. Chỉ dùng biến này nếu Luong Chi Bach chuyển DNS sang Cloudflare; nếu thêm TXT DNS-01 bằng tay thì không cần biến | ⏳ |
-| Cổng đã mở ra Internet (danh sách, không phải biến; đề xuất thêm vào registry nếu cần) | Workflow deploy, health check, CP | Tran Dinh Hai | Ghi vào env pool | W1, W6 | ⏳ Dự kiến: Máy 3 PP 443 (80 chuyển sang 443); Máy 4 443 (Edge Proxy) và 9093 (Kafka); Máy 3 CP 443; Máy 5 cổng PMS giới hạn IP squad đối tác; mọi máy khác đóng hết, SSH chỉ qua mạng riêng (PQ-125) |
+| Cổng đã mở ra Internet (danh sách, không phải biến; đề xuất thêm vào registry nếu cần) | Workflow deploy, health check, CP | Tran Dinh Hai | Ghi vào env pool | W1, W6 | ⏳ Dự kiến: Máy 3 PP 443 (80 chuyển sang 443); Máy 4 443 (Edge Proxy) và 9093 (Kafka); Máy 3 CP 443; Máy 5 cổng PMS giới hạn IP squad đối tác; mọi máy mở cổng 22 (SSH, chỉ nhận khóa) và UDP 41641 (Tailscale), các cổng khác đóng; dịch vụ gọi nhau qua Tailscale (PQ-125) |
 
 Biến ứng dụng tự tạo (khóa JWE/JWT, mật khẩu DB, Redis, Eureka, R2, Google OAuth, PayPal) do owner từng service hoặc người làm CI/CD lo, ở branch CI/CD.
 
@@ -151,7 +151,7 @@ Biến ứng dụng tự tạo (khóa JWE/JWT, mật khẩu DB, Redis, Eureka, R
 
 | # | Việc | Người làm | Chờ gì | Status |
 |---|---|---|---|---|
-| W1 | Cách nối 10 VM: Tailscale (mạng riêng, đóng cổng 22) hay mở cổng public theo danh sách IP. **Riêng PP cũng cần**, không chỉ để nối với CP: service PP ở Máy 1, 2 (tài khoản Hải) gọi PostgreSQL, Redis ở Máy 6 PP và Eureka, Gateway, Kafka ở Máy 4 (tài khoản anh Ngọc). CI/CD (build, push, deploy) không phụ thuộc việc này, nhưng service chỉ chạy đúng khi đã nối. Tran Dinh Hai quyết, cùng 1 PIC bên CP thiết kế và dựng xong trong Sprint 3 ([S3-20 #250](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/250), PQ-125) | Tran Dinh Hai + PIC CP | Chọn PIC CP | - [ ] |
+| W1 | Nối 10 VM: **đã chốt Tailscale** (PQ-125, 2026-12-14). **Riêng PP cũng cần**, không chỉ để nối với CP: service PP ở Máy 1, 2 (tài khoản Hải) gọi PostgreSQL, Redis ở Máy 6 PP và Eureka, Gateway, Kafka ở Máy 4 (tài khoản anh Ngọc). CI/CD (build, push, deploy) không phụ thuộc việc này, nhưng service chỉ chạy đúng khi đã nối. Tailnet gói Free, Tran Dinh Hai làm admin; máy vào bằng auth key gắn tag (`tag:pp`, `tag:cp`, `tag:shared`); UDP 41641 mở ở security list và `firewalld`. **2026-12-14:** 4 VM tài khoản PP đã nối (nối thẳng, 1 đến 3 ms); anh Ngọc làm PIC CP, nối 6 VM tài khoản CP theo hướng dẫn Tran Dinh Hai gửi riêng ([S3-20 #250](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/250)) | Tran Dinh Hai + anh Ngọc (PIC CP) | 6 VM tài khoản anh Ngọc vào mạng | - [ ] |
 | W2 | User SSH `minh` (Máy 1, 2, 3 PP), `lam` (Máy database CP) | Tran Dinh Hai | Khóa `.pub` của Tran Nhat Minh (PC và laptop), của Lam | - [ ] |
 | W3 | User `deploy` cho CI | Tran Dinh Hai | `deploy_key.pub` của Luong Chi Bach | - [ ] |
 | W4 | User Oracle Console cho Lam (nhóm `squad9-admins`) | Tran Dinh Hai | Email của Lam | - [ ] |
@@ -171,7 +171,7 @@ Luong Chi Bach yêu cầu sửa trong PR #249 (review 2026-12-13). Phần GCP gi
 | L1 | [[sandbox/planning/plan-milestone-2/plan-m2-01-deployment-research/00-index\|PLAN-M2-01]] | Tran Nhat Minh (Tran Dinh Hai sửa theo yêu cầu) | Note mới §10 Hạ tầng Oracle; index, roadmap, VM options, các note GCP có callout trỏ sang §10 | - [x] |
 | L2 | [[design-rationales/architecture-design-rationales/05-deployment-hosting-rationale\|Rationale 05 Hosting]] | Tran Nhat Minh (Tran Dinh Hai sửa) | H8 → H11: Oracle, một môi trường main, quy tắc release, cách trả lời khi giảng viên hỏi | - [x] |
 | L3 | AGENTS §3f | Cả team PP | Bảng context và quy tắc 5 theo Oracle: một tài khoản Pay-As-You-Go, không đóng tiền | - [x] |
-| L4 | [[technical-documents/c4/08-deployment-provider-portal\|C4 Deployment]], [[design-rationales/architecture-design-rationales/11-deployment-view-rationale\|Rationale 11]], HO-M1-11 (D15) | Tran Dinh Hai | D15 v2 (2026-12-14): sơ đồ C4 08 giữ bố cục v1, đổi sang Oracle, mạng giả định Tailscale (PQ-125); đặc tả, Rationale 11 §0, HO-M1-11 cập nhật. SVG C4 08 xuất lại khi mở trong Obsidian | - [x] |
+| L4 | [[technical-documents/c4/08-deployment-provider-portal\|C4 Deployment]], [[design-rationales/architecture-design-rationales/11-deployment-view-rationale\|Rationale 11]], HO-M1-11 (D15) | Tran Dinh Hai | D15 v2 (2026-12-14): sơ đồ C4 08 giữ bố cục v1, đổi sang Oracle, mạng Tailscale (PQ-125, chốt 2026-12-14); đặc tả, Rationale 11 §0, HO-M1-11 cập nhật. SVG C4 08 xuất lại khi mở trong Obsidian | - [x] |
 | L5 | [[design-rationales/architecture-design-rationales/09-gcp-observability-rationale\|Rationale 09]] | Tran Nhat Minh (Tran Dinh Hai sửa) | Phần GCP thành lịch sử; đề xuất cách giám sát mới, chờ duyệt (PQ-124) | - [x] |
 | L6 | [[sandbox/planning/plan-milestone-2/plan-m2-04-sprint-task-breakdown/03-sprint-3-backlog\|Sprint 3 Backlog]], issue #234 (S3-07) | Luong Chi Bach | Owner S3-07 trên board là Tran Nhat Minh, phần tạo VM do Tran Dinh Hai làm; S3-17 #245 đang giao Tran Dinh Hai nhưng Luong Chi Bach làm CI/CD. Luong Chi Bach đổi assignee | - [ ] |
 
@@ -182,7 +182,7 @@ Final Plan gửi CP ngày 2026-12-13; bản trong repo đã cập nhật ngày 2
 | Final Plan ghi | Hiện tại |
 |---|---|
 | Tên miền `roomscanner-s9.me` | `roomscanner.me` (Luong Chi Bach mua) |
-| Nối VM bằng Tailscale | Chưa chốt: Tran Dinh Hai quyết cùng PIC CP (W1, S3-20) |
+| Nối VM bằng Tailscale | Đã chốt (PQ-125, 2026-12-14); đang nối 6 VM tài khoản CP (W1, S3-20) |
 | Tên `roomscanner-s9.tech` để dành cho dev | Bỏ: chỉ một môi trường main (PQ-122) |
 | iptables trong Ubuntu | VM tài khoản PP chạy Oracle Linux 9.8, tường lửa `firewalld` |
 

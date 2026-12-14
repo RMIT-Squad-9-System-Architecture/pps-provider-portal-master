@@ -31,7 +31,7 @@ updated: 2026-12-14
 | H1 | Phương án A: 3 tài khoản GCP Free Trial, 10 VM, region Singapore, loại máy từng VM; không nâng lên tài khoản trả phí | Một cloud; tài khoản C dư 4 vCPU; 8 vCPU/tài khoản nằm trong giới hạn trial; không bị tính tiền thật | ⚫ Chốt 2026-11-25, **thay bằng H8** 2026-12-13 |
 | H2 | Máy 6 riêng cho DB/cache mỗi team | Tắt một máy backend không mất dữ liệu; DEP-U02 cho phép (tùy chọn) | ✅ Chốt cùng H1 (PQ-103 hỏi thầy, không chặn). ✅ **Mọi DB, Redis, Elasticsearch của PP trên Máy 6** (PQ-119 (d), 2026-11-25; PS1, PS2 của [[design-rationales/architecture-design-rationales/04-physical-shard-and-booking-standby-rationale\|Rationale 04]] đã sửa) |
 | H3 | Account, Booking, **Search** chạy trên cả Máy 1 và 2 | PP-LOGIN-U06, PP-BOOK-U01; Search: contract ≥ 2 instance mỗi request topic | ✅ Account, Booking (2026-11-25) · ✅ Search (2026-11-28, PQ-117) |
-| H4 | VPC custom mode, peering hình sao A-C, B-C, dải 10.10 / 10.20 / 10.30, IP nội bộ | A và B chỉ gặp nhau qua Kafka và Gateway | ⚫ Của GCP, thay bằng PQ-125 (cách nối 10 VM trên Oracle, S3-20) |
+| H4 | VPC custom mode, peering hình sao A-C, B-C, dải 10.10 / 10.20 / 10.30, IP nội bộ | A và B chỉ gặp nhau qua Kafka và Gateway | ⚫ Của GCP, thay bằng Tailscale (PQ-125, chốt 2026-12-14) |
 | H5 | Một domain chung + HTTPS | Google SSO không nhận IP thô; R2 cần domain; cookie cùng site. Tài liệu nguồn chỉ ghi "IP tĩnh hoặc domain" | ✅ `roomscanner.me` (PQ-106, 2026-12-13) |
 | H6 | Docker Compose trước, k3s sau | Phần bắt buộc không phụ thuộc điểm cộng | ✅ Nguyên tắc · 📝 điều kiện go/no-go (PQ-109) |
 | H7 | Mọi cấu hình, script, seed data trên GitHub | Dựng lại được khi tài khoản bị khóa | ✅ Chốt 2026-11-25; nơi dựng lại chờ PQ-116 |
@@ -73,7 +73,7 @@ So sánh đầy đủ: [[sandbox/planning/plan-milestone-2/plan-m2-01-deployment
 | Trạng thái | **Đã duyệt phần hosting** 2026-11-25 (H1, H2, H4, H7; H3 phần Account + Booking; H6 phần nguyên tắc). Phần Search của H3 chốt 2026-11-28 (PQ-117) |
 | Nguồn duyệt | Dòng "Quyết định: chọn phương án A (thuần GCP, 3 tài khoản), chốt ngày 25/11/2026" của tài liệu nguồn; người dùng yêu cầu cập nhật plan 2026-11-25. Tài liệu không ghi tên người duyệt; CP xác nhận: PQ-111 |
 | Phạm vi | Chốt phương án **không** cho phép tự tạo tài nguyên cloud (AGENTS §3f.5) |
-| Việc còn mở | [[sandbox/planning/plan-milestone-2/plan-m2-01-deployment-research/09-pending-questions/00-index\|12 PQ]] (2026-12-14); chặn GĐ3: PQ-125 (mạng giữa 10 VM); giám sát mới: PQ-124. PQ-105, PQ-107, PQ-111 không còn áp dụng |
+| Việc còn mở | [[sandbox/planning/plan-milestone-2/plan-m2-01-deployment-research/09-pending-questions/00-index\|11 PQ]] (2026-12-14); PQ-125 (mạng giữa 10 VM) đã chốt Tailscale; giám sát mới: PQ-124. PQ-105, PQ-107, PQ-111 không còn áp dụng |
 | Lịch sử | 2026-11-24 đề xuất A chính, B dự phòng → 2026-11-25 chốt A, bỏ B → 2026-11-28 chốt Search trên cả Máy 1 và 2 → 2026-12-13 đổi sang Oracle (H8), một môi trường main (H9), quy tắc release (H11) → 2026-12-14 một tài khoản Pay-As-You-Go không đóng tiền (H10) |
 
 ## 6. Trả lời thống nhất khi giảng viên hỏi về deployment strategy

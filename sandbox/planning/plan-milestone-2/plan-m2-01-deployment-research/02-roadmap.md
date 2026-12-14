@@ -29,8 +29,8 @@ updated: 2026-11-28
 |---|---|
 | Giai đoạn đang làm | **GĐ1 - Tài khoản, quota, domain** (🟡 In Progress, theo Oracle) |
 | Đã xong | GĐ0: phương án đổi sang Oracle (PQ-121), một môi trường main (PQ-122), một tài khoản Pay-As-You-Go không đóng tiền (PQ-123), domain `roomscanner.me` (PQ-106). GĐ1: tài khoản PP, 4 VM, IAM, quota, budget, Docker, user SSH (2026-12-13, [[sandbox/handoffs/handoffs-milestone-2/ho-m2-01-oracle-infrastructure/00-index\|HO-M2-01]]) |
-| Việc tiếp theo | 1) Chốt và dựng mạng giữa 10 VM (PQ-125, S3-20) · 2) DNS `roomscanner.me` (S3-18) · 3) Quyền SSH Máy 4, Máy 6 PP ở tài khoản anh Ngọc · 4) CP xác nhận Final Plan |
-| Đang chặn | GĐ3 chờ PQ-125 |
+| Việc tiếp theo | 1) Nối 6 VM tài khoản anh Ngọc vào Tailscale (PQ-125 đã chốt, S3-20) · 2) DNS `roomscanner.me` (S3-18) · 3) Quyền SSH Máy 4, Máy 6 PP ở tài khoản anh Ngọc · 4) CP xác nhận Final Plan |
+| Đang chặn | GĐ3 chờ 6 VM tài khoản CP vào Tailscale (W1) |
 | Cập nhật | 2026-12-14 |
 
 Phần GCP của các giai đoạn bên dưới giữ làm lịch sử; tương ứng Oracle ở [[sandbox/planning/plan-milestone-2/plan-m2-01-deployment-research/10-oracle-infrastructure|note 10]].
@@ -175,6 +175,7 @@ Chạy song song M1 nên chỉ đọc, hỏi và quyết; không tạo tài nguy
 | 2026-11-29 | GĐ0 | **PQ-110 đóng**: Gateway riêng, Eureka chung 2 peer, Edge Proxy chia theo hostname; ma trận mạng N3 → N11 cập nhật theo D15. Chưa tạo tài nguyên cloud nào | CP K76, K77 (2026-11-28), HO-M1-11 §4; D15 vào `main` (PR #89) |
 | 2026-12-13 | GĐ0 → GĐ1 | Đổi hạ tầng sang Oracle (PQ-121), một môi trường main (PQ-122), domain `roomscanner.me` (PQ-106); Tran Dinh Hai dựng tài khoản PP và 4 VM, IAM, quota, budget, Docker, user SSH. GĐ0 🟢, GĐ1 🟡 | HO-M2-01; review PR #249 của Luong Chi Bach |
 | 2026-12-14 | GĐ1 | Chốt một tài khoản Pay-As-You-Go không đóng tiền (PQ-123); thêm PQ-124 (giám sát), PQ-125 (mạng); PQ-105, PQ-107, PQ-111 không còn áp dụng; thêm note 10 | Tran Dinh Hai |
+| 2026-12-14 | GĐ1 | Chốt Tailscale (PQ-125): tailnet gói Free, 4 VM tài khoản PP đã nối, nối thẳng qua UDP 41641; anh Ngọc làm PIC CP | Tran Dinh Hai |
 
 ## 🔗 Liên kết kiến thức
 - [[sandbox/planning/plan-milestone-2/plan-m2-01-deployment-research/01-overview|Overview]]

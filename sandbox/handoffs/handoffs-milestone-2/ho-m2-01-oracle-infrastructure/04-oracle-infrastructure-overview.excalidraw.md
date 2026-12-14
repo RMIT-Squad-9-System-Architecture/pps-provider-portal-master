@@ -8,7 +8,7 @@ aliases: [Oracle Infrastructure Overview Diagram, Sơ đồ hạ tầng Oracle]
 # ✏️ Sơ đồ tổng quan hạ tầng Oracle (HO-M2-01)
 
 > [!abstract] Tóm tắt
-> Sơ đồ tổng quan 10 VM của squad 9 trên Oracle Cloud theo phong cách C4 Deployment của report M1 (Figure 10): Provider Portal bên trái, phần dùng chung ở giữa, Customer Portal bên phải; không ghi tài khoản. Phần Customer Portal vẽ xám, không đi vào chi tiết. Cách nối mạng giữa các VM chờ PQ-125; sơ đồ D15 chính thức (container chi tiết) vẽ lại sau đó. Cách trình bày theo [[c4-rules/03-excalidraw-c4-drawing|Excalidraw drawing rules]].
+> Sơ đồ tổng quan 10 VM của squad 9 trên Oracle Cloud theo phong cách C4 Deployment của report M1 (Figure 10): Provider Portal bên trái, phần dùng chung ở giữa, Customer Portal bên phải; không ghi tài khoản. Phần Customer Portal vẽ xám, không đi vào chi tiết. Các VM nối nhau qua Tailscale (PQ-125, chốt 2026-12-14); container chi tiết ở sơ đồ D15. Cách trình bày theo [[c4-rules/03-excalidraw-c4-drawing|Excalidraw drawing rules]].
 
 **Điều hướng:** ⬆ [[sandbox/handoffs/handoffs-milestone-2/ho-m2-01-oracle-infrastructure/00-index|HO-M2-01]] · [[sandbox/planning/plan-milestone-2/plan-m2-01-deployment-research/10-oracle-infrastructure|PLAN-M2-01 §10]]
 
@@ -23,7 +23,7 @@ aliases: [Oracle Infrastructure Overview Diagram, Sơ đồ hạ tầng Oracle]
 ## Text Elements
 [Deployment Diagram] RoomScanner Squad 9 - infrastructure overview (Milestone 2) ^4830b7c7
 
-Squad 9 | 2026-12-14 | HO-M2-01 overview | Docker Compose on 10 Oracle Cloud VMs (A1.Flex, ARM64), one main environment | VM-to-VM private network: PQ-125, pending | Container detail of Provider Portal: D15 ^a64fc2a8
+Squad 9 | 2026-12-14 | HO-M2-01 overview | Docker Compose on 10 Oracle Cloud VMs (A1.Flex, ARM64), one main environment | VM-to-VM private network: Tailscale (PQ-125) | Container detail of Provider Portal: D15 ^a64fc2a8
 
 Accommodation Provider ^3231d2b6
 
@@ -436,9 +436,9 @@ No crossing lines ^728a99f7
 			"updated": 1797216066823,
 			"link": null,
 			"locked": false,
-			"text": "Squad 9 | 2026-12-14 | HO-M2-01 overview | Docker Compose on 10 Oracle Cloud VMs (A1.Flex, ARM64), one main environment | VM-to-VM private network: PQ-125, pending | Container detail of Provider Portal: D15",
-			"rawText": "Squad 9 | 2026-12-14 | HO-M2-01 overview | Docker Compose on 10 Oracle Cloud VMs (A1.Flex, ARM64), one main environment | VM-to-VM private network: PQ-125, pending | Container detail of Provider Portal: D15",
-			"originalText": "Squad 9 | 2026-12-14 | HO-M2-01 overview | Docker Compose on 10 Oracle Cloud VMs (A1.Flex, ARM64), one main environment | VM-to-VM private network: PQ-125, pending | Container detail of Provider Portal: D15",
+			"text": "Squad 9 | 2026-12-14 | HO-M2-01 overview | Docker Compose on 10 Oracle Cloud VMs (A1.Flex, ARM64), one main environment | VM-to-VM private network: Tailscale (PQ-125) | Container detail of Provider Portal: D15",
+			"rawText": "Squad 9 | 2026-12-14 | HO-M2-01 overview | Docker Compose on 10 Oracle Cloud VMs (A1.Flex, ARM64), one main environment | VM-to-VM private network: Tailscale (PQ-125) | Container detail of Provider Portal: D15",
+			"originalText": "Squad 9 | 2026-12-14 | HO-M2-01 overview | Docker Compose on 10 Oracle Cloud VMs (A1.Flex, ARM64), one main environment | VM-to-VM private network: Tailscale (PQ-125) | Container detail of Provider Portal: D15",
 			"fontSize": 12,
 			"fontFamily": 2,
 			"textAlign": "left",
