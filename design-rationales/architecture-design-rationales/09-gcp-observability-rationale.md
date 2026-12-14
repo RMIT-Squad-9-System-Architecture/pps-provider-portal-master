@@ -17,17 +17,21 @@ updated: 2026-12-14
 
 ## 0. Cập nhật 2026-12-14: giám sát trên Oracle (📝 đề xuất, PQ-124)
 
-Tín hiệu cần theo dõi không đổi (mục 1): sức khỏe VM, độ trễ p95 Search, thời gian giao kết quả Booking, Kafka consumer lag, tuổi outbox, lỗi DLT Booking/PMS, log tương quan theo `X-Request-Id` và `correlationId`. Điều thay đổi: máy nằm ở **3 tài khoản Oracle**, Máy 4 và Máy 6 PP ở tài khoản của anh Ngọc.
+Tín hiệu cần theo dõi không đổi (mục 1): sức khỏe VM, độ trễ p95 Search, thời gian giao kết quả Booking, Kafka consumer lag, tuổi outbox, lỗi DLT Booking/PMS, log tương quan theo `X-Request-Id` và `correlationId`. Giữ hướng nhóm đã chốt ngày 2026-11-28: **dùng dịch vụ giám sát có sẵn của cloud, không tự vận hành Prometheus và Grafana**. Trên Oracle, phần tương ứng với Cloud Monitoring, Cloud Logging, Ops Agent là:
 
-| Lựa chọn | Lợi | Hại |
+| Thành phần Oracle | Cách dùng cho PPS | Ghi chú đã kiểm |
 |---|---|---|
-| (a) Oracle Monitoring + Oracle Logging (Oracle Cloud Agent có sẵn trên VM) | Không tốn RAM thêm; số đo CPU, RAM, mạng của VM có sẵn | Mỗi tài khoản xem riêng, không có một chỗ xem chung; PP không xem được Máy 4, Máy 6 PP nếu không có quyền ở tài khoản CP; số đo ứng dụng (p95, consumer lag, outbox) phải tự đẩy qua API riêng của Oracle |
-| (b) Prometheus + Grafana + Loki tự chạy gọn trên Máy 6 PP | **Một chỗ xem cho cả 3 tài khoản** qua mạng riêng (PQ-125); nhận số đo ứng dụng qua OpenTelemetry (OTLP) như thiết kế cũ; dashboard và cảnh báo nằm trong repo | Tốn khoảng 1 → 1,5 GB RAM trên Máy 6 PP (còn khoảng 5 GB); nhóm tự cập nhật và sao lưu cấu hình; phụ thuộc PQ-125 |
-| (c) Chỉ xem log Docker (Dozzle) và kiểm tra sống/chết (Uptime Kuma) | Nhẹ nhất, dựng nhanh | Không có p95, consumer lag, tuổi outbox: không đủ tín hiệu ở mục 1 |
+| Oracle Cloud Agent, plugin Compute Instance Monitoring | Số đo VM: `CpuUtilization`, `MemoryUtilization`, disk I/O, mạng, `LoadAverage` (namespace `oci_computeagent`) | Agent có sẵn trên ảnh Oracle Linux; plugin `gomon` đang chạy trên Máy 1 PP (2026-12-14). Không có số đo dung lượng đĩa còn trống |
+| OCI Monitoring, custom metrics | Service đẩy p95 Search, thời gian giao Booking, consumer lag, tuổi outbox lên namespace riêng (không dùng tiền tố `oci_`) qua API `PostMetricData` | Gom tối thiểu 1 phút; xác thực bằng instance principal |
+| OCI Alarms + Notifications | Cảnh báo theo ngưỡng D05 §9.5 và lỗi DLT, gửi email cho người vận hành | Always Free: 1000 email Notifications mỗi tháng |
+| OCI Logging, custom logs (Unified Monitoring Agent) | Thu log Docker có cấu trúc, tra theo `X-Request-Id`, `correlationId` | Tài liệu Oracle ghi custom logs **không hỗ trợ máy A1**, nhưng tiến trình `unifiedmonitoring` đang chạy trên Máy 1 PP; thử ở GĐ3. Không được thì giữ log Docker trên từng máy (có xoay vòng), tra bằng `docker logs` |
 
-**Đề xuất: (b)**, số đo VM có sẵn của Oracle (a) làm dự phòng khi Máy 6 PP gặp sự cố. Lý do 2026-11-28 bỏ Prometheus và Grafana là GCP đã có dịch vụ quản lý sẵn; trên Oracle không có một dịch vụ xem chung cho 3 tài khoản, nên lý do đó không còn. Kiểm chứng: đo RAM của stack trên Máy 6 PP ở GĐ3, trước khi chốt.
+Đánh đổi:
+- **Không tốn RAM VM**, không phải dựng hay bảo trì thêm thành phần; đúng lý do bỏ Prometheus và Grafana ngày 2026-11-28.
+- Mỗi tài khoản Oracle xem riêng: tài khoản PP xem Máy 1, 2, 3 PP và máy database CP; Máy 4, Máy 6 PP ở tài khoản anh Ngọc, chủ tài khoản đó cấp quyền xem hoặc tự theo dõi (giống K79 thời GCP).
+- Always Free: 500 triệu điểm dữ liệu Monitoring nhập vào mỗi tài khoản.
 
-Chi tiết hạ tầng: [[sandbox/planning/plan-milestone-2/plan-m2-01-deployment-research/10-oracle-infrastructure|PLAN-M2-01 §10]] · [Oracle Monitoring](https://docs.oracle.com/en-us/iaas/Content/Monitoring/home.htm) · [Oracle Logging](https://docs.oracle.com/en-us/iaas/Content/Logging/home.htm)
+Nguồn: [Compute metrics](https://docs.oracle.com/en-us/iaas/Content/Compute/References/computemetrics.htm) · [Enable monitoring](https://docs.oracle.com/en-us/iaas/Content/Compute/Tasks/enablingmonitoring.htm) · [Custom logs](https://docs.oracle.com/en-us/iaas/Content/Logging/Concepts/custom_logs.htm) · [Custom metrics](https://docs.oracle.com/en-us/iaas/Content/Monitoring/Tasks/publishingcustommetrics.htm) · [Alarms](https://docs.oracle.com/en-us/iaas/Content/Monitoring/Tasks/create-alarm-basic.htm) · [Always Free](https://docs.oracle.com/en-us/iaas/Content/FreeTier/freetier_topic-Always_Free_Resources.htm) · Chi tiết hạ tầng: [[sandbox/planning/plan-milestone-2/plan-m2-01-deployment-research/10-oracle-infrastructure|PLAN-M2-01 §10]]
 
 ## 1. Bối cảnh và yêu cầu
 

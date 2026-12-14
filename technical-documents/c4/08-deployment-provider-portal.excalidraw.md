@@ -327,11 +327,11 @@ Monitoring (PQ-124) ^2510afeb
 
 [Pending decision] ^7455a19c
 
-Proposed: Prometheus, Grafana,
-Loki; Oracle VM metrics ^b4366ad4
+Proposed: OCI Monitoring, Alarms,
+Logging (built-in, PQ-124) ^b4366ad4
 
 Metrics, logs
-[OTLP, HTTPS] ^13bc27f2
+[Cloud Agent, HTTPS] ^13bc27f2
 
 Uses [HTTPS] ^c6d367ed
 
@@ -12212,9 +12212,9 @@ No crossing lines; arrows between VMs go over Tailscale ^632c1872
   {
    "id": "b4366ad4",
    "type": "text",
-   "x": 3329.2,
+   "x": 3319.12,
    "y": 2118.95,
-   "width": 201.60000000000002,
+   "width": 221.76000000000002,
    "height": 27.599999999999998,
    "angle": 0,
    "strokeColor": "#ffffff",
@@ -12237,8 +12237,8 @@ No crossing lines; arrows between VMs go over Tailscale ^632c1872
    "updated": 1796544532752,
    "link": null,
    "locked": false,
-   "text": "Proposed: Prometheus, Grafana,\nLoki; Oracle VM metrics",
-   "originalText": "Proposed: Prometheus, Grafana,\nLoki; Oracle VM metrics",
+   "text": "Proposed: OCI Monitoring, Alarms,\nLogging (built-in, PQ-124)",
+   "originalText": "Proposed: OCI Monitoring, Alarms,\nLogging (built-in, PQ-124)",
    "fontSize": 12,
    "fontFamily": 7,
    "textAlign": "center",
@@ -12246,7 +12246,7 @@ No crossing lines; arrows between VMs go over Tailscale ^632c1872
    "containerId": null,
    "lineHeight": 1.15,
    "autoResize": true,
-   "rawText": "Proposed: Prometheus, Grafana,\nLoki; Oracle VM metrics",
+   "rawText": "Proposed: OCI Monitoring, Alarms,\nLogging (built-in, PQ-124)",
    "hasTextLink": false,
    "index": "b3a",
    "created": null,
@@ -12318,7 +12318,7 @@ No crossing lines; arrows between VMs go over Tailscale ^632c1872
    "type": "text",
    "x": 3042,
    "y": 2074.8,
-   "width": 94.64000000000001,
+   "width": 145.60000000000002,
    "height": 29.9,
    "angle": 0,
    "strokeColor": "#1a1a1a",
@@ -12339,8 +12339,8 @@ No crossing lines; arrows between VMs go over Tailscale ^632c1872
    "updated": 1796544532752,
    "link": null,
    "locked": false,
-   "text": "Metrics, logs\n[OTLP, HTTPS]",
-   "originalText": "Metrics, logs\n[OTLP, HTTPS]",
+   "text": "Metrics, logs\n[Cloud Agent, HTTPS]",
+   "originalText": "Metrics, logs\n[Cloud Agent, HTTPS]",
    "fontSize": 13,
    "fontFamily": 7,
    "textAlign": "left",
@@ -12348,7 +12348,7 @@ No crossing lines; arrows between VMs go over Tailscale ^632c1872
    "containerId": null,
    "lineHeight": 1.15,
    "autoResize": true,
-   "rawText": "Metrics, logs\n[OTLP, HTTPS]",
+   "rawText": "Metrics, logs\n[Cloud Agent, HTTPS]",
    "hasTextLink": false,
    "index": "b3c",
    "created": null,

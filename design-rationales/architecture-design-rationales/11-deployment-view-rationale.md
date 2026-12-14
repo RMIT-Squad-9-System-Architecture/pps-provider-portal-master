@@ -20,7 +20,7 @@ Hạ tầng đổi từ GCP sang Oracle Cloud (PQ-121, [[design-rationales/archi
 | Mục v1 | v2 | Nguồn |
 |---|---|---|
 | Phương án A, 10 VM GCP | 10 VM VM.Standard.A1.Flex (ARM64), Singapore và Singapore West, một môi trường main | PQ-121, PQ-122 |
-| V4 Cloud Monitoring, Cloud Logging, Ops Agent | Chờ PQ-124: đề xuất Prometheus, Grafana, Loki trên Máy 6, số đo VM của Oracle làm dự phòng ([[design-rationales/architecture-design-rationales/09-gcp-observability-rationale\|Rationale 09]] §0) | PQ-124 |
+| V4 Cloud Monitoring, Cloud Logging, Ops Agent | Chờ PQ-124: đề xuất giám sát có sẵn của Oracle (Oracle Cloud Agent cho số đo VM, custom metrics, Alarms, Logging), không tự dựng thêm ([[design-rationales/architecture-design-rationales/09-gcp-observability-rationale\|Rationale 09]] §0) | PQ-124 |
 | V8 Cloud NAT, SSH qua IAP | Internet Gateway của VCN cho đường ra; không mở cổng vào Máy 1, 2, 6; các VM và SSH nối qua Tailscale (giả định để vẽ, chờ PIC CP) | PQ-125 |
 | V10 build `linux/amd64` | Build `linux/arm64`, tag theo commit SHA; CI xanh mới merge; rolling deploy Máy 1 rồi Máy 2, health check, tự quay về bản trước; migration chỉ thêm; đóng băng 10/01 | HO-M2-01 §4.1 (R2 → R8) |
 | Trần 8 vCPU mỗi tài khoản trial | Quota tài khoản PP: chỉ A1, 4 OCPU, 24 GB, 200 GB; không đóng tiền | PQ-123 |

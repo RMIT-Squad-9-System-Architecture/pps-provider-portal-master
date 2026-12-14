@@ -57,7 +57,7 @@ design: D15
 | Trình duyệt | Máy của provider | Provider Web App (SPA chạy trong trình duyệt) | Token trong bộ nhớ, refresh cookie (D07 E2) |
 | Internet Gateway | Hạ tầng Oracle (VCN) | - | Đường ra internet của Máy 1, 2, 6; không nhận kết nối vào (v1: Cloud NAT, PQ-107) |
 
-Bên ngoài Oracle Cloud: GitHub Container Registry, Google Identity, Email Service (SMTP 587), PayPal Sandbox, Cloudflare R2 (hai bucket ảnh public-read và `pp-db-backups` private). Giám sát: chờ PQ-124 (đề xuất Prometheus, Grafana, Loki trên Máy 6; số đo VM của Oracle làm dự phòng). v1 dùng Cloud Monitoring, Cloud Logging của GCP (V4).
+Bên ngoài Oracle Cloud: GitHub Container Registry, Google Identity, Email Service (SMTP 587), PayPal Sandbox, Cloudflare R2 (hai bucket ảnh public-read và `pp-db-backups` private). Giám sát: chờ PQ-124 (đề xuất dịch vụ có sẵn của Oracle: OCI Monitoring, custom metrics, Alarms, Logging). v1 dùng Cloud Monitoring, Cloud Logging của GCP (V4).
 
 ## 3. Quan hệ và traceability
 
@@ -75,7 +75,7 @@ Bên ngoài Oracle Cloud: GitHub Container Registry, Google Identity, Email Serv
 | Máy 1, 2, 6 → Internet Gateway → bên ngoài | HTTPS, SMTP 587, S3 API, API Google | PP-LOGIN-U01, PP-REG-S03, PP-MONEY-U01 🎁, PP-ROOM-S05 | PLAN-M2-01 §3, V8 |
 | Máy 6 → R2 `pp-db-backups` | S3 API qua HTTPS | DEP-U02 (bền dữ liệu) | D05 §9.2, V1 |
 | Mọi VM → GitHub Container Registry | HTTPS, token chỉ đọc | DEP-M02 | V10, PQ-108 |
-| Máy 1, 2, 6 → giám sát (PQ-124) | OTLP, HTTPS (v1: Ops Agent → Cloud Monitoring, Cloud Logging) | Quan sát (D02 §5.4), ngưỡng D05 §9.5 | V4 ([[design-rationales/architecture-design-rationales/09-gcp-observability-rationale\|Rationale 09 GCP Observability]]) |
+| Máy 1, 2, 6 → giám sát (PQ-124) | Oracle Cloud Agent, API Monitoring qua HTTPS (v1: Ops Agent → Cloud Monitoring, Cloud Logging) | Quan sát (D02 §5.4), ngưỡng D05 §9.5 | V4 ([[design-rationales/architecture-design-rationales/09-gcp-observability-rationale\|Rationale 09 GCP Observability]]) |
 
 Mọi service, DB, cache, frontend đều chạy trong container Docker (DEP-M02). Mỗi team có Máy 1, 2, 3 riêng và dùng chung Máy 4, 5 (DEP-U01 → DEP-U05). Máy 6 là máy thứ sáu được DEP-U02 cho phép (PQ-103 chờ thầy xác nhận).
 
@@ -150,7 +150,7 @@ Sinh cùng sơ đồ; `parent` là node chứa element. Với mũi tên cấp m�
   {"id": "r_nat_email_service", "from": "cloud_nat", "to": "email_service", "label": "Account: mail", "tech": "SMTP 587", "async": false, "covers": ["PP-REG-S03"]},
   {"id": "r_nat_payment_gateway", "from": "cloud_nat", "to": "payment_gateway", "label": "Booking, PMS Int.: payments", "tech": "HTTPS", "async": false, "covers": ["PP-MONEY-U01", "PP-PMS-S01"]},
   {"id": "r_nat_object_storage", "from": "cloud_nat", "to": "object_storage", "label": "Images; nightly backups", "tech": "S3 API", "async": false, "covers": ["PP-ROOM-S05"]},
-  {"id": "r_nat_gcp_observability", "from": "cloud_nat", "to": "gcp_observability", "label": "Metrics, logs", "tech": "OTLP, HTTPS", "async": false, "covers": []},
+  {"id": "r_nat_gcp_observability", "from": "cloud_nat", "to": "gcp_observability", "label": "Metrics, logs", "tech": "Oracle Cloud Agent, HTTPS", "async": false, "covers": []},
   {"id": "r_person_app", "from": "accommodation_provider", "to": "provider_web_app", "label": "Uses", "tech": "HTTPS", "async": false, "covers": ["PP-LOGIN-S01"]},
   {"id": "r_app_web", "from": "provider_web_app", "to": "pp_web_server", "label": "Loads SPA bundle", "tech": "HTTPS 443", "async": false, "covers": ["DEP-U03"]},
   {"id": "r_app_edge", "from": "provider_web_app", "to": "edge_proxy", "label": "Calls API + JWE", "tech": "HTTPS 443", "async": false, "covers": ["BE-U05", "DEP-U03"]},
@@ -190,7 +190,7 @@ Kafka has one broker on Machine 4, shared with CP; producers write to an outbox 
 
 ### 4. Observability
 
-v2 (2026-12-14): the GCP tools of v1 (Cloud Monitoring, Cloud Logging, Ops Agent, Rationale 09) are not available on Oracle. The proposal awaiting team approval (PQ-124, Rationale 09 §0) runs Prometheus, Grafana and Loki on Machine 6, reachable from all VMs over the private network, with Oracle's built-in VM metrics as a fallback. The signals do not change: VM health, Search p95 latency, Booking result delivery time, Kafka consumer lag, outbox age, DLT errors, and logs correlated by `X-Request-Id` and `correlationId`. Services export application metrics through OpenTelemetry (OTLP), as in v1.
+v2 (2026-12-14): the GCP tools of v1 (Cloud Monitoring, Cloud Logging, Ops Agent, Rationale 09) are replaced by Oracle's built-in services, keeping the team's 2026-11-28 decision not to run Prometheus and Grafana (proposal awaiting approval, PQ-124, Rationale 09 §0). Oracle Cloud Agent, preinstalled on every VM, sends CPU, memory, disk I/O and network metrics to OCI Monitoring. Services publish application metrics (Search p95 latency, Booking result delivery time, Kafka consumer lag, outbox age) as custom metrics, and OCI Alarms send email through Notifications when a threshold from D05 §9.5 or a DLT error is hit. Structured Docker logs go to OCI Logging if the log agent works on the A1 machines (tested in stage 3); otherwise they stay on each VM with rotation and are searched by `X-Request-Id` and `correlationId`. Each Oracle account shows only its own machines, so the owner of the account that holds Machines 4 and 6 grants view access or watches them. No monitoring component uses VM memory.
 
 ### 5. Multi-tenancy
 
