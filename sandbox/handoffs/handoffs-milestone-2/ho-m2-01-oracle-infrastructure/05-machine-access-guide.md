@@ -28,9 +28,9 @@ Tên đặt theo mẫu `<team>-<số máy trong Excel>-<vai trò>` (chốt 2026-
 | Máy 4 (12 GB) | `shared-m4-gateway` | Chung | Ngọc A | Edge Proxy, 2 Gateway, Eureka, Kafka, Redis | `tag:shared` | ✅ 2026-12-14 |
 | Máy 1 CP | `cp-m1-services` | CP | Ngọc A | Service CP bản 1 | `tag:cp` | ✅ 2026-12-14 |
 | Máy 3 CP | `cp-m3-frontend` | CP | Ngọc A | Frontend CP | `tag:cp` | ✅ 2026-12-14 |
-| Máy 6 PP (12 GB) | `pp-m6-db` | PP | Ngọc B | PostgreSQL, Redis, Elasticsearch của PP | `tag:pp` | ⏳ |
-| Máy 2 CP | `cp-m2-services` | CP | Ngọc B | Service CP bản 2 | `tag:cp` | ⏳ |
-| Máy 5 | `shared-m5-pms` | Chung | Ngọc B | Shared PMS, kèm PostgreSQL và Redis | `tag:shared` | ⏳ |
+| Máy 6 PP (12 GB) | `pp-m6-db` | PP | Ngọc B | PostgreSQL, Redis, Elasticsearch của PP | `tag:pp` | ✅ 2026-12-14 |
+| Máy 2 CP | `cp-m2-services` | CP | Ngọc B | Service CP bản 2 | `tag:cp` | ✅ 2026-12-14 |
+| Máy 5 | `shared-m5-pms` | Chung | Ngọc B | Shared PMS, kèm PostgreSQL và Redis | `tag:shared` | ✅ 2026-12-14 |
 
 Tên trên Oracle Console có thể còn tên cũ (`PP-Machine-1-...`). Tên Console chỉ là nhãn, không ảnh hưởng SSH hay mạng.
 
@@ -68,7 +68,7 @@ flowchart LR
 | Host key Máy 1, 2, 3 PP (`known_hosts`) | Env pool STT 34 `DEPLOY_SSH_KNOWN_HOSTS` |
 | IP public máy tài khoản Ngọc | Hỏi anh Ngọc hoặc Tran Dinh Hai |
 | IP Tailscale (100.x) mọi máy | Chạy `tailscale status` trên một máy bất kỳ trong tailnet. IP 100.x cố định, chỉ đổi khi máy bị xóa khỏi tailnet |
-| Địa chỉ cho service (DB, Redis, Kafka, Eureka) | Env pool, Tran Dinh Hai điền dần theo W10 trong [[sandbox/handoffs/handoffs-milestone-2/ho-m2-01-oracle-infrastructure/01-oracle-infrastructure-handoff\|handoff §5]] |
+| Địa chỉ cho service (DB, Redis, Kafka, Eureka) | Env pool. Máy 4 (Kafka, Eureka, `TRUSTED_PROXY_CIDRS`) đã điền phần địa chỉ; Máy 6 do Luong Chi Bach điền khi dựng xong. Xem W10 trong [[sandbox/handoffs/handoffs-milestone-2/ho-m2-01-oracle-infrastructure/01-oracle-infrastructure-handoff\|handoff §5]] |
 
 ## 3. User SSH
 
@@ -81,7 +81,9 @@ Mọi user chỉ đăng nhập bằng khóa ed25519, không có mật khẩu.
 | `minh` | `pp-m1-services`, `pp-m2-services`, `pp-m3-frontend` | sudo, docker | Tran Nhat Minh |
 | `deploy` | `pp-m1-services`, `pp-m2-services`, `pp-m3-frontend` | **chỉ docker, không sudo** | GitHub Actions. Khóa `gha-pps-deploy`, private key chỉ ở GitHub Secrets `DEPLOY_SSH_KEY` |
 | `lam` | `cp-db` | sudo, docker | Lam (CP) |
-| `hai`, `bach`, `minh` | Máy 4, 5, 6 (tài khoản Ngọc) | sudo, docker | ⏳ Chờ anh Ngọc tạo |
+| `bach` | `shared-m4-gateway`, `shared-m5-pms`, `pp-m6-db` | sudo | Luong Chi Bach. Anh Ngọc để Luong Chi Bach (trưởng nhóm PP) quyết quyền sudo của user PP trên 3 máy này (2026-12-15) |
+| `hai` | `pp-m6-db` (chưa sudo); `shared-m4-gateway` ⏳ | Luong Chi Bach cấp | Tran Dinh Hai |
+| `minh` | `shared-m4-gateway`, `shared-m5-pms`, `pp-m6-db` ⏳ | Luong Chi Bach cấp | Tran Nhat Minh (PMS ở `shared-m5-pms`) |
 
 Thêm thiết bị (laptop, PC): chủ user tự thêm một dòng khóa `.pub` mới vào `~/.ssh/authorized_keys` của mình, hoặc gửi `.pub` cho Tran Dinh Hai. Không ghi đè dòng cũ.
 
@@ -123,6 +125,7 @@ ping -c 3 <IP 100.x>                     # ping thường phải dùng IP
 | 6 máy tài khoản Ngọc, nối máy CP vào tailnet | Anh Ngọc (PIC Tailscale phía CP) |
 | `cp-db` (dữ liệu CP) | Lam |
 | CI/CD, user `deploy`, GitHub Secrets | Luong Chi Bach |
+| Dựng `pp-m6-db` (DB, Redis, ES, backup) và phần chung `shared-m4-gateway` (Edge Proxy, Kafka, Eureka), quyền sudo user PP trên máy tài khoản Ngọc | Luong Chi Bach (từ 2026-12-15) |
 
 ## 7. Ghi chú cho agent
 
