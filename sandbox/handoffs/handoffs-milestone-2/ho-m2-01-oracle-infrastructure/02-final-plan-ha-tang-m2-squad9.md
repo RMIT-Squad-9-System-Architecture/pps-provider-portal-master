@@ -5,7 +5,7 @@ aliases: [Final Plan hạ tầng M2 squad 9]
 created: 2026-12-13
 updated: 2026-12-13
 ---
-# Final Plan hạ tầng M2 squad 9 (bản gửi CP)
+# 📄 Final Plan hạ tầng M2 squad 9 (bản gửi CP)
 
 > [!abstract] Tóm tắt
 > Bản chốt phía PP gửi team CP ngày 2026-12-13: 10 VM Oracle (anh Ngọc 2 x 12 GB + 4 x 6 GB, Hải 4 x 6 GB), Máy 4 dùng chung, không có môi trường dev, 6 câu CP cần xác nhận. Cập nhật 2026-12-14 theo review PR #249 (một môi trường main, `roomscanner.me`, mạng chưa chốt, Oracle Linux); lịch sử đổi xem [[sandbox/handoffs/handoffs-milestone-2/ho-m2-01-oracle-infrastructure/01-oracle-infrastructure-handoff#7. Final Plan: điểm đã đổi so với bản gửi CP|HO-M2-01 §7]].

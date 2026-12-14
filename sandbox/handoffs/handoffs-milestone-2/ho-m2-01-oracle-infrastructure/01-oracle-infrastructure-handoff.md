@@ -5,7 +5,7 @@ aliases: [Oracle Infrastructure Handoff]
 created: 2026-12-13
 updated: 2026-12-14
 ---
-# HO-M2-01 - Hạ tầng Oracle và chiến lược deploy
+# 🚀 HO-M2-01 - Hạ tầng Oracle và chiến lược deploy
 
 > [!abstract] Tóm tắt
 > Squad 9 chuyển hạ tầng M2 từ phương án A (thuần GCP) sang **Oracle Cloud**: 10 VM ARM (A1.Flex) trên 3 tài khoản, **một môi trường main duy nhất**. Ngày 2026-12-13 Tran Dinh Hai dựng xong 4 VM của tài khoản PP: IAM, quota chặn tài nguyên tốn tiền, budget, Docker và Compose, user SSH. Note này là đầu ra hạ tầng cho CI/CD (Luong Chi Bach làm codebase và CI/CD): quy tắc deploy, danh sách biến hạ tầng sinh ra, việc còn chờ, và các tài liệu đã đồng bộ theo Oracle.
