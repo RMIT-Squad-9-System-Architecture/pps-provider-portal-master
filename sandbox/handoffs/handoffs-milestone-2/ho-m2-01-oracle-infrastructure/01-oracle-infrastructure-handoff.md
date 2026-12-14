@@ -3,17 +3,17 @@ id: HO-M2-01
 tags: [handoffs, milestone-2, deployment, devops, oracle, pps]
 aliases: [Oracle Infrastructure Handoff]
 created: 2026-12-13
-updated: 2026-12-13
+updated: 2026-12-14
 ---
 # HO-M2-01 - Hạ tầng Oracle và chiến lược deploy
 
 > [!abstract] Tóm tắt
-> Squad 9 chuyển hạ tầng M2 từ phương án A (thuần GCP, PLAN-M2-01) sang **Oracle Cloud**: 10 VM ARM (A1.Flex) trên 3 tài khoản. Ngày 2026-12-13 Tran Dinh Hai dựng xong 4 VM của tài khoản PP: IAM cho Luong Chi Bach và Tran Nhat Minh, quota chặn tạo tài nguyên tốn tiền, budget cảnh báo, Docker và Compose, user SSH. Note này ghi hiện trạng, hướng dẫn cho CI/CD, việc còn chờ và các điểm lệch mà chủ PLAN-M2-01, Rationale 05 và D15 cần sửa.
+> Squad 9 chuyển hạ tầng M2 từ phương án A (thuần GCP) sang **Oracle Cloud**: 10 VM ARM (A1.Flex) trên 3 tài khoản, **một môi trường main duy nhất**. Ngày 2026-12-13 Tran Dinh Hai dựng xong 4 VM của tài khoản PP: IAM, quota chặn tài nguyên tốn tiền, budget, Docker và Compose, user SSH. Note này là đầu ra hạ tầng cho CI/CD (Luong Chi Bach làm codebase và CI/CD): quy tắc deploy, danh sách biến hạ tầng sinh ra, việc còn chờ, và các tài liệu đã đồng bộ theo Oracle.
 
-**Điều hướng:** ⬆ [[sandbox/handoffs/handoffs-milestone-2/ho-m2-01-oracle-infrastructure/00-index|HO-M2-01]] · [[sandbox/handoffs/handoffs-milestone-2/00-index|Milestone 2 Handoffs]] · [[sandbox/status-tracking|Status Tracking]]
+**Điều hướng:** ⬆ [[sandbox/handoffs/handoffs-milestone-2/ho-m2-01-oracle-infrastructure/00-index|HO-M2-01]] · [[sandbox/handoffs/handoffs-milestone-2/00-index|Milestone 2 Handoffs]] · [[sandbox/status-tracking|Status Tracking]] · Plan: [[sandbox/planning/plan-milestone-2/plan-m2-01-deployment-research/10-oracle-infrastructure|PLAN-M2-01 §10 Hạ tầng Oracle]]
 
-> [!warning] Chưa phải quyết định đã ghi vào plan
-> PLAN-M2-01 và AGENTS §3f vẫn ghi phương án A (GCP). Việc đổi sang Oracle đã được squad thống nhất qua nhóm chat ngày 2026-12-13 nhưng **chưa sửa plan và rationale**. Mục 6 liệt kê việc cần sửa và người sửa.
+> [!info] Quyết định đã ghi vào plan
+> Đổi sang Oracle (PQ-121), một môi trường main (PQ-122), một tài khoản Pay-As-You-Go không đóng tiền (PQ-123) đã ghi ở [[sandbox/planning/plan-milestone-2/plan-m2-01-deployment-research/09-pending-questions/05-closed-history|sổ PQ PLAN-M2-01]] và [[design-rationales/architecture-design-rationales/05-deployment-hosting-rationale|Rationale 05]]. Cách giám sát mới (PQ-124) và cách nối mạng (PQ-125, S3-20) còn mở.
 
 ## 1. Vì sao đổi sang Oracle
 
@@ -22,6 +22,8 @@ updated: 2026-12-13
 - Chi tiết phân bổ và câu hỏi cho CP: [[sandbox/handoffs/handoffs-milestone-2/ho-m2-01-oracle-infrastructure/02-final-plan-ha-tang-m2-squad9|Final Plan]].
 
 ## 2. Hiện trạng 10 VM
+
+![[sandbox/handoffs/handoffs-milestone-2/ho-m2-01-oracle-infrastructure/04-oracle-infrastructure-overview.excalidraw]]
 
 | # | Tài khoản | VM | Máy | Team | Trạng thái 2026-12-13 |
 |---|---|---|---|---|---|
@@ -96,52 +98,91 @@ Budget của tài khoản gửi cảnh báo (Actual Spend, 50%) tới email củ
 | User `opc` | ✅ Nhóm `docker` |
 | User `bach` | ✅ Máy 1, 2, 3 PP: nhóm `docker`, sudo, khóa ed25519 của Luong Chi Bach; đã đăng nhập thử thành công |
 
-## 4. Hướng dẫn cho CI/CD
+## 4. Đầu ra cho CI/CD
+
+Codebase và CI/CD do **Luong Chi Bach** làm (S3-17 #245, S3-19 #248). Phần hạ tầng giao cho CI/CD gồm quy tắc deploy, user SSH và các biến dưới đây.
+
+### 4.1. Quy tắc deploy (Luong Chi Bach chốt 2026-12-13, review PR #249)
+
+| # | Quy tắc |
+|---|---|
+| R1 | Chỉ **một môi trường main**, không dựng dev (PQ-122). Phát triển và test trên máy cá nhân bằng Docker Compose |
+| R2 | PR phải có **CI xanh** mới được merge |
+| R3 | Image tag theo **commit SHA**. Deploy xong chạy health check; lỗi thì **tự quay về bản trước** |
+| R4 | **Rolling deploy**: Máy 1 trước, health check xanh rồi mới tới Máy 2, để Account, Booking, Search không gián đoạn |
+| R5 | Migration database **chỉ thêm**, không xóa hay đổi cột |
+| R6 | PMS (Máy 5) chỉ deploy khi ra version (v1.0, v1.1) vì Squad 10 và Squad 4 đang dùng. Kafka, Edge Proxy (Máy 4) đổi bằng tay, **báo trước 30 phút** |
+| R7 | Mỗi lần deploy báo trên kênh squad |
+| R8 | **Đóng băng code từ 10/01/2027**, sau đó chỉ sửa lỗi |
+| R9 | Board: cột **Staging** = đã merge vào `main`, đang kiểm tích hợp; cột **Deployment** = đang chạy trên VM |
+
+Ngoài ra (hạ tầng):
 
 | # | Việc | Ghi chú |
 |---|---|---|
-| 1 | User `deploy` riêng cho GitHub Actions trên Máy 1, 2, 3 PP | Nhóm `docker`, **không sudo**. Khóa ed25519 riêng (không passphrase), private key để trong GitHub Secrets; không dùng khóa cá nhân. Chờ Luong Chi Bach gửi `deploy_key.pub` |
-| 2 | Image build cho `linux/arm64` | Máy A1 là ARM; image amd64 không chạy. Dùng `docker buildx` |
-| 3 | Registry | GHCR private, VM pull bằng token chỉ đọc (theo PQ-108 của PLAN-M2-01) |
-| 4 | SSH từ GitHub Actions | Cổng 22 hiện mở ra Internet (chỉ nhận khóa). Nếu squad chọn Tailscale và đóng cổng 22 thì workflow phải thêm bước nối Tailscale |
-| 5 | Service gọi sang Máy 4 (Kafka, Eureka) | Chưa chạy được cho tới khi chốt cách nối mạng (mục 5) |
-| 6 | Biến và secret | Khai báo ở [[technical-documents/devops/00-index\|DevOps registry]], không commit giá trị secret |
+| C1 | User `deploy` riêng cho GitHub Actions trên Máy 1, 2, 3 PP | Nhóm `docker`, **không sudo**, khóa ed25519 riêng không passphrase; private key chỉ ở GitHub Secrets |
+| C2 | Image build cho `linux/arm64` | Máy A1 là ARM; image x86 (amd64) của laptop thường không chạy. Dùng `docker buildx` |
+| C3 | Registry | GHCR private, VM pull bằng token chỉ đọc (PQ-108) |
+| C4 | SSH từ GitHub Actions | Cổng 22 hiện mở ra Internet (chỉ nhận khóa). Nếu S3-20 chọn Tailscale và đóng cổng 22 thì workflow thêm bước nối Tailscale |
+| C5 | Máy 6 PP (database) | Không cần CI: dựng bằng tay một lần; migration chạy từ service (Flyway) |
+
+### 4.2. Biến hạ tầng sinh ra
+
+Mỗi dòng một biến theo [[technical-documents/devops/00-index|DevOps registry]]. **Không ghi giá trị vào repo** (repo public). Giá trị điền vào env pool (Excel trên OneDrive, chỉ chia sẻ trong squad, link gửi qua nhóm chat); người làm CI/CD chép vào GitHub Secrets của `pps-deploy`.
+
+| Biến | Dùng ở | Ai giữ giá trị | Phụ thuộc | Trạng thái |
+|---|---|---|---|---|
+| `DEPLOY_SSH_HOST_M1`, `DEPLOY_SSH_HOST_M2`, `DEPLOY_SSH_HOST_M3` (đề xuất thêm vào registry) | Workflow deploy | Tran Dinh Hai | W1 (IP public hay IP Tailscale) | ⏳ |
+| `DEPLOY_SSH_USER`, `DEPLOY_SSH_KEY`, `DEPLOY_SSH_KNOWN_HOSTS` (đề xuất thêm) | Workflow deploy | Tran Dinh Hai tạo user; Luong Chi Bach giữ private key | W3 | ⏳ |
+| `PP_KAFKA_BOOTSTRAP_SERVERS` | 7 service PP | Tran Dinh Hai | W1, W6 | ⏳ |
+| `PP_INTERNAL_CA_CERT` | Mọi container PP | Tran Dinh Hai (khóa CA giữ ngoài VM) | W6 | ⏳ |
+| `PP_KAFKA_<SERVICE>_SASL_USERNAME` / `_SASL_PASSWORD` | Từng service PP | Tran Dinh Hai tạo user SCRAM trên broker | W6 | ⏳ |
+| `PP_TLS_CERT` / `PP_TLS_KEY` | Máy 1, 2, 4, 6 | Tran Dinh Hai (CA nội bộ) | W1, W6 | ⏳ |
+| `EUREKA_URLS` (phần địa chỉ) | Gateway, service PP | Tran Dinh Hai; credential do owner service | W1, W6 | ⏳ |
+| `PP_DB_<DATASOURCE>_URL`, `PP_REDIS_<STORE>_URL`, `PP_SEARCH_ES_URL` (phần địa chỉ Máy 6) | Service PP | Tran Dinh Hai; mật khẩu do owner service | W1, Máy 6 dựng xong | ⏳ |
+| `PP_FE_ORIGIN`, `PP_API_BASE_URL` | Gateway, Account, Web App | Tran Dinh Hai | W5 (`app-pp`, `api-pp` trên `roomscanner.me`) | ⏳ |
+| `TRUSTED_PROXY_CIDRS` | Gateway | Tran Dinh Hai | W1, W6 (Edge Proxy) | ⏳ |
+| `CLOUDFLARE_DNS_API_TOKEN` | Máy 3, Edge Proxy | Tran Dinh Hai | W5: domain đang ở Namecheap; DNS-01 qua Cloudflare cần chuyển nameserver, nếu không thì đổi sang biến token của nhà DNS thực tế | ⏳ |
+
+Biến ứng dụng tự tạo (khóa JWE/JWT, mật khẩu DB, Redis, Eureka, R2, Google OAuth, PayPal) do owner từng service hoặc người làm CI/CD lo, ở branch CI/CD.
 
 ## 5. Việc còn chờ
 
-| # | Việc | Người làm | Chờ gì |
-|---|---|---|---|
-| W1 | Cách nối 10 VM: Tailscale (mạng riêng, đóng cổng 22) hay mở cổng public theo danh sách IP. **Riêng PP cũng cần**, không chỉ để nối với CP: service PP ở Máy 1, 2 (tài khoản Hải) gọi PostgreSQL, Redis ở Máy 6 PP và Eureka, Gateway, Kafka ở Máy 4 (tài khoản anh Ngọc). CI/CD (build, push, deploy) không phụ thuộc việc này, nhưng service chỉ chạy đúng khi đã nối. Nên chốt trước khi dựng Máy 4 và Máy 6 | Cả squad quyết | Thảo luận nhóm |
-| W2 | User SSH `minh` (Máy 1, 2, 3 PP), `lam` (Máy database CP) | Tran Dinh Hai | Khóa `.pub` của Tran Nhat Minh (PC và laptop), của Lam |
-| W3 | User `deploy` cho CI | Tran Dinh Hai | `deploy_key.pub` của Luong Chi Bach |
-| W4 | User Oracle Console cho Lam (nhóm `squad9-admins`) | Tran Dinh Hai | Email của Lam |
-| W5 | Bản ghi DNS `roomscanner.me` (`app-pp`, `api-pp`, `api-cp`, `app-cp`, `kafka`, `pms`) và HTTPS | Tran Dinh Hai, Luong Chi Bach (chủ domain) | Quyền DNS, IP Máy 4 và Máy 3 CP |
-| W6 | Máy 4 phần chung: Edge Proxy 443, Kafka 9093 `SASL_SSL` | Tran Dinh Hai | Quyền SSH Máy 4 (tài khoản anh Ngọc), W1 |
-| W7 | CP trả lời 6 câu ở Final Plan mục 6 | Lam, anh Ngọc | CP |
-| W8 | Sao lưu database hằng ngày ra ngoài | Mỗi team | Database chạy |
-| W9 | Kiểm Cost Analysis tài khoản PP (Pay-As-You-Go) | Tran Dinh Hai | Hằng tuần |
+| # | Việc | Người làm | Chờ gì | Status |
+|---|---|---|---|---|
+| W1 | Cách nối 10 VM: Tailscale (mạng riêng, đóng cổng 22) hay mở cổng public theo danh sách IP. **Riêng PP cũng cần**, không chỉ để nối với CP: service PP ở Máy 1, 2 (tài khoản Hải) gọi PostgreSQL, Redis ở Máy 6 PP và Eureka, Gateway, Kafka ở Máy 4 (tài khoản anh Ngọc). CI/CD (build, push, deploy) không phụ thuộc việc này, nhưng service chỉ chạy đúng khi đã nối. Tran Dinh Hai quyết, cùng 1 PIC bên CP thiết kế và dựng xong trong Sprint 3 ([S3-20 #250](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/250), PQ-125) | Tran Dinh Hai + PIC CP | Chọn PIC CP | - [ ] |
+| W2 | User SSH `minh` (Máy 1, 2, 3 PP), `lam` (Máy database CP) | Tran Dinh Hai | Khóa `.pub` của Tran Nhat Minh (PC và laptop), của Lam | - [ ] |
+| W3 | User `deploy` cho CI | Tran Dinh Hai | `deploy_key.pub` của Luong Chi Bach | - [ ] |
+| W4 | User Oracle Console cho Lam (nhóm `squad9-admins`) | Tran Dinh Hai | Email của Lam | - [ ] |
+| W5 | Bản ghi DNS `roomscanner.me` cho môi trường main (`app-pp`, `api-pp`, `api-cp`, `app-cp`, `kafka`, `pms`) và HTTPS (S3-18 #246) | Tran Dinh Hai | Quyền DNS từ Luong Chi Bach (chủ domain), IP Máy 4 và Máy 3 CP | - [ ] |
+| W6 | Máy 4 phần chung: Edge Proxy 443, Kafka 9093 `SASL_SSL` | Tran Dinh Hai | Quyền SSH Máy 4 (tài khoản anh Ngọc), W1 | - [ ] |
+| W7 | CP trả lời 6 câu ở Final Plan mục 6 | Tran Dinh Hai theo dõi | Lam, anh Ngọc | - [ ] |
+| W8 | Sao lưu database hằng ngày ra ngoài | Tran Dinh Hai | Database chạy | - [ ] |
+| W9 | Kiểm Cost Analysis tài khoản PP (Pay-As-You-Go, mục tiêu 0 USD) | Tran Dinh Hai | Hằng tuần | - [ ] |
+| W10 | Env pool (Excel OneDrive, chỉ chia sẻ trong squad) theo bảng §4.2 | Tran Dinh Hai | - | - [ ] |
 
-## 6. Điểm lệch cần chủ tài liệu sửa
+## 6. Tài liệu đã đồng bộ theo Oracle
 
-Theo quy tắc chỉ sửa tài liệu của mình, các mục dưới đây là **yêu cầu**, không sửa trong nhánh này.
+Luong Chi Bach yêu cầu sửa trong PR #249 (review 2026-12-13). Phần GCP giữ lại làm lịch sử, đánh dấu "không chọn", không xóa.
 
-| # | Tài liệu | Chủ | Cần sửa |
-|---|---|---|---|
-| L1 | [[sandbox/planning/plan-milestone-2/plan-m2-01-deployment-research/00-index\|PLAN-M2-01]] (roadmap, VM options, network, pending questions) | Tran Nhat Minh | Đổi phương án A (GCP) sang Oracle; mở PQ mới cho việc đổi phương án (AGENTS §3f.9); ghi bằng chứng GĐ1 |
-| L2 | [[design-rationales/architecture-design-rationales/05-deployment-hosting-rationale\|Rationale 05 Hosting]] | Tran Nhat Minh | Ghi lý do chọn Oracle, lý do bỏ GCP và AWS |
-| L3 | AGENTS §3f | Cả team PP (file dùng chung) | Bảng context còn ghi GCP; mục 5 cấm nâng trả phí và yêu cầu 3 tài khoản của 3 người. Thực tế: tài khoản PP đã nâng Pay-As-You-Go (để tạo đủ 4 VM), 2 tài khoản CP cùng một người. Cần squad xác nhận và sửa quy tắc |
-| L4 | [[technical-documents/c4/08-deployment-provider-portal\|C4 Deployment]], [[design-rationales/architecture-design-rationales/11-deployment-view-rationale\|Rationale 11]], HO-M1-11 (D15) | Tran Dinh Hai | Vẽ lại theo Oracle: bỏ VPC peering, IAP, Cloud NAT; ARM64; mạng theo W1. Làm ở PR sau |
-| L5 | [[design-rationales/architecture-design-rationales/09-gcp-observability-rationale\|Rationale 09]] | Tran Nhat Minh | Cloud Monitoring, Ops Agent của GCP không còn dùng được; chọn cách giám sát mới |
-| L6 | Issue #234 (S3-07) và [[sandbox/planning/plan-milestone-2/plan-m2-04-sprint-task-breakdown/03-sprint-3-backlog\|Sprint 3 Backlog]] | Luong Chi Bach | Owner S3-07 đang ghi Tran Nhat Minh; phần tạo VM thực tế do Tran Dinh Hai làm; nội dung "tài khoản, VPC, VM theo PLAN-M2-01" cần đổi theo Oracle |
+| # | Tài liệu | Chủ | Đã sửa | Status |
+|---|---|---|---|---|
+| L1 | [[sandbox/planning/plan-milestone-2/plan-m2-01-deployment-research/00-index\|PLAN-M2-01]] | Tran Nhat Minh (Tran Dinh Hai sửa theo yêu cầu) | Note mới §10 Hạ tầng Oracle; index, roadmap, VM options, các note GCP có callout trỏ sang §10 | - [x] |
+| L2 | [[design-rationales/architecture-design-rationales/05-deployment-hosting-rationale\|Rationale 05 Hosting]] | Tran Nhat Minh (Tran Dinh Hai sửa) | H8 → H11: Oracle, một môi trường main, quy tắc release, cách trả lời khi giảng viên hỏi | - [x] |
+| L3 | AGENTS §3f | Cả team PP | Bảng context và quy tắc 5 theo Oracle: một tài khoản Pay-As-You-Go, không đóng tiền | - [x] |
+| L4 | [[technical-documents/c4/08-deployment-provider-portal\|C4 Deployment]], [[design-rationales/architecture-design-rationales/11-deployment-view-rationale\|Rationale 11]], HO-M1-11 (D15) | Tran Dinh Hai | Vẽ lại theo Oracle sau khi chốt W1 (mạng là phần chính của sơ đồ) | - [ ] |
+| L5 | [[design-rationales/architecture-design-rationales/09-gcp-observability-rationale\|Rationale 09]] | Tran Nhat Minh (Tran Dinh Hai sửa) | Phần GCP thành lịch sử; đề xuất cách giám sát mới, chờ duyệt (PQ-124) | - [x] |
+| L6 | [[sandbox/planning/plan-milestone-2/plan-m2-04-sprint-task-breakdown/03-sprint-3-backlog\|Sprint 3 Backlog]], issue #234 (S3-07) | Luong Chi Bach | Owner S3-07 trên board là Tran Nhat Minh, phần tạo VM do Tran Dinh Hai làm; S3-17 #245 đang giao Tran Dinh Hai nhưng Luong Chi Bach làm CI/CD. Luong Chi Bach đổi assignee | - [ ] |
 
-## 7. Đính chính Final Plan (bản gửi CP)
+## 7. Final Plan: điểm đã đổi so với bản gửi CP
 
-Final Plan là bản đã gửi CP ngày 2026-12-13, giữ nguyên nội dung. Những điểm đã đổi sau khi gửi:
+Final Plan gửi CP ngày 2026-12-13; bản trong repo đã cập nhật ngày 2026-12-14 theo các điểm dưới đây:
 
 | Final Plan ghi | Hiện tại |
 |---|---|
 | Tên miền `roomscanner-s9.me` | `roomscanner.me` (Luong Chi Bach mua) |
-| Nối VM bằng Tailscale | Chưa chốt, cả squad quyết (W1) |
+| Nối VM bằng Tailscale | Chưa chốt: Tran Dinh Hai quyết cùng PIC CP (W1, S3-20) |
+| Tên `roomscanner-s9.tech` để dành cho dev | Bỏ: chỉ một môi trường main (PQ-122) |
 | iptables trong Ubuntu | VM tài khoản PP chạy Oracle Linux 9.8, tường lửa `firewalld` |
 
 ## 📦 Output
@@ -150,6 +191,7 @@ Final Plan là bản đã gửi CP ngày 2026-12-13, giữ nguyên nội dung. N
 
 ## 🔗 Liên kết kiến thức
 - [[sandbox/planning/plan-milestone-2/plan-m2-01-deployment-research/00-index|PLAN-M2-01 Deployment Research]]
+- [[sandbox/planning/plan-milestone-2/plan-m2-01-deployment-research/10-oracle-infrastructure|PLAN-M2-01 §10 Hạ tầng Oracle]]
 - [[sandbox/handoffs/handoffs-milestone-1/ho-m1-11-d15-deployment-view/00-index|HO-M1-11 D15 Deployment View]]
 - [[design-rationales/architecture-design-rationales/05-deployment-hosting-rationale|Rationale 05 Hosting]]
 - [[technical-documents/devops/00-index|DevOps registry]]

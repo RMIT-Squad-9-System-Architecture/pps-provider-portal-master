@@ -8,12 +8,12 @@ updated: 2026-12-13
 # Final Plan hạ tầng M2 squad 9 (bản gửi CP)
 
 > [!abstract] Tóm tắt
-> Bản chốt phía PP gửi team CP ngày 2026-12-13: 10 VM Oracle (anh Ngọc 2 x 12 GB + 4 x 6 GB, Hải 4 x 6 GB), Máy 4 dùng chung, không có môi trường dev, 6 câu CP cần xác nhận. Nội dung giữ như bản đã gửi; điểm đổi sau đó xem [[sandbox/handoffs/handoffs-milestone-2/ho-m2-01-oracle-infrastructure/01-oracle-infrastructure-handoff#7. Đính chính Final Plan (bản gửi CP)|HO-M2-01 §7]].
+> Bản chốt phía PP gửi team CP ngày 2026-12-13: 10 VM Oracle (anh Ngọc 2 x 12 GB + 4 x 6 GB, Hải 4 x 6 GB), Máy 4 dùng chung, không có môi trường dev, 6 câu CP cần xác nhận. Cập nhật 2026-12-14 theo review PR #249 (một môi trường main, `roomscanner.me`, mạng chưa chốt, Oracle Linux); lịch sử đổi xem [[sandbox/handoffs/handoffs-milestone-2/ho-m2-01-oracle-infrastructure/01-oracle-infrastructure-handoff#7. Final Plan: điểm đã đổi so với bản gửi CP|HO-M2-01 §7]].
 
 **Điều hướng:** ⬆ [[sandbox/handoffs/handoffs-milestone-2/ho-m2-01-oracle-infrastructure/00-index|HO-M2-01]] · [[sandbox/handoffs/handoffs-milestone-2/00-index|Milestone 2 Handoffs]]
 
-> [!warning] Đính chính sau khi gửi
-> Tên miền là `roomscanner.me` (không phải `roomscanner-s9.me`); cách nối VM (Tailscale hay mở cổng) chưa chốt; VM tài khoản PP chạy Oracle Linux 9.8 với `firewalld`, không phải Ubuntu với iptables.
+> [!info] Đã cập nhật so với bản gửi CP ngày 2026-12-13
+> Tên miền `roomscanner-s9.me` → `roomscanner.me`; bỏ `roomscanner-s9.tech` (chỉ một môi trường main, PQ-122); Tailscale → chưa chốt (PQ-125, S3-20); iptables trong Ubuntu → `firewalld` trong Oracle Linux 9.8 (VM tài khoản PP).
 
 Người soạn: Tran Dinh Hai (PP) · 13/12/2026 · Trạng thái: **bản chốt phía PP, chờ CP xác nhận các mục ở phần 6**
 
@@ -25,7 +25,7 @@ File đi kèm: [Chia máy cho team PP và CP (xlsx)](03-chia-may-pp-cp.xlsx) (kh
   - **anh Ngọc (CP):** 2 tài khoản, 2 VM 12 GB + 4 VM 6 GB;
   - **Hải (PP):** 1 tài khoản đã nâng Pay-As-You-Go, 4 VM 6 GB.
 - Đủ **9 máy theo đề bài** (DEP-U01 đến DEP-U05) cho 2 team, cộng **1 VM 6 GB dành cho database của CP**.
-- **Chỉ có môi trường main** (`roomscanner-s9.me`). **Không dựng môi trường dev** vì RAM không dư nhiều; dev chạy trên máy cá nhân.
+- **Chỉ có môi trường main** (`roomscanner.me`). **Không dựng môi trường dev** (PQ-122): còn khoảng 4 tuần, tài nguyên ít, rubric chấm bản deploy đúng 5 máy; dev chạy trên máy cá nhân.
 - Chi phí dự kiến **0 đồng** (xem mục 7).
 
 ## 2. Phân bổ máy
@@ -68,13 +68,13 @@ Ghi chú:
 
 | Mục | Nội dung |
 |---|---|
-| Nối các VM | **Tailscale** trên mọi VM (mạng riêng của squad). Singapore và Singapore West gần nhau; từ Việt Nam khoảng 30 ms |
-| Cổng mở ra Internet | Máy 4: 443 (HTTPS), 9093 (Kafka). Máy 3 PP, Máy 3 CP: 443. Máy 5: cổng PMS, giới hạn IP squad đối tác. **Các máy khác chặn hết**, kể cả SSH (SSH qua Tailscale) |
-| Oracle có 2 lớp chặn cổng | Mở ở **cả** security list (trên web) **và** iptables trong Ubuntu |
-| Tên miền | `roomscanner-s9.me`: `app-pp`, `api-pp`, `app-cp`, `api-cp` |
+| Nối các VM | **Chưa chốt** (PQ-125, S3-20): Tailscale (mạng riêng của squad) hay mở cổng public theo danh sách IP. Singapore và Singapore West cách nhau khoảng 2 ms; từ Việt Nam khoảng 60 ms |
+| Cổng mở ra Internet | Máy 4: 443 (HTTPS), 9093 (Kafka). Máy 3 PP, Máy 3 CP: 443. Máy 5: cổng PMS, giới hạn IP squad đối tác. **Các máy khác chặn hết**; SSH tùy PQ-125 |
+| Oracle có 2 lớp chặn cổng | Mở ở **cả** security list (trên web) **và** tường lửa trong máy (`firewalld` trên Oracle Linux, iptables/ufw trên Ubuntu) |
+| Tên miền | `roomscanner.me` (môi trường main): `app-pp`, `api-pp`, `app-cp`, `api-cp` |
 | CP frontend và API cùng site | `app-cp` và `api-cp` chung domain (K68 giữ) |
 
-Tên miền do Hải nhận bằng GitHub Education (#246). Hải cấp cho CP token DNS-01 hoặc chứng chỉ cho `api-cp` (K77). Tên `roomscanner-s9.tech` để dành, nếu sau này có RAM để dựng môi trường dev.
+Tên miền `roomscanner.me` do Luong Chi Bach mua (Namecheap, S3-18 #246). Hải cấp cho CP token DNS-01 hoặc chứng chỉ cho `api-cp` (K77).
 
 ## 5. Không có môi trường dev
 
@@ -82,7 +82,7 @@ Tên miền do Hải nhận bằng GitHub Education (#246). Hải cấp cho CP t
 - **Thay vào đó:**
   - mỗi người phát triển và test trên máy cá nhân bằng Docker Compose;
   - code merge vào `main` thì CI deploy lên các VM trên.
-- Nếu sau khi đo thật thấy dư RAM, có thể thêm dev sau, dùng tên miền `roomscanner-s9.tech`.
+- Không dựng dev về sau; rủi ro release xử lý bằng CI xanh, rolling deploy, health check, tự quay về bản trước, đóng băng code từ 10/01 (HO-M2-01 §4.1).
 
 ## 6. CP cần xác nhận
 
@@ -110,7 +110,7 @@ Tên miền do Hải nhận bằng GitHub Education (#246). Hải cấp cho CP t
 
 | Ngày | Việc |
 |---|---|
-| 13/12 – 16/12 | Tạo đủ VM; cài Tailscale, Docker; dựng Máy 4 (Edge Proxy, Kafka); PP deploy trước để CP gọi khi phát triển |
+| 13/12 – 16/12 | Tạo đủ VM; cài Docker; chốt và dựng mạng (PQ-125); dựng Máy 4 (Edge Proxy, Kafka); PP deploy trước để CP gọi khi phát triển |
 | 17/12 – 20/12 | Test kết nối giữa 2 team và PMS |
 | 20/12 – 13/01 | Chạy 24/24, tích hợp; nộp bài 13/01 |
 | 13/01 – khoảng 09/02 | Demo, phỏng vấn, thầy chấm: **giữ máy chạy** |
@@ -119,7 +119,7 @@ Tên miền do Hải nhận bằng GitHub Education (#246). Hải cấp cho CP t
 
 | Người | Việc |
 |---|---|
-| Hải (PP) | Tạo 4 VM trong tài khoản PP; cài Tailscale; dựng Máy 4 phần chung (Edge Proxy, Kafka); tên miền và DNS; cấp quyền SSH máy database cho CP |
+| Hải (PP) | Tạo 4 VM trong tài khoản PP; chốt và dựng mạng cùng PIC CP (S3-20); dựng Máy 4 phần chung (Edge Proxy, Kafka); DNS; cấp quyền SSH máy database cho CP |
 | Bách (PP) | CI build image PP cho **arm64**, deploy service PP |
 | Minh (PP) | Shared PMS bản **arm64** trên Máy 5 |
 | Anh Ngọc (CP) | Cấp quyền SSH Máy 4, Máy 6 PP cho PP; trả lời mục 6 câu 4 |

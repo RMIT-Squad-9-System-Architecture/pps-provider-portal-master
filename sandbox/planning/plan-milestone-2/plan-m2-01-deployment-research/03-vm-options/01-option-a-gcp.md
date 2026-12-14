@@ -13,6 +13,9 @@ updated: 2026-11-28
 
 **Điều hướng:** [[sandbox/planning/plan-milestone-2/plan-m2-01-deployment-research/03-vm-options/00-index|🏠 VM Options]] · Next → [[sandbox/planning/plan-milestone-2/plan-m2-01-deployment-research/03-vm-options/02-option-b-aws-gcp|Option B]]
 
+> [!warning] Hạ tầng đã đổi sang Oracle (2026-12-13)
+> Phương án A không còn dùng từ 2026-12-13 (PQ-121). Xem [[sandbox/planning/plan-milestone-2/plan-m2-01-deployment-research/10-oracle-infrastructure|§10 Hạ tầng Oracle]].
+
 ## 📑 Mục lục
 
 | # | Mục |

@@ -13,6 +13,9 @@ updated: 2026-11-25
 
 **Điều hướng:** [[sandbox/planning/plan-milestone-2/plan-m2-01-deployment-research/00-index|🏠 PLAN-M2-01]] · ← Prev [[sandbox/planning/plan-milestone-2/plan-m2-01-deployment-research/04-service-placement-and-capacity|Placement]] · Next → [[sandbox/planning/plan-milestone-2/plan-m2-01-deployment-research/06-kubernetes-bonus|Kubernetes]]
 
+> [!warning] Hạ tầng đã đổi sang Oracle (2026-12-13)
+> VPC peering, SSH qua IAP, Cloud NAT là của GCP; cách nối 10 VM chờ PQ-125 (S3-20). Ma trận luồng vẫn dùng làm danh sách cổng cần mở. Xem [[sandbox/planning/plan-milestone-2/plan-m2-01-deployment-research/10-oracle-infrastructure|§10 Hạ tầng Oracle]].
+
 ## 1. VPC và peering
 
 | Quy tắc | Căn cứ |

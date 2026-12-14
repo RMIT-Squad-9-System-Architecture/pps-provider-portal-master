@@ -13,6 +13,9 @@ updated: 2026-11-25
 
 **Điều hướng:** [[sandbox/planning/plan-milestone-2/plan-m2-01-deployment-research/00-index|🏠 PLAN-M2-01]] · ← Prev [[sandbox/planning/plan-milestone-2/plan-m2-01-deployment-research/07-source-review|Source Review]] · Next → [[sandbox/planning/plan-milestone-2/plan-m2-01-deployment-research/09-pending-questions/00-index|Pending Questions]]
 
+> [!warning] Hạ tầng đã đổi sang Oracle (2026-12-13)
+> Rủi ro riêng của GCP (credit, quota trial) không còn; rủi ro mới ở §10 mục 7. Drill T01 → T12 vẫn dùng. Xem [[sandbox/planning/plan-milestone-2/plan-m2-01-deployment-research/10-oracle-infrastructure|§10 Hạ tầng Oracle]].
+
 ## 1. Rủi ro
 
 Rủi ro riêng của phương án B đã chuyển sang [[sandbox/planning/plan-milestone-2/plan-m2-01-deployment-research/03-vm-options/02-option-b-aws-gcp#6. Rủi ro và mạng riêng của B|Option B §6]].

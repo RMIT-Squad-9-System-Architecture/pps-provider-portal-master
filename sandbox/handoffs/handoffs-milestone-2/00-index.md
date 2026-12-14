@@ -2,7 +2,7 @@
 tags: [moc, handoffs, milestone-2, pps]
 aliases: [Milestone 2 Handoffs]
 ---
-# Milestone 2 Handoffs — Mục lục
+# Milestone 2 Handoffs - Mục lục
 
 > [!abstract] Phạm vi
 > Bàn giao công việc Milestone 2, kèm liên kết tới planning, rationale và tài liệu kỹ thuật liên quan.

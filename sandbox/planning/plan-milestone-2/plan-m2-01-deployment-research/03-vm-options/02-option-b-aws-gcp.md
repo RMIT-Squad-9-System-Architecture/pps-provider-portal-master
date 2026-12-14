@@ -13,6 +13,9 @@ updated: 2026-11-25
 
 **Điều hướng:** [[sandbox/planning/plan-milestone-2/plan-m2-01-deployment-research/03-vm-options/00-index|🏠 VM Options]] · ← Prev [[sandbox/planning/plan-milestone-2/plan-m2-01-deployment-research/03-vm-options/01-option-a-gcp|Option A]] · Next → [[sandbox/planning/plan-milestone-2/plan-m2-01-deployment-research/03-vm-options/03-comparison-and-cost|Comparison]]
 
+> [!warning] Hạ tầng đã đổi sang Oracle (2026-12-13)
+> Phương án B vẫn không chọn; hạ tầng chọn là Oracle (PQ-121). Xem [[sandbox/planning/plan-milestone-2/plan-m2-01-deployment-research/10-oracle-infrastructure|§10 Hạ tầng Oracle]].
+
 > [!warning] Hồ sơ, không triển khai
 > Phương án A đã chốt 2026-11-25 (PQ-104) và bản chốt của tài liệu nguồn không còn phương án B. Mọi chỗ ghi "tài liệu nguồn" trong note này là **bản 23/11**. Không dùng note này để cấu hình. Muốn mở lại B phải hỏi người dùng và sửa [[design-rationales/architecture-design-rationales/05-deployment-hosting-rationale|rationale]] (liên quan PQ-116).
 

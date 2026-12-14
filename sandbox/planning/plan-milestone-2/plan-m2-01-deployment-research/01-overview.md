@@ -13,6 +13,9 @@ updated: 2026-11-28
 
 **Điều hướng:** [[sandbox/planning/plan-milestone-2/plan-m2-01-deployment-research/00-index|🏠 PLAN-M2-01]] · Next → [[sandbox/planning/plan-milestone-2/plan-m2-01-deployment-research/02-roadmap|Roadmap]]
 
+> [!warning] Hạ tầng đã đổi sang Oracle (2026-12-13)
+> Mục tiêu và trace requirement vẫn đúng; phần cloud, tài khoản và lịch bật/tắt theo GCP giữ làm lịch sử. Xem [[sandbox/planning/plan-milestone-2/plan-m2-01-deployment-research/10-oracle-infrastructure|§10 Hạ tầng Oracle]].
+
 ## 📑 Mục lục
 
 | # | Mục |

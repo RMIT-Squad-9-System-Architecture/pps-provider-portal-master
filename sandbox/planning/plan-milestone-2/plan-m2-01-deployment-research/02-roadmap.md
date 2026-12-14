@@ -27,11 +27,13 @@ updated: 2026-11-28
 
 | Hạng mục | Giá trị |
 |---|---|
-| Giai đoạn đang làm | **GĐ0 - Chốt đầu vào** (🟡 In Progress) |
-| Đã xong trong GĐ0 | Phương án A chốt 2026-11-25 (PQ-104 đóng); PQ-101 đóng vì chỉ liên quan phương án B; nơi đặt DB chốt 2026-11-25 (PQ-119 (d): mọi DB ở Máy 6); PQ-117 chốt 2026-11-28; cách dùng chung Máy 4 chốt 2026-11-28 (PQ-110 đóng, CP K76, K77) |
-| Việc tiếp theo | 1) Chốt 3 chủ tài khoản đủ điều kiện Free Trial (PQ-105, PQ-111) · 2) CP xác nhận phương án A (PQ-111) · 3) Chốt domain (PQ-106) · 4) Chốt bên host Máy 5 (PQ-113, PQ-114) |
-| Đang chặn | Ba PQ chặn GĐ1: chủ tài khoản B, C (PQ-105), domain (PQ-106), CP đồng ý + chủ tài khoản A (PQ-111) |
-| Cập nhật | 2026-11-29 |
+| Giai đoạn đang làm | **GĐ1 - Tài khoản, quota, domain** (🟡 In Progress, theo Oracle) |
+| Đã xong | GĐ0: phương án đổi sang Oracle (PQ-121), một môi trường main (PQ-122), một tài khoản Pay-As-You-Go không đóng tiền (PQ-123), domain `roomscanner.me` (PQ-106). GĐ1: tài khoản PP, 4 VM, IAM, quota, budget, Docker, user SSH (2026-12-13, [[sandbox/handoffs/handoffs-milestone-2/ho-m2-01-oracle-infrastructure/00-index\|HO-M2-01]]) |
+| Việc tiếp theo | 1) Chốt và dựng mạng giữa 10 VM (PQ-125, S3-20) · 2) DNS `roomscanner.me` (S3-18) · 3) Quyền SSH Máy 4, Máy 6 PP ở tài khoản anh Ngọc · 4) CP xác nhận Final Plan |
+| Đang chặn | GĐ3 chờ PQ-125 |
+| Cập nhật | 2026-12-14 |
+
+Phần GCP của các giai đoạn bên dưới giữ làm lịch sử; tương ứng Oracle ở [[sandbox/planning/plan-milestone-2/plan-m2-01-deployment-research/10-oracle-infrastructure|note 10]].
 
 ## 2. Bảng giai đoạn
 
@@ -39,8 +41,8 @@ Ngày là **đề xuất**, suy từ mốc của tài liệu nguồn (đăng ký
 
 | GĐ | Tên | Thời gian đề xuất | Điều kiện vào | Bằng chứng ra (rút gọn) | Trạng thái |
 |---|---|---|---|---|---|
-| GĐ0 | Chốt đầu vào | 24/11 → 04/12 | - | Rationale hosting được duyệt (✅ 2026-11-25); PQ nhóm chặn GĐ1 đã đóng | 🟡 In Progress |
-| GĐ1 | Tài khoản, quota, domain | 05/12 → 08/12 | GĐ0 🟢 | Ảnh trang Quotas; cảnh báo ngân sách; domain phân giải được | ⚪ Draft |
+| GĐ0 | Chốt đầu vào | 24/11 → 04/12 | - | Rationale hosting được duyệt (✅ 2026-11-25); PQ nhóm chặn GĐ1 đã đóng | 🟢 Done (2026-12-13, theo Oracle: PQ-121, PQ-122, PQ-106) |
+| GĐ1 | Tài khoản, quota, domain | 05/12 → 08/12 | GĐ0 🟢 | Ảnh trang Quotas; cảnh báo ngân sách; domain phân giải được | 🟡 In Progress (quota, budget xong 2026-12-13; còn DNS) |
 | GĐ2 | Walking skeleton trên 1 máy | 09/12 → 13/12 | GĐ1 🟢 | Compose chạy Gateway, Eureka, Kafka, 2 mock service, DB, Redis, FE | ⚪ Draft |
 | GĐ3 | Walking skeleton trên 10 VM | 14/12 → 19/12 | GĐ2 🟢, registry biến xong | Luồng FE → Gateway → BE → Kafka chạy qua IP nội bộ | ⚪ Draft |
 | GĐ4 | Deploy service thật + CI/CD | 20/12 → 02/01 | GĐ3 🟢 | Mọi service PP chạy đúng máy; image từ registry; seed data | ⚪ Draft |
@@ -171,6 +173,8 @@ Chạy song song M1 nên chỉ đọc, hỏi và quyết; không tạo tài nguy
 | 2026-11-25 | GĐ0 | D05 sửa PS1, PS2: 15 PostgreSQL, không standby; **PQ-119 chốt (d)**, DR-24 xử lý; thêm Elasticsearch vào Máy 6, luồng N6 thêm 9200. Chưa tạo tài nguyên cloud nào | Tran Nhat Minh đề xuất, Tran Dinh Hai xác nhận 2026-11-25 (Minh báo lại) |
 | 2026-11-28 | GĐ0 | **PQ-117 chốt**: Search chạy trên cả Máy 1 và 2; DR-01 đã xử lý. Chưa tạo tài nguyên cloud nào | Tran Nhat Minh đồng ý 2026-11-27, team PP chốt V6 của D15 ngày 2026-11-28 |
 | 2026-11-29 | GĐ0 | **PQ-110 đóng**: Gateway riêng, Eureka chung 2 peer, Edge Proxy chia theo hostname; ma trận mạng N3 → N11 cập nhật theo D15. Chưa tạo tài nguyên cloud nào | CP K76, K77 (2026-11-28), HO-M1-11 §4; D15 vào `main` (PR #89) |
+| 2026-12-13 | GĐ0 → GĐ1 | Đổi hạ tầng sang Oracle (PQ-121), một môi trường main (PQ-122), domain `roomscanner.me` (PQ-106); Tran Dinh Hai dựng tài khoản PP và 4 VM, IAM, quota, budget, Docker, user SSH. GĐ0 🟢, GĐ1 🟡 | HO-M2-01; review PR #249 của Luong Chi Bach |
+| 2026-12-14 | GĐ1 | Chốt một tài khoản Pay-As-You-Go không đóng tiền (PQ-123); thêm PQ-124 (giám sát), PQ-125 (mạng); PQ-105, PQ-107, PQ-111 không còn áp dụng; thêm note 10 | Tran Dinh Hai |
 
 ## 🔗 Liên kết kiến thức
 - [[sandbox/planning/plan-milestone-2/plan-m2-01-deployment-research/01-overview|Overview]]

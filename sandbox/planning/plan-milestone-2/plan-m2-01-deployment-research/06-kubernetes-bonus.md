@@ -13,6 +13,9 @@ updated: 2026-11-25
 
 **Điều hướng:** [[sandbox/planning/plan-milestone-2/plan-m2-01-deployment-research/00-index|🏠 PLAN-M2-01]] · ← Prev [[sandbox/planning/plan-milestone-2/plan-m2-01-deployment-research/05-network-and-security|Network]] · Next → [[sandbox/planning/plan-milestone-2/plan-m2-01-deployment-research/07-source-review|Source Review]]
 
+> [!warning] Hạ tầng đã đổi sang Oracle (2026-12-13)
+> k3s vẫn là điểm cộng sau Compose; node là ARM, mạng theo PQ-125. Xem [[sandbox/planning/plan-milestone-2/plan-m2-01-deployment-research/10-oracle-infrastructure|§10 Hạ tầng Oracle]].
+
 ## 1. Điều kiện go / no-go
 
 Quyết ở cuối GĐ5 (mốc đề xuất 06/01). Thiếu một điều kiện thì **no-go** (PQ-109).

@@ -1,16 +1,33 @@
 ---
 tags: [design-rationale, architecture, observability, gcp, pps]
-aliases: [GCP Observability Rationale, Rationale 09]
-status: approved
+aliases: [GCP Observability Rationale, Observability Rationale, Rationale 09]
+status: proposed
 decided: 2026-11-27
+updated: 2026-12-14
 ---
 
-# GCP Observability Rationale
+# Observability Rationale (GCP → Oracle)
 
 > [!abstract] Tóm tắt
-> Người dùng chọn Cloud Monitoring, Cloud Logging và Ops Agent cho Provider Portal trên GCP ngày 2026-11-27. Bỏ phương án tự vận hành Prometheus và Grafana vì các dịch vụ quản lý của GCP đáp ứng nhu cầu giám sát M2 và giảm số thành phần cần bố trí, cập nhật và khôi phục.
+> **Cập nhật 2026-12-14:** hạ tầng đổi sang Oracle (PQ-121), nên Cloud Monitoring, Cloud Logging và Ops Agent của GCP không còn dùng được. Mục 0 đề xuất cách giám sát mới, **chờ team PP duyệt (PQ-124)**. Mục 1 → 5 giữ quyết định GCP ngày 2026-11-27 làm lịch sử; các tín hiệu cần theo dõi ở mục 1 vẫn giữ nguyên.
+>
+> Lịch sử: người dùng chọn Cloud Monitoring, Cloud Logging và Ops Agent cho Provider Portal trên GCP ngày 2026-11-27. Bỏ phương án tự vận hành Prometheus và Grafana vì các dịch vụ quản lý của GCP đáp ứng nhu cầu giám sát M2 và giảm số thành phần cần bố trí, cập nhật và khôi phục.
 
 **Điều hướng:** ⬆ [[design-rationales/architecture-design-rationales/00-index|Architecture Design Rationales]] · [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d15-deployment-view/00-index|D15 Deployment View]] · [[sandbox/planning/plan-milestone-2/plan-m2-01-deployment-research/00-index|PLAN-M2-01]]
+
+## 0. Cập nhật 2026-12-14: giám sát trên Oracle (📝 đề xuất, PQ-124)
+
+Tín hiệu cần theo dõi không đổi (mục 1): sức khỏe VM, độ trễ p95 Search, thời gian giao kết quả Booking, Kafka consumer lag, tuổi outbox, lỗi DLT Booking/PMS, log tương quan theo `X-Request-Id` và `correlationId`. Điều thay đổi: máy nằm ở **3 tài khoản Oracle**, Máy 4 và Máy 6 PP ở tài khoản của anh Ngọc.
+
+| Lựa chọn | Lợi | Hại |
+|---|---|---|
+| (a) Oracle Monitoring + Oracle Logging (Oracle Cloud Agent có sẵn trên VM) | Không tốn RAM thêm; số đo CPU, RAM, mạng của VM có sẵn | Mỗi tài khoản xem riêng, không có một chỗ xem chung; PP không xem được Máy 4, Máy 6 PP nếu không có quyền ở tài khoản CP; số đo ứng dụng (p95, consumer lag, outbox) phải tự đẩy qua API riêng của Oracle |
+| (b) Prometheus + Grafana + Loki tự chạy gọn trên Máy 6 PP | **Một chỗ xem cho cả 3 tài khoản** qua mạng riêng (PQ-125); nhận số đo ứng dụng qua OpenTelemetry (OTLP) như thiết kế cũ; dashboard và cảnh báo nằm trong repo | Tốn khoảng 1 → 1,5 GB RAM trên Máy 6 PP (còn khoảng 5 GB); nhóm tự cập nhật và sao lưu cấu hình; phụ thuộc PQ-125 |
+| (c) Chỉ xem log Docker (Dozzle) và kiểm tra sống/chết (Uptime Kuma) | Nhẹ nhất, dựng nhanh | Không có p95, consumer lag, tuổi outbox: không đủ tín hiệu ở mục 1 |
+
+**Đề xuất: (b)**, số đo VM có sẵn của Oracle (a) làm dự phòng khi Máy 6 PP gặp sự cố. Lý do 2026-11-28 bỏ Prometheus và Grafana là GCP đã có dịch vụ quản lý sẵn; trên Oracle không có một dịch vụ xem chung cho 3 tài khoản, nên lý do đó không còn. Kiểm chứng: đo RAM của stack trên Máy 6 PP ở GĐ3, trước khi chốt.
+
+Chi tiết hạ tầng: [[sandbox/planning/plan-milestone-2/plan-m2-01-deployment-research/10-oracle-infrastructure|PLAN-M2-01 §10]] · [Oracle Monitoring](https://docs.oracle.com/en-us/iaas/Content/Monitoring/home.htm) · [Oracle Logging](https://docs.oracle.com/en-us/iaas/Content/Logging/home.htm)
 
 ## 1. Bối cảnh và yêu cầu
 
@@ -56,6 +73,8 @@ Ngày 2026-11-28, sau Team Meeting cùng ngày (bỏ Prometheus và Grafana kh�
 
 ## 🔗 Liên kết kiến thức
 
+- [[sandbox/planning/plan-milestone-2/plan-m2-01-deployment-research/09-pending-questions/02-pp-team|PQ-124]]
+- [[sandbox/handoffs/handoffs-milestone-2/ho-m2-01-oracle-infrastructure/00-index|HO-M2-01 Hạ tầng Oracle]]
 - [[technical-documents/c4/01-context-provider-portal#5.4. Observability|C4 Context §5.4]]
 - [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d05-data-storage-strategy/01-data-storage-strategy-walkthrough#9.5. Ngưỡng vận hành Máy 6|D05 §9.5]]
 - [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d06-messaging-integration/01-messaging-integration-walkthrough#5.5. Điều tra, phát lại và giám sát|D06 §5.5]]
