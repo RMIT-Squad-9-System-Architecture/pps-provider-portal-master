@@ -12,6 +12,9 @@ created: 2026-11-26
 
 **Điều hướng:** ⬆ [[sandbox/handoffs/handoffs-milestone-1/ho-m1-11-d15-deployment-view/00-index|HO-M1-11]] · [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d15-deployment-view/01-deployment-view-walkthrough|D15 Walkthrough]]
 
+> [!info] D15 v2 (2026-12-14): Oracle
+> Hạ tầng đổi sang Oracle Cloud (PQ-121). Sơ đồ C4 08, đặc tả và [[design-rationales/architecture-design-rationales/11-deployment-view-rationale|Rationale 11]] §0 đã cập nhật: A1.Flex ARM64, một môi trường main, Internet Gateway thay Cloud NAT, Tailscale thay VPC peering và IAP (PQ-125), giám sát chờ PQ-124, build `linux/arm64`. Các việc GĐ1 → GĐ3 về GCP ở note này (Cloud NAT, Ops Agent, IAP, chủ tài khoản C) không còn áp dụng; việc hạ tầng hiện tại ở [[sandbox/handoffs/handoffs-milestone-2/ho-m2-01-oracle-infrastructure/00-index|HO-M2-01]].
+
 ## 1. Đã làm
 
 | Đầu ra | Vị trí |

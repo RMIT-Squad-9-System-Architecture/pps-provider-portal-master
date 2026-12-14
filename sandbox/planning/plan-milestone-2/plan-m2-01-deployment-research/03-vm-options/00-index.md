@@ -10,6 +10,9 @@ aliases: [PLAN-M2-01 VM Options]
 
 **Điều hướng:** ⬆ [[sandbox/planning/plan-milestone-2/plan-m2-01-deployment-research/00-index|PLAN-M2-01]]
 
+> [!warning] Hạ tầng đã đổi sang Oracle (2026-12-13)
+> Phương án A (GCP) không còn dùng; hạ tầng chọn là Oracle (PQ-121). Xem [[sandbox/planning/plan-milestone-2/plan-m2-01-deployment-research/10-oracle-infrastructure|§10 Hạ tầng Oracle]].
+
 ## 📚 Danh sách
 
 | # | Note | Nội dung | Trạng thái |

@@ -13,6 +13,9 @@ updated: 2026-11-28
 
 **Điều hướng:** [[sandbox/planning/plan-milestone-2/plan-m2-01-deployment-research/00-index|🏠 PLAN-M2-01]] · ← Prev [[sandbox/planning/plan-milestone-2/plan-m2-01-deployment-research/03-vm-options/00-index|VM Options]] · Next → [[sandbox/planning/plan-milestone-2/plan-m2-01-deployment-research/05-network-and-security|Network & Security]]
 
+> [!warning] Hạ tầng đã đổi sang Oracle (2026-12-13)
+> Chỗ đặt container giữ nguyên; ngân sách RAM theo loại máy GCP thay bằng VM Oracle 6 GB và 12 GB, đo lại khi deploy. Xem [[sandbox/planning/plan-milestone-2/plan-m2-01-deployment-research/10-oracle-infrastructure|§10 Hạ tầng Oracle]].
+
 ## 1. Phân bổ container PP
 
 Danh mục service và số instance lấy từ [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d03-service-decomposition/01-service-decomposition-walkthrough#3. Danh mục service|D03 §3]]. Tài liệu nguồn (chốt 25/11) đặt quy tắc: login và booking trên cả hai máy, các service còn lại chia theo bounded context và **mỗi service chỉ nằm trên một máy**. Bảng dưới theo quy tắc đó, trừ Search (chốt 2026-11-28, PQ-117); chia cụ thể từng service là đề xuất của plan này.
