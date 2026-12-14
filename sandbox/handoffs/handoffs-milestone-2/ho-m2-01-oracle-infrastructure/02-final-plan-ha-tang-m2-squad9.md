@@ -86,14 +86,14 @@ Tên miền `roomscanner.me` do Luong Chi Bach mua (Namecheap, S3-18 #246). Hả
 
 ## 6. CP cần xác nhận
 
-| # | Câu hỏi | Vì sao |
-|---|---|---|
-| 1 | Máy 1, 2, 3 CP và máy database CP cần bao nhiêu RAM? | Để kiểm tra vừa máy 6 GB |
-| 2 | CP đồng ý **tách Eureka riêng mỗi team** (đổi K76)? | PP đề xuất; Máy 4 còn đủ RAM |
-| 3 | CP dùng máy database CP (STT 10) không? Ai bên CP quản lý? | Hải cấp quyền SSH cho người đó |
-| 4 | Hai tài khoản của anh Ngọc là **Free hay Pay-As-You-Go**? Đứng tên mấy người? | Mỗi tài khoản đang có 24 GB, vượt hạn mức miễn phí 12 GB của Oracle 2026; tài khoản Free vượt hạn mức có thể bị tắt máy. Một người nhiều tài khoản có thể bị khóa |
-| 5 | PP được SSH vào Máy 4 và Máy 6 PP (tài khoản anh Ngọc) không? | PP quản lý dữ liệu PP và phần chung Máy 4 |
-| 6 | CP dùng Docker Compose hay k3s? Image CP đã có bản **arm64** chưa? | Máy Oracle A1 là ARM |
+| # | Câu hỏi | Vì sao | Trả lời |
+|---|---|---|---|
+| 1 | Máy 1, 2, 3 CP và máy database CP cần bao nhiêu RAM? | Để kiểm tra vừa máy 6 GB | Chưa |
+| 2 | CP đồng ý **tách Eureka riêng mỗi team** (đổi K76)? | PP đề xuất; Máy 4 còn đủ RAM | Chưa |
+| 3 | CP dùng máy database CP (STT 10) không? Ai bên CP quản lý? | Hải cấp quyền SSH cho người đó | Chưa (dự kiến Lam quản lý) |
+| 4 | Hai tài khoản của anh Ngọc là **Free hay Pay-As-You-Go**? Đứng tên mấy người? | Mỗi tài khoản đang có 24 GB, vượt hạn mức miễn phí 12 GB của Oracle 2026; tài khoản Free vượt hạn mức có thể bị tắt máy. Một người nhiều tài khoản có thể bị khóa | ✅ **Cả 2 tài khoản đều Pay-As-You-Go** (2026-12-14) |
+| 5 | PP được SSH vào Máy 4 và Máy 6 PP (tài khoản anh Ngọc) không? | PP quản lý dữ liệu PP và phần chung Máy 4 | ✅ **Cả 3 thành viên PP SSH được** các máy PP và máy dùng chung (2026-12-14) |
+| 6 | CP dùng Docker Compose hay k3s? Image CP đã có bản **arm64** chưa? | Máy Oracle A1 là ARM | Chưa |
 
 ## 7. Chi phí và rủi ro
 

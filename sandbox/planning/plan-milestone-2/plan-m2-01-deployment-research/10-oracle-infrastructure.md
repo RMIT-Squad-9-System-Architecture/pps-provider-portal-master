@@ -27,7 +27,7 @@ updated: 2026-12-14
 |---|---|---|
 | PQ-121 | Thay phương án A (3 tài khoản GCP Free Trial) bằng **Oracle Cloud**: 2 tài khoản của anh Ngọc (CP) và 1 tài khoản PP của Tran Dinh Hai | Squad thống nhất qua nhóm chat 2026-12-13; Luong Chi Bach duyệt ở review PR #249 |
 | PQ-122 | **Chỉ một môi trường main**, không dựng dev. Lý do: còn khoảng 4 tuần, tài nguyên ít, rubric Deployment chấm bản deploy đúng 5 máy, không chấm số môi trường. Thay đề xuất H2 của PQ-120 | Luong Chi Bach, comment PR #249 2026-12-13 |
-| PQ-123 | Chỉ cần **một người có tài khoản Pay-As-You-Go** (Tran Dinh Hai, để tạo đủ 4 VM) và **không đóng tiền**: mọi VM là A1.Flex Always Free, quota chặn tài nguyên tốn tiền | Tran Dinh Hai 2026-12-14 |
+| PQ-123 | Phía PP chỉ cần **một người có tài khoản Pay-As-You-Go** (Tran Dinh Hai, để tạo đủ 4 VM) và **không đóng tiền**: mọi VM là A1.Flex Always Free, quota chặn tài nguyên tốn tiền. 2 tài khoản CP (anh Ngọc) cũng là Pay-As-You-Go (CP xác nhận 2026-12-14) | Tran Dinh Hai 2026-12-14 |
 
 Lý do và trade-off: [[design-rationales/architecture-design-rationales/05-deployment-hosting-rationale|Rationale 05]] (H8 → H11).
 
