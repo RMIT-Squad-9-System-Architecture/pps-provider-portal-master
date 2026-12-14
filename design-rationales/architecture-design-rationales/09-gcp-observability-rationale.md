@@ -24,7 +24,7 @@ Tín hiệu cần theo dõi không đổi (mục 1): sức khỏe VM, độ tr�
 | Oracle Cloud Agent, plugin Compute Instance Monitoring | Số đo VM: `CpuUtilization`, `MemoryUtilization`, disk I/O, mạng, `LoadAverage` (namespace `oci_computeagent`) | Agent có sẵn trên ảnh Oracle Linux; plugin `gomon` đang chạy trên Máy 1 PP (2026-12-14). Không có số đo dung lượng đĩa còn trống |
 | OCI Monitoring, custom metrics | Service đẩy p95 Search, thời gian giao Booking, consumer lag, tuổi outbox lên namespace riêng (không dùng tiền tố `oci_`) qua API `PostMetricData` | Gom tối thiểu 1 phút; xác thực bằng instance principal |
 | OCI Alarms + Notifications | Cảnh báo theo ngưỡng D05 §9.5 và lỗi DLT, gửi email cho người vận hành | Always Free: 1000 email Notifications mỗi tháng |
-| OCI Logging, custom logs (Unified Monitoring Agent) | Thu log Docker có cấu trúc, tra theo `X-Request-Id`, `correlationId` | Tài liệu Oracle ghi custom logs **không hỗ trợ máy A1**, nhưng tiến trình `unifiedmonitoring` đang chạy trên Máy 1 PP; thử ở GĐ3. Không được thì giữ log Docker trên từng máy (có xoay vòng), tra bằng `docker logs` |
+| OCI Logging, custom logs (Unified Monitoring Agent) | Thu log Docker có cấu trúc, tra theo `X-Request-Id`, `correlationId` | Tài liệu Oracle ghi custom logs không hỗ trợ máy A1, nhưng Máy 1 PP đã có sẵn gói `unified-monitoring-agent-2.9.37` bản **aarch64** và agent đang chạy, không lỗi (kiểm 2026-12-14). Đẩy log thật lên OCI Logging kiểm khi có log thật (GĐ3); không được thì giữ log Docker trên từng máy (có xoay vòng), tra bằng `docker logs` |
 
 Đánh đổi:
 - **Không tốn RAM VM**, không phải dựng hay bảo trì thêm thành phần; đúng lý do bỏ Prometheus và Grafana ngày 2026-11-28.
