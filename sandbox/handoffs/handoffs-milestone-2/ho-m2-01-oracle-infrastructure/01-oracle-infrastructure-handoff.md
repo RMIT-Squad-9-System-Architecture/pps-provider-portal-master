@@ -132,15 +132,15 @@ Mỗi dòng một biến theo [[technical-documents/devops/00-index|DevOps regis
 
 | Biến | Dùng ở | Ai giữ giá trị | Cách giao | Phụ thuộc | Trạng thái |
 |---|---|---|---|---|---|
-| `DEPLOY_SSH_HOST_M1`, `DEPLOY_SSH_HOST_M2`, `DEPLOY_SSH_HOST_M3` (đề xuất thêm vào registry) | Workflow deploy | Tran Dinh Hai | Ghi vào env pool | W1 (IP public hay IP Tailscale) | ⏳ |
-| `DEPLOY_SSH_USER`, `DEPLOY_SSH_KEY`, `DEPLOY_SSH_KNOWN_HOSTS` (đề xuất thêm) | Workflow deploy | Tran Dinh Hai tạo user; Luong Chi Bach giữ private key | User, known hosts: ghi vào env pool. `DEPLOY_SSH_KEY`: **bí mật**, chỉ Luong Chi Bach giữ, nhập thẳng vào GitHub Secrets của `pps-deploy` | W3 | ⏳ |
+| `DEPLOY_SSH_HOST_M1`, `DEPLOY_SSH_HOST_M2`, `DEPLOY_SSH_HOST_M3` (đề xuất thêm vào registry) | Workflow deploy | Tran Dinh Hai | Ghi vào env pool | W1 (IP public hay IP Tailscale) | 🟡 Đã điền IP public 2026-12-14; đổi sang IP Tailscale nếu W1 chốt Tailscale |
+| `DEPLOY_SSH_USER`, `DEPLOY_SSH_KEY`, `DEPLOY_SSH_KNOWN_HOSTS` (đề xuất thêm) | Workflow deploy | Tran Dinh Hai tạo user; Luong Chi Bach giữ private key | User, known hosts: ghi vào env pool. `DEPLOY_SSH_KEY`: **bí mật**, chỉ Luong Chi Bach giữ, nhập thẳng vào GitHub Secrets của `pps-deploy` | W3 | 🟡 Đã điền user `deploy` và host key 2026-12-14; user tạo ở W3 |
 | `PP_KAFKA_BOOTSTRAP_SERVERS` | 7 service PP | Tran Dinh Hai | Ghi vào env pool | W1, W6 | ⏳ |
-| `PP_INTERNAL_CA_CERT` | Mọi container PP | Tran Dinh Hai (khóa CA giữ ngoài VM) | Chứng chỉ CA (công khai): ghi vào env pool; khóa CA không giao | W6 | ⏳ |
+| `PP_INTERNAL_CA_CERT` | Mọi container PP | Tran Dinh Hai (khóa CA giữ ngoài VM) | Chứng chỉ CA (công khai): ghi vào env pool; khóa CA không giao | W6 | ✅ Đã điền vào env pool 2026-12-14 (CA nội bộ PP, EC P-256, hiệu lực tới 18/01/2028) |
 | `PP_KAFKA_<SERVICE>_SASL_USERNAME` / `_SASL_PASSWORD` | Từng service PP | Tran Dinh Hai tạo user SCRAM trên broker | Username: env pool. Password: **Bí mật**: ghi vào env pool (chỉ squad xem), người làm CI/CD chép vào GitHub Secrets của `pps-deploy`; không ghi vào repo, PR, issue | W6 | ⏳ |
 | `PP_TLS_CERT` / `PP_TLS_KEY` | Máy 1, 2, 4, 6 | Tran Dinh Hai (CA nội bộ) | `PP_TLS_CERT`: env pool. `PP_TLS_KEY`: **Bí mật**: ghi vào env pool (chỉ squad xem), người làm CI/CD chép vào GitHub Secrets của `pps-deploy`; không ghi vào repo, PR, issue | W1, W6 | ⏳ |
 | `EUREKA_URLS` (phần địa chỉ) | Gateway, service PP | Tran Dinh Hai; credential do owner service | Ghi vào env pool | W1, W6 | ⏳ |
 | `PP_DB_<DATASOURCE>_URL`, `PP_REDIS_<STORE>_URL`, `PP_SEARCH_ES_URL` (phần địa chỉ Máy 6) | Service PP | Tran Dinh Hai; mật khẩu do owner service | Ghi vào env pool (chỉ phần địa chỉ) | W1, Máy 6 dựng xong | ⏳ |
-| `PP_FE_ORIGIN`, `PP_API_BASE_URL` | Gateway, Account, Web App | Tran Dinh Hai | Ghi vào env pool | W5 (`app-pp`, `api-pp` trên `roomscanner.me`) | ⏳ |
+| `PP_FE_ORIGIN`, `PP_API_BASE_URL` | Gateway, Account, Web App | Tran Dinh Hai | Ghi vào env pool | W5 (`app-pp`, `api-pp` trên `roomscanner.me`) | ✅ Đã điền vào env pool 2026-12-14 |
 | `TRUSTED_PROXY_CIDRS` | Gateway | Tran Dinh Hai | Ghi vào env pool | W1, W6 (Edge Proxy) | ⏳ |
 | `CLOUDFLARE_DNS_API_TOKEN` | Máy 3, Edge Proxy | Luong Chi Bach (chủ domain) | **Bí mật**: ghi vào env pool (chỉ squad xem), người làm CI/CD chép vào GitHub Secrets của `pps-deploy`; không ghi vào repo, PR, issue | W5: domain ở Namecheap. Chỉ dùng biến này nếu Luong Chi Bach chuyển DNS sang Cloudflare; nếu thêm TXT DNS-01 bằng tay thì không cần biến | ⏳ |
 | Cổng đã mở ra Internet (danh sách, không phải biến; đề xuất thêm vào registry nếu cần) | Workflow deploy, health check, CP | Tran Dinh Hai | Ghi vào env pool | W1, W6 | ⏳ Dự kiến: Máy 3 PP 443 (80 chuyển sang 443); Máy 4 443 (Edge Proxy) và 9093 (Kafka); Máy 3 CP 443; Máy 5 cổng PMS giới hạn IP squad đối tác; mọi máy khác đóng hết, SSH chỉ qua mạng riêng (PQ-125) |
