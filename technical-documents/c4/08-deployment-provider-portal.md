@@ -4,12 +4,13 @@ tags: [c4, deployment, devops, architecture, milestone-2, pps]
 aliases: [Provider Portal Deployment Diagram, D15 C4 Deployment, C4 Deployment Provider Portal]
 status: Draft
 created: 2026-11-26
+updated: 2026-12-14
 design: D15
 ---
 # 🚀 C4 Deployment - Provider Portal
 
 > [!abstract] Tóm tắt
-> Sơ đồ deploy chính thức của Provider Portal cho Milestone 2 (D15, Draft v1, 2026-11-26), vẽ bằng Excalidraw. Sơ đồ đặt 10 instance service lên Máy 1 và Máy 2, frontend lên Máy 3, 15 PostgreSQL + 4 Redis + Elasticsearch lên Máy 6, Kafka, Gateway, Discovery lên Máy 4 dùng chung và PMS lên Máy 5, trên ba tài khoản GCP. V1 → V3 và V5 đã chốt (Tran Dinh Hai; TLS trên Máy 4 dùng chung CP đồng ý 2026-11-28); V4: giám sát theo Rationale 09 GCP (Cloud Monitoring, Cloud Logging, Ops Agent); V6 → V12 team duyệt 2026-11-28 (PQ-63). Lý do ở [[design-rationales/architecture-design-rationales/11-deployment-view-rationale|Rationale 11]].
+> **Bản v2 (2026-12-14): hạ tầng Oracle Cloud** (PQ-121): 10 VM A1.Flex ARM64, một môi trường main (PQ-122), các VM nối nhau qua Tailscale (giả định, PQ-125), giám sát chờ PQ-124; bố cục và container giữ nguyên v1. Sơ đồ deploy chính thức của Provider Portal cho Milestone 2 (D15, Draft v1, 2026-11-26), vẽ bằng Excalidraw. Sơ đồ đặt 10 instance service lên Máy 1 và Máy 2, frontend lên Máy 3, 15 PostgreSQL + 4 Redis + Elasticsearch lên Máy 6, Kafka, Gateway, Discovery lên Máy 4 dùng chung và PMS lên Máy 5, trên ba tài khoản GCP. V1 → V3 và V5 đã chốt (Tran Dinh Hai; TLS trên Máy 4 dùng chung CP đồng ý 2026-11-28); V4: giám sát theo Rationale 09 GCP (Cloud Monitoring, Cloud Logging, Ops Agent); V6 → V12 team duyệt 2026-11-28 (PQ-63). Lý do ở [[design-rationales/architecture-design-rationales/11-deployment-view-rationale|Rationale 11]].
 
 **Điều hướng:** [[technical-documents/c4/00-index|🏠 C4 Architecture]] · ← Prev [[technical-documents/c4/06-component-booking-components|C4 L3 Booking Components]] · [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d15-deployment-view/01-deployment-view-walkthrough|D15 Walkthrough]]
 
@@ -36,7 +37,7 @@ design: D15
 | Đánh số | `08`; `05` dành cho D11, `07` cho S2-08 |
 | Màu chữ và tiêu đề | Theo D08: chữ `#111827` trên box container và hệ thống ngoài, chữ trắng trên Person; tiêu đề dạng `[<Level> Diagram] <tên>` |
 | Cách vẽ | Theo D08 (Tran Nhat Minh): box là hình chữ nhật cộng chữ tự do (tên, `[Kind: tech]`, mô tả) nhóm cùng box, **không có chữ gắn vào box hay mũi tên**; nhãn mũi tên đặt cạnh đường kẻ; legend có hình mẫu. Nhờ vậy plugin không tự xuống dòng hay kéo giãn box khi mở |
-| Node | Khung nét đứt là vùng GCP và từng tài khoản (project); khung nét liền là VM hoặc trình duyệt. Tên node ghi ở góc dưới trái |
+| Node | Khung nét đứt là vùng Oracle Cloud và nhóm máy (Provider Portal, dùng chung, Customer Portal; v1 là vùng GCP và từng project); khung nét liền là VM hoặc trình duyệt. Tên node ghi ở góc dưới trái |
 | Instance | Mỗi instance service là một box trong máy chạy nó, ghi "Instance n of 2" hoặc "Only instance". Discovery có 2 peer cùng máy nên vẽ 2 box chồng lệch (MI-1) |
 | Mũi tên cấp máy | Mũi tên nối vào **khung máy** áp dụng cho mọi container trên máy đó: Gateway → Máy 1, Máy 2 (định tuyến REST), Máy 1, 2 → khung Máy 4 (đăng ký Discovery, Kafka), Máy 1, 2 → Máy 6, Máy 1, 2, 6 → Cloud NAT. Đường đi của từng service tới đúng kho của nó đã vẽ ở [[technical-documents/c4/02-container-provider-portal\|D08]] và [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d15-deployment-view/03-machine-6-data-view.excalidraw\|View 2]] |
 | Giao cắt | **Không có đường nào cắt nhau.** Bố cục chọn cho việc đó: API Gateway nằm ngay trên khe giữa Máy 1 và Máy 2, nên ba đường xuống (Máy 1, Máy 2, Token Revocation Store) đều thẳng; Kafka sát Máy 5 và nằm dưới CP; Máy 6 xếp cột theo service, cột Account ở giữa để đón đường của Gateway |
@@ -47,16 +48,16 @@ design: D15
 
 | Node | Loại máy | Instance PP | Ghi chú |
 |---|---|---|---|
-| Máy 1 `pp-be-1` | e2-standard-2 (2 vCPU, 8 GB) | Account 1/2, Booking 1/2, Search 1/2, Catalogue, Rating | Search hai máy chờ PQ-117 |
-| Máy 2 `pp-be-2` | e2-standard-2 | Account 2/2, Booking 2/2, Search 2/2, Event Notification, PMS Integration | Mất Máy 1 thì luồng PMS vẫn chạy |
-| Máy 3 `pp-fe` | e2-small (2 GB, shared-core) | Web Server x 1 (nginx) | Phục vụ bundle SPA, CSP, `config.json` lúc chạy (D09 F10) |
-| Máy 4 `squad-infra` (tài khoản C) | e2-standard-2 | Edge Proxy x 1, API Gateway x 1, Discovery Service x 2, Kafka Broker x 1 | Gateway CP cũng ở đây (CP K76); phần chung ở repo chung của squad (K80) |
-| Máy 5 `shared-pms` (tài khoản C) | e2-medium | Không có container PP | Shared PMS, Squad 9 host theo đề xuất (PQ-113) |
-| Máy 6 `pp-data` | e2-standard-2 | 15 PostgreSQL, 4 Redis, 1 Elasticsearch | Không standby; port theo D05 §2 |
+| Máy 1 `pp-be-1` | A1.Flex 1 OCPU, 6 GB, ARM64 | Account 1/2, Booking 1/2, Search 1/2, Catalogue, Rating | Search hai máy chờ PQ-117 |
+| Máy 2 `pp-be-2` | A1.Flex 1 OCPU, 6 GB, ARM64 | Account 2/2, Booking 2/2, Search 2/2, Event Notification, PMS Integration | Mất Máy 1 thì luồng PMS vẫn chạy |
+| Máy 3 `pp-fe` | A1.Flex 1 OCPU, 6 GB, ARM64 | Web Server x 1 (nginx) | Phục vụ bundle SPA, CSP, `config.json` lúc chạy (D09 F10) |
+| Máy 4 `squad-infra` (dùng chung) | A1.Flex 12 GB, ARM64 | Edge Proxy x 1, API Gateway x 1, Discovery Service x 2, Kafka Broker x 1 | Gateway CP cũng ở đây (CP K76); phần chung ở repo chung của squad (K80) |
+| Máy 5 `shared-pms` (dùng chung) | A1.Flex 6 GB, ARM64 | Không có container PP | Shared PMS, Squad 9 host theo đề xuất (PQ-113) |
+| Máy 6 `pp-data` | A1.Flex 12 GB, ARM64 | 15 PostgreSQL, 4 Redis, 1 Elasticsearch | Không standby; port theo D05 §2 |
 | Trình duyệt | Máy của provider | Provider Web App (SPA chạy trong trình duyệt) | Token trong bộ nhớ, refresh cookie (D07 E2) |
-| Cloud NAT (tài khoản B) | Hạ tầng GCP | - | Đường ra internet của Máy 1, 2, 6 (PQ-107) |
+| Internet Gateway | Hạ tầng Oracle (VCN) | - | Đường ra internet của Máy 1, 2, 6; không nhận kết nối vào (v1: Cloud NAT, PQ-107) |
 
-Bên ngoài GCP: GitHub Container Registry, Google Identity, Email Service (SMTP 587), PayPal Sandbox, Cloudflare R2 (hai bucket ảnh public-read và `pp-db-backups` private). Trong GCP nhưng ngoài VM: Cloud Monitoring và Cloud Logging (V4).
+Bên ngoài Oracle Cloud: GitHub Container Registry, Google Identity, Email Service (SMTP 587), PayPal Sandbox, Cloudflare R2 (hai bucket ảnh public-read và `pp-db-backups` private). Giám sát: chờ PQ-124 (đề xuất Prometheus, Grafana, Loki trên Máy 6; số đo VM của Oracle làm dự phòng). v1 dùng Cloud Monitoring, Cloud Logging của GCP (V4).
 
 ## 3. Quan hệ và traceability
 
@@ -66,15 +67,15 @@ Bên ngoài GCP: GitHub Container Registry, Google Identity, Email Service (SMTP
 | Web App → Cloudflare R2 (ảnh public) | HTTPS 443 | PP-ROOM-S05 | D08; không vẽ trên sơ đồ để giữ không có đường cắt nhau; CSP của Web Server cho phép domain ảnh |
 | Web App → Edge Proxy → API Gateway | HTTPS 443, hostname `api-pp` | BE-U05, DEP-U03, DEP-U04 | D07 E2, PQ-118 (a), V7 |
 | Customer Portal → Edge Proxy (PP-API-01, PP-API-09) | HTTPS 443 + partner key | INT-M03 | Contract, D07 E12 |
-| Gateway → Máy 1, Máy 2 | HTTPS qua peering B-C | BE-U05, BE-U07, BE-U08 | D07 §4, §7 |
+| Gateway → Máy 1, Máy 2 | HTTPS qua Tailscale (v1: peering B-C) | BE-U05, BE-U07, BE-U08 | D07 §4, §7 |
 | Gateway → Discovery; Máy 1, 2 → Discovery | HTTPS 8761, credential theo service | BE-U06 (L2) | D07 E9 |
 | Máy 1, 2, CP, PMS → Kafka | `SASL_SSL` 9093 | BE-U02, BE-U09, INT-U01, INT-U02 | D06 §8, CP K62, V5 (CP đồng ý 2026-11-28, K78) |
 | Gateway → Token Revocation Store | Redis TLS 6381, user chỉ đọc | PP-LOGIN-M03 | D03 R7, D07 E1 |
 | Máy 1, 2 → Máy 6 | JDBC 5411 → 5425, Redis 6381 → 6384, HTTPS 9200; TLS | BE-U03, DEP-U02 | D05 §2, V5 |
-| Máy 1, 2, 6 → Cloud NAT → bên ngoài | HTTPS, SMTP 587, S3 API, API Google | PP-LOGIN-U01, PP-REG-S03, PP-MONEY-U01 🎁, PP-ROOM-S05 | PLAN-M2-01 §3, V8 |
+| Máy 1, 2, 6 → Internet Gateway → bên ngoài | HTTPS, SMTP 587, S3 API, API Google | PP-LOGIN-U01, PP-REG-S03, PP-MONEY-U01 🎁, PP-ROOM-S05 | PLAN-M2-01 §3, V8 |
 | Máy 6 → R2 `pp-db-backups` | S3 API qua HTTPS | DEP-U02 (bền dữ liệu) | D05 §9.2, V1 |
 | Mọi VM → GitHub Container Registry | HTTPS, token chỉ đọc | DEP-M02 | V10, PQ-108 |
-| Ops Agent trên Máy 1, 2, 6 → Cloud Monitoring, Cloud Logging | API của Google qua HTTPS | Quan sát (D02 §5.4), ngưỡng D05 §9.5 | V4 ([[design-rationales/architecture-design-rationales/09-gcp-observability-rationale\|Rationale 09 GCP Observability]]) |
+| Máy 1, 2, 6 → giám sát (PQ-124) | OTLP, HTTPS (v1: Ops Agent → Cloud Monitoring, Cloud Logging) | Quan sát (D02 §5.4), ngưỡng D05 §9.5 | V4 ([[design-rationales/architecture-design-rationales/09-gcp-observability-rationale\|Rationale 09 GCP Observability]]) |
 
 Mọi service, DB, cache, frontend đều chạy trong container Docker (DEP-M02). Mỗi team có Máy 1, 2, 3 riêng và dùng chung Máy 4, 5 (DEP-U01 → DEP-U05). Máy 6 là máy thứ sáu được DEP-U02 cho phép (PQ-103 chờ thầy xác nhận).
 
@@ -86,16 +87,16 @@ Sinh cùng sơ đồ; `parent` là node chứa element. Với mũi tên cấp m�
 {"title": "[Deployment Diagram] Provider Portal",
  "elements": [
   {"id": "browser_node", "kind": "deployment_node", "name": "Provider's computer", "desc": "Web browser"},
-  {"id": "gcp", "kind": "deployment_node", "name": "Google Cloud asia-southeast1", "desc": "Phương án A, 10 VM"},
-  {"id": "project_a", "kind": "deployment_node", "name": "Project A (CP)", "desc": "8 vCPU, 10.10.0.0/24"},
-  {"id": "project_b", "kind": "deployment_node", "name": "Project B (PP)", "desc": "8 vCPU, 10.20.0.0/24"},
-  {"id": "project_c", "kind": "deployment_node", "name": "Project C (shared)", "desc": "4 of 8 vCPU used, 10.30.0.0/24"},
-  {"id": "machine_1", "kind": "deployment_node", "name": "Machine 1 pp-be-1", "desc": "e2-standard-2"},
-  {"id": "machine_2", "kind": "deployment_node", "name": "Machine 2 pp-be-2", "desc": "e2-standard-2"},
-  {"id": "machine_3", "kind": "deployment_node", "name": "Machine 3 pp-fe", "desc": "e2-small"},
-  {"id": "machine_4", "kind": "deployment_node", "name": "Machine 4 squad-infra", "desc": "e2-standard-2"},
-  {"id": "machine_5", "kind": "deployment_node", "name": "Machine 5 shared-pms", "desc": "e2-medium"},
-  {"id": "machine_6", "kind": "deployment_node", "name": "Machine 6 pp-data", "desc": "e2-standard-2"},
+  {"id": "gcp", "kind": "deployment_node", "name": "Oracle Cloud Singapore, Singapore West", "desc": "10 VM A1.Flex ARM64, Tailscale (PQ-121, PQ-125)"},
+  {"id": "project_a", "kind": "deployment_node", "name": "Customer Portal machines", "desc": "Team 18"},
+  {"id": "project_b", "kind": "deployment_node", "name": "Provider Portal machines", "desc": "Team 17"},
+  {"id": "project_c", "kind": "deployment_node", "name": "Shared by the squad", "desc": "Machines 4, 5"},
+  {"id": "machine_1", "kind": "deployment_node", "name": "Machine 1 pp-be-1", "desc": "A1.Flex 1 OCPU 6 GB"},
+  {"id": "machine_2", "kind": "deployment_node", "name": "Machine 2 pp-be-2", "desc": "A1.Flex 1 OCPU 6 GB"},
+  {"id": "machine_3", "kind": "deployment_node", "name": "Machine 3 pp-fe", "desc": "A1.Flex 1 OCPU 6 GB"},
+  {"id": "machine_4", "kind": "deployment_node", "name": "Machine 4 squad-infra", "desc": "A1.Flex 12 GB"},
+  {"id": "machine_5", "kind": "deployment_node", "name": "Machine 5 shared-pms", "desc": "A1.Flex 6 GB"},
+  {"id": "machine_6", "kind": "deployment_node", "name": "Machine 6 pp-data", "desc": "A1.Flex 12 GB"},
   {"id": "accommodation_provider", "kind": "person", "name": "Accommodation Provider", "tech": "", "desc": "Provider and receptionist", "parent": null, "covers": ["PP-LOGIN-S01"]},
   {"id": "provider_web_app", "kind": "container", "name": "Provider Web App", "tech": "React SPA", "desc": "Runs in the browser", "parent": "browser_node", "covers": ["FE-U01", "DEP-U03"], "instances": "1 per browser"},
   {"id": "customer_portal", "kind": "system", "name": "Customer Portal", "tech": "RoomScanner partner", "desc": "Partner subsystem", "parent": "project_a", "covers": ["INT-U01", "INT-M03"], "external": true},
@@ -115,7 +116,7 @@ Sinh cùng sơ đồ; `parent` là node chứa element. Với mũi tên cấp m�
   {"id": "search_service_2", "kind": "container", "name": "Search Service", "tech": "Spring Boot", "desc": "Instance 2 of 2 (PQ-117)", "parent": "machine_2", "covers": ["BE-U01", "DEP-U02", "PP-SEARCH-U01"], "instances": "1 here"},
   {"id": "event_notification_service_2", "kind": "container", "name": "Event Notification Service", "tech": "Spring Boot", "desc": "Only instance", "parent": "machine_2", "covers": ["BE-U01", "DEP-U02", "PP-EVENT-U01"], "instances": "1 here"},
   {"id": "pms_integration_service_2", "kind": "container", "name": "PMS Integration Service", "tech": "Spring Boot", "desc": "Only instance", "parent": "machine_2", "covers": ["BE-U01", "DEP-U02", "BE-U09"], "instances": "1 here"},
-  {"id": "cloud_nat", "kind": "infrastructure_node", "name": "Cloud NAT", "tech": "GCP Cloud NAT", "desc": "Egress only for project B", "parent": "project_b", "covers": ["DEP-U01"]},
+  {"id": "cloud_nat", "kind": "infrastructure_node", "name": "Internet Gateway", "tech": "Oracle VCN", "desc": "Outbound only; no inbound to machines 1, 2, 6", "parent": "project_b", "covers": ["DEP-U01"]},
   {"id": "catalogue_vn", "kind": "container", "name": "catalogue_vn", "tech": "PostgreSQL", "desc": "Catalogue data", "parent": "machine_6", "covers": ["BE-U03", "DEP-U02"], "instances": "1"},
   {"id": "catalogue_th", "kind": "container", "name": "catalogue_th", "tech": "PostgreSQL", "desc": "Catalogue data", "parent": "machine_6", "covers": ["BE-U03", "DEP-U02"], "instances": "1"},
   {"id": "catalogue_global", "kind": "container", "name": "catalogue_global", "tech": "PostgreSQL", "desc": "Catalogue data", "parent": "machine_6", "covers": ["BE-U03", "DEP-U02"], "instances": "1"},
@@ -141,7 +142,7 @@ Sinh cùng sơ đồ; `parent` là node chứa element. Với mũi tên cấp m�
   {"id": "email_service", "kind": "system", "name": "Email Service", "tech": "external", "desc": "SMTP relay", "parent": null, "covers": ["PP-REG-S03"], "external": true},
   {"id": "payment_gateway", "kind": "system", "name": "PayPal Sandbox", "tech": "external", "desc": "Payment gateway", "parent": null, "covers": ["PP-MONEY-U01", "PP-PMS-S01"], "external": true},
   {"id": "object_storage", "kind": "system", "name": "Cloudflare R2", "tech": "external", "desc": "pp-room-images, pp-provider-logos (public); pp-db-backups (private)", "parent": null, "covers": ["PP-ROOM-S05"], "external": true},
-  {"id": "gcp_observability", "kind": "system", "name": "Cloud Monitoring & Logging", "tech": "external", "desc": "Google Cloud, managed: metrics, dashboards, alerts; logs (Rationale 09)", "parent": null, "covers": [], "external": true}
+  {"id": "gcp_observability", "kind": "system", "name": "Monitoring (PQ-124)", "tech": "pending decision", "desc": "Google Cloud, managed: metrics, dashboards, alerts; logs (Rationale 09)", "parent": null, "covers": [], "external": true}
  ],
  "rels": [
   {"id": "r_nat_github_registry", "from": "cloud_nat", "to": "github_registry", "label": "Pulls images", "tech": "HTTPS", "async": false, "covers": ["DEP-M02"]},
@@ -149,7 +150,7 @@ Sinh cùng sơ đồ; `parent` là node chứa element. Với mũi tên cấp m�
   {"id": "r_nat_email_service", "from": "cloud_nat", "to": "email_service", "label": "Account: mail", "tech": "SMTP 587", "async": false, "covers": ["PP-REG-S03"]},
   {"id": "r_nat_payment_gateway", "from": "cloud_nat", "to": "payment_gateway", "label": "Booking, PMS Int.: payments", "tech": "HTTPS", "async": false, "covers": ["PP-MONEY-U01", "PP-PMS-S01"]},
   {"id": "r_nat_object_storage", "from": "cloud_nat", "to": "object_storage", "label": "Images; nightly backups", "tech": "S3 API", "async": false, "covers": ["PP-ROOM-S05"]},
-  {"id": "r_nat_gcp_observability", "from": "cloud_nat", "to": "gcp_observability", "label": "Metrics, logs", "tech": "Ops Agent, HTTPS", "async": false, "covers": []},
+  {"id": "r_nat_gcp_observability", "from": "cloud_nat", "to": "gcp_observability", "label": "Metrics, logs", "tech": "OTLP, HTTPS", "async": false, "covers": []},
   {"id": "r_person_app", "from": "accommodation_provider", "to": "provider_web_app", "label": "Uses", "tech": "HTTPS", "async": false, "covers": ["PP-LOGIN-S01"]},
   {"id": "r_app_web", "from": "provider_web_app", "to": "pp_web_server", "label": "Loads SPA bundle", "tech": "HTTPS 443", "async": false, "covers": ["DEP-U03"]},
   {"id": "r_app_edge", "from": "provider_web_app", "to": "edge_proxy", "label": "Calls API + JWE", "tech": "HTTPS 443", "async": false, "covers": ["BE-U05", "DEP-U03"]},
@@ -158,9 +159,9 @@ Sinh cùng sơ đồ; `parent` là node chứa element. Với mũi tên cấp m�
   {"id": "r_pms_kafka", "from": "shared_pms", "to": "kafka_broker", "label": "Exchanges pms.* topics", "tech": "SASL_SSL 9093", "async": true, "covers": ["BE-U09"]},
   {"id": "r_edge_gateway", "from": "edge_proxy", "to": "api_gateway", "label": "Forwards api-pp", "tech": "HTTP, same host", "async": false, "covers": ["BE-U05"]},
   {"id": "r_gateway_discovery", "from": "api_gateway", "to": "discovery_service", "label": "Resolves service instances", "tech": "HTTPS 8761", "async": false, "covers": ["BE-U06"]},
-  {"id": "r_gateway_m1", "from": "api_gateway", "to": "machine_1", "label": "Routes REST to instances", "tech": "HTTPS, peering B-C", "async": false, "covers": ["BE-U05", "BE-U08"]},
-  {"id": "r_gateway_m2", "from": "api_gateway", "to": "machine_2", "label": "Routes REST to instances", "tech": "HTTPS, peering B-C", "async": false, "covers": ["BE-U05", "BE-U08"]},
-  {"id": "r_gateway_revocation", "from": "api_gateway", "to": "token_revocation_store", "label": "Reads revoked:* only", "tech": "Redis TLS 6381, peering B-C", "async": false, "covers": ["PP-LOGIN-M03"]},
+  {"id": "r_gateway_m1", "from": "api_gateway", "to": "machine_1", "label": "Routes REST to instances", "tech": "HTTPS, Tailscale", "async": false, "covers": ["BE-U05", "BE-U08"]},
+  {"id": "r_gateway_m2", "from": "api_gateway", "to": "machine_2", "label": "Routes REST to instances", "tech": "HTTPS, Tailscale", "async": false, "covers": ["BE-U05", "BE-U08"]},
+  {"id": "r_gateway_revocation", "from": "api_gateway", "to": "token_revocation_store", "label": "Reads revoked:* only", "tech": "Redis TLS 6381, Tailscale", "async": false, "covers": ["PP-LOGIN-M03"]},
   {"id": "r_m1_discovery", "from": "machine_1", "to": "discovery_service", "label": "Registers / sends heartbeat", "tech": "HTTPS 8761", "async": false, "covers": ["BE-U06"]},
   {"id": "r_m1_kafka", "from": "machine_1", "to": "kafka_broker", "label": "Produces / consumes", "tech": "SASL_SSL 9093", "async": true, "covers": ["BE-U02", "INT-U01"]},
   {"id": "r_m2_discovery", "from": "machine_2", "to": "discovery_service", "label": "Registers / sends heartbeat", "tech": "HTTPS 8761", "async": false, "covers": ["BE-U06"]},
@@ -177,11 +178,11 @@ Sinh cùng sơ đồ; `parent` là node chứa element. Với mũi tên cấp m�
 
 ### 1. Cloud data migration
 
-Everything that the Provider Portal runs moves to Google Cloud in asia-southeast1: the ten service instances, the web server, and all fifteen PostgreSQL databases, four Redis stores and the Elasticsearch node on Machine 6. The browser keeps only the access token in memory and the HttpOnly refresh cookie. Room images and logos stay in Cloudflare R2, and nightly `pg_dump` files go to a separate private R2 bucket, so a locked GCP account does not take the backups with it. Both countries' data sit in the same Singapore region, which is acceptable because the requirement only asks for accommodation in two countries (Forum D02), not for data residency. Egress to R2, PayPal and the Google Cloud Monitoring and Logging APIs goes through Cloud NAT and is small. Lock-in is limited to Compute Engine and Cloud NAT; the workload itself is plain Docker Compose.
+Everything that the Provider Portal runs moves to Oracle Cloud (Singapore and Singapore West regions, v2 2026-12-14; v1 used Google Cloud asia-southeast1): the ten service instances, the web server, and all fifteen PostgreSQL databases, four Redis stores and the Elasticsearch node on Machine 6. The VMs are VM.Standard.A1.Flex (ARM64) in the Always Free range, so every image is built for `linux/arm64`. The browser keeps only the access token in memory and the HttpOnly refresh cookie. Room images and logos stay in Cloudflare R2, and nightly `pg_dump` files go to a separate private R2 bucket, so a locked cloud account does not take the backups with it. Both countries' data sit in the same Singapore area, which is acceptable because the requirement only asks for accommodation in two countries (Forum D02), not for data residency.
 
 ### 2. Deployment strategy
 
-There is one environment for the demo and one local Compose run on a single machine for development (GĐ2). Each machine has its own Compose file (`machine-1` to `machine-6`). On Machine 4 the shared part (Kafka, Discovery, Edge Proxy, ACLs and quotas) lives in one squad repository and changes only through a pull request reviewed by both teams; each team keeps its own Compose file for its gateway (CP K80). GitHub Actions builds `linux/amd64` images into GitHub Container Registry, and each VM pulls them with a read-only token (PQ-108). A release replaces one machine at a time: Machine 2 first, then Machine 1, so Account and Booking always keep one running instance. Rollback means starting the previous image tag. During an update both versions share one database and one set of topics, so Flyway migrations and Kafka envelopes must stay backward compatible for one version (add first, remove in the next release). Machines start in the order Machine 6, Machine 4, Machine 5, Machines 1 and 2, the Gateway, then Machine 3, and every service retries its connections because the order is not guaranteed. Kubernetes (k3s) is an optional later stage that keeps the same placement with node labels and taints (PLAN-M2-01 06).
+There is **one main environment** and no separate dev environment (PQ-122): about four weeks remain, resources are limited, and the rubric grades the deployment on five machines, not the number of environments. Developers run their part locally with Docker Compose. Each machine has its own Compose file (`machine-1` to `machine-6`). On Machine 4 the shared part (Kafka, Discovery, Edge Proxy, ACLs and quotas) lives in one squad repository and changes only through a pull request reviewed by both teams; each team keeps its own Compose file for its gateway (CP K80). A pull request merges only with green CI. GitHub Actions builds `linux/arm64` images tagged with the commit SHA into GitHub Container Registry, and each VM pulls them with a read-only token (PQ-108). A release is rolling: Machine 1 first, and Machine 2 only after Machine 1's health check is green, so Account, Booking and Search always keep one running instance. A failed health check rolls the machine back to the previous image tag. Database migrations only add, never drop or change columns. Shared PMS is deployed only on a version (v1.0, v1.1); Kafka and the Edge Proxy change by hand with 30 minutes' notice; every deploy is announced in the squad channel, and code freezes on 10/01/2027 except for bug fixes (HO-M2-01 §4.1).
 
 ### 3. Resilience
 
@@ -189,7 +190,7 @@ Kafka has one broker on Machine 4, shared with CP; producers write to an outbox 
 
 ### 4. Observability
 
-Monitoring follows Rationale 09 (GCP Observability, proposed by Tran Nhat Minh on 2026-11-27 and chosen for D15 on 2026-11-28); the team removed Prometheus and Grafana from the design on 2026-11-28. Google Cloud Monitoring shows VM metrics and runs the alert policies, and Cloud Logging stores the logs. Ops Agent runs inside the operating system of Machines 1, 2 and 6: services send selected application metrics to it through OpenTelemetry on the host, and it collects structured Docker logs. Machine 3 uses the built-in VM metrics, and on the shared Machines 4 and 5, the owner of account C installs one Ops Agent per machine, with metrics in the account C project, view access for CP members and the container name on every log line (CP K79). Logs carry `X-Request-Id` and the Kafka `correlationId`, so a CP request can be followed through PP. Cloud Monitoring alerts on the CPU, memory and disk of Machine 6 at the thresholds of D05 §9.5. The memory and CPU of Ops Agent are not measured yet; they are measured in phases 2 and 3 before the thresholds are fixed. Another alert fires when the newest backup is older than 26 hours. The alerts watch the SLOs proposed in D02: 99% of searches answered within 2 s, every booking outcome delivered to CP within 30 s, and no lost `rs.booking.outcome` message (outbox age). Consumer lag, open breakers and failed PayPal calls also raise alerts.
+v2 (2026-12-14): the GCP tools of v1 (Cloud Monitoring, Cloud Logging, Ops Agent, Rationale 09) are not available on Oracle. The proposal awaiting team approval (PQ-124, Rationale 09 §0) runs Prometheus, Grafana and Loki on Machine 6, reachable from all VMs over the private network, with Oracle's built-in VM metrics as a fallback. The signals do not change: VM health, Search p95 latency, Booking result delivery time, Kafka consumer lag, outbox age, DLT errors, and logs correlated by `X-Request-Id` and `correlationId`. Services export application metrics through OpenTelemetry (OTLP), as in v1.
 
 ### 5. Multi-tenancy
 
@@ -197,11 +198,11 @@ Not needed: every provider is an account of one platform, and data is separated 
 
 ### 6. Security service
 
-Account Service is the only issuer of tokens, and the Gateway checks every JWE before routing (D07). Only the web server on Machine 3 (port 443, with port 80 redirecting) and the Edge Proxy on Machine 4 (port 443) accept traffic from the internet; their public certificates come from Let's Encrypt with the DNS-01 challenge. Machines 1, 2 and 6 have no public address, reach the internet only through Cloud NAT, and are administered over SSH through Identity-Aware Proxy, so no SSH port is open to the internet. Every connection between Provider Portal VMs uses TLS from one internal certificate authority; on the shared Machine 4, CP accepted Kafka SASL_SSL and TLS for the shared Discovery Service with PP's certificate authority on 2026-11-28 (CP K78). The Edge Proxy ends TLS for `api-pp` and passes `api-cp` through by SNI with the PROXY protocol, so the CP gateway keeps its own certificate (CP K77). Kafka uses one SASL/SCRAM user per service, Redis and Elasticsearch use ACL users, and each PostgreSQL database has its own user. Secrets live in `.env` files on the VMs, never in Git; only their names are in the DevOps registry. A bucket lock stops anyone, including a compromised machine, from deleting or overwriting a backup for eight days.
+Account Service is the only issuer of tokens, and the Gateway checks every JWE before routing (D07). Only the web servers on Machine 3 (port 443, with port 80 redirecting) and the Edge Proxy and Kafka on Machine 4 (ports 443 and 9093) accept traffic from the internet; their public certificates come from Let's Encrypt with the DNS-01 challenge on `roomscanner.me`. Every other port is closed at two layers, the Oracle security list and the VM firewall. Traffic between VMs, and SSH by team members, goes over a private Tailscale network (assumed, PQ-125), so no SSH port is open to the internet; v1 used VPC peering, Cloud NAT and Identity-Aware Proxy on GCP. Every connection between Provider Portal VMs still uses TLS from one internal certificate authority; on the shared Machine 4, CP accepted Kafka SASL_SSL and TLS for the shared Discovery Service (K78). The cloud account that holds the PP machines has a quota that allows only Always Free A1 machines, so no paid resource can be created by mistake (PQ-123).
 
 ### 7. Instances and scaling
 
-Account x 2, Booking x 2 and Search x 2 run one instance on each backend machine; Catalogue, Rating, Event Notification and PMS Integration run one instance each. Discovery Service has two peers on Machine 4, and the API Gateway, Edge Proxy, Kafka broker and web server have one instance each. Machine 6 runs one instance of each of the 15 PostgreSQL databases, the 4 Redis stores and the Elasticsearch node. Nothing autoscales: the free trial gives a fixed 8 vCPU per account. If Machine 6 runs out of CPU, Elasticsearch moves to a new VM in account C by changing its address (D05 §3.2), after asking the team.
+Account x 2, Booking x 2 and Search x 2 run one instance on each backend machine; Catalogue, Rating, Event Notification and PMS Integration run one instance each. Discovery Service has two peers on Machine 4, and the API Gateway, Edge Proxy, Kafka broker and web server have one instance each. Machine 6 runs one instance of each of the 15 PostgreSQL databases, the 4 Redis stores and the Elasticsearch node. Nothing autoscales: the Always Free quota is fixed (the PP account allows 4 OCPU and 24 GB of A1). If Machine 6 runs out of CPU, Elasticsearch moves to another VM by changing its address (D05 §3.2), after asking the team.
 
 ## 6. Checklist C4
 
