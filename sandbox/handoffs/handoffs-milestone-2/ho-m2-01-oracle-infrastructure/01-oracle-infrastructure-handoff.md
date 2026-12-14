@@ -142,7 +142,7 @@ Mỗi dòng một biến theo [[technical-documents/devops/00-index|DevOps regis
 | `PP_DB_<DATASOURCE>_URL`, `PP_REDIS_<STORE>_URL`, `PP_SEARCH_ES_URL` (phần địa chỉ Máy 6) | Service PP | Tran Dinh Hai; mật khẩu do owner service | W1, Máy 6 dựng xong | ⏳ |
 | `PP_FE_ORIGIN`, `PP_API_BASE_URL` | Gateway, Account, Web App | Tran Dinh Hai | W5 (`app-pp`, `api-pp` trên `roomscanner.me`) | ⏳ |
 | `TRUSTED_PROXY_CIDRS` | Gateway | Tran Dinh Hai | W1, W6 (Edge Proxy) | ⏳ |
-| `CLOUDFLARE_DNS_API_TOKEN` | Máy 3, Edge Proxy | Tran Dinh Hai | W5: domain đang ở Namecheap; DNS-01 qua Cloudflare cần chuyển nameserver, nếu không thì đổi sang biến token của nhà DNS thực tế | ⏳ |
+| `CLOUDFLARE_DNS_API_TOKEN` | Máy 3, Edge Proxy | Luong Chi Bach (chủ domain) | W5: domain ở Namecheap. Chỉ dùng biến này nếu Luong Chi Bach chuyển DNS sang Cloudflare; nếu thêm TXT DNS-01 bằng tay thì không cần biến | ⏳ |
 
 Biến ứng dụng tự tạo (khóa JWE/JWT, mật khẩu DB, Redis, Eureka, R2, Google OAuth, PayPal) do owner từng service hoặc người làm CI/CD lo, ở branch CI/CD.
 
@@ -154,7 +154,7 @@ Biến ứng dụng tự tạo (khóa JWE/JWT, mật khẩu DB, Redis, Eureka, R
 | W2 | User SSH `minh` (Máy 1, 2, 3 PP), `lam` (Máy database CP) | Tran Dinh Hai | Khóa `.pub` của Tran Nhat Minh (PC và laptop), của Lam | - [ ] |
 | W3 | User `deploy` cho CI | Tran Dinh Hai | `deploy_key.pub` của Luong Chi Bach | - [ ] |
 | W4 | User Oracle Console cho Lam (nhóm `squad9-admins`) | Tran Dinh Hai | Email của Lam | - [ ] |
-| W5 | Bản ghi DNS `roomscanner.me` cho môi trường main (`app-pp`, `api-pp`, `api-cp`, `app-cp`, `kafka`, `pms`) và HTTPS (S3-18 #246) | Tran Dinh Hai | Quyền DNS từ Luong Chi Bach (chủ domain), IP Máy 4 và Máy 3 CP | - [ ] |
+| W5 | Bản ghi DNS `roomscanner.me` cho môi trường main (`app-pp`, `api-pp`, `api-cp`, `app-cp`, `kafka`, `pms`) và cách cấp chứng chỉ HTTPS (S3-18 #246). Tran Dinh Hai gửi bảng tên kèm IP và báo CP tên cuối cùng; **Luong Chi Bach (chủ domain, Namecheap) thêm bản ghi** và chọn cách cấp chứng chỉ (TXT DNS-01 thêm tay hay chuyển DNS sang Cloudflare để dùng token) | Tran Dinh Hai (bảng IP), Luong Chi Bach (DNS) | IP Máy 4, Máy 3 CP, Máy 5 | - [ ] |
 | W6 | Máy 4 phần chung: Edge Proxy 443, Kafka 9093 `SASL_SSL` | Tran Dinh Hai | Quyền SSH Máy 4 (tài khoản anh Ngọc), W1 | - [ ] |
 | W7 | CP trả lời 6 câu ở Final Plan mục 6 | Tran Dinh Hai theo dõi | Lam, anh Ngọc | - [ ] |
 | W8 | Sao lưu database hằng ngày ra ngoài | Tran Dinh Hai | Database chạy | - [ ] |
