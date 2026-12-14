@@ -152,12 +152,12 @@ Biến ứng dụng tự tạo (khóa JWE/JWT, mật khẩu DB, Redis, Eureka, R
 | # | Việc | Người làm | Chờ gì | Status |
 |---|---|---|---|---|
 | W1 | Nối 10 VM: **đã chốt Tailscale** (PQ-125, 2026-12-14). **Riêng PP cũng cần**, không chỉ để nối với CP: service PP ở Máy 1, 2 (tài khoản Hải) gọi PostgreSQL, Redis ở Máy 6 PP và Eureka, Gateway, Kafka ở Máy 4 (tài khoản anh Ngọc). CI/CD (build, push, deploy) không phụ thuộc việc này, nhưng service chỉ chạy đúng khi đã nối. Tailnet gói Free, Tran Dinh Hai làm admin; máy vào bằng auth key gắn tag (`tag:pp`, `tag:cp`, `tag:shared`); UDP 41641 mở ở security list và `firewalld`. **2026-12-14:** 4 VM tài khoản PP đã nối (nối thẳng, 1 đến 3 ms); anh Ngọc làm PIC CP, nối 6 VM tài khoản CP theo hướng dẫn Tran Dinh Hai gửi riêng ([S3-20 #250](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/250)) | Tran Dinh Hai + anh Ngọc (PIC CP) | 6 VM tài khoản anh Ngọc vào mạng | - [ ] |
-| W2 | User SSH `minh` (Máy 1, 2, 3 PP), `lam` (Máy database CP) | Tran Dinh Hai | Khóa `.pub` của Tran Nhat Minh (PC và laptop), của Lam | - [ ] |
+| W2 | User SSH `minh` (Máy 1, 2, 3 PP), `lam` (Máy database CP). **2026-12-14:** `lam` đã tạo (sudo, docker) | Tran Dinh Hai | Khóa `.pub` của Tran Nhat Minh (PC và laptop) | - [ ] |
 | W3 | User `deploy` cho CI | Tran Dinh Hai | `deploy_key.pub` của Luong Chi Bach | - [ ] |
 | W4 | User Oracle Console cho Lam (nhóm `squad9-admins`) | Tran Dinh Hai | Email của Lam | - [ ] |
 | W5 | Bản ghi DNS `roomscanner.me` cho môi trường main (`app-pp`, `api-pp`, `api-cp`, `app-cp`, `kafka`, `pms`) và cách cấp chứng chỉ HTTPS (S3-18 #246). Tran Dinh Hai gửi bảng tên kèm IP và báo CP tên cuối cùng; **Luong Chi Bach (chủ domain, Namecheap) thêm bản ghi** và chọn cách cấp chứng chỉ (TXT DNS-01 thêm tay hay chuyển DNS sang Cloudflare để dùng token) | Tran Dinh Hai (bảng IP), Luong Chi Bach (DNS) | IP Máy 4, Máy 3 CP, Máy 5 | - [ ] |
 | W6 | Máy 4 phần chung: Edge Proxy 443, Kafka 9093 `SASL_SSL` | Tran Dinh Hai | Quyền SSH Máy 4 (tài khoản anh Ngọc), W1 | - [ ] |
-| W7 | CP trả lời 6 câu ở Final Plan mục 6. **2026-12-14:** câu 4 xong (cả 2 tài khoản CP là Pay-As-You-Go), câu 5 xong (cả 3 thành viên PP SSH được Máy 4, Máy 5, Máy 6 PP; Tran Dinh Hai, Luong Chi Bach, Tran Nhat Minh gửi khóa `.pub` cho anh Ngọc). Còn câu 1, 2, 3, 6 | Tran Dinh Hai theo dõi | Lam, anh Ngọc | - [ ] |
+| W7 | CP trả lời 6 câu ở Final Plan mục 6. **2026-12-14:** câu 4 xong (cả 2 tài khoản CP là Pay-As-You-Go), câu 5 xong (cả 3 thành viên PP SSH được Máy 4, Máy 5, Máy 6 PP; Tran Dinh Hai, Luong Chi Bach, Tran Nhat Minh gửi khóa `.pub` cho anh Ngọc). Câu 1, 3 Lam trả lời 2026-12-14 (RAM Máy 1, 2 CP khoảng 3,5 GB, Máy 3 CP 0,8 GB, máy database CP 3 GB; CP dùng máy database CP, Lam quản lý); câu 2, 6 không hỏi thêm vì CP làm theo bảng chia máy đã chốt. Phần CP trên Máy 4 chốt ở họp squad 16/12 | Tran Dinh Hai theo dõi | - | - [x] |
 | W8 | Sao lưu database hằng ngày ra ngoài | Tran Dinh Hai | Database chạy | - [ ] |
 | W9 | Kiểm Cost Analysis tài khoản PP (Pay-As-You-Go, mục tiêu 0 USD) | Tran Dinh Hai | Hằng tuần | - [ ] |
 | W10 | Env pool (Excel OneDrive, chỉ chia sẻ trong squad) theo bảng §4.2 | Tran Dinh Hai | - | - [ ] |
@@ -185,6 +185,8 @@ Final Plan gửi CP ngày 2026-12-13; bản trong repo đã cập nhật ngày 2
 | Nối VM bằng Tailscale | Đã chốt (PQ-125, 2026-12-14); đang nối 6 VM tài khoản CP (W1, S3-20) |
 | Tên `roomscanner-s9.tech` để dành cho dev | Bỏ: chỉ một môi trường main (PQ-122) |
 | iptables trong Ubuntu | VM tài khoản PP chạy Oracle Linux 9.8, tường lửa `firewalld` |
+| RAM Máy 1, 2 CP khoảng 5 GB (giả định), máy database CP chờ CP | Lam ước tính 2026-12-14: Máy 1, 2 CP khoảng 3,5 GB, máy database CP khoảng 3 GB |
+| 6 câu CP cần xác nhận (mục 6) | CP trả lời đủ 2026-12-14 (W7); Final Plan trên Desktop gửi CP cũng cập nhật cùng ngày |
 
 ## 📦 Output
 - [[sandbox/handoffs/handoffs-milestone-2/ho-m2-01-oracle-infrastructure/02-final-plan-ha-tang-m2-squad9|Final Plan hạ tầng M2 squad 9]]

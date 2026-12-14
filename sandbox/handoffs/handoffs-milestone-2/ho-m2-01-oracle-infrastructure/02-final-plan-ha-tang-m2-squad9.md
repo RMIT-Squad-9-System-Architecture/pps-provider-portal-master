@@ -3,19 +3,19 @@ id: HO-M2-01
 tags: [handoffs, milestone-2, deployment, oracle, pps, cp]
 aliases: [Final Plan hạ tầng M2 squad 9]
 created: 2026-12-13
-updated: 2026-12-13
+updated: 2026-12-14
 ---
 # 📄 Final Plan hạ tầng M2 squad 9 (bản gửi CP)
 
 > [!abstract] Tóm tắt
-> Bản chốt phía PP gửi team CP ngày 2026-12-13: 10 VM Oracle (anh Ngọc 2 x 12 GB + 4 x 6 GB, Hải 4 x 6 GB), Máy 4 dùng chung, không có môi trường dev, 6 câu CP cần xác nhận. Cập nhật 2026-12-14 theo review PR #249 (một môi trường main, `roomscanner.me`, mạng chưa chốt, Oracle Linux); lịch sử đổi xem [[sandbox/handoffs/handoffs-milestone-2/ho-m2-01-oracle-infrastructure/01-oracle-infrastructure-handoff#7. Final Plan: điểm đã đổi so với bản gửi CP|HO-M2-01 §7]].
+> Bản chốt phía PP gửi team CP ngày 2026-12-13: 10 VM Oracle (anh Ngọc 2 x 12 GB + 4 x 6 GB, Hải 4 x 6 GB), Máy 4 dùng chung, không có môi trường dev, 6 câu CP cần xác nhận (CP trả lời đủ 2026-12-14). Cập nhật 2026-12-14 theo review PR #249 (một môi trường main, `roomscanner.me`, mạng chưa chốt, Oracle Linux); lịch sử đổi xem [[sandbox/handoffs/handoffs-milestone-2/ho-m2-01-oracle-infrastructure/01-oracle-infrastructure-handoff#7. Final Plan: điểm đã đổi so với bản gửi CP|HO-M2-01 §7]].
 
 **Điều hướng:** ⬆ [[sandbox/handoffs/handoffs-milestone-2/ho-m2-01-oracle-infrastructure/00-index|HO-M2-01]] · [[sandbox/handoffs/handoffs-milestone-2/00-index|Milestone 2 Handoffs]]
 
 > [!info] Đã cập nhật so với bản gửi CP ngày 2026-12-13
-> Tên miền `roomscanner-s9.me` → `roomscanner.me`; bỏ `roomscanner-s9.tech` (chỉ một môi trường main, PQ-122); Tailscale → đã chốt (PQ-125, 2026-12-14); iptables trong Ubuntu → `firewalld` trong Oracle Linux 9.8 (VM tài khoản PP).
+> Tên miền `roomscanner-s9.me` → `roomscanner.me`; bỏ `roomscanner-s9.tech` (chỉ một môi trường main, PQ-122); Tailscale → đã chốt (PQ-125, 2026-12-14); iptables trong Ubuntu → `firewalld` trong Oracle Linux 9.8 (VM tài khoản PP); RAM Máy 1, 2 CP và máy database CP theo số CP ước tính, mục 6 điền câu trả lời của CP (2026-12-14).
 
-Người soạn: Tran Dinh Hai (PP) · 13/12/2026 · Trạng thái: **bản chốt phía PP, chờ CP xác nhận các mục ở phần 6**
+Người soạn: Tran Dinh Hai (PP) · 13/12/2026 · Trạng thái: **bản chốt phía PP; CP đã trả lời đủ 6 câu ở phần 6 (cập nhật 14/12/2026)**
 
 File đi kèm: [Chia máy cho team PP và CP (xlsx)](03-chia-may-pp-cp.xlsx) (khớp với bảng ở mục 2).
 
@@ -34,20 +34,20 @@ File đi kèm: [Chia máy cho team PP và CP (xlsx)](03-chia-may-pp-cp.xlsx) (kh
 |---|---|---|---|---|---|---|
 | 1 | Ngọc | 12 GB | **Máy 4 (chung)** | Chung | Edge Proxy 443, Gateway PP, Gateway CP, Eureka PP x2, Eureka CP x2, Kafka, Redis rate limit | 5,9 / 12 |
 | 2 | Ngọc | 12 GB | **Máy 6 PP** | PP | PostgreSQL (15), Redis (4) của PP; Elasticsearch nếu dùng | 6,6 / 12 |
-| 3 | Ngọc | 6 GB | **Máy 1 CP** | CP | Service CP bản 1 | khoảng 5 (giả định) / 6 |
-| 4 | Ngọc | 6 GB | **Máy 2 CP** | CP | Service CP bản 2 | khoảng 5 (giả định) / 6 |
+| 3 | Ngọc | 6 GB | **Máy 1 CP** | CP | Service CP bản 1 | khoảng 3,5 (CP ước tính) / 6 |
+| 4 | Ngọc | 6 GB | **Máy 2 CP** | CP | Service CP bản 2 | khoảng 3,5 (CP ước tính) / 6 |
 | 5 | Ngọc | 6 GB | **Máy 3 CP** | CP | Frontend CP | khoảng 0,8 / 6 |
 | 6 | Ngọc | 6 GB | **Máy 5 (chung)** | Chung + squad đối tác | Shared PMS (2 bản) + PostgreSQL + Redis | 2,6 / 6 |
 | 7 | Hải | 6 GB | **Máy 1 PP** | PP | Account, Booking, Search (bản 1), Catalogue, Rating | 4,45 / 6 |
 | 8 | Hải | 6 GB | **Máy 3 PP** | PP | Frontend PP | 0,8 / 6 |
 | 9 | Hải | 6 GB | **Máy 2 PP** | PP | Account, Booking, Search (bản 2), Event Notification, PMS Integration | 4,45 / 6 |
-| 10 | Hải | 6 GB | **Máy database CP** | **CP** | Database, cache của CP | CP xác nhận |
+| 10 | Hải | 6 GB | **Máy database CP** | **CP** | Database, cache của CP | khoảng 3 (CP ước tính) / 6 |
 
-Tổng RAM cần khoảng **35,6 GB trên 72 GB**, chưa tính máy database CP.
+Tổng RAM cần khoảng **35,6 GB trên 72 GB**, đã gồm máy database CP (số của CP ước tính ngày 14/12).
 
 Ghi chú:
 - **Máy database CP (STT 10)** nằm trong tài khoản của Hải nhưng **dành cho CP**. CP được SSH và tự quản lý.
-  - Có máy này thì Máy 1, 2 CP chỉ còn chạy service, nhẹ hơn. Con số 5 GB ở trên là giả định cũ (lúc database còn nằm trên Máy 1, 2), CP xác nhận lại.
+  - Có máy này thì Máy 1, 2 CP chỉ còn chạy service, nhẹ hơn. Bản 13/12 ghi giả định khoảng 5 GB (lúc database còn nằm trên Máy 1, 2); CP ước tính lại ngày 14/12 (mục 6 câu 1).
   - Báo cáo M1 của CP để database trên Máy 1, 2; DEP-U02 cho phép nhưng không bắt buộc, nên chuyển sang máy riêng **vẫn đúng đề bài**.
 - **Mỗi máy là một VM riêng** (DEP-U01: "distinct physical PC or VM instance"; thầy xác nhận VM tính là máy ngày 12/12).
 - Máy 1, 2 CP ở **2 tài khoản khác nhau** của anh Ngọc. Máy 1, 2 PP **cùng tài khoản Hải**: PP chấp nhận rủi ro này.
@@ -59,7 +59,7 @@ Ghi chú:
 |---|---|---|
 | Edge Proxy | nginx nhận cổng 443, chia theo tên miền: `api-pp` sang Gateway PP, `api-cp` sang Gateway CP. **Chuyển nguyên luồng mã hóa**: CP tự giữ chứng chỉ `api-cp` | Giữ K76, K77 |
 | Gateway | Mỗi team một Gateway | Giữ K76 |
-| Eureka | **Mỗi team 2 Eureka riêng**, không còn Eureka chung | **Đổi K76**, cần CP đồng ý (mục 6) |
+| Eureka | **Mỗi team 2 Eureka riêng**, không còn Eureka chung | **Đổi K76**; CP làm theo bảng chia máy, phần CP trên Máy 4 chốt ở họp squad 16/12 (mục 6) |
 | Kafka | **Một broker cho cả squad**, cổng 9093 `SASL_SSL`, mỗi service một user, CA nội bộ của PP | Giữ K62, K75, K78 |
 | Restart phần chung | Hải giữ (Edge Proxy, Kafka). Báo nhóm squad trước ít nhất 30 phút; không restart khi team kia demo hoặc phỏng vấn. Mỗi team tự restart Gateway và Eureka của mình | Giữ K80, người giữ là Hải |
 | Xem log | Mỗi team xem log container của mình | Thay K79 (không còn Ops Agent của GCP) |
@@ -74,7 +74,7 @@ Ghi chú:
 | Tên miền | `roomscanner.me` (môi trường main): `app-pp`, `api-pp`, `app-cp`, `api-cp` |
 | CP frontend và API cùng site | `app-cp` và `api-cp` chung domain (K68 giữ) |
 
-Tên miền `roomscanner.me` do Luong Chi Bach mua (Namecheap, S3-18 #246). Hải cấp cho CP token DNS-01 hoặc chứng chỉ cho `api-cp` (K77).
+Tên miền `roomscanner.me` do Luong Chi Bach mua (Namecheap, S3-18 #246). Luong Chi Bach thêm bản ghi DNS và chọn cách cấp chứng chỉ, gồm cả `api-cp` (K77, HO-M2-01 W5).
 
 ## 5. Không có môi trường dev
 
@@ -88,12 +88,12 @@ Tên miền `roomscanner.me` do Luong Chi Bach mua (Namecheap, S3-18 #246). Hả
 
 | # | Câu hỏi | Vì sao | Trả lời |
 |---|---|---|---|
-| 1 | Máy 1, 2, 3 CP và máy database CP cần bao nhiêu RAM? | Để kiểm tra vừa máy 6 GB | Chưa |
-| 2 | CP đồng ý **tách Eureka riêng mỗi team** (đổi K76)? | PP đề xuất; Máy 4 còn đủ RAM | Chưa |
-| 3 | CP dùng máy database CP (STT 10) không? Ai bên CP quản lý? | Hải cấp quyền SSH cho người đó | Chưa (dự kiến Lam quản lý) |
+| 1 | Máy 1, 2, 3 CP và máy database CP cần bao nhiêu RAM? | Để kiểm tra vừa máy 6 GB | ✅ Lam ước tính (2026-12-14): Máy 1 CP và Máy 2 CP mỗi máy khoảng **3,5 GB** (6 service, mỗi service giới hạn 512 MB, cộng khoảng 0,5 GB hệ điều hành và Docker); Máy 3 CP khoảng **0,8 GB** (frontend tĩnh trên nginx); máy database CP khoảng **3 GB** (6 PostgreSQL, mỗi cái giới hạn 256 MB, Redis của các service). Số đo từ stack dev trên laptop khi service mới có khung; Lam đo lại khi deploy và báo Hải nếu vượt |
+| 2 | CP đồng ý **tách Eureka riêng mỗi team** (đổi K76)? | PP đề xuất; Máy 4 còn đủ RAM | ✅ Không hỏi thêm: CP làm theo bảng chia máy đã chốt (2026-12-14). Phần CP trên Máy 4 (Gateway CP, Eureka CP sau Edge Proxy, Redis rate limit của Gateway CP) Lam chốt với PP ở họp squad 16/12 |
+| 3 | CP dùng máy database CP (STT 10) không? Ai bên CP quản lý? | Hải cấp quyền SSH cho người đó | ✅ **Có**, đưa database CP lên cloud (anh Ngọc đề xuất); **Lam quản lý**. User `lam` (sudo, docker) đã tạo trên máy database CP (2026-12-14) |
 | 4 | Hai tài khoản của anh Ngọc là **Free hay Pay-As-You-Go**? Đứng tên mấy người? | Mỗi tài khoản đang có 24 GB, vượt hạn mức miễn phí 12 GB của Oracle 2026; tài khoản Free vượt hạn mức có thể bị tắt máy. Một người nhiều tài khoản có thể bị khóa | ✅ **Cả 2 tài khoản đều Pay-As-You-Go** (2026-12-14) |
 | 5 | PP được SSH vào Máy 4 và Máy 6 PP (tài khoản anh Ngọc) không? | PP quản lý dữ liệu PP và phần chung Máy 4 | ✅ **Cả 3 thành viên PP SSH được** các máy PP và máy dùng chung (2026-12-14) |
-| 6 | CP dùng Docker Compose hay k3s? Image CP đã có bản **arm64** chưa? | Máy Oracle A1 là ARM | Chưa |
+| 6 | CP dùng Docker Compose hay k3s? Image CP đã có bản **arm64** chưa? | Máy Oracle A1 là ARM | ✅ Không hỏi thêm: CP làm theo bảng chia máy đã chốt (2026-12-14) |
 
 ## 7. Chi phí và rủi ro
 
@@ -119,11 +119,11 @@ Tên miền `roomscanner.me` do Luong Chi Bach mua (Namecheap, S3-18 #246). Hả
 
 | Người | Việc |
 |---|---|
-| Hải (PP) | Tạo 4 VM trong tài khoản PP; chốt và dựng mạng cùng PIC CP (S3-20); dựng Máy 4 phần chung (Edge Proxy, Kafka); DNS; cấp quyền SSH máy database cho CP |
-| Bách (PP) | CI build image PP cho **arm64**, deploy service PP |
+| Hải (PP) | Tạo 4 VM trong tài khoản PP; quản lý Tailscale, kiểm tra nối mạng cùng anh Ngọc (S3-20); dựng Máy 4 phần chung (Edge Proxy, Kafka); cấp quyền SSH máy database cho CP |
+| Bách (PP) | CI build image PP cho **arm64**, deploy service PP; tên miền `roomscanner.me` và DNS |
 | Minh (PP) | Shared PMS bản **arm64** trên Máy 5 |
-| Anh Ngọc (CP) | Cấp quyền SSH Máy 4, Máy 6 PP cho PP; trả lời mục 6 câu 4 |
-| Lam (CP) | Trả lời mục 6; chốt người CP quản lý máy database CP |
+| Anh Ngọc (CP) | Cấp quyền SSH Máy 4, Máy 5, Máy 6 PP cho PP; PIC Tailscale bên CP (nối 6 VM tài khoản anh Ngọc) |
+| Lam (CP) | Quản lý máy database CP (user `lam`); chốt phần CP trên Máy 4 ở họp squad 16/12 |
 
 ## 10. Nguồn
 
