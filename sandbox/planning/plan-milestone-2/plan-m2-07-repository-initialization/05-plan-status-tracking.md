@@ -22,7 +22,7 @@ updated: 2026-12-15
 | S0 Chuẩn bị | 4 / 5 | ✅ | S0-2 hoãn (TD-01), S0-3 chuyển sang S0b |
 | S0b Domain, DNS | 7 / 7 | ✅ | - |
 | S1 Code pipeline | 15 / 15 | ✅ | Mọi PR đã merge 2026-12-15; `deploy` chờ secret `ENV_M*` (S2 → S5) |
-| S2 Máy 6 | 6 / 9 | 🟡 | Env pool STT 20, 24, 25 (người dùng); S2-9 chờ T7 |
+| S2 Máy 6 | 8 / 9 | ✅ | S2-9 backup chờ T7 (tài khoản R2) |
 | S3 Máy 4 | 1 / 8 | 🟡 | S3-0 chờ Lam (danh sách user, giờ chuyển) |
 | S4 Máy 1, 2, 3 | 0 / 6 | ⬜ | S2, S3 |
 | S5 Máy 5 | 0 / 5 | ⬜ | S0, S1-10, TD-01 |
@@ -96,10 +96,10 @@ updated: 2026-12-15
 | S2-2 | Cài Docker, Compose (`arm64`) | Người dùng | ✅ | 2026-12-15 | Docker 29.10.2, Compose v5.8.1, `arm64`; không có `name=selinux` (bind mount không cần `:z`) |
 | S2-3 | Tường lửa Tailscale, `vm.max_map_count`, `/opt/pps/m6` | Claude, người dùng | ✅ | 2026-12-15 | `tailscale0` ở zone `trusted`, `41641/udp`; `vm.max_map_count=262144`, `net.ipv4.ip_nonlocal_bind=1`; `/opt/pps/m6` của `bachluong` |
 | S2-4 | Chứng chỉ TLS Máy 6 (ký trên laptop) | Claude, người dùng | ✅ | 2026-12-15 | `pp-m6-db.crt` ký bằng CA nội bộ, `verify` OK, SAN `DNS:pp-m6-db` và IP Tailscale Máy 6, hết hạn 2028-01-19; chép 3 file, khóa 600 |
-| S2-5 | Mật khẩu, `.env`, chép `machines/m6`; env pool STT 20, 24, 25 | Người dùng | 🟡 | 2026-12-15 | `gen-secrets m6` 24 mật khẩu, `build-env m6` complete, `.env` 600 trên máy, `docker compose config` valid. **Còn:** người dùng chép mật khẩu vào env pool STT 20, 24, 25 |
+| S2-5 | Mật khẩu, `.env`, chép `machines/m6`; env pool STT 20, 24, 25 | Claude, người dùng | ✅ | 2026-12-15 | `gen-secrets m6` 24 mật khẩu, `build-env m6` complete, `.env` 600 trên máy, `docker compose config` valid. Env pool: Claude điền 89 dòng (PostgreSQL, Redis, ES Máy 6) và thêm 4 dòng user chỉ đọc vào bản sao, người dùng tải lên OneDrive |
 | S2-6 | Bật 15 PostgreSQL, 4 Redis, ES, tất cả `healthy`, chỉ nghe `100.x` | Claude, người dùng | ✅ | 2026-12-15 | 20 container `healthy` (lượt a: `pg-account-vn` 15 giây, SSL on, `pp_readonly` có), `tls-init`, `es-init` exit 0 (4 role/user ES); RAM trống 7,7 GB, container tổng 1,5 GB, ES 1,16 GB; 20 cổng chỉ nghe trên IP Tailscale, 0 cổng `0.0.0.0` |
 | S2-7 | `check-m6.sh m1`: 20 dòng `OK` | Claude, người dùng | ✅ | 2026-12-15 | `check-m6.sh m1`: 15 `OK pg verify-full`, 4 `OK redis tls`, `OK es 9200 green`, exit 0 |
-| S2-8 | Cập nhật runbook Máy 6, env pool | Người dùng | 🟡 | 2026-12-15 | Runbook Máy 6 bước 2 → 9, 11 ✅. **Còn:** env pool STT 20, 24, 25 (bước 12) |
+| S2-8 | Cập nhật runbook Máy 6, env pool | Claude, người dùng | ✅ | 2026-12-15 | Runbook Máy 6 bước 2 → 9, 11, 12 ✅; env pool đã điền |
 | S2-9 | Backup hằng ngày lên R2 (W8) | Claude code, người dùng chạy | ⛔ | | Chờ T7 (tài khoản R2) |
 | S2-10 | Xem dữ liệu DB: chuyển sang bước S8 | Người dùng | ⚫ | 2026-12-15 | Tách bước riêng |
 

@@ -38,7 +38,7 @@ updated: 2026-12-15
 | 9 | Mật khẩu sinh ngẫu nhiên, ghi env pool (mục bí mật) | Không ghi repo | ✅ 2026-12-15 |
 | 10 | Backup hằng ngày theo D15 V1: `pg_dump` từng DB lên bucket R2 `pp-db-backups` (biến `PP_BACKUP_R2_*`) | Người giữ tài khoản R2: **TBD** (T7) | ⏳ |
 | 11 | Kiểm từ `pp-m1-services`: `psql "... sslmode=verify-full sslrootcert=<CA cert>"`, `redis-cli --tls --cacert ...`, `curl --cacert ... https://<IP Tailscale Máy 6>:9200` | Phải qua `verify-full` | ✅ 2026-12-15 |
-| 12 | Điền env pool STT 20, 24, 25 (URL, user, mật khẩu), đổi trạng thái | Dạng URL ghi sẵn trong cột Ghi chú | ⏳ |
+| 12 | Điền env pool STT 20, 24, 25 (URL, user, mật khẩu), đổi trạng thái | Dạng URL ghi sẵn trong cột Ghi chú | ✅ 2026-12-16 |
 
 ## 3. Không làm ở máy này
 
