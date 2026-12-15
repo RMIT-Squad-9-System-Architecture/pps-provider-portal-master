@@ -23,7 +23,7 @@ updated: 2026-12-15
 | S0b Domain, DNS | 0 / 7 | ⬜ | IP Máy 3 CP (SD-6) |
 | S1 Code pipeline | 0 / 12 | ⬜ | - |
 | S2 Máy 6 | 0 / 9 | ⬜ | S0, S1 |
-| S3 Máy 4 | 1 / 8 | ⛔ | S3-0 (Lam xác nhận) |
+| S3 Máy 4 | 1 / 8 | 🟡 | S3-0 chờ Lam (danh sách user, giờ chuyển) |
 | S4 Máy 1, 2, 3 | 0 / 6 | ⬜ | S2, S3 |
 | S5 Máy 5 | 0 / 5 | ⬜ | S0, S1-10 |
 | S6 Kiểm đầu cuối | 0 / 7 | ⬜ | S4 |
@@ -76,7 +76,7 @@ updated: 2026-12-15
 | S1-02 | Dockerfile build native, runtime `arm64` | Claude PR | ⬜ | | 10 repo |
 | S1-03 | `ci.yml` job `publish` (GHCR `sha-<7>`) và dispatch | Claude PR | ⬜ | | 10 repo |
 | S1-04 | Frontend build với `api-pp.roomscanner.me` | Claude PR | ⬜ | | |
-| S1-05 | `pps-deploy`: `machines/*`, `scripts/*`, `deploy.yml`, `.secrets/` gitignore, hook | Claude PR | ⬜ | | |
+| S1-05 | `pps-deploy`: `machines/*` (gồm `m4-shared/kafka` theo mẫu Lam), `scripts/*`, `deploy.yml`, `.secrets/` gitignore, hook | Claude PR | ⬜ | | |
 | S1-06 | Biến mới vào DevOps registry | Claude | ⬜ | | |
 | S1-07 | Kiểm: `publish` xanh, image `arm64` trên GHCR, `deploy` được gọi | Người dùng | ⬜ | | Thử bằng `pps-rating-service` |
 | S1-08 | TLS Redis, ES bằng SSL bundle CA nội bộ (C4) | Claude PR | ⬜ | | Account, Search, Booking, Gateway |
@@ -104,11 +104,11 @@ updated: 2026-12-15
 
 | ID | Việc | Ai | Trạng thái | Ngày | Bằng chứng, ghi chú |
 |---|---|---|---|---|---|
-| S3-0 | CP (Lam) đồng ý: Kafka thêm listener IP Tailscale, tạo user `pp`, cho PP chép cấu hình (trừ `.env`, `certs/`) vào `pps-deploy/machines/m4-shared/kafka/`; Caddy CP sang `:9443` vào giờ hẹn | Người dùng hỏi Lam | ⛔ | | PQ-816, họp 16/12 |
+| S3-0 | CP (Lam): gửi danh sách user Kafka CP cần; hẹn **một** giờ chuyển: CP đổi sang Kafka PP và tắt `cp-kafka-tmp`, Caddy CP sang `:9443` | Người dùng hỏi Lam | 🟡 | 2026-12-15 | Lam 2026-12-15: Kafka tạm chỉ để test, đề nghị PP dựng lại rồi cấp access (PQ-816 cập nhật). Chưa có danh sách user, chưa hẹn giờ |
 | S3-1 | Xem máy, cổng CP đang dùng; chốt hệ điều hành (T6) | Người dùng | ✅ | 2026-12-15 | Oracle Linux 9.8, Docker có, 8 container CP; CP chiếm 80, 443 (Caddy tạm), 9093 (Kafka tạm), 8762 (Eureka CP) |
 | S3-2 | Docker, tường lửa 443, 9093; security list (anh Ngọc) | Người dùng, anh Ngọc | ⛔ | | Chờ S3-0 |
 | S3-3 | Chứng chỉ, mật khẩu, chép `m4-shared`; env pool STT 15, 27 | Người dùng | ⬜ | | |
-| S3-4 | Kafka dùng chung (bản CP): listener Tailscale, user `pp`, CA CP vào env PP, `check-kafka.sh` OK | Người dùng | ⬜ | | Báo squad trước 30 phút |
+| S3-4 | Kafka chung PP (mẫu từ cấu hình Lam, CA nội bộ PP) chạy thử cổng 9094; user `pp`, user CP; `check-kafka.sh` OK; giờ hẹn chuyển về 9093 | Người dùng | ⬜ | | Báo squad trước 30 phút |
 | S3-5 | Eureka PP 2 peer (8771, 8772), Gateway PP `healthy` | Người dùng | ⬜ | | Cách deploy theo PQ-807 |
 | S3-6 | Edge chạy thử cổng phụ; giờ hẹn: Caddy CP sang 9443, Edge giữ 443; Caddy `api-pp` có chứng chỉ | Người dùng | ⬜ | | PQ-809, T4 |
 | S3-7 | Cập nhật runbook Máy 4, env pool STT 8, 29; gửi CP chứng chỉ CA | Người dùng | ⬜ | | |
@@ -181,7 +181,7 @@ updated: 2026-12-15
 | PQ-813 | Vị trí `pms-service/`, stack, tag `pms-v*` | ✅ 2026-12-15 |
 | PQ-814 | Phạm vi Datadog (số đo, container, HTTP check, **log**; tắt APM) | ✅ 2026-12-15 |
 | PQ-815 | Xem DB bằng app desktop (pgAdmin 4) qua đường hầm SSH, user chỉ đọc | ✅ 2026-12-15 |
-| PQ-816 | Máy 4: dùng Kafka CP (1 user `pp`), Edge 443 cách B (Caddy CP sang 9443), Eureka PP 8771, 8772 | ✅ 2026-12-15 |
+| PQ-816 | Máy 4: PP dựng Kafka chung (mẫu cấu hình Lam, 1 user `pp`), Edge 443 cách B (Caddy CP sang 9443), Eureka PP 8771, 8772 | ✅ 2026-12-15 |
 | PQ-807 | Gateway, Eureka PP qua CI trên Máy 4 | ✅ 2026-12-15 |
 | PQ-808 | Health check khi deploy | ✅ 2026-12-15 |
 | PQ-809 | Chứng chỉ HTTPS bằng Caddy | ✅ 2026-12-15 |

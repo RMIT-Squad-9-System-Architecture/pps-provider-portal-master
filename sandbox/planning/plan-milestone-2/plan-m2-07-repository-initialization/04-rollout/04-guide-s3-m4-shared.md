@@ -20,9 +20,10 @@ updated: 2026-12-15
 
 > [!danger] Máy 4 đã có bản tạm của CP (kiểm 2026-12-15), xử lý theo PQ-816
 > Oracle Linux 9.8, Docker có, `firewalld` bật; CP chạy Gateway CP (8180, 9180), Eureka CP (8762), cAdvisor (8089), node-exporter (9100), Caddy tạm (80, 443), Cloudflare Tunnel, Kafka tạm (9093). Không động vào container CP. Đã chốt (PQ-816):
-> - **Bước 4 Kafka:** không dựng Kafka mới; dùng Kafka CP sau khi Lam thêm listener IP Tailscale và user `pp` (S3-0).
+> - **Bước 4 Kafka:** PP dựng Kafka chung (Lam: bản `cp-kafka-tmp` chỉ để test); chạy thử cổng **9094** cạnh bản tạm, giờ hẹn mới chuyển về 9093.
 > - **Bước 5 Eureka PP:** cổng **8771, 8772** (8762 là của CP).
 > - **Bước 6 Edge:** chạy thử ở cổng phụ trước; tới giờ hẹn Lam chuyển Caddy CP sang `:9443`, PP bật Edge ở 443.
+> Trao đổi với Lam 2026-12-15: Kafka tạm chỉ để CP thử, Lam đề nghị PP dựng lại rồi cấp access; còn chờ danh sách user CP và giờ chuyển (S3-0).
 > Chưa xong S3-0 thì không làm bước 2 trở đi.
 
 ## Bước 1. Xem máy và phần CP đang có
@@ -55,7 +56,7 @@ Security list (Oracle Console tài khoản Ngọc A): nhờ anh Ngọc mở `443
 ```bash
 TS_M4=$(ssh m4 'tailscale ip -4')
 scripts/sign-cert.sh shared-m4-gateway "$TS_M4" kafka.roomscanner.me
-scripts/gen-secrets.sh m4        # .secrets/m4.env: admin Kafka, 7 user SCRAM PP, user Eureka PP
+scripts/gen-secrets.sh m4        # .secrets/m4.env: admin Kafka, user SCRAM `pp`, user CP, user Eureka PP
 scp -r .secrets/tls machines/m4-shared/. m4:/opt/pps/m4-shared/
 scp .secrets/m4.env m4:/opt/pps/m4-shared/.env && ssh m4 'chmod 600 /opt/pps/m4-shared/.env'
 ```
@@ -64,18 +65,29 @@ Chép mật khẩu vào env pool STT 15, 27 (mục bí mật). **Kiểm:** `ssh 
 
 ## Bước 4. Kafka
 
-Báo kênh squad trước 30 phút. Trên m4, `cd /opt/pps/m4-shared`:
+Cấu hình ở `machines/m4-shared/kafka/` lấy mẫu từ bản tạm của Lam (KRaft, `SASL_SSL` SCRAM-SHA-512), đổi sang CA nội bộ PP. Bản tạm `cp-kafka-tmp` đang giữ 9093 trên IP Tailscale, nên làm hai đợt.
+
+**Đợt 1, chạy thử cạnh bản tạm (cổng 9094).** Báo kênh squad trước 30 phút. Trên m4, `cd /opt/pps/m4-shared`:
 
 ```bash
-docker compose up -d kafka
+KAFKA_HOST_PORT=9094 docker compose up -d kafka
 docker compose logs -f kafka        # chờ dòng "Kafka Server started", Ctrl+C
-docker compose exec kafka /scripts/create-users.sh      # tạo 7 user SCRAM PP từ .env
+docker compose exec kafka /scripts/create-users.sh      # user pp và user CP từ .env
 ```
 
 **Kiểm:**
-- `docker compose ps kafka` ra `healthy`; `sudo ss -ltnp | grep 9093` thấy cổng.
-- Từ laptop: `scripts/check-kafka.sh m1` (client trong container tạm trên Máy 1, nối qua IP Tailscale): ra `OK produce`, `OK consume` với user `pp-account`.
-- User CP: khi CP gửi danh sách, thêm vào `.env` rồi chạy lại `create-users.sh`.
+
+- `docker compose ps kafka` ra `healthy`; `sudo ss -ltnp | grep 9094` thấy cổng; `cp-kafka-tmp` vẫn `Up` (không bị ảnh hưởng).
+- Từ laptop: `KAFKA_PORT=9094 scripts/check-kafka.sh m1`: ra `OK produce`, `OK consume` với user `pp`.
+- Gửi Lam: file CA (`PP_INTERNAL_CA_CERT`), user và mật khẩu CP (gửi riêng), địa chỉ `<IP Tailscale Máy 4>:9094` để CP thử.
+
+**Đợt 2, giờ hẹn (cùng lúc chuyển Caddy CP sang 9443, bước 6).** Lam tắt `cp-kafka-tmp` và đổi service CP sang Kafka PP; ngay sau đó trên m4:
+
+```bash
+docker compose up -d kafka          # KAFKA_HOST_PORT mặc định 9093
+```
+
+**Kiểm:** `scripts/check-kafka.sh m1` OK ở 9093; Lam xác nhận service CP gửi, nhận được. Lỗi thì Lam bật lại `cp-kafka-tmp`, Kafka PP về 9094.
 
 ## Bước 5. Eureka PP, Gateway PP
 

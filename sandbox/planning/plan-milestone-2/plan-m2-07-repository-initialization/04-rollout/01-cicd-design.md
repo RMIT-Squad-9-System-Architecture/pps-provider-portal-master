@@ -49,7 +49,7 @@ pps-deploy/
 │   ├── m2/ compose.yaml, env.example
 │   ├── m3/ compose.yaml, Caddyfile, env.example   # Caddy: app-pp; roomscanner.me, www chuyển sang app-pp (Guide S0b)
 │   ├── m4/ compose.yaml, Caddyfile, env.example        # phần PP: eureka-1, eureka-2, gateway, caddy-api
-│   ├── m4-shared/ kafka/ (chép từ bản CP, PQ-816), edge/nginx.conf # Kafka CP, Edge Proxy (tay)
+│   ├── m4-shared/ kafka/ (mẫu cấu hình Lam, CA PP), edge/nginx.conf # Kafka chung, Edge Proxy (tay)
 │   ├── m5/ compose.yaml, Caddyfile, env.example         # pms-1, pms-2, Caddy (CI); PostgreSQL, Redis (tay)
 │   └── m6/ compose.yaml, init/, env.example             # 15 PostgreSQL, 4 Redis, ES (tay)
 ├── monitoring/datadog/   compose.yaml, conf.d/http_check.d/, dashboard-pps-main.json   # S1-11, cài tay theo Guide S7
