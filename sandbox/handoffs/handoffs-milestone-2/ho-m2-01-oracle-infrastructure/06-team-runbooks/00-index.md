@@ -22,6 +22,8 @@ updated: 2026-12-15
 | # | Tài liệu | Nội dung |
 |---|---|---|
 | 01 | [[sandbox/handoffs/handoffs-milestone-2/ho-m2-01-oracle-infrastructure/06-team-runbooks/01-common-context\|Context chung]] | Hạ tầng M2 trong một trang: 10 máy, mạng, quy tắc deploy, quy ước trên máy, env pool, ai làm gì, danh sách TBD |
+| 02 | [[sandbox/handoffs/handoffs-milestone-2/ho-m2-01-oracle-infrastructure/06-team-runbooks/02-command-cheatsheet\|Cheatsheet lệnh]] | SSH, Docker, Tailscale copy-paste; chỉ dùng alias `m1` → `m6`, không có IP |
+| 03 | [[sandbox/handoffs/handoffs-milestone-2/ho-m2-01-oracle-infrastructure/06-team-runbooks/03-local-secrets-setup\|Setup secret cục bộ]] | Giữ IP, secret trong `.local/` (gitignore), `Include` vào `~/.ssh/config`, bật hook pre-commit. **Người mới làm bước này trước** |
 | bach | [[sandbox/handoffs/handoffs-milestone-2/ho-m2-01-oracle-infrastructure/06-team-runbooks/bach/00-index\|Luong Chi Bach]] | CI/CD, dựng Máy 6 PP, dựng phần chung Máy 4, ký chứng chỉ bằng CA nội bộ |
 | minh | [[sandbox/handoffs/handoffs-milestone-2/ho-m2-01-oracle-infrastructure/06-team-runbooks/minh/00-index\|Tran Nhat Minh]] | Máy 5 dùng chung: Shared PMS |
 | hai | [[sandbox/handoffs/handoffs-milestone-2/ho-m2-01-oracle-infrastructure/06-team-runbooks/hai/00-index\|Tran Dinh Hai]] | Tailnet, 4 VM tài khoản PP, Console, chi phí |
@@ -30,9 +32,10 @@ updated: 2026-12-15
 
 ```mermaid
 flowchart LR
-    C["01 Context chung"] --> B["bach/<br/>CI/CD, Máy 6, Máy 4"]
-    C --> M["minh/<br/>Máy 5 PMS"]
-    C --> H["hai/<br/>tailnet, Console, chi phí"]
+    C["01 Context chung"] --> L["03 Setup .local/<br/>+ 02 Cheatsheet"]
+    L --> B["bach/<br/>CI/CD, Máy 6, Máy 4"]
+    L --> M["minh/<br/>Máy 5 PMS"]
+    L --> H["hai/<br/>tailnet, Console, chi phí"]
     B -. "chứng chỉ TLS<br/>(CA nội bộ)" .-> M
     style C fill:#1F618D,stroke:#154360,color:#ffffff
     style B fill:#fdebd0,stroke:#e67e22,color:#1a1a1a

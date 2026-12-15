@@ -5,3 +5,10 @@
 .idea/
 .vscode/
 .impeccable/
+
+# Secret và IP của từng người: chỉ ở máy cá nhân, không commit (xem 06-team-runbooks/03-local-secrets-setup)
+/.local/
+*.local
+.env
+.env.*
+!*.example
