@@ -12,11 +12,30 @@ aliases: [PLAN-M2-07 Closed History]
 
 | Mã | Câu hỏi | Kết quả | Ai chốt, ngày |
 |---|---|---|---|
+| PQ-815 | Team xem bảng dữ liệu DB ở đâu? Có dựng pgAdmin web không? | ✅ **App desktop trên laptop** (pgAdmin 4 cho PostgreSQL, Redis Insight, `curl` cho ES) qua **đường hầm SSH Máy 6**, user **chỉ đọc** `pp_readonly`. **Không** dựng pgAdmin web, Kibana trên VM: tốn RAM Máy 6 (máy chật nhất), thêm cửa đăng nhập giữ mật khẩu 15 database, thêm việc vận hành, không thêm tính năng so với bản desktop. Làm ở bước S8 | Luong Chi Bach, 2026-12-15 |
+| PQ-816 | Máy 4: CP đã dựng bản tạm giữ 80, 443 (Caddy), 9093 (Kafka), 8762 (Eureka CP), cấu hình ở `/home/lam`, không có repo. PP dùng luôn hay dựng riêng? | ✅ (1) **Kafka: dùng chung bản CP** (KRaft, `SASL_SSL` SCRAM-SHA-512); CP thêm listener IP Tailscale, tạo **1 user chung `pp`** cho 7 service PP (chưa bật phân quyền topic nên tách user chưa có lợi); PP chép cấu hình (trừ `.env`, `certs/`) vào `pps-deploy/machines/m4-shared/kafka/`, Lam review; PP bỏ bước dựng Kafka. (2) **443 cách B theo Final Plan:** Edge chung (PP) giữ 443 chia SNI, chuyển nguyên luồng; Caddy CP lùi `:443` → `:9443`, giữ cổng 80 và chứng chỉ `api-cp`; đổi vào giờ hẹn, gián đoạn `api-cp` khoảng 1 đến 2 phút, lỗi thì Caddy CP về 443. (3) **Eureka PP cổng 8771, 8772** trên Máy 4. Phần cần CP làm theo dõi ở tracker S3-0 | Luong Chi Bach, 2026-12-15 (CP xác nhận ở S3-0) |
+| PQ-814 | Datadog đợt này thu gì, cài thế nào? | ✅ Agent container trên M1 → M6, chỉ số đo máy, container, `http_check` 3 tên miền; **bật log container của service PP** (người dùng bổ sung: xem được `System.out.println` để debug); tắt APM, process, NPM; Máy 4, 5 chỉ thu container PP và phần chung, báo CP trước khi cài; `mem_limit 320m` (tăng từ 256m vì có log). Gói: hết trial dùng ưu đãi sinh viên nếu có; gói không có log thì tắt log, xem bằng `docker logs`; không trả tiền khi chưa thống nhất | Luong Chi Bach, 2026-12-15 (đề xuất của Claude, người dùng bổ sung log) |
+| PQ-812 | Mở cổng 443 Máy 5 cho ai trong đợt skeleton PMS? | ✅ **Mọi IP** khi chỉ có skeleton (không dữ liệu, chỉ `status`, `health`, OpenAPI); khi có dữ liệu thật giới hạn theo IP squad đối tác (T5, Tran Nhat Minh). Mở cổng cần người dùng đồng ý và anh Ngọc làm (AGENTS §3f.5) | Luong Chi Bach, 2026-12-15 (theo đề xuất của Claude) |
+| PQ-813 | Skeleton Shared PMS đặt ở đâu, stack nào, deploy theo gì? | ✅ Thư mục `pms-service/` ở gốc `pms-master`; Boot 4.2.0, Java 21, `com.roomscanner.pms`, port 9000, không Eureka, Feign, DB; deploy khi đẩy tag `pms-v*` (R6). Chi tiết: Rollout 01 §7 | Luong Chi Bach, 2026-12-15 (theo đề xuất của Claude) |
+| PQ-807 | Gateway PP, Eureka PP trên Máy 4 deploy bằng CI hay tay? (T1) | ✅ **CI**: tạo user `deploy` trên Máy 4 như C1, thêm `DEPLOY_SSH_HOST_M4`, `ENV_M4`. Rủi ro đã biết: nhóm `docker` trên máy chung có quyền ngang root, báo CP | Luong Chi Bach, 2026-12-15 (theo đề xuất của Claude) |
+| PQ-808 | Health check khi deploy dùng gì? (T2) | ✅ Healthcheck sẵn trong Dockerfile (`/actuator/health` = `UP`, frontend `/`); `remote-deploy.sh` chờ `healthy` tối đa 240 giây | Luong Chi Bach, 2026-12-15 (theo đề xuất của Claude) |
+| PQ-809 | Chứng chỉ HTTPS cho `app-pp`, `api-pp`, `pms`? (W5, T4) | ✅ **Caddy** tự lấy Let's Encrypt: Máy 3 qua HTTP-01, Máy 4 qua TLS-ALPN-01 sau Edge Proxy chia SNI, Máy 5 tương tự; Edge gửi IP người dùng bằng PROXY protocol cho Caddy PP. Không cần TXT DNS hay token Cloudflare | Luong Chi Bach, 2026-12-15 (theo đề xuất của Claude) |
+| PQ-810 | Token cho GHCR và dispatch | ✅ VM kéo image bằng classic PAT chỉ `read:packages`; repo service báo `pps-deploy` bằng fine-grained PAT chỉ repo `pps-deploy`, Contents read/write. Cả hai của Luong Chi Bach, hết hạn 2027-02-28 | Luong Chi Bach, 2026-12-15 (theo đề xuất của Claude) |
+| PQ-811 | Bỏ profile `dev` vì chỉ một môi trường (PQ-122)? | ✅ **Bỏ** `application-dev.yaml` ở 9 repo khi merge `chore/split-config-profiles`; sửa Rationale 16 và tài liệu git flow (`develop` → `dev`) cùng đợt | Luong Chi Bach, 2026-12-15 (theo đề xuất của Claude) |
 | PQ-801 | Maven group và gốc package | `com.roomscanner`; package `com.roomscanner.pps.<domain>`; PMS `com.roomscanner.pms` | Người dùng, 2026-12-12 |
 | PQ-802 | Tên repo frontend | `pps-provider-client` | Người dùng, 2026-12-12 |
 | PQ-803 | Gateway, Discovery trên Máy 4 (máy chung với CP): riêng hay chung với CP | **Mỗi team một Gateway và một Eureka riêng**, để bên nào thiết kế Discovery cũng dễ. PP giữ `pps-gateway-service`, `pps-discovery-service`. Thay phần Eureka chung của D15 V7, V9 và K76; CP tự cập nhật K76; tài liệu thiết kế PP sửa trong task deploy (plan §10) | Người dùng, 2026-12-12 |
 | PQ-805 | Bản Spring Boot chung | Bản ổn định mới nhất mà Eureka, Gateway, OpenFeign, Resilience4J không bị xám trên Initializr; mọi repo cùng một bản | Người dùng, 2026-12-12 |
 | PQ-806 | Font fallback có chữ Thái | **Noto Sans Thai**, stack `"Inter", "Noto Sans Thai", system-ui, sans-serif`; đã ghi vào [[documents/system-branding/01-roomscanner-design-guideline#4.1. Font chữ Thái (fallback)\|Guideline §4.1]] và AGENTS §3l | Người dùng, 2026-12-12 |
+
+## Quyết định của người dùng ngày 2026-12-15 (không qua PQ)
+
+| Quyết định | Nội dung | Tác động |
+|---|---|---|
+| Nơi viết kế hoạch deploy | Chi tiết thực thi (code, guide VM) viết ở PLAN-M2-07 `04-rollout/`; PLAN-M2-01 chỉ nhắc và link sang | AGENTS §3f, PLAN-M2-01 Roadmap §1 |
+| Nhánh deploy | Chỉ một môi trường, CI tự deploy khi merge vào `main` | Rollout 01 §1 |
+| Phạm vi | Làm phần PP, phần chung (Kafka, Edge Proxy Máy 4) và PMS (Máy 5); không động vào phần CP. Claude viết code, người dùng làm trên VM theo guide | Rollout 00 §1 |
+| Rút gọn plan | Gộp Task 1 → 6 vào một note tóm tắt, xóa note chi tiết | 01 Init Summary |
 
 ## 🔗 Liên kết kiến thức
 - [[sandbox/planning/plan-milestone-2/plan-m2-07-repository-initialization/00-index|PLAN-M2-07 (mục lục theo task)]]

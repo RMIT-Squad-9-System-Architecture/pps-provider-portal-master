@@ -99,11 +99,11 @@ Repo chỉ cho merge commit để giữ commit gốc của từng người, nên
 
 | Mục | Trạng thái |
 |---|---|
-| Chặn push thẳng vào `develop`, `main` | Chưa bật: organization gói Free (xem [[sandbox/planning/plan-milestone-2/plan-m2-07-repository-initialization/03-github-setup/02-branch-protection\|Branch Protection]]). Tạm là quy ước |
+| Chặn push thẳng vào `develop`, `main` | Chưa bật: organization gói Free (xem [[sandbox/planning/plan-milestone-2/plan-m2-07-repository-initialization/03-branch-protection\|Branch Protection]]). Tạm là quy ước |
 | CI bắt buộc xanh mới merge | Không áp dụng, theo quyết định 2026-12-12 |
 | CD (build-push image, deploy tự động) | Không có; đề bài không chấm CI/CD, chỉ chấm kết quả deploy |
 
 ## 🔗 Liên kết kiến thức
 - [[technical-documents/git-flow/01-branching-model|Branching Model]]
 - [[technical-documents/devops/01-local-environment|Local Environment]]
-- [[sandbox/planning/plan-milestone-2/plan-m2-07-repository-initialization/06-containerize-ci/04-ci|PLAN-M2-07 §6.5 CI]]
+- [[sandbox/planning/plan-milestone-2/plan-m2-07-repository-initialization/01-init-summary#5. CI hiện có|PLAN-M2-07 §6.5 CI]]

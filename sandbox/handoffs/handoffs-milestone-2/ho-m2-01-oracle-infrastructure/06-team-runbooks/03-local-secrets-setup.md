@@ -63,12 +63,16 @@ Host m2 m2d
   HostName <IP public Máy 2 PP>
 Host m3 m3d
   HostName <IP public Máy 3 PP>
+# Máy 4, 5, 6 (tài khoản anh Ngọc) dùng user khác Máy 1, 2, 3: đặt User ở đây, trước khối chung
 Host m4
   HostName <IP public shared-m4-gateway>
+  User <user anh Ngọc cấp, ví dụ bachluong>
 Host m5
   HostName <IP public shared-m5-pms>
+  User <user anh Ngọc cấp>
 Host m6
   HostName <IP public pp-m6-db>
+  User <user anh Ngọc cấp>
 
 Host m1 m2 m3 m4 m5 m6
   User <bach | minh | hai>

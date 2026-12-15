@@ -6,7 +6,7 @@ aliases: [PLAN-M2-07 Pending Questions]
 # ❓ PLAN-M2-07 - Pending Questions (Mục lục)
 
 > [!abstract] Phạm vi
-> Câu hỏi mở của PLAN-M2-07. Mã từ **PQ-801**; mã kế tiếp: **PQ-807**.
+> Câu hỏi mở của PLAN-M2-07. Mã từ **PQ-801**; mã kế tiếp: **PQ-817**.
 
 **Điều hướng:** ⬆ [[sandbox/planning/plan-milestone-2/plan-m2-07-repository-initialization/00-index|🏠 PLAN-M2-07]]
 
@@ -14,14 +14,14 @@ aliases: [PLAN-M2-07 Pending Questions]
 
 | Mở | Pending | Đã chốt | Chặn |
 |---|---|---|---|
-| 0 | 1 (PQ-804) | 5 | PQ-804 chặn init `pms-master` |
+| 0 | 1 (PQ-804) | 15 | PQ-804 chặn nghiệp vụ PMS (skeleton làm trước) |
 
 ## 📚 Danh sách
 
 | # | Note | Nội dung |
 |---|---|---|
 | 01 | [[sandbox/planning/plan-milestone-2/plan-m2-07-repository-initialization/02-pending-questions/01-open-questions\|Open Questions]] | PQ-804 |
-| 02 | [[sandbox/planning/plan-milestone-2/plan-m2-07-repository-initialization/02-pending-questions/02-closed-history\|Đã chốt]] | PQ-801, PQ-802, PQ-803, PQ-805, PQ-806 |
+| 02 | [[sandbox/planning/plan-milestone-2/plan-m2-07-repository-initialization/02-pending-questions/02-closed-history\|Đã chốt]] | PQ-801, PQ-802, PQ-803, PQ-805, PQ-806, PQ-807 → PQ-816; quyết định 2026-12-15 |
 
 ## 🔗 Liên kết kiến thức
 - [[sandbox/status-tracking|Status Tracking]]

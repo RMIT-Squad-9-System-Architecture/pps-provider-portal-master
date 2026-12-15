@@ -31,7 +31,8 @@ updated: 2026-11-28
 | Đã xong | GĐ0: phương án đổi sang Oracle (PQ-121), một môi trường main (PQ-122), một tài khoản Pay-As-You-Go không đóng tiền (PQ-123), domain `roomscanner.me` (PQ-106). GĐ1: tài khoản PP, 4 VM, IAM, quota, budget, Docker, user SSH (2026-12-13, [[sandbox/handoffs/handoffs-milestone-2/ho-m2-01-oracle-infrastructure/00-index\|HO-M2-01]]) |
 | Việc tiếp theo | 1) Nối 6 VM tài khoản anh Ngọc vào Tailscale (PQ-125 đã chốt, S3-20) · 2) DNS `roomscanner.me` (S3-18) · 3) Quyền SSH Máy 4, Máy 6 PP ở tài khoản anh Ngọc · 4) CP xác nhận Final Plan |
 | Đang chặn | GĐ3 chờ 6 VM tài khoản CP vào Tailscale (W1) |
-| Cập nhật | 2026-12-14 |
+| Thực thi | Chi tiết code CI/CD và guide từng bước trên VM: [[sandbox/planning/plan-milestone-2/plan-m2-07-repository-initialization/04-rollout/00-index\|PLAN-M2-07 Rollout]] (S0 đóng GĐ1; S1 → S3 ứng GĐ2, GĐ3; S4 → S6 ứng GĐ3, GĐ4) |
+| Cập nhật | 2026-12-15 |
 
 Phần GCP của các giai đoạn bên dưới giữ làm lịch sử; tương ứng Oracle ở [[sandbox/planning/plan-milestone-2/plan-m2-01-deployment-research/10-oracle-infrastructure|note 10]].
 

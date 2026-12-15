@@ -95,7 +95,7 @@ Kiểm stack theo §4. Thấy 8 app trong Eureka và `/rating-service/actuator/h
 ### 2.6. Chạy một service bằng IDE để debug
 
 1. Chỉ bật hạ tầng: `COMPOSE_PROFILES=infra docker compose up -d`. Nếu cần Eureka thì bật thêm `docker compose up -d discovery`.
-2. Mở repo service trong IDE, chạy lớp `*ServiceApplication` (hoặc `./mvnw spring-boot:run`). Profile mặc định `local` (`application-local.yaml`) đã trỏ `localhost`: PostgreSQL 5432, Kafka 9092, Redis 6379, Eureka 8761. Compose local cũng chạy profile `local`, ghi đè host bằng biến; `dev`, `prod` dành cho deploy ([[sandbox/planning/plan-milestone-2/plan-m2-07-repository-initialization/06-containerize-ci/06-config-profiles|PLAN-M2-07 §6.8]]).
+2. Mở repo service trong IDE, chạy lớp `*ServiceApplication` (hoặc `./mvnw spring-boot:run`). Profile mặc định `local` (`application-local.yaml`) đã trỏ `localhost`: PostgreSQL 5432, Kafka 9092, Redis 6379, Eureka 8761. Compose local cũng chạy profile `local`, ghi đè host bằng biến; `dev`, `prod` dành cho deploy ([[sandbox/planning/plan-milestone-2/plan-m2-07-repository-initialization/01-init-summary#4. Profile Spring|PLAN-M2-07 §6.8]]).
 3. Muốn đổi giá trị thì copy `.env.example` của repo thành `.env.local` và nạp vào run configuration của IDE.
 4. Nếu service đó cũng đang chạy trong Compose thì dừng nó trước để khỏi trùng port: `docker compose stop account`.
 
@@ -115,7 +115,7 @@ Frontend: trong `pps-provider-client` chạy `npm ci && npm run dev` (http://loc
 | 7 service | build từng repo | 8081 → 8087 | Máy 1, 2 | Mỗi service một datasource (shard `global`); định tuyến shard làm ở task tính năng |
 | `provider-client` | build `pps-provider-client` | 3000 | Máy 3 | `VITE_API_BASE_URL` truyền lúc build |
 
-Port service theo [[sandbox/planning/plan-milestone-2/plan-m2-07-repository-initialization/01-overview#2. Danh sách repo|PLAN-M2-07 §2]]. Host port 9000 để dành cho PMS. Ảnh gọi Cloudflare R2 thật với bucket `pp-room-images-local`, `pp-provider-logos-local`: điền `R2_ENDPOINT`, `R2_CATALOGUE_ACCESS_KEY_ID`, `R2_CATALOGUE_SECRET_ACCESS_KEY` vào `local/.env` (xin token local từ người giữ tài khoản R2, không commit).
+Port service theo [[sandbox/planning/plan-milestone-2/plan-m2-07-repository-initialization/01-init-summary#2. Danh sách repo và port|PLAN-M2-07 §2]]. Host port 9000 để dành cho PMS. Ảnh gọi Cloudflare R2 thật với bucket `pp-room-images-local`, `pp-provider-logos-local`: điền `R2_ENDPOINT`, `R2_CATALOGUE_ACCESS_KEY_ID`, `R2_CATALOGUE_SECRET_ACCESS_KEY` vào `local/.env` (xin token local từ người giữ tài khoản R2, không commit).
 
 ## 4. Kiểm tra stack chạy đúng
 

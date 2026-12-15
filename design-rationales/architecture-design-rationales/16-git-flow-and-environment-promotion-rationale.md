@@ -29,7 +29,7 @@ created: 2026-12-12
 | Đã loại | Một file nhiều khối (khó thấy cấu hình theo môi trường); giữ `docker` làm profile thứ tư (hai profile cho cùng laptop); đặt tên `main` theo nhánh (lệch tên môi trường `prod`) |
 | Trade-off | Thêm ba file mỗi repo, chín repo phải giữ cùng cấu trúc; giá trị `dev`, `prod` vẫn ở biến môi trường nên image vẫn build một lần rồi promote |
 | Quality attribute | Deployability (đổi môi trường bằng `SPRING_PROFILES_ACTIVE`), security (không có secret trong file, thiếu biến thì dừng thay vì trỏ nhầm host), maintainability |
-| Phê duyệt | ✅ Người dùng 2026-12-12 (ba profile, tên `prod`, gộp `docker`). 📝 Cơ chế Kafka `SCRAM-SHA-512` trong `prod` là PP đề xuất, chờ CP. Chi tiết: [[sandbox/planning/plan-milestone-2/plan-m2-07-repository-initialization/06-containerize-ci/06-config-profiles\|PLAN-M2-07 §6.8]] |
+| Phê duyệt | ✅ Người dùng 2026-12-12 (ba profile, tên `prod`, gộp `docker`). 📝 Cơ chế Kafka `SCRAM-SHA-512` trong `prod` là PP đề xuất, chờ CP. Chi tiết: [[sandbox/planning/plan-milestone-2/plan-m2-07-repository-initialization/01-init-summary#4. Profile Spring\|PLAN-M2-07 §6.8]] |
 
 ## 🔗 Liên kết kiến thức
 - [[sandbox/planning/plan-milestone-2/plan-m2-06-git-flow-research/01-git-flow-research|PLAN-M2-06 Research]]

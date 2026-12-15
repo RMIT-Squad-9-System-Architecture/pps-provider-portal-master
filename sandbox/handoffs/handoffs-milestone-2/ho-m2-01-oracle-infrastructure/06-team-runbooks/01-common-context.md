@@ -42,7 +42,7 @@ Tên theo mẫu `<team>-<số máy trong Excel>-<vai trò>`, dùng cho cả tên
 | Máy DB CP | `cp-db` | Hải | Database, cache của CP | CP (Lam) |
 | Máy 1, 2, 3 CP | `cp-m1-services`, `cp-m2-services`, `cp-m3-frontend` | Ngọc A, B | Service và frontend CP | CP |
 
-Máy tài khoản Hải: 1 OCPU ARM, 6 GB, Oracle Linux 9.8 (SELinux bật), Docker 29, Compose v5. Máy 4, Máy 6: 2 OCPU, 12 GB. Hệ điều hành Máy 4: **TBD** (xem khi vào máy).
+Máy tài khoản Hải: 1 OCPU ARM, 6 GB, Oracle Linux 9.8 (SELinux bật), Docker 29, Compose v5. Máy 4, Máy 6: 2 OCPU, 12 GB. Máy 4, 5, 6: Oracle Linux 9.8 (SELinux bật), kiểm 2026-12-15; user SSH của Luong Chi Bach là `bachluong`.
 
 ## 3. Mạng
 
@@ -104,10 +104,10 @@ Excel trên OneDrive, chỉ squad xem. Không ghi giá trị vào repo. Ô Trạ
 
 | # | Câu hỏi | Ai chốt | Hạn |
 |---|---|---|---|
-| T1 | Gateway PP trên Máy 4 deploy bằng CI hay tay? CI thì cần user `deploy` và `DEPLOY_SSH_HOST_M4` | Luong Chi Bach | Trước khi dựng Máy 4 |
-| T2 | Đường dẫn health check của service | Luong Chi Bach | Khi viết workflow |
+| T1 | Gateway PP trên Máy 4 deploy bằng CI hay tay? CI thì cần user `deploy` và `DEPLOY_SSH_HOST_M4` | Luong Chi Bach | ✅ CI, user `deploy` trên Máy 4 (PLAN-M2-07 PQ-807, Luong Chi Bach 2026-12-15) |
+| T2 | Đường dẫn health check của service | Luong Chi Bach | ✅ Healthcheck Dockerfile `/actuator/health` = `UP`, chờ 240 giây (PQ-808, 2026-12-15) |
 | T3 | Cổng 2 peer Eureka CP trên Máy 4 (đề xuất 8763, 8764), Redis rate limit CP | Lam với PP | Họp squad 16/12 |
-| T4 | Edge Proxy chuyển nguyên luồng TLS: dùng PROXY protocol để Gateway biết IP người dùng? | Luong Chi Bach | Khi dựng Máy 4 |
+| T4 | Edge Proxy chuyển nguyên luồng TLS: dùng PROXY protocol để Gateway biết IP người dùng? | Luong Chi Bach | ✅ Có: Edge gửi PROXY protocol cho Caddy PP (PQ-809, 2026-12-15) |
 | T5 | Cổng PMS và danh sách IP squad đối tác được vào Máy 5 | Tran Nhat Minh | Trước khi mở cổng |
 | T6 | Hệ điều hành Máy 4 (Ubuntu hay Oracle Linux) | Người vào máy đầu tiên | Khi dựng Máy 4 |
 | T7 | Người giữ tài khoản Cloudflare R2 (backup Máy 6 theo D15 V1) | Luong Chi Bach | Trước khi bật backup |

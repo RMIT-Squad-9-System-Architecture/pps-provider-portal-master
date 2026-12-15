@@ -176,7 +176,7 @@ Mọi thư mục dùng để chứa tài liệu Markdown phải có `00-index.md
 
 ## 3f. Quy tắc bắt buộc: deploy M2 làm tuyến tính theo PLAN-M2-01
 
-**Strictly follow — không có ngoại lệ.** Mọi việc về deploy (hosting, VM, Docker, mạng, domain, CI/CD, Kubernetes, drill, môi trường demo) đi theo [[sandbox/planning/plan-milestone-2/plan-m2-01-deployment-research/00-index|PLAN-M2-01 Deployment Research]]. Không mở plan deploy thứ hai; muốn đổi hướng thì sửa plan này.
+**Strictly follow — không có ngoại lệ.** Mọi việc về deploy (hosting, VM, Docker, mạng, domain, CI/CD, Kubernetes, drill, môi trường demo) đi theo [[sandbox/planning/plan-milestone-2/plan-m2-01-deployment-research/00-index|PLAN-M2-01 Deployment Research]] (giai đoạn GĐ0 → GĐ7, quyết định, PQ). **Chi tiết thực thi** (code pipeline, Compose từng máy, guide từng bước trên VM) viết ở [[sandbox/planning/plan-milestone-2/plan-m2-07-repository-initialization/04-rollout/00-index|PLAN-M2-07 Rollout]]; PLAN-M2-01 chỉ nhắc và link sang (người dùng chốt 2026-12-15). Trạng thái từng mục chỉ ghi ở [[sandbox/planning/plan-milestone-2/plan-m2-07-repository-initialization/05-plan-status-tracking|PLAN-M2-07 Plan Status Tracking]] (đổi trạng thái, ghi ngày, bằng chứng; không xóa dòng). Chỉ **một môi trường**, CI tự deploy khi merge vào `main`. Phạm vi PP: phần PP, phần chung (Kafka, Edge Proxy Máy 4) và PMS (Máy 5); **không động vào phần của CP**. Claude viết code, script qua PR; thao tác trên VM do người dùng làm theo guide, Claude không tự SSH sửa VM. Không mở plan deploy thứ ba; muốn đổi hướng thì sửa hai plan này.
 
 | Context | Giá trị (cập nhật 2026-12-15) |
 |---|---|
@@ -204,6 +204,7 @@ Mọi thư mục dùng để chứa tài liệu Markdown phải có `00-index.md
 7. Sơ đồ deploy chính thức vẽ ở D15 bằng Excalidraw (§3a); Mermaid trong PLAN-M2-01 chỉ để lập kế hoạch.
 8. Mọi ước tính RAM, CPU, chi phí, ngày trong plan là **đề xuất** tới khi đo hoặc được xác nhận.
 9. Không cấu hình theo phương án A (GCP) hay B. Muốn đổi phương án: hỏi người dùng, sửa rationale, mở PQ mới (mã kế tiếp ghi ở index `09-pending-questions/`).
+10. **Thiếu quyền truy cập thì dừng và hỏi.** Khi một việc cần quyền agent không có hoặc bị từ chối (SSH, token GitHub, tài khoản Oracle, Namecheap, Datadog, repo, trang cần đăng nhập): dừng việc đó, nói rõ thiếu gì và để làm gì, hỏi người dùng cung cấp credential hoặc tự làm bước đó. Không đoán mật khẩu, không thử đường vòng, không tự tạo tài khoản, token hay khóa thay người dùng. Credential người dùng cung cấp nằm ở `.local/` hoặc biến môi trường; agent dùng qua alias hay biến, không in ra, không ghi vào repo (§3f.6).
 
 ## 3g. Quy tắc bắt buộc: report M1 đồng bộ từ PLAN-M1-02
 
