@@ -15,7 +15,7 @@ updated: 2026-11-25
 
 | PQ | Câu hỏi | Giả định / đề xuất | Chặn |
 |---|---|---|---|
-| PQ-111 | CP xác nhận phương án A (tài liệu nguồn chốt 2026-11-25), region Singapore, dải 10.10.0.0/24, và ai là chủ tài khoản A (đủ điều kiện Free Trial, DR-23)? | Theo tài liệu nguồn; chưa có bằng chứng CP xác nhận | GĐ1 |
+| PQ-111 | ⚫ **Phương án A thay bằng Oracle** (PQ-121); CP xác nhận Final Plan theo [[sandbox/handoffs/handoffs-milestone-2/ho-m2-01-oracle-infrastructure/02-final-plan-ha-tang-m2-squad9\|Final Plan]] mục 6 (HO-M2-01 W7). Câu cũ: CP xác nhận phương án A (tài liệu nguồn chốt 2026-11-25), region Singapore, dải 10.10.0.0/24, và ai là chủ tài khoản A (đủ điều kiện Free Trial, DR-23)? | Theo tài liệu nguồn; chưa có bằng chứng CP xác nhận | GĐ1 |
 | PQ-112 | Số service và instance của CP trên Máy 1, 2, 6 của CP | CP tự tính; PP chỉ cần phần trên Máy 4 | GĐ3 |
 
 ## 🔗 Liên kết kiến thức

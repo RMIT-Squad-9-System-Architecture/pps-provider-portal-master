@@ -13,6 +13,9 @@ updated: 2026-11-25
 
 **Điều hướng:** [[sandbox/planning/plan-milestone-2/plan-m2-01-deployment-research/03-vm-options/00-index|🏠 VM Options]] · ← Prev [[sandbox/planning/plan-milestone-2/plan-m2-01-deployment-research/03-vm-options/02-option-b-aws-gcp|Option B]] · Next → [[sandbox/planning/plan-milestone-2/plan-m2-01-deployment-research/04-service-placement-and-capacity|Placement]]
 
+> [!warning] Hạ tầng đã đổi sang Oracle (2026-12-13)
+> So sánh dưới đây làm trước khi có tài khoản Oracle của CP; chi phí hiện tại là 0 USD (PQ-123). Xem [[sandbox/planning/plan-milestone-2/plan-m2-01-deployment-research/10-oracle-infrastructure|§10 Hạ tầng Oracle]].
+
 ## 1. Bốn phương án
 
 | Tiêu chí | A - GCP ✅ | B - AWS + GCP | C - Laptop | D - Oracle Always Free |

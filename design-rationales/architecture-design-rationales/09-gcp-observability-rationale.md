@@ -1,16 +1,37 @@
 ---
 tags: [design-rationale, architecture, observability, gcp, pps]
-aliases: [GCP Observability Rationale, Rationale 09]
-status: approved
+aliases: [GCP Observability Rationale, Observability Rationale, Rationale 09]
+status: proposed
 decided: 2026-11-27
+updated: 2026-12-14
 ---
 
-# GCP Observability Rationale
+# Observability Rationale (GCP → Oracle)
 
 > [!abstract] Tóm tắt
-> Người dùng chọn Cloud Monitoring, Cloud Logging và Ops Agent cho Provider Portal trên GCP ngày 2026-11-27. Bỏ phương án tự vận hành Prometheus và Grafana vì các dịch vụ quản lý của GCP đáp ứng nhu cầu giám sát M2 và giảm số thành phần cần bố trí, cập nhật và khôi phục.
+> **Cập nhật 2026-12-14:** hạ tầng đổi sang Oracle (PQ-121), nên Cloud Monitoring, Cloud Logging và Ops Agent của GCP không còn dùng được. Mục 0 đề xuất cách giám sát mới, **chờ team PP duyệt (PQ-124)**. Mục 1 → 5 giữ quyết định GCP ngày 2026-11-27 làm lịch sử; các tín hiệu cần theo dõi ở mục 1 vẫn giữ nguyên.
+>
+> Lịch sử: người dùng chọn Cloud Monitoring, Cloud Logging và Ops Agent cho Provider Portal trên GCP ngày 2026-11-27. Bỏ phương án tự vận hành Prometheus và Grafana vì các dịch vụ quản lý của GCP đáp ứng nhu cầu giám sát M2 và giảm số thành phần cần bố trí, cập nhật và khôi phục.
 
 **Điều hướng:** ⬆ [[design-rationales/architecture-design-rationales/00-index|Architecture Design Rationales]] · [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d15-deployment-view/00-index|D15 Deployment View]] · [[sandbox/planning/plan-milestone-2/plan-m2-01-deployment-research/00-index|PLAN-M2-01]]
+
+## 0. Cập nhật 2026-12-14: giám sát trên Oracle (📝 đề xuất, PQ-124)
+
+Tín hiệu cần theo dõi không đổi (mục 1): sức khỏe VM, độ trễ p95 Search, thời gian giao kết quả Booking, Kafka consumer lag, tuổi outbox, lỗi DLT Booking/PMS, log tương quan theo `X-Request-Id` và `correlationId`. Giữ hướng nhóm đã chốt ngày 2026-11-28: **dùng dịch vụ giám sát có sẵn của cloud, không tự vận hành Prometheus và Grafana**. Trên Oracle, phần tương ứng với Cloud Monitoring, Cloud Logging, Ops Agent là:
+
+| Thành phần Oracle | Cách dùng cho PPS | Ghi chú đã kiểm |
+|---|---|---|
+| Oracle Cloud Agent, plugin Compute Instance Monitoring | Số đo VM: `CpuUtilization`, `MemoryUtilization`, disk I/O, mạng, `LoadAverage` (namespace `oci_computeagent`) | Agent có sẵn trên ảnh Oracle Linux; plugin `gomon` đang chạy trên Máy 1 PP (2026-12-14). Không có số đo dung lượng đĩa còn trống |
+| OCI Monitoring, custom metrics | Service đẩy p95 Search, thời gian giao Booking, consumer lag, tuổi outbox lên namespace riêng (không dùng tiền tố `oci_`) qua API `PostMetricData` | Gom tối thiểu 1 phút; xác thực bằng instance principal |
+| OCI Alarms + Notifications | Cảnh báo theo ngưỡng D05 §9.5 và lỗi DLT, gửi email cho người vận hành | Always Free: 1000 email Notifications mỗi tháng |
+| OCI Logging, custom logs (Unified Monitoring Agent) | Thu log Docker có cấu trúc, tra theo `X-Request-Id`, `correlationId` | Tài liệu Oracle ghi custom logs không hỗ trợ máy A1, nhưng Máy 1 PP đã có sẵn gói `unified-monitoring-agent-2.9.37` bản **aarch64** và agent đang chạy, không lỗi (kiểm 2026-12-14). Đẩy log thật lên OCI Logging kiểm khi có log thật (GĐ3); không được thì giữ log Docker trên từng máy (có xoay vòng), tra bằng `docker logs` |
+
+Đánh đổi:
+- **Không tốn RAM VM**, không phải dựng hay bảo trì thêm thành phần; đúng lý do bỏ Prometheus và Grafana ngày 2026-11-28.
+- Mỗi tài khoản Oracle xem riêng: tài khoản PP xem Máy 1, 2, 3 PP và máy database CP; Máy 4, Máy 6 PP ở tài khoản anh Ngọc, chủ tài khoản đó cấp quyền xem hoặc tự theo dõi (giống K79 thời GCP).
+- Always Free: 500 triệu điểm dữ liệu Monitoring nhập vào mỗi tài khoản.
+
+Nguồn: [Compute metrics](https://docs.oracle.com/en-us/iaas/Content/Compute/References/computemetrics.htm) · [Enable monitoring](https://docs.oracle.com/en-us/iaas/Content/Compute/Tasks/enablingmonitoring.htm) · [Custom logs](https://docs.oracle.com/en-us/iaas/Content/Logging/Concepts/custom_logs.htm) · [Custom metrics](https://docs.oracle.com/en-us/iaas/Content/Monitoring/Tasks/publishingcustommetrics.htm) · [Alarms](https://docs.oracle.com/en-us/iaas/Content/Monitoring/Tasks/create-alarm-basic.htm) · [Always Free](https://docs.oracle.com/en-us/iaas/Content/FreeTier/freetier_topic-Always_Free_Resources.htm) · Chi tiết hạ tầng: [[sandbox/planning/plan-milestone-2/plan-m2-01-deployment-research/10-oracle-infrastructure|PLAN-M2-01 §10]]
 
 ## 1. Bối cảnh và yêu cầu
 
@@ -56,6 +77,8 @@ Ngày 2026-11-28, sau Team Meeting cùng ngày (bỏ Prometheus và Grafana kh�
 
 ## 🔗 Liên kết kiến thức
 
+- [[sandbox/planning/plan-milestone-2/plan-m2-01-deployment-research/09-pending-questions/02-pp-team|PQ-124]]
+- [[sandbox/handoffs/handoffs-milestone-2/ho-m2-01-oracle-infrastructure/00-index|HO-M2-01 Hạ tầng Oracle]]
 - [[technical-documents/c4/01-context-provider-portal#5.4. Observability|C4 Context §5.4]]
 - [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d05-data-storage-strategy/01-data-storage-strategy-walkthrough#9.5. Ngưỡng vận hành Máy 6|D05 §9.5]]
 - [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d06-messaging-integration/01-messaging-integration-walkthrough#5.5. Điều tra, phát lại và giám sát|D06 §5.5]]
