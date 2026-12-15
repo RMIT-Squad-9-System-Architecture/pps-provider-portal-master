@@ -65,7 +65,7 @@ for r in pps-provider-client pps-discovery-service pps-gateway-service \
 done
 ```
 
-Nhánh mặc định là `develop`. Làm việc trên nhánh `feature/*` theo [[technical-documents/git-flow/01-branching-model|Branching Model]].
+Nhánh mặc định là `main` (PQ-817, 2026-12-15). Làm việc trên nhánh `feature/*` theo [[technical-documents/git-flow/01-branching-model|Branching Model]].
 
 ### 2.4. Chạy lần đầu
 
@@ -101,6 +101,21 @@ Kiểm stack theo §4. Thấy 8 app trong Eureka và `/rating-service/actuator/h
 
 Frontend: trong `pps-provider-client` chạy `npm ci && npm run dev` (http://localhost:5173), gọi Gateway ở `http://localhost:8080`.
 
+## 2b. Chạy lệnh trên mọi repo: `scripts/pps-repos.sh`
+
+Script bash ở repo master, tự tìm repo `codebase/pps-*` theo vị trí của script, nên đường dẫn đúng trên máy từng người (đổi bằng biến `PPS_CODEBASE`). Chạy ở gốc repo master bằng Git Bash, macOS hoặc Linux:
+
+| Lệnh | Việc |
+|---|---|
+| `scripts/pps-repos.sh list` | Liệt kê repo và nhánh hiện tại |
+| `scripts/pps-repos.sh checkout main` | Chuyển mọi repo sang nhánh; tạo nhánh theo dõi `origin` nếu chưa có |
+| `scripts/pps-repos.sh update` | `git fetch --prune`, rồi `git pull --ff-only` nhánh hiện tại |
+| `scripts/pps-repos.sh package` | Maven `package` (có test) |
+| `scripts/pps-repos.sh check` | Maven `package -DskipTests`: chỉ kiểm build |
+| `scripts/pps-repos.sh test` | Maven `test` |
+
+Thêm `--only pps-rating-service,pps-account-service` để chạy vài repo. Repo lỗi hoặc không làm được (có thay đổi chưa commit, không có nhánh, không phải repo Maven) thì báo `FAIL` hoặc `SKIP` trên màn hình rồi chạy tiếp repo sau; cuối cùng in tổng kết, có repo `FAIL` thì mã thoát là 1. Log từng repo và `summary.log` ở `scripts/logs/<thời gian>-<lệnh>/` (gitignore). `package`, `test` cần Docker đang chạy (Testcontainers) và tốn RAM: máy yếu thì chạy `--only` từng repo. Frontend `pps-provider-client` không phải Maven nên bị bỏ qua ở ba lệnh build.
+
 ## 3. Container và thay thế so với Máy 6
 
 | Container | Image | Port host | Thay cho (D15) | Ghi chú |
@@ -134,7 +149,7 @@ Port service theo [[sandbox/planning/plan-milestone-2/plan-m2-07-repository-init
 | Redis | 1 instance, chia DB index, không mật khẩu | 4 instance, TLS, user theo service |
 | Kafka | `PLAINTEXT`, tự tạo topic | `SASL_SSL`, principal theo service, ACL |
 | Eureka | 1 instance, HTTP Basic | 2 peer, TLS |
-| Image | Build từ code trên máy, tag `<repo>:local` | Kéo từ GHCR, tag `sha-<7>` / `develop` / `vX.Y.Z` |
+| Image | Build từ code trên máy, tag `<repo>:local` | Kéo từ GHCR, tag `sha-<7>` (mốc sprint thêm `vX.Y.Z`) |
 | Kho ảnh | Cloudflare R2, bucket `-local` | Cloudflare R2, bucket `-dev` / không hậu tố |
 
 ## 🔗 Liên kết kiến thức

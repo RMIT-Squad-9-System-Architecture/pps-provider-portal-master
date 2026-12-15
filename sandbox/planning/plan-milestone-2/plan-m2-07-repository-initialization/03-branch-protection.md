@@ -5,16 +5,16 @@ aliases: [Branch Protection Guide, Hướng dẫn bảo vệ nhánh]
 created: 2026-12-12
 updated: 2026-12-12
 ---
-# 🛡️ Hướng dẫn chặn push thẳng vào `develop` và `main` (§3.4)
+# 🛡️ Hướng dẫn chặn push thẳng vào `main` (§3.4)
 
 > [!abstract] Tóm tắt
-> **Người dùng chốt 2026-12-12:** chỉ cần **không cho push thẳng** vào `develop` và `main`; mọi thay đổi phải qua PR. Không bắt buộc review, không bắt buộc CI xanh: CI chỉ để tham khảo. Cách làm: **một ruleset** nhắm cả hai nhánh, bật 3 rule. **Vướng:** organization đang ở gói **Free**, repo private không bật được ruleset (lỗi `403`). **Không được chuyển public để lách:** TW-E02 cấm public sớm hơn 24 giờ trước hạn nộp (P2, trừ 3 điểm). Cách chặn thật trước hạn: xin gói Team (§2).
+> **Người dùng chốt 2026-12-12:** chỉ cần **không cho push thẳng** vào `main` (2026-12-15 bỏ `develop`, PQ-817); mọi thay đổi phải qua PR. Không bắt buộc review, không bắt buộc CI xanh: CI chỉ để tham khảo. Cách làm: **một ruleset** nhắm cả hai nhánh, bật 3 rule. **Vướng:** organization đang ở gói **Free**, repo private không bật được ruleset (lỗi `403`). **Không được chuyển public để lách:** TW-E02 cấm public sớm hơn 24 giờ trước hạn nộp (P2, trừ 3 điểm). Cách chặn thật trước hạn: xin gói Team (§2).
 
 **Điều hướng:** ⬆ [[sandbox/planning/plan-milestone-2/plan-m2-07-repository-initialization/00-index|PLAN-M2-07]] · ← Prev [[sandbox/planning/plan-milestone-2/plan-m2-07-repository-initialization/02-pending-questions/00-index|Pending Questions]] · Next → [[sandbox/planning/plan-milestone-2/plan-m2-07-repository-initialization/04-rollout/00-index|Rollout]]
 
 ## 1. Rule cần bật
 
-Một ruleset tên `protect-develop-main`, target hai nhánh `develop` và `main`:
+Một ruleset tên `protect-main`, target nhánh `main`:
 
 | Rule trên GitHub | Bật | Để làm gì |
 |---|---|---|
@@ -46,8 +46,8 @@ Có gói Team (A) thì làm §3 ngay.
 ### 3.1. Trên web (từng repo)
 
 1. Vào repo → **Settings** → **Rules** → **Rulesets** → **New ruleset** → **New branch ruleset**.
-2. **Ruleset name:** `protect-develop-main`. **Enforcement status:** **Active**.
-3. **Target branches** → **Add target** → **Include by pattern** → gõ `develop`; thêm lần nữa với `main`.
+2. **Ruleset name:** `protect-main`. **Enforcement status:** **Active**.
+3. **Target branches** → **Add target** → **Include by pattern** → gõ `main`.
 4. Tick **Restrict deletions** và **Block force pushes**.
 5. Tick **Require a pull request before merging**, đặt **Required approvals** là **0**.
 6. Không tick **Require status checks to pass**. Bấm **Create**.
@@ -61,10 +61,10 @@ for r in pps-provider-client pps-discovery-service pps-gateway-service pps-accou
          pps-event-notification-service pps-pms-integration-service pps-deploy; do
   gh api -X POST "repos/$ORG/$r/rulesets" --input - <<'EOF'
 {
-  "name": "protect-develop-main",
+  "name": "protect-main",
   "target": "branch",
   "enforcement": "active",
-  "conditions": { "ref_name": { "include": ["refs/heads/develop", "refs/heads/main"], "exclude": [] } },
+  "conditions": { "ref_name": { "include": ["refs/heads/main"], "exclude": [] } },
   "bypass_actors": [],
   "rules": [
     { "type": "deletion" },
@@ -88,10 +88,10 @@ Có gói Team thì làm một lần ở cấp organization thay cho 11 lần: or
 
 | Thử | Kết quả đúng |
 |---|---|
-| Từ máy: commit rồi `git push origin develop` | Bị từ chối, báo `GH013: Repository rule violations` |
+| Từ máy: commit rồi `git push origin main` | Bị từ chối, báo `GH013: Repository rule violations` |
 | Như trên với `main` | Bị từ chối |
-| Mở PR từ `feature/x` vào `develop`, CI đỏ | Vẫn bấm Merge được (CI chỉ tham khảo) |
-| Xem cấu hình | `gh api repos/$ORG/<repo>/rulesets --jq '.[].name'` ra `protect-develop-main` |
+| Mở PR từ `feature/x` vào `main`, CI đỏ | Vẫn bấm Merge được (GitHub không ép; R2 là quy ước) |
+| Xem cấu hình | `gh api repos/$ORG/<repo>/rulesets --jq '.[].name'` ra `protect-main` |
 
 ## 5. Theo dõi theo repo
 

@@ -24,7 +24,8 @@ updated: 2026-12-15
 
 ```bash
 scripts/gen-secrets.sh m5
-scp -r machines/m5/. m5:/opt/pps/m5/ && scp .secrets/m5.env m5:/opt/pps/m5/.env && ssh m5 'chmod 600 /opt/pps/m5/.env'
+scripts/build-env.sh m5          # .secrets/env-m5; lần đầu điền HOST_TS_IP rồi chạy lại
+scp -r machines/m5/. m5:/opt/pps/m5/ && scp .secrets/env-m5 m5:/opt/pps/m5/.env && ssh m5 'chmod 600 /opt/pps/m5/.env'
 ssh m5 'cd /opt/pps/m5 && docker compose up -d pms-postgres pms-redis && docker compose ps'
 ```
 

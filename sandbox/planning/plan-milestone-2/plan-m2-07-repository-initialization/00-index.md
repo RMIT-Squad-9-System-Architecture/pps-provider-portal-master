@@ -19,7 +19,7 @@ updated: 2026-12-15
 |---|---|---|
 | 01 | [[sandbox/planning/plan-milestone-2/plan-m2-07-repository-initialization/01-init-summary\|Tóm tắt khởi tạo repo]] | Phần 1: danh sách repo và port, trạng thái, việc còn sót, tra số mục §0 → §10 |
 | 02 | [[sandbox/planning/plan-milestone-2/plan-m2-07-repository-initialization/02-pending-questions/00-index\|📁 Pending Questions]] | PQ-801 trở đi |
-| 03 | [[sandbox/planning/plan-milestone-2/plan-m2-07-repository-initialization/03-branch-protection\|Chặn push thẳng]] | Ruleset `develop`, `main`; chờ gói Team |
+| 03 | [[sandbox/planning/plan-milestone-2/plan-m2-07-repository-initialization/03-branch-protection\|Chặn push thẳng]] | Ruleset `main` (bỏ `develop`, PQ-817); chờ gói Team |
 | 04 | [[sandbox/planning/plan-milestone-2/plan-m2-07-repository-initialization/04-rollout/00-index\|📁 Rollout infra và CI/CD]] | Phần 2: phạm vi, thiết kế pipeline, guide từng bước trên VM, theo dõi |
 | 05 | [[sandbox/planning/plan-milestone-2/plan-m2-07-repository-initialization/05-plan-status-tracking\|Plan Status Tracking]] | **Trạng thái từng mục** (P1, S0 → S6, PQ): xong, đang làm, bị chặn |
 | 06 | [[sandbox/planning/plan-milestone-2/plan-m2-07-repository-initialization/06-technical-debt\|Technical Debt]] | Việc cố ý hoãn (TD-NN): lý do, rủi ro, lúc phải trả |

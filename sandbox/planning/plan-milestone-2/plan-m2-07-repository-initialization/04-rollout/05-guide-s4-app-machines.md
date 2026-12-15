@@ -81,7 +81,7 @@ echo | openssl s_client -connect app-pp.roomscanner.me:443 -servername app-pp.ro
 
 ## Bước 5. Bật và thử deploy tự động
 
-1. Mở PR nhỏ ở `pps-rating-service` (sửa README) vào `develop`, merge; mở PR `develop` → `main`, merge.
+1. Mở PR nhỏ ở `pps-rating-service` (sửa README) vào `main`, CI xanh rồi merge.
 2. Theo dõi: `gh run list -R $ORG/pps-rating-service -L 2` có `publish` xanh, sau đó `gh run list -R $ORG/pps-deploy -L 1` có `deploy` do `repository_dispatch` chạy.
 3. Thử rollback tay: chạy `deploy.yml` với `service=rating`, tag cũ ở bước 3. Container chạy tag cũ, `healthy`.
 

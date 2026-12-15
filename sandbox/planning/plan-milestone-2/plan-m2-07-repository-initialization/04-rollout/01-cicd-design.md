@@ -16,8 +16,7 @@ updated: 2026-12-15
 
 ```mermaid
 flowchart LR
-    PR["PR vào develop<br/>CI xanh (R2)"] --> D["develop"]
-    D -- "PR develop → main" --> M["main"]
+    PR["PR vào main<br/>CI xanh (R2)"] --> M["main"]
     M --> B["publish: buildx arm64<br/>GHCR :sha-7"]
     B --> X["dispatch → pps-deploy"]
     X --> M1["Máy 1: pull, up,<br/>chờ healthy"]
@@ -28,6 +27,8 @@ flowchart LR
     style RB fill:#fadbd8,stroke:#c0392b,color:#1a1a1a
     style S fill:#e9f7ef,stroke:#27ae60,color:#1a1a1a
 ```
+
+Chỉ một nhánh `main` (PQ-817, 2026-12-15): **merge PR là deploy**, không có `develop`.
 
 | Service | Máy, theo thứ tự rolling | Qua CI |
 |---|---|---|

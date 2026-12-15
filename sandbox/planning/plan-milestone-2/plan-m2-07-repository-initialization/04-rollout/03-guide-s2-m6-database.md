@@ -35,11 +35,13 @@ sudo dnf -y install dnf-plugins-core
 sudo dnf config-manager --add-repo https://download.docker.com/linux/centos/docker-ce.repo
 sudo dnf -y install docker-ce docker-ce-cli containerd.io docker-compose-plugin
 sudo systemctl enable --now docker
-sudo usermod -aG docker bach
+sudo usermod -aG docker $(id -un)
 exit
 ```
 
-**Kiểm** (SSH lại để nhận nhóm mới): `ssh m6 'docker version --format {{.Server.Arch}}; docker compose version'` ra `arm64` và `Docker Compose version v2...`/`v5...`.
+Nếu `dnf` báo xung đột với `runc` hoặc `podman`: chạy lại lệnh cài với `--allowerasing`.
+
+**Kiểm** (SSH lại để nhận nhóm mới): `ssh m6 'docker version --format {{.Server.Arch}}; docker compose version; docker info --format "{{.SecurityOptions}}"'` ra `arm64`, `Docker Compose version v2...`/`v5...`, và **không** có `name=selinux` (Docker không bật SELinux cho container nên thư mục `tls`, `init` gắn vào đọc được; nếu có thì báo Claude thêm `:z`).
 
 ## Bước 3. Tường lửa và kernel
 
@@ -50,11 +52,13 @@ sudo firewall-cmd --permanent --zone=trusted --add-interface=tailscale0
 sudo firewall-cmd --permanent --add-port=41641/udp
 sudo firewall-cmd --reload
 echo 'vm.max_map_count=262144' | sudo tee /etc/sysctl.d/99-elasticsearch.conf
-sudo sysctl --system | grep max_map_count
-sudo install -d -o bachluong -g bachluong /opt/pps/m6
+# Docker có thể khởi động trước khi Tailscale có IP (sau reboot): cho phép bind trước IP đó
+echo 'net.ipv4.ip_nonlocal_bind=1' | sudo tee /etc/sysctl.d/98-nonlocal-bind.conf
+sudo sysctl --system | grep -E 'max_map_count|ip_nonlocal_bind'
+sudo install -d -o $(id -un) -g $(id -gn) /opt/pps/m6
 ```
 
-**Kiểm:** `sudo firewall-cmd --get-active-zones` có `trusted` chứa `tailscale0`; `sysctl vm.max_map_count` ra `262144`. Không mở cổng DB nào ở zone `public`.
+**Kiểm:** `sudo firewall-cmd --get-active-zones` có `trusted` chứa `tailscale0`; `sysctl vm.max_map_count net.ipv4.ip_nonlocal_bind` ra `262144` và `1`. Không mở cổng DB nào ở zone `public`.
 
 ## Bước 4. Chứng chỉ TLS (trên laptop)
 
@@ -63,7 +67,10 @@ Khóa CA chỉ nằm trên laptop ([[sandbox/handoffs/handoffs-milestone-2/ho-m2
 ```bash
 TS_M6=$(ssh m6 'tailscale ip -4')
 scripts/sign-cert.sh pp-m6-db "$TS_M6"     # ra .secrets/tls/pp-m6-db.crt, .key, ca.crt
-scp -r .secrets/tls m6:/opt/pps/m6/
+# Chỉ chép 3 file của Máy 6 (thư mục .secrets/tls còn chứa khóa máy khác), khóa để quyền 600
+ssh m6 'install -d -m 700 /opt/pps/m6/tls'
+scp .secrets/tls/pp-m6-db.crt .secrets/tls/pp-m6-db.key .secrets/tls/ca.crt m6:/opt/pps/m6/tls/
+ssh m6 'chmod 600 /opt/pps/m6/tls/pp-m6-db.key'
 ```
 
 **Kiểm:** `openssl verify -CAfile .secrets/tls/ca.crt .secrets/tls/pp-m6-db.crt` ra `OK`; `openssl x509 -in .secrets/tls/pp-m6-db.crt -noout -ext subjectAltName` có IP Tailscale của Máy 6.
@@ -71,10 +78,13 @@ scp -r .secrets/tls m6:/opt/pps/m6/
 ## Bước 5. Mật khẩu và file `.env`
 
 ```bash
-scripts/gen-secrets.sh m6        # ra .secrets/m6.env: mật khẩu ngẫu nhiên cho user app, user migration, Redis, ES
-scp .secrets/m6.env m6:/opt/pps/m6/.env
+scripts/gen-secrets.sh m6        # ra .secrets/m6.env: mật khẩu ngẫu nhiên cho 15 user DB, Redis, ES, user chỉ đọc
+scripts/build-env.sh m6          # ra .secrets/env-m6; lần đầu báo thiếu HOST_TS_IP (exit 3)
+# Điền IP mà không mở file (cùng shell với bước 4, đã có TS_M6):
+sed -i "s/^HOST_TS_IP=.*/HOST_TS_IP=$TS_M6/" .secrets/env-m6 && scripts/build-env.sh m6   # ra "complete"
+scp .secrets/env-m6 m6:/opt/pps/m6/.env
 ssh m6 'chmod 600 /opt/pps/m6/.env'
-scp -r machines/m6/. m6:/opt/pps/m6/
+scp -r machines/m6/compose.yaml machines/m6/init m6:/opt/pps/m6/
 ```
 
 Chép từng dòng của `.secrets/m6.env` vào env pool (mục bí mật), STT 20, 24, 25. Không dán vào chat.
@@ -88,16 +98,25 @@ Trên m6, `cd /opt/pps/m6`:
 | Lượt | Lệnh | Kiểm |
 |---|---|---|
 | a | `docker compose up -d pg-account-vn` | `docker compose ps` ra `healthy` sau khoảng 30 giây; `docker compose logs pg-account-vn \| tail` không có `FATAL` |
-| b | `docker compose up -d` (cả 15 PostgreSQL, 4 Redis, ES) | `docker compose ps --format '{{.Name}} {{.Health}}'`: mọi dòng `healthy` (ES có thể mất 2 phút) |
+| b | `docker compose up -d` (cả 15 PostgreSQL, 4 Redis, ES; có thể chờ tới 6 phút vì `es-init` đợi ES) | `docker compose ps -a --format 'table {{.Name}}\t{{.State}}\t{{.Health}}'`: 20 dòng `healthy`, `tls-init` và `es-init` `exited` (mã 0); `docker compose logs es-init` có 4 dòng `ok _security/...` |
 | c | `free -h; docker stats --no-stream --format '{{.Name}} {{.MemUsage}}'` | Còn trống ít nhất 2 GB; ES dưới 1,5 GB |
-| d | `sudo ss -ltnp \| grep -E ':54(1[1-9]\|2[0-5])\|:638[1-4]\|:9200'` | Mọi cổng nghe trên IP `100.x`, **không** `0.0.0.0` |
+| d | Lệnh ở khối dưới bảng | Mọi cổng nghe trên IP `100.x`, **không** `0.0.0.0` hay `[::]` |
 
-Lỗi hay gặp: PostgreSQL báo `private key file has group or world access` → quyền file key sai, chạy lại bước 4 (script đặt quyền đúng cho từng image). ES báo `max virtual memory areas` → bước 3 chưa áp dụng.
+Lượt d (gõ nguyên văn):
+
+```bash
+sudo ss -ltnp | grep -E ':54(1[1-9]|2[0-5])|:638[1-4]|:9200'
+```
+
+Lỗi hay gặp:
+- PostgreSQL báo `private key file has group or world access` hoặc không đọc được `server.key`: chạy `docker compose up tls-init`. Lần khởi động đầu đã hỏng thì volume dữ liệu chỉ tạo dở (không có database, không có `pp_readonly`), phải xóa rồi bật lại: `docker compose rm -sf <service> && docker volume rm pps-m6_<service>-data && docker compose up -d <service>`.
+- ES thoát mã 78 hoặc báo `max virtual memory areas`: bước 3 chưa áp dụng.
+- ES báo `AccessDeniedException certs/...`: chạy lại `docker compose up tls-init`.
 
 ## Bước 7. Kiểm từ Máy 1 qua Tailscale
 
 ```bash
-scripts/check-m6.sh m1     # chạy từ laptop; dùng .secrets/m6.env, chạy client trong container tạm trên m1
+scripts/check-m6.sh m1     # chạy từ laptop; dùng .secrets/env-m6, chạy client trong container tạm trên m1
 ```
 
 **Kiểm:** 15 dòng `OK pg <cổng> <database> verify-full`, 4 dòng `OK redis <cổng> tls`, 1 dòng `OK es 9200 green|yellow`. Dòng `FAIL` nào thì gửi Claude dòng đó.

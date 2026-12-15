@@ -12,3 +12,6 @@
 .env
 .env.*
 !*.example
+
+# Log của scripts/pps-repos.sh: chỉ ở máy cá nhân
+/scripts/logs/

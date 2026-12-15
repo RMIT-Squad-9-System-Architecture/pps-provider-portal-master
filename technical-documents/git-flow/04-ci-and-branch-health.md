@@ -2,12 +2,12 @@
 tags: [technical-documents, git-flow, ci, github-actions, pps]
 aliases: [CI & Branch Health, Hướng dẫn CI]
 created: 2026-12-12
-updated: 2026-12-12
+updated: 2026-12-15
 ---
 # 🩺 CI & Branch Health
 
 > [!abstract] TL;DR
-> Mỗi repo `pps-*` có workflow **CI** (GitHub Actions). CI chạy khi mở hoặc cập nhật PR vào `develop`/`main`, và chạy lại sau khi merge. CI **chỉ để tham khảo**: đỏ vẫn merge được (người dùng chốt 2026-12-12). Quy ước của team: **thấy `develop` đỏ thì sửa trước, chưa merge thêm gì vào repo đó**.
+> Mỗi repo `pps-*` có workflow **CI** (GitHub Actions). CI chạy khi mở hoặc cập nhật PR vào `main`, và khi merge vào `main` thì build image, deploy (PQ-817, 2026-12-15: bỏ `develop`). **CI xanh mới merge** (R2, 2026-12-13, thay quy ước "chỉ tham khảo" ngày 2026-12-12). Quy ước của team: **thấy `main` đỏ thì sửa trước, chưa merge thêm gì vào repo đó**.
 
 **Điều hướng:** [[technical-documents/git-flow/00-index|🏠 Git Flow]] · ← Prev [[technical-documents/git-flow/03-release-and-freeze|Release & Freeze]]
 
@@ -15,8 +15,8 @@ updated: 2026-12-12
 
 | Sự kiện | Chạy trên |
 |---|---|
-| Mở PR vào `develop` hoặc `main`, hoặc push thêm commit vào nhánh của PR đó | Nhánh của PR |
-| Merge (push) vào `develop` hoặc `main` | Nhánh đích |
+| Mở PR vào `main`, hoặc push thêm commit vào nhánh của PR đó | Nhánh của PR |
+| Merge (push) vào `main` | `main`: chạy lại test, build image `arm64`, đẩy GHCR, gọi deploy (Rollout S1-03) |
 | Push lên nhánh chưa mở PR | Không chạy |
 
 | Loại repo | Job | Việc |
@@ -27,7 +27,7 @@ updated: 2026-12-12
 | `pps-provider-client` | `docker` | `docker build` (không push) |
 | `pps-deploy` | `compose` | Kiểm `docker-compose.yml` hợp lệ, không dùng tag `latest` |
 
-File workflow: `.github/workflows/ci.yml` trong từng repo. CI không build-push image và không deploy.
+File workflow: `.github/workflows/ci.yml` trong từng repo. Job `publish` (build-push image, dispatch `pps-deploy`) chỉ chạy khi merge `main`: [[sandbox/planning/plan-milestone-2/plan-m2-07-repository-initialization/04-rollout/01-cicd-design\|Thiết kế CI/CD]].
 
 ## 2. Xem nhánh có "khỏe" không
 
@@ -35,8 +35,8 @@ Nhánh khỏe là **lượt CI mới nhất trên nhánh đó xanh**.
 
 | Cách | Ở đâu |
 |---|---|
-| Trang repo | Chọn nhánh `develop`; cạnh commit mới nhất có ✅ xanh, ❌ đỏ, 🟡 đang chạy. Bấm vào để xem job |
-| Tab **Actions** | Lọc **Branch: develop** để xem lịch sử, ví dụ `https://github.com/RMIT-Squad-9-System-Architecture/<repo>/actions?query=branch%3Adevelop` |
+| Trang repo | Chọn nhánh `main`; cạnh commit mới nhất có ✅ xanh, ❌ đỏ, 🟡 đang chạy. Bấm vào để xem job |
+| Tab **Actions** | Lọc **Branch: main** để xem lịch sử, ví dụ `https://github.com/RMIT-Squad-9-System-Architecture/<repo>/actions?query=branch%3Amain` |
 | Trang **Branches** | `https://github.com/RMIT-Squad-9-System-Architecture/<repo>/branches`, dấu trạng thái cạnh từng nhánh |
 | PR của mình | Tab **Checks**, hoặc khung trạng thái cuối tab **Conversation** |
 
@@ -45,12 +45,12 @@ Xem cả 11 repo một lúc (cần `gh` CLI đã `gh auth login`):
 ```bash
 ORG=RMIT-Squad-9-System-Architecture
 for r in $(gh repo list $ORG --limit 50 --json name -q '.[].name' | grep '^pps-'); do
-  printf "%-32s %s\n" $r "$(gh run list -R $ORG/$r --branch develop --limit 1 \
+  printf "%-32s %s\n" $r "$(gh run list -R $ORG/$r --branch main --limit 1 \
     --json conclusion,displayTitle -q '.[0] | "\(.conclusion) | \(.displayTitle)"')"
 done
 ```
 
-Mỗi repo một dòng `success | ...` hoặc `failure | ...`. Dòng trống nghĩa là nhánh chưa có lượt chạy nào (ví dụ `main` trước lần release đầu).
+Mỗi repo một dòng `success | ...` hoặc `failure | ...`. Dòng trống nghĩa là nhánh chưa có lượt chạy nào.
 
 ## 3. Thao tác với một lượt chạy
 
@@ -65,16 +65,16 @@ Lượt mới trên cùng nhánh tự hủy lượt cũ đang chạy (`concurren
 
 ## 4. Quy trình khi làm task
 
-1. Tạo nhánh từ `develop` mới nhất: `git switch develop && git pull && git switch -c feature/<tên>`.
+1. Tạo nhánh từ `main` mới nhất: `git switch main && git pull && git switch -c feature/<tên>`.
 2. Trước khi push, chạy trên máy đúng những gì CI chạy:
    - Backend: `./mvnw verify` (cần Docker cho Testcontainers).
    - Frontend: `npm run lint && npm run build`.
-3. Mở PR vào `develop`, điền template, chờ tab **Checks**.
+3. Mở PR vào `main`, điền template, chờ tab **Checks**.
 4. CI đỏ: đọc log (§3), sửa, push thêm commit vào cùng nhánh; CI tự chạy lại.
-5. Merge bằng **Create a merge commit** (repo chỉ cho cách này). Nhánh tự xóa sau merge.
-6. Sau merge, xem lượt CI trên `develop` (§2). Đỏ thì người vừa merge mở PR sửa ngay.
+5. CI xanh mới merge (R2), bằng **Create a merge commit** (repo chỉ cho cách này). Nhánh tự xóa sau merge. **Merge là deploy**: báo kênh squad (R7).
+6. Sau merge, xem lượt CI trên `main` (§2) và lượt deploy ở `pps-deploy`. Đỏ thì người vừa merge mở PR sửa hoặc revert ngay.
 
-## 5. Khi `develop` đỏ
+## 5. Khi `main` đỏ hoặc deploy lỗi
 
 | Bước | Ai |
 |---|---|
@@ -99,9 +99,9 @@ Repo chỉ cho merge commit để giữ commit gốc của từng người, nên
 
 | Mục | Trạng thái |
 |---|---|
-| Chặn push thẳng vào `develop`, `main` | Chưa bật: organization gói Free (xem [[sandbox/planning/plan-milestone-2/plan-m2-07-repository-initialization/03-branch-protection\|Branch Protection]]). Tạm là quy ước |
-| CI bắt buộc xanh mới merge | Không áp dụng, theo quyết định 2026-12-12 |
-| CD (build-push image, deploy tự động) | Không có; đề bài không chấm CI/CD, chỉ chấm kết quả deploy |
+| Chặn push thẳng vào `main` | Chưa bật: organization gói Free (xem [[sandbox/planning/plan-milestone-2/plan-m2-07-repository-initialization/03-branch-protection\|Branch Protection]]). Tạm là quy ước |
+| CI bắt buộc xanh mới merge | Quy tắc R2; GitHub chưa ép được (gói Free), tự giữ |
+| CD (build-push image, deploy tự động) | Đang làm ở Rollout S1 (S1-02, S1-03, S1-05) |
 
 ## 🔗 Liên kết kiến thức
 - [[technical-documents/git-flow/01-branching-model|Branching Model]]

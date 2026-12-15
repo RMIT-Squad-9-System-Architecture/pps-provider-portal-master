@@ -18,11 +18,11 @@ updated: 2026-12-15
 
 | Nhóm | Xong / tổng | Trạng thái | Đang chặn |
 |---|---|---|---|
-| P1 Khởi tạo repo | 6 / 9 | 🟡 | Gói Team (P1-07) |
+| P1 Khởi tạo repo | 7 / 9 | 🟡 | Gói Team (P1-07) |
 | S0 Chuẩn bị | 4 / 5 | ✅ | S0-2 hoãn (TD-01), S0-3 chuyển sang S0b |
 | S0b Domain, DNS | 7 / 7 | ✅ | - |
-| S1 Code pipeline | 0 / 12 | ⬜ | - |
-| S2 Máy 6 | 0 / 9 | ⬜ | S0, S1 |
+| S1 Code pipeline | 15 / 15 | ✅ | Mọi PR đã merge 2026-12-15; `deploy` chờ secret `ENV_M*` (S2 → S5) |
+| S2 Máy 6 | 6 / 9 | 🟡 | Env pool STT 20, 24, 25 (người dùng); S2-9 chờ T7 |
 | S3 Máy 4 | 1 / 8 | 🟡 | S3-0 chờ Lam (danh sách user, giờ chuyển) |
 | S4 Máy 1, 2, 3 | 0 / 6 | ⬜ | S2, S3 |
 | S5 Máy 5 | 0 / 5 | ⬜ | S0, S1-10, TD-01 |
@@ -41,8 +41,8 @@ updated: 2026-12-15
 | P1-04 | Dockerfile, healthcheck, user không root | Claude | ✅ | 2026-12-12 | CI `docker build` xanh |
 | P1-05 | CI trên PR và khi merge (11 repo) | Claude | ✅ | 2026-12-12 | 11/11 run `success` |
 | P1-06 | Compose local `pps-deploy` | Claude | ✅ | 2026-12-12 | `pps-deploy` PR #1 |
-| P1-07 | Chặn push thẳng `develop`, `main` | Người dùng | ⛔ | | Chờ gói Team, [[sandbox/planning/plan-milestone-2/plan-m2-07-repository-initialization/03-branch-protection\|03]] |
-| P1-08 | Merge `chore/split-config-profiles` (9 repo, `pps-deploy`) | Claude PR, người dùng merge | ⬜ | | Gộp vào S1-01 |
+| P1-07 | Chặn push thẳng `main` (bỏ `develop`, PQ-817) | Người dùng | ⛔ | | Chờ gói Team, [[sandbox/planning/plan-milestone-2/plan-m2-07-repository-initialization/03-branch-protection\|03]] |
+| P1-08 | Merge `chore/split-config-profiles` (9 repo, `pps-deploy`) | Claude PR, người dùng merge | ✅ | 2026-12-15 | Gộp vào PR S1 (9 repo #3/#4, `pps-deploy` #4), đã merge |
 | P1-09 | Chạy cả stack Compose local trên laptop | Người dùng | ⛔ | | Ổ C đầy, WSL 4 GB |
 
 ## S0. Chuẩn bị ([[sandbox/planning/plan-milestone-2/plan-m2-07-repository-initialization/04-rollout/02-guide-s0-prepare\|Guide]])
@@ -72,31 +72,34 @@ updated: 2026-12-15
 
 | ID | Việc | Ai | Trạng thái | Ngày | Bằng chứng, ghi chú |
 |---|---|---|---|---|---|
-| S1-01 | PR tách profile, bỏ `dev`, Eureka theo IP Tailscale, Discovery 2 peer (C1 → C3) | Claude PR, người dùng merge | ⬜ | | 9 repo, PQ-811 |
-| S1-02 | Dockerfile build native, runtime `arm64` | Claude PR | ⬜ | | 10 repo |
-| S1-03 | `ci.yml` job `publish` (GHCR `sha-<7>`) và dispatch | Claude PR | ⬜ | | 10 repo |
-| S1-04 | Frontend build với `api-pp.roomscanner.me` | Claude PR | ⬜ | | |
-| S1-05 | `pps-deploy`: `machines/*` (gồm `m4-shared/kafka` theo mẫu Lam), `scripts/*`, `deploy.yml`, `.secrets/` gitignore, hook | Claude PR | ⬜ | | |
-| S1-06 | Biến mới vào DevOps registry | Claude | ⬜ | | |
-| S1-07 | Kiểm: `publish` xanh, image `arm64` trên GHCR, `deploy` được gọi | Người dùng | ⬜ | | Thử bằng `pps-rating-service` |
-| S1-08 | TLS Redis, ES bằng SSL bundle CA nội bộ (C4) | Claude PR | ⬜ | | Account, Search, Booking, Gateway |
-| S1-09 | Gateway: CORS `PP_FE_ORIGIN`, trusted proxies (C8) | Claude PR | ⬜ | | |
-| S1-10 | Skeleton Shared PMS `pms-service/` trong `pms-master`, Dockerfile, CI tag `pms-v*`, `machines/m5` | Claude PR, người dùng merge | ⬜ | | Báo các squad trước khi merge (repo chung) |
-| S1-11 | `pps-deploy/monitoring/datadog/`: compose agent (`mem_limit 320m`, bật log container PP, tắt APM, process, lọc container Máy 4, 5), `http_check` Máy 1, dashboard JSON | Claude PR, người dùng merge | ⬜ | | PQ-814 |
-| S1-12 | `scripts/create-readonly.sh`: `pp_readonly` 15 PostgreSQL, Redis ACL `readonly`, ES `viewer` | Claude PR, người dùng merge | ⬜ | | PQ-815 |
+| S1-01 | PR tách profile, bỏ `dev`, Eureka theo IP Tailscale, Discovery 2 peer (C1 → C3) | Claude PR, người dùng merge | ✅ | 2026-12-15 | PR `feature/bach/s1-deploy-ready` ở 9 repo Spring (#3 mỗi repo, `pps-rating-service` #4): bỏ `dev`, `eureka.instance.ip-address: ${HOST_TS_IP}`, Discovery 2 peer `EUREKA_HOSTNAME`/`EUREKA_PEER_URL`; CI xanh, chờ merge. Đã merge 2026-12-15. |
+| S1-02 | Dockerfile build native, runtime `arm64` | Claude PR | ✅ | 2026-12-15 | 10 PR (9 Spring #3/#4, `pps-provider-client` #3): build stage `$BUILDPLATFORM`, runtime arm64; job `docker` build `linux/arm64` xanh cả 10. Đã merge 2026-12-15. |
+| S1-03 | `ci.yml` job `publish` (GHCR `sha-<7>`) và dispatch | Claude PR | ✅ | 2026-12-15 | 10 PR như S1-02: job `publish` (chỉ push `main`) đẩy GHCR `sha-<7>` rồi dispatch `deploy`; trigger `main` (PQ-817); chạy thật sau merge (S1-07). Đã merge 2026-12-15. |
+| S1-04 | Frontend build với `api-pp.roomscanner.me` | Claude PR | ✅ | 2026-12-15 | `pps-provider-client` #3: CI truyền `VITE_API_BASE_URL=https://api-pp.roomscanner.me`; CI xanh. Đã merge 2026-12-15; `publish` xanh, image arm64 lên GHCR. |
+| S1-05 | `pps-deploy`: `machines/*` (gồm `m4-shared/kafka` theo mẫu Lam), `scripts/*`, `deploy.yml`, `.secrets/` gitignore, hook | Claude PR | ✅ | 2026-12-15 | `pps-deploy` #3 (C1: hook, `.secrets/`, `gen-secrets`, `sign-cert`, `build-env`; CI xanh) và #4 (chứa #3: `machines/m1`→`m6`, `m4-shared` Kafka + Edge, `deploy.yml`, `remote-deploy.sh`, `check-m6`, `check-kafka`, `status`; 8 Compose hợp lệ, smoke 10/10). Merge #3 trước. #3, #4 đã merge 2026-12-15. |
+| S1-06 | Biến mới vào DevOps registry | Claude | ✅ | 2026-12-15 | Mục "Biến deploy" ở DevOps registry: `HOST_TS_IP`, `M4_TS_IP`, `M6_TS_IP`, `EUREKA_PEER_URL`, `PP_KAFKA_PP_PASSWORD`, user CP, readonly, `ENV_M*`, `DEPLOY_SSH_*`, `GHCR_READ_*`, `PPS_DEPLOY_DISPATCH_TOKEN`, `TAG_*`; `TRUSTED_PROXY_CIDRS` bỏ (giá trị cố định dải Docker) |
+| S1-07 | Kiểm: `publish` xanh, image `arm64` trên GHCR, `deploy` được gọi | Người dùng | ✅ | 2026-12-15 | Kiểm bằng `pps-rating-service` #4 (merge 2026-12-15): `publish` xanh, image `linux/arm64` lên GHCR, `repository_dispatch` gọi `deploy.yml`, job `plan` đúng; job `deploy` dừng ở kiểm secret (`ENV_M1` chưa có, đúng dự kiến tới S4), chưa SSH vào máy nào |
+| S1-08 | TLS Redis, ES bằng SSL bundle CA nội bộ (C4) | Claude PR | ✅ | 2026-12-15 | PR `feature/bach/s1-deploy-ready` ở 9 repo Spring (#3 mỗi repo, `pps-rating-service` #4): SSL bundle `pp-internal` cho Redis (Account, Booking, Search, Gateway) và ES (Search); JDBC `verify-full` ở Compose Máy 1, 2. Đã merge 2026-12-15. |
+| S1-09 | Gateway: CORS `PP_FE_ORIGIN`, trusted proxies (C8) | Claude PR | ✅ | 2026-12-15 | `pps-gateway-service` #3: CORS `pps.cors.allowed-origins: ${PP_FE_ORIGIN}`, `CorsTests` 2/2, trusted proxies dải Docker; CI xanh. Đã merge 2026-12-15. |
+| S1-10 | Skeleton Shared PMS `pms-service/` trong `pms-master`, Dockerfile, CI tag `pms-v*`, `machines/m5` | Claude PR, người dùng merge | ✅ | 2026-12-15 | `pms-master` #17: `pms-service/` (Boot 4.2.0, port 9000, `/api/v1/status`, OpenAPI), workflow `pms-service.yml` tag `pms-v*`; `mvn verify` 3/3; `machines/m5` ở `pps-deploy` #4. Báo kênh các squad trước khi merge. Đã merge 2026-12-15 (chưa đẩy tag, chưa deploy). |
+| S1-11 | `pps-deploy/monitoring/datadog/`: compose agent (`mem_limit 320m`, bật log container PP, tắt APM, process, lọc container Máy 4, 5), `http_check` Máy 1, dashboard JSON | Claude PR, người dùng merge | ✅ | 2026-12-15 | `pps-deploy` #4: `monitoring/datadog/` (agent 320m, chỉ log + metric, lọc container Máy 4, 5 qua `.env`, `http_check` 3 tên miền từ Máy 1, `dashboard-pps-main.json`). Đã merge 2026-12-15. |
+| S1-12 | `scripts/create-readonly.sh`: `pp_readonly` 15 PostgreSQL, Redis ACL `readonly`, ES `viewer` | Claude PR, người dùng merge | ✅ | 2026-12-15 | `pps-deploy` #4: `pp_readonly` qua `machines/m6/init/10-readonly.sh` và `scripts/create-readonly.sh`, Redis user `readonly` (+@read), ES `pp_viewer` (es-init). Đã merge 2026-12-15. |
+| S1-13 | PR `develop` → `main` ở 11 repo (gộp commit khởi tạo), PQ-817 | Claude PR, người dùng merge | ✅ | 2026-12-15 | 11 PR `develop` → `main` (#2, `pps-rating-service` #3), CI xanh cả 11, merge commit; `develop` không còn commit nào `main` chưa có |
+| S1-14 | Đổi nhánh mặc định 11 repo sang `main`, xóa `develop`; `chore/split-config-profiles` mở PR vào `main` | Claude (`gh`, người dùng đồng ý) | ✅ | 2026-12-15 | 11 repo nhánh mặc định `main`, `develop` đã xóa trên GitHub (kiểm trước: không commit riêng, không PR vào `develop`). Clone `codebase/` trên laptop Luong Chi Bach đã đồng bộ, xóa `develop` cục bộ. `chore/split-config-profiles` (10 repo) hơn `main` 1 → 2 commit, mở PR vào `main` ở S1-01 |
+| S1-15 | Báo kênh squad: tách nhánh từ `main`, PR vào `main`, merge là deploy | Người dùng | ✅ | 2026-12-15 | Người dùng đã báo kênh squad |
 
 ## S2. Máy 6 ([[sandbox/planning/plan-milestone-2/plan-m2-07-repository-initialization/04-rollout/03-guide-s2-m6-database\|Guide]])
 
 | ID | Việc | Ai | Trạng thái | Ngày | Bằng chứng, ghi chú |
 |---|---|---|---|---|---|
-| S2-1 | Xem máy, nới đĩa nếu cần | Người dùng | ⬜ | | |
-| S2-2 | Cài Docker, Compose (`arm64`) | Người dùng | ⬜ | | |
-| S2-3 | Tường lửa Tailscale, `vm.max_map_count`, `/opt/pps/m6` | Người dùng | ⬜ | | |
-| S2-4 | Chứng chỉ TLS Máy 6 (ký trên laptop) | Người dùng | ⬜ | | |
-| S2-5 | Mật khẩu, `.env`, chép `machines/m6`; env pool STT 20, 24, 25 | Người dùng | ⬜ | | |
-| S2-6 | Bật 15 PostgreSQL, 4 Redis, ES, tất cả `healthy`, chỉ nghe `100.x` | Người dùng | ⬜ | | |
-| S2-7 | `check-m6.sh m1`: 20 dòng `OK` | Người dùng | ⬜ | | |
-| S2-8 | Cập nhật runbook Máy 6, env pool | Người dùng | ⬜ | | |
+| S2-1 | Xem máy, nới đĩa nếu cần | Người dùng | ✅ | 2026-12-15 | Oracle Linux 9.8 aarch64, 2 CPU, RAM 10 GiB (trống 9,6), `/` 30 GB còn 20 GB (không nới được: phần còn lại là `/var/oled`), SELinux Enforcing, chưa Docker. Trước S2: `pps-deploy` #5 (log, `check-m6` kéo image trước) đã merge |
+| S2-2 | Cài Docker, Compose (`arm64`) | Người dùng | ✅ | 2026-12-15 | Docker 29.10.2, Compose v5.8.1, `arm64`; không có `name=selinux` (bind mount không cần `:z`) |
+| S2-3 | Tường lửa Tailscale, `vm.max_map_count`, `/opt/pps/m6` | Claude, người dùng | ✅ | 2026-12-15 | `tailscale0` ở zone `trusted`, `41641/udp`; `vm.max_map_count=262144`, `net.ipv4.ip_nonlocal_bind=1`; `/opt/pps/m6` của `bachluong` |
+| S2-4 | Chứng chỉ TLS Máy 6 (ký trên laptop) | Claude, người dùng | ✅ | 2026-12-15 | `pp-m6-db.crt` ký bằng CA nội bộ, `verify` OK, SAN `DNS:pp-m6-db` và IP Tailscale Máy 6, hết hạn 2028-01-19; chép 3 file, khóa 600 |
+| S2-5 | Mật khẩu, `.env`, chép `machines/m6`; env pool STT 20, 24, 25 | Người dùng | 🟡 | 2026-12-15 | `gen-secrets m6` 24 mật khẩu, `build-env m6` complete, `.env` 600 trên máy, `docker compose config` valid. **Còn:** người dùng chép mật khẩu vào env pool STT 20, 24, 25 |
+| S2-6 | Bật 15 PostgreSQL, 4 Redis, ES, tất cả `healthy`, chỉ nghe `100.x` | Claude, người dùng | ✅ | 2026-12-15 | 20 container `healthy` (lượt a: `pg-account-vn` 15 giây, SSL on, `pp_readonly` có), `tls-init`, `es-init` exit 0 (4 role/user ES); RAM trống 7,7 GB, container tổng 1,5 GB, ES 1,16 GB; 20 cổng chỉ nghe trên IP Tailscale, 0 cổng `0.0.0.0` |
+| S2-7 | `check-m6.sh m1`: 20 dòng `OK` | Claude, người dùng | ✅ | 2026-12-15 | `check-m6.sh m1`: 15 `OK pg verify-full`, 4 `OK redis tls`, `OK es 9200 green`, exit 0 |
+| S2-8 | Cập nhật runbook Máy 6, env pool | Người dùng | 🟡 | 2026-12-15 | Runbook Máy 6 bước 2 → 9, 11 ✅. **Còn:** env pool STT 20, 24, 25 (bước 12) |
 | S2-9 | Backup hằng ngày lên R2 (W8) | Claude code, người dùng chạy | ⛔ | | Chờ T7 (tài khoản R2) |
 | S2-10 | Xem dữ liệu DB: chuyển sang bước S8 | Người dùng | ⚫ | 2026-12-15 | Tách bước riêng |
 

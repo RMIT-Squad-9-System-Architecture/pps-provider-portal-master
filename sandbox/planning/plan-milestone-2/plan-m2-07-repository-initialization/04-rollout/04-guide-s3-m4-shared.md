@@ -58,7 +58,8 @@ TS_M4=$(ssh m4 'tailscale ip -4')
 scripts/sign-cert.sh shared-m4-gateway "$TS_M4" kafka.roomscanner.me
 scripts/gen-secrets.sh m4        # .secrets/m4.env: admin Kafka, user SCRAM `pp`, user CP, user Eureka PP
 scp -r .secrets/tls machines/m4-shared/. m4:/opt/pps/m4-shared/
-scp .secrets/m4.env m4:/opt/pps/m4-shared/.env && ssh m4 'chmod 600 /opt/pps/m4-shared/.env'
+scripts/build-env.sh m4-shared   # .secrets/env-m4-shared; lần đầu điền HOST_TS_IP (IP Tailscale Máy 4) rồi chạy lại
+scp .secrets/env-m4-shared m4:/opt/pps/m4-shared/.env && ssh m4 'chmod 600 /opt/pps/m4-shared/.env'
 ```
 
 Chép mật khẩu vào env pool STT 15, 27 (mục bí mật). **Kiểm:** `ssh m4 'cd /opt/pps/m4-shared && docker compose config --quiet && echo valid'`.
@@ -108,7 +109,7 @@ Edge Proxy là nginx `stream` nghe 443, đọc tên miền (SNI), chuyển nguy�
 Báo kênh squad trước 30 phút. Trên m4:
 
 ```bash
-cd /opt/pps/m4 && docker compose up -d caddy-api          # phần PP
+# phần PP: caddy-api đã chạy cùng lần deploy gateway (deploy.yml, thư mục /home/deploy/pps)
 cd /opt/pps/m4-shared && docker compose up -d edge        # phần chung
 docker compose logs edge | tail; docker logs caddy-api 2>&1 | grep -i certificate | tail -3
 ```

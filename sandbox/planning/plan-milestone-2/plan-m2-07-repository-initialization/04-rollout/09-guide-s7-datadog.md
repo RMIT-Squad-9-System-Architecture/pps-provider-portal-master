@@ -77,7 +77,9 @@ grep '^DD_' ../../.local/secrets.env | ssh $M 'cat > /opt/pps/datadog/.env && ec
 ssh $M 'cd /opt/pps/datadog && docker compose up -d && sleep 30 && docker exec datadog-agent agent status | grep -E "API Key|Hostname:|docker|http_check" | head'
 ```
 
-Máy 1 có thêm file `conf.d/http_check.d/conf.yaml` (kiểm `app-pp`, `api-pp`, `pms` từ ngoài vào); máy khác không bật.
+Máy 1 bật thêm HTTP check (kiểm `app-pp`, `api-pp`, `pms` từ ngoài vào): `ssh m1 'mv /opt/pps/datadog/conf.d/http_check.d/conf.yaml.m1 /opt/pps/datadog/conf.d/http_check.d/conf.yaml'`; máy khác không bật.
+
+Máy 4, Máy 5 (dùng chung) thêm bộ lọc để chỉ thu container PP và phần chung: `ssh $M 'printf "DD_CONTAINER_EXCLUDE=name:.*\nDD_CONTAINER_INCLUDE=name:^pps-m4 name:^pps-m5 name:^datadog-agent$\n" >> /opt/pps/datadog/.env'` trước khi `docker compose up -d`.
 
 **Kiểm mỗi máy:** `API Key valid`; mục `Logs Agent` báo `Running`; `Hostname:` đúng tên máy (ví dụ `pp-m1-services`); `free -m` còn trên 400 MB sau khi bật. RAM thiếu thì `docker compose down` và báo Claude.
 

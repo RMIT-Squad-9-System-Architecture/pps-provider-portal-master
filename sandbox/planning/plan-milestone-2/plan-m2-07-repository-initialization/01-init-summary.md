@@ -18,7 +18,7 @@ updated: 2026-12-15
 |---|---|
 | Tên repo, group | `pps-<domain>-service`, `pps-provider-client`; group `com.roomscanner`, package `com.roomscanner.pps.<domain>` (PQ-801, PQ-802) |
 | Stack | Spring Boot 4.2.0, Spring Cloud 2026.0.0, Java 21, Maven; OpenFeign cho gọi đồng bộ; Vite, React, TypeScript, Radix UI |
-| Git flow | `develop` mặc định, `main` là bản chạy trên VM; chỉ merge commit; PR template ([[technical-documents/git-flow/01-branching-model\|Branching Model]]) |
+| Git flow | `main` mặc định và là nhánh duy nhất (PQ-817, 2026-12-15; trước đó `develop` mặc định); chỉ merge commit; PR template ([[technical-documents/git-flow/01-branching-model\|Branching Model]]) |
 | Gateway, Discovery | Mỗi team một bản riêng trên Máy 4 (PQ-803) |
 | PMS | Code trong repo chung `pms-master`, PP init; cấu trúc chờ PQ-804 |
 
@@ -45,7 +45,7 @@ Máy theo [[sandbox/handoffs/handoffs-milestone-2/ho-m2-01-oracle-infrastructure
 
 | Task | Trạng thái | Còn sót |
 |---|---|---|
-| 1. GitHub | ✅ 11 repo private, `develop` mặc định, PR template, chỉ merge commit, tự xóa nhánh | Chặn push thẳng: [[sandbox/planning/plan-milestone-2/plan-m2-07-repository-initialization/03-branch-protection\|03]] (gói Free) |
+| 1. GitHub | ✅ 11 repo private, `develop` mặc định (đổi sang `main`: S1-13, S1-14), PR template, chỉ merge commit, tự xóa nhánh | Chặn push thẳng: [[sandbox/planning/plan-milestone-2/plan-m2-07-repository-initialization/03-branch-protection\|03]] (gói Free) |
 | 2. Backend | ✅ 9 repo Spring merge PR #1; L1 package, Feign (interceptor `Authorization`, circuit breaker, timeout); `/actuator/health` công khai | Code nghiệp vụ |
 | 3. Frontend | ✅ Lint, build, test xanh; branding, i18n, mock account pool | `docker build` trên máy chưa kiểm |
 | 4. Containerize, CI | ✅ Dockerfile multi-stage, user không root, healthcheck; CI `verify` + `docker build` trên PR và khi merge | Build `linux/arm64`, đẩy GHCR: Rollout S1 |
@@ -68,8 +68,8 @@ Quy tắc: thiếu biến ở `prod` thì service dừng lúc khởi động; kh
 
 | Sự kiện | Việc chạy |
 |---|---|
-| PR vào `develop`, `main` | Backend `./mvnw verify`; frontend lint, build, test; `docker build` không push |
-| Merge vào `develop`, `main` | Chạy lại trên nhánh đích |
+| PR vào `main` (trước PQ-817: `develop`, `main`) | Backend `./mvnw verify`; frontend lint, build, test; `docker build` không push |
+| Merge vào `main` | Chạy lại trên nhánh đích |
 
 Cách thành viên xem CI: [[technical-documents/git-flow/04-ci-and-branch-health|CI & Branch Health]]. Từ Rollout S1, merge vào `main` thêm bước build `arm64`, đẩy GHCR và deploy (R2: CI phải xanh mới merge).
 

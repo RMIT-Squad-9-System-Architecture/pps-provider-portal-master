@@ -13,6 +13,9 @@ updated: 2026-12-12
 
 **Điều hướng:** [[sandbox/planning/plan-milestone-2/plan-m2-06-git-flow-research/00-index|🏠 PLAN-M2-06]] · Output [[technical-documents/git-flow/00-index|Git Flow]]
 
+> [!warning] Đã thay 2026-12-15
+> PQ-122 bỏ môi trường `dev`, PQ-817 bỏ nhánh `develop`: chỉ còn `main`, merge là deploy. Bản hiện hành: [[technical-documents/git-flow/01-branching-model|Branching Model]]. Nội dung dưới giữ làm lịch sử.
+
 ## 1. Ràng buộc
 
 | Ràng buộc | Nguồn |
