@@ -85,6 +85,9 @@ done; unset T
 
 Gửi một tin: "Luong Chi Bach giữ phần chung Máy 4 (Kafka, Edge Proxy) từ 2026-12-15; nhờ anh Ngọc mở 443/tcp và 9093/tcp ở security list Máy 4; tên DNS: `api-cp`, `app-cp` trỏ ... (CP xác nhận IP)". Việc này là bước 10 của [[sandbox/handoffs/handoffs-milestone-2/ho-m2-01-oracle-infrastructure/06-team-runbooks/bach/03-machine-4-shared|runbook Máy 4]], nên làm trước họp 16/12.
 
+> [!info] Cập nhật 2026-12-15
+> Không cần nhờ mở cổng: 443 ở Máy 4 đã mở sẵn (Caddy CP đang dùng, sau chuyển cho Edge Proxy theo PQ-816); 9093 (Kafka) chỉ dùng trong tailnet, **không** mở ra Internet. Phần thông báo đã gửi Lam qua Messenger (Kafka PP dựng lại, Caddy CP sang `:9443`); tên DNS đã bàn giao ở SD-7.
+
 ## Xong S0
 
 Báo Claude: "S0 xong". Claude cập nhật [[sandbox/planning/plan-milestone-2/plan-m2-01-deployment-research/02-roadmap#1. Con trỏ hiện tại|Roadmap §1]] (đóng GĐ1) và đổi S0-1 → S0-6 ở [[sandbox/planning/plan-milestone-2/plan-m2-07-repository-initialization/05-plan-status-tracking|Plan Status Tracking]]. Làm xong bước nào có thể tự đổi ngay ở đó.

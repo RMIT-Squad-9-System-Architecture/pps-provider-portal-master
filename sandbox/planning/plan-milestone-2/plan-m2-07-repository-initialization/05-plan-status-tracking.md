@@ -10,7 +10,7 @@ updated: 2026-12-15
 > [!abstract] Tóm tắt
 > **Nơi duy nhất** ghi trạng thái từng mục của PLAN-M2-07: phần khởi tạo repo còn sót, các bước rollout S0 → S6 (mỗi bước trong guide một dòng) và PQ. Guide và note khác không giữ cột trạng thái riêng mà trỏ về đây. Làm xong một mục: đổi trạng thái, ghi ngày và bằng chứng (link PR, run, issue; không ghi IP, mật khẩu); không xóa dòng.
 
-**Điều hướng:** ⬆ [[sandbox/planning/plan-milestone-2/plan-m2-07-repository-initialization/00-index|PLAN-M2-07]] · ← Prev [[sandbox/planning/plan-milestone-2/plan-m2-07-repository-initialization/04-rollout/00-index|Rollout]]
+**Điều hướng:** ⬆ [[sandbox/planning/plan-milestone-2/plan-m2-07-repository-initialization/00-index|PLAN-M2-07]] · ← Prev [[sandbox/planning/plan-milestone-2/plan-m2-07-repository-initialization/04-rollout/00-index|Rollout]] · Next → [[sandbox/planning/plan-milestone-2/plan-m2-07-repository-initialization/06-technical-debt|06 Technical Debt]]
 
 **Ký hiệu:** ⬜ Chưa làm · 🟡 Đang làm · ✅ Xong · ⛔ Bị chặn (ghi chặn bởi gì) · ⚫ Bỏ (ghi lý do)
 
@@ -19,13 +19,13 @@ updated: 2026-12-15
 | Nhóm | Xong / tổng | Trạng thái | Đang chặn |
 |---|---|---|---|
 | P1 Khởi tạo repo | 6 / 9 | 🟡 | Gói Team (P1-07) |
-| S0 Chuẩn bị | 1 / 5 | 🟡 | - |
-| S0b Domain, DNS | 0 / 7 | ⬜ | IP Máy 3 CP (SD-6) |
+| S0 Chuẩn bị | 4 / 5 | ✅ | S0-2 hoãn (TD-01), S0-3 chuyển sang S0b |
+| S0b Domain, DNS | 7 / 7 | ✅ | - |
 | S1 Code pipeline | 0 / 12 | ⬜ | - |
 | S2 Máy 6 | 0 / 9 | ⬜ | S0, S1 |
 | S3 Máy 4 | 1 / 8 | 🟡 | S3-0 chờ Lam (danh sách user, giờ chuyển) |
 | S4 Máy 1, 2, 3 | 0 / 6 | ⬜ | S2, S3 |
-| S5 Máy 5 | 0 / 5 | ⬜ | S0, S1-10 |
+| S5 Máy 5 | 0 / 5 | ⬜ | S0, S1-10, TD-01 |
 | S6 Kiểm đầu cuối | 0 / 7 | ⬜ | S4 |
 | S7 Datadog | 0 / 9 | ⬜ | S1-11; agent theo máy |
 | S8 Xem DB (desktop) | 0 / 6 | ⬜ | S2, S1-12 |
@@ -50,23 +50,23 @@ updated: 2026-12-15
 | ID | Việc | Ai | Trạng thái | Ngày | Bằng chứng, ghi chú |
 |---|---|---|---|---|---|
 | S0-1 | SSH được `m4`, `m5`, `m6` (fingerprint đã so) | Người dùng | ✅ | 2026-12-15 | User `bachluong` (sudo không mật khẩu, chưa nhóm `docker`); host key `m5`, `m6` so qua tailnet; 10 máy online trên tailnet |
-| S0-2 | User, sudo `minh` trên `m5` (T8) | Người dùng | ⏸ | | Người dùng 2026-12-15: làm máy và quyền của Luong Chi Bach trước; quyền, laptop của Tran Nhat Minh, Tran Dinh Hai làm sau |
+| S0-2 | User, sudo `minh` trên `m5` (T8) | Người dùng | ⏸ | | Ghi nợ TD-01, TD-02 ([[sandbox/planning/plan-milestone-2/plan-m2-07-repository-initialization/06-technical-debt\|Technical Debt]]), trả trước S5 |
 | S0-3 | DNS: chuyển sang bước S0b (SD-1 → SD-7) | Người dùng | ⚫ | 2026-12-15 | Tách bước riêng |
-| S0-4 | Token GHCR đọc, token dispatch (PQ-810) | Người dùng | ⬜ | | |
-| S0-5 | GitHub Secrets `pps-deploy` (7) và 10 repo service (1) | Người dùng | ⬜ | | |
-| S0-6 | Báo kênh squad: owner Máy 4, nhờ mở 443, 9093 | Người dùng | ⬜ | | Trước họp 16/12 |
+| S0-4 | Token GHCR đọc, token dispatch (PQ-810) | Người dùng | ✅ | 2026-12-15 | `pps-ghcr-read` (classic, chỉ `read:packages`, hết hạn 2027-02-28): GHCR cấp quyền pull OK. `pps-deploy-dispatch` (fine-grained, chỉ `pps-deploy`, Contents RW, hết hạn 2027-03-31): đọc `pps-deploy` OK, repo khác 404. Cả hai ở `.local/secrets.env` |
+| S0-5 | GitHub Secrets `pps-deploy` (7) và 10 repo service (1) | Người dùng | ✅ | 2026-12-15 | SSH `deploy` Máy 1, 2, 3 OK (có nhóm docker); `.local/known_hosts_ci` từ host key đã xác minh, khớp khóa đang chạy; 7 secret `pps-deploy`, `PPS_DEPLOY_DISPATCH_TOKEN` 10/10 repo service; kiểm bằng `gh secret list` |
+| S0-6 | Báo kênh squad: owner Máy 4, nhờ mở 443, 9093 | Người dùng | ✅ | 2026-12-15 | Đã báo Lam (Kafka PP dựng lại, Caddy CP sang `:9443`), DNS bàn giao ở SD-7. Không cần mở cổng: 443 Máy 4 đã mở; 9093 chỉ trong tailnet, không mở ra Internet |
 
 ## S0b. Domain và DNS ([[sandbox/planning/plan-milestone-2/plan-m2-07-repository-initialization/04-rollout/08-guide-s0b-domain-dns\|Guide]])
 
 | ID | Việc | Ai | Trạng thái | Ngày | Bằng chứng, ghi chú |
 |---|---|---|---|---|---|
-| SD-1 | Xóa bản ghi mặc định (parking, URL redirect) | Người dùng | ⬜ | | |
-| SD-2 | 6 bản ghi A: `app-pp`, `api-pp`, `pms`, `@`, `www`, `api-cp`, TTL 5 phút | Người dùng | ⬜ | | |
-| SD-3 | Bản ghi CAA `letsencrypt.org` | Người dùng | ⬜ | | |
-| SD-4 | Mail, DNSSEC, auto-renew để đúng như guide §3 bước 5 | Người dùng | ⬜ | | |
-| SD-5 | `nslookup` ra đúng IP, env pool `PP_FE_ORIGIN`, `PP_API_BASE_URL` khớp | Người dùng | ⬜ | | |
-| SD-6 | Bản ghi `app-cp` (IP Máy 3 CP) | Người dùng | ⛔ | | Chờ CP gửi IP |
-| SD-7 | Gửi CP tin bàn giao (§4.2), nhận số cổng `api-cp` trên Máy 4 | Người dùng | ⬜ | | Cần cho Edge Proxy S3 |
+| SD-1 | Xóa 5 bản ghi GitHub Pages cũ (4 A `@`, CNAME `www`); gỡ custom domain ở repo `lbibi1805-dot.github.io` | Người dùng | ✅ | 2026-12-15 | 5 bản ghi GitHub Pages đã xóa (ảnh Namecheap). Gỡ custom domain ở repo `lbibi1805-dot.github.io`: chưa xác nhận |
+| SD-2 | 6 bản ghi A: `app-pp`, `api-pp`, `pms`, `@`, `www`, `api-cp`, TTL 5 phút | Người dùng | ✅ | 2026-12-15 | Kiểm 2026-12-15 qua DNS Google: 6 tên trỏ đúng IP trong `.local/hosts.env` |
+| SD-3 | Bản ghi CAA `letsencrypt.org` | Người dùng | ✅ | 2026-12-15 | Kiểm 2026-12-15 qua DNS Google: `0 issue "letsencrypt.org"` |
+| SD-4 | Mail, DNSSEC, auto-renew để đúng như guide §3 bước 5 | Người dùng | ✅ | 2026-12-15 | No Email Service (máy chủ Namecheap hết MX, SPF); DNSSEC, Dynamic DNS tắt; AUTO-RENEW tắt; WithheldforPrivacy bật |
+| SD-5 | `nslookup` ra đúng IP, env pool `PP_FE_ORIGIN`, `PP_API_BASE_URL` khớp | Người dùng | ✅ | 2026-12-15 | 7 tên đúng qua `dns.google`, CAA có, MX không; env pool `PP_FE_ORIGIN`, `PP_API_BASE_URL` đúng giá trị, người dùng sửa trạng thái "Đã điền" |
+| SD-6 | Bản ghi `app-cp` (IP public Máy 3 CP) | Người dùng | ✅ | 2026-12-15 | Kiểm 2026-12-15 qua DNS Google: `app-cp` trỏ đúng IP public Máy 3 CP |
+| SD-7 | Gửi CP tin bàn giao (§4.2): `api-cp` sau Edge ở Caddy CP `:9443`, CP tự lấy chứng chỉ | Người dùng | ✅ | 2026-12-15 | Người dùng đã gửi CP tin bàn giao |
 
 ## S1. Code pipeline ([[sandbox/planning/plan-milestone-2/plan-m2-07-repository-initialization/04-rollout/01-cicd-design#6. Codebase phải sửa (rà ngày 2026-12-15)\|Thiết kế §5, §6]])
 

@@ -9,7 +9,7 @@ updated: 2026-12-12
 > [!abstract] TL;DR
 > Cả Provider Portal chạy trên một laptop bằng Compose trong repo [`pps-deploy`](https://github.com/RMIT-Squad-9-System-Architecture/pps-deploy) (thư mục `local/`). Mỗi repo service tự build image từ Dockerfile của mình; `pps-deploy` chỉ ghép image và hạ tầng lại, không có code ứng dụng (PQ-704). Hạ tầng gọn hơn Máy 6: một PostgreSQL chứa đủ 15 database tên D05, một Redis chia DB index. Tên biến theo [[technical-documents/devops/00-index|DevOps registry]]. Đây **không** phải môi trường deploy: GHCR, `dev`/`prod`, TLS thuộc task deploy (PLAN-M2-07 §10).
 
-**Điều hướng:** ⬆ [[technical-documents/devops/00-index|DevOps]] · [[sandbox/planning/plan-milestone-2/plan-m2-07-repository-initialization/00-index|PLAN-M2-07]]
+**Điều hướng:** ⬆ [[technical-documents/devops/00-index|DevOps]] · [[sandbox/planning/plan-milestone-2/plan-m2-07-repository-initialization/00-index|PLAN-M2-07]] · Next → [[technical-documents/devops/02-domain-strategy|02 Domain Strategy]]
 
 ## 1. Repo và vai trò
 

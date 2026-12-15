@@ -79,7 +79,7 @@ flowchart LR
 |---|---|---|
 | 01 | [[sandbox/planning/plan-milestone-2/plan-m2-07-repository-initialization/04-rollout/01-cicd-design\|Thiết kế CI/CD]] | Pipeline, file trong `pps-deploy`, secret, tag, rolling, rollback, việc code S1 |
 | 02 | [[sandbox/planning/plan-milestone-2/plan-m2-07-repository-initialization/04-rollout/02-guide-s0-prepare\|Guide S0 Chuẩn bị]] | SSH Máy 4, sudo, DNS, token, secret |
-| 08 | [[sandbox/planning/plan-milestone-2/plan-m2-07-repository-initialization/04-rollout/08-guide-s0b-domain-dns\|Guide S0b Domain và DNS]] | Domain strategy, bản ghi Namecheap từng bước, bàn giao CP |
+| 08 | [[sandbox/planning/plan-milestone-2/plan-m2-07-repository-initialization/04-rollout/08-guide-s0b-domain-dns\|Guide S0b Domain và DNS]] | Domain strategy, bản ghi Namecheap từng bước, bàn giao CP; bản tham chiếu ở [[technical-documents/devops/02-domain-strategy\|Domain strategy (DevOps)]] |
 | 09 | [[sandbox/planning/plan-milestone-2/plan-m2-07-repository-initialization/04-rollout/09-guide-s7-datadog\|Guide S7 Datadog]] | Site, API key, agent, dashboard, monitor (bấm từng mục UI) |
 | 10 | [[sandbox/planning/plan-milestone-2/plan-m2-07-repository-initialization/04-rollout/10-guide-db-viewer\|Guide S8 xem dữ liệu DB]] | pgAdmin 4 desktop, Redis Insight qua SSH, user chỉ đọc (bấm từng mục) |
 | 03 | [[sandbox/planning/plan-milestone-2/plan-m2-07-repository-initialization/04-rollout/03-guide-s2-m6-database\|Guide S2 Máy 6]] | Database PP và backup |

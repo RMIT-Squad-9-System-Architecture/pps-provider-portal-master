@@ -16,6 +16,7 @@ Chưa có quy trình deploy nào được xác nhận; đã có môi trường *
 | # | Tài liệu | Nội dung |
 |---|---|---|
 | 01 | [[technical-documents/devops/01-local-environment\|Local Environment]] | Chạy cả Provider Portal trên laptop bằng Compose của `pps-deploy`: container, port, lệnh, khác biệt so với deploy |
+| 02 | [[technical-documents/devops/02-domain-strategy\|Domain Strategy]] | Tên miền `roomscanner.me`: danh sách tên, máy, chứng chỉ, Edge Proxy, quy tắc DNS, lịch sử |
 
 ## 📋 Deploy variable registry
 
