@@ -120,9 +120,9 @@ Tạo 5 monitor. Cách chung: menu trái **Monitoring** → **Monitors** → **+
 | 2 | **Metric** | `avg:system.mem.pct_usable{env:main} by {host}`, kiểu **Threshold**, **below** | Alert `0.08`, Warning `0.15` | `[PPS] {{host.name}} sắp hết RAM` |
 | 3 | **Metric** | `max:system.disk.in_use{env:main} by {host}`, **above** | Alert `0.85`, Warning `0.75` | `[PPS] {{host.name}} đĩa gần đầy` |
 | 4 | **Service Check** | Check `http.can_connect`, nhóm theo `url` | Báo sau **2** lần lỗi liên tiếp | `[PPS] {{url.name}} không truy cập được` |
-| 5 | **Metric** | `sum:container.restarts{env:main} by {container_name}.as_count()`, **above**, khoảng **last 15 minutes** | Alert `3` | `[PPS] {{container_name.name}} restart liên tục` |
+| 5 | **Metric** | `max:container.uptime{env:main} by {container_name}`, evaluate **maximum** over **last 15 minutes**, **below** | Alert `300` (giây) | `[PPS] {{container_name.name}} restart liên tục` |
 
-Monitor 5: nếu ô metric không gợi ý `container.restarts` thì vào **Metrics** → **Explorer** gõ `container.restarts`; không có thì bỏ monitor này và báo Claude.
+Monitor 5 (sửa 2026-12-17): Docker không gửi `container.restarts` (chỉ có trên Kubernetes; đã kiểm `agent check container`, `agent check docker` trên Máy 1). Dùng `container.uptime`: container restart liên tục thì không chạy nổi 5 phút, nên uptime lớn nhất trong 15 phút dưới 300 giây. Deploy thường không báo nhầm vì tên container giữ nguyên, cửa sổ 15 phút vẫn còn uptime lớn của bản cũ; chỉ container **mới tạo lần đầu** có thể báo một lần trong 5 phút đầu.
 
 Muốn người khác nhận cảnh báo: nút **Invite** (dưới cùng menu trái) → nhập email → role **Datadog Read Only Role** (hoặc **Standard** cho người cần tạo monitor) → **Send Invites**. Mỗi người một tài khoản, không dùng chung mật khẩu.
 
