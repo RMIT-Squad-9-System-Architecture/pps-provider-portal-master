@@ -32,6 +32,6 @@ Không gửi: `ca.key`, mật khẩu user `pp`, mật khẩu Eureka PP, khóa TL
 | Mục | Trạng thái |
 |---|---|
 | Soạn gói `goi-cho-lam.local/` | ✅ 2026-12-16 |
-| Gửi riêng cho Lam | ⏳ người dùng |
+| Gửi riêng cho Lam | ✅ 2026-12-16 |
 | Lam xác nhận CP nối được Kafka | ⏳ |
-| Xóa `goi-cho-lam.local/` sau khi gửi | ⏳ người dùng |
+| Xóa `goi-cho-lam.local/` sau khi gửi | ✅ 2026-12-16 |

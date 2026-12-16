@@ -23,7 +23,7 @@ updated: 2026-12-15
 | S0b Domain, DNS | 7 / 7 | ✅ | - |
 | S1 Code pipeline | 15 / 15 | ✅ | Mọi PR đã merge 2026-12-15; `deploy` chờ secret `ENV_M*` (S2 → S5) |
 | S2 Máy 6 | 9 / 9 | ✅ | - |
-| S3 Máy 4 | 7 / 8 | 🟡 | Dựng lại trên máy mới; `api-pp` có chứng chỉ; runbook Máy 4 cập nhật. Còn S3-7: gửi gói cho Lam |
+| S3 Máy 4 | 8 / 8 | ✅ | - |
 | S4 Máy 1, 2, 3 | 0 / 6 | ⬜ | S2, S3 |
 | S5 Máy 5 | 0 / 5 | ⬜ | S0, S1-10, TD-01 |
 | S6 Kiểm đầu cuối | 0 / 7 | ⬜ | S4 |
@@ -114,7 +114,7 @@ updated: 2026-12-15
 | S3-4 | Kafka chung PP (mẫu từ cấu hình Lam, CA nội bộ PP) chạy thử cổng 9094; user `pp`, user CP; `check-kafka.sh` OK; giờ hẹn chuyển về 9093 | Người dùng | ✅ | 2026-12-16 | Kafka PP trên máy mới, cổng 9093, healthy 15 s; user `pp` và 6 user CP; `check-kafka.sh m1` OK |
 | S3-5 | Eureka PP 2 peer (8771, 8772), Gateway PP `healthy` | Người dùng | ✅ | 2026-12-16 | CI deploy lên máy mới: Eureka `sha-6c98f81` 2 peer healthy, Gateway `sha-c661db9` healthy, `caddy-api` chạy |
 | S3-6 | Edge chạy thử cổng phụ; giờ hẹn: Caddy CP sang 9443, Edge giữ 443; Caddy `api-pp` có chứng chỉ | Người dùng | ✅ | 2026-12-16 | Edge giữ 443, 443 mở từ Internet. DNS `api-pp`, `api-cp` đã trỏ Máy 4 mới; Caddy `api-pp` có chứng chỉ Let's Encrypt, `/actuator/health` trả 200 |
-| S3-7 | Cập nhật runbook Máy 4, env pool STT 8, 29; gửi CP chứng chỉ CA | Người dùng | 🟡 | 2026-12-16 | Gói cho Lam soạn xong: [[07-handoff-cp-lam/00-index|07-handoff-cp-lam]] (giá trị trong `goi-cho-lam.local/`, gitignore). **Còn:** người dùng gửi riêng cho Lam, runbook Máy 4 |
+| S3-7 | Cập nhật runbook Máy 4, env pool STT 8, 29; gửi CP chứng chỉ CA | Người dùng | ✅ | 2026-12-16 | Runbook Máy 4 cập nhật; gói [[07-handoff-cp-lam/00-index|07-handoff-cp-lam]] đã gửi riêng cho Lam, bản local đã xóa. Lam xác nhận CP nối Kafka: theo dõi ở gói |
 
 ## S4. Máy 1, 2, 3 ([[sandbox/planning/plan-milestone-2/plan-m2-07-repository-initialization/04-rollout/05-guide-s4-app-machines\|Guide]])
 
