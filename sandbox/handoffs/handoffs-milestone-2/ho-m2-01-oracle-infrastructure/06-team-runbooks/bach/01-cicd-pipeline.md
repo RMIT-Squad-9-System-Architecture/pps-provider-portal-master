@@ -16,11 +16,11 @@ updated: 2026-12-16
 
 | Secret | Lấy ở đâu | Trạng thái |
 |---|---|---|
-| `DEPLOY_SSH_HOST_M1` → `_M4` | Env pool STT 33 (Máy 4: máy mới 2026-12-16) | ✅ |
-| `DEPLOY_SSH_KNOWN_HOSTS` | Host key 4 máy, đã đối chiếu trong máy | ✅ 2026-12-16 |
+| `DEPLOY_SSH_HOST_M1` → `_M5` | Env pool STT 33 (Máy 4: máy mới 2026-12-16) | ✅ |
+| `DEPLOY_SSH_KNOWN_HOSTS` | Host key 5 máy, đã đối chiếu trong máy | ✅ 2026-12-16 |
 | `DEPLOY_SSH_KEY` | Khóa riêng `gha-pps-deploy` của Luong Chi Bach, nhập thẳng | ✅ |
 | `GHCR_READ_USER`, `GHCR_READ_TOKEN` | Token `read:packages` (PQ-108) | ✅ |
-| `ENV_M1` → `ENV_M4` | `scripts/build-env.sh m<n>` từ `.secrets/` và env pool, 0 biến thiếu | ✅ 2026-12-16 |
+| `ENV_M1` → `ENV_M5` | `scripts/build-env.sh m<n>` từ `.secrets/` và env pool, 0 biến thiếu | ✅ 2026-12-16 |
 
 User `deploy`: chỉ nhóm `docker`, không sudo, thư mục `/home/deploy/pps` (`compose.yaml`, `.env`, `tags.env`).
 
@@ -33,8 +33,8 @@ User `deploy`: chỉ nhóm `docker`, không sudo, thư mục `/home/deploy/pps` 
 | 3 | `deploy.yml`: chọn máy theo D03 (Account, Booking, Search: Máy 1, 2; Catalogue, Rating: Máy 1; Event Notification, PMS Integration: Máy 2; frontend: Máy 3; Eureka, Gateway: Máy 4) | Mỗi lần một máy |
 | 4 | Chép `compose.yaml`, `remote-deploy.sh`, `.env`; `docker login ghcr.io` | |
 | 5 | `remote-deploy.sh`: ghi tag vào `tags.env`, pull, đổi từng container, chờ `HEALTHCHECK` của image `healthy` (tối đa 240 s) | Kéo image hỏng: giữ nguyên `tags.env` (PR #7) |
-| 6 | Đỏ: quay về tag trong `tags.prev.env`, run đỏ, máy sau không chạy | Đã thử 2026-12-16 bằng frontend: tự quay về, `app-pp` không gián đoạn |
-| 7 | Xanh: máy tiếp theo; bật Caddy nếu chưa chạy; xóa image cũ hơn 3 ngày | |
+| 6 | Đỏ: quay về tag trong `tags.prev.env`, run đỏ, job máy sau không chạy | Đã thử 2026-12-16 bằng frontend: tự quay về, `app-pp` không gián đoạn |
+| 7 | Xanh: máy tiếp theo; bật Caddy nếu chưa chạy; xóa image cũ hơn 3 ngày | Gateway thử lại GET sang bản còn lại khi một bản đang khởi động lại (`pps-gateway-service` PR #4): deploy lại không lỗi request (S6-7: 1492/1492) |
 
 ## 3. Thử nhanh
 
@@ -54,7 +54,7 @@ tailscale ping -c 3 shared-m4-gateway   # "via <IP>:41641" là nối thẳng
 |---|---|---|
 | 1 | T1: Gateway PP deploy bằng CI | ✅ chốt CI |
 | 2 | T2: health check là `HEALTHCHECK` của image (Spring: `/actuator/health`; frontend: `/` trên `127.0.0.1`) | ✅ |
-| 3 | `max-parallel: 1` không giữ thứ tự Máy 1 rồi Máy 2: vài run chạy Máy 2 trước. Vẫn một máy một lúc, nên không mất dịch vụ | Ghi nhận |
+| 3 | R4 thứ tự Máy 1 rồi Máy 2: matrix `max-parallel: 1` không giữ thứ tự, đổi sang 2 job `deploy-first`, `deploy-second` (`pps-deploy` PR #8) | ✅ 2026-12-16 |
 | 4 | DNS `roomscanner.me`: `app-pp`, `api-pp`, `api-cp`, `pms` đã trỏ đúng; `kafka` chưa có bản ghi (chưa cần, client đi qua Tailscale) | ✅ |
 
 ## 🔗 Liên kết kiến thức

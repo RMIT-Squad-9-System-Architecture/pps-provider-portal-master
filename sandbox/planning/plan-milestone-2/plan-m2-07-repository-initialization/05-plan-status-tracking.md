@@ -25,8 +25,8 @@ updated: 2026-12-15
 | S2 Máy 6 | 9 / 9 | ✅ | - |
 | S3 Máy 4 | 8 / 8 | ✅ | - |
 | S4 Máy 1, 2, 3 | 5 / 6 | 🟡 | S4-6: board, báo kênh squad (người dùng) |
-| S5 Máy 5 | 0 / 5 | ⬜ | S0, S1-10, TD-01 |
-| S6 Kiểm đầu cuối | 0 / 7 | ⬜ | S4 |
+| S5 Máy 5 | 2 / 5 | 🟡 | S5-4: 443 Máy 5 (anh Ngọc); S5-5: báo các squad rồi đẩy tag `pms-v0.1.0` |
+| S6 Kiểm đầu cuối | 1 / 7 | 🟡 | S6-7 xong; S6-1 → S6-6 chờ làm |
 | S7 Datadog | 0 / 9 | ⬜ | S1-11; agent theo máy |
 | S8 Xem DB (desktop) | 0 / 6 | ⬜ | S2, S1-12 |
 | PQ | 15 / 16 | 🟡 | PQ-804 (chỉ nghiệp vụ PMS) |
@@ -131,10 +131,10 @@ updated: 2026-12-15
 
 | ID | Việc | Ai | Trạng thái | Ngày | Bằng chứng, ghi chú |
 |---|---|---|---|---|---|
-| S5-1 | Quyền `minh`, Docker, tường lửa | Người dùng, Tran Nhat Minh | ⬜ | | 2026-12-15: Oracle Linux 9.8, chưa có Docker |
-| S5-2 | PostgreSQL, Redis PMS `healthy` | Tran Nhat Minh | ⬜ | | |
-| S5-3 | User `deploy` Máy 5, secret `DEPLOY_SSH_HOST_M5`, `ENV_M5`, token dispatch cho `pms-master` | Người dùng | ⬜ | | |
-| S5-4 | Mở 443 Máy 5 (PQ-812) | Người dùng, anh Ngọc | ⬜ | | |
+| S5-1 | Quyền `minh`, Docker, tường lửa | Người dùng, Tran Nhat Minh | ✅ | 2026-12-16 | Docker 29.10.2 arm64, Compose v5.8.1; firewalld: `tailscale0` trusted, mở `http`, `https`; `PRESERVE_HOSTINFO=2`; `/opt/pps/m5`. Quyền `minh`: chưa kiểm |
+| S5-2 | PostgreSQL, Redis PMS `healthy` | Tran Nhat Minh | ⬜ | | Skeleton không dùng database: để lại tới khi design PMS (PQ-804) chốt. Mật khẩu đã sinh (`.secrets/m5.env`) |
+| S5-3 | User `deploy` Máy 5, secret `DEPLOY_SSH_HOST_M5`, `ENV_M5`, token dispatch cho `pms-master` | Người dùng | ✅ | 2026-12-16 | `deploy` đăng nhập bằng `pps_gha_deploy` OK; host key đối chiếu trong máy, `DEPLOY_SSH_KNOWN_HOSTS` 5 máy; `ENV_M5` 0 biến thiếu; `PPS_DEPLOY_DISPATCH_TOKEN` ở `pms-master` |
+| S5-4 | Mở 443 Máy 5 (PQ-812) | Người dùng, anh Ngọc | 🟡 | 2026-12-16 | Tường lửa trong máy đã mở 80, 443; từ ngoài vẫn timeout (22 vào được): security list OCI chặn. **Còn:** anh Ngọc mở 80, 443 |
 | S5-5 | Deploy skeleton `pms-v0.1.0`, `pms.roomscanner.me` trả `UP`, gửi link squad đối tác | Người dùng | ⬜ | | Nghiệp vụ chờ PQ-804 |
 
 ## S6. Kiểm đầu cuối ([[sandbox/planning/plan-milestone-2/plan-m2-07-repository-initialization/04-rollout/07-monitoring\|Theo dõi]])
@@ -147,7 +147,7 @@ updated: 2026-12-15
 | S6-4 | Eureka đủ 7 service, 3 service có 2 instance | ⬜ | | |
 | S6-5 | Kafka produce, consume | ⬜ | | |
 | S6-6 | Database 20 dòng `OK` | ⬜ | | |
-| S6-7 | Rolling deploy không làm lỗi request | ⬜ | | Bằng chứng GĐ3 → issue, Roadmap §5 |
+| S6-7 | Rolling deploy không làm lỗi request | ✅ | 2026-12-16 | Lần 1: 145/1911 GET qua `api-pp` lỗi 500 lúc `account` khởi động lại (Gateway vẫn chia cho bản đang tắt). Sửa: `pps-gateway-service` PR #4 (Retry, cache 5 s) và thứ tự Máy 1 → Máy 2 (`pps-deploy` PR #8). Lần 2: 1492/1492 trả 200 |
 
 ## S7. Datadog ([[sandbox/planning/plan-milestone-2/plan-m2-07-repository-initialization/04-rollout/09-guide-s7-datadog\|Guide S7]])
 
