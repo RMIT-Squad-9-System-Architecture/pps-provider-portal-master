@@ -150,7 +150,7 @@ CPU mọi container dưới 3% khi chưa có tải; đo lại dưới tải ở 
 
 **Ra:** luồng FE, CP và PMS chạy trên môi trường đã deploy.
 
-**Theo Oracle (🟡, song song qua PLAN-M2-07):** 7 service PP, 10 instance đúng D03 (Account, Booking, Search ở Máy 1 và 2); image GHCR private, VM pull bằng token chỉ đọc; merge `main` tự deploy, health check, tự quay về, Máy 1 trước Máy 2 ([#245](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/245)); runbook deploy và rollback (runbook CI/CD trong HO-M2-01). **Còn:** seed data, code nghiệp vụ, giám sát.
+**Theo Oracle (🟡, song song qua PLAN-M2-07):** 7 service PP, 10 instance đúng D03 (Account, Booking, Search ở Máy 1 và 2); image GHCR private, VM pull bằng token chỉ đọc; merge `main` tự deploy, health check, tự quay về, Máy 1 trước Máy 2 ([#245](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/245)); runbook deploy và rollback (runbook CI/CD trong HO-M2-01). Giám sát dùng Datadog thay Cloud Monitoring, Cloud Logging (PQ-124): agent 6 máy, dashboard, 5 monitor xong 2026-12-17 (PLAN-M2-07 S7). **Còn:** seed data, code nghiệp vụ; số đo nghiệp vụ p95 Search, Kafka lag, tuổi outbox là future works, chờ service có code (PLAN-M2-07 TD-04).
 
 ### GĐ5 - Drill failover và bảo mật
 

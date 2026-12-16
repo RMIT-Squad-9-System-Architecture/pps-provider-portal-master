@@ -3,7 +3,7 @@ id: PLAN-M2-07-06
 tags: [planning, milestone-2, technical-debt, deployment, pps]
 aliases: [Technical Debt PLAN-M2-07, Nợ kỹ thuật Rollout]
 created: 2026-12-15
-updated: 2026-12-15
+updated: 2026-12-17
 ---
 # 🧾 Technical Debt - PLAN-M2-07
 
@@ -19,6 +19,8 @@ updated: 2026-12-15
 | TD-01 | Quyền cho Tran Nhat Minh trên Máy 5 (`shared-m5-pms`): user SSH, sudo; laptop của Minh: `.local/`, `ssh_config`, hook | Người dùng 2026-12-15: làm máy và quyền của Luong Chi Bach trước, thành viên khác sau | Minh là owner PMS (Guide S5) nhưng không tự vào Máy 5; mọi việc PMS dồn về Luong Chi Bach; Minh không tự xem log, deploy PMS khi Luong Chi Bach vắng | **Trước S5** (dựng Máy 5, deploy skeleton PMS) | Luong Chi Bach cấp quyền (user `bachluong` có sudo), anh Ngọc nếu cần | S0-2, T8 | ⏸ Hoãn |
 | TD-02 | Laptop của Tran Dinh Hai: `.local/` (IP, secrets), `ssh_config` alias `m1` → `m6` (Máy 4, 5, 6 cần user anh Ngọc cấp), bật hook `core.hooksPath .githooks` | Cùng quyết định với TD-01 | Hải sửa tài liệu có thể lọt IP vào commit vì chưa bật hook; không dùng được alias trong cheatsheet | Trước khi Hải sửa tài liệu Rollout hoặc làm việc trên VM theo guide | Tran Dinh Hai, theo [[sandbox/handoffs/handoffs-milestone-2/ho-m2-01-oracle-infrastructure/06-team-runbooks/03-local-secrets-setup\|Thiết lập `.local`]] | - | ⏸ Hoãn |
 | TD-03 | Env pool phần CP: thêm dòng `CP_FE_ORIGIN` = `https://app-cp.roomscanner.me`, `CP_API_BASE_URL` = `https://api-cp.roomscanner.me` (hoặc tên biến CP dùng), giao Lam điền vào cấu hình CP | Người dùng 2026-12-15: env pool chưa có mục cho CP; làm sau khi tạo mục env pool cho CP | CP chưa có nơi chung ghi tên miền của mình; Gateway CP thiếu CORS `app-cp` khi CP chuyển sang `roomscanner.me` | Trước khi CP deploy frontend lên `app-cp` hoặc trước giờ chuyển Caddy CP sang `:9443` (S3-0) | Luong Chi Bach tạo mục, Lam điền và xác nhận | SD-7, [[technical-documents/devops/02-domain-strategy\|Domain strategy]] | ⏸ Hoãn |
+| TD-04 | Số đo nghiệp vụ lên Datadog qua DogStatsD (future works): p95 Search, Kafka consumer lag, tuổi outbox ([[design-rationales/architecture-design-rationales/09-gcp-observability-rationale|Rationale 09]] §1). Phần hạ tầng: bật DogStatsD nhận từ container khác trên agent Máy 1, 2 (UDP 8125); check `kafka_consumer` ở agent Máy 4 với user SASL chỉ đọc. Phần service: `micrometer-registry-statsd`, histogram `http.server.requests`, gauge tuổi outbox | Người dùng 2026-12-17: ghi future works. Rà `main` 2026-12-17: Search, Booking, Event Notification, PMS Integration mới là khung (11 file Java, chưa controller, chưa `@KafkaListener`/`KafkaTemplate`, chưa outbox), chưa có gì để đo | Không chứng minh được độ trễ Search, lag Kafka, outbox tồn đọng khi nộp M2; chỉ có số đo máy, container và 3 HTTP check | Service đầu tiên có endpoint Search, consumer Kafka hoặc bảng outbox trên `main` (GĐ4 roadmap PLAN-M2-01); kiểm giới hạn custom metrics của gói Datadog trước khi bật | Luong Chi Bach (hạ tầng), dev từng service (code) | S7 Guide §9, GĐ4 | ⏸ Hoãn |
+| TD-05 | Datadog phần kiểm trên UI: DD-1 xem gói, ngày hết trial, quyết định vì 6 host > 5 của gói Free; DD-9 thấy log một service trong Logs Explorer, Live Tail, đặt retention ngắn nhất và quota ngày | Người dùng 2026-12-17: cấu hình Datadog coi như xong (6 agent, dashboard, 5 monitor) | Hết trial mà chưa chọn gói thì có host ngừng nhận số đo; log không quota có thể vượt mức gói | **Trước ngày hết trial** (tab Trial Management của Plan & Usage) | Luong Chi Bach | DD-1, DD-9 | ⏸ Hoãn |
 
 Trạng thái: ⏸ Hoãn · 🟡 Đang trả · ✅ Đã trả · ⚫ Bỏ (ghi lý do).
 

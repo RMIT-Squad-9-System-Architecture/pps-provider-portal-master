@@ -187,7 +187,7 @@ Việc sau (GĐ4, khi service có code nghiệp vụ): cho service Spring ghi lo
 
 - APM (`dd-java-agent`) tốn tiền và RAM: chỉ bật khi gói cho phép và team đồng ý.
 - Integration PostgreSQL, Redis, Kafka, Elasticsearch cần user chỉ đọc trên từng hệ thống: làm sau [[sandbox/planning/plan-milestone-2/plan-m2-07-repository-initialization/04-rollout/10-guide-db-viewer|Guide S8 xem dữ liệu DB]] §2.
-- Số đo nghiệp vụ (p95 Search, Kafka lag, tuổi outbox, Rationale 09 §1) đẩy qua DogStatsD: làm ở GĐ4.
+- Số đo nghiệp vụ (p95 Search, Kafka lag, tuổi outbox, Rationale 09 §1) đẩy qua DogStatsD: future works, ghi nợ TD-04 ([[sandbox/planning/plan-milestone-2/plan-m2-07-repository-initialization/06-technical-debt|Technical Debt]]). Rà `main` 2026-12-17: service mới là khung, chưa endpoint Search, chưa Kafka, chưa outbox, nên chưa có gì để đo. Làm khi service đầu tiên có code tương ứng (GĐ4).
 
 ## 🔗 Liên kết kiến thức
 - [[design-rationales/architecture-design-rationales/09-gcp-observability-rationale|Rationale 09 Observability]]
