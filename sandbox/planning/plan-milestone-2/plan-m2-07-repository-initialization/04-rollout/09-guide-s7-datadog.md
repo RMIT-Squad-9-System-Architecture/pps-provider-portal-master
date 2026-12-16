@@ -119,8 +119,10 @@ Tạo 5 monitor. Cách chung: menu trái **Monitoring** → **Monitors** → **+
 | 1 | **Host** | Chọn host theo tag `env:main` | Báo khi **không gửi dữ liệu 10 phút** | `[PPS] {{host.name}} mất kết nối` |
 | 2 | **Metric** | `avg:system.mem.pct_usable{env:main} by {host}`, kiểu **Threshold**, **below** | Alert `0.08`, Warning `0.15` | `[PPS] {{host.name}} sắp hết RAM` |
 | 3 | **Metric** | `max:system.disk.in_use{env:main} by {host}`, **above** | Alert `0.85`, Warning `0.75` | `[PPS] {{host.name}} đĩa gần đầy` |
-| 4 | **Service Check** | Check `http.can_connect`, nhóm theo `url` | Báo sau **2** lần lỗi liên tiếp | `[PPS] {{url.name}} không truy cập được` |
+| 4 | **Metric** | `max:network.http.can_connect{env:main} by {url}`, evaluate **maximum** over **last 1 minute**, **below** | Alert `0.5` (mọi lần kiểm trong 1 phút đều lỗi, khoảng 4 lần) | `[PPS] {{url.name}} không truy cập được` |
 | 5 | **Metric** | `max:container.uptime{env:main} by {container_name}`, evaluate **maximum** over **last 15 minutes**, **below** | Alert `300` (giây) | `[PPS] {{container_name.name}} restart liên tục` |
+
+Monitor 4 (sửa 2026-12-17): form **Service Check** không liệt kê `http.can_connect` và không cho gõ tên; dùng metric `network.http.can_connect` (1 vào được, 0 không vào được) do cùng check HTTP gửi.
 
 Monitor 5 (sửa 2026-12-17): Docker không gửi `container.restarts` (chỉ có trên Kubernetes; đã kiểm `agent check container`, `agent check docker` trên Máy 1). Dùng `container.uptime`: container restart liên tục thì không chạy nổi 5 phút, nên uptime lớn nhất trong 15 phút dưới 300 giây. Deploy thường không báo nhầm vì tên container giữ nguyên, cửa sổ 15 phút vẫn còn uptime lớn của bản cũ; chỉ container **mới tạo lần đầu** có thể báo một lần trong 5 phút đầu.
 
