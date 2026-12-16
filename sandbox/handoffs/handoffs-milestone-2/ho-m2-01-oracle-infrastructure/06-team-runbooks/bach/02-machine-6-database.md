@@ -36,7 +36,7 @@ updated: 2026-12-15
 | 7 | 4 Redis TLS và ACL user (`ACCOUNT_ROUTING`, `SEARCH_CACHE`, `BOOKING_ROUTING`, Token Revocation), cổng `6381` → `6384`, `--port 0 --tls-port ...` | | ✅ 2026-12-15 |
 | 8 | Elasticsearch 1 node, security và TLS HTTP, heap khoảng 1 GB, cổng `9200`; `vm.max_map_count=262144` ghi vào `/etc/sysctl.d/` | `elasticsearch:9.3.3` | ✅ 2026-12-15 |
 | 9 | Mật khẩu sinh ngẫu nhiên, ghi env pool (mục bí mật) | Không ghi repo | ✅ 2026-12-15 |
-| 10 | Backup hằng ngày theo D15 V1: `pg_dump` từng DB lên bucket R2 `pp-db-backups` (biến `PP_BACKUP_R2_*`) | Người giữ tài khoản R2: **TBD** (T7) | ⏳ |
+| 10 | Backup hằng ngày theo D15 V1: `pg_dump` từng DB lên bucket R2 `pp-db-backups` (biến `PP_BACKUP_R2_*`) | Người giữ tài khoản R2: **TBD** (T7) | 🟡 2026-12-16: `pg-backup` chạy, giữ 14 ngày trên máy (pps-deploy PR #6); chờ R2 |
 | 11 | Kiểm từ `pp-m1-services`: `psql "... sslmode=verify-full sslrootcert=<CA cert>"`, `redis-cli --tls --cacert ...`, `curl --cacert ... https://<IP Tailscale Máy 6>:9200` | Phải qua `verify-full` | ✅ 2026-12-15 |
 | 12 | Điền env pool STT 20, 24, 25 (URL, user, mật khẩu), đổi trạng thái | Dạng URL ghi sẵn trong cột Ghi chú | ✅ 2026-12-16 |
 

@@ -127,9 +127,21 @@ scripts/check-m6.sh m1     # chạy từ laptop; dùng .secrets/env-m6, chạy c
 - [[sandbox/handoffs/handoffs-milestone-2/ho-m2-01-oracle-infrastructure/06-team-runbooks/bach/02-machine-6-database|Runbook Máy 6]]: bước 2 → 9, 11, 12 ✅ kèm ngày.
 - Đổi S2-1 → S2-8 ở [[sandbox/planning/plan-milestone-2/plan-m2-07-repository-initialization/05-plan-status-tracking|Plan Status Tracking]]; báo Claude "S2 xong".
 
-## Phần sau: backup hằng ngày (W8, khi T7 chốt)
+## Bước 8: backup hằng ngày (W8, S2-9)
 
-Cần tài khoản Cloudflare R2 và bucket `pp-db-backups` (D15 V1). Claude thêm service `pg-backup` vào `machines/m6/` (`pg_dump` từng database lúc 02:00, đẩy lên R2, giữ 14 bản). Kiểm: sáng hôm sau R2 có 15 file mới; thử khôi phục một file vào container tạm.
+`pps-deploy` PR #6 thêm 2 service vào `machines/m6/`:
+- `pg-backup`: `pg_dump -Fc` 15 database lúc 02:00 giờ Việt Nam, kiểm từng file bằng `pg_restore --list`, giữ 14 ngày trong volume `pg-backup-data`.
+- `pg-backup-upload`: đẩy volume đó lên R2 (`PP_BACKUP_R2_BUCKET/m6/`) mỗi giờ. Biến R2 để trống thì đứng chờ, backup chỉ nằm trên Máy 6.
+
+```bash
+scp machines/m6/compose.yaml m6:/opt/pps/m6/ && scp -r machines/m6/backup m6:/opt/pps/m6/
+bash scripts/build-env.sh m6 && scp .secrets/env-m6 m6:/opt/pps/m6/.env
+ssh m6 'cd /opt/pps/m6 && docker compose up -d pg-backup pg-backup-upload && docker compose exec -T pg-backup bash /backup/backup.sh once'
+```
+
+**Kiểm:** dòng cuối in `15 ok, 0 failed`. Thử khôi phục một file vào container tạm `postgres:17.12` bằng `pg_restore --no-owner`.
+
+**Khi có tài khoản R2 (T7):** điền `R2_ENDPOINT`, `PP_BACKUP_R2_ACCESS_KEY_ID`, `PP_BACKUP_R2_SECRET_ACCESS_KEY` vào `.secrets/m6.env`, chạy lại `build-env.sh m6`, chép `.env`, rồi `docker compose up -d pg-backup-upload`. Kiểm: log in dòng `Transferred`, R2 có thư mục `m6/<ngày>/` 15 file.
 
 ## 🔗 Liên kết kiến thức
 - [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d05-data-storage-strategy/01-data-storage-strategy-walkthrough|D05 Data Storage]]
