@@ -3,7 +3,7 @@ id: PLAN-M2-07-04-09
 tags: [planning, milestone-2, deployment, monitoring, datadog, guide, pps]
 aliases: [Guide S7 Datadog, Rollout S7, Datadog M2]
 created: 2026-12-15
-updated: 2026-12-15
+updated: 2026-12-17
 ---
 # 🐶 Guide S7 - Giám sát bằng Datadog
 
@@ -81,7 +81,7 @@ Máy 1 bật thêm HTTP check (kiểm `app-pp`, `api-pp`, `pms` từ ngoài vào
 
 Máy 4, Máy 5 (dùng chung) thêm bộ lọc để chỉ thu container PP và phần chung: `ssh $M 'printf "DD_CONTAINER_EXCLUDE=name:.*\nDD_CONTAINER_INCLUDE=name:^pps-m4 name:^pps-m5 name:^datadog-agent$\n" >> /opt/pps/datadog/.env'` trước khi `docker compose up -d`.
 
-**Kiểm mỗi máy:** `API Key valid`; mục `Logs Agent` báo `Running`; `Hostname:` đúng tên máy (ví dụ `pp-m1-services`); `free -m` còn trên 400 MB sau khi bật. RAM thiếu thì `docker compose down` và báo Claude.
+**Kiểm mỗi máy:** `API Key valid`; mục `Logs Agent` báo `Running` và không có nguồn log nào của PostgreSQL, Redis, Elasticsearch; `Hostname:` đúng tên máy (ví dụ `pp-m1-services`); `free -m` còn trên 400 MB sau khi bật. RAM thiếu thì `docker compose down` và báo Claude.
 
 ## 5. Kiểm trên UI
 
@@ -122,7 +122,7 @@ Muốn người khác nhận cảnh báo: nút **Invite** (dưới cùng menu tr
 
 ## 8. Log: xem `System.out.println` để debug
 
-Mọi thứ service in ra màn hình (`System.out.println`, `log.info` của Spring, stack trace) đều vào **stdout** của container; agent đọc stdout của container PP (đánh dấu bằng label trong compose, S1-11) và gửi lên Datadog. Container CP, database không bị thu.
+Mọi thứ service in ra màn hình (`System.out.println`, `log.info` của Spring, stack trace) đều vào **stdout** của container; agent đọc stdout của container PP và phần chung (service, Gateway, Eureka, Caddy, Kafka, PMS, backup) và gửi lên Datadog. **Không** thu log của kho dữ liệu: 15 PostgreSQL, 4 Redis, Elasticsearch (Máy 6), `pms-postgres`, `pms-redis` (Máy 5), lọc theo tên bằng `DD_CONTAINER_EXCLUDE_LOGS` trong compose (`pps-deploy` PR #11), vì dòng lỗi của database có thể chứa câu SQL kèm dữ liệu người dùng; RAM, CPU của chúng vẫn được thu. Container CP không bị thu (bộ lọc Máy 4, Máy 5 ở §4).
 
 1. Menu trái **Logs** → **Explorer**. Ô tìm gõ `service:pps-booking-service` (tên service), góc trên phải chọn **Past 15 Minutes**.
 2. Xem trực tiếp khi đang thử API: nút **Live Tail** (góc trên), lọc như trên; gọi API, dòng `println` hiện sau vài giây.
