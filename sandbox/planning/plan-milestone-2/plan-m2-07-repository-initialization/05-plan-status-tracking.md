@@ -27,7 +27,7 @@ updated: 2026-12-15
 | S4 Máy 1, 2, 3 | 6 / 6 | ✅ | - |
 | S5 Máy 5 | 5 / 5 | ✅ | - |
 | S6 Kiểm đầu cuối | 8 / 8 | ✅ | Bằng chứng [#251](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/251) |
-| S7 Datadog | 5 / 9 | 🟡 | Agent 6 máy chạy; DD-1 còn gói, ngày hết trial; DD-7 → DD-9 trên UI |
+| S7 Datadog | 6 / 9 | 🟡 | DD-1 còn gói, ngày hết trial; DD-8 monitor, DD-9 log |
 | S8 Xem DB (desktop) | 0 / 6 | ⬜ | S2, S1-12 |
 | PQ | 15 / 16 | 🟡 | PQ-804 (chỉ nghiệp vụ PMS) |
 
@@ -160,7 +160,7 @@ updated: 2026-12-15
 | DD-4 | Agent Máy 6 | Người dùng | ✅ | 2026-12-17 | Số đo 22 container; log chỉ `pg-backup`, `pg-backup-upload` (không thu log PostgreSQL, Redis, ES, `pps-deploy` PR #11); tắt auto-config `elastic`, `redisdb` vì lỗi mỗi lần chạy (PR #12) |
 | DD-5 | Agent Máy 4, 5 (báo CP trước) | Người dùng | ✅ | 2026-12-17 | Bộ lọc chỉ `pps-*`; Máy 4 log 6 container PP và phần chung, Máy 5 log PMS, Caddy (không log DB PMS). Người dùng cho cài ngay, không chờ 30 phút |
 | DD-6 | Infrastructure List đủ 6 host, integration Docker | Người dùng | ✅ | 2026-12-17 | Người dùng thấy đủ 6 host `env:main`, Docker ở cột Software. Cột ERRORS Máy 4 (247) là log cũ Caddy và Edge chặn bot quét, đã lọc (`pps-deploy` PR #13) |
-| DD-7 | Dashboard `PPS Main - Overview` | Người dùng | ⬜ | | |
+| DD-7 | Dashboard `PPS Main - Overview` | Người dùng | ✅ | 2026-12-17 | 7 widget có số: RAM, CPU, đĩa 6 máy khớp `free -m`; 51 container chạy (khớp đếm trên máy); HTTP check 3/3 OK, phản hồi 50 → 95 ms |
 | DD-8 | 5 monitor, thử nhận email | Người dùng | ⬜ | | |
 | DD-9 | Log: thấy dòng `System.out.println` của một service trong Logs Explorer, Live Tail; đặt retention ngắn nhất | Người dùng | ⬜ | | Bảng bộ lọc từng service ở Guide S7 §8.1 |
 
