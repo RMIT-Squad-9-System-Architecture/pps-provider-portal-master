@@ -107,14 +107,14 @@ updated: 2026-12-15
 
 | ID | Việc | Ai | Trạng thái | Ngày | Bằng chứng, ghi chú |
 |---|---|---|---|---|---|
-| S3-0 | CP (Lam): gửi danh sách user Kafka CP cần; hẹn **một** giờ chuyển: CP đổi sang Kafka PP và tắt `cp-kafka-tmp`, Caddy CP sang `:9443` | Người dùng hỏi Lam | 🟡 | 2026-12-15 | Lam 2026-12-15: Kafka tạm chỉ để test, đề nghị PP dựng lại rồi cấp access (PQ-816 cập nhật). Chưa có danh sách user, chưa hẹn giờ |
+| S3-0 | CP (Lam): gửi danh sách user Kafka CP cần; hẹn **một** giờ chuyển: CP đổi sang Kafka PP và tắt `cp-kafka-tmp`, Caddy CP sang `:9443` | Người dùng hỏi Lam | ✅ | 2026-12-16 | Lam 2026-12-15: Kafka tạm, Caddy tạm chỉ để test, CP chưa có service; PP gỡ và dựng lại cho chuẩn, cấp access cho CP (PQ-816). Không cần hẹn giờ chuyển, không chạy thử 9094. User Kafka CP: giữ 6 tên của bản tạm, thêm bằng `create-users.sh` khi CP cần |
 | S3-1 | Xem máy, cổng CP đang dùng; chốt hệ điều hành (T6) | Người dùng | ✅ | 2026-12-15 | Oracle Linux 9.8, Docker có, 8 container CP; CP chiếm 80, 443 (Caddy tạm), 9093 (Kafka tạm), 8762 (Eureka CP) |
-| S3-2 | Docker, tường lửa 443, 9093; security list (anh Ngọc) | Người dùng, anh Ngọc | ⛔ | | Chờ S3-0 |
-| S3-3 | Chứng chỉ, mật khẩu, chép `m4-shared`; env pool STT 15, 27 | Người dùng | ⬜ | | |
-| S3-4 | Kafka chung PP (mẫu từ cấu hình Lam, CA nội bộ PP) chạy thử cổng 9094; user `pp`, user CP; `check-kafka.sh` OK; giờ hẹn chuyển về 9093 | Người dùng | ⬜ | | Báo squad trước 30 phút |
-| S3-5 | Eureka PP 2 peer (8771, 8772), Gateway PP `healthy` | Người dùng | ⬜ | | Cách deploy theo PQ-807 |
-| S3-6 | Edge chạy thử cổng phụ; giờ hẹn: Caddy CP sang 9443, Edge giữ 443; Caddy `api-pp` có chứng chỉ | Người dùng | ⬜ | | PQ-809, T4 |
-| S3-7 | Cập nhật runbook Máy 4, env pool STT 8, 29; gửi CP chứng chỉ CA | Người dùng | ⬜ | | |
+| S3-2 | Docker, tường lửa 443, 9093; security list (anh Ngọc) | Người dùng, anh Ngọc | 🟡 | 2026-12-16 | Docker, user `deploy`, firewalld (`tailscale0` trusted, https), hostname `shared-m4-gateway`, ip_nonlocal_bind xong. Đã dừng `cp-kafka-tmp`, `cp-edge-tmp-caddy` (Lam đồng ý). **Còn:** security list Oracle chưa mở 80, 443 từ Internet (tcpdump: gói 443 không tới máy), cần anh Ngọc |
+| S3-3 | Chứng chỉ, mật khẩu, chép `m4-shared`; env pool STT 15, 27 | Người dùng | ✅ | 2026-12-16 | Chứng chỉ `shared-m4-gateway` (SAN IP Tailscale, `kafka.roomscanner.me`), 8 mật khẩu, `env-m4-shared`, `env-m4`; secret `DEPLOY_SSH_HOST_M4`, `ENV_M4`, `DEPLOY_SSH_KNOWN_HOSTS` (4 máy). Env pool STT 15, 27 đã điền (Claude, bản sao Downloads, 2026-12-16) |
+| S3-4 | Kafka chung PP (mẫu từ cấu hình Lam, CA nội bộ PP) chạy thử cổng 9094; user `pp`, user CP; `check-kafka.sh` OK; giờ hẹn chuyển về 9093 | Người dùng | ✅ | 2026-12-16 | Kafka PP chạy thẳng 9093 (không chạy thử 9094), healthy 25 s; user `pp` và 6 user CP; `check-kafka.sh m1` produce, consume OK |
+| S3-5 | Eureka PP 2 peer (8771, 8772), Gateway PP `healthy` | Người dùng | ✅ | 2026-12-16 | CI deploy: Eureka `sha-6c98f81` 2 peer healthy; Gateway `sha-c661db9` healthy, kèm `caddy-api` |
+| S3-6 | Edge chạy thử cổng phụ; giờ hẹn: Caddy CP sang 9443, Edge giữ 443; Caddy `api-pp` có chứng chỉ | Người dùng | 🟡 | 2026-12-16 | Edge giữ 443 (Caddy CP tạm đã dừng, không cần 9443). Caddy `api-pp` chưa lấy được chứng chỉ: Let's Encrypt timeout vì 443 bị chặn ở security list |
+| S3-7 | Cập nhật runbook Máy 4, env pool STT 8, 29; gửi CP chứng chỉ CA | Người dùng | 🟡 | 2026-12-16 | Gói cho Lam soạn xong: [[07-handoff-cp-lam/00-index|07-handoff-cp-lam]] (giá trị trong `goi-cho-lam.local/`, gitignore). **Còn:** người dùng gửi riêng cho Lam, runbook Máy 4 |
 
 ## S4. Máy 1, 2, 3 ([[sandbox/planning/plan-milestone-2/plan-m2-07-repository-initialization/04-rollout/05-guide-s4-app-machines\|Guide]])
 
