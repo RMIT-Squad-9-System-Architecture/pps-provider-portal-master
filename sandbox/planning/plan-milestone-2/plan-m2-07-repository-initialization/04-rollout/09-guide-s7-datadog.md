@@ -97,6 +97,8 @@ Máy 4, Máy 5 (dùng chung) thêm bộ lọc để chỉ thu container PP và p
 
 **Kiểm:** đủ máy đã cài trong Infrastructure List.
 
+Đọc Infrastructure List: cột **SERVICE** để `-` là bình thường (chỉ có khi bật APM, đã tắt). Cột **ERRORS** đếm log `status:error`: Datadog xếp mọi dòng container ghi ra stderr là lỗi, nên con số gồm cả log thông tin của nginx, Caddy. Lần đầu bật, agent đọc lại log từ lúc container khởi động; Máy 4 báo 247 (2026-12-17) gồm lỗi chứng chỉ Caddy cũ hôm 2026-12-16 và Edge chặn bot quét (đã lọc, `pps-deploy` PR #13). Gateway, Eureka, Kafka 0 dòng lỗi.
+
 ## 6. Dashboard
 
 Claude viết sẵn `monitoring/datadog/dashboard-pps-main.json` (S1-11): RAM trống và CPU theo máy, đĩa, RAM từng container, số container đang chạy, HTTP check 3 tên miền.
@@ -142,6 +144,42 @@ Lưu ý cho dev:
 - **Không in** mật khẩu, token, số thẻ, dữ liệu cá nhân người dùng: log nằm trên Datadog, ai có quyền xem đều thấy.
 - Stack trace nhiều dòng được gộp thành một mục (agent bật tự nhận nhiều dòng).
 - 📝 Cần kiểm: hết trial, gói Free có thể **không** có log. Khi đó tắt `DD_LOGS_ENABLED` trong `/opt/pps/datadog/.env` và xem bằng `ssh m1 docker logs -f <container>`.
+
+### 8.1. Xem log từng service
+
+Mỗi dòng log có 3 tag để lọc: `service` (tên image), `host` (tên máy), `container_name`. Tên dưới đây đối chiếu từ `agent status` của 6 máy ngày 2026-12-17:
+
+| Service | Máy | Bộ lọc ở ô tìm kiếm | Tách từng bản |
+|---|---|---|---|
+| Account | 1, 2 | `service:pps-account-service` | Thêm `host:pp-m1-services` hoặc `host:pp-m2-services` |
+| Booking | 1, 2 | `service:pps-booking-service` | Như Account |
+| Search | 1, 2 | `service:pps-search-service` | Như Account |
+| Catalogue | 1 | `service:pps-catalogue-service` | - |
+| Rating | 1 | `service:pps-rating-service` | - |
+| Event Notification | 2 | `service:pps-event-notification-service` | - |
+| PMS Integration | 2 | `service:pps-pms-integration-service` | - |
+| Gateway | 4 | `service:pps-gateway-service` | - |
+| Eureka | 4 | `service:pps-discovery-service` | `container_name:pps-m4-eureka-1-1` hoặc `pps-m4-eureka-2-1` |
+| Kafka | 4 | `service:kafka` | - |
+| Edge (proxy SNI) | 4 | `service:nginx` | - |
+| Caddy | 3, 4, 5 | `service:caddy` | Thêm `host:` của máy |
+| Frontend | 3 | `service:pps-provider-client` | - |
+| Shared PMS | 5 | `service:pms-service` | `container_name:pps-m5-pms-1-1` hoặc `pps-m5-pms-2-1` |
+| Backup | 6 | `service:postgres` (container `pg-backup`, image PostgreSQL), `service:rclone` (`pg-backup-upload`) | - |
+
+Không có log của PostgreSQL, Redis, Elasticsearch, DB của PMS: cố ý, xem §8.
+
+Cách xem:
+
+1. Menu trái **Logs** → **Explorer**. Gõ bộ lọc ở bảng vào ô tìm kiếm, góc trên phải chọn khung thời gian (ví dụ **Past 15 Minutes**).
+2. Không muốn gõ: cột trái (facet) mục **Service** tick tên service, mục **Host** tick máy.
+3. Xem trực tiếp khi đang thử API: nút **Live Tail**, giữ nguyên bộ lọc.
+4. Lưu bộ lọc dùng lại: lưu thành **Saved View** (nút lưu view cạnh ô tìm kiếm), đặt tên `PPS <service>`, ví dụ `PPS booking`. Mỗi người mở view là thấy đúng service đó.
+5. Tìm lỗi của service Java: hiện log Spring in ra stdout dạng chữ nên Datadog xếp mọi dòng là `info`; `status:error` **chưa** bắt được lỗi Spring. Tạm tìm bằng chữ: `service:pps-booking-service ("ERROR" OR "Exception")`. Chỉ nginx, Caddy (stderr, `level`) mới có `status:error` đúng.
+6. Một request đi qua nhiều service: bỏ bộ lọc service, gõ giá trị `X-Request-Id` / `correlationId` trong ngoặc kép (cần service in giá trị này vào log, Rationale 09).
+7. Không có tài khoản Datadog: xem thẳng trên máy, ví dụ `ssh m1 docker logs -f --since 10m pps-m1-booking-1`.
+
+Việc sau (GĐ4, khi service có code nghiệp vụ): cho service Spring ghi log JSON (Spring Boot structured logging, `logging.structured.format.console`) hoặc thêm pipeline Grok trong **Logs** → **Pipelines**, để `status:error`, tên class, `correlationId` thành trường lọc được.
 
 ## 9. Sau đợt này (chưa làm)
 
