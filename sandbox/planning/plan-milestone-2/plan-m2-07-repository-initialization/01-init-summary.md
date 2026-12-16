@@ -20,7 +20,7 @@ updated: 2026-12-15
 | Stack | Spring Boot 4.2.0, Spring Cloud 2026.0.0, Java 21, Maven; OpenFeign cho gọi đồng bộ; Vite, React, TypeScript, Radix UI |
 | Git flow | `main` mặc định và là nhánh duy nhất (PQ-817, 2026-12-15; trước đó `develop` mặc định); chỉ merge commit; PR template ([[technical-documents/git-flow/01-branching-model\|Branching Model]]) |
 | Gateway, Discovery | Mỗi team một bản riêng trên Máy 4 (PQ-803) |
-| PMS | Code trong repo chung `pms-master`, PP init; cấu trúc chờ PQ-804 |
+| PMS | Code trong repo private `pms-service` (tách khỏi `pms-master` 2026-12-17, PQ-818), PP init; cấu trúc chờ PQ-804 |
 
 ## 2. Danh sách repo và port
 
@@ -37,7 +37,7 @@ updated: 2026-12-15
 | 9 | `pps-event-notification-service` | Nghiệp vụ | 8086 | Máy 2 |
 | 10 | `pps-pms-integration-service` | Nghiệp vụ | 8087 | Máy 2 |
 | 11 | `pps-deploy` | Compose local, Compose từng máy, workflow deploy | - | - |
-| 12 | `pms-master` (đã có, public) | Shared PMS | 9000 | Máy 5 |
+| 12 | `pms-service` (private, tách từ `pms-master` 2026-12-17, PQ-818) | Shared PMS | 9000 | Máy 5 |
 
 Máy theo [[sandbox/handoffs/handoffs-milestone-2/ho-m2-01-oracle-infrastructure/06-team-runbooks/01-common-context#2. Mười máy|Context chung §2]]. Port và biến đã ghi ở [[technical-documents/devops/00-index|DevOps registry]].
 

@@ -29,7 +29,7 @@ updated: 2026-12-17
 | S6 Kiểm đầu cuối | 8 / 8 | ✅ | Bằng chứng [#251](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/251) |
 | S7 Datadog | 7 / 9 | ✅ | Cấu hình xong 2026-12-17; DD-1, DD-9 hoãn (TD-05); số đo nghiệp vụ là future works (TD-04) |
 | S8 Xem DB (desktop) | 0 / 6 | ⬜ | S2, S1-12 |
-| PQ | 15 / 16 | 🟡 | PQ-804 (chỉ nghiệp vụ PMS) |
+| PQ | 16 / 17 | 🟡 | PQ-804 (chỉ nghiệp vụ PMS) |
 
 ## P1. Khởi tạo repo
 
@@ -81,7 +81,7 @@ updated: 2026-12-17
 | S1-07 | Kiểm: `publish` xanh, image `arm64` trên GHCR, `deploy` được gọi | Người dùng | ✅ | 2026-12-15 | Kiểm bằng `pps-rating-service` #4 (merge 2026-12-15): `publish` xanh, image `linux/arm64` lên GHCR, `repository_dispatch` gọi `deploy.yml`, job `plan` đúng; job `deploy` dừng ở kiểm secret (`ENV_M1` chưa có, đúng dự kiến tới S4), chưa SSH vào máy nào |
 | S1-08 | TLS Redis, ES bằng SSL bundle CA nội bộ (C4) | Claude PR | ✅ | 2026-12-15 | PR `feature/bach/s1-deploy-ready` ở 9 repo Spring (#3 mỗi repo, `pps-rating-service` #4): SSL bundle `pp-internal` cho Redis (Account, Booking, Search, Gateway) và ES (Search); JDBC `verify-full` ở Compose Máy 1, 2. Đã merge 2026-12-15. |
 | S1-09 | Gateway: CORS `PP_FE_ORIGIN`, trusted proxies (C8) | Claude PR | ✅ | 2026-12-15 | `pps-gateway-service` #3: CORS `pps.cors.allowed-origins: ${PP_FE_ORIGIN}`, `CorsTests` 2/2, trusted proxies dải Docker; CI xanh. Đã merge 2026-12-15. |
-| S1-10 | Skeleton Shared PMS `pms-service/` trong `pms-master`, Dockerfile, CI tag `pms-v*`, `machines/m5` | Claude PR, người dùng merge | ✅ | 2026-12-15 | `pms-master` #17: `pms-service/` (Boot 4.2.0, port 9000, `/api/v1/status`, OpenAPI), workflow `pms-service.yml` tag `pms-v*`; `mvn verify` 3/3; `machines/m5` ở `pps-deploy` #4. Báo kênh các squad trước khi merge. Đã merge 2026-12-15 (chưa đẩy tag, chưa deploy). |
+| S1-10 | Skeleton Shared PMS `pms-service/` trong `pms-master`, Dockerfile, CI tag `pms-v*`, `machines/m5` | Claude PR, người dùng merge | ✅ | 2026-12-15 | `pms-master` #17: `pms-service/` (Boot 4.2.0, port 9000, `/api/v1/status`, OpenAPI), workflow `pms-service.yml` tag `pms-v*`; `mvn verify` 3/3; `machines/m5` ở `pps-deploy` #4. Báo kênh các squad trước khi merge. Đã merge 2026-12-15 (chưa đẩy tag, chưa deploy). 2026-12-17 tách sang repo [`pms-service`](https://github.com/RMIT-Squad-9-System-Architecture/pms-service) (PQ-818). |
 | S1-11 | `pps-deploy/monitoring/datadog/`: compose agent (`mem_limit 320m`, bật log container PP, tắt APM, process, lọc container Máy 4, 5), `http_check` Máy 1, dashboard JSON | Claude PR, người dùng merge | ✅ | 2026-12-15 | `pps-deploy` #4: `monitoring/datadog/` (agent 320m, chỉ log + metric, lọc container Máy 4, 5 qua `.env`, `http_check` 3 tên miền từ Máy 1, `dashboard-pps-main.json`). Đã merge 2026-12-15. |
 | S1-12 | `scripts/create-readonly.sh`: `pp_readonly` 15 PostgreSQL, Redis ACL `readonly`, ES `viewer` | Claude PR, người dùng merge | ✅ | 2026-12-15 | `pps-deploy` #4: `pp_readonly` qua `machines/m6/init/10-readonly.sh` và `scripts/create-readonly.sh`, Redis user `readonly` (+@read), ES `pp_viewer` (es-init). Đã merge 2026-12-15. |
 | S1-13 | PR `develop` → `main` ở 11 repo (gộp commit khởi tạo), PQ-817 | Claude PR, người dùng merge | ✅ | 2026-12-15 | 11 PR `develop` → `main` (#2, `pps-rating-service` #3), CI xanh cả 11, merge commit; `develop` không còn commit nào `main` chưa có |
@@ -133,7 +133,7 @@ updated: 2026-12-17
 |---|---|---|---|---|---|
 | S5-1 | Quyền `minh`, Docker, tường lửa | Người dùng, Tran Nhat Minh | ✅ | 2026-12-17 | Docker 29.10.2 arm64, Compose v5.8.1; firewalld: `tailscale0` trusted, mở `http`, `https`; `PRESERVE_HOSTINFO=2`; `/opt/pps/m5`. `minh`: SSH, sudo (`/etc/sudoers.d/94-minh`, `NOPASSWD` như `lam`, `bachluong`, vì mật khẩu khóa), nhóm `docker` |
 | S5-2 | PostgreSQL, Redis PMS `healthy` | Tran Nhat Minh | ✅ | 2026-12-17 | Chạy trong `~deploy/pps` (cùng compose CI): PostgreSQL 17.12 `healthy`, database `pms`; Redis 7.4 có mật khẩu (`NOAUTH` khi thiếu). Không publish cổng, từ ngoài 5432, 6379 đóng. Schema do Flyway của PMS tạo khi design PQ-804 chốt |
-| S5-3 | User `deploy` Máy 5, secret `DEPLOY_SSH_HOST_M5`, `ENV_M5`, token dispatch cho `pms-master` | Người dùng | ✅ | 2026-12-16 | `deploy` đăng nhập bằng `pps_gha_deploy` OK; host key đối chiếu trong máy, `DEPLOY_SSH_KNOWN_HOSTS` 5 máy; `ENV_M5` 0 biến thiếu; `PPS_DEPLOY_DISPATCH_TOKEN` ở `pms-master` |
+| S5-3 | User `deploy` Máy 5, secret `DEPLOY_SSH_HOST_M5`, `ENV_M5`, token dispatch cho `pms-master` | Người dùng | ✅ | 2026-12-16 | `deploy` đăng nhập bằng `pps_gha_deploy` OK; host key đối chiếu trong máy, `DEPLOY_SSH_KNOWN_HOSTS` 5 máy; `ENV_M5` 0 biến thiếu; `PPS_DEPLOY_DISPATCH_TOKEN` ở `pms-master` (2026-12-17 chuyển sang repo `pms-service`, PQ-818) |
 | S5-4 | Mở 443 Máy 5 (PQ-812) | Người dùng, anh Ngọc | ✅ | 2026-12-17 | Anh Ngọc mở 80, 443 ở security list. Từ ngoài chỉ vào được 22, 80, 443; 5432, 6379, 9000 đóng; Postgres, Redis không publish cổng, PMS chỉ `expose 9000` |
 | S5-5 | Deploy skeleton `pms-v0.1.0`, `pms.roomscanner.me` trả `UP`, gửi link squad đối tác | Người dùng | ✅ | 2026-12-17 | Đã báo các squad (R6); tag `pms-v0.1.0` → publish → deploy tự động, `pms-1`, `pms-2` healthy; chứng chỉ Let's Encrypt; `/api/v1/status` chia đều `pms-1`, `pms-2`; Swagger 200; `/actuator/env`, `beans` 404. Nghiệp vụ chờ PQ-804 |
 
@@ -180,9 +180,10 @@ updated: 2026-12-17
 | PQ | Nội dung ngắn | Trạng thái |
 |---|---|---|
 | PQ-801, 802, 803, 805, 806 | Group, tên frontend, Gateway/Eureka riêng, bản Boot, font Thái | ✅ 2026-12-12 |
-| PQ-804 | Cấu trúc nghiệp vụ `pms-master` (skeleton được init trước, 2026-12-15) | ⏸ Pending |
+| PQ-804 | Cấu trúc nghiệp vụ Shared PMS, repo `pms-service` (skeleton được init trước, 2026-12-15) | ⏸ Pending |
 | PQ-812 | Mở 443 Máy 5 cho mọi IP trong đợt skeleton | ✅ 2026-12-15 |
 | PQ-813 | Vị trí `pms-service/`, stack, tag `pms-v*` | ✅ 2026-12-15 |
+| PQ-818 | Tách mã PMS khỏi `pms-master` thành repo private `pms-service` | ✅ 2026-12-17 |
 | PQ-814 | Phạm vi Datadog (số đo, container, HTTP check, **log**; tắt APM) | ✅ 2026-12-15 |
 | PQ-815 | Xem DB bằng app desktop (pgAdmin 4) qua đường hầm SSH, user chỉ đọc | ✅ 2026-12-15 |
 | PQ-816 | Máy 4: PP dựng Kafka chung (mẫu cấu hình Lam, 1 user `pp`), Edge 443 cách B (Caddy CP sang 9443), Eureka PP 8771, 8772 | ✅ 2026-12-15 |

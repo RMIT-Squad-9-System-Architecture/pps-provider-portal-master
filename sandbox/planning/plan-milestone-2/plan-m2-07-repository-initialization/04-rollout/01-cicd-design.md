@@ -124,7 +124,7 @@ Rà 11 repo trong `codebase/` (nhánh `chore/split-config-profiles` của 9 repo
 | C7 | `pps-provider-client` | `VITE_API_BASE_URL` mặc định `http://localhost:8080`; Gateway hiện chỉ có route tự động `/<tên service>/**`, chưa có `/api/v1` | Build arg `https://api-pp.roomscanner.me` (thêm `/api/v1` khi Gateway có route đó) | S1-04 |
 | C8 | `pps-gateway-service` | Chưa có CORS cho `PP_FE_ORIGIN`, chưa tin `X-Forwarded-For` từ Caddy (`TRUSTED_PROXY_CIDRS`) | CORS toàn cục theo `PP_FE_ORIGIN`; trusted proxies theo `TRUSTED_PROXY_CIDRS` | S1-09 |
 | C9 | `pps-deploy` | `.gitignore` chưa chặn `.secrets/`, chưa có hook chặn IP, secret | Thêm `.secrets/`, `.githooks/pre-commit` như repo master | S1-05 |
-| C10 | `pms-master` | Chỉ có tài liệu, chưa có code | Init skeleton `pms-service/` (§7), CI theo tag `pms-v*`; cấu trúc nghiệp vụ vẫn chờ PQ-804 | S1-10 |
+| C10 | `pms-master` | Chỉ có tài liệu, chưa có code | Init skeleton `pms-service/` (§7; 2026-12-17 tách thành repo `pms-service`, PQ-818), CI theo tag `pms-v*`; cấu trúc nghiệp vụ vẫn chờ PQ-804 | S1-10 |
 
 Không cần sửa: datasource, Kafka `SASL_SSL` ở `application-prod.yaml` đã đọc từ biến; Search đã tắt health Elasticsearch (fallback S4); Dockerfile đã có healthcheck, user không root.
 
@@ -134,14 +134,14 @@ Design PMS chưa chốt (PQ-804) nhưng cần host sớm để Squad 10, Squad 4
 
 | Mục | Đã chốt (PQ-813, PQ-812; Luong Chi Bach 2026-12-15) |
 |---|---|
-| Vị trí | Thư mục `pms-service/` ở gốc repo `pms-master` (repo đang là vault tài liệu chung, **public**); không đụng file tài liệu |
+| Vị trí | Repo private [`pms-service`](https://github.com/RMIT-Squad-9-System-Architecture/pms-service) (PQ-818, 2026-12-17; trước đó là thư mục `pms-service/` của `pms-master`, vault tài liệu chung **public**). `pms-master` clone code vào `codebase/pms-service` |
 | Stack | Spring Boot 4.2.0, Java 21, Maven, group `com.roomscanner`, package `com.roomscanner.pms` (PQ-801); Web, Validation, Actuator, springdoc OpenAPI. **Không** Eureka, Feign (PMS là hệ thống ngoài). Chưa có DB: JPA, Flyway thêm khi có design |
 | Endpoint | `GET /actuator/health`; `GET /api/v1/status` (tên, version, instance); `/v3/api-docs`, `/swagger-ui.html` để squad khác xem hợp đồng khi có |
 | Port | 9000 |
-| CI | `.github/workflows/pms-service.yml`, chỉ chạy khi đổi `pms-service/**`: PR → `verify`, `docker build`; đẩy tag `pms-v0.1.0` → build `arm64`, GHCR `pms-service:pms-v0.1.0`, dispatch deploy |
+| CI | `.github/workflows/ci.yml` của repo `pms-service`: PR → `verify`, `docker build`; merge → `verify`; đẩy tag `pms-v0.1.0` → build `arm64`, GHCR `pms-service:pms-v0.1.0`, dispatch deploy |
 | Máy 5 | `pms-1`, `pms-2` sau Caddy (`pms.roomscanner.me`, chia tải, tự lấy chứng chỉ); deploy bằng user `deploy` trên Máy 5 |
 | Gọi từ ngoài | PQ-812: đợt skeleton mở `443` cho mọi IP (skeleton không có dữ liệu); khi có dữ liệu thật thì giới hạn theo IP squad đối tác (T5) |
-| Merge vào `pms-master` | PR vào `main`, báo kênh chung các squad trước khi merge (repo chung) |
+| Merge | PR vào `main` của `pms-service`, báo kênh chung các squad trước khi merge và trước khi đẩy tag (mọi squad dùng PMS) |
 
 ## 🔗 Liên kết kiến thức
 - [[sandbox/handoffs/handoffs-milestone-2/ho-m2-01-oracle-infrastructure/01-oracle-infrastructure-handoff#4.1. Quy tắc deploy (Luong Chi Bach chốt 2026-12-13, review PR #249)|HO-M2-01 §4.1 R1 → R9]]

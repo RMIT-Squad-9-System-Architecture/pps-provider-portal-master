@@ -55,11 +55,11 @@ Nhờ anh Ngọc mở `443/tcp` ở security list Máy 5; trong máy mở `443/t
 
 ## Bước 5. Deploy skeleton `pms-v0.1.0`
 
-Sau khi PR skeleton (S1-10) merge vào `main` của `pms-master`, báo kênh chung các squad, rồi đẩy tag:
+Sau khi PR merge vào `main`, báo kênh chung các squad, rồi đẩy tag. Bản `pms-v0.1.0` (2026-12-16) phát hành từ `pms-master`; từ 2026-12-17 mã ở repo `pms-service` (PQ-818), các bản sau đẩy tag ở đó:
 
 ```bash
-cd codebase/pms-master && git pull && git tag pms-v0.1.0 && git push origin pms-v0.1.0
-gh run list -R RMIT-Squad-9-System-Architecture/pms-master -L 1        # publish
+cd ../pms-master/codebase/pms-service && git pull && git tag pms-v<x.y.z> && git push origin pms-v<x.y.z>
+gh run list -R RMIT-Squad-9-System-Architecture/pms-service -L 1       # publish
 gh run list -R RMIT-Squad-9-System-Architecture/pps-deploy -L 1        # deploy, pms-1 rồi pms-2
 ```
 
