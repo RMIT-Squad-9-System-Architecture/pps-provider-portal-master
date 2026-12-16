@@ -23,8 +23,9 @@ updated: 2026-12-15
 | 5 | Kafka | `scripts/check-kafka.sh m2` | `OK produce`, `OK consume` |
 | 6 | Database | `scripts/check-m6.sh m1` | 20 dòng `OK` |
 | 7 | Rolling | Deploy lại `account`, gọi liên tục mục 3 trong lúc chạy | Không có request lỗi |
+| 8 | Shared PMS | `curl https://pms.roomscanner.me/api/v1/status` vài lần, từ laptop và từ container `pms-integration-service` Máy 2 (`docker exec ... wget -qO-`) | Health `UP`, `instance` đổi giữa `pms-1`, `pms-2` |
 
-Ghi kết quả (ảnh, output đã bỏ IP) vào GitHub issue, link vào nhật ký [[sandbox/planning/plan-milestone-2/plan-m2-01-deployment-research/02-roadmap#5. Nhật ký giai đoạn|Roadmap §5]] làm bằng chứng GĐ3; đổi S6-1 → S6-7 ở [[sandbox/planning/plan-milestone-2/plan-m2-07-repository-initialization/05-plan-status-tracking|Plan Status Tracking]].
+Ghi kết quả (ảnh, output đã bỏ IP) vào GitHub issue, link vào nhật ký [[sandbox/planning/plan-milestone-2/plan-m2-01-deployment-research/02-roadmap#5. Nhật ký giai đoạn|Roadmap §5]] làm bằng chứng GĐ3; đổi S6-1 → S6-8 ở [[sandbox/planning/plan-milestone-2/plan-m2-07-repository-initialization/05-plan-status-tracking|Plan Status Tracking]].
 
 ## 2. Kiểm hằng ngày (5 phút)
 

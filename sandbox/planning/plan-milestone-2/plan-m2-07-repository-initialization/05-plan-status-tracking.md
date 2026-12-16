@@ -24,9 +24,9 @@ updated: 2026-12-15
 | S1 Code pipeline | 15 / 15 | ✅ | Mọi PR đã merge 2026-12-15; `deploy` chờ secret `ENV_M*` (S2 → S5) |
 | S2 Máy 6 | 9 / 9 | ✅ | - |
 | S3 Máy 4 | 8 / 8 | ✅ | - |
-| S4 Máy 1, 2, 3 | 5 / 6 | 🟡 | S4-6: board, báo kênh squad (người dùng) |
+| S4 Máy 1, 2, 3 | 6 / 6 | ✅ | - |
 | S5 Máy 5 | 5 / 5 | ✅ | - |
-| S6 Kiểm đầu cuối | 1 / 7 | 🟡 | S6-7 xong; S6-1 → S6-6 chờ làm |
+| S6 Kiểm đầu cuối | 8 / 8 | ✅ | Bằng chứng [#251](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/251) |
 | S7 Datadog | 0 / 9 | ⬜ | S1-11; agent theo máy |
 | S8 Xem DB (desktop) | 0 / 6 | ⬜ | S2, S1-12 |
 | PQ | 15 / 16 | 🟡 | PQ-804 (chỉ nghiệp vụ PMS) |
@@ -125,7 +125,7 @@ updated: 2026-12-15
 | S4-3 | Deploy lần đầu 7 service và frontend, tất cả `healthy` | Người dùng | ✅ | 2026-12-16 | 11 container `healthy`, 0 restart, 0 dòng `ERROR`; Máy 1, 2 còn 2.7 GB RAM. Frontend lần đầu đỏ do healthcheck gọi `localhost` (IPv6): sửa ở `pps-provider-client` PR #4. Qua Gateway `api-pp` cả 7 service trả 200 |
 | S4-4 | `https://app-pp.roomscanner.me` mở được, chứng chỉ hợp lệ | Người dùng | ✅ | 2026-12-16 | 200, Let's Encrypt; apex, `www` 301 về `app-pp`; CORS từ `app-pp` cho phép, origin lạ 403 |
 | S4-5 | Merge `main` tự deploy; thử rollback tay | Người dùng | ✅ | 2026-12-16 | Merge PR #4 frontend tự deploy (`repository_dispatch`) xanh. Rollback: deploy lại tag lỗi, run tự quay về tag cũ `healthy`. `rating` chưa có tag cũ trên GHCR nên thử bằng frontend. Kéo image hỏng giữ `tags.env` (`pps-deploy` PR #7) |
-| S4-6 | Cập nhật runbook CI/CD, board, báo kênh squad | Người dùng | 🟡 | 2026-12-16 | Runbook CI/CD cập nhật. **Còn:** board cột Deployment, báo kênh squad |
+| S4-6 | Cập nhật runbook CI/CD, board, báo kênh squad | Người dùng | ✅ | 2026-12-17 | Runbook CI/CD cập nhật; người dùng đã báo kênh squad; board: #229, #231, #245 Done (DoD đối chiếu đủ) |
 
 ## S5. Máy 5 ([[sandbox/planning/plan-milestone-2/plan-m2-07-repository-initialization/04-rollout/06-guide-s5-m5-pms\|Guide]])
 
@@ -141,13 +141,14 @@ updated: 2026-12-15
 
 | ID | Việc | Trạng thái | Ngày | Bằng chứng, ghi chú |
 |---|---|---|---|---|
-| S6-1 | Frontend tải được | ⬜ | | |
-| S6-2 | Gateway `UP` qua `api-pp` | ⬜ | | |
-| S6-3 | Gateway gọi được service | ⬜ | | |
-| S6-4 | Eureka đủ 7 service, 3 service có 2 instance | ⬜ | | |
-| S6-5 | Kafka produce, consume | ⬜ | | |
-| S6-6 | Database 20 dòng `OK` | ⬜ | | |
+| S6-1 | Frontend tải được | ✅ | 2026-12-17 | `app-pp` 200, chứng chỉ Let's Encrypt; apex, `www` 301, `http` 308 |
+| S6-2 | Gateway `UP` qua `api-pp` | ✅ | 2026-12-17 | `/actuator/health` `UP` |
+| S6-3 | Gateway gọi được service | ✅ | 2026-12-17 | Cả 7 service 200 `UP` qua `api-pp/<service>-service/actuator/health` |
+| S6-4 | Eureka đủ 7 service, 3 service có 2 instance | ✅ | 2026-12-17 | 2 peer cùng registry: 7 service, Gateway, Discovery `UP`; Account, Booking, Search 2 instance |
+| S6-5 | Kafka produce, consume | ✅ | 2026-12-17 | `check-kafka.sh` từ Máy 1 và Máy 2: `OK produce`, `OK consume` |
+| S6-6 | Database 20 dòng `OK` | ✅ | 2026-12-17 | `check-m6.sh m1`: 15 PostgreSQL `verify-full`, 4 Redis TLS, Elasticsearch `green` |
 | S6-7 | Rolling deploy không làm lỗi request | ✅ | 2026-12-16 | Lần 1: 145/1911 GET qua `api-pp` lỗi 500 lúc `account` khởi động lại (Gateway vẫn chia cho bản đang tắt). Sửa: `pps-gateway-service` PR #4 (Retry, cache 5 s) và thứ tự Máy 1 → Máy 2 (`pps-deploy` PR #8). Lần 2: 1492/1492 trả 200 |
+| S6-8 | Shared PMS `UP`, PP gọi được PMS | ✅ | 2026-12-17 | `pms.roomscanner.me` health `UP`, `/api/v1/status` luân phiên `pms-1`, `pms-2`, từ ngoài và từ container `pms-integration-service` Máy 2 |
 
 ## S7. Datadog ([[sandbox/planning/plan-milestone-2/plan-m2-07-repository-initialization/04-rollout/09-guide-s7-datadog\|Guide S7]])
 

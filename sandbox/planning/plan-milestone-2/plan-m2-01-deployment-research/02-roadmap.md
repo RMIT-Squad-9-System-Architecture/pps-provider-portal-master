@@ -177,6 +177,7 @@ Chạy song song M1 nên chỉ đọc, hỏi và quyết; không tạo tài nguy
 | 2026-12-13 | GĐ0 → GĐ1 | Đổi hạ tầng sang Oracle (PQ-121), một môi trường main (PQ-122), domain `roomscanner.me` (PQ-106); Tran Dinh Hai dựng tài khoản PP và 4 VM, IAM, quota, budget, Docker, user SSH. GĐ0 🟢, GĐ1 🟡 | HO-M2-01; review PR #249 của Luong Chi Bach |
 | 2026-12-14 | GĐ1 | Chốt một tài khoản Pay-As-You-Go không đóng tiền (PQ-123); thêm PQ-124 (giám sát), PQ-125 (mạng); PQ-105, PQ-107, PQ-111 không còn áp dụng; thêm note 10 | Tran Dinh Hai |
 | 2026-12-14 | GĐ1 | Chốt Tailscale (PQ-125): tailnet gói Free, 4 VM tài khoản PP đã nối, nối thẳng qua UDP 41641; anh Ngọc làm PIC CP | Tran Dinh Hai |
+| 2026-12-17 | GĐ3 | Bằng chứng GĐ3 (PLAN-M2-07 S6, 8/8 đạt): FE → Gateway → 7 service, Eureka 2 peer, Kafka produce/consume từ Máy 1, 2, 20 kho Máy 6 qua TLS, deploy lại không lỗi request (1492/1492), Shared PMS `UP`. Trạng thái giai đoạn ở bảng trên chưa đổi: chờ cập nhật GĐ1 → GĐ3 theo #234 | [#251](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/251); Luong Chi Bach |
 
 ## 🔗 Liên kết kiến thức
 - [[sandbox/planning/plan-milestone-2/plan-m2-01-deployment-research/01-overview|Overview]]
