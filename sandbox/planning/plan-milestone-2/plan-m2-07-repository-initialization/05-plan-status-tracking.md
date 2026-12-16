@@ -27,7 +27,7 @@ updated: 2026-12-15
 | S4 Máy 1, 2, 3 | 6 / 6 | ✅ | - |
 | S5 Máy 5 | 5 / 5 | ✅ | - |
 | S6 Kiểm đầu cuối | 8 / 8 | ✅ | Bằng chứng [#251](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/251) |
-| S7 Datadog | 0 / 9 | ⬜ | S1-11; agent theo máy |
+| S7 Datadog | 1 / 9 | 🟡 | DD-1 còn gói, ngày hết trial; DD-3 → DD-5 chờ người dùng cho phép cài |
 | S8 Xem DB (desktop) | 0 / 6 | ⬜ | S2, S1-12 |
 | PQ | 15 / 16 | 🟡 | PQ-804 (chỉ nghiệp vụ PMS) |
 
@@ -154,8 +154,8 @@ updated: 2026-12-15
 
 | ID | Việc | Ai | Trạng thái | Ngày | Bằng chứng, ghi chú |
 |---|---|---|---|---|---|
-| DD-1 | Ghi `DD_SITE`, gói, ngày hết trial; xem ưu đãi sinh viên (6 host > 5 của gói Free) | Người dùng | ⬜ | | |
-| DD-2 | API key `pps-agent-main` vào `.local/secrets.env` | Người dùng | ⬜ | | |
+| DD-1 | Ghi `DD_SITE`, gói, ngày hết trial; xem ưu đãi sinh viên (6 host > 5 của gói Free) | Người dùng | 🟡 | 2026-12-17 | `DD_SITE` đã ghi trong `.local/secrets.env` và env pool. **Còn:** gói, ngày hết trial (tab **Trial Management** của Plan & Usage) |
+| DD-2 | API key `pps-agent-main` vào `.local/secrets.env` | Người dùng | ✅ | 2026-12-17 | Key `pps-agent-main` (PAR tắt) trong `.local/secrets.env`; `api/v1/validate` trả `valid: true` |
 | DD-3 | Agent Máy 1, 2, 3 | Người dùng | ⬜ | | Sau S1-11 |
 | DD-4 | Agent Máy 6 | Người dùng | ⬜ | | Sau S2-2 |
 | DD-5 | Agent Máy 4, 5 (báo CP trước) | Người dùng | ⬜ | | Sau S3-2, S5-1 |
