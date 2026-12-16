@@ -24,7 +24,7 @@ updated: 2026-12-15
 | S1 Code pipeline | 15 / 15 | ✅ | Mọi PR đã merge 2026-12-15; `deploy` chờ secret `ENV_M*` (S2 → S5) |
 | S2 Máy 6 | 9 / 9 | ✅ | - |
 | S3 Máy 4 | 8 / 8 | ✅ | - |
-| S4 Máy 1, 2, 3 | 0 / 6 | ⬜ | S2, S3 |
+| S4 Máy 1, 2, 3 | 5 / 6 | 🟡 | S4-6: board, báo kênh squad (người dùng) |
 | S5 Máy 5 | 0 / 5 | ⬜ | S0, S1-10, TD-01 |
 | S6 Kiểm đầu cuối | 0 / 7 | ⬜ | S4 |
 | S7 Datadog | 0 / 9 | ⬜ | S1-11; agent theo máy |
@@ -120,12 +120,12 @@ updated: 2026-12-15
 
 | ID | Việc | Ai | Trạng thái | Ngày | Bằng chứng, ghi chú |
 |---|---|---|---|---|---|
-| S4-1 | User `deploy` dùng được trên 3 máy | Người dùng | 🟡 | | 2026-12-15: user `deploy` đã có trên Máy 1, 2, 3; chưa thử đăng nhập bằng `pps_gha_deploy` |
-| S4-2 | `ENV_M1` → `ENV_M3` (0 biến thiếu) | Người dùng | ⬜ | | |
-| S4-3 | Deploy lần đầu 7 service và frontend, tất cả `healthy` | Người dùng | ⬜ | | Link run |
-| S4-4 | `https://app-pp.roomscanner.me` mở được, chứng chỉ hợp lệ | Người dùng | ⬜ | | |
-| S4-5 | Merge `main` tự deploy; thử rollback tay | Người dùng | ⬜ | | Thử bằng `pps-rating-service` |
-| S4-6 | Cập nhật runbook CI/CD, board, báo kênh squad | Người dùng | ⬜ | | |
+| S4-1 | User `deploy` dùng được trên 3 máy | Người dùng | ✅ | 2026-12-16 | Đăng nhập bằng `pps_gha_deploy` OK, nhóm `docker`, mỗi máy còn 4.4 GB RAM trước deploy |
+| S4-2 | `ENV_M1` → `ENV_M3` (0 biến thiếu) | Người dùng | ✅ | 2026-12-16 | `build-env.sh` báo `complete` cả 3 máy; khớp mọi biến `application-prod` của 7 service |
+| S4-3 | Deploy lần đầu 7 service và frontend, tất cả `healthy` | Người dùng | ✅ | 2026-12-16 | 11 container `healthy`, 0 restart, 0 dòng `ERROR`; Máy 1, 2 còn 2.7 GB RAM. Frontend lần đầu đỏ do healthcheck gọi `localhost` (IPv6): sửa ở `pps-provider-client` PR #4. Qua Gateway `api-pp` cả 7 service trả 200 |
+| S4-4 | `https://app-pp.roomscanner.me` mở được, chứng chỉ hợp lệ | Người dùng | ✅ | 2026-12-16 | 200, Let's Encrypt; apex, `www` 301 về `app-pp`; CORS từ `app-pp` cho phép, origin lạ 403 |
+| S4-5 | Merge `main` tự deploy; thử rollback tay | Người dùng | ✅ | 2026-12-16 | Merge PR #4 frontend tự deploy (`repository_dispatch`) xanh. Rollback: deploy lại tag lỗi, run tự quay về tag cũ `healthy`. `rating` chưa có tag cũ trên GHCR nên thử bằng frontend. Kéo image hỏng giữ `tags.env` (`pps-deploy` PR #7) |
+| S4-6 | Cập nhật runbook CI/CD, board, báo kênh squad | Người dùng | 🟡 | 2026-12-16 | Runbook CI/CD cập nhật. **Còn:** board cột Deployment, báo kênh squad |
 
 ## S5. Máy 5 ([[sandbox/planning/plan-milestone-2/plan-m2-07-repository-initialization/04-rollout/06-guide-s5-m5-pms\|Guide]])
 
