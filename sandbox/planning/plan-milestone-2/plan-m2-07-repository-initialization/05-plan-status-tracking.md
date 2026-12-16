@@ -18,7 +18,7 @@ updated: 2026-12-17
 
 | Nhóm | Xong / tổng | Trạng thái | Đang chặn |
 |---|---|---|---|
-| P1 Khởi tạo repo | 7 / 9 | 🟡 | Gói Team (P1-07) |
+| P1 Khởi tạo repo | 7 / 9 | ✅ | P1-07, P1-09 bỏ 2026-12-17 |
 | S0 Chuẩn bị | 4 / 5 | ✅ | S0-2 hoãn (TD-01), S0-3 chuyển sang S0b |
 | S0b Domain, DNS | 7 / 7 | ✅ | - |
 | S1 Code pipeline | 15 / 15 | ✅ | Mọi PR đã merge 2026-12-15; `deploy` chờ secret `ENV_M*` (S2 → S5) |
@@ -41,9 +41,9 @@ updated: 2026-12-17
 | P1-04 | Dockerfile, healthcheck, user không root | Claude | ✅ | 2026-12-12 | CI `docker build` xanh |
 | P1-05 | CI trên PR và khi merge (11 repo) | Claude | ✅ | 2026-12-12 | 11/11 run `success` |
 | P1-06 | Compose local `pps-deploy` | Claude | ✅ | 2026-12-12 | `pps-deploy` PR #1 |
-| P1-07 | Chặn push thẳng `main` (bỏ `develop`, PQ-817) | Người dùng | ⛔ | | Chờ gói Team, [[sandbox/planning/plan-milestone-2/plan-m2-07-repository-initialization/03-branch-protection\|03]] |
+| P1-07 | Chặn push thẳng `main` (bỏ `develop`, PQ-817) | Người dùng | ⚫ | 2026-12-17 | Người dùng bỏ: không xin được gói Team, không tốn công cho việc này; giữ quy ước không push thẳng (cách C, [[sandbox/planning/plan-milestone-2/plan-m2-07-repository-initialization/03-branch-protection\|03]] §2). Org kiểm 2026-12-17 vẫn gói Free |
 | P1-08 | Merge `chore/split-config-profiles` (9 repo, `pps-deploy`) | Claude PR, người dùng merge | ✅ | 2026-12-15 | Gộp vào PR S1 (9 repo #3/#4, `pps-deploy` #4), đã merge |
-| P1-09 | Chạy cả stack Compose local trên laptop | Người dùng | ⛔ | | Ổ C đầy, WSL 4 GB |
+| P1-09 | Chạy cả stack Compose local trên laptop | Người dùng | ⚫ | 2026-12-17 | Người dùng bỏ: laptop không chạy nổi (ổ C đầy, WSL 4 GB). Cả stack đã chạy trên 6 VM (S6 8/8, #251); CI kiểm Compose ở mỗi PR |
 
 ## S0. Chuẩn bị ([[sandbox/planning/plan-milestone-2/plan-m2-07-repository-initialization/04-rollout/02-guide-s0-prepare\|Guide]])
 

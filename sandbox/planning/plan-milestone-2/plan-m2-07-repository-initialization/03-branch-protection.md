@@ -41,6 +41,8 @@ Organization `RMIT-Squad-9-System-Architecture` ở gói **Free** (kiểm 2026-1
 
 Có gói Team (A) thì làm §3 ngay.
 
+**Người dùng chốt 2026-12-17:** bỏ, không xin gói Team, không làm tiếp; giữ cách C (P1-07 ⚫).
+
 ## 3. Cách bật
 
 ### 3.1. Trên web (từng repo)
