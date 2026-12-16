@@ -22,8 +22,8 @@ updated: 2026-12-15
 | S0 Chuẩn bị | 4 / 5 | ✅ | S0-2 hoãn (TD-01), S0-3 chuyển sang S0b |
 | S0b Domain, DNS | 7 / 7 | ✅ | - |
 | S1 Code pipeline | 15 / 15 | ✅ | Mọi PR đã merge 2026-12-15; `deploy` chờ secret `ENV_M*` (S2 → S5) |
-| S2 Máy 6 | 8 / 9 | 🟡 | S2-9: backup chạy trên Máy 6, chờ R2 (T7) để đẩy lên |
-| S3 Máy 4 | 1 / 8 | 🟡 | S3-0 chờ Lam (danh sách user, giờ chuyển) |
+| S2 Máy 6 | 9 / 9 | ✅ | - |
+| S3 Máy 4 | 7 / 8 | 🟡 | Dựng lại trên máy mới; `api-pp` có chứng chỉ; runbook Máy 4 cập nhật. Còn S3-7: gửi gói cho Lam |
 | S4 Máy 1, 2, 3 | 0 / 6 | ⬜ | S2, S3 |
 | S5 Máy 5 | 0 / 5 | ⬜ | S0, S1-10, TD-01 |
 | S6 Kiểm đầu cuối | 0 / 7 | ⬜ | S4 |
@@ -100,7 +100,7 @@ updated: 2026-12-15
 | S2-6 | Bật 15 PostgreSQL, 4 Redis, ES, tất cả `healthy`, chỉ nghe `100.x` | Claude, người dùng | ✅ | 2026-12-15 | 20 container `healthy` (lượt a: `pg-account-vn` 15 giây, SSL on, `pp_readonly` có), `tls-init`, `es-init` exit 0 (4 role/user ES); RAM trống 7,7 GB, container tổng 1,5 GB, ES 1,16 GB; 20 cổng chỉ nghe trên IP Tailscale, 0 cổng `0.0.0.0` |
 | S2-7 | `check-m6.sh m1`: 20 dòng `OK` | Claude, người dùng | ✅ | 2026-12-15 | `check-m6.sh m1`: 15 `OK pg verify-full`, 4 `OK redis tls`, `OK es 9200 green`, exit 0 |
 | S2-8 | Cập nhật runbook Máy 6, env pool | Claude, người dùng | ✅ | 2026-12-15 | Runbook Máy 6 bước 2 → 9, 11, 12 ✅; env pool đã điền |
-| S2-9 | Backup hằng ngày lên R2 (W8) | Claude code, người dùng chạy | 🟡 | 2026-12-16 | `pg-backup` chạy trên Máy 6 (PR #6): 15 database lúc 02:00, giữ 14 ngày; chạy thử 15 ok, khôi phục thử `account_vn` OK. **Còn:** R2 (T7): `R2_ENDPOINT`, key backup |
+| S2-9 | Backup hằng ngày lên R2 (W8) | Claude code, người dùng chạy | ✅ | 2026-12-16 | `pg-backup` chạy trên Máy 6 (PR #6): 15 database lúc 02:00, giữ 14 ngày; khôi phục thử `account_vn` OK. `pg-backup-upload` sync lên R2 `pp-db-backups/m6` mỗi giờ; `rclone check` 15/15 khớp |
 | S2-10 | Xem dữ liệu DB: chuyển sang bước S8 | Người dùng | ⚫ | 2026-12-15 | Tách bước riêng |
 
 ## S3. Máy 4 ([[sandbox/planning/plan-milestone-2/plan-m2-07-repository-initialization/04-rollout/04-guide-s3-m4-shared\|Guide]])
@@ -113,7 +113,7 @@ updated: 2026-12-15
 | S3-3 | Chứng chỉ, mật khẩu, chép `m4-shared`; env pool STT 15, 27 | Người dùng | ✅ | 2026-12-16 | Ký lại chứng chỉ với IP Tailscale mới; `env-m4-shared`, `env-m4`; secret `DEPLOY_SSH_HOST_M4`, `ENV_M4`, `DEPLOY_SSH_KNOWN_HOSTS`. Env pool STT 15, 27 đã điền (bản sao Downloads) |
 | S3-4 | Kafka chung PP (mẫu từ cấu hình Lam, CA nội bộ PP) chạy thử cổng 9094; user `pp`, user CP; `check-kafka.sh` OK; giờ hẹn chuyển về 9093 | Người dùng | ✅ | 2026-12-16 | Kafka PP trên máy mới, cổng 9093, healthy 15 s; user `pp` và 6 user CP; `check-kafka.sh m1` OK |
 | S3-5 | Eureka PP 2 peer (8771, 8772), Gateway PP `healthy` | Người dùng | ✅ | 2026-12-16 | CI deploy lên máy mới: Eureka `sha-6c98f81` 2 peer healthy, Gateway `sha-c661db9` healthy, `caddy-api` chạy |
-| S3-6 | Edge chạy thử cổng phụ; giờ hẹn: Caddy CP sang 9443, Edge giữ 443; Caddy `api-pp` có chứng chỉ | Người dùng | 🟡 | 2026-12-16 | Edge giữ 443, 443 mở từ Internet. **Còn:** DNS `api-pp`, `api-cp` (Namecheap) vẫn trỏ IP máy cũ, nên Caddy chưa lấy được chứng chỉ |
+| S3-6 | Edge chạy thử cổng phụ; giờ hẹn: Caddy CP sang 9443, Edge giữ 443; Caddy `api-pp` có chứng chỉ | Người dùng | ✅ | 2026-12-16 | Edge giữ 443, 443 mở từ Internet. DNS `api-pp`, `api-cp` đã trỏ Máy 4 mới; Caddy `api-pp` có chứng chỉ Let's Encrypt, `/actuator/health` trả 200 |
 | S3-7 | Cập nhật runbook Máy 4, env pool STT 8, 29; gửi CP chứng chỉ CA | Người dùng | 🟡 | 2026-12-16 | Gói cho Lam soạn xong: [[07-handoff-cp-lam/00-index|07-handoff-cp-lam]] (giá trị trong `goi-cho-lam.local/`, gitignore). **Còn:** người dùng gửi riêng cho Lam, runbook Máy 4 |
 
 ## S4. Máy 1, 2, 3 ([[sandbox/planning/plan-milestone-2/plan-m2-07-repository-initialization/04-rollout/05-guide-s4-app-machines\|Guide]])
