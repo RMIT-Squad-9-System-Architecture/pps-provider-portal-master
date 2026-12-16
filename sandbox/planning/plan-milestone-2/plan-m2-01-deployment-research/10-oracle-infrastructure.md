@@ -4,7 +4,7 @@ tags: [planning, milestone-2, deployment, devops, oracle, pps]
 aliases: [PLAN-M2-01 Oracle Infrastructure, Hạ tầng Oracle M2]
 status: Active
 created: 2026-12-14
-updated: 2026-12-14
+updated: 2026-12-17
 ---
 # 🟧 PLAN-M2-01 - Hạ tầng Oracle (thay phương án A)
 
@@ -67,8 +67,8 @@ Thông số, IAM, quota và trạng thái từng máy: [[sandbox/handoffs/handof
 
 | Task | Issue | Nội dung | Owner trên board |
 |---|---|---|---|
-| S3-07 | [#234](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/234) | Tài khoản, mạng, VM (GĐ1). Tài khoản PP và 4 VM đã xong 2026-12-13 | Tran Nhat Minh (phần VM do Tran Dinh Hai làm, chờ đổi assignee) |
-| S3-17 | [#245](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/245) | CI/CD với GitHub Actions | Tran Dinh Hai (Luong Chi Bach làm, chờ đổi assignee) |
+| S3-07 | [#234](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/234) | Tài khoản, mạng, VM (GĐ1). Tài khoản PP và 4 VM đã xong 2026-12-13 | Tran Nhat Minh (phần VM do Tran Dinh Hai làm); GĐ1 🟢 2026-12-16 |
+| S3-17 | [#245](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/245) | CI/CD với GitHub Actions | Luong Chi Bach (đổi 2026-12-16); Done, DoD 10/10 |
 | S3-18 | [#246](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/246) | Tên miền: chỉ còn môi trường main trên `roomscanner.me` (PQ-122) | Tran Dinh Hai |
 | S3-19 | [#248](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/248) | Definition of Done cho CI/CD | Luong Chi Bach |
 | S3-20 | [#250](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/250) | Quyết định, thiết kế và dựng mạng giữa 10 VM (PQ-125) | Tran Dinh Hai + PIC CP |
@@ -78,8 +78,11 @@ Thông số, IAM, quota và trạng thái từng máy: [[sandbox/handoffs/handof
 | Giai đoạn | Trạng thái theo Oracle |
 |---|---|
 | GĐ0 Chốt đầu vào | 🟢 Phương án (PQ-121), domain (PQ-106), môi trường (PQ-122) đã chốt |
-| GĐ1 Tài khoản, quota, domain | 🟡 Tài khoản PP, 4 VM, IAM, quota, budget xong 2026-12-13; còn DNS (W5), quyền SSH Máy 4 và Máy 6 PP, CP xác nhận Final Plan |
-| GĐ2 → GĐ7 | Giữ thứ tự ở [[sandbox/planning/plan-milestone-2/plan-m2-01-deployment-research/02-roadmap\|Roadmap]]; PQ-125 (cần cho GĐ3) đã chốt Tailscale 2026-12-14 |
+| GĐ1 Tài khoản, quota, domain | 🟢 2026-12-16: tài khoản PP, 4 VM, IAM, quota, budget (2026-12-13); DNS, SSH Máy 4 và Máy 6 PP |
+| GĐ2 Skeleton một máy | 🟢 2026-12-17: Compose local một lệnh; RAM, CPU đo trên VM ([[sandbox/planning/plan-milestone-2/plan-m2-01-deployment-research/02-roadmap#GĐ2 - Walking skeleton trên 1 máy\|Roadmap §3]]) |
+| GĐ3 Skeleton trên các VM | 🟡 Phần PP đạt (S6 8/8, [#251](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/251)); còn luồng qua Kafka giữa 2 service, phần CP |
+| GĐ4 Service thật + CI/CD | 🟡 Song song qua PLAN-M2-07: 10 instance đúng D03, CI/CD tự quay về; còn seed data, nghiệp vụ, giám sát |
+| GĐ5 → GĐ7 | Giữ thứ tự ở [[sandbox/planning/plan-milestone-2/plan-m2-01-deployment-research/02-roadmap\|Roadmap]]; PQ-125 (cần cho GĐ3) đã chốt Tailscale 2026-12-14 |
 
 Quy tắc release (CI xanh, tag SHA, rolling deploy, health check và tự quay về, migration chỉ thêm, đóng băng 10/01): [[sandbox/handoffs/handoffs-milestone-2/ho-m2-01-oracle-infrastructure/01-oracle-infrastructure-handoff#4.1. Quy tắc deploy (Luong Chi Bach chốt 2026-12-13, review PR #249)|HO-M2-01 §4.1]].
 
