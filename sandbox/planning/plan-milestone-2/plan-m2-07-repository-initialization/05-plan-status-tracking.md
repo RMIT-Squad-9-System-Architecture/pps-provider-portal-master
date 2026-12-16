@@ -27,7 +27,7 @@ updated: 2026-12-15
 | S4 Máy 1, 2, 3 | 6 / 6 | ✅ | - |
 | S5 Máy 5 | 5 / 5 | ✅ | - |
 | S6 Kiểm đầu cuối | 8 / 8 | ✅ | Bằng chứng [#251](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/251) |
-| S7 Datadog | 6 / 9 | 🟡 | DD-1 còn gói, ngày hết trial; DD-8 monitor, DD-9 log |
+| S7 Datadog | 7 / 9 | 🟡 | DD-1 còn gói, ngày hết trial; DD-9 log |
 | S8 Xem DB (desktop) | 0 / 6 | ⬜ | S2, S1-12 |
 | PQ | 15 / 16 | 🟡 | PQ-804 (chỉ nghiệp vụ PMS) |
 
@@ -161,7 +161,7 @@ updated: 2026-12-15
 | DD-5 | Agent Máy 4, 5 (báo CP trước) | Người dùng | ✅ | 2026-12-17 | Bộ lọc chỉ `pps-*`; Máy 4 log 6 container PP và phần chung, Máy 5 log PMS, Caddy (không log DB PMS). Người dùng cho cài ngay, không chờ 30 phút |
 | DD-6 | Infrastructure List đủ 6 host, integration Docker | Người dùng | ✅ | 2026-12-17 | Người dùng thấy đủ 6 host `env:main`, Docker ở cột Software. Cột ERRORS Máy 4 (247) là log cũ Caddy và Edge chặn bot quét, đã lọc (`pps-deploy` PR #13) |
 | DD-7 | Dashboard `PPS Main - Overview` | Người dùng | ✅ | 2026-12-17 | 7 widget có số: RAM, CPU, đĩa 6 máy khớp `free -m`; 51 container chạy (khớp đếm trên máy); HTTP check 3/3 OK, phản hồi 50 → 95 ms |
-| DD-8 | 5 monitor, thử nhận email | Người dùng | ⬜ | | |
+| DD-8 | 5 monitor, thử nhận email | Người dùng | ✅ | 2026-12-17 | 5 monitor `[PPS]` đều OK, tag `team:pp`, mỗi monitor báo 9 người (email tag thẳng trong nội dung, cả mail trường nhận được). Email thử `[P2] Triggered: [TEST] [PPS] pp-m1-services mất kết nối` về đúng hộp thư. Monitor 4 và 5 đổi sang metric (Guide S7 §7) |
 | DD-9 | Log: thấy dòng `System.out.println` của một service trong Logs Explorer, Live Tail; đặt retention ngắn nhất | Người dùng | ⬜ | | Bảng bộ lọc từng service ở Guide S7 §8.1 |
 
 ## S8. Xem dữ liệu DB ([[sandbox/planning/plan-milestone-2/plan-m2-07-repository-initialization/04-rollout/10-guide-db-viewer\|Guide S8]])
