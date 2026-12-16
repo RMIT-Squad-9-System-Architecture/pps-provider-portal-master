@@ -56,6 +56,7 @@ tailscale ping -c 3 shared-m4-gateway   # "via <IP>:41641" là nối thẳng
 | 2 | T2: health check là `HEALTHCHECK` của image (Spring: `/actuator/health`; frontend: `/` trên `127.0.0.1`) | ✅ |
 | 3 | R4 thứ tự Máy 1 rồi Máy 2: matrix `max-parallel: 1` không giữ thứ tự, đổi sang 2 job `deploy-first`, `deploy-second` (`pps-deploy` PR #8) | ✅ 2026-12-16 |
 | 4 | DNS `roomscanner.me`: `app-pp`, `api-pp`, `api-cp`, `pms` đã trỏ đúng; `kafka` chưa có bản ghi (chưa cần, client đi qua Tailscale) | ✅ |
+| 5 | Tên job: GitHub không tính `name` của job bị bỏ qua, service một máy hiện nguyên biểu thức `${{ needs.plan.outputs.second }}`. Đổi sang tên cố định `deploy first machine`, `deploy second machine`; máy ở step `Deploy to M1` và summary của `plan` (`pps-deploy` PR #10; thử bằng tag sai, `plan` dừng trước SSH) | ✅ 2026-12-17 |
 
 ## 🔗 Liên kết kiến thức
 - [[sandbox/handoffs/handoffs-milestone-2/ho-m2-01-oracle-infrastructure/01-oracle-infrastructure-handoff|HO-M2-01 §4 (R1 → R9, C1 → C5, biến)]]
