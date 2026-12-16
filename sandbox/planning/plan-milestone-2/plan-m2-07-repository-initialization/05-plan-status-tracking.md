@@ -25,7 +25,7 @@ updated: 2026-12-15
 | S2 Máy 6 | 9 / 9 | ✅ | - |
 | S3 Máy 4 | 8 / 8 | ✅ | - |
 | S4 Máy 1, 2, 3 | 5 / 6 | 🟡 | S4-6: board, báo kênh squad (người dùng) |
-| S5 Máy 5 | 4 / 5 | 🟡 | S5-1: cấp sudo, nhóm `docker` cho `minh` |
+| S5 Máy 5 | 5 / 5 | ✅ | - |
 | S6 Kiểm đầu cuối | 1 / 7 | 🟡 | S6-7 xong; S6-1 → S6-6 chờ làm |
 | S7 Datadog | 0 / 9 | ⬜ | S1-11; agent theo máy |
 | S8 Xem DB (desktop) | 0 / 6 | ⬜ | S2, S1-12 |
@@ -131,7 +131,7 @@ updated: 2026-12-15
 
 | ID | Việc | Ai | Trạng thái | Ngày | Bằng chứng, ghi chú |
 |---|---|---|---|---|---|
-| S5-1 | Quyền `minh`, Docker, tường lửa | Người dùng, Tran Nhat Minh | 🟡 | 2026-12-17 | Docker 29.10.2 arm64, Compose v5.8.1; firewalld: `tailscale0` trusted, mở `http`, `https`; `PRESERVE_HOSTINFO=2`; `/opt/pps/m5`. **Còn:** `minh` có SSH nhưng chưa có sudo (mật khẩu khóa, cần file `/etc/sudoers.d/94-minh` `NOPASSWD` như `lam`, `bachluong`) và chưa vào nhóm `docker` |
+| S5-1 | Quyền `minh`, Docker, tường lửa | Người dùng, Tran Nhat Minh | ✅ | 2026-12-17 | Docker 29.10.2 arm64, Compose v5.8.1; firewalld: `tailscale0` trusted, mở `http`, `https`; `PRESERVE_HOSTINFO=2`; `/opt/pps/m5`. `minh`: SSH, sudo (`/etc/sudoers.d/94-minh`, `NOPASSWD` như `lam`, `bachluong`, vì mật khẩu khóa), nhóm `docker` |
 | S5-2 | PostgreSQL, Redis PMS `healthy` | Tran Nhat Minh | ✅ | 2026-12-17 | Chạy trong `~deploy/pps` (cùng compose CI): PostgreSQL 17.12 `healthy`, database `pms`; Redis 7.4 có mật khẩu (`NOAUTH` khi thiếu). Không publish cổng, từ ngoài 5432, 6379 đóng. Schema do Flyway của PMS tạo khi design PQ-804 chốt |
 | S5-3 | User `deploy` Máy 5, secret `DEPLOY_SSH_HOST_M5`, `ENV_M5`, token dispatch cho `pms-master` | Người dùng | ✅ | 2026-12-16 | `deploy` đăng nhập bằng `pps_gha_deploy` OK; host key đối chiếu trong máy, `DEPLOY_SSH_KNOWN_HOSTS` 5 máy; `ENV_M5` 0 biến thiếu; `PPS_DEPLOY_DISPATCH_TOKEN` ở `pms-master` |
 | S5-4 | Mở 443 Máy 5 (PQ-812) | Người dùng, anh Ngọc | ✅ | 2026-12-17 | Anh Ngọc mở 80, 443 ở security list. Từ ngoài chỉ vào được 22, 80, 443; 5432, 6379, 9000 đóng; Postgres, Redis không publish cổng, PMS chỉ `expose 9000` |
