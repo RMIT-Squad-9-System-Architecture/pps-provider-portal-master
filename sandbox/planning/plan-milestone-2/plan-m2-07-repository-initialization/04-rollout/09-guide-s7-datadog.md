@@ -83,6 +83,12 @@ Máy 4, Máy 5 (dùng chung) thêm bộ lọc để chỉ thu container PP và p
 
 **Kiểm mỗi máy:** `API Key valid`; mục `Logs Agent` báo `Running` và không có nguồn log nào của PostgreSQL, Redis, Elasticsearch; `Hostname:` đúng tên máy (ví dụ `pp-m1-services`); `free -m` còn trên 400 MB sau khi bật. RAM thiếu thì `docker compose down` và báo Claude.
 
+**Đã cài 2026-12-17 (6 máy, DD-3 → DD-5):** agent `healthy`, 0 check lỗi, gửi 0 lỗi, agent dùng 75 → 180 MiB. Ghi chú khi cài từ laptop Windows:
+
+- File trong repo có thể xuống dòng CRLF: đổi sang LF trước khi chép (`tr -d '\r'`), kể cả các dòng `DD_` lấy từ `.local/secrets.env`; giá trị dính `\r` làm key sai.
+- Agent tự bật check `elastic`, `redisdb` theo `auto_conf.yaml`, gọi không TLS, không mật khẩu nên lỗi mỗi 15 giây trên Máy 6. Compose tắt bằng `DD_IGNORE_AUTOCONF` (`pps-deploy` PR #12); tích hợp thật làm ở §9.
+- `agent status` mục log hiện nguồn theo tên image; muốn biết container nào thì đối chiếu ID trong `Path` với `docker ps --no-trunc`.
+
 ## 5. Kiểm trên UI
 
 1. Menu trái **Infrastructure** → **Infrastructure List** (hoặc **Hosts**): thấy máy vừa cài, cột trạng thái xanh, có tag `machine:mX`.
