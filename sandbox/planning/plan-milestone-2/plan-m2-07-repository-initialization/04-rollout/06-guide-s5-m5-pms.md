@@ -63,6 +63,8 @@ gh run list -R RMIT-Squad-9-System-Architecture/pms-service -L 1       # publish
 gh run list -R RMIT-Squad-9-System-Architecture/pps-deploy -L 1        # deploy, pms-1 rồi pms-2
 ```
 
+Repo mới đẩy vào package GHCR đã có thì admin org cấp quyền trước: package `pms-service` → **Package settings** → **Manage Actions access** → **Add Repository** → role **Write**; thiếu bước này job publish báo `denied: permission_denied`. Đã cấp cho repo `pms-service` 2026-12-17; `pms-v0.1.1` là bản đầu từ repo mới, `pms-1`, `pms-2` trả `0.1.1`.
+
 **Kiểm:**
 
 - `ssh m5 'docker ps --format "{{.Names}} {{.Status}}"'`: `pms-1`, `pms-2`, `caddy-pms` đều `Up`, hai PMS `healthy`.
