@@ -3,7 +3,7 @@ id: PLAN-M2-07-04
 tags: [moc, planning, milestone-2, deployment, cicd, devops, rollout, pps]
 aliases: [Rollout infra và CI/CD, PLAN-M2-07 Rollout]
 created: 2026-12-15
-updated: 2026-12-15
+updated: 2026-12-18
 ---
 # 🚀 Rollout infra và CI/CD lên VM - Mục lục
 
@@ -43,6 +43,11 @@ Trạng thái từng bước và từng mục con: [[sandbox/planning/plan-miles
 | S6 | Kiểm đầu cuối FE → Gateway → service → Kafka, theo dõi hằng ngày | Người dùng | [[sandbox/planning/plan-milestone-2/plan-m2-07-repository-initialization/04-rollout/07-monitoring\|07]] | Bằng chứng GĐ3, GĐ4 |
 | S7 | Giám sát Datadog: agent từng máy, dashboard, 5 monitor, log | Người dùng | [[sandbox/planning/plan-milestone-2/plan-m2-07-repository-initialization/04-rollout/09-guide-s7-datadog\|09]] | GĐ4 (một phần) |
 | S8 | Xem dữ liệu DB bằng app desktop (pgAdmin 4, Redis Insight) qua đường hầm SSH, user chỉ đọc | Người dùng | [[sandbox/planning/plan-milestone-2/plan-m2-07-repository-initialization/04-rollout/10-guide-db-viewer\|10]] | - |
+| S9 | Kho ảnh R2: 4 bucket, 4 token, URL công khai (PQ-819), sửa biến R2 ở Compose | Người dùng (Cloudflare), Claude PR | [[sandbox/planning/plan-milestone-2/plan-m2-07-repository-initialization/04-rollout/11-guide-s9-r2-images\|11]] | Thêm 2026-12-18 ([[sandbox/planning/plan-milestone-2/plan-m2-07-repository-initialization/04-rollout/12-infra-gap-review\|rà soát]]) |
+| S10 | Topic Kafka: 38 topic PP tạo theo catalog, báo CP danh sách topic CP tạo; ACL theo PQ-821 | Claude script, người dùng chạy | Viết khi bắt đầu | Thêm 2026-12-18 |
+| S11 | Secret và cấu hình bảo mật nội bộ: khóa JWE, JWT, user Redis Revocation, chính sách đuổi key, secret partner, user Flyway (PQ-822) | Claude PR, người dùng chạy | Viết khi bắt đầu | Thêm 2026-12-18 |
+| S12 | Dịch vụ ngoài: SMTP (PQ-820) và SPF, DKIM, DMARC; PayPal Sandbox; Google OAuth | Người dùng tạo tài khoản, Claude nối biến | Viết khi bắt đầu | Thêm 2026-12-18 |
+| S13 | Backup an toàn, trước demo: bucket lock, cảnh báo backup quá 26 giờ, snapshot Máy 6 | Người dùng, Claude | Viết khi bắt đầu | Thêm 2026-12-18 |
 
 ```mermaid
 flowchart LR
@@ -59,10 +64,12 @@ flowchart LR
     S5 --> S6
     S1 --> S7["S7 Datadog<br/>(từng máy khi có Docker)"]
     S2 --> S8["S8 Xem DB<br/>(pgAdmin desktop)"]
+    S6 --> S9["S9 → S13<br/>infra còn thiếu<br/>(rà 2026-12-18)"]
     style S0 fill:#fdebd0,stroke:#e67e22,color:#1a1a1a
     style S1 fill:#1F618D,stroke:#154360,color:#ffffff
     style S4 fill:#1F618D,stroke:#154360,color:#ffffff
     style S6 fill:#e9f7ef,stroke:#27ae60,color:#1a1a1a
+    style S9 fill:#fdebd0,stroke:#e67e22,color:#1a1a1a
 ```
 
 ## 3. Quy tắc khi làm
@@ -82,6 +89,8 @@ flowchart LR
 | 08 | [[sandbox/planning/plan-milestone-2/plan-m2-07-repository-initialization/04-rollout/08-guide-s0b-domain-dns\|Guide S0b Domain và DNS]] | Domain strategy, bản ghi Namecheap từng bước, bàn giao CP; bản tham chiếu ở [[technical-documents/devops/02-domain-strategy\|Domain strategy (DevOps)]] |
 | 09 | [[sandbox/planning/plan-milestone-2/plan-m2-07-repository-initialization/04-rollout/09-guide-s7-datadog\|Guide S7 Datadog]] | Site, API key, agent, dashboard, monitor (bấm từng mục UI) |
 | 10 | [[sandbox/planning/plan-milestone-2/plan-m2-07-repository-initialization/04-rollout/10-guide-db-viewer\|Guide S8 xem dữ liệu DB]] | pgAdmin 4 desktop, Redis Insight qua SSH, user chỉ đọc (bấm từng mục) |
+| 11 | [[sandbox/planning/plan-milestone-2/plan-m2-07-repository-initialization/04-rollout/11-guide-s9-r2-images\|Guide S9 kho ảnh R2]] | DNS sang Cloudflare (PQ-819), bucket, URL công khai, token, Compose, kiểm (bấm từng mục) |
+| 12 | [[sandbox/planning/plan-milestone-2/plan-m2-07-repository-initialization/04-rollout/12-infra-gap-review\|Rà soát infra 2026-12-18]] | So thiết kế với deploy: 5 nhóm thiếu thành S9 → S13, PQ-819 → PQ-822 |
 | 03 | [[sandbox/planning/plan-milestone-2/plan-m2-07-repository-initialization/04-rollout/03-guide-s2-m6-database\|Guide S2 Máy 6]] | Database PP và backup |
 | 04 | [[sandbox/planning/plan-milestone-2/plan-m2-07-repository-initialization/04-rollout/04-guide-s3-m4-shared\|Guide S3 Máy 4]] | Kafka, Eureka PP, Gateway PP, Edge Proxy |
 | 05 | [[sandbox/planning/plan-milestone-2/plan-m2-07-repository-initialization/04-rollout/05-guide-s4-app-machines\|Guide S4 Máy 1, 2, 3]] | Deploy lần đầu, bật tự động |

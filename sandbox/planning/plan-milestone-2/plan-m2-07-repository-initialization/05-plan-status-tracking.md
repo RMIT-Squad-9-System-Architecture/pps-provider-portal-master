@@ -3,18 +3,18 @@ id: PLAN-M2-07-05
 tags: [planning, milestone-2, status-tracking, deployment, cicd, pps]
 aliases: [PLAN-M2-07 Status Tracking, Plan Status Tracking M2-07]
 created: 2026-12-15
-updated: 2026-12-17
+updated: 2026-12-18
 ---
 # ✅ PLAN-M2-07 - Plan Status Tracking
 
 > [!abstract] Tóm tắt
-> **Nơi duy nhất** ghi trạng thái từng mục của PLAN-M2-07: phần khởi tạo repo còn sót, các bước rollout S0 → S6 (mỗi bước trong guide một dòng) và PQ. Guide và note khác không giữ cột trạng thái riêng mà trỏ về đây. Làm xong một mục: đổi trạng thái, ghi ngày và bằng chứng (link PR, run, issue; không ghi IP, mật khẩu); không xóa dòng.
+> **Nơi duy nhất** ghi trạng thái từng mục của PLAN-M2-07: phần khởi tạo repo còn sót, các bước rollout S0 → S13 (mỗi bước trong guide một dòng; S9 → S13 thêm 2026-12-18) và PQ. Guide và note khác không giữ cột trạng thái riêng mà trỏ về đây. Làm xong một mục: đổi trạng thái, ghi ngày và bằng chứng (link PR, run, issue; không ghi IP, mật khẩu); không xóa dòng.
 
 **Điều hướng:** ⬆ [[sandbox/planning/plan-milestone-2/plan-m2-07-repository-initialization/00-index|PLAN-M2-07]] · ← Prev [[sandbox/planning/plan-milestone-2/plan-m2-07-repository-initialization/04-rollout/00-index|Rollout]] · Next → [[sandbox/planning/plan-milestone-2/plan-m2-07-repository-initialization/06-technical-debt|06 Technical Debt]]
 
 **Ký hiệu:** ⬜ Chưa làm · 🟡 Đang làm · ✅ Xong · ⛔ Bị chặn (ghi chặn bởi gì) · ⚫ Bỏ (ghi lý do)
 
-## 📊 Tổng quan (2026-12-17)
+## 📊 Tổng quan (2026-12-18)
 
 | Nhóm | Xong / tổng | Trạng thái | Đang chặn |
 |---|---|---|---|
@@ -29,7 +29,12 @@ updated: 2026-12-17
 | S6 Kiểm đầu cuối | 8 / 8 | ✅ | Bằng chứng [#251](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/251) |
 | S7 Datadog | 7 / 9 | ✅ | Cấu hình xong 2026-12-17; DD-1, DD-9 hoãn (TD-05); số đo nghiệp vụ là future works (TD-04) |
 | S8 Xem DB (desktop) | 4 / 6 | 🟡 | pgAdmin xong 2026-12-17 (tunnel `db-tunnel.sh`, cài `setup-db-viewer.ps1`); còn S8-5 Redis Insight, S8-6 ES |
-| PQ | 16 / 17 | 🟡 | PQ-804 (chỉ nghiệp vụ PMS) |
+| S9 Kho ảnh R2 | 0 / 9 | ⬜ | PQ-819 (URL công khai, DNS sang Cloudflare); thêm 2026-12-18 theo [[sandbox/planning/plan-milestone-2/plan-m2-07-repository-initialization/04-rollout/12-infra-gap-review\|Rà soát]] |
+| S10 Topic Kafka | 0 / 4 | ⬜ | PQ-821 (ACL) |
+| S11 Secret, bảo mật nội bộ | 0 / 7 | ⬜ | PQ-822 (user Flyway) |
+| S12 Dịch vụ ngoài | 0 / 5 | ⬜ | PQ-820 (SMTP) |
+| S13 Backup, trước demo | 0 / 4 | ⬜ | - |
+| PQ | 16 / 21 | 🟡 | PQ-804 (chỉ nghiệp vụ PMS); PQ-819 → PQ-822 mở 2026-12-18 |
 
 ## P1. Khởi tạo repo
 
@@ -175,12 +180,72 @@ updated: 2026-12-17
 | S8-5 | Redis Insight 4 Redis | Người dùng | ⬜ | | |
 | S8-6 | Elasticsearch: `_cat/indices` qua đường hầm | Người dùng | ⬜ | | |
 
+## S9. Kho ảnh R2 ([[sandbox/planning/plan-milestone-2/plan-m2-07-repository-initialization/04-rollout/11-guide-s9-r2-images\|Guide S9]])
+
+Thêm 2026-12-18 sau [[sandbox/planning/plan-milestone-2/plan-m2-07-repository-initialization/04-rollout/12-infra-gap-review\|Rà soát]]: R2 mới có bucket backup; ảnh chưa có key, URL công khai; Compose Máy 1 truyền sai tên biến key Catalogue. Phải xong trước khi PR upload ảnh (#173, #187) merge.
+
+| ID | Việc | Ai | Trạng thái | Ngày | Bằng chứng, ghi chú |
+|---|---|---|---|---|---|
+| S9-1 | Chốt PQ-819: URL công khai bucket ảnh (đề xuất: nameserver sang Cloudflare Free, DNS only) | Người dùng | ⬜ | | |
+| S9-2 | Chuyển DNS `roomscanner.me` sang Cloudflare, 7 bản ghi A và CAA DNS only; báo kênh squad trước (R6) | Người dùng | ⬜ | | Chỉ khi PQ-819 chọn A. Guide §4 |
+| S9-3 | Tạo 4 bucket: `pp-room-images`, `pp-provider-logos`, 2 bucket `-local` | Người dùng | ⬜ | | Guide §5 |
+| S9-4 | URL công khai: `img-pp`, `logo-pp` (custom domain), `r2.dev` cho 2 bucket local | Người dùng | ⬜ | | Guide §6 |
+| S9-5 | 4 API token `Object Read & Write`, mỗi token một bucket; giá trị vào env pool | Người dùng | ⬜ | | Guide §7 |
+| S9-6 | PR `pps-deploy`: tên biến R2 của Catalogue, biến R2 cho Account Máy 1, 2, `local/`, `check-r2.sh` | Claude PR, người dùng merge | ⬜ | | Guide §9 |
+| S9-7 | `.secrets/env-m1`, `env-m2`, secret `ENV_M1`, `ENV_M2`; deploy lại Catalogue, Account | Người dùng | ⬜ | | Guide §8, §9 |
+| S9-8 | `check-r2.sh m1d`, `m2d`: mọi dòng `OK`; mở ảnh thử qua `img-pp` | Người dùng | ⬜ | | Guide §10 |
+| S9-9 | Cập nhật registry, Domain Strategy, env pool; báo squad domain ảnh | Claude, người dùng | ⬜ | | Guide §12 |
+
+## S10. Topic Kafka ([[sandbox/planning/plan-milestone-2/plan-m2-07-repository-initialization/04-rollout/12-infra-gap-review\|Rà soát]] §3)
+
+| ID | Việc | Ai | Trạng thái | Ngày | Bằng chứng, ghi chú |
+|---|---|---|---|---|---|
+| S10-1 | Chốt PQ-821: bật ACL Kafka bây giờ hay ghi nợ | Người dùng | ⬜ | | |
+| S10-2 | Script tạo 38 topic PP (14 `pp.*`, 14 `.dlt`, 10 `rs.*` bên tạo PP) theo catalog: partition, cleanup, retention | Claude PR, người dùng merge | ⬜ | | Kiểm 2026-12-18: broker chỉ có `pp.healthcheck` |
+| S10-3 | Chạy trên Máy 4, `kafka-topics --describe` khớp catalog; báo kênh squad trước (R6) | Người dùng | ⬜ | | |
+| S10-4 | Gửi Lam danh sách 12 topic `rs.*` CP tạo | Người dùng | ⬜ | | Việc tạo là của CP |
+
+## S11. Secret và cấu hình bảo mật nội bộ ([[sandbox/planning/plan-milestone-2/plan-m2-07-repository-initialization/04-rollout/12-infra-gap-review\|Rà soát]] §3)
+
+| ID | Việc | Ai | Trạng thái | Ngày | Bằng chứng, ghi chú |
+|---|---|---|---|---|---|
+| S11-1 | Chốt PQ-822: tách user Flyway khỏi user ứng dụng | Người dùng | ⬜ | | |
+| S11-2 | `gen-secrets.sh` sinh khóa JWE (AES 256), khóa ký ES256, `GATEWAY_SERVICE_SECRET_*` | Claude PR | ⬜ | | |
+| S11-3 | Redis Máy 6: Revocation `noeviction`, 3 kho còn lại `volatile-lru` (SDD 02); user ghi cho Account, user chỉ đọc `revoked:*` cho Gateway | Claude PR, người dùng chạy | ⬜ | | Kiểm 2026-12-18: cả 4 `allkeys-lru`, Gateway dùng `default` |
+| S11-4 | Compose truyền khóa, secret vào Account, Gateway, Catalogue, Booking, Rating, PMS Integration | Claude PR | ⬜ | | |
+| S11-5 | `PARTNER_CP_KEY_HASHES`: nhận partner key hash từ CP (contract §3) | Người dùng, Lam | ⬜ | | |
+| S11-6 | User Flyway (nếu PQ-822 chọn tách) | Claude PR, người dùng chạy | ⬜ | | |
+| S11-7 | Env pool, `ENV_M*`, deploy lại, kiểm | Người dùng | ⬜ | | |
+
+## S12. Dịch vụ ngoài ([[sandbox/planning/plan-milestone-2/plan-m2-07-repository-initialization/04-rollout/12-infra-gap-review\|Rà soát]] §3)
+
+| ID | Việc | Ai | Trạng thái | Ngày | Bằng chứng, ghi chú |
+|---|---|---|---|---|---|
+| S12-1 | Chốt PQ-820: nhà cung cấp SMTP | Người dùng | ⬜ | | Kiểm 2026-12-18: `SMTP_HOST` đang là giá trị giữ chỗ |
+| S12-2 | Tài khoản SMTP, SPF, DKIM, DMARC cho `roomscanner.me`; kiểm cổng 587 ra ngoài từ Máy 1, 2 | Người dùng | ⬜ | | Domain Strategy §5 |
+| S12-3 | PayPal Sandbox app; Compose truyền `PAYPAL_*` cho Booking | Người dùng, Claude PR | ⬜ | | Booking đã đọc `PAYPAL_*` |
+| S12-4 | Google OAuth client (origin `app-pp`) | Người dùng | ⬜ | | Code chưa đọc `GOOGLE_*` |
+| S12-5 | Env pool, `ENV_M1`, `ENV_M2`, deploy lại, gửi thử một email | Người dùng | ⬜ | | |
+
+## S13. Backup an toàn và việc trước demo ([[sandbox/planning/plan-milestone-2/plan-m2-07-repository-initialization/04-rollout/12-infra-gap-review\|Rà soát]] §3)
+
+| ID | Việc | Ai | Trạng thái | Ngày | Bằng chứng, ghi chú |
+|---|---|---|---|---|---|
+| S13-1 | Kiểm, đặt bucket lock trên `pp-db-backups` (không quá 14 ngày) | Người dùng | ⬜ | | D15 V1 |
+| S13-2 | Monitor Datadog: báo khi backup mới nhất quá 26 giờ | Claude, người dùng | ⬜ | | Cần log Máy 6 trên Datadog (TD-05) |
+| S13-3 | Snapshot đĩa Máy 6 trước ngày demo | Người dùng, chủ tài khoản Oracle | ⬜ | | |
+| S13-4 | Ghi sai khác D15 (lifecycle 8 ngày) với thực tế (giữ 14 ngày, `rclone sync`) | Claude | ⬜ | | |
+
 ## PQ
 
 | PQ | Nội dung ngắn | Trạng thái |
 |---|---|---|
 | PQ-801, 802, 803, 805, 806 | Group, tên frontend, Gateway/Eureka riêng, bản Boot, font Thái | ✅ 2026-12-12 |
 | PQ-804 | Cấu trúc nghiệp vụ Shared PMS, repo `pms-service` (skeleton được init trước, 2026-12-15) | ⏸ Pending |
+| PQ-819 | URL công khai bucket ảnh, DNS sang Cloudflare | ⬜ Mở 2026-12-18 |
+| PQ-820 | Nhà cung cấp SMTP | ⬜ Mở 2026-12-18 |
+| PQ-821 | ACL Kafka bây giờ hay ghi nợ | ⬜ Mở 2026-12-18 |
+| PQ-822 | Tách user Flyway | ⬜ Mở 2026-12-18 |
 | PQ-812 | Mở 443 Máy 5 cho mọi IP trong đợt skeleton | ✅ 2026-12-15 |
 | PQ-813 | Vị trí `pms-service/`, stack, tag `pms-v*` | ✅ 2026-12-15 |
 | PQ-818 | Tách mã PMS khỏi `pms-master` thành repo private `pms-service` | ✅ 2026-12-17 |
