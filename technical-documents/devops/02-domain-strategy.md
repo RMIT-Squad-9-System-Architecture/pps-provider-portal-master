@@ -10,7 +10,7 @@ updated: 2026-12-15
 > [!abstract] Tóm tắt
 > Một tên miền `roomscanner.me` cho môi trường duy nhất (main, PQ-122), DNS ở **Namecheap BasicDNS**, chỉ dùng bản ghi `A` trỏ IP public từng máy. Chứng chỉ HTTPS do Caddy trên từng máy tự lấy từ Let's Encrypt; `api-pp` và `api-cp` cùng vào Máy 4 qua **Edge Proxy chia theo tên miền, chuyển nguyên luồng TLS**. Tài liệu này là bản tham chiếu; các bước bấm trên Namecheap nằm ở [[sandbox/planning/plan-milestone-2/plan-m2-07-repository-initialization/04-rollout/08-guide-s0b-domain-dns|PLAN-M2-07 Guide S0b]].
 
-**Điều hướng:** ⬆ [[technical-documents/devops/00-index|DevOps]] · ← Prev [[technical-documents/devops/01-local-environment|01 Local Environment]]
+**Điều hướng:** ⬆ [[technical-documents/devops/00-index|DevOps]] · ← Prev [[technical-documents/devops/01-local-environment|01 Local Environment]] · Next → [[technical-documents/devops/03-database-access|03 Database Access]]
 
 ## 1. Sở hữu và nơi quản lý
 

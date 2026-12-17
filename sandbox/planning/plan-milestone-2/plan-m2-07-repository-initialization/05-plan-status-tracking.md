@@ -28,7 +28,7 @@ updated: 2026-12-17
 | S5 Máy 5 | 5 / 5 | ✅ | - |
 | S6 Kiểm đầu cuối | 8 / 8 | ✅ | Bằng chứng [#251](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/251) |
 | S7 Datadog | 7 / 9 | ✅ | Cấu hình xong 2026-12-17; DD-1, DD-9 hoãn (TD-05); số đo nghiệp vụ là future works (TD-04) |
-| S8 Xem DB (desktop) | 0 / 6 | ⬜ | S2, S1-12 |
+| S8 Xem DB (desktop) | 4 / 6 | 🟡 | pgAdmin xong 2026-12-17 (tunnel `db-tunnel.sh`, cài `setup-db-viewer.ps1`); còn S8-5 Redis Insight, S8-6 ES |
 | PQ | 16 / 17 | 🟡 | PQ-804 (chỉ nghiệp vụ PMS) |
 
 ## P1. Khởi tạo repo
@@ -168,10 +168,10 @@ updated: 2026-12-17
 
 | ID | Việc | Ai | Trạng thái | Ngày | Bằng chứng, ghi chú |
 |---|---|---|---|---|---|
-| S8-1 | `create-readonly.sh m6`: 20 dòng `OK readonly`; mật khẩu, CA vào `.local/` | Người dùng | ⬜ | | Sau S2, S1-12 |
-| S8-2 | Cài pgAdmin 4 desktop, đặt master password | Người dùng | ⬜ | | |
-| S8-3 | Server đầu tiên qua SSH Tunnel, TLS, mở được `flyway_schema_history` | Người dùng | ⬜ | | |
-| S8-4 | Nhóm `PPS Máy 6` đủ 15 server | Người dùng | ⬜ | | |
+| S8-1 | `create-readonly.sh m6`: 20 dòng `OK readonly`; mật khẩu, CA vào `.local/` | Claude | ✅ | 2026-12-17 | Không cần chạy script: `pp_readonly` đã có trên 15 PostgreSQL từ S2 (init `10-readonly.sh`, mật khẩu chung `PP_DB_READONLY_PASSWORD`). CA vào `.local/pp-ca.crt`, mật khẩu vào `.local/pgpass.conf` (Git ignore, không in giá trị). User Redis, ES kiểm ở S8-5, S8-6 |
+| S8-2 | Cài pgAdmin 4 desktop, đặt master password | Người dùng | ✅ | 2026-12-17 | pgAdmin 4 9.2 desktop trên laptop Luong Chi Bach |
+| S8-3 | Server đầu tiên qua SSH Tunnel, TLS, mở được `flyway_schema_history` | Claude | ✅ | 2026-12-17 | Đổi cách: tunnel OpenSSH `scripts/db-tunnel.sh` ([pps-deploy #15](https://github.com/RMIT-Squad-9-System-Architecture/pps-deploy/pull/15)), không dùng tab SSH Tunnel của pgAdmin (không đọc alias `Include`). `psql` cùng thông số pgAdmin: 15/15 nối được, `verify-full`, `pp_readonly`; `flyway_schema_history` có ở 7 database `_global` và đơn region (8 database `_vn`, `_th` chưa có bảng); `INSERT` false, `CREATE TABLE` bị `permission denied`. `gssencmode=disable`: nối 8 giây → 0,7 giây |
+| S8-4 | Nhóm `PPS Máy 6` đủ 15 server | Claude | ✅ | 2026-12-17 | Import 15 server bằng `pgAdmin setup.py load-servers`; script cho cả team `scripts/setup-db-viewer.ps1` ([pps-deploy #16](https://github.com/RMIT-Squad-9-System-Architecture/pps-deploy/pull/16)): CA, `pgpass`, 15 server, shortcut **PPS DB tunnel** (shortcut mở 20/20 cổng). Hướng dẫn cả team: [[technical-documents/devops/03-database-access\|Database Access]] |
 | S8-5 | Redis Insight 4 Redis | Người dùng | ⬜ | | |
 | S8-6 | Elasticsearch: `_cat/indices` qua đường hầm | Người dùng | ⬜ | | |
 
