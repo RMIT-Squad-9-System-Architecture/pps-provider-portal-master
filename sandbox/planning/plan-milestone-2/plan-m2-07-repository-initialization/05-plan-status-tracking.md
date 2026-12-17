@@ -19,7 +19,7 @@ updated: 2026-12-17
 | Nhóm | Xong / tổng | Trạng thái | Đang chặn |
 |---|---|---|---|
 | P1 Khởi tạo repo | 7 / 9 | ✅ | P1-07, P1-09 bỏ 2026-12-17 |
-| S0 Chuẩn bị | 4 / 5 | ✅ | S0-2 hoãn (TD-01), S0-3 chuyển sang S0b |
+| S0 Chuẩn bị | 5 / 5 | ✅ | S0-3 chuyển sang S0b |
 | S0b Domain, DNS | 7 / 7 | ✅ | - |
 | S1 Code pipeline | 15 / 15 | ✅ | Mọi PR đã merge 2026-12-15; `deploy` chờ secret `ENV_M*` (S2 → S5) |
 | S2 Máy 6 | 9 / 9 | ✅ | - |
@@ -50,7 +50,7 @@ updated: 2026-12-17
 | ID | Việc | Ai | Trạng thái | Ngày | Bằng chứng, ghi chú |
 |---|---|---|---|---|---|
 | S0-1 | SSH được `m4`, `m5`, `m6` (fingerprint đã so) | Người dùng | ✅ | 2026-12-15 | User `bachluong` (sudo không mật khẩu, chưa nhóm `docker`); host key `m5`, `m6` so qua tailnet; 10 máy online trên tailnet |
-| S0-2 | User, sudo `minh` trên `m5` (T8) | Người dùng | ⏸ | | Ghi nợ TD-01, TD-02 ([[sandbox/planning/plan-milestone-2/plan-m2-07-repository-initialization/06-technical-debt\|Technical Debt]]), trả trước S5 |
+| S0-2 | User, sudo `minh` trên `m5` (T8) | Người dùng | ✅ | 2026-12-17 | Làm ở S5-1: `minh` có SSH, sudo, nhóm `docker` trên Máy 5 (trả TD-01) |
 | S0-3 | DNS: chuyển sang bước S0b (SD-1 → SD-7) | Người dùng | ⚫ | 2026-12-15 | Tách bước riêng |
 | S0-4 | Token GHCR đọc, token dispatch (PQ-810) | Người dùng | ✅ | 2026-12-15 | `pps-ghcr-read` (classic, chỉ `read:packages`, hết hạn 2027-02-28): GHCR cấp quyền pull OK. `pps-deploy-dispatch` (fine-grained, chỉ `pps-deploy`, Contents RW, hết hạn 2027-03-31): đọc `pps-deploy` OK, repo khác 404. Cả hai ở `.local/secrets.env` |
 | S0-5 | GitHub Secrets `pps-deploy` (7) và 10 repo service (1) | Người dùng | ✅ | 2026-12-15 | SSH `deploy` Máy 1, 2, 3 OK (có nhóm docker); `.local/known_hosts_ci` từ host key đã xác minh, khớp khóa đang chạy; 7 secret `pps-deploy`, `PPS_DEPLOY_DISPATCH_TOKEN` 10/10 repo service; kiểm bằng `gh secret list` |
