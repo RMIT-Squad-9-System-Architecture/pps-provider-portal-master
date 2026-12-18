@@ -84,7 +84,7 @@ R2 chỉ gắn custom domain được khi **zone của tên miền nằm trong c
 | B | Dùng URL `r2.dev` cho cả bucket deploy | Không đụng DNS | Cloudflare ghi rõ `r2.dev` bị giới hạn tốc độ, chỉ dành cho dev, không có cache. Sau này đổi sang domain thật thì **URL CP đã lưu trong đơn bị hỏng** (D19 §10) |
 | C | Caddy Máy 3 làm proxy `img-pp` → R2 | Không đụng DNS | Ảnh đi qua VM (tốn RAM, băng thông), trái D19 "R2 → trình duyệt" |
 
-Đề xuất **A**. Bản ghi để **DNS only** (mây xám) nên đường đi của `app-pp`, `api-pp`, `pms`, `app-cp`, `api-cp` giữ nguyên: Cloudflare chỉ trả lời DNS, không đứng giữa. DNSSEC đang tắt (SD-4), nên đổi nameserver không cần tắt trước. Chọn B thì bỏ Bước 1, ở Bước 3 bật `r2.dev` cho cả 4 bucket.
+**Đã chốt A** (Luong Chi Bach, 2026-12-18). Bản ghi để **DNS only** (mây xám) nên đường đi của `app-pp`, `api-pp`, `pms`, `app-cp`, `api-cp` giữ nguyên: Cloudflare chỉ trả lời DNS, không đứng giữa. DNSSEC đang tắt (SD-4), nên đổi nameserver không cần tắt trước. Chọn B thì bỏ Bước 1, ở Bước 3 bật `r2.dev` cho cả 4 bucket.
 
 ## 4. Bước 1: chuyển DNS sang Cloudflare (chỉ khi PQ-819 chọn A)
 

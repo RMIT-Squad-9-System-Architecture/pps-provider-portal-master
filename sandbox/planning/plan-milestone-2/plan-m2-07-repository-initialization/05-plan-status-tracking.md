@@ -29,12 +29,12 @@ updated: 2026-12-18
 | S6 Kiểm đầu cuối | 8 / 8 | ✅ | Bằng chứng [#251](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/251) |
 | S7 Datadog | 7 / 9 | ✅ | Cấu hình xong 2026-12-17; DD-1, DD-9 hoãn (TD-05); số đo nghiệp vụ là future works (TD-04) |
 | S8 Xem DB (desktop) | 4 / 6 | 🟡 | pgAdmin xong 2026-12-17 (tunnel `db-tunnel.sh`, cài `setup-db-viewer.ps1`); còn S8-5 Redis Insight, S8-6 ES |
-| S9 Kho ảnh R2 | 0 / 9 | ⬜ | PQ-819 (URL công khai, DNS sang Cloudflare); thêm 2026-12-18 theo [[sandbox/planning/plan-milestone-2/plan-m2-07-repository-initialization/04-rollout/12-infra-gap-review\|Rà soát]] |
+| S9 Kho ảnh R2 | 1 / 9 | 🟡 | PQ-819 chốt cách A 2026-12-18; tiếp S9-2 DNS sang Cloudflare; thêm 2026-12-18 theo [[sandbox/planning/plan-milestone-2/plan-m2-07-repository-initialization/04-rollout/12-infra-gap-review\|Rà soát]] |
 | S10 Topic Kafka | 0 / 4 | ⬜ | PQ-821 (ACL) |
 | S11 Secret, bảo mật nội bộ | 0 / 7 | ⬜ | PQ-822 (user Flyway) |
 | S12 Dịch vụ ngoài | 0 / 5 | ⬜ | PQ-820 (SMTP) |
 | S13 Backup, trước demo | 0 / 4 | ⬜ | - |
-| PQ | 16 / 21 | 🟡 | PQ-804 (chỉ nghiệp vụ PMS); PQ-819 → PQ-822 mở 2026-12-18 |
+| PQ | 17 / 21 | 🟡 | PQ-804 (chỉ nghiệp vụ PMS); PQ-820 → PQ-822 mở 2026-12-18 |
 
 ## P1. Khởi tạo repo
 
@@ -186,7 +186,7 @@ Thêm 2026-12-18 sau [[sandbox/planning/plan-milestone-2/plan-m2-07-repository-i
 
 | ID | Việc | Ai | Trạng thái | Ngày | Bằng chứng, ghi chú |
 |---|---|---|---|---|---|
-| S9-1 | Chốt PQ-819: URL công khai bucket ảnh (đề xuất: nameserver sang Cloudflare Free, DNS only) | Người dùng | ⬜ | | |
+| S9-1 | Chốt PQ-819: URL công khai bucket ảnh (đề xuất: nameserver sang Cloudflare Free, DNS only) | Người dùng | ✅ | 2026-12-18 | Chọn cách A: DNS sang Cloudflare Free, `img-pp`, `logo-pp` |
 | S9-2 | Chuyển DNS `roomscanner.me` sang Cloudflare, 7 bản ghi A và CAA DNS only; báo kênh squad trước (R6) | Người dùng | ⬜ | | Chỉ khi PQ-819 chọn A. Guide §4 |
 | S9-3 | Tạo 4 bucket: `pp-room-images`, `pp-provider-logos`, 2 bucket `-local` | Người dùng | ⬜ | | Guide §5 |
 | S9-4 | URL công khai: `img-pp`, `logo-pp` (custom domain), `r2.dev` cho 2 bucket local | Người dùng | ⬜ | | Guide §6 |
@@ -242,7 +242,7 @@ Thêm 2026-12-18 sau [[sandbox/planning/plan-milestone-2/plan-m2-07-repository-i
 |---|---|---|
 | PQ-801, 802, 803, 805, 806 | Group, tên frontend, Gateway/Eureka riêng, bản Boot, font Thái | ✅ 2026-12-12 |
 | PQ-804 | Cấu trúc nghiệp vụ Shared PMS, repo `pms-service` (skeleton được init trước, 2026-12-15) | ⏸ Pending |
-| PQ-819 | URL công khai bucket ảnh, DNS sang Cloudflare | ⬜ Mở 2026-12-18 |
+| PQ-819 | URL công khai bucket ảnh, DNS sang Cloudflare | ✅ 2026-12-18 (cách A) |
 | PQ-820 | Nhà cung cấp SMTP | ⬜ Mở 2026-12-18 |
 | PQ-821 | ACL Kafka bây giờ hay ghi nợ | ⬜ Mở 2026-12-18 |
 | PQ-822 | Tách user Flyway | ⬜ Mở 2026-12-18 |
