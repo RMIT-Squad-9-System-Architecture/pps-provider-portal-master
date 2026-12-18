@@ -29,7 +29,7 @@ updated: 2026-12-18
 | S6 Kiểm đầu cuối | 8 / 8 | ✅ | Bằng chứng [#251](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/251) |
 | S7 Datadog | 7 / 9 | ✅ | Cấu hình xong 2026-12-17; DD-1, DD-9 hoãn (TD-05); số đo nghiệp vụ là future works (TD-04) |
 | S8 Xem DB (desktop) | 4 / 6 | 🟡 | pgAdmin xong 2026-12-17 (tunnel `db-tunnel.sh`, cài `setup-db-viewer.ps1`); còn S8-5 Redis Insight, S8-6 ES |
-| S9 Kho ảnh R2 | 1 / 9 | 🟡 | PQ-819 chốt cách A 2026-12-18; tiếp S9-2 DNS sang Cloudflare; thêm 2026-12-18 theo [[sandbox/planning/plan-milestone-2/plan-m2-07-repository-initialization/04-rollout/12-infra-gap-review\|Rà soát]] |
+| S9 Kho ảnh R2 | 1 / 9 | 🟡 | PQ-819 chốt cách A; S9-2 đã đổi nameserver, chờ zone Active; thêm 2026-12-18 theo [[sandbox/planning/plan-milestone-2/plan-m2-07-repository-initialization/04-rollout/12-infra-gap-review\|Rà soát]] |
 | S10 Topic Kafka | 0 / 4 | ⬜ | PQ-821 (ACL) |
 | S11 Secret, bảo mật nội bộ | 0 / 7 | ⬜ | PQ-822 (user Flyway) |
 | S12 Dịch vụ ngoài | 0 / 5 | ⬜ | PQ-820 (SMTP) |
@@ -187,14 +187,14 @@ Thêm 2026-12-18 sau [[sandbox/planning/plan-milestone-2/plan-m2-07-repository-i
 | ID | Việc | Ai | Trạng thái | Ngày | Bằng chứng, ghi chú |
 |---|---|---|---|---|---|
 | S9-1 | Chốt PQ-819: URL công khai bucket ảnh (đề xuất: nameserver sang Cloudflare Free, DNS only) | Người dùng | ✅ | 2026-12-18 | Chọn cách A: DNS sang Cloudflare Free, `img-pp`, `logo-pp` |
-| S9-2 | Chuyển DNS `roomscanner.me` sang Cloudflare, 7 bản ghi A và CAA DNS only; báo kênh squad trước (R6) | Người dùng | ⬜ | | Chỉ khi PQ-819 chọn A. Guide §4 |
-| S9-3 | Tạo 4 bucket: `pp-room-images`, `pp-provider-logos`, 2 bucket `-local` | Người dùng | ⬜ | | Guide §5 |
-| S9-4 | URL công khai: `img-pp`, `logo-pp` (custom domain), `r2.dev` cho 2 bucket local | Người dùng | ⬜ | | Guide §6 |
-| S9-5 | 4 API token `Object Read & Write`, mỗi token một bucket; giá trị vào env pool | Người dùng | ⬜ | | Guide §7 |
-| S9-6 | PR `pps-deploy`: tên biến R2 của Catalogue, biến R2 cho Account Máy 1, 2, `local/`, `check-r2.sh` | Claude PR, người dùng merge | ⬜ | | Guide §9 |
-| S9-7 | `.secrets/env-m1`, `env-m2`, secret `ENV_M1`, `ENV_M2`; deploy lại Catalogue, Account | Người dùng | ⬜ | | Guide §8, §9 |
-| S9-8 | `check-r2.sh m1d`, `m2d`: mọi dòng `OK`; mở ảnh thử qua `img-pp` | Người dùng | ⬜ | | Guide §10 |
-| S9-9 | Cập nhật registry, Domain Strategy, env pool; báo squad domain ảnh | Claude, người dùng | ⬜ | | Guide §12 |
+| S9-2 | Chuyển DNS `roomscanner.me` sang Cloudflare, 7 bản ghi A và CAA DNS only; báo kênh squad trước (R6) | Người dùng | 🟡 | 2026-12-18 | Cloudflare Free, 8 bản ghi (7 A DNS only, CAA); Cloudflare quét được 3, thêm tay 5; nameserver Namecheap đổi sang `dahlia`, `randall`; chờ zone Active. `app-pp`, `api-pp`, `pms` vẫn `200`. Chi tiết [[sandbox/handoffs/handoffs-milestone-2/ho-m2-01-oracle-infrastructure/07-dns-cloudflare-migration/02-migration-log\|nhật ký]]. Guide Bước 1 |
+| S9-3 | Tạo 4 bucket: `pp-room-images`, `pp-provider-logos`, 2 bucket `-local` | Người dùng | ⬜ | | Guide Bước 2 |
+| S9-4 | URL công khai: `img-pp`, `logo-pp` (custom domain), `r2.dev` cho 2 bucket local | Người dùng | ⬜ | | Guide Bước 3, cần zone Active |
+| S9-5 | 4 API token `Object Read & Write`, mỗi token một bucket; giá trị vào env pool | Người dùng | ⬜ | | Guide Bước 4 |
+| S9-6 | PR `pps-deploy`: tên biến R2 của Catalogue, biến R2 cho Account Máy 1, 2, `local/`, `check-r2.sh` | Claude PR, người dùng merge | ⬜ | | Guide Bước 5 |
+| S9-7 | `.secrets/env-m1`, `env-m2`, secret `ENV_M1`, `ENV_M2`; deploy lại Catalogue, Account | Người dùng | ⬜ | | Guide Bước 6 |
+| S9-8 | `check-r2.sh m1d`, `m2d`: mọi dòng `OK`; mở ảnh thử qua `img-pp` | Người dùng | ⬜ | | Guide Bước 7 |
+| S9-9 | Cập nhật registry, Domain Strategy, env pool; báo squad domain ảnh | Claude, người dùng | ⬜ | | Guide Bước 8 |
 
 ## S10. Topic Kafka ([[sandbox/planning/plan-milestone-2/plan-m2-07-repository-initialization/04-rollout/12-infra-gap-review\|Rà soát]] §3)
 

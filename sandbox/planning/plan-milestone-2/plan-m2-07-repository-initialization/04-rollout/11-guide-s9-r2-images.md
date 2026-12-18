@@ -8,217 +8,226 @@ updated: 2026-12-18
 # 🖼️ Guide S9 - Kho ảnh Cloudflare R2 (logo provider, ảnh phòng)
 
 > [!abstract] TL;DR
-> Theo D19, Account ghi logo vào bucket `pp-provider-logos`, Catalogue ghi ảnh phòng vào `pp-room-images`. Trình duyệt và CP đọc ảnh thẳng từ R2 qua URL công khai.
+> Dựng chỗ lưu ảnh cho Provider Portal:
+> - Account ghi logo vào bucket `pp-provider-logos`, Catalogue ghi ảnh phòng vào `pp-room-images`;
+> - trình duyệt và CP đọc ảnh qua `img-pp.roomscanner.me`, `logo-pp.roomscanner.me` (D19).
 >
-> Rà ngày 2026-12-18: R2 mới có bucket backup `pp-db-backups` (S2-9). Phần ảnh còn thiếu:
-> - chưa có key;
-> - chưa có URL công khai;
-> - Compose Máy 1 truyền sai tên biến key của Catalogue;
-> - Account chưa có biến R2 nào.
->
-> S9 làm các việc:
-> - tạo 4 bucket: 2 cho deploy, 2 cho local. Bỏ các bucket `-dev` vì chỉ còn một môi trường (PQ-122);
-> - tạo 4 token, mỗi token chỉ có quyền trên một bucket;
-> - gắn URL công khai theo **PQ-819**;
-> - sửa Compose;
-> - kiểm bằng `scripts/check-r2.sh`.
->
-> **Phải xong trước khi PR upload ảnh đầu tiên được merge** ([#173](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/173) logo, [#187](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/187) ảnh phòng).
+> Làm 8 bước, mỗi bước có phần **Kiểm**. Phải xong trước khi PR upload ảnh ([#173](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/173), [#187](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/187)) được merge.
 
 **Điều hướng:** ⬆ [[sandbox/planning/plan-milestone-2/plan-m2-07-repository-initialization/04-rollout/00-index|Rollout]] · ← Prev [[sandbox/planning/plan-milestone-2/plan-m2-07-repository-initialization/04-rollout/10-guide-db-viewer|10 DB viewer]] · Next → [[sandbox/planning/plan-milestone-2/plan-m2-07-repository-initialization/04-rollout/12-infra-gap-review|12 Rà soát infra]]
 
-## 1. Hiện trạng (rà 2026-12-18)
+## 📍 Tiến độ (cập nhật 2026-12-18)
 
-Cách rà: so DevOps registry và D19 với code trên `main` và với `machines/*/compose.yaml`. Các file `.secrets/env-m*` chỉ xem biến nào có giá trị, không in giá trị.
-
-| Phần | Thiết kế | Thực tế | Việc ở S9 |
+| Bước | Việc | Ai | Trạng thái |
 |---|---|---|---|
-| Backup `pp-db-backups` | Bucket private, key riêng | ✅ Chạy từ S2-9 | Không đụng. Bucket lock, cảnh báo 26 giờ xem ở [[sandbox/planning/plan-milestone-2/plan-m2-07-repository-initialization/04-rollout/12-infra-gap-review\|Rà soát]] S13 |
-| Ảnh phòng (Catalogue, Máy 1) | `pp-room-images`, key riêng, URL công khai | 🟡 `ENV_M1` có endpoint và tên bucket; **key trống**; chưa có URL công khai | Bước 2 → 7 |
-| Tên biến key Catalogue | Code đọc `R2_CATALOGUE_ACCESS_KEY_ID`, `R2_CATALOGUE_SECRET_ACCESS_KEY` | ❌ Compose Máy 1 truyền `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY` | Bước 6 (PR) |
-| Logo (Account, Máy 1 và 2) | `pp-provider-logos`, key riêng, URL công khai | ⬜ Compose chưa có biến R2 nào | Bước 2 → 7 |
-| Bucket local | `pp-room-images-local`, `pp-provider-logos-local` | ⬜ Chưa kiểm được (không có quyền vào Cloudflare) | Bước 2 |
-| Bucket `-dev` | `pp-room-images-dev`, `pp-provider-logos-dev` | Thừa: không còn môi trường `dev` (PQ-122, PQ-811) | Không tạo, xóa dòng trong env pool |
-| Code upload | D19 §4, §5 | Catalogue mới có thư viện S3 và cấu hình; Account chưa có gì | Việc của dev (#173, #187), không thuộc S9 |
+| 0 | Chốt PQ-819: URL ảnh theo cách A | Luong Chi Bach | ✅ 2026-12-18 |
+| 1 | Chuyển DNS `roomscanner.me` sang Cloudflare | Luong Chi Bach | 🟡 Đã đổi nameserver, **chờ zone Active** |
+| 2 | Tạo 4 bucket | Luong Chi Bach | ⬜ |
+| 3 | Gắn URL công khai | Luong Chi Bach | ⬜ Cần zone Active |
+| 4 | Tạo 4 API token | Luong Chi Bach | ⬜ |
+| 5 | PR `pps-deploy` sửa biến R2 | Claude viết, Luong Chi Bach merge | ⬜ |
+| 6 | Điền env pool, `.secrets`, secret, deploy lại | Luong Chi Bach | ⬜ Sau bước 4, 5 |
+| 7 | Kiểm bằng `check-r2.sh` | Luong Chi Bach, Claude | ⬜ |
+| 8 | Cập nhật tài liệu, báo squad | Claude, Luong Chi Bach | ⬜ |
 
-## 2. Cần có gì
+> [!tip] ▶️ Việc tiếp theo
+> - **Đang chờ:** Cloudflare báo `roomscanner.me` **Active** (email, hoặc trang Overview hết dòng "Waiting..."). Nhắn Claude để kiểm.
+> - **Làm được ngay, không cần chờ:** Bước 2 (tạo bucket), Bước 4 (tạo token), Bước 5 (Claude mở PR).
+> - Bước 3 phải chờ Active.
 
 ```mermaid
 flowchart LR
-    W["Provider Web App"] -->|"upload<br/>multipart"| G["Edge, Caddy<br/>Gateway PP"]
-    G --> A["Account<br/>Máy 1, 2"]
-    G --> C["Catalogue<br/>Máy 1"]
-    A -->|"PutObject<br/>token account"| BL[("pp-provider-logos")]
-    C -->|"PutObject<br/>token catalogue"| BR[("pp-room-images")]
+    B1["1 DNS<br/>🟡 chờ Active"] --> B3["3 URL công khai"]
+    B2["2 Bucket"] --> B3
+    B2 --> B4["4 Token"]
+    B4 --> B6["6 env, secret<br/>deploy lại"]
+    B5["5 PR pps-deploy"] --> B6
+    B3 --> B7["7 Kiểm"]
+    B6 --> B7 --> B8["8 Tài liệu"]
+    style B1 fill:#fdebd0,stroke:#e67e22,color:#1a1a1a
+    style B7 fill:#1F618D,stroke:#154360,color:#ffffff
+    style B8 fill:#e9f7ef,stroke:#27ae60,color:#1a1a1a
+```
+
+## 1. Vì sao có S9 (hiện trạng rà 2026-12-18)
+
+| Phần | Thực tế lúc rà | Xử lý ở |
+|---|---|---|
+| Backup `pp-db-backups` | ✅ Chạy từ S2-9 | Không đụng |
+| Ảnh phòng (Catalogue, Máy 1) | `ENV_M1` có endpoint, tên bucket; **key trống**, chưa có URL công khai | Bước 2 → 7 |
+| Tên biến key Catalogue | ❌ Compose Máy 1 truyền `R2_ACCESS_KEY_ID`, code đọc `R2_CATALOGUE_ACCESS_KEY_ID` | Bước 5 |
+| Logo (Account, Máy 1 và 2) | Compose chưa có biến R2 nào | Bước 2 → 7 |
+| Bucket `-dev` trong env pool | Thừa: không còn môi trường `dev` (PQ-122, PQ-811) | Bỏ, xóa dòng env pool |
+| Code upload | Việc của dev (#173, #187) | Không thuộc S9 |
+
+## 2. Sẽ có gì sau S9
+
+```mermaid
+flowchart LR
+    W["Web App"] -->|"upload"| G["Gateway PP"]
+    G --> A["Account"] -->|"token account"| BL[("pp-provider-logos")]
+    G --> C["Catalogue"] -->|"token catalogue"| BR[("pp-room-images")]
     BL --> DL["logo-pp.roomscanner.me"]
     BR --> DR["img-pp.roomscanner.me"]
-    DL & DR -->|"GET ảnh"| U["Trình duyệt, CP"]
+    DL & DR -->|"xem ảnh"| U["Trình duyệt, CP"]
     style BL fill:#fdebd0,stroke:#e67e22,color:#1a1a1a
     style BR fill:#fdebd0,stroke:#e67e22,color:#1a1a1a
     style DL fill:#1F618D,stroke:#154360,color:#ffffff
     style DR fill:#1F618D,stroke:#154360,color:#ffffff
 ```
 
-File ảnh không đi qua Cloudflare khi ghi. Service tự resize rồi `PutObject` bằng S3 API (`R2_ENDPOINT`). Edge Máy 4 chỉ đọc SNI rồi chuyển nguyên luồng, Caddy không giới hạn dung lượng body, nên phần hạ tầng không chặn file 5 MB. Giới hạn upload của Spring (mặc định 1 MB mỗi file) là việc của dev, xem §11.
-
 | Bucket | Ai ghi | Token | URL công khai | Dùng ở |
 |---|---|---|---|---|
-| `pp-room-images` | Catalogue | `pp-r2-catalogue-main` | `https://img-pp.roomscanner.me` (PQ-819 cách A) | Deploy (Máy 1) |
-| `pp-provider-logos` | Account | `pp-r2-account-main` | `https://logo-pp.roomscanner.me` (PQ-819 cách A) | Deploy (Máy 1, 2) |
+| `pp-room-images` | Catalogue | `pp-r2-catalogue-main` | `https://img-pp.roomscanner.me` | Deploy (Máy 1) |
+| `pp-provider-logos` | Account | `pp-r2-account-main` | `https://logo-pp.roomscanner.me` | Deploy (Máy 1, 2) |
 | `pp-room-images-local` | Catalogue trên laptop | `pp-r2-catalogue-local` | `https://pub-<id>.r2.dev` | Compose local |
 | `pp-provider-logos-local` | Account trên laptop | `pp-r2-account-local` | `https://pub-<id>.r2.dev` | Compose local |
-| `pp-db-backups` (đã có) | `pg-backup-upload` Máy 6 | Đã có | Không công khai | Backup |
 
 > [!warning] Ba điều không làm
-> - **Không** đặt lifecycle rule hay bucket lock cho 4 bucket ảnh. CP được giữ URL ảnh trong đơn đã lưu, nên object đã commit thì không bao giờ được xóa (D19 §10). Job dọn object mồ côi của service lại cần quyền xóa.
-> - **Không** dùng chung một token cho hai bucket hay hai service (BE-U03, registry).
+> - **Không** đặt lifecycle rule hay bucket lock cho 4 bucket ảnh: CP giữ URL ảnh trong đơn nên object đã dùng không bao giờ được xóa (D19 §10).
+> - **Không** dùng chung một token cho hai bucket hay hai service (BE-U03).
 > - **Không** bật public cho `pp-db-backups`.
 
-## 3. Quyết định trước khi làm (PQ-819)
+Upload không đi qua Cloudflare: service tự `PutObject` bằng S3 API. Edge và Caddy không giới hạn dung lượng; giới hạn upload của Spring là việc của dev (§ Lỗi thường gặp).
 
-R2 chỉ gắn custom domain được khi **zone của tên miền nằm trong cùng tài khoản Cloudflare** với bucket ([Cloudflare: Public buckets](https://developers.cloudflare.com/r2/buckets/public-buckets/)). Hiện DNS `roomscanner.me` ở **Namecheap BasicDNS** ([[technical-documents/devops/02-domain-strategy\|Domain Strategy]] §1). Đưa zone sang Cloudflare theo kiểu partial (CNAME) cần gói trả phí. Vì vậy có ba cách:
+## 3. Quyết định PQ-819 (✅ chốt cách A, 2026-12-18)
 
-| Cách | Làm gì | Được | Mất |
-|---|---|---|---|
-| **A (đề xuất)** | Chuyển **nameserver** `roomscanner.me` sang Cloudflare gói Free; Namecheap vẫn là nơi đăng ký domain. Tạo lại 7 bản ghi A và CAA ở chế độ **DNS only**, rồi gắn `img-pp`, `logo-pp` | URL ổn định cho production, có cache của Cloudflare, không tốn tiền | Đổi nơi giữ DNS của cả zone (có bản ghi CP): phải báo kênh squad (R6), sửa Domain Strategy |
-| B | Dùng URL `r2.dev` cho cả bucket deploy | Không đụng DNS | Cloudflare ghi rõ `r2.dev` bị giới hạn tốc độ, chỉ dành cho dev, không có cache. Sau này đổi sang domain thật thì **URL CP đã lưu trong đơn bị hỏng** (D19 §10) |
-| C | Caddy Máy 3 làm proxy `img-pp` → R2 | Không đụng DNS | Ảnh đi qua VM (tốn RAM, băng thông), trái D19 "R2 → trình duyệt" |
+R2 chỉ gắn được tên miền riêng khi Cloudflare giữ DNS của `roomscanner.me`. Ba cách đã xét:
 
-**Đã chốt A** (Luong Chi Bach, 2026-12-18). Bản ghi để **DNS only** (mây xám) nên đường đi của `app-pp`, `api-pp`, `pms`, `app-cp`, `api-cp` giữ nguyên: Cloudflare chỉ trả lời DNS, không đứng giữa. DNSSEC đang tắt (SD-4), nên đổi nameserver không cần tắt trước. Chọn B thì bỏ Bước 1, ở Bước 3 bật `r2.dev` cho cả 4 bucket.
+| Cách | Làm gì | Vì sao chọn hoặc loại |
+|---|---|---|
+| **A ✅** | Chuyển nơi giữ DNS sang Cloudflare Free, bản ghi cũ để DNS only | URL ảnh ổn định, có cache, miễn phí; đường đi web, API, CP không đổi |
+| B | Dùng URL `r2.dev` | Bị giới hạn tốc độ, chỉ dành cho dev; đổi sau này làm hỏng URL CP đã lưu |
+| C | Caddy Máy 3 làm proxy ảnh | Ảnh đi qua VM, trái D19 |
 
-## 4. Bước 1: chuyển DNS sang Cloudflare (chỉ khi PQ-819 chọn A)
+Giải thích đầy đủ và nhật ký chuyển DNS: [[sandbox/handoffs/handoffs-milestone-2/ho-m2-01-oracle-infrastructure/07-dns-cloudflare-migration/00-index|HO-M2-01 07 Chuyển DNS sang Cloudflare]].
 
-Giao diện Cloudflare đôi khi đổi tên nút. Nút nào khác tên dưới đây thì chọn nút cùng ý nghĩa.
+## Bước 1: chuyển DNS sang Cloudflare (🟡 chờ Active)
 
-1. Báo kênh squad trước 30 phút (R6). Nội dung: "PP chuyển nơi giữ DNS `roomscanner.me` sang Cloudflare, không đổi IP nào; `app-cp`, `api-cp` không cần làm gì; sau khi xong nhờ CP mở thử 2 tên".
-2. Đăng nhập Cloudflare bằng **tài khoản đang có bucket `pp-db-backups`**. Zone và R2 phải cùng tài khoản.
-3. **Account Home** → `Add a domain` → nhập `roomscanner.me` → giữ `Quick scan for DNS records` → `Continue` → chọn gói **Free** → `Continue`.
-4. Màn **Review DNS records**: so với bảng §2 của Domain Strategy (IP lấy ở env pool, không chép vào repo):
-   - 7 bản ghi `A`: `@`, `www`, `app-pp`, `api-pp`, `pms`, `api-cp`, `app-cp`;
-   - 1 bản ghi `CAA` `0 issue "letsencrypt.org"`.
+**Đã làm 2026-12-18:**
+- [x] Báo kênh squad.
+- [x] Cloudflare → `Add a domain` → `roomscanner.me` → gói Free; Bot policies để `Allow`.
+- [x] Đủ 8 bản ghi (7 A, 1 CAA), cả 7 A **DNS only**. Cloudflare chỉ quét được 3, thêm tay 5.
+- [x] Namecheap → tab **Domain** → NAMESERVERS → **Custom DNS**: `dahlia.ns.cloudflare.com`, `randall.ns.cloudflare.com`.
+- [x] Cloudflare → `I updated my nameservers`.
+- [ ] Zone **Active** (Cloudflare báo thường 1 đến 2 giờ, tối đa 24 giờ).
 
-   Với **mỗi** bản ghi `A`, bấm vào biểu tượng đám mây cho thành **DNS only** (xám). Để mây cam (Proxied) thì Cloudflare giải mã TLS ở giữa: Edge Máy 4 không đọc được SNI, và Caddy không lấy được chứng chỉ bằng TLS-ALPN-01. Bản ghi nào thiếu thì `Add record`. Bản ghi lạ do quét ra thì xóa.
-5. `Continue to activation`. Cloudflare hiện **2 nameserver** dạng `<tên>.ns.cloudflare.com`.
-6. Namecheap: **Domain List** → `Manage` ở dòng `roomscanner.me` → mục **NAMESERVERS** đổi `Namecheap BasicDNS` thành `Custom DNS` → nhập 2 nameserver → bấm dấu tích xanh để lưu.
-7. Về Cloudflare bấm `Check nameservers now`, chờ zone **Active** (thường vài phút, có khi vài giờ; Cloudflare gửi email khi xong).
-
-**Kiểm** (Git Bash trên laptop):
+**Kiểm** (Claude chạy khi zone Active):
 
 ```bash
-nslookup -type=NS roomscanner.me dns.google          # ra 2 nameserver Cloudflare
-for h in app-pp api-pp pms; do curl -s -o /dev/null -w "$h %{http_code}\n" https://$h.roomscanner.me/; done
-curl -s https://api-pp.roomscanner.me/actuator/health    # {"status":"UP"...}
+curl -s "https://dns.google/resolve?name=roomscanner.me&type=NS"     # ra dahlia, randall
+for u in app-pp.roomscanner.me/ api-pp.roomscanner.me/actuator/health pms.roomscanner.me/api/v1/status; do
+  curl -s -o /dev/null -w "%{http_code} $u\n" "https://$u"; done                    # cả ba 200
 ```
 
-`app-pp` trả `200`. `api-pp`, `pms` trả mã như trước khi đổi. Nhờ CP mở `app-cp`, `api-cp`. Sau đó Claude sửa Domain Strategy:
-- §1: DNS ở Cloudflare Free, đăng ký ở Namecheap;
-- bỏ "Cloudflare" khỏi dòng "Không dùng";
-- §2: thêm `img-pp`, `logo-pp`;
-- ghi một dòng lịch sử.
+Rồi nhờ CP mở thử `app-cp`, `api-cp`.
 
-## 5. Bước 2: tạo 4 bucket
+**Từ giờ:** sửa bản ghi DNS **chỉ ở Cloudflare**. Tab Advanced DNS của Namecheap không còn tác dụng.
 
-Cloudflare → **R2 Object Storage** → **Overview** → `Create bucket`:
+## Bước 2: tạo 4 bucket
 
-| Ô | Điền |
-|---|---|
-| Bucket name | `pp-room-images` (lần lượt 4 tên ở bảng §2). Chỉ chữ thường, số, gạch nối; 3 đến 63 ký tự |
-| Location | `Automatic` (có thể thêm location hint Asia-Pacific). **Không** chọn jurisdiction: bucket có jurisdiction phải dùng endpoint riêng (`<id>.eu.r2...`), trong khi các service đang dùng `R2_ENDPOINT` thường |
-| Default storage class | `Standard` |
-
-Bấm `Create bucket`. Lặp lại cho đủ 4 bucket.
+1. Cloudflare → menu trái **R2 Object Storage** → **Overview**.
+2. Bấm **Create bucket**.
+3. Điền:
+   - **Bucket name:** `pp-room-images`;
+   - **Location:** `Automatic`. **Không** chọn "Specify jurisdiction": bucket có jurisdiction dùng endpoint khác, service sẽ không tìm thấy;
+   - **Default storage class:** `Standard`.
+4. Bấm **Create bucket**.
+5. Quay lại Overview, lặp lại với `pp-provider-logos`, `pp-room-images-local`, `pp-provider-logos-local`.
 
 **Kiểm:** Overview có 5 bucket: 4 bucket mới và `pp-db-backups`.
 
-## 6. Bước 3: URL công khai
+## Bước 3: gắn URL công khai (cần zone Active)
 
-**3a. Hai bucket deploy, gắn custom domain (cách A):**
-1. Mở bucket `pp-room-images` → `Settings` → mục **Custom Domains** → `Add`.
-2. Nhập `img-pp.roomscanner.me` → `Continue` → xem bản ghi Cloudflare sẽ tạo → `Connect Domain`.
-3. Trạng thái chuyển từ `Initializing` sang `Active` sau vài phút. Kẹt lâu thì vào menu `...` → `Retry connection`.
-4. Lặp lại với `pp-provider-logos` và `logo-pp.roomscanner.me`.
-5. **Không** bật `Public Development URL` cho 2 bucket này: ảnh chỉ đi một đường.
+**3a. Hai bucket deploy, gắn tên miền riêng:**
+1. Mở bucket `pp-room-images` → tab **Settings**.
+2. Mục **Custom Domains** → **Add**.
+3. Gõ `img-pp.roomscanner.me` → **Continue** → xem bản ghi Cloudflare sẽ tạo → **Connect Domain**.
+4. Chờ trạng thái từ `Initializing` thành `Active` (vài phút). Kẹt lâu thì menu `...` → **Retry connection**.
+5. Lặp lại với bucket `pp-provider-logos` và tên `logo-pp.roomscanner.me`.
+6. **Không** bật **Public Development URL** cho 2 bucket này.
 
-**3b. Hai bucket local, dùng `r2.dev`:**
-1. Mở bucket `pp-room-images-local` → `Settings` → mục **Public Development URL** → `Enable`.
-2. Hộp `Allow Public Access?`: gõ `allow` → `Allow`. Dòng `Public URL Access` phải hiện `Allowed`.
-3. Chép URL `https://pub-<id>.r2.dev` vào env pool.
+**3b. Hai bucket local, dùng link `r2.dev`:**
+1. Mở bucket `pp-room-images-local` → **Settings**.
+2. Mục **Public Development URL** → **Enable** → gõ `allow` → **Allow**.
+3. Dòng **Public URL Access** phải hiện `Allowed`. Chép URL `https://pub-<id>.r2.dev` vào env pool.
 4. Lặp lại với `pp-provider-logos-local`.
 
-Không tạo bản ghi CNAME trỏ về `r2.dev`; Cloudflare không hỗ trợ đường này.
+**Kiểm:** 2 custom domain ở `Active`. Mở thẳng tên miền gốc bị lỗi là bình thường (R2 không liệt kê bucket); đọc ảnh thật kiểm ở Bước 7.
 
-**Kiểm:** 2 custom domain ở trạng thái `Active`. Mở thẳng tên miền gốc trả lỗi là bình thường, vì R2 không liệt kê bucket. Kiểm đọc ảnh thật ở Bước 7.
+## Bước 4: tạo 4 API token
 
-## 7. Bước 4: tạo 4 API token
+1. **R2 Object Storage** → **Overview** → khung **Account Details** → **Manage** cạnh **API Tokens**.
+2. Bấm **Create Account API token** (token gắn với tài khoản, không mất khi người tạo rời team).
+3. Điền:
+   - **Token name:** theo bảng dưới;
+   - **Permissions:** `Object Read & Write`. Không chọn Admin, vì Admin tạo, xóa được bucket;
+   - **Specify bucket(s):** `Apply to specific buckets only` → chọn **đúng một** bucket;
+   - **TTL:** `Forever`;
+   - **Client IP Address Filtering:** để trống.
+4. Bấm **Create Account API token**.
+5. Màn kết quả hiện **Access Key ID** và **Secret Access Key**. **Secret chỉ hiện một lần:** dán ngay vào env pool, không dán vào chat hay file khác.
+6. Lặp lại cho đủ 4 token.
 
-**R2 Object Storage** → **Overview** → khung **Account Details** → `Manage` cạnh **API Tokens** → `Create Account API token`. Chọn token gắn với tài khoản để token không mất khi người tạo rời team.
-
-| Ô | Điền |
-|---|---|
-| Token name | Tên ở bảng dưới |
-| Permissions | `Object Read & Write` (không chọn Admin: Admin tạo, xóa được bucket) |
-| Bucket | `Apply to specific buckets only` → chọn **đúng một** bucket |
-| TTL | `Forever`, hoặc tới sau ngày nộp M2 |
-| Client IP filtering | Để trống |
-
-Bấm `Create Account API token`. Màn kết quả hiện **Access Key ID** và **Secret Access Key**. **Secret chỉ hiện một lần**: dán thẳng vào env pool, không dán vào chat hay file nào khác. Endpoint S3 dạng `https://<account-id>.r2.cloudflarestorage.com`, trùng `R2_ENDPOINT` đã có trong env pool.
-
-| Token | Bucket | Biến nhận giá trị |
+| Token name | Bucket | Biến nhận giá trị |
 |---|---|---|
-| `pp-r2-catalogue-main` | `pp-room-images` | `R2_CATALOGUE_ACCESS_KEY_ID`, `R2_CATALOGUE_SECRET_ACCESS_KEY` (Máy 1) |
-| `pp-r2-account-main` | `pp-provider-logos` | `R2_ACCOUNT_ACCESS_KEY_ID`, `R2_ACCOUNT_SECRET_ACCESS_KEY` (Máy 1, 2) |
-| `pp-r2-catalogue-local` | `pp-room-images-local` | Như trên, trong `local/.env` của từng dev |
-| `pp-r2-account-local` | `pp-provider-logos-local` | Như trên, trong `local/.env` của từng dev |
+| `pp-r2-catalogue-main` | `pp-room-images` | `R2_CATALOGUE_ACCESS_KEY_ID`, `R2_CATALOGUE_SECRET_ACCESS_KEY` |
+| `pp-r2-account-main` | `pp-provider-logos` | `R2_ACCOUNT_ACCESS_KEY_ID`, `R2_ACCOUNT_SECRET_ACCESS_KEY` |
+| `pp-r2-catalogue-local` | `pp-room-images-local` | Như dòng 1, nhưng trong `local/.env` của dev |
+| `pp-r2-account-local` | `pp-provider-logos-local` | Như dòng 2, nhưng trong `local/.env` của dev |
 
-**Kiểm:** danh sách API Tokens có 4 token mới. Token cũ của backup vẫn còn.
+Endpoint không cần tạo mới: dùng `R2_ENDPOINT` đã có trong env pool (dạng `https://<account-id>.r2.cloudflarestorage.com`).
 
-## 8. Bước 5: env pool và `.secrets`
+**Kiểm:** danh sách API Tokens có 4 token mới, token backup cũ vẫn còn.
 
-**Env pool:** điền các dòng R2 cho 4 bucket: tên bucket, key, URL công khai, trạng thái `Đã điền`. Các dòng `-dev` ghi "Bỏ, PQ-122".
-
-**`.secrets` trên laptop** (`codebase/pps-deploy/.secrets/`): chỉ điền sau khi PR ở Bước 6 đã merge, vì `env.example` mới có tên biến mới.
-
-| File | Biến |
-|---|---|
-| `env-m1` | `R2_ENDPOINT`, `R2_ROOM_IMAGES_BUCKET` (đã có); `R2_CATALOGUE_ACCESS_KEY_ID`, `R2_CATALOGUE_SECRET_ACCESS_KEY`, `R2_ROOM_IMAGES_PUBLIC_URL`, `R2_PROVIDER_LOGOS_BUCKET`, `R2_ACCOUNT_ACCESS_KEY_ID`, `R2_ACCOUNT_SECRET_ACCESS_KEY`, `R2_PROVIDER_LOGOS_PUBLIC_URL`. Xóa 2 dòng cũ `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY` |
-| `env-m2` | `R2_ENDPOINT`, `R2_PROVIDER_LOGOS_BUCKET`, `R2_ACCOUNT_ACCESS_KEY_ID`, `R2_ACCOUNT_SECRET_ACCESS_KEY`, `R2_PROVIDER_LOGOS_PUBLIC_URL` |
-
-```bash
-cd codebase/pps-deploy
-bash scripts/build-env.sh m1 && bash scripts/build-env.sh m2      # cả hai in "complete"
-for m in 1 2; do gh secret set ENV_M$m -R RMIT-Squad-9-System-Architecture/pps-deploy < .secrets/env-m$m; done
-```
-
-URL công khai ghi **không có** dấu `/` cuối (registry).
-
-## 9. Bước 6: PR `pps-deploy` (Claude viết, người dùng merge)
+## Bước 5: PR `pps-deploy` (Claude viết, người dùng merge)
 
 | File | Sửa |
 |---|---|
-| `machines/m1/compose.yaml` | Catalogue: đổi sang `R2_CATALOGUE_ACCESS_KEY_ID`, `R2_CATALOGUE_SECRET_ACCESS_KEY`, thêm `R2_ROOM_IMAGES_PUBLIC_URL`. Account: thêm `R2_ENDPOINT`, `R2_PROVIDER_LOGOS_BUCKET`, `R2_ACCOUNT_*`, `R2_PROVIDER_LOGOS_PUBLIC_URL` |
+| `machines/m1/compose.yaml` | Catalogue: đổi sang `R2_CATALOGUE_*`, thêm `R2_ROOM_IMAGES_PUBLIC_URL`. Account: thêm `R2_ENDPOINT`, `R2_PROVIDER_LOGOS_BUCKET`, `R2_ACCOUNT_*`, `R2_PROVIDER_LOGOS_PUBLIC_URL` |
 | `machines/m2/compose.yaml` | Account: như Máy 1 |
-| `machines/m1/env.example`, `machines/m2/env.example` | Tên biến mới, bỏ tên cũ |
-| `local/.env.example`, `local/docker-compose.yml` | Thêm biến logo cho Account, bucket `-local` |
+| `machines/m1/env.example`, `m2/env.example` | Tên biến mới, bỏ tên cũ |
+| `local/.env.example`, `local/docker-compose.yml` | Biến logo cho Account, bucket `-local` |
 | `scripts/check-r2.sh` (mới) | Kiểm ở Bước 7 |
 | `README.md` | Dòng `check-r2.sh` |
 
-Theo D19 I9, Search, Event Notification và PMS Integration cũng ghép URL ảnh. Đề xuất cho 3 service này đọc `R2_*_PUBLIC_URL` vẫn chờ duyệt, nên PR chưa thêm biến cho chúng; khi đề xuất được duyệt thì thêm.
+**Kiểm:** CI của PR xanh; người dùng merge.
 
-Sau khi merge và đặt lại secret ở Bước 5, deploy lại Catalogue và Account với **tag đang chạy** để container nhận biến mới. Tag đang chạy xem bằng `bash scripts/status.sh m1d m2d`:
+## Bước 6: env pool, `.secrets`, secret, deploy lại (sau Bước 4 và 5)
 
-```bash
-gh workflow run deploy.yml -R RMIT-Squad-9-System-Architecture/pps-deploy -f service=catalogue -f tag=sha-xxxxxxx
-gh workflow run deploy.yml -R RMIT-Squad-9-System-Architecture/pps-deploy -f service=account -f tag=sha-xxxxxxx
-```
+1. **Env pool:** điền dòng R2 của 4 bucket (tên bucket, key, URL công khai), trạng thái `Đã điền`. Dòng `-dev` ghi "Bỏ, PQ-122".
+2. **`.secrets` trên laptop** (`codebase/pps-deploy/.secrets/`):
 
-## 10. Bước 7: kiểm
+   | File | Biến cần có giá trị |
+   |---|---|
+   | `env-m1` | `R2_ENDPOINT`, `R2_ROOM_IMAGES_BUCKET` (đã có), `R2_CATALOGUE_ACCESS_KEY_ID`, `R2_CATALOGUE_SECRET_ACCESS_KEY`, `R2_ROOM_IMAGES_PUBLIC_URL`, `R2_PROVIDER_LOGOS_BUCKET`, `R2_ACCOUNT_ACCESS_KEY_ID`, `R2_ACCOUNT_SECRET_ACCESS_KEY`, `R2_PROVIDER_LOGOS_PUBLIC_URL`. Xóa 2 dòng cũ `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY` |
+   | `env-m2` | `R2_ENDPOINT`, `R2_PROVIDER_LOGOS_BUCKET`, `R2_ACCOUNT_ACCESS_KEY_ID`, `R2_ACCOUNT_SECRET_ACCESS_KEY`, `R2_PROVIDER_LOGOS_PUBLIC_URL` |
+
+   URL công khai ghi **không có** dấu `/` cuối.
+3. Ghép và đẩy secret:
+
+   ```bash
+   cd codebase/pps-deploy
+   bash scripts/build-env.sh m1 && bash scripts/build-env.sh m2      # cả hai in "complete"
+   for m in 1 2; do gh secret set ENV_M$m -R RMIT-Squad-9-System-Architecture/pps-deploy < .secrets/env-m$m; done
+   ```
+4. Deploy lại Catalogue và Account với **tag đang chạy** (xem bằng `bash scripts/status.sh m1d m2d`):
+
+   ```bash
+   gh workflow run deploy.yml -R RMIT-Squad-9-System-Architecture/pps-deploy -f service=catalogue -f tag=sha-xxxxxxx
+   gh workflow run deploy.yml -R RMIT-Squad-9-System-Architecture/pps-deploy -f service=account -f tag=sha-xxxxxxx
+   ```
+
+**Kiểm:** 2 run deploy xanh, `status.sh` thấy Catalogue, Account `healthy`.
+
+## Bước 7: kiểm
 
 ```bash
 bash scripts/check-r2.sh m1d      # token Catalogue và Account trên Máy 1
 bash scripts/check-r2.sh m2d      # token Account trên Máy 2
 ```
 
-Script chạy `rclone` trong một container tạm trên máy, đọc key từ `.env` của máy và không in key. Với mỗi token, kết quả mong đợi là các dòng `OK`:
+Script chạy `rclone` trong container tạm trên máy, đọc key từ `.env` của máy, không in key.
 
 | Kiểm | Mong đợi |
 |---|---|
@@ -226,30 +235,32 @@ Script chạy `rclone` trong một container tạm trên máy, đọc key từ `
 | Ghi sang bucket còn lại | `OK denied` (bị từ chối là đúng) |
 | `GET <URL công khai>/healthcheck/<giờ>.txt` trước khi xóa | `OK public 200` |
 
-Thêm một lần kiểm tay: tải 1 ảnh `.webp` lên `pp-room-images` qua dashboard (`Upload`), mở `https://img-pp.roomscanner.me/<tên file>` trên trình duyệt, rồi xóa file.
+Kiểm tay thêm: dashboard bucket `pp-room-images` → **Upload** một ảnh `.webp` → mở `https://img-pp.roomscanner.me/<tên file>` → thấy ảnh → xóa file.
 
-## 11. Lỗi thường gặp
+## Bước 8: cập nhật tài liệu, báo squad
+
+- Claude: [[technical-documents/devops/00-index|DevOps registry]] (bỏ bucket `-dev`, ghi tên token), [[technical-documents/devops/02-domain-strategy|Domain Strategy]] (DNS ở Cloudflare, thêm `img-pp`, `logo-pp`), tracker S9.
+- Người dùng: env pool `Đã điền`; báo kênh squad domain ảnh PP. CP nhận URL qua API nên không phải đổi gì; nếu CP có CSP `img-src` thì thêm 2 domain này.
+
+## Lỗi thường gặp
 
 | Hiện tượng | Nguyên nhân | Cách xử lý |
 |---|---|---|
-| Custom domain kẹt `Initializing` | Zone chưa `Active`, zone ở tài khoản khác, hoặc CAA không cho CA mà Cloudflare dùng | Chờ zone `Active` rồi `Retry connection`; kiểm tab DNS có bản ghi CAA cho CA của Cloudflare |
-| `AccessDenied` khi service ghi | Token gắn sai bucket, hoặc Compose truyền sai tên biến (lỗi ở §1) | So token và bucket ở dashboard; `docker compose config` trên máy xem biến có giá trị |
-| `NoSuchBucket` | Sai tên bucket, hoặc bucket tạo có jurisdiction | Tạo lại bucket ở Location `Automatic` |
-| Ảnh 404 qua URL công khai | Object key sai, hoặc URL công khai có `/` cuối nên ghép thành `//` | So key trong DB với object trên dashboard; bỏ `/` cuối |
-| Upload báo `413` hoặc `MaxUploadSizeExceededException` | Spring mặc định 1 MB mỗi file, 10 MB mỗi request; không phải R2, Edge hay Caddy | Dev đặt `spring.servlet.multipart.max-file-size: 5MB` và `max-request-size` theo D19 §8 |
-| Local ảnh tải chậm hoặc lỗi `429` | `r2.dev` bị giới hạn tốc độ | Bình thường ở local; deploy dùng custom domain |
-| Lộ Secret Access Key | Dán nhầm vào chat, commit | Xóa token ở **API Tokens**, tạo token mới, cập nhật env pool (ghi ở cột Ghi chú), `.secrets`, secret `ENV_M*`, deploy lại |
-
-## 12. Sau khi xong
-
-- Claude: cập nhật [[technical-documents/devops/00-index|DevOps registry]] (bỏ bucket `-dev`, ghi tên token), Domain Strategy, tracker S9.
-- Người dùng: env pool chuyển `Đã điền`; báo kênh squad rằng domain ảnh PP là `img-pp`, `logo-pp`. CP chỉ nhận URL qua API, nên CP không phải đổi gì; nếu CP có CSP `img-src` thì thêm 2 domain này.
+| Zone mãi "Waiting..." quá 24 giờ | Nameserver ở Namecheap chưa lưu | Tab Domain của Namecheap phải ghi Custom DNS với `dahlia`, `randall` |
+| Custom domain kẹt `Initializing` | Zone chưa Active, zone ở tài khoản khác, hoặc CAA chặn CA của Cloudflare | Chờ Active rồi **Retry connection**; xem tab DNS có CAA cho CA của Cloudflare |
+| `AccessDenied` khi service ghi | Token gắn sai bucket, hoặc Compose truyền sai tên biến | So token với bucket trên dashboard; `docker compose config` trên máy xem biến có giá trị |
+| `NoSuchBucket` | Sai tên bucket, hoặc bucket có jurisdiction | Tạo lại bucket với Location `Automatic` |
+| Ảnh 404 qua URL công khai | Sai object key, hoặc URL công khai có `/` cuối thành `//` | So key trong DB với object trên dashboard; bỏ `/` cuối |
+| Upload báo `413` hoặc `MaxUploadSizeExceededException` | Spring mặc định 1 MB mỗi file; không phải R2, Edge, Caddy | Dev đặt `spring.servlet.multipart.max-file-size: 5MB`, `max-request-size` theo D19 §8 |
+| Local ảnh chậm hoặc `429` | `r2.dev` bị giới hạn tốc độ | Bình thường ở local |
+| Web hỏng sau khi chuyển DNS | Có bản ghi bị bật Proxied (mây cam) | Cloudflare → DNS → **Edit** bản ghi → DNS only |
+| Lộ Secret Access Key | Dán nhầm vào chat, commit | Xóa token ở API Tokens, tạo mới, cập nhật env pool (cột Ghi chú), `.secrets`, `ENV_M*`, deploy lại |
 
 ## 🔗 Liên kết kiến thức
-- [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d19-image-flow/02-image-flow-walkthrough|D19 Image flow]] (§3.3 mẫu key, §7 quyền, §8 giới hạn file, §10 vòng đời object)
+- [[sandbox/handoffs/handoffs-milestone-2/ho-m2-01-oracle-infrastructure/07-dns-cloudflare-migration/00-index|HO-M2-01 07 Chuyển DNS sang Cloudflare]] (lý do, nhật ký, quay lui)
+- [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d19-image-flow/02-image-flow-walkthrough|D19 Image flow]] (§3.3 mẫu key, §8 giới hạn file, §10 vòng đời object)
 - [[technical-documents/devops/00-index|DevOps registry]] (`R2_*`)
 - [[technical-documents/devops/02-domain-strategy|Domain Strategy]]
-- [[sandbox/planning/plan-milestone-2/plan-m2-07-repository-initialization/04-rollout/03-guide-s2-m6-database|Guide S2]] (backup `pp-db-backups`, Bước 8)
+- [[sandbox/planning/plan-milestone-2/plan-m2-07-repository-initialization/05-plan-status-tracking|Plan Status Tracking]] (S9)
 - [[sandbox/planning/plan-milestone-2/plan-m2-07-repository-initialization/04-rollout/12-infra-gap-review|Rà soát infra 2026-12-18]]
-- [[sandbox/planning/plan-milestone-2/plan-m2-07-repository-initialization/02-pending-questions/01-open-questions|PQ-819]]
 - Cloudflare: [Public buckets](https://developers.cloudflare.com/r2/buckets/public-buckets/), [API tokens](https://developers.cloudflare.com/r2/api/tokens/)
