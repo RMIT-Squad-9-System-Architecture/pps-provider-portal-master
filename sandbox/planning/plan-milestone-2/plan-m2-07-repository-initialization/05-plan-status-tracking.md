@@ -187,7 +187,7 @@ Thêm 2026-12-18 sau [[sandbox/planning/plan-milestone-2/plan-m2-07-repository-i
 | ID | Việc | Ai | Trạng thái | Ngày | Bằng chứng, ghi chú |
 |---|---|---|---|---|---|
 | S9-1 | Chốt PQ-819: URL công khai bucket ảnh (đề xuất: nameserver sang Cloudflare Free, DNS only) | Người dùng | ✅ | 2026-12-18 | Chọn cách A: DNS sang Cloudflare Free, `img-pp`, `logo-pp` |
-| S9-2 | Chuyển DNS `roomscanner.me` sang Cloudflare, 7 bản ghi A và CAA DNS only; báo kênh squad trước (R6) | Người dùng | 🟡 | 2026-12-18 | Cloudflare Free, 8 bản ghi (7 A DNS only, CAA); Cloudflare quét được 3, thêm tay 5; nameserver Namecheap đổi sang `dahlia`, `randall`; chờ zone Active. `app-pp`, `api-pp`, `pms` vẫn `200`. Chi tiết [[sandbox/handoffs/handoffs-milestone-2/ho-m2-01-oracle-infrastructure/07-dns-cloudflare-migration/02-migration-log\|nhật ký]]. Guide Bước 1 |
+| S9-2 | Chuyển DNS `roomscanner.me` sang Cloudflare, 7 bản ghi A và CAA DNS only; báo kênh squad trước (R6) | Người dùng | 🟡 | 2026-12-18 | Cloudflare Free, 8 bản ghi (7 A DNS only, CAA); Cloudflare quét được 3, thêm tay 5; nameserver Namecheap đổi sang `dahlia`, `randall`; chờ zone Active. `app-pp`, `api-pp`, `pms` vẫn `200`. Chi tiết [[sandbox/handoffs/handoffs-milestone-2/ho-m2-02-infra-rollout/01-dns-cloudflare-migration/02-migration-log\|nhật ký]]. Guide Bước 1 |
 | S9-3 | Tạo 4 bucket: `pp-room-images`, `pp-provider-logos`, 2 bucket `-local` | Người dùng | ⬜ | | Guide Bước 2 |
 | S9-4 | URL công khai: `img-pp`, `logo-pp` (custom domain), `r2.dev` cho 2 bucket local | Người dùng | ⬜ | | Guide Bước 3, cần zone Active |
 | S9-5 | 4 API token `Object Read & Write`, mỗi token một bucket; giá trị vào env pool | Người dùng | ⬜ | | Guide Bước 4 |

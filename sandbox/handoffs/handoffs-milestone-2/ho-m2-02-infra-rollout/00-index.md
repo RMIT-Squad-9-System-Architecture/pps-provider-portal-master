@@ -1,0 +1,37 @@
+---
+id: HO-M2-02
+tags: [moc, handoffs, milestone-2, deployment, devops, rollout, pps]
+aliases: [HO-M2-02, Infra Rollout Handoff, Handoff PLAN-M2-07]
+created: 2026-12-18
+updated: 2026-12-18
+---
+# 🚀 HO-M2-02 - Rollout infra và CI/CD (PLAN-M2-07) - Mục lục
+
+> [!abstract] Phạm vi
+> Handoff đi kèm [[sandbox/planning/plan-milestone-2/plan-m2-07-repository-initialization/00-index|PLAN-M2-07]]. Plan giữ guide làm từng bước và trạng thái; folder này ghi lại **ở mức high level** các thay đổi hạ tầng lớn đã làm: vì sao, làm thế nào, rủi ro, cách quay lui. Dùng để làm report và cho người sau tiếp quản.
+
+**Điều hướng:** ⬆ [[sandbox/handoffs/handoffs-milestone-2/00-index|Milestone 2 Handoffs]] · [[sandbox/status-tracking|Status Tracking]]
+
+## 📚 Danh sách
+
+| # | Folder | Nội dung |
+|---|---|---|
+| 01 | [[sandbox/handoffs/handoffs-milestone-2/ho-m2-02-infra-rollout/01-dns-cloudflare-migration/00-index\|📁 Chuyển DNS sang Cloudflare]] | 2026-12-18 (S9-2, PQ-819): lý do, khái niệm, nhật ký từng bước, rủi ro, quay lui, ý cho report |
+
+## 🧭 Quan hệ với plan
+
+```mermaid
+flowchart LR
+    P["PLAN-M2-07<br/>guide, tracker"] -->|"thay đổi lớn"| H["HO-M2-02<br/>log high level"]
+    H --> R["Report M2"]
+    I["HO-M2-01<br/>hạ tầng Oracle"] -->|"đầu vào"| P
+    style P fill:#1F618D,stroke:#154360,color:#ffffff
+    style H fill:#fdebd0,stroke:#e67e22,color:#1a1a1a
+    style R fill:#e9f7ef,stroke:#27ae60,color:#1a1a1a
+```
+
+## 🔗 Liên kết kiến thức
+- [[sandbox/planning/plan-milestone-2/plan-m2-07-repository-initialization/04-rollout/00-index|PLAN-M2-07 Rollout]]
+- [[sandbox/planning/plan-milestone-2/plan-m2-07-repository-initialization/05-plan-status-tracking|PLAN-M2-07 Plan Status Tracking]]
+- [[sandbox/handoffs/handoffs-milestone-2/ho-m2-01-oracle-infrastructure/00-index|HO-M2-01 Hạ tầng Oracle]]
+- [[technical-documents/devops/00-index|DevOps]]

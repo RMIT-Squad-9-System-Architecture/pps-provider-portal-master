@@ -1,24 +1,24 @@
 ---
-id: HO-M2-01-07
+id: HO-M2-02-01
 tags: [moc, handoffs, milestone-2, dns, cloudflare, devops, pps]
 aliases: [DNS Cloudflare Migration, Chuyển DNS sang Cloudflare]
 created: 2026-12-18
 updated: 2026-12-18
 ---
-# 🌐 HO-M2-01 07 - Chuyển DNS `roomscanner.me` sang Cloudflare - Mục lục
+# 🌐 HO-M2-02 01 - Chuyển DNS `roomscanner.me` sang Cloudflare - Mục lục
 
 > [!abstract] Phạm vi
 > Ghi lại từ đầu đến cuối, ở mức high level, việc chuyển **nơi giữ DNS** của `roomscanner.me` từ Namecheap BasicDNS sang Cloudflare gói Free ngày 2026-12-18 (PQ-819 cách A, PLAN-M2-07 S9-2). Mục đích: gắn tên miền riêng cho kho ảnh R2. Dùng để làm report và cho người sau hiểu vì sao DNS nằm ở Cloudflare dù domain mua ở Namecheap.
 
-**Điều hướng:** ⬆ [[sandbox/handoffs/handoffs-milestone-2/ho-m2-01-oracle-infrastructure/00-index|HO-M2-01]]
+**Điều hướng:** ⬆ [[sandbox/handoffs/handoffs-milestone-2/ho-m2-02-infra-rollout/00-index|HO-M2-02]]
 
 ## 📚 Danh sách
 
 | # | Note | Nội dung |
 |---|---|---|
-| 01 | [[sandbox/handoffs/handoffs-milestone-2/ho-m2-01-oracle-infrastructure/07-dns-cloudflare-migration/01-overview\|Tổng quan và lý do]] | Khái niệm (nơi đăng ký, nơi giữ DNS, nameserver, DNS only), vì sao phải chuyển, ba cách đã cân nhắc, trước và sau |
-| 02 | [[sandbox/handoffs/handoffs-milestone-2/ho-m2-01-oracle-infrastructure/07-dns-cloudflare-migration/02-migration-log\|Nhật ký thực hiện]] | Các bước đã làm ngày 2026-12-18, điểm vướng, cách kiểm, trạng thái |
-| 03 | [[sandbox/handoffs/handoffs-milestone-2/ho-m2-01-oracle-infrastructure/07-dns-cloudflare-migration/03-risks-rollback-report\|Rủi ro, quay lui, ý cho report]] | Rủi ro và cách tránh, cách quay về Namecheap, quy tắc mới, các ý dùng trong report |
+| 01 | [[sandbox/handoffs/handoffs-milestone-2/ho-m2-02-infra-rollout/01-dns-cloudflare-migration/01-overview\|Tổng quan và lý do]] | Khái niệm (nơi đăng ký, nơi giữ DNS, nameserver, DNS only), vì sao phải chuyển, ba cách đã cân nhắc, trước và sau |
+| 02 | [[sandbox/handoffs/handoffs-milestone-2/ho-m2-02-infra-rollout/01-dns-cloudflare-migration/02-migration-log\|Nhật ký thực hiện]] | Các bước đã làm ngày 2026-12-18, điểm vướng, cách kiểm, trạng thái |
+| 03 | [[sandbox/handoffs/handoffs-milestone-2/ho-m2-02-infra-rollout/01-dns-cloudflare-migration/03-risks-rollback-report\|Rủi ro, quay lui, ý cho report]] | Rủi ro và cách tránh, cách quay về Namecheap, quy tắc mới, các ý dùng trong report |
 
 ## 🧭 Thứ tự đọc
 

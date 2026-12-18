@@ -1,5 +1,5 @@
 ---
-id: HO-M2-01-07-02
+id: HO-M2-02-01-02
 tags: [handoffs, milestone-2, dns, cloudflare, log, pps]
 aliases: [DNS migration log, Nhật ký chuyển DNS]
 created: 2026-12-18
@@ -13,7 +13,7 @@ updated: 2026-12-18
 > - đổi nameserver ở Namecheap sang Cloudflare;
 > - lúc ghi note: đang chờ nameserver lan ra Internet, web, API, PMS vẫn trả `200`.
 
-**Điều hướng:** ⬆ [[sandbox/handoffs/handoffs-milestone-2/ho-m2-01-oracle-infrastructure/07-dns-cloudflare-migration/00-index|Mục lục]] · ← Prev [[sandbox/handoffs/handoffs-milestone-2/ho-m2-01-oracle-infrastructure/07-dns-cloudflare-migration/01-overview|01 Tổng quan]] · Next → [[sandbox/handoffs/handoffs-milestone-2/ho-m2-01-oracle-infrastructure/07-dns-cloudflare-migration/03-risks-rollback-report|03 Rủi ro]]
+**Điều hướng:** ⬆ [[sandbox/handoffs/handoffs-milestone-2/ho-m2-02-infra-rollout/01-dns-cloudflare-migration/00-index|Mục lục]] · ← Prev [[sandbox/handoffs/handoffs-milestone-2/ho-m2-02-infra-rollout/01-dns-cloudflare-migration/01-overview|01 Tổng quan]] · Next → [[sandbox/handoffs/handoffs-milestone-2/ho-m2-02-infra-rollout/01-dns-cloudflare-migration/03-risks-rollback-report|03 Rủi ro]]
 
 ## 1. Dòng thời gian
 

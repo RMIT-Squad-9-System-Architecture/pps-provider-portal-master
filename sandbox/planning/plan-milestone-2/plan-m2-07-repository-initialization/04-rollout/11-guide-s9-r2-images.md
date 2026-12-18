@@ -100,7 +100,7 @@ R2 chỉ gắn được tên miền riêng khi Cloudflare giữ DNS của `rooms
 | B | Dùng URL `r2.dev` | Bị giới hạn tốc độ, chỉ dành cho dev; đổi sau này làm hỏng URL CP đã lưu |
 | C | Caddy Máy 3 làm proxy ảnh | Ảnh đi qua VM, trái D19 |
 
-Giải thích đầy đủ và nhật ký chuyển DNS: [[sandbox/handoffs/handoffs-milestone-2/ho-m2-01-oracle-infrastructure/07-dns-cloudflare-migration/00-index|HO-M2-01 07 Chuyển DNS sang Cloudflare]].
+Giải thích đầy đủ và nhật ký chuyển DNS: [[sandbox/handoffs/handoffs-milestone-2/ho-m2-02-infra-rollout/01-dns-cloudflare-migration/00-index|HO-M2-02 01 Chuyển DNS sang Cloudflare]].
 
 ## Bước 1: chuyển DNS sang Cloudflare (🟡 chờ Active)
 
@@ -257,7 +257,7 @@ Kiểm tay thêm: dashboard bucket `pp-room-images` → **Upload** một ảnh `
 | Lộ Secret Access Key | Dán nhầm vào chat, commit | Xóa token ở API Tokens, tạo mới, cập nhật env pool (cột Ghi chú), `.secrets`, `ENV_M*`, deploy lại |
 
 ## 🔗 Liên kết kiến thức
-- [[sandbox/handoffs/handoffs-milestone-2/ho-m2-01-oracle-infrastructure/07-dns-cloudflare-migration/00-index|HO-M2-01 07 Chuyển DNS sang Cloudflare]] (lý do, nhật ký, quay lui)
+- [[sandbox/handoffs/handoffs-milestone-2/ho-m2-02-infra-rollout/01-dns-cloudflare-migration/00-index|HO-M2-02 01 Chuyển DNS sang Cloudflare]] (lý do, nhật ký, quay lui)
 - [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d19-image-flow/02-image-flow-walkthrough|D19 Image flow]] (§3.3 mẫu key, §8 giới hạn file, §10 vòng đời object)
 - [[technical-documents/devops/00-index|DevOps registry]] (`R2_*`)
 - [[technical-documents/devops/02-domain-strategy|Domain Strategy]]

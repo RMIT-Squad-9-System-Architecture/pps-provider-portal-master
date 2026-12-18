@@ -31,6 +31,7 @@ Theo dõi từng mục ở [[sandbox/planning/plan-milestone-2/plan-m2-07-reposi
 ## 🧭 Design Source
 - [[sandbox/planning/plan-milestone-2/plan-m2-01-deployment-research/00-index|PLAN-M2-01]] (giai đoạn GĐ2 → GĐ4)
 - [[sandbox/handoffs/handoffs-milestone-2/ho-m2-01-oracle-infrastructure/00-index|HO-M2-01]] (10 VM, quy tắc R1 → R9, env pool)
+- [[sandbox/handoffs/handoffs-milestone-2/ho-m2-02-infra-rollout/00-index|HO-M2-02]] (handoff của plan này: log high level các thay đổi hạ tầng lớn, như chuyển DNS sang Cloudflare)
 - [[technical-documents/c4/08-deployment-provider-portal|C4 Deployment (D15)]]
 - [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d05-data-storage-strategy/01-data-storage-strategy-walkthrough|D05 Data Storage]] (15 PostgreSQL, Redis, ES)
 

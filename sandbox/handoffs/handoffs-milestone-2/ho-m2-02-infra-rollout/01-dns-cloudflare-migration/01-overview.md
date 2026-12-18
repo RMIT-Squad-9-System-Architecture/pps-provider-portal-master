@@ -1,5 +1,5 @@
 ---
-id: HO-M2-01-07-01
+id: HO-M2-02-01-01
 tags: [handoffs, milestone-2, dns, cloudflare, r2, pps]
 aliases: [DNS migration overview, Vì sao chuyển DNS sang Cloudflare]
 created: 2026-12-18
@@ -13,7 +13,7 @@ updated: 2026-12-18
 > - domain vẫn đăng ký ở Namecheap;
 > - mọi bản ghi cũ để **DNS only**, nên đường đi của web, API, PMS và các tên của CP không đổi.
 
-**Điều hướng:** ⬆ [[sandbox/handoffs/handoffs-milestone-2/ho-m2-01-oracle-infrastructure/07-dns-cloudflare-migration/00-index|Mục lục]] · Next → [[sandbox/handoffs/handoffs-milestone-2/ho-m2-01-oracle-infrastructure/07-dns-cloudflare-migration/02-migration-log|02 Nhật ký]]
+**Điều hướng:** ⬆ [[sandbox/handoffs/handoffs-milestone-2/ho-m2-02-infra-rollout/01-dns-cloudflare-migration/00-index|Mục lục]] · Next → [[sandbox/handoffs/handoffs-milestone-2/ho-m2-02-infra-rollout/01-dns-cloudflare-migration/02-migration-log|02 Nhật ký]]
 
 ## 1. Bốn khái niệm cần nắm
 

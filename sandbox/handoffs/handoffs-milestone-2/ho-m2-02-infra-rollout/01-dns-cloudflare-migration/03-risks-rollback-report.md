@@ -1,5 +1,5 @@
 ---
-id: HO-M2-01-07-03
+id: HO-M2-02-01-03
 tags: [handoffs, milestone-2, dns, cloudflare, risk, report, pps]
 aliases: [DNS migration risks, Quay lui DNS, Ý cho report DNS]
 created: 2026-12-18
@@ -15,7 +15,7 @@ updated: 2026-12-18
 >
 > Quay lui đơn giản: đổi nameserver Namecheap về BasicDNS, vì bản ghi cũ vẫn còn ở đó. Phần cuối gom các ý dùng cho report M2.
 
-**Điều hướng:** ⬆ [[sandbox/handoffs/handoffs-milestone-2/ho-m2-01-oracle-infrastructure/07-dns-cloudflare-migration/00-index|Mục lục]] · ← Prev [[sandbox/handoffs/handoffs-milestone-2/ho-m2-01-oracle-infrastructure/07-dns-cloudflare-migration/02-migration-log|02 Nhật ký]]
+**Điều hướng:** ⬆ [[sandbox/handoffs/handoffs-milestone-2/ho-m2-02-infra-rollout/01-dns-cloudflare-migration/00-index|Mục lục]] · ← Prev [[sandbox/handoffs/handoffs-milestone-2/ho-m2-02-infra-rollout/01-dns-cloudflare-migration/02-migration-log|02 Nhật ký]]
 
 ## 1. Rủi ro và cách tránh
 
