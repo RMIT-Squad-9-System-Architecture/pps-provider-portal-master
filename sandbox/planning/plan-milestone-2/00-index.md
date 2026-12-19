@@ -19,7 +19,7 @@ aliases: [Milestone 2 Planning]
 | PLAN-M2-04 | [[sandbox/planning/plan-milestone-2/plan-m2-04-sprint-task-breakdown/00-index\|Sprint Task Breakdown]] | Tuần T1 → T5 của PLAN-M2-03 thành Sprint 3 → 7; 14 Epic và 67 US gán sprint; Sprint 3 tách 16 task (#228 → #243, chưa giao người). **Đi theo PLAN-M2-03: đổi lịch thì đổi cùng đợt (AGENTS §3j)**; sổ câu hỏi PQ-401 trở đi |
 | PLAN-M2-05 | [[sandbox/planning/plan-milestone-2/plan-m2-05-squad-meeting-slides/00-index\|Squad Meeting Slides 2026-12-09]] | Hai bộ slide HTML cho squad meeting 09/12: onboarding agentic workflow cho Squad 4 và squad planning M2 (theo PLAN-M2-03); visual theo PLAN-M1-03; sổ câu hỏi PQ-601 trở đi |
 | PLAN-M2-06 | [[sandbox/planning/plan-milestone-2/plan-m2-06-git-flow-research/00-index\|Git Flow Research]] | Git flow `develop` → `main`, nhánh ↔ môi trường `dev`/`prod`; output ở `technical-documents/git-flow/`; sổ câu hỏi PQ-701 trở đi |
-| PLAN-M2-07 | [[sandbox/planning/plan-milestone-2/plan-m2-07-repository-initialization/00-index\|Repository Initialization và Rollout]] | Phần 1 (gần xong): 11 repo `pps-*`, scaffold, CI, Compose local. Phần 2 (từ 2026-12-15): đẩy infra và CI/CD lên VM Oracle, guide từng bước S0 → S6, một môi trường từ `main` |
+| PLAN-M2-07 | [[sandbox/planning/plan-milestone-2/plan-m2-07-repo-and-infra-rollout/00-index\|Repo và Infra Rollout]] | Phần 1 (gần xong): 11 repo `pps-*`, scaffold, CI, Compose local. Phần 2 (từ 2026-12-15): đẩy infra và CI/CD lên VM Oracle, guide từng bước S0 → S6, một môi trường từ `main` |
 
 ## 🔗 Liên kết kiến thức
 - [[assignment-requirements/milestone-2/01-milestone-2-overview|Milestone 2 Overview]]

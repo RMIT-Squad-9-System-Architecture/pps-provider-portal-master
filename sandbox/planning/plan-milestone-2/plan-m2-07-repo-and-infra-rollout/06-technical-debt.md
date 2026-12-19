@@ -3,14 +3,14 @@ id: PLAN-M2-07-06
 tags: [planning, milestone-2, technical-debt, deployment, pps]
 aliases: [Technical Debt PLAN-M2-07, Nợ kỹ thuật Rollout]
 created: 2026-12-15
-updated: 2026-12-17
+updated: 2026-12-19
 ---
 # 🧾 Technical Debt - PLAN-M2-07
 
 > [!abstract] TL;DR
-> Những việc **cố ý hoãn** trong lúc Rollout để đi nhanh, kèm lý do, rủi ro nếu để lâu và lúc phải trả. Mã **TD-NN**. Trạng thái chi tiết của việc gốc vẫn ở [[sandbox/planning/plan-milestone-2/plan-m2-07-repository-initialization/05-plan-status-tracking|Plan Status Tracking]]; trả xong thì đổi trạng thái ở cả hai nơi.
+> Những việc **cố ý hoãn** trong lúc Rollout để đi nhanh, kèm lý do, rủi ro nếu để lâu và lúc phải trả. Mã **TD-NN**. Trạng thái chi tiết của việc gốc vẫn ở [[sandbox/planning/plan-milestone-2/plan-m2-07-repo-and-infra-rollout/05-plan-status-tracking|Plan Status Tracking]]; trả xong thì đổi trạng thái ở cả hai nơi.
 
-**Điều hướng:** ⬆ [[sandbox/planning/plan-milestone-2/plan-m2-07-repository-initialization/00-index|PLAN-M2-07]] · ← Prev [[sandbox/planning/plan-milestone-2/plan-m2-07-repository-initialization/05-plan-status-tracking|05 Plan Status Tracking]]
+**Điều hướng:** ⬆ [[sandbox/planning/plan-milestone-2/plan-m2-07-repo-and-infra-rollout/00-index|PLAN-M2-07]] · ← Prev [[sandbox/planning/plan-milestone-2/plan-m2-07-repo-and-infra-rollout/05-plan-status-tracking|05 Plan Status Tracking]]
 
 ## 1. Danh sách
 
@@ -21,6 +21,9 @@ updated: 2026-12-17
 | TD-03 | Env pool phần CP: thêm dòng `CP_FE_ORIGIN` = `https://app-cp.roomscanner.me`, `CP_API_BASE_URL` = `https://api-cp.roomscanner.me` (hoặc tên biến CP dùng), giao Lam điền vào cấu hình CP | Người dùng 2026-12-15: env pool chưa có mục cho CP; làm sau khi tạo mục env pool cho CP | CP chưa có nơi chung ghi tên miền của mình; Gateway CP thiếu CORS `app-cp` khi CP chuyển sang `roomscanner.me` | Trước khi CP deploy frontend lên `app-cp` hoặc trước giờ chuyển Caddy CP sang `:9443` (S3-0) | Luong Chi Bach tạo mục, Lam điền và xác nhận | SD-7, [[technical-documents/devops/02-domain-strategy\|Domain strategy]] | ⏸ Hoãn |
 | TD-04 | Số đo nghiệp vụ lên Datadog qua DogStatsD (future works): p95 Search, Kafka consumer lag, tuổi outbox ([[design-rationales/architecture-design-rationales/09-gcp-observability-rationale|Rationale 09]] §1). Phần hạ tầng: bật DogStatsD nhận từ container khác trên agent Máy 1, 2 (UDP 8125); check `kafka_consumer` ở agent Máy 4 với user SASL chỉ đọc. Phần service: `micrometer-registry-statsd`, histogram `http.server.requests`, gauge tuổi outbox | Người dùng 2026-12-17: ghi future works. Rà `main` 2026-12-17: Search, Booking, Event Notification, PMS Integration mới là khung (11 file Java, chưa controller, chưa `@KafkaListener`/`KafkaTemplate`, chưa outbox), chưa có gì để đo | Không chứng minh được độ trễ Search, lag Kafka, outbox tồn đọng khi nộp M2; chỉ có số đo máy, container và 3 HTTP check | Service đầu tiên có endpoint Search, consumer Kafka hoặc bảng outbox trên `main` (GĐ4 roadmap PLAN-M2-01); kiểm giới hạn custom metrics của gói Datadog trước khi bật | Luong Chi Bach (hạ tầng), dev từng service (code) | S7 Guide §9, GĐ4 | ⏸ Hoãn |
 | TD-05 | Datadog phần kiểm trên UI: DD-1 xem gói, ngày hết trial, quyết định vì 6 host > 5 của gói Free; DD-9 thấy log một service trong Logs Explorer, Live Tail, đặt retention ngắn nhất và quota ngày | Người dùng 2026-12-17: cấu hình Datadog coi như xong (6 agent, dashboard, 5 monitor) | Hết trial mà chưa chọn gói thì có host ngừng nhận số đo; log không quota có thể vượt mức gói | **Trước ngày hết trial** (tab Trial Management của Plan & Usage) | Luong Chi Bach | DD-1, DD-9 | ⏸ Hoãn |
+| TD-06 | ACL Kafka trên broker chung Máy 4: bật authorizer, quyền đọc, ghi theo topic cho từng principal như D06 §8 (PQ-821) | Người dùng 2026-12-19: bật authorizer trên broker chung dễ làm CP mất kết nối; chờ topic hai bên ổn định | User Kafka nào đăng nhập được cũng đọc, ghi, xóa mọi topic, kể cả topic của bên kia | Sprint sau: người dùng plan ở sprint planning kế tiếp, sau S10 | Luong Chi Bach, báo Lam | PQ-821, S10 | ⏸ |
+| TD-07 | PayPal Sandbox cho Booking (S12-3): tạo app Sandbox `pps-booking-sandbox` (Merchant) trên `developer.paypal.com`, lấy Client ID, Secret; PR `pps-deploy` truyền `PAYPAL_BASE_URL`, `PAYPAL_CLIENT_ID`, `PAYPAL_CLIENT_SECRET` cho Booking (Máy 1, 2); env pool, `ENV_M1`, `ENV_M2`, deploy lại; thử lấy access token sandbox. Cách làm ở Guide S12 Bước 5 | Người dùng 2026-12-19: đăng ký PayPal bị kẹt mã SMS ("can't send a new code"); Booking chưa có luồng escrow chạy thật nên chưa cần | Dev làm escrow không có credential sandbox, gọi PayPal trả 401 | **Giai đoạn dev**: ai nhận feature escrow của Booking thì tạo app Sandbox (tài khoản PayPal Personal là đủ) và báo PP infra để nối biến | Dev nhận escrow Booking; Luong Chi Bach nối deploy | S12-3 | ⏸ |
+| TD-08 | Trang `https://app-pp.roomscanner.me/privacy` (chính sách quyền riêng tư) và trang chủ `app-pp` phải mở được: Google OAuth consent screen của client `pp-web` đã điền hai link này để Publish (In production 2026-12-19) dù trang `/privacy` chưa có. Nội dung tối thiểu: dữ liệu Google mình lấy (email, tên, ảnh), dùng để làm gì, cách xin xóa | Người dùng 2026-12-19: Publish ngay để ai cũng đăng nhập Google được; Google bắt có homepage, privacy URL | Google kiểm thấy link hỏng thì có thể bắt sửa hoặc chặn app, người dùng thấy màn hình cảnh báo | **Giai đoạn dev**, trước demo hoặc trước khi bật nút đăng nhập Google: dev frontend làm trang `/privacy` | Dev frontend PP; Luong Chi Bach kiểm link | S12-4 | ⏸ |
 
 Trạng thái: ⏸ Hoãn · 🟡 Đang trả · ✅ Đã trả · ⚫ Bỏ (ghi lý do).
 
@@ -32,5 +35,5 @@ Trạng thái: ⏸ Hoãn · 🟡 Đang trả · ✅ Đã trả · ⚫ Bỏ (ghi 
 - Mỗi buổi sprint planning: đưa các nợ ⏸ có mốc "Trả khi" rơi vào sprint tới vào meeting minutes, tạo task trên board; ghi số task vào cột **Việc gốc** (AGENTS §3h).
 
 ## 🔗 Liên kết kiến thức
-- [[sandbox/planning/plan-milestone-2/plan-m2-07-repository-initialization/04-rollout/00-index|Rollout]]
-- [[sandbox/planning/plan-milestone-2/plan-m2-07-repository-initialization/04-rollout/06-guide-s5-m5-pms|Guide S5 Máy 5]]
+- [[sandbox/planning/plan-milestone-2/plan-m2-07-repo-and-infra-rollout/04-rollout/00-index|Rollout]]
+- [[sandbox/planning/plan-milestone-2/plan-m2-07-repo-and-infra-rollout/04-rollout/06-guide-s5-m5-pms|Guide S5 Máy 5]]

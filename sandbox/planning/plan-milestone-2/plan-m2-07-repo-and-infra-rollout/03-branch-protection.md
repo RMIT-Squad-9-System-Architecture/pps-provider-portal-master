@@ -10,7 +10,7 @@ updated: 2026-12-12
 > [!abstract] Tóm tắt
 > **Người dùng chốt 2026-12-12:** chỉ cần **không cho push thẳng** vào `main` (2026-12-15 bỏ `develop`, PQ-817); mọi thay đổi phải qua PR. Không bắt buộc review, không bắt buộc CI xanh: CI chỉ để tham khảo. Cách làm: **một ruleset** nhắm cả hai nhánh, bật 3 rule. **Vướng:** organization đang ở gói **Free**, repo private không bật được ruleset (lỗi `403`). **Không được chuyển public để lách:** TW-E02 cấm public sớm hơn 24 giờ trước hạn nộp (P2, trừ 3 điểm). Cách chặn thật trước hạn: xin gói Team (§2).
 
-**Điều hướng:** ⬆ [[sandbox/planning/plan-milestone-2/plan-m2-07-repository-initialization/00-index|PLAN-M2-07]] · ← Prev [[sandbox/planning/plan-milestone-2/plan-m2-07-repository-initialization/02-pending-questions/00-index|Pending Questions]] · Next → [[sandbox/planning/plan-milestone-2/plan-m2-07-repository-initialization/04-rollout/00-index|Rollout]]
+**Điều hướng:** ⬆ [[sandbox/planning/plan-milestone-2/plan-m2-07-repo-and-infra-rollout/00-index|PLAN-M2-07]] · ← Prev [[sandbox/planning/plan-milestone-2/plan-m2-07-repo-and-infra-rollout/02-pending-questions/00-index|Pending Questions]] · Next → [[sandbox/planning/plan-milestone-2/plan-m2-07-repo-and-infra-rollout/04-rollout/00-index|Rollout]]
 
 ## 1. Rule cần bật
 

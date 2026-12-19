@@ -14,13 +14,14 @@ aliases: [PLAN-M2-04 Pending Questions]
 
 | Số mục mở | Đã chốt | Phần plan bị chặn |
 |---|---|---|
-| 3 | 0 | Bảng tuần → sprint (Overview §2, PQ-401), US cho Shared PMS (Allocation §4, PQ-402), người làm và review (Sprint 3 Backlog, PQ-403) |
+| 0 | 3 | Không chặn |
 
 ## 📚 Danh sách
 
 | # | Note | Nội dung |
 |---|---|---|
-| 01 | [[sandbox/planning/plan-milestone-2/plan-m2-04-sprint-task-breakdown/05-pending-questions/01-open-questions\|Open Questions]] | PQ-401 → PQ-403 |
+| 01 | [[sandbox/planning/plan-milestone-2/plan-m2-04-sprint-task-breakdown/05-pending-questions/01-open-questions\|Open Questions]] | Không còn câu mở |
+| 02 | [[sandbox/planning/plan-milestone-2/plan-m2-04-sprint-task-breakdown/05-pending-questions/02-closed-history\|Đã chốt]] | PQ-401 → PQ-403 (hủy 2026-12-19) |
 
 ## 🔗 Liên kết kiến thức
 - [[sandbox/planning/plan-milestone-2/plan-m2-03-squad-milestone-planning/02-pending-questions/00-index|PLAN-M2-03 Pending Questions]]

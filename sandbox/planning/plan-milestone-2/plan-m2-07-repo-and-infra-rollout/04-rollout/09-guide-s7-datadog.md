@@ -10,7 +10,7 @@ updated: 2026-12-17
 > [!abstract] TL;DR
 > Người dùng chọn **Datadog** (đăng ký 2026-12-15) thay đề xuất OCI Monitoring của PQ-124. Mỗi máy M1 → M6 chạy một container Datadog Agent (Claude viết sẵn ở `pps-deploy/monitoring/datadog/`, S1-11); agent chỉ gọi **ra** cổng 443, không mở cổng nào. Phạm vi đã chốt (PQ-814): số đo máy, container, HTTP check 3 tên miền, **log container của service PP** (xem được `System.out.println`); **tắt** APM, process để không tốn tiền và RAM. Người dùng bấm UI theo §2 → §7; mỗi máy cài agent ngay sau khi máy đó có Docker.
 
-**Điều hướng:** ⬆ [[sandbox/planning/plan-milestone-2/plan-m2-07-repository-initialization/04-rollout/00-index|Rollout]] · ← Prev [[sandbox/planning/plan-milestone-2/plan-m2-07-repository-initialization/04-rollout/07-monitoring|07 Theo dõi]] · Next → [[sandbox/planning/plan-milestone-2/plan-m2-07-repository-initialization/04-rollout/10-guide-db-viewer|10 S8 Xem dữ liệu DB]]
+**Điều hướng:** ⬆ [[sandbox/planning/plan-milestone-2/plan-m2-07-repo-and-infra-rollout/04-rollout/00-index|Rollout]] · ← Prev [[sandbox/planning/plan-milestone-2/plan-m2-07-repo-and-infra-rollout/04-rollout/07-monitoring|07 Theo dõi]] · Next → [[sandbox/planning/plan-milestone-2/plan-m2-07-repo-and-infra-rollout/04-rollout/10-guide-db-viewer|10 S8 Xem dữ liệu DB]]
 
 ## 1. Thứ tự phụ thuộc
 
@@ -186,10 +186,10 @@ Việc sau (GĐ4, khi service có code nghiệp vụ): cho service Spring ghi lo
 ## 9. Sau đợt này (chưa làm)
 
 - APM (`dd-java-agent`) tốn tiền và RAM: chỉ bật khi gói cho phép và team đồng ý.
-- Integration PostgreSQL, Redis, Kafka, Elasticsearch cần user chỉ đọc trên từng hệ thống: làm sau [[sandbox/planning/plan-milestone-2/plan-m2-07-repository-initialization/04-rollout/10-guide-db-viewer|Guide S8 xem dữ liệu DB]] §2.
-- Số đo nghiệp vụ (p95 Search, Kafka lag, tuổi outbox, Rationale 09 §1) đẩy qua DogStatsD: future works, ghi nợ TD-04 ([[sandbox/planning/plan-milestone-2/plan-m2-07-repository-initialization/06-technical-debt|Technical Debt]]). Rà `main` 2026-12-17: service mới là khung, chưa endpoint Search, chưa Kafka, chưa outbox, nên chưa có gì để đo. Làm khi service đầu tiên có code tương ứng (GĐ4).
+- Integration PostgreSQL, Redis, Kafka, Elasticsearch cần user chỉ đọc trên từng hệ thống: làm sau [[sandbox/planning/plan-milestone-2/plan-m2-07-repo-and-infra-rollout/04-rollout/10-guide-db-viewer|Guide S8 xem dữ liệu DB]] §2.
+- Số đo nghiệp vụ (p95 Search, Kafka lag, tuổi outbox, Rationale 09 §1) đẩy qua DogStatsD: future works, ghi nợ TD-04 ([[sandbox/planning/plan-milestone-2/plan-m2-07-repo-and-infra-rollout/06-technical-debt|Technical Debt]]). Rà `main` 2026-12-17: service mới là khung, chưa endpoint Search, chưa Kafka, chưa outbox, nên chưa có gì để đo. Làm khi service đầu tiên có code tương ứng (GĐ4).
 
 ## 🔗 Liên kết kiến thức
 - [[design-rationales/architecture-design-rationales/09-gcp-observability-rationale|Rationale 09 Observability]]
-- [[sandbox/planning/plan-milestone-2/plan-m2-07-repository-initialization/04-rollout/07-monitoring|Theo dõi hằng ngày]]
+- [[sandbox/planning/plan-milestone-2/plan-m2-07-repo-and-infra-rollout/04-rollout/07-monitoring|Theo dõi hằng ngày]]
 - [[sandbox/handoffs/handoffs-milestone-2/ho-m2-01-oracle-infrastructure/06-team-runbooks/03-local-secrets-setup|Thiết lập `.local`]]

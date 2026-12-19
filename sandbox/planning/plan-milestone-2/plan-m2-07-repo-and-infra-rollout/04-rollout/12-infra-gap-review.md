@@ -19,7 +19,7 @@ updated: 2026-12-18
 >
 > Cần chốt 4 câu: PQ-819 → PQ-822. Guide S9 đã viết. Guide S10 → S13 viết khi bắt đầu từng bước.
 
-**Điều hướng:** ⬆ [[sandbox/planning/plan-milestone-2/plan-m2-07-repository-initialization/04-rollout/00-index|Rollout]] · ← Prev [[sandbox/planning/plan-milestone-2/plan-m2-07-repository-initialization/04-rollout/11-guide-s9-r2-images|11 Guide S9 R2]]
+**Điều hướng:** ⬆ [[sandbox/planning/plan-milestone-2/plan-m2-07-repo-and-infra-rollout/04-rollout/00-index|Rollout]] · ← Prev [[sandbox/planning/plan-milestone-2/plan-m2-07-repo-and-infra-rollout/04-rollout/11-guide-s9-r2-images|11 Guide S9 R2]] · Next → [[sandbox/planning/plan-milestone-2/plan-m2-07-repo-and-infra-rollout/04-rollout/13-guide-s10-kafka-topics|13 Guide S10]]
 
 ## 1. Cách rà
 
@@ -42,7 +42,7 @@ Không in giá trị secret nào. Không đăng nhập Cloudflare, Google, PayPa
 
 ## 3. Còn thiếu
 
-### S9. Kho ảnh R2 ([[sandbox/planning/plan-milestone-2/plan-m2-07-repository-initialization/04-rollout/11-guide-s9-r2-images|Guide S9]])
+### S9. Kho ảnh R2 ([[sandbox/planning/plan-milestone-2/plan-m2-07-repo-and-infra-rollout/04-rollout/11-guide-s9-r2-images|Guide S9]])
 
 | Thiếu | Bằng chứng | Chặn |
 |---|---|---|
@@ -89,7 +89,7 @@ Topic `pms.*` (D06 §7) chưa tạo: chờ PQ-804 chốt PMS nói chuyện bằn
 | Snapshot đĩa Máy 6 trước ngày demo | Chưa có người làm, chưa có mốc | Mất dữ liệu demo |
 | D15 ghi lifecycle 8 ngày, thực tế giữ 14 ngày (S2-9) | Guide S2 bước 8 | Không chặn. Ghi lại sai khác; **không** thêm lifecycle vì nó sẽ đánh nhau với `rclone sync` |
 
-Những việc đã theo dõi ở [[sandbox/planning/plan-milestone-2/plan-m2-07-repository-initialization/06-technical-debt|Technical Debt]] (TD-02, TD-03, TD-04, TD-05) và PQ-804 không lặp lại ở đây.
+Những việc đã theo dõi ở [[sandbox/planning/plan-milestone-2/plan-m2-07-repo-and-infra-rollout/06-technical-debt|Technical Debt]] (TD-02, TD-03, TD-04, TD-05) và PQ-804 không lặp lại ở đây.
 
 ## 4. Thứ tự đề xuất
 
@@ -107,13 +107,13 @@ S9 đi trước vì người dùng hỏi trước và guide đã sẵn sàng. Th
 | PQ | Câu hỏi | Đề xuất |
 |---|---|---|
 | PQ-819 | URL công khai của bucket ảnh | Chuyển nameserver sang Cloudflare Free, bản ghi DNS only; `img-pp`, `logo-pp` (Guide S9 §3) |
-| PQ-820 | Nhà cung cấp SMTP cho deploy | Chọn dịch vụ có gói miễn phí và cho xác thực domain (SPF, DKIM); chốt khi bắt đầu S12 |
-| PQ-821 | Bật ACL Kafka bây giờ hay ghi nợ | Ghi nợ (TD), làm sau khi topic hai bên ổn định và CP đồng ý: bật authorizer trên broker chung dễ làm CP mất kết nối |
-| PQ-822 | Tách user Flyway khỏi user ứng dụng | Tách ngay ở S11, khi bảng còn rỗng; để muộn thì phải đổi owner từng bảng |
+| PQ-820 | Nhà cung cấp SMTP cho deploy | ✅ Chốt 2026-12-19: Resend. Đề xuất cũ: chọn dịch vụ có gói miễn phí và cho xác thực domain (SPF, DKIM); chốt khi bắt đầu S12 |
+| PQ-821 | Bật ACL Kafka bây giờ hay ghi nợ | ⏸ Ghi nợ TD-06 (2026-12-19). Đề xuất: ghi nợ (TD), làm sau khi topic hai bên ổn định và CP đồng ý: bật authorizer trên broker chung dễ làm CP mất kết nối |
+| PQ-822 | Tách user Flyway khỏi user ứng dụng | ✅ Chốt 2026-12-19: tách ngay ở S11, khi bảng còn rỗng; để muộn thì phải đổi owner từng bảng |
 
 ## 🔗 Liên kết kiến thức
-- [[sandbox/planning/plan-milestone-2/plan-m2-07-repository-initialization/05-plan-status-tracking|Plan Status Tracking]] (S9 → S13)
-- [[sandbox/planning/plan-milestone-2/plan-m2-07-repository-initialization/02-pending-questions/01-open-questions|Open Questions]] (PQ-819 → PQ-822)
+- [[sandbox/planning/plan-milestone-2/plan-m2-07-repo-and-infra-rollout/05-plan-status-tracking|Plan Status Tracking]] (S9 → S13)
+- [[sandbox/planning/plan-milestone-2/plan-m2-07-repo-and-infra-rollout/02-pending-questions/01-open-questions|Open Questions]] (PQ-819 → PQ-822)
 - [[technical-documents/devops/00-index|DevOps registry]]
 - [[technical-documents/sdd/01-edge-security-resilience|SDD 01 Edge, security]] · [[technical-documents/sdd/02-data-storage|SDD 02 Data storage]]
 - [[technical-documents/external-systems/01-pp-kafka-message-catalog|Kafka catalog]]

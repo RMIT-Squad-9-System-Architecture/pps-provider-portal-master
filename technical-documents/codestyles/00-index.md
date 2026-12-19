@@ -2,7 +2,7 @@
 tags: [moc, technical-documents, code-style, pps]
 aliases: [Code Styles]
 ---
-# Code Styles — Mục lục
+# Code Styles - Mục lục
 
 > [!abstract] Phạm vi
 > Quy ước code, cấu trúc repository và các tiêu chuẩn phát triển sau khi repository ứng dụng được thiết lập.

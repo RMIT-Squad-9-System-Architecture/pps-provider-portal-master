@@ -11,7 +11,7 @@ updated: 2026-12-15
 > Bản tham chiếu (danh sách tên, đường đi, quy tắc, lịch sử): [[technical-documents/devops/02-domain-strategy|Domain strategy (DevOps)]].
 > Một domain `roomscanner.me` (Namecheap, Luong Chi Bach giữ, hạn 13/12/2027), một môi trường. Giữ **Namecheap BasicDNS** (miễn phí), chỉ dùng bản ghi `A`; chứng chỉ HTTPS do Caddy tự lấy từ Let's Encrypt trên từng máy (PQ-809), không cần Cloudflare hay bản ghi TXT. Làm sớm (chỉ cần IP, đã có) để DNS kịp lan trước S3 → S5. **PP**: làm hết từ A tới Z theo §3. **CP**: Luong Chi Bach thêm 2 bản ghi giúp CP, rồi bàn giao thông tin để CP tự lo chứng chỉ (§4).
 
-**Điều hướng:** ⬆ [[sandbox/planning/plan-milestone-2/plan-m2-07-repository-initialization/04-rollout/00-index|Rollout]] · ← Prev [[sandbox/planning/plan-milestone-2/plan-m2-07-repository-initialization/04-rollout/02-guide-s0-prepare|02 S0]] · Next → [[sandbox/planning/plan-milestone-2/plan-m2-07-repository-initialization/04-rollout/01-cicd-design|01 CI/CD (S1)]]
+**Điều hướng:** ⬆ [[sandbox/planning/plan-milestone-2/plan-m2-07-repo-and-infra-rollout/04-rollout/00-index|Rollout]] · ← Prev [[sandbox/planning/plan-milestone-2/plan-m2-07-repo-and-infra-rollout/04-rollout/02-guide-s0-prepare|02 S0]] · Next → [[sandbox/planning/plan-milestone-2/plan-m2-07-repo-and-infra-rollout/04-rollout/01-cicd-design|01 CI/CD (S1)]]
 
 ## 1. Domain strategy
 
@@ -123,7 +123,7 @@ curl -s "https://dns.google/resolve?name=roomscanner.me&type=MX"       # phải 
 
 ### Bước 7. Đồng bộ env pool
 
-Env pool: `PP_FE_ORIGIN` = `https://app-pp.roomscanner.me`, `PP_API_BASE_URL` = `https://api-pp.roomscanner.me` (Tran Dinh Hai đã điền, chỉ đối chiếu). Đổi trạng thái SD-1 → SD-5 ở [[sandbox/planning/plan-milestone-2/plan-m2-07-repository-initialization/05-plan-status-tracking|Plan Status Tracking]].
+Env pool: `PP_FE_ORIGIN` = `https://app-pp.roomscanner.me`, `PP_API_BASE_URL` = `https://api-pp.roomscanner.me` (Tran Dinh Hai đã điền, chỉ đối chiếu). Đổi trạng thái SD-1 → SD-5 ở [[sandbox/planning/plan-milestone-2/plan-m2-07-repo-and-infra-rollout/05-plan-status-tracking|Plan Status Tracking]].
 
 ## 4. CP: thêm giúp rồi bàn giao
 
@@ -153,4 +153,4 @@ Mẫu tin, sửa chỗ trong ngoặc:
 - [[technical-documents/devops/02-domain-strategy|Domain strategy (DevOps)]]
 - [[sandbox/handoffs/handoffs-milestone-2/ho-m2-01-oracle-infrastructure/02-final-plan-ha-tang-m2-squad9|Final Plan (tên miền, Edge Proxy)]]
 - [[sandbox/handoffs/handoffs-milestone-2/ho-m2-01-oracle-infrastructure/01-oracle-infrastructure-handoff#5. Việc còn chờ|HO-M2-01 W5]]
-- [[sandbox/planning/plan-milestone-2/plan-m2-07-repository-initialization/04-rollout/04-guide-s3-m4-shared|Guide S3 Máy 4 (Edge Proxy)]]
+- [[sandbox/planning/plan-milestone-2/plan-m2-07-repo-and-infra-rollout/04-rollout/04-guide-s3-m4-shared|Guide S3 Máy 4 (Edge Proxy)]]

@@ -11,7 +11,7 @@ updated: 2026-12-18
 > Luong Chi Bach làm trên giao diện Cloudflare và Namecheap, Claude hướng dẫn và kiểm từng bước:
 > - Cloudflare quét được **3 trong 8** bản ghi; thêm tay 5 bản ghi A, cả 7 bản ghi A để DNS only;
 > - đổi nameserver ở Namecheap sang Cloudflare;
-> - lúc ghi note: đang chờ nameserver lan ra Internet, web, API, PMS vẫn trả `200`.
+> - zone Active cùng ngày (email Cloudflare); sau Active web, API, PMS vẫn trả `200`.
 
 **Điều hướng:** ⬆ [[sandbox/handoffs/handoffs-milestone-2/ho-m2-02-infra-rollout/01-dns-cloudflare-migration/00-index|Mục lục]] · ← Prev [[sandbox/handoffs/handoffs-milestone-2/ho-m2-02-infra-rollout/01-dns-cloudflare-migration/01-overview|01 Tổng quan]] · Next → [[sandbox/handoffs/handoffs-milestone-2/ho-m2-02-infra-rollout/01-dns-cloudflare-migration/03-risks-rollback-report|03 Rủi ro]]
 
@@ -43,7 +43,7 @@ flowchart TB
 | 5 | Kiểm trước khi chuyển | Đủ 8 bản ghi (7 A, 1 CAA), cả 7 A `DNS only`, IP khớp Namecheap | Kiểm qua ảnh chụp màn hình |
 | 6 | Đổi nameserver | Namecheap → Domain List → `Manage` → tab **Domain** → NAMESERVERS: `Namecheap BasicDNS` → **Custom DNS**, nhập `dahlia.ns.cloudflare.com`, `randall.ns.cloudflare.com`, lưu | Hai nameserver cũ `dns1/dns2.registrar-servers.com` tự bị thay. DNSSEC đã tắt từ S0b (SD-4) nên không phải tắt trước |
 | 7 | Báo Cloudflare | `I updated my nameservers` → trang Overview: *Waiting for your registrar to propagate your new nameservers* | Cloudflare báo thường 1 đến 2 giờ, tối đa 24 giờ |
-| 8 | Chờ Active | Cloudflare gửi email khi zone Active | Chưa xong lúc ghi note |
+| 8 | Chờ Active | Cloudflare gửi email *"Our network is now boosting roomscanner.me"*: zone Active, nameserver `dahlia`, `randall` | Xong 2026-12-18 |
 
 **Bỏ qua có chủ ý:** gợi ý "Only allow Cloudflare IP addresses at your origin" của Cloudflare. Bản ghi để DNS only nên người dùng vào thẳng VM; chặn IP ngoài Cloudflare sẽ làm sập web.
 
@@ -53,7 +53,7 @@ flowchart TB
 |---|---|---|
 | Sau bước 6 | Nameserver mà Google DNS, Cloudflare DNS thấy (DNS-over-HTTPS, vì mạng laptop chặn truy vấn DNS cổng 53 ra ngoài) | Vẫn `dns1/dns2.registrar-servers.com`: chưa lan tới, bình thường |
 | Sau bước 6 | `app-pp` `/`, `api-pp` `/actuator/health`, `pms` `/api/v1/status` | Cả ba `200` |
-| Khi Active | Nameserver ra `dahlia`, `randall`; 7 tên vẫn đúng IP; chứng chỉ Let's Encrypt còn hạn; CP mở thử `app-cp`, `api-cp` | ⬜ Chờ |
+| Khi Active | Nameserver ra `dahlia`, `randall`; 7 tên vẫn đúng IP; chứng chỉ Let's Encrypt còn hạn; CP mở thử `app-cp`, `api-cp` | ✅ NS ra `dahlia`, `randall`; 7 bản ghi A trả IP gốc, không phải IP Cloudflare (DNS only); `app-pp`, `api-pp`, `pms` `200`, `@`, `www` `301`; chứng chỉ hạn 2027-03-16. CAA giờ có thêm các CA Cloudflare tự thêm, vẫn gồm `letsencrypt.org`. Ngoài scope PP: `api-cp`: DNS đúng, cùng IP và cổng 443 với `api-pp` (`api-pp` chạy), lỗi bắt tay TLS khi Edge Proxy chuyển sang Caddy CP: bình thường, CP chưa có repo `api-cp`, chưa deploy. `app-cp`: DNS đúng, CP chưa deploy nên không trả lời là bình thường |
 
 Lệnh kiểm nameserver dùng lại được:
 
@@ -63,10 +63,10 @@ curl -s "https://dns.google/resolve?name=roomscanner.me&type=NS"
 
 ## 4. Việc sau khi Active
 
-- Claude cập nhật [[technical-documents/devops/02-domain-strategy|Domain Strategy]]: DNS ở Cloudflare Free, bỏ "Cloudflare" khỏi danh sách không dùng, thêm `img-pp`, `logo-pp`, ghi lịch sử.
-- Đi tiếp PLAN-M2-07 S9-3 (tạo bucket) và S9-4 (gắn `img-pp`, `logo-pp`).
+- ✅ Claude cập nhật [[technical-documents/devops/02-domain-strategy|Domain Strategy]] (2026-12-18): DNS ở Cloudflare Free, thêm `img-pp`, `logo-pp`, quy tắc DNS only, lịch sử.
+- ✅ PLAN-M2-07 S9-3 → S9-8 xong cùng ngày: xem [[sandbox/handoffs/handoffs-milestone-2/ho-m2-02-infra-rollout/02-r2-image-storage/00-index|02 Kho ảnh R2]].
 - Từ nay sửa bản ghi **chỉ ở Cloudflare**; tab Advanced DNS của Namecheap không còn tác dụng.
 
 ## 🔗 Liên kết kiến thức
-- [[sandbox/planning/plan-milestone-2/plan-m2-07-repository-initialization/04-rollout/11-guide-s9-r2-images#4. Bước 1: chuyển DNS sang Cloudflare (chỉ khi PQ-819 chọn A)|Guide S9 §4]]
-- [[sandbox/planning/plan-milestone-2/plan-m2-07-repository-initialization/05-plan-status-tracking|Plan Status Tracking]] (S9-2)
+- [[sandbox/planning/plan-milestone-2/plan-m2-07-repo-and-infra-rollout/04-rollout/11-guide-s9-r2-images#4. Bước 1: chuyển DNS sang Cloudflare (chỉ khi PQ-819 chọn A)|Guide S9 §4]]
+- [[sandbox/planning/plan-milestone-2/plan-m2-07-repo-and-infra-rollout/05-plan-status-tracking|Plan Status Tracking]] (S9-2)

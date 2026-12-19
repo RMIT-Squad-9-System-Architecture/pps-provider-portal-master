@@ -7,7 +7,7 @@ updated: 2026-12-15
 # 🌿 Branching Model
 
 > [!abstract] TL;DR
-> Một nhánh dài duy nhất là `main`. Checkout nhánh ngắn từ `main`, mở PR vào `main`; **merge là deploy** lên môi trường duy nhất (PQ-122). Bỏ `develop` ngày 2026-12-15 ([[sandbox/planning/plan-milestone-2/plan-m2-07-repository-initialization/02-pending-questions/02-closed-history|PLAN-M2-07 PQ-817]]), thay quyết định hai nhánh của Sprint 3 Planning 09/12.
+> Một nhánh dài duy nhất là `main`. Checkout nhánh ngắn từ `main`, mở PR vào `main`; **merge là deploy** lên môi trường duy nhất (PQ-122). Bỏ `develop` ngày 2026-12-15 ([[sandbox/planning/plan-milestone-2/plan-m2-07-repo-and-infra-rollout/02-pending-questions/02-closed-history|PLAN-M2-07 PQ-817]]), thay quyết định hai nhánh của Sprint 3 Planning 09/12.
 
 **Điều hướng:** [[technical-documents/git-flow/00-index|🏠 Git Flow]] · Next → [[technical-documents/git-flow/02-environments-and-promotion|Environments]]
 
@@ -45,7 +45,7 @@ Ví dụ tên nhánh: `feature/minh/s4-03-booking-quote`. Không dùng `develop`
 | Nhánh mặc định | `main` (đổi từ `develop` ngày 2026-12-15, PQ-817) |
 | Merge vào `main` | **Merge là deploy**: CI xanh mới merge (R2); merge xong báo kênh squad (R7). Nhánh ngắn, PR nhỏ, merge trong ngày |
 | Thay đổi chưa xong | Không merge vào `main`; để trên nhánh, hoặc merge phần không ảnh hưởng luồng đang chạy |
-| Bảo vệ `main` | **Chặn push thẳng**, chặn force push và xóa nhánh. Chưa bật được: repo private gói Free ([[sandbox/planning/plan-milestone-2/plan-m2-07-repository-initialization/03-branch-protection\|Branch Protection]]); tạm là quy ước |
+| Bảo vệ `main` | **Chặn push thẳng**, chặn force push và xóa nhánh. Chưa bật được: repo private gói Free ([[sandbox/planning/plan-milestone-2/plan-m2-07-repo-and-infra-rollout/03-branch-protection\|Branch Protection]]); tạm là quy ước |
 | PR template | Task, `Closes #issue`, requirement ID, cách test |
 | Shared PMS (`pms-master`) | Deploy theo tag `pms-v*`, không theo merge `main` (R6) |
 

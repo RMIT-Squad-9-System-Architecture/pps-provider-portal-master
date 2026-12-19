@@ -20,7 +20,7 @@ created: 2026-12-12
 | Đã loại | Giữ `develop` làm cổng chọn giờ deploy (thêm một PR mỗi lần, `develop` không được chạy thử ở đâu); bỏ quy ước chỉ SA merge lên `main` vì mọi PR giờ vào `main` |
 | Trade-off | Hệ thống chung đổi sau mỗi merge: lỗi lên thẳng VM, CP và squad khác thấy ngay. Bù bằng R2 (CI xanh mới merge), R3 (tự rollback), R7 (báo kênh squad), PR nhỏ |
 | Quality attribute | Deployability (code lên VM nhanh, ít bước), simplicity; reliability dựa vào CI và rollback thay vì tầng `dev` |
-| Phê duyệt | ✅ Luong Chi Bach 2026-12-15 ([[sandbox/planning/plan-milestone-2/plan-m2-07-repository-initialization/02-pending-questions/02-closed-history|PLAN-M2-07 PQ-817]]) |
+| Phê duyệt | ✅ Luong Chi Bach 2026-12-15 ([[sandbox/planning/plan-milestone-2/plan-m2-07-repo-and-infra-rollout/02-pending-questions/02-closed-history|PLAN-M2-07 PQ-817]]) |
 
 ## Bản chốt 2026-12-12 (lịch sử)
 
@@ -42,7 +42,7 @@ created: 2026-12-12
 | Đã loại | Một file nhiều khối (khó thấy cấu hình theo môi trường); giữ `docker` làm profile thứ tư (hai profile cho cùng laptop); đặt tên `main` theo nhánh (lệch tên môi trường `prod`) |
 | Trade-off | Thêm ba file mỗi repo, chín repo phải giữ cùng cấu trúc; giá trị `dev`, `prod` vẫn ở biến môi trường nên image vẫn build một lần rồi promote |
 | Quality attribute | Deployability (đổi môi trường bằng `SPRING_PROFILES_ACTIVE`), security (không có secret trong file, thiếu biến thì dừng thay vì trỏ nhầm host), maintainability |
-| Phê duyệt | ✅ Người dùng 2026-12-12 (ba profile, tên `prod`, gộp `docker`). 📝 Cơ chế Kafka `SCRAM-SHA-512` trong `prod` là PP đề xuất, chờ CP. Chi tiết: [[sandbox/planning/plan-milestone-2/plan-m2-07-repository-initialization/01-init-summary#4. Profile Spring\|PLAN-M2-07 §6.8]] |
+| Phê duyệt | ✅ Người dùng 2026-12-12 (ba profile, tên `prod`, gộp `docker`). 📝 Cơ chế Kafka `SCRAM-SHA-512` trong `prod` là PP đề xuất, chờ CP. Chi tiết: [[sandbox/planning/plan-milestone-2/plan-m2-07-repo-and-infra-rollout/01-init-summary#4. Profile Spring\|PLAN-M2-07 §6.8]] |
 
 ## 🔗 Liên kết kiến thức
 - [[sandbox/planning/plan-milestone-2/plan-m2-06-git-flow-research/01-git-flow-research|PLAN-M2-06 Research]]

@@ -14,7 +14,7 @@ updated: 2026-12-18
 >
 > Làm 8 bước, mỗi bước có phần **Kiểm**. Phải xong trước khi PR upload ảnh ([#173](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/173), [#187](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/187)) được merge.
 
-**Điều hướng:** ⬆ [[sandbox/planning/plan-milestone-2/plan-m2-07-repository-initialization/04-rollout/00-index|Rollout]] · ← Prev [[sandbox/planning/plan-milestone-2/plan-m2-07-repository-initialization/04-rollout/10-guide-db-viewer|10 DB viewer]] · Next → [[sandbox/planning/plan-milestone-2/plan-m2-07-repository-initialization/04-rollout/12-infra-gap-review|12 Rà soát infra]]
+**Điều hướng:** ⬆ [[sandbox/planning/plan-milestone-2/plan-m2-07-repo-and-infra-rollout/04-rollout/00-index|Rollout]] · ← Prev [[sandbox/planning/plan-milestone-2/plan-m2-07-repo-and-infra-rollout/04-rollout/10-guide-db-viewer|10 DB viewer]] · Next → [[sandbox/planning/plan-milestone-2/plan-m2-07-repo-and-infra-rollout/04-rollout/12-infra-gap-review|12 Rà soát infra]]
 
 ## 📍 Tiến độ (cập nhật 2026-12-18)
 
@@ -261,6 +261,6 @@ Kiểm tay thêm: dashboard bucket `pp-room-images` → **Upload** một ảnh `
 - [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d19-image-flow/02-image-flow-walkthrough|D19 Image flow]] (§3.3 mẫu key, §8 giới hạn file, §10 vòng đời object)
 - [[technical-documents/devops/00-index|DevOps registry]] (`R2_*`)
 - [[technical-documents/devops/02-domain-strategy|Domain Strategy]]
-- [[sandbox/planning/plan-milestone-2/plan-m2-07-repository-initialization/05-plan-status-tracking|Plan Status Tracking]] (S9)
-- [[sandbox/planning/plan-milestone-2/plan-m2-07-repository-initialization/04-rollout/12-infra-gap-review|Rà soát infra 2026-12-18]]
+- [[sandbox/planning/plan-milestone-2/plan-m2-07-repo-and-infra-rollout/05-plan-status-tracking|Plan Status Tracking]] (S9)
+- [[sandbox/planning/plan-milestone-2/plan-m2-07-repo-and-infra-rollout/04-rollout/12-infra-gap-review|Rà soát infra 2026-12-18]]
 - Cloudflare: [Public buckets](https://developers.cloudflare.com/r2/buckets/public-buckets/), [API tokens](https://developers.cloudflare.com/r2/api/tokens/)

@@ -15,7 +15,7 @@ updated: 2026-12-16
 ## 1. Máy
 
 > [!warning] Máy 4 cũ chết ngày 2026-12-16
-> Anh Ngọc cấp máy mới cùng tên `shared-m4-gateway`; phần PP dựng lại cùng ngày (S3). Các container CP trên máy cũ mất theo máy, CP deploy lại theo gói [[sandbox/planning/plan-milestone-2/plan-m2-07-repository-initialization/07-handoff-cp-lam/00-index|07-handoff-cp-lam]].
+> Anh Ngọc cấp máy mới cùng tên `shared-m4-gateway`; phần PP dựng lại cùng ngày (S3). Các container CP trên máy cũ mất theo máy, CP deploy lại theo gói [[sandbox/planning/plan-milestone-2/plan-m2-07-repo-and-infra-rollout/07-handoff-cp-lam/00-index|07-handoff-cp-lam]].
 
 | Mục | Giá trị |
 |---|---|
@@ -39,7 +39,7 @@ updated: 2026-12-16
 | 7 | Edge Proxy: nginx `stream`, chia theo SNI, chuyển nguyên luồng TLS | `api-pp` → Caddy PP `127.0.0.1:8443` (PROXY protocol); `api-cp` → Caddy CP `127.0.0.1:9443` (không PROXY header, CP giữ chứng chỉ) | ✅ 2026-12-16 |
 | 8 | Redis rate limit cho Gateway CP | Phần CP (Lam) | ⏳ |
 | 9 | Mở 443 ở security list và tường lửa trong máy | 443 mở từ Internet; 9093 và cổng khác chỉ qua Tailscale | ✅ 2026-12-16 |
-| 10 | Bàn giao CP: bootstrap, user Kafka CP, `ca.crt` | Gói [[sandbox/planning/plan-milestone-2/plan-m2-07-repository-initialization/07-handoff-cp-lam/00-index\|07-handoff-cp-lam]], gửi riêng | 🟡 chờ gửi |
+| 10 | Bàn giao CP: bootstrap, user Kafka CP, `ca.crt` | Gói [[sandbox/planning/plan-milestone-2/plan-m2-07-repo-and-infra-rollout/07-handoff-cp-lam/00-index\|07-handoff-cp-lam]], gửi riêng | 🟡 chờ gửi |
 | 11 | Kiểm | `check-kafka.sh m1` gửi, nhận OK; Eureka 2 peer healthy; `api-pp` có chứng chỉ Let's Encrypt, `/actuator/health` 200; env pool STT 15, 27 đã điền | ✅ 2026-12-16 |
 
 ## 3. Quy tắc phần chung

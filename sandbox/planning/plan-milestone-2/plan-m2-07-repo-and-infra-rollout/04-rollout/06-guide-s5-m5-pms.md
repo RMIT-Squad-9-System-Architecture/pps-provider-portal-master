@@ -10,13 +10,13 @@ updated: 2026-12-15
 > [!abstract] TL;DR
 > PMS thuộc phạm vi PP (người dùng chốt 2026-12-15), Tran Nhat Minh là PIC. Design chưa chốt (PQ-804) nhưng **deploy skeleton ngay** (người dùng yêu cầu 2026-12-15) để Squad 10, Squad 4 và PMS Integration gọi thử: `pms-1`, `pms-2` sau Caddy ở `https://pms.roomscanner.me`. Nghiệp vụ thêm khi PQ-804 chốt. PMS chỉ deploy khi ra version (v1.0, v1.1), báo Squad 10, Squad 4 trước (R6).
 
-**Điều hướng:** ⬆ [[sandbox/planning/plan-milestone-2/plan-m2-07-repository-initialization/04-rollout/00-index|Rollout]] · ← Prev [[sandbox/planning/plan-milestone-2/plan-m2-07-repository-initialization/04-rollout/05-guide-s4-app-machines|05 Máy 1, 2, 3]] · Next → [[sandbox/planning/plan-milestone-2/plan-m2-07-repository-initialization/04-rollout/07-monitoring|07 Theo dõi]]
+**Điều hướng:** ⬆ [[sandbox/planning/plan-milestone-2/plan-m2-07-repo-and-infra-rollout/04-rollout/00-index|Rollout]] · ← Prev [[sandbox/planning/plan-milestone-2/plan-m2-07-repo-and-infra-rollout/04-rollout/05-guide-s4-app-machines|05 Máy 1, 2, 3]] · Next → [[sandbox/planning/plan-milestone-2/plan-m2-07-repo-and-infra-rollout/04-rollout/07-monitoring|07 Theo dõi]]
 
 ## Bước 1. Quyền và Docker
 
 - `minh` có SSH và sudo trên `m5` (S0 bước 2).
 - User SSH là `bachluong` (sudo, chưa nhóm `docker`); Oracle Linux 9.8, **chưa có Docker** (kiểm 2026-12-15).
-- Xem hệ điều hành, cài Docker, tường lửa Tailscale như [[sandbox/planning/plan-milestone-2/plan-m2-07-repository-initialization/04-rollout/03-guide-s2-m6-database#Bước 2. Cài Docker|Guide Máy 6 bước 1 → 3]] (bỏ `max_map_count`); `sudo install -d -o bach -g bach /opt/pps/m5`.
+- Xem hệ điều hành, cài Docker, tường lửa Tailscale như [[sandbox/planning/plan-milestone-2/plan-m2-07-repo-and-infra-rollout/04-rollout/03-guide-s2-m6-database#Bước 2. Cài Docker|Guide Máy 6 bước 1 → 3]] (bỏ `max_map_count`); `sudo install -d -o bach -g bach /opt/pps/m5`.
 
 **Kiểm:** `ssh m5 'docker version --format {{.Server.Arch}}'` ra `arm64`; máy có khoảng 6 GB, dự kiến dùng 2,6 GB (Final Plan §2).
 
@@ -74,7 +74,7 @@ Repo mới đẩy vào package GHCR đã có thì admin org cấp quyền trư�
 
 Bản sau: Tran Nhat Minh hoặc Luong Chi Bach đẩy tag `pms-v0.2.0`..., báo các squad trước (R6).
 
-Xong bước nào đổi S5-1 → S5-4 ở [[sandbox/planning/plan-milestone-2/plan-m2-07-repository-initialization/05-plan-status-tracking|Plan Status Tracking]].
+Xong bước nào đổi S5-1 → S5-4 ở [[sandbox/planning/plan-milestone-2/plan-m2-07-repo-and-infra-rollout/05-plan-status-tracking|Plan Status Tracking]].
 
 ## 🔗 Liên kết kiến thức
 - [[sandbox/handoffs/handoffs-milestone-2/ho-m2-01-oracle-infrastructure/06-team-runbooks/minh/01-machine-5-pms|Runbook Máy 5 (Tran Nhat Minh)]]

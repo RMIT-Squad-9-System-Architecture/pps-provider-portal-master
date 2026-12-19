@@ -32,6 +32,6 @@ flowchart LR
 
 ## 🔗 Liên kết kiến thức
 - [[technical-documents/devops/02-domain-strategy|Domain Strategy]] (tài liệu tham chiếu chính về tên miền)
-- [[sandbox/planning/plan-milestone-2/plan-m2-07-repository-initialization/04-rollout/11-guide-s9-r2-images|PLAN-M2-07 Guide S9 kho ảnh R2]]
-- [[sandbox/planning/plan-milestone-2/plan-m2-07-repository-initialization/04-rollout/08-guide-s0b-domain-dns|PLAN-M2-07 Guide S0b DNS (lần dựng đầu ở Namecheap)]]
-- [[sandbox/planning/plan-milestone-2/plan-m2-07-repository-initialization/02-pending-questions/02-closed-history|PQ-819 (đã chốt)]]
+- [[sandbox/planning/plan-milestone-2/plan-m2-07-repo-and-infra-rollout/04-rollout/11-guide-s9-r2-images|PLAN-M2-07 Guide S9 kho ảnh R2]]
+- [[sandbox/planning/plan-milestone-2/plan-m2-07-repo-and-infra-rollout/04-rollout/08-guide-s0b-domain-dns|PLAN-M2-07 Guide S0b DNS (lần dựng đầu ở Namecheap)]]
+- [[sandbox/planning/plan-milestone-2/plan-m2-07-repo-and-infra-rollout/02-pending-questions/02-closed-history|PQ-819 (đã chốt)]]

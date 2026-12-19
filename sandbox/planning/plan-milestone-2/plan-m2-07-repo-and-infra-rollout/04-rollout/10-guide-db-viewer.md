@@ -10,7 +10,7 @@ updated: 2026-12-17
 > [!abstract] TL;DR
 > Bước cuối của Rollout (PQ-815, chốt 2026-12-15): xem bảng bằng **pgAdmin 4 bản desktop** trên laptop, user **chỉ đọc** `pp_readonly`. Không dựng pgAdmin web, Kibana trên VM, không mở cổng database. **Đổi cách 2026-12-17:** không dùng tab SSH Tunnel của pgAdmin; OpenSSH mở tunnel bằng `scripts/db-tunnel.sh` (shortcut **PPS DB tunnel**), pgAdmin nối `localhost:15411` → `15425`. Mỗi laptop cài một lần bằng `scripts/setup-db-viewer.ps1`. Hướng dẫn dùng hằng ngày cho cả team: [[technical-documents/devops/03-database-access|Database Access]].
 
-**Điều hướng:** ⬆ [[sandbox/planning/plan-milestone-2/plan-m2-07-repository-initialization/04-rollout/00-index|Rollout]] · ← Prev [[sandbox/planning/plan-milestone-2/plan-m2-07-repository-initialization/04-rollout/09-guide-s7-datadog|09 Datadog]]
+**Điều hướng:** ⬆ [[sandbox/planning/plan-milestone-2/plan-m2-07-repo-and-infra-rollout/04-rollout/00-index|Rollout]] · ← Prev [[sandbox/planning/plan-milestone-2/plan-m2-07-repo-and-infra-rollout/04-rollout/09-guide-s7-datadog|09 Datadog]]
 
 ## 1. Cách đi
 
@@ -82,9 +82,9 @@ Tunnel `db-tunnel.sh` đã forward sẵn Redis `localhost:16381` → `16384` và
 - Không chép dữ liệu thật hay ảnh có IP vào repo, issue, PR.
 - Không mở cổng database ra public, không dựng web admin database trên VM (PQ-815).
 
-Xong bước nào đổi S8-1 → S8-6 ở [[sandbox/planning/plan-milestone-2/plan-m2-07-repository-initialization/05-plan-status-tracking|Plan Status Tracking]].
+Xong bước nào đổi S8-1 → S8-6 ở [[sandbox/planning/plan-milestone-2/plan-m2-07-repo-and-infra-rollout/05-plan-status-tracking|Plan Status Tracking]].
 
 ## 🔗 Liên kết kiến thức
 - [[technical-documents/devops/03-database-access|Database Access (hướng dẫn dùng hằng ngày cho cả team)]]
-- [[sandbox/planning/plan-milestone-2/plan-m2-07-repository-initialization/04-rollout/03-guide-s2-m6-database|Guide S2 Máy 6]]
+- [[sandbox/planning/plan-milestone-2/plan-m2-07-repo-and-infra-rollout/04-rollout/03-guide-s2-m6-database|Guide S2 Máy 6]]
 - [[sandbox/handoffs/handoffs-milestone-2/ho-m2-01-oracle-infrastructure/06-team-runbooks/03-local-secrets-setup|Thiết lập `.local`]]

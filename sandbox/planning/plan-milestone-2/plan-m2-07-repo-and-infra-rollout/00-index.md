@@ -1,12 +1,12 @@
 ---
 id: PLAN-M2-07
 tags: [moc, planning, milestone-2, repository, devops, deployment, cicd, pps]
-aliases: [PLAN-M2-07, Repository Initialization, Infra và CI/CD Rollout]
+aliases: [PLAN-M2-07, Repo và Infra Rollout, Repository Initialization, Infra và CI/CD Rollout]
 status: In Progress
 created: 2026-12-12
-updated: 2026-12-15
+updated: 2026-12-19
 ---
-# 🧱 PLAN-M2-07 - Khởi tạo repo và đẩy infra, CI/CD lên VM (Mục lục)
+# 🧱 PLAN-M2-07 - Khởi tạo repo và rollout hạ tầng (Mục lục)
 
 > [!abstract] Phạm vi
 > **Phần 1 (gần xong):** 11 repo `pps-*`, scaffold Spring và frontend, Dockerfile, CI trên PR, Compose local. **Phần 2 (đang làm, từ 2026-12-15):** dựng hạ tầng và CI/CD trên VM Oracle để code merge vào `main` tự lên máy. Phạm vi: phần của **PP**, phần **chung** (Máy 4: Kafka, Edge Proxy; Máy 5: PMS); **không động vào phần của CP**. Claude viết code và script qua PR; việc trên VM do người dùng làm theo guide từng bước, có điểm kiểm để theo dõi. Đây là nơi ghi chi tiết thực thi deploy; [[sandbox/planning/plan-milestone-2/plan-m2-01-deployment-research/00-index|PLAN-M2-01]] giữ giai đoạn và trỏ sang đây (AGENTS §3f, người dùng chốt 2026-12-15).
@@ -17,16 +17,16 @@ updated: 2026-12-15
 
 | # | Note | Nội dung |
 |---|---|---|
-| 01 | [[sandbox/planning/plan-milestone-2/plan-m2-07-repository-initialization/01-init-summary\|Tóm tắt khởi tạo repo]] | Phần 1: danh sách repo và port, trạng thái, việc còn sót, tra số mục §0 → §10 |
-| 02 | [[sandbox/planning/plan-milestone-2/plan-m2-07-repository-initialization/02-pending-questions/00-index\|📁 Pending Questions]] | PQ-801 trở đi |
-| 03 | [[sandbox/planning/plan-milestone-2/plan-m2-07-repository-initialization/03-branch-protection\|Chặn push thẳng]] | Ruleset `main` (bỏ `develop`, PQ-817); chờ gói Team |
-| 04 | [[sandbox/planning/plan-milestone-2/plan-m2-07-repository-initialization/04-rollout/00-index\|📁 Rollout infra và CI/CD]] | Phần 2: phạm vi, thiết kế pipeline, guide từng bước trên VM, theo dõi |
-| 05 | [[sandbox/planning/plan-milestone-2/plan-m2-07-repository-initialization/05-plan-status-tracking\|Plan Status Tracking]] | **Trạng thái từng mục** (P1, S0 → S6, PQ): xong, đang làm, bị chặn |
-| 06 | [[sandbox/planning/plan-milestone-2/plan-m2-07-repository-initialization/06-technical-debt\|Technical Debt]] | Việc cố ý hoãn (TD-NN): lý do, rủi ro, lúc phải trả |
+| 01 | [[sandbox/planning/plan-milestone-2/plan-m2-07-repo-and-infra-rollout/01-init-summary\|Tóm tắt khởi tạo repo]] | Phần 1: danh sách repo và port, trạng thái, việc còn sót, tra số mục §0 → §10 |
+| 02 | [[sandbox/planning/plan-milestone-2/plan-m2-07-repo-and-infra-rollout/02-pending-questions/00-index\|📁 Pending Questions]] | PQ-801 trở đi |
+| 03 | [[sandbox/planning/plan-milestone-2/plan-m2-07-repo-and-infra-rollout/03-branch-protection\|Chặn push thẳng]] | Ruleset `main` (bỏ `develop`, PQ-817); chờ gói Team |
+| 04 | [[sandbox/planning/plan-milestone-2/plan-m2-07-repo-and-infra-rollout/04-rollout/00-index\|📁 Rollout infra và CI/CD]] | Phần 2: phạm vi, thiết kế pipeline, guide từng bước trên VM, theo dõi |
+| 05 | [[sandbox/planning/plan-milestone-2/plan-m2-07-repo-and-infra-rollout/05-plan-status-tracking\|Plan Status Tracking]] | **Trạng thái từng mục** (P1, S0 → S6, PQ): xong, đang làm, bị chặn |
+| 06 | [[sandbox/planning/plan-milestone-2/plan-m2-07-repo-and-infra-rollout/06-technical-debt\|Technical Debt]] | Việc cố ý hoãn (TD-NN): lý do, rủi ro, lúc phải trả |
 
 ## 📊 Trạng thái
 
-Theo dõi từng mục ở [[sandbox/planning/plan-milestone-2/plan-m2-07-repository-initialization/05-plan-status-tracking|Plan Status Tracking]] (nơi duy nhất ghi trạng thái). Tóm tắt 2026-12-15: Phần 1 🟡 6/9 (còn merge tách profile, chặn push thẳng); Phần 2 ⬜ bắt đầu từ S0.
+Theo dõi từng mục ở [[sandbox/planning/plan-milestone-2/plan-m2-07-repo-and-infra-rollout/05-plan-status-tracking|Plan Status Tracking]] (nơi duy nhất ghi trạng thái). Tóm tắt 2026-12-15: Phần 1 🟡 6/9 (còn merge tách profile, chặn push thẳng); Phần 2 ⬜ bắt đầu từ S0.
 
 ## 🧭 Design Source
 - [[sandbox/planning/plan-milestone-2/plan-m2-01-deployment-research/00-index|PLAN-M2-01]] (giai đoạn GĐ2 → GĐ4)

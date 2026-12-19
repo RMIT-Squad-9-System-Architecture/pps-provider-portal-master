@@ -10,7 +10,7 @@ updated: 2026-12-15
 > [!abstract] TL;DR
 > Dựng tay một lần: Docker, tường lửa, chứng chỉ TLS ký bằng CA nội bộ, 15 PostgreSQL (cổng 5411 → 5425), 4 Redis TLS (6381 → 6384), Elasticsearch (9200), tất cả chỉ nghe trên IP Tailscale. Bảng do Flyway của service tạo, không tạo tay (R5). Cần S0 xong và PR `pps-deploy` của S1 đã merge (có `machines/m6/`, `scripts/`). Phần backup làm khi có tài khoản R2 (T7).
 
-**Điều hướng:** ⬆ [[sandbox/planning/plan-milestone-2/plan-m2-07-repository-initialization/04-rollout/00-index|Rollout]] · ← Prev [[sandbox/planning/plan-milestone-2/plan-m2-07-repository-initialization/04-rollout/02-guide-s0-prepare|02 S0]] · Next → [[sandbox/planning/plan-milestone-2/plan-m2-07-repository-initialization/04-rollout/04-guide-s3-m4-shared|04 Máy 4]]
+**Điều hướng:** ⬆ [[sandbox/planning/plan-milestone-2/plan-m2-07-repo-and-infra-rollout/04-rollout/00-index|Rollout]] · ← Prev [[sandbox/planning/plan-milestone-2/plan-m2-07-repo-and-infra-rollout/04-rollout/02-guide-s0-prepare|02 S0]] · Next → [[sandbox/planning/plan-milestone-2/plan-m2-07-repo-and-infra-rollout/04-rollout/04-guide-s3-m4-shared|04 Máy 4]]
 
 > [!info] Cách đọc
 > Lệnh có `ssh m6 '...'` chạy từ laptop (Git Bash, ở `codebase/pps-deploy`). Lệnh trong khối **Trên m6** chạy sau khi `ssh m6`. Mỗi bước có **Kiểm**.
@@ -125,7 +125,7 @@ scripts/check-m6.sh m1     # chạy từ laptop; dùng .secrets/env-m6, chạy c
 
 - Env pool: STT 20, 24, 25 đổi trạng thái `Đã điền`.
 - [[sandbox/handoffs/handoffs-milestone-2/ho-m2-01-oracle-infrastructure/06-team-runbooks/bach/02-machine-6-database|Runbook Máy 6]]: bước 2 → 9, 11, 12 ✅ kèm ngày.
-- Đổi S2-1 → S2-8 ở [[sandbox/planning/plan-milestone-2/plan-m2-07-repository-initialization/05-plan-status-tracking|Plan Status Tracking]]; báo Claude "S2 xong".
+- Đổi S2-1 → S2-8 ở [[sandbox/planning/plan-milestone-2/plan-m2-07-repo-and-infra-rollout/05-plan-status-tracking|Plan Status Tracking]]; báo Claude "S2 xong".
 
 ## Bước 8: backup hằng ngày (W8, S2-9)
 

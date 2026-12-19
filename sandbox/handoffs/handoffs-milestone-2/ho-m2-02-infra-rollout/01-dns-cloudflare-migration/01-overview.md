@@ -78,5 +78,5 @@ IP thật không ghi ở đây (AGENTS §3f.6); xem env pool.
 
 ## 🔗 Liên kết kiến thức
 - [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d19-image-flow/02-image-flow-walkthrough|D19 Image flow]] (§6 đọc ảnh, §10 vòng đời object)
-- [[sandbox/planning/plan-milestone-2/plan-m2-07-repository-initialization/04-rollout/11-guide-s9-r2-images#3. Quyết định trước khi làm (PQ-819)|Guide S9 §3]]
+- [[sandbox/planning/plan-milestone-2/plan-m2-07-repo-and-infra-rollout/04-rollout/11-guide-s9-r2-images#3. Quyết định trước khi làm (PQ-819)|Guide S9 §3]]
 - [[technical-documents/devops/02-domain-strategy|Domain Strategy]]

@@ -14,14 +14,14 @@ aliases: [PLAN-M2-06 Pending Questions]
 
 | Mở | Đã chốt | Chặn |
 |---|---|---|
-| 1 | 5 | Không chặn |
+| 0 | 6 | Không chặn |
 
 ## 📚 Danh sách
 
 | # | Note | Nội dung |
 |---|---|---|
-| 01 | [[sandbox/planning/plan-milestone-2/plan-m2-06-git-flow-research/02-pending-questions/01-open-questions\|Open Questions]] | PQ-706 |
-| 02 | [[sandbox/planning/plan-milestone-2/plan-m2-06-git-flow-research/02-pending-questions/02-closed-history\|Đã chốt]] | PQ-701 → PQ-705 |
+| 01 | [[sandbox/planning/plan-milestone-2/plan-m2-06-git-flow-research/02-pending-questions/01-open-questions\|Open Questions]] | Không còn câu mở |
+| 02 | [[sandbox/planning/plan-milestone-2/plan-m2-06-git-flow-research/02-pending-questions/02-closed-history\|Đã chốt]] | PQ-701 → PQ-706 |
 
 ## 🔗 Liên kết kiến thức
 - [[sandbox/status-tracking|Status Tracking]]

@@ -10,7 +10,7 @@ updated: 2026-12-15
 > [!abstract] TL;DR
 > Máy dùng chung với CP. PP dựng phần chung (Kafka `SASL_SSL` 9093, Edge Proxy 443 chia theo tên miền) và phần của mình (Eureka PP 2 peer, Gateway PP, Caddy giữ chứng chỉ `api-pp`). **Không động vào container, cổng, file của CP.** Hai stack: `/opt/pps/m4-shared` (Kafka, Edge, chạy tay) và phần PP (CI deploy nếu PQ-807 được duyệt, không thì chạy tay ở `/opt/pps/m4`). Cần S0, S1 xong.
 
-**Điều hướng:** ⬆ [[sandbox/planning/plan-milestone-2/plan-m2-07-repository-initialization/04-rollout/00-index|Rollout]] · ← Prev [[sandbox/planning/plan-milestone-2/plan-m2-07-repository-initialization/04-rollout/03-guide-s2-m6-database|03 Máy 6]] · Next → [[sandbox/planning/plan-milestone-2/plan-m2-07-repository-initialization/04-rollout/05-guide-s4-app-machines|05 Máy 1, 2, 3]]
+**Điều hướng:** ⬆ [[sandbox/planning/plan-milestone-2/plan-m2-07-repo-and-infra-rollout/04-rollout/00-index|Rollout]] · ← Prev [[sandbox/planning/plan-milestone-2/plan-m2-07-repo-and-infra-rollout/04-rollout/03-guide-s2-m6-database|03 Máy 6]] · Next → [[sandbox/planning/plan-milestone-2/plan-m2-07-repo-and-infra-rollout/04-rollout/05-guide-s4-app-machines|05 Máy 1, 2, 3]]
 
 > [!warning] Trước mỗi lần bật hoặc đổi Kafka, Edge Proxy
 > Báo kênh squad trước ít nhất 30 phút, không làm khi team kia demo hay phỏng vấn (R6). Tránh cổng CP dùng: 8180, 9180, 9100, 8089.
@@ -36,7 +36,7 @@ ssh m4 'head -2 /etc/os-release; free -h | head -2; df -h /; docker ps --format 
 
 ## Bước 2. Docker, tường lửa
 
-Oracle Linux: như [[sandbox/planning/plan-milestone-2/plan-m2-07-repository-initialization/04-rollout/03-guide-s2-m6-database#Bước 2. Cài Docker|Guide Máy 6 bước 2, 3]] (bỏ dòng `max_map_count`), thêm `sudo firewall-cmd --permanent --add-port={443,9093}/tcp && sudo firewall-cmd --reload`.
+Oracle Linux: như [[sandbox/planning/plan-milestone-2/plan-m2-07-repo-and-infra-rollout/04-rollout/03-guide-s2-m6-database#Bước 2. Cài Docker|Guide Máy 6 bước 2, 3]] (bỏ dòng `max_map_count`), thêm `sudo firewall-cmd --permanent --add-port={443,9093}/tcp && sudo firewall-cmd --reload`.
 
 Ubuntu (Docker đã có thì bỏ qua cài):
 
@@ -94,7 +94,7 @@ docker compose up -d kafka          # KAFKA_HOST_PORT mặc định 9093
 
 Cần image của `pps-discovery-service`, `pps-gateway-service` đã lên GHCR (merge `main` ở S1).
 
-Deploy bằng CI (PQ-807): tạo user `deploy` trên m4 giống C1 (nhóm `docker`, không sudo, khóa `gha-pps-deploy`), thêm dòng host key Máy 4 vào `DEPLOY_SSH_KNOWN_HOSTS`, thêm secret `DEPLOY_SSH_HOST_M4`, `ENV_M4`; rồi deploy `discovery`, sau đó `gateway` theo [[sandbox/planning/plan-milestone-2/plan-m2-07-repository-initialization/04-rollout/05-guide-s4-app-machines#Bước 3. Deploy lần đầu|Guide S4 bước 3]].
+Deploy bằng CI (PQ-807): tạo user `deploy` trên m4 giống C1 (nhóm `docker`, không sudo, khóa `gha-pps-deploy`), thêm dòng host key Máy 4 vào `DEPLOY_SSH_KNOWN_HOSTS`, thêm secret `DEPLOY_SSH_HOST_M4`, `ENV_M4`; rồi deploy `discovery`, sau đó `gateway` theo [[sandbox/planning/plan-milestone-2/plan-m2-07-repo-and-infra-rollout/04-rollout/05-guide-s4-app-machines#Bước 3. Deploy lần đầu|Guide S4 bước 3]].
 
 Lần đầu nếu CI chưa sẵn sàng có thể chạy tay: `scp -r machines/m4/. m4:/opt/pps/m4/`, đặt `.env`, `docker login ghcr.io` bằng token đọc, `docker compose up -d eureka-1 eureka-2 gateway`.
 
@@ -127,7 +127,7 @@ Issuer là Let's Encrypt, `Verify return code: 0 (ok)`. Gateway ghi đúng IP ng
 
 - Env pool STT 8, 15, 27, 29 đổi `Đã điền`.
 - [[sandbox/handoffs/handoffs-milestone-2/ho-m2-01-oracle-infrastructure/06-team-runbooks/bach/03-machine-4-shared|Runbook Máy 4]]: bước 1 → 7, 9, 11 ✅; chốt T1 (PQ-807), T4, T6.
-- Báo kênh squad: Kafka, Edge Proxy chạy; gửi CP chứng chỉ CA (`PP_INTERNAL_CA_CERT`) để client CP tin Kafka. Đổi S3-1 → S3-7 ở [[sandbox/planning/plan-milestone-2/plan-m2-07-repository-initialization/05-plan-status-tracking|Plan Status Tracking]]; báo Claude "S3 xong".
+- Báo kênh squad: Kafka, Edge Proxy chạy; gửi CP chứng chỉ CA (`PP_INTERNAL_CA_CERT`) để client CP tin Kafka. Đổi S3-1 → S3-7 ở [[sandbox/planning/plan-milestone-2/plan-m2-07-repo-and-infra-rollout/05-plan-status-tracking|Plan Status Tracking]]; báo Claude "S3 xong".
 
 ## 🔗 Liên kết kiến thức
 - [[sandbox/handoffs/handoffs-milestone-2/ho-m2-01-oracle-infrastructure/02-final-plan-ha-tang-m2-squad9|Final Plan §3 Máy 4 dùng chung]]

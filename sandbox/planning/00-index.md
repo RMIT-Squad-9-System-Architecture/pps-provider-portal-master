@@ -2,7 +2,7 @@
 tags: [moc, planning, sandbox, pps]
 aliases: [Project Planning]
 ---
-# Planning — Mục lục
+# Planning - Mục lục
 
 > [!abstract] Phạm vi
 > Kế hoạch cho milestone và task. Kế hoạch cần nêu mục tiêu, phạm vi, việc cần làm, phụ thuộc, trạng thái và liên kết đến yêu cầu/rationale tương ứng.

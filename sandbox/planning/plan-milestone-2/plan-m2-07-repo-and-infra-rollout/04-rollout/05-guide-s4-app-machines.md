@@ -10,7 +10,7 @@ updated: 2026-12-15
 > [!abstract] TL;DR
 > Không SSH sửa tay trên Máy 1, 2, 3: mọi thứ đi qua workflow `deploy.yml` của `pps-deploy` bằng user `deploy`. Bạn ghép `.env` từng máy thành secret, chạy workflow cho từng service theo thứ tự, theo dõi run và trạng thái container. Xong thì mỗi lần merge vào `main` là tự deploy. Cần S2, S3 xong (service cần database, Kafka, Eureka để `healthy`).
 
-**Điều hướng:** ⬆ [[sandbox/planning/plan-milestone-2/plan-m2-07-repository-initialization/04-rollout/00-index|Rollout]] · ← Prev [[sandbox/planning/plan-milestone-2/plan-m2-07-repository-initialization/04-rollout/04-guide-s3-m4-shared|04 Máy 4]] · Next → [[sandbox/planning/plan-milestone-2/plan-m2-07-repository-initialization/04-rollout/06-guide-s5-m5-pms|06 Máy 5]]
+**Điều hướng:** ⬆ [[sandbox/planning/plan-milestone-2/plan-m2-07-repo-and-infra-rollout/04-rollout/00-index|Rollout]] · ← Prev [[sandbox/planning/plan-milestone-2/plan-m2-07-repo-and-infra-rollout/04-rollout/04-guide-s3-m4-shared|04 Máy 4]] · Next → [[sandbox/planning/plan-milestone-2/plan-m2-07-repo-and-infra-rollout/04-rollout/06-guide-s5-m5-pms|06 Máy 5]]
 
 ## Bước 1. User `deploy` còn dùng được
 
@@ -91,8 +91,8 @@ echo | openssl s_client -connect app-pp.roomscanner.me:443 -servername app-pp.ro
 
 - [[sandbox/handoffs/handoffs-milestone-2/ho-m2-01-oracle-infrastructure/06-team-runbooks/bach/01-cicd-pipeline|Runbook CI/CD]]: §1 secret ✅, §4 việc còn mở chốt T2 (PQ-808).
 - Board (R9): cột **Deployment** là service đang chạy trên VM.
-- Báo kênh squad: link `app-pp`, `api-pp`; từ giờ merge `main` là deploy (R7). Đổi S4-1 → S4-6 ở [[sandbox/planning/plan-milestone-2/plan-m2-07-repository-initialization/05-plan-status-tracking|Plan Status Tracking]]; báo Claude "S4 xong".
+- Báo kênh squad: link `app-pp`, `api-pp`; từ giờ merge `main` là deploy (R7). Đổi S4-1 → S4-6 ở [[sandbox/planning/plan-milestone-2/plan-m2-07-repo-and-infra-rollout/05-plan-status-tracking|Plan Status Tracking]]; báo Claude "S4 xong".
 
 ## 🔗 Liên kết kiến thức
-- [[sandbox/planning/plan-milestone-2/plan-m2-07-repository-initialization/04-rollout/01-cicd-design|01 Thiết kế CI/CD]]
+- [[sandbox/planning/plan-milestone-2/plan-m2-07-repo-and-infra-rollout/04-rollout/01-cicd-design|01 Thiết kế CI/CD]]
 - [[sandbox/handoffs/handoffs-milestone-2/ho-m2-01-oracle-infrastructure/06-team-runbooks/02-command-cheatsheet|Cheatsheet lệnh]]

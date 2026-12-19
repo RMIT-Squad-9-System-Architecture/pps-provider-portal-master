@@ -27,7 +27,7 @@ updated: 2026-12-15
 | `pps-provider-client` | `docker` | `docker build` (không push) |
 | `pps-deploy` | `compose` | Kiểm `docker-compose.yml` hợp lệ, không dùng tag `latest` |
 
-File workflow: `.github/workflows/ci.yml` trong từng repo. Job `publish` (build-push image, dispatch `pps-deploy`) chỉ chạy khi merge `main`: [[sandbox/planning/plan-milestone-2/plan-m2-07-repository-initialization/04-rollout/01-cicd-design\|Thiết kế CI/CD]].
+File workflow: `.github/workflows/ci.yml` trong từng repo. Job `publish` (build-push image, dispatch `pps-deploy`) chỉ chạy khi merge `main`: [[sandbox/planning/plan-milestone-2/plan-m2-07-repo-and-infra-rollout/04-rollout/01-cicd-design\|Thiết kế CI/CD]].
 
 ## 2. Xem nhánh có "khỏe" không
 
@@ -99,11 +99,11 @@ Repo chỉ cho merge commit để giữ commit gốc của từng người, nên
 
 | Mục | Trạng thái |
 |---|---|
-| Chặn push thẳng vào `main` | Chưa bật: organization gói Free (xem [[sandbox/planning/plan-milestone-2/plan-m2-07-repository-initialization/03-branch-protection\|Branch Protection]]). Tạm là quy ước |
+| Chặn push thẳng vào `main` | Chưa bật: organization gói Free (xem [[sandbox/planning/plan-milestone-2/plan-m2-07-repo-and-infra-rollout/03-branch-protection\|Branch Protection]]). Tạm là quy ước |
 | CI bắt buộc xanh mới merge | Quy tắc R2; GitHub chưa ép được (gói Free), tự giữ |
 | CD (build-push image, deploy tự động) | Đang làm ở Rollout S1 (S1-02, S1-03, S1-05) |
 
 ## 🔗 Liên kết kiến thức
 - [[technical-documents/git-flow/01-branching-model|Branching Model]]
 - [[technical-documents/devops/01-local-environment|Local Environment]]
-- [[sandbox/planning/plan-milestone-2/plan-m2-07-repository-initialization/01-init-summary#5. CI hiện có|PLAN-M2-07 §6.5 CI]]
+- [[sandbox/planning/plan-milestone-2/plan-m2-07-repo-and-infra-rollout/01-init-summary#5. CI hiện có|PLAN-M2-07 §6.5 CI]]

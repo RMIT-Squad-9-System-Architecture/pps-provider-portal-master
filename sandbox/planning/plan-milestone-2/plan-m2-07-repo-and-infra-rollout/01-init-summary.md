@@ -8,9 +8,9 @@ updated: 2026-12-15
 # 📦 PLAN-M2-07 - Tóm tắt phần khởi tạo repo (Task 1 → 6)
 
 > [!abstract] Tóm tắt
-> Gộp ngày 2026-12-15 từ các note Task 1 → 6 (bản chi tiết còn trong lịch sử Git của repo master). 11 repo đã tạo, scaffold Spring Boot 4.2.0 / Java 21 và frontend Vite đã merge vào `develop`, CI chạy trên PR và khi merge, Compose local chạy được cấu hình. Còn sót: merge nhánh tách profile, chặn push thẳng, chạy cả stack trên máy. Phần deploy chuyển sang [[sandbox/planning/plan-milestone-2/plan-m2-07-repository-initialization/04-rollout/00-index|Rollout]].
+> Gộp ngày 2026-12-15 từ các note Task 1 → 6 (bản chi tiết còn trong lịch sử Git của repo master). 11 repo đã tạo, scaffold Spring Boot 4.2.0 / Java 21 và frontend Vite đã merge vào `develop`, CI chạy trên PR và khi merge, Compose local chạy được cấu hình. Còn sót: merge nhánh tách profile, chặn push thẳng, chạy cả stack trên máy. Phần deploy chuyển sang [[sandbox/planning/plan-milestone-2/plan-m2-07-repo-and-infra-rollout/04-rollout/00-index|Rollout]].
 
-**Điều hướng:** ⬆ [[sandbox/planning/plan-milestone-2/plan-m2-07-repository-initialization/00-index|PLAN-M2-07]] · Next → [[sandbox/planning/plan-milestone-2/plan-m2-07-repository-initialization/02-pending-questions/00-index|Pending Questions]]
+**Điều hướng:** ⬆ [[sandbox/planning/plan-milestone-2/plan-m2-07-repo-and-infra-rollout/00-index|PLAN-M2-07]] · Next → [[sandbox/planning/plan-milestone-2/plan-m2-07-repo-and-infra-rollout/02-pending-questions/00-index|Pending Questions]]
 
 ## 1. Căn cứ đã chốt
 
@@ -45,13 +45,13 @@ Máy theo [[sandbox/handoffs/handoffs-milestone-2/ho-m2-01-oracle-infrastructure
 
 | Task | Trạng thái | Còn sót |
 |---|---|---|
-| 1. GitHub | ✅ 11 repo private, `develop` mặc định (đổi sang `main`: S1-13, S1-14), PR template, chỉ merge commit, tự xóa nhánh | Chặn push thẳng: [[sandbox/planning/plan-milestone-2/plan-m2-07-repository-initialization/03-branch-protection\|03]] (gói Free) |
+| 1. GitHub | ✅ 11 repo private, `develop` mặc định (đổi sang `main`: S1-13, S1-14), PR template, chỉ merge commit, tự xóa nhánh | Chặn push thẳng: [[sandbox/planning/plan-milestone-2/plan-m2-07-repo-and-infra-rollout/03-branch-protection\|03]] (gói Free) |
 | 2. Backend | ✅ 9 repo Spring merge PR #1; L1 package, Feign (interceptor `Authorization`, circuit breaker, timeout); `/actuator/health` công khai | Code nghiệp vụ |
 | 3. Frontend | ✅ Lint, build, test xanh; branding, i18n, mock account pool | `docker build` trên máy chưa kiểm |
 | 4. Containerize, CI | ✅ Dockerfile multi-stage, user không root, healthcheck; CI `verify` + `docker build` trên PR và khi merge | Build `linux/arm64`, đẩy GHCR: Rollout S1 |
 | 4b. Profile Spring | 🟡 Nhánh `chore/split-config-profiles` đã push ở 9 repo và `pps-deploy`, **chưa mở PR** | Merge ở Rollout S1; bỏ profile `dev` (§4 dưới) |
 | 5. Compose local | 🟡 `pps-deploy/local/` hợp lệ, CI kiểm | Chạy cả stack trên máy (ổ C đầy) |
-| 6. Deploy | ➡️ Chuyển sang [[sandbox/planning/plan-milestone-2/plan-m2-07-repository-initialization/04-rollout/00-index\|Rollout]] | |
+| 6. Deploy | ➡️ Chuyển sang [[sandbox/planning/plan-milestone-2/plan-m2-07-repo-and-infra-rollout/04-rollout/00-index\|Rollout]] | |
 
 ## 4. Profile Spring
 
@@ -84,9 +84,9 @@ Code và `pps-deploy` có comment trích `PLAN-M2-07 <số>`:
 | §6.2, §6.3 | Mẫu Dockerfile | Dockerfile trong từng repo |
 | §6.6 | Compose local | [[technical-documents/devops/01-local-environment\|Local Environment]] |
 | §6.8 | Profile Spring | §4 note này |
-| §10 | Chuyển sang deploy | [[sandbox/planning/plan-milestone-2/plan-m2-07-repository-initialization/04-rollout/00-index\|Rollout]] |
+| §10 | Chuyển sang deploy | [[sandbox/planning/plan-milestone-2/plan-m2-07-repo-and-infra-rollout/04-rollout/00-index\|Rollout]] |
 
 ## 🔗 Liên kết kiến thức
 - [[technical-documents/devops/01-local-environment|Local Environment]]
 - [[technical-documents/git-flow/01-branching-model|Branching Model]]
-- [[sandbox/planning/plan-milestone-2/plan-m2-07-repository-initialization/04-rollout/00-index|Rollout infra và CI/CD]]
+- [[sandbox/planning/plan-milestone-2/plan-m2-07-repo-and-infra-rollout/04-rollout/00-index|Rollout infra và CI/CD]]

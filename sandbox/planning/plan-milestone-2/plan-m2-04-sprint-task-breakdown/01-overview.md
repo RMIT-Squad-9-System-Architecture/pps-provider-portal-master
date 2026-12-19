@@ -34,7 +34,7 @@ updated: 2026-12-09
 
 ## 2. Tuần và sprint
 
-1 sprint = 1 tuần (AGENTS §3). Sprint 3 đã mở ngày 07/12 nên kéo dài tới hết T1 (15/12); từ Sprint 4 ngày trùng đúng tuần của PLAN-M2-03. Bảng này là **đề xuất** (PQ-401).
+1 sprint = 1 tuần (AGENTS §3). Sprint 3 đã mở ngày 07/12 nên kéo dài tới hết T1 (15/12); từ Sprint 4 ngày trùng đúng tuần của PLAN-M2-03. Bảng này là **đề xuất** (PQ-401, hủy 2026-12-19).
 
 | Sprint | Tuần PLAN-M2-03 | Ngày | Chủ đề | Cổng cuối sprint |
 |---|---|---|---|---|

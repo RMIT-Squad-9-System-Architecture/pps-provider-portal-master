@@ -16,7 +16,7 @@ updated: 2026-12-15
 | Nhánh | Nơi chạy | Khi nào | Test |
 |---|---|---|---|
 | `feature/*`, `fix/*` | Laptop (Compose, profile `local`), runner GitHub Actions | Mở hoặc cập nhật PR | Build, unit, contract, `docker build` |
-| `main` | VM Oracle (profile `prod`), theo [[sandbox/planning/plan-milestone-2/plan-m2-07-repository-initialization/04-rollout/01-cicd-design\|Thiết kế CI/CD]] | Mỗi lần merge PR | Health check sau deploy; lỗi thì tự về bản trước (R3) |
+| `main` | VM Oracle (profile `prod`), theo [[sandbox/planning/plan-milestone-2/plan-m2-07-repo-and-infra-rollout/04-rollout/01-cicd-design\|Thiết kế CI/CD]] | Mỗi lần merge PR | Health check sau deploy; lỗi thì tự về bản trước (R3) |
 
 ```mermaid
 flowchart LR
@@ -45,4 +45,4 @@ Theo [[technical-documents/devops/02-domain-strategy|Domain strategy]]: `app-pp.
 
 ## 🔗 Liên kết kiến thức
 - [[sandbox/planning/plan-milestone-2/plan-m2-01-deployment-research/09-pending-questions/05-closed-history|PLAN-M2-01 PQ-122]]
-- [[sandbox/planning/plan-milestone-2/plan-m2-07-repository-initialization/02-pending-questions/02-closed-history|PLAN-M2-07 PQ-817]]
+- [[sandbox/planning/plan-milestone-2/plan-m2-07-repo-and-infra-rollout/02-pending-questions/02-closed-history|PLAN-M2-07 PQ-817]]

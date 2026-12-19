@@ -31,7 +31,7 @@ updated: 2026-12-17
 | Đã xong | GĐ0: phương án đổi sang Oracle (PQ-121), một môi trường main (PQ-122), một tài khoản Pay-As-You-Go không đóng tiền (PQ-123), domain `roomscanner.me` (PQ-106). GĐ1 🟢 2026-12-16: tài khoản PP, 4 VM, IAM, quota, budget, Docker, user SSH (2026-12-13, [[sandbox/handoffs/handoffs-milestone-2/ho-m2-01-oracle-infrastructure/00-index\|HO-M2-01]]), DNS `roomscanner.me`, SSH Máy 4, Máy 6. GĐ2 🟢 2026-12-17: Compose local một lệnh (`pps-deploy/local`), bảng RAM, CPU đo trên VM (§3 GĐ2) |
 | Việc tiếp theo | 1) Một luồng service → Kafka → service (feature đầu tiên dùng Kafka) để đóng GĐ3 · 2) CP deploy lại lên Máy 4 mới (Lam, gói bàn giao 2026-12-16) · 3) Seed data (GĐ4) · 4) Giám sát: S7 Datadog (PQ-124) |
 | Đang chặn | Phần PP: không. Phần CP của GĐ3 (VM CP trong tailnet, Gateway CP trên Máy 4) do Lam làm |
-| Thực thi | Chi tiết code CI/CD và guide từng bước trên VM: [[sandbox/planning/plan-milestone-2/plan-m2-07-repository-initialization/04-rollout/00-index\|PLAN-M2-07 Rollout]] (S0 đóng GĐ1; S1 → S3 ứng GĐ2, GĐ3; S4 → S6 ứng GĐ3, GĐ4) |
+| Thực thi | Chi tiết code CI/CD và guide từng bước trên VM: [[sandbox/planning/plan-milestone-2/plan-m2-07-repo-and-infra-rollout/04-rollout/00-index\|PLAN-M2-07 Rollout]] (S0 đóng GĐ1; S1 → S3 ứng GĐ2, GĐ3; S4 → S6 ứng GĐ3, GĐ4) |
 | Cập nhật | 2026-12-17 |
 
 Phần GCP của các giai đoạn bên dưới giữ làm lịch sử; tương ứng Oracle ở [[sandbox/planning/plan-milestone-2/plan-m2-01-deployment-research/10-oracle-infrastructure|note 10]].

@@ -56,5 +56,5 @@ Namecheap vẫn giữ 8 bản ghi cũ trong Advanced DNS, nên quay lui chỉ l�
 
 ## 🔗 Liên kết kiến thức
 - [[technical-documents/devops/02-domain-strategy|Domain Strategy]]
-- [[sandbox/planning/plan-milestone-2/plan-m2-07-repository-initialization/02-pending-questions/02-closed-history|PQ-819]]
-- [[sandbox/planning/plan-milestone-2/plan-m2-07-repository-initialization/04-rollout/12-infra-gap-review|Rà soát infra 2026-12-18]]
+- [[sandbox/planning/plan-milestone-2/plan-m2-07-repo-and-infra-rollout/02-pending-questions/02-closed-history|PQ-819]]
+- [[sandbox/planning/plan-milestone-2/plan-m2-07-repo-and-infra-rollout/04-rollout/12-infra-gap-review|Rà soát infra 2026-12-18]]

@@ -13,7 +13,7 @@ updated: 2026-12-15
 **Điều hướng:** ⬆ [[sandbox/handoffs/handoffs-milestone-2/ho-m2-01-oracle-infrastructure/06-team-runbooks/00-index|06 Runbook]]
 
 > [!tip] Làm theo guide từng bước
-> Từ 2026-12-15 các việc ở đây làm theo [[sandbox/planning/plan-milestone-2/plan-m2-07-repository-initialization/04-rollout/00-index|PLAN-M2-07 Rollout]] (code CI/CD, guide S0 → S6) và ghi trạng thái ở [[sandbox/planning/plan-milestone-2/plan-m2-07-repository-initialization/05-plan-status-tracking|Plan Status Tracking]].
+> Từ 2026-12-15 các việc ở đây làm theo [[sandbox/planning/plan-milestone-2/plan-m2-07-repo-and-infra-rollout/04-rollout/00-index|PLAN-M2-07 Rollout]] (code CI/CD, guide S0 → S6) và ghi trạng thái ở [[sandbox/planning/plan-milestone-2/plan-m2-07-repo-and-infra-rollout/05-plan-status-tracking|Plan Status Tracking]].
 
 ## 📚 Danh sách
 

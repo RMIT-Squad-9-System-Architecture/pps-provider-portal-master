@@ -10,7 +10,7 @@ updated: 2026-12-15
 > [!abstract] TL;DR
 > Ba việc: (1) S6, kiểm một request đi hết FE → Gateway → service → Kafka làm bằng chứng GĐ3; (2) mỗi ngày chạy `scripts/status.sh` từ laptop để xem container, RAM, đĩa của 6 máy; (3) bảng xử lý sự cố hay gặp. Giám sát bằng OCI Monitoring chờ PQ-124 (PLAN-M2-01).
 
-**Điều hướng:** ⬆ [[sandbox/planning/plan-milestone-2/plan-m2-07-repository-initialization/04-rollout/00-index|Rollout]] · ← Prev [[sandbox/planning/plan-milestone-2/plan-m2-07-repository-initialization/04-rollout/06-guide-s5-m5-pms|06 Máy 5]]
+**Điều hướng:** ⬆ [[sandbox/planning/plan-milestone-2/plan-m2-07-repo-and-infra-rollout/04-rollout/00-index|Rollout]] · ← Prev [[sandbox/planning/plan-milestone-2/plan-m2-07-repo-and-infra-rollout/04-rollout/06-guide-s5-m5-pms|06 Máy 5]]
 
 ## 1. S6 - Kiểm đầu cuối
 
@@ -25,11 +25,11 @@ updated: 2026-12-15
 | 7 | Rolling | Deploy lại `account`, gọi liên tục mục 3 trong lúc chạy | Không có request lỗi |
 | 8 | Shared PMS | `curl https://pms.roomscanner.me/api/v1/status` vài lần, từ laptop và từ container `pms-integration-service` Máy 2 (`docker exec ... wget -qO-`) | Health `UP`, `instance` đổi giữa `pms-1`, `pms-2` |
 
-Ghi kết quả (ảnh, output đã bỏ IP) vào GitHub issue, link vào nhật ký [[sandbox/planning/plan-milestone-2/plan-m2-01-deployment-research/02-roadmap#5. Nhật ký giai đoạn|Roadmap §5]] làm bằng chứng GĐ3; đổi S6-1 → S6-8 ở [[sandbox/planning/plan-milestone-2/plan-m2-07-repository-initialization/05-plan-status-tracking|Plan Status Tracking]].
+Ghi kết quả (ảnh, output đã bỏ IP) vào GitHub issue, link vào nhật ký [[sandbox/planning/plan-milestone-2/plan-m2-01-deployment-research/02-roadmap#5. Nhật ký giai đoạn|Roadmap §5]] làm bằng chứng GĐ3; đổi S6-1 → S6-8 ở [[sandbox/planning/plan-milestone-2/plan-m2-07-repo-and-infra-rollout/05-plan-status-tracking|Plan Status Tracking]].
 
 ## 2. Kiểm hằng ngày (5 phút)
 
-Sau S7: mở dashboard Datadog `PPS Main - Overview` trước; email từ monitor thay phần lớn việc dò tay ([[sandbox/planning/plan-milestone-2/plan-m2-07-repository-initialization/04-rollout/09-guide-s7-datadog\|Guide S7]]). `status.sh` dùng khi cần chi tiết hoặc Datadog chưa có máy đó.
+Sau S7: mở dashboard Datadog `PPS Main - Overview` trước; email từ monitor thay phần lớn việc dò tay ([[sandbox/planning/plan-milestone-2/plan-m2-07-repo-and-infra-rollout/04-rollout/09-guide-s7-datadog\|Guide S7]]). `status.sh` dùng khi cần chi tiết hoặc Datadog chưa có máy đó.
 
 ```bash
 cd codebase/pps-deploy

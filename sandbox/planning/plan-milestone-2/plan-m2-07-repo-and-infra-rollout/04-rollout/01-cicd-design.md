@@ -10,7 +10,7 @@ updated: 2026-12-15
 > [!abstract] Tóm tắt
 > Merge vào `main` của một repo service → CI build image `linux/arm64`, đẩy GHCR với tag `sha-<7>` → báo repo `pps-deploy` → workflow `deploy.yml` SSH bằng user `deploy`, đồng bộ Compose và `.env` của máy, kéo image, chờ healthcheck, lỗi thì quay về tag cũ; Máy 1 xanh rồi mới tới Máy 2 (R3, R4). Hạ tầng (Máy 6, Kafka và Edge Proxy ở Máy 4, Máy 5) **không** qua CI: Compose nằm trong `pps-deploy`, người dùng chạy tay theo guide (C5, R6).
 
-**Điều hướng:** ⬆ [[sandbox/planning/plan-milestone-2/plan-m2-07-repository-initialization/04-rollout/00-index|Rollout]] · Next → [[sandbox/planning/plan-milestone-2/plan-m2-07-repository-initialization/04-rollout/02-guide-s0-prepare|02 Guide S0]]
+**Điều hướng:** ⬆ [[sandbox/planning/plan-milestone-2/plan-m2-07-repo-and-infra-rollout/04-rollout/00-index|Rollout]] · Next → [[sandbox/planning/plan-milestone-2/plan-m2-07-repo-and-infra-rollout/04-rollout/02-guide-s0-prepare|02 Guide S0]]
 
 ## 1. Luồng
 

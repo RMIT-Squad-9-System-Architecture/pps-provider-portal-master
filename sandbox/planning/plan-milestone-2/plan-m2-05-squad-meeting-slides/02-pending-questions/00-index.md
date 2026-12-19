@@ -14,14 +14,14 @@ aliases: [PLAN-M2-05 Pending Questions]
 
 | Số mục mở | Đã chốt | Phần plan bị chặn |
 |---|---|---|
-| 1 | 1 | Không chặn |
+| 0 | 2 | Không chặn |
 
 ## 📚 Danh sách
 
 | # | Note | Nội dung |
 |---|---|---|
-| 01 | [[sandbox/planning/plan-milestone-2/plan-m2-05-squad-meeting-slides/02-pending-questions/01-open-questions\|Open Questions]] | PQ-602 |
-| 02 | [[sandbox/planning/plan-milestone-2/plan-m2-05-squad-meeting-slides/02-pending-questions/02-closed-history\|Đã chốt]] | PQ-601 |
+| 01 | [[sandbox/planning/plan-milestone-2/plan-m2-05-squad-meeting-slides/02-pending-questions/01-open-questions\|Open Questions]] | Không còn câu mở |
+| 02 | [[sandbox/planning/plan-milestone-2/plan-m2-05-squad-meeting-slides/02-pending-questions/02-closed-history\|Đã chốt]] | PQ-601, PQ-602 |
 
 ## 🔗 Liên kết kiến thức
 - [[sandbox/status-tracking|Status Tracking]]

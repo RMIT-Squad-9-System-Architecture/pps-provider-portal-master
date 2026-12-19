@@ -10,7 +10,7 @@ updated: 2026-12-15
 > [!abstract] TL;DR
 > Sáu việc, làm từ laptop (Git Bash, đứng ở gốc repo master), chỉ bước 2 cần vào VM. Xong S0 là đóng được GĐ1 của PLAN-M2-01 (còn thiếu DNS). Mỗi bước có lệnh **Kiểm**: đúng kết quả mới đi tiếp.
 
-**Điều hướng:** ⬆ [[sandbox/planning/plan-milestone-2/plan-m2-07-repository-initialization/04-rollout/00-index|Rollout]] · ← Prev [[sandbox/planning/plan-milestone-2/plan-m2-07-repository-initialization/04-rollout/01-cicd-design|01 CI/CD]] · Next → [[sandbox/planning/plan-milestone-2/plan-m2-07-repository-initialization/04-rollout/03-guide-s2-m6-database|03 Máy 6]]
+**Điều hướng:** ⬆ [[sandbox/planning/plan-milestone-2/plan-m2-07-repo-and-infra-rollout/04-rollout/00-index|Rollout]] · ← Prev [[sandbox/planning/plan-milestone-2/plan-m2-07-repo-and-infra-rollout/04-rollout/01-cicd-design|01 CI/CD]] · Next → [[sandbox/planning/plan-milestone-2/plan-m2-07-repo-and-infra-rollout/04-rollout/03-guide-s2-m6-database|03 Máy 6]]
 
 ## Bước 1. SSH được vào Máy 4, 5, 6
 
@@ -51,7 +51,7 @@ sudo chmod 440 /etc/sudoers.d/93-minh && sudo visudo -cf /etc/sudoers.d/93-minh
 
 ## Bước 3. DNS `roomscanner.me` (W5)
 
-Tách thành bước riêng: [[sandbox/planning/plan-milestone-2/plan-m2-07-repository-initialization/04-rollout/08-guide-s0b-domain-dns|Guide S0b Domain và DNS]] (domain strategy, bấm từng mục trên Namecheap, bàn giao CP). Làm song song với S0 được.
+Tách thành bước riêng: [[sandbox/planning/plan-milestone-2/plan-m2-07-repo-and-infra-rollout/04-rollout/08-guide-s0b-domain-dns|Guide S0b Domain và DNS]] (domain strategy, bấm từng mục trên Namecheap, bàn giao CP). Làm song song với S0 được.
 
 ## Bước 4. Hai token GitHub (PQ-810)
 
@@ -90,7 +90,7 @@ Gửi một tin: "Luong Chi Bach giữ phần chung Máy 4 (Kafka, Edge Proxy) t
 
 ## Xong S0
 
-Báo Claude: "S0 xong". Claude cập nhật [[sandbox/planning/plan-milestone-2/plan-m2-01-deployment-research/02-roadmap#1. Con trỏ hiện tại|Roadmap §1]] (đóng GĐ1) và đổi S0-1 → S0-6 ở [[sandbox/planning/plan-milestone-2/plan-m2-07-repository-initialization/05-plan-status-tracking|Plan Status Tracking]]. Làm xong bước nào có thể tự đổi ngay ở đó.
+Báo Claude: "S0 xong". Claude cập nhật [[sandbox/planning/plan-milestone-2/plan-m2-01-deployment-research/02-roadmap#1. Con trỏ hiện tại|Roadmap §1]] (đóng GĐ1) và đổi S0-1 → S0-6 ở [[sandbox/planning/plan-milestone-2/plan-m2-07-repo-and-infra-rollout/05-plan-status-tracking|Plan Status Tracking]]. Làm xong bước nào có thể tự đổi ngay ở đó.
 
 ## 🔗 Liên kết kiến thức
 - [[sandbox/handoffs/handoffs-milestone-2/ho-m2-01-oracle-infrastructure/05-machine-access-guide|05 Tra cứu máy]]

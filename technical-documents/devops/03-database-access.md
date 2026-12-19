@@ -105,8 +105,8 @@ Quy tắc: cổng laptop = cổng Máy 6 + 10000. Nguồn: `machines/m6/compose.
 - Không mở cổng database ra public, không dựng pgAdmin web hay Kibana trên VM (PQ-815).
 
 ## 🔗 Liên kết kiến thức
-- [[sandbox/planning/plan-milestone-2/plan-m2-07-repository-initialization/04-rollout/10-guide-db-viewer|Guide S8 (rollout, Redis Insight, Elasticsearch)]]
-- [[sandbox/planning/plan-milestone-2/plan-m2-07-repository-initialization/02-pending-questions/02-closed-history|PQ-815 (xem DB bằng app desktop qua SSH)]]
-- [[sandbox/planning/plan-milestone-2/plan-m2-07-repository-initialization/04-rollout/03-guide-s2-m6-database|Guide S2 Máy 6]]
+- [[sandbox/planning/plan-milestone-2/plan-m2-07-repo-and-infra-rollout/04-rollout/10-guide-db-viewer|Guide S8 (rollout, Redis Insight, Elasticsearch)]]
+- [[sandbox/planning/plan-milestone-2/plan-m2-07-repo-and-infra-rollout/02-pending-questions/02-closed-history|PQ-815 (xem DB bằng app desktop qua SSH)]]
+- [[sandbox/planning/plan-milestone-2/plan-m2-07-repo-and-infra-rollout/04-rollout/03-guide-s2-m6-database|Guide S2 Máy 6]]
 - [[technical-documents/devops/01-local-environment|Local Environment (database trên laptop, không cần tunnel)]]
 - `pps-deploy` README, mục Scripts: `db-tunnel.sh`, `setup-db-viewer.ps1` ([#15](https://github.com/RMIT-Squad-9-System-Architecture/pps-deploy/pull/15), [#16](https://github.com/RMIT-Squad-9-System-Architecture/pps-deploy/pull/16))
