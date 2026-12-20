@@ -9,54 +9,34 @@ updated: 2026-12-20
 # 🧩 Sprint 5 - Breakdown theo domain màn (Mục lục)
 
 > [!abstract] Phạm vi
-> 7 domain, mỗi domain là một nhóm màn của `pps-provider-client`. Một domain gồm **cả việc nối màn lẫn mọi backend màn đó cần**, kể cả phần không nhìn thấy (outbox, consumer, replica). Việc backend không có màn nằm ở [[sandbox/planning/plan-milestone-2/plan-m2-08-sprint-5-task-breakdown/03-non-screen-backlog|03 Backlog không màn]].
+> 7 domain, mỗi domain là một nhóm màn của `pps-provider-client`. Một domain gồm việc nối màn **và mọi backend liên quan**, kể cả phần không nhìn thấy: outbox, consumer, replica, bảo mật, và việc phục vụ CP qua Kafka.
 
 **Điều hướng:** ⬆ [[sandbox/planning/plan-milestone-2/plan-m2-08-sprint-5-task-breakdown/00-index|🏠 PLAN-M2-08]]
 
 ## 📚 Danh sách
 
-| # | Domain | Màn | Epic chạm tới | Task | Giờ |
-|---|---|---|---|---|---|
-| 01 | [[sandbox/planning/plan-milestone-2/plan-m2-08-sprint-5-task-breakdown/02-screen-domains/01-auth-profile\|Auth & Profile]] | Đăng nhập, đăng ký, kích hoạt, Profile | M2-02, M2-01, M2-10 | S5-06 → S5-21 | 47 h |
-| 02 | [[sandbox/planning/plan-milestone-2/plan-m2-08-sprint-5-task-breakdown/02-screen-domains/02-dashboard-notifications\|Tổng quan & thông báo]] | Tổng quan, chuông | (dùng API của 03, 05, 06, 07) | S5-22 → S5-23 | 3.5 h |
-| 03 | [[sandbox/planning/plan-milestone-2/plan-m2-08-sprint-5-task-breakdown/02-screen-domains/03-properties\|Properties]] | Properties, Room detail | M2-05 | S5-24 → S5-30 | 24.5 h |
-| 04 | [[sandbox/planning/plan-milestone-2/plan-m2-08-sprint-5-task-breakdown/02-screen-domains/04-discounts\|Discounts]] | Discounts | M2-05 | S5-31 → S5-32 | 6 h |
-| 05 | [[sandbox/planning/plan-milestone-2/plan-m2-08-sprint-5-task-breakdown/02-screen-domains/05-bookings\|Bookings]] | Bookings | M2-07 | S5-33 → S5-37 | 15 h |
-| 06 | [[sandbox/planning/plan-milestone-2/plan-m2-08-sprint-5-task-breakdown/02-screen-domains/06-ratings\|Ratings]] | Ratings | M2-08 | S5-38 → S5-41 | 9.5 h |
-| 07 | [[sandbox/planning/plan-milestone-2/plan-m2-08-sprint-5-task-breakdown/02-screen-domains/07-pms\|PMS]] | PMS | M2-04 | S5-42 → S5-45 | 11.5 h |
-| | **Tổng** | | | **40 task** | **117 h** |
+| # | Domain | Màn | Phần ẩn chính | Task | Giờ | PIC | Deadline |
+|---|---|---|---|---|---|---|---|
+| 01 | [[sandbox/planning/plan-milestone-2/plan-m2-08-sprint-5-task-breakdown/02-screen-domains/01-auth-profile\|Auth & Profile]] | Đăng nhập, đăng ký, Profile | Discovery, Gateway, security filter, rate limit, partner key, Kafka ACL | S5-06 → S5-25 | 58.5 h | Tran Nhat Minh | 23/12 23:59 |
+| 02 | [[sandbox/planning/plan-milestone-2/plan-m2-08-sprint-5-task-breakdown/02-screen-domains/02-dashboard-notifications\|Tổng quan & thông báo]] | Tổng quan, chuông | Không (dùng API của D03, D05, D06, D07) | S5-26 → S5-27 | 3.5 h | `[CẦN ĐIỀN]` | `[CẦN ĐIỀN]` |
+| 03 | [[sandbox/planning/plan-milestone-2/plan-m2-08-sprint-5-task-breakdown/02-screen-domains/03-properties\|Properties & Search]] | Properties, Room detail | Event chi nhánh, listing; Search Service | S5-28 → S5-38 | 38 h | Tran Dinh Hai | 23/12 23:59 |
+| 04 | [[sandbox/planning/plan-milestone-2/plan-m2-08-sprint-5-task-breakdown/02-screen-domains/04-discounts\|Discounts]] | Discounts | Chính sách giảm giá cho Booking | S5-39 → S5-40 | 6 h | Tran Dinh Hai | 26/12 12:00 |
+| 05 | [[sandbox/planning/plan-milestone-2/plan-m2-08-sprint-5-task-breakdown/02-screen-domains/05-bookings\|Bookings]] | Bookings | Booking từ CP, giữ phòng, inventory | S5-41 → S5-46 | 20 h | Tran Dinh Hai | 23/12 23:59 |
+| 06 | [[sandbox/planning/plan-milestone-2/plan-m2-08-sprint-5-task-breakdown/02-screen-domains/06-ratings\|Ratings & Event]] | Ratings | Hỏi CP, rating summary, Event Notification | S5-47 → S5-53 | 17 h | Tran Dinh Hai | 23/12 23:59 |
+| 07 | [[sandbox/planning/plan-milestone-2/plan-m2-08-sprint-5-task-breakdown/02-screen-domains/07-pms\|PMS]] | PMS | Replica, chặn khi hết hạn | S5-54 → S5-57 | 11.5 h | Tran Nhat Minh | 27/12 12:00 |
+|  | **Tổng** |  |  | **52 task** | **154.5 h** |  |  |
 
-Khung app (shell, routing, API client, i18n, `/privacy`) đã xong: [[sandbox/planning/plan-milestone-2/plan-m2-09-web-app-shell/00-index|PLAN-M2-09]].
+Khung app (shell, routing, API client, i18n, `/privacy`) đã xong ở [[sandbox/planning/plan-milestone-2/plan-m2-09-web-app-shell/00-index|PLAN-M2-09]].
 
 ## 📐 Quy ước một note domain
 
-- **Màn:** UI mock đã có ([[sandbox/planning/plan-milestone-2/plan-m2-10-ui-mock-screen-acceptance/01-screen-acceptance|PLAN-M2-10]]). Việc FE còn lại là bỏ nhánh mock trong `components/<pkg>/service/*Service.ts`, nối API thật, sửa chỗ lệch contract.
-- **Backend ẩn:** việc không thấy trên màn nhưng màn cần mới chạy đúng (ví dụ PMS cần replica provider, chi nhánh, phòng).
-- **Infra + seed:** topic, biến môi trường, seed của service đó; người làm domain tự mở PR `pps-deploy`.
-- Đụng code domain khác: hai người tự trao đổi rồi rebase nhánh của nhau, không chờ điều phối.
+| Mục | Nội dung |
+|---|---|
+| Màn | UI mock đã có ([[sandbox/planning/plan-milestone-2/plan-m2-10-ui-mock-screen-acceptance/01-screen-acceptance\|PLAN-M2-10]]). Việc FE còn lại: bỏ nhánh mock trong `components/<pkg>/service/*Service.ts`, nối API thật |
+| Ẩn | Việc không thấy trên màn nhưng cần để màn, CP hoặc service khác chạy đúng |
+| Mức | 🔴 bắt buộc cho nghiệm thu 29/12 · 🟡 được trễ sang Sprint 6 |
+| Infra + seed | Topic, biến môi trường, seed của service đó; người làm domain tự mở PR `pps-deploy` |
+| Sau Sprint 5 | Mỗi note ghi cuối §2 các US của domain chưa vào Sprint 5 |
+| Đụng nhau | Hai người tự trao đổi rồi rebase nhánh của nhau |
 
-## 🔗 Phụ thuộc giữa các domain
-
-```mermaid
-flowchart LR
-    A["01 Auth & Profile<br/>Gateway, JWE"]
-    P["03 Properties"]
-    D["04 Discounts"]
-    B["05 Bookings"]
-    R["06 Ratings"]
-    M["07 PMS"]
-    O["02 Tổng quan<br/>& thông báo"]
-    A --> P --> D
-    P --> B
-    A --> R
-    A --> M
-    P --> M
-    P --> O
-    B --> O
-    R --> O
-    M --> O
-    style A fill:#1F618D,stroke:#154360,color:#ffffff
-    style O fill:#fdebd0,stroke:#e67e22,color:#1a1a1a
-```
-
-Chi tiết từng task: [[sandbox/planning/plan-milestone-2/plan-m2-08-sprint-5-task-breakdown/05-dependencies|05 Dependencies]].
+Thứ tự làm và việc song song: [[sandbox/planning/plan-milestone-2/plan-m2-08-sprint-5-task-breakdown/04-dependencies|04 Dependencies]].

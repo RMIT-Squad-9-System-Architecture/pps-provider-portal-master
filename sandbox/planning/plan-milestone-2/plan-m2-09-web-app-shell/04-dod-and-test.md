@@ -52,5 +52,5 @@ Mở http://localhost:5173, chọn tài khoản mẫu ở trang login. Điện t
 | M2-03.1 #176 | Mục 5 đạt |
 
 ## 🔗 Liên kết kiến thức
-- [[sandbox/planning/plan-milestone-2/plan-m2-08-sprint-5-task-breakdown/06-definition-of-done|PLAN-M2-08 Definition of Done]]
+- [[sandbox/planning/plan-milestone-2/plan-m2-08-sprint-5-task-breakdown/05-definition-of-done|PLAN-M2-08 Definition of Done]]
 - [[sandbox/planning/plan-milestone-2/plan-m2-09-web-app-shell/02-current-state|02 Hiện trạng]]

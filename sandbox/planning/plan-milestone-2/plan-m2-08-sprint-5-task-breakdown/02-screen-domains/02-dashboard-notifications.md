@@ -15,16 +15,16 @@ updated: 2026-12-20
 
 **Điều hướng:** ⬆ [[sandbox/planning/plan-milestone-2/plan-m2-08-sprint-5-task-breakdown/02-screen-domains/00-index|🧩 Screen Domains]] · ← Prev [[sandbox/planning/plan-milestone-2/plan-m2-08-sprint-5-task-breakdown/02-screen-domains/01-auth-profile|D01 Auth]] · Next → [[sandbox/planning/plan-milestone-2/plan-m2-08-sprint-5-task-breakdown/02-screen-domains/03-properties|D03 Properties]]
 
-Plan của domain: [[sandbox/planning/plan-milestone-2/plan-m2-12-domain-dashboard-notifications/00-index|PLAN-M2-12]] (người làm domain tự thêm note)
+Plan của domain: [[sandbox/planning/plan-milestone-2/plan-m2-12-d02-dashboard-notifications/00-index|PLAN-M2-12]] (người làm domain tự thêm note)
 
 ## 1. Luồng
 
 ```mermaid
 flowchart LR
-    P["D03 Phòng, số trống"] --> DB["📊 Tổng quan<br/>S5-22"]
+    P["D03 Phòng, số trống"] --> DB["📊 Tổng quan<br/>S5-26"]
     R["D06 Rating summary"] --> DB
     M["D07 Gói PMS"] --> DB
-    B["D05 Booking chờ duyệt"] --> BELL["🔔 Chuông<br/>S5-23"]
+    B["D05 Booking chờ duyệt"] --> BELL["🔔 Chuông<br/>S5-27"]
     M --> BELL
     R --> BELL
     style DB fill:#1F618D,stroke:#154360,color:#ffffff
@@ -33,15 +33,17 @@ flowchart LR
 
 ## 2. Việc
 
-| ID | Việc | US | Loại | Deadline | Giờ |
-|---|---|---|---|---|---|
-| S5-22 | Tổng quan nối API: công suất, điểm, gói PMS | Epic M2-11 | Màn | 29/12 12:00 | 2 h |
-| S5-23 | Chuông nối API: booking chờ, PMS sắp hết hạn, đánh giá mới | Epic M2-11 | Màn | 29/12 12:00 | 1.5 h |
-| | **Tổng** | | | | **3.5 h** |
+Mức: 🔴 bắt buộc cho nghiệm thu 29/12 · 🟡 được trễ sang Sprint 6.
+
+| ID | Việc | US | Loại | Mức | Deadline | Giờ |
+|---|---|---|---|---|---|---|
+| S5-26 | Tổng quan nối API: công suất, điểm, gói PMS | Epic M2-11 | Màn | 🔴 | 29/12 12:00 | 2 h |
+| S5-27 | Chuông nối API: booking chờ, PMS sắp hết hạn, đánh giá mới | Epic M2-11 | Màn | 🔴 | 29/12 12:00 | 1.5 h |
+| | **Tổng** | | | | | **3.5 h** |
 
 ## 3. Chi tiết task
 
-### S5-22 Tổng quan
+### S5-26 Tổng quan
 
 | Phần | Nội dung |
 |---|---|
@@ -49,7 +51,7 @@ flowchart LR
 | 🔧 Sửa | `usePropertyOverview`, `useRatingSummary`, `PmsKpi` dùng API thật |
 | 🔍 Kiểm | Số khớp màn Properties, Ratings, PMS; `owner.global` thấy trạng thái trống |
 
-### S5-23 Chuông
+### S5-27 Chuông
 
 | Phần | Nội dung |
 |---|---|

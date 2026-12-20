@@ -6,7 +6,7 @@ aliases: [PLAN-M2-08 Pending Questions]
 # ❓ PLAN-M2-08 - Pending Questions (Mục lục)
 
 > [!abstract] Phạm vi
-> Câu hỏi của PLAN-M2-08, mã từ **PQ-901**, mã kế tiếp **PQ-905**. Đang mở **1/4**.
+> Câu hỏi của PLAN-M2-08, mã từ **PQ-901**, mã kế tiếp **PQ-906**. Đang mở **2/5**.
 
 **Điều hướng:** ⬆ [[sandbox/planning/plan-milestone-2/plan-m2-08-sprint-5-task-breakdown/00-index|🏠 PLAN-M2-08]]
 
@@ -14,8 +14,8 @@ aliases: [PLAN-M2-08 Pending Questions]
 
 | # | Note | Nội dung |
 |---|---|---|
-| 01 | [[sandbox/planning/plan-milestone-2/plan-m2-08-sprint-5-task-breakdown/07-pending-questions/01-open-questions\|Open Questions]] | Câu đang mở |
-| 02 | [[sandbox/planning/plan-milestone-2/plan-m2-08-sprint-5-task-breakdown/07-pending-questions/02-closed-history\|Closed History]] | Câu đã chốt kèm nguồn |
+| 01 | [[sandbox/planning/plan-milestone-2/plan-m2-08-sprint-5-task-breakdown/06-pending-questions/01-open-questions\|Open Questions]] | Câu đang mở |
+| 02 | [[sandbox/planning/plan-milestone-2/plan-m2-08-sprint-5-task-breakdown/06-pending-questions/02-closed-history\|Closed History]] | Câu đã chốt kèm nguồn |
 
 ## 🔗 Liên kết kiến thức
 - [[sandbox/planning/plan-milestone-2/plan-m2-04-sprint-task-breakdown/05-pending-questions/00-index|PLAN-M2-04 Pending Questions]]

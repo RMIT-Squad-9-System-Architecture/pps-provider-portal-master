@@ -128,4 +128,4 @@ Mọi màn: đổi ngôn ngữ en, vi, th; giao diện tối; 3 cỡ màn hình 
 Mỗi `components/<pkg>/service/*Service.ts` có nhánh `if (isMockEnabled())` gọi `src/mocks/api/*`. PIC Epic giữ chữ ký hàm, sửa URL nếu contract khác, tắt mock bằng `VITE_USE_MOCK=false`. Mock lặp lại luật validate để kiểm "backend chặn khi bỏ qua frontend" trước khi có service.
 
 ## 🔗 Liên kết kiến thức
-- [[sandbox/planning/plan-milestone-2/plan-m2-08-sprint-5-task-breakdown/06-definition-of-done|PLAN-M2-08 DoD]]
+- [[sandbox/planning/plan-milestone-2/plan-m2-08-sprint-5-task-breakdown/05-definition-of-done|PLAN-M2-08 DoD]]
