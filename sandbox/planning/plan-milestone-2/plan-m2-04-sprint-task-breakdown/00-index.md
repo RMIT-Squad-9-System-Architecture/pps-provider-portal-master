@@ -24,6 +24,9 @@ updated: 2026-12-09
 
 Mã 04 để dành cho backlog sprint kế tiếp (Sprint 4), tạo ở Sprint Planning của sprint đó.
 
+> [!note] Từ Sprint 5 (2026-12-19)
+> Sprint 3, 4 chỉ kịp infra và PMS Integration, không có backlog Sprint 4. Backlog Sprint 5 nằm ở [[sandbox/planning/plan-milestone-2/plan-m2-08-sprint-5-task-breakdown/00-index|PLAN-M2-08]]; bảng tuần → sprint và Sprint Allocation ở đây chờ đồng bộ (task S5-03).
+
 ```mermaid
 flowchart LR
     M3["PLAN-M2-03 lịch 5 tuần"] -->|"đổi thì đổi theo"| O["01 Overview"]

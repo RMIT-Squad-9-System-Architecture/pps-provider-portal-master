@@ -19,6 +19,7 @@ aliases: [Technical Documents, Technical Updates]
 | 04 | [[technical-documents/devops/00-index\|DevOps]] | Registry biến/cấu hình kiểm soát build và deploy |
 | 05 | [[technical-documents/external-systems/00-index\|External Systems]] | Tích hợp và phụ thuộc hệ thống bên ngoài, gồm catalog Kafka PP D06 |
 | 06 | [[technical-documents/sdd/00-index\|SDD]] | Software Design Description và tài liệu thiết kế |
+| 07 | [[technical-documents/git-flow/00-index\|Git Flow]] | Nhánh, môi trường deploy, release (PLAN-M2-06), dùng CI và kiểm tra sức khỏe nhánh |
 
 ## 🔗 Liên kết kiến thức
 - [[design-rationales/00-index|Design Rationales]]

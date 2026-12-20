@@ -15,12 +15,12 @@ aliases: [PLAN-M2-01 Pending Questions, Câu hỏi chờ chốt PLAN-M2-01]
 | # | Note | Ai chốt | Nội dung | Còn mở |
 |---|---|---|---|---|
 | 01 | [[sandbox/planning/plan-milestone-2/plan-m2-01-deployment-research/09-pending-questions/01-lecturer-questions\|Hỏi thầy]] | Thầy | Mạng/lịch phỏng vấn, Máy 6 | 2 (không chặn) |
-| 02 | [[sandbox/planning/plan-milestone-2/plan-m2-01-deployment-research/09-pending-questions/02-pp-team\|Team PP / người dùng]] | Team PP, người dùng | Tài khoản, domain, đường ra, registry, go/no-go k3s, cách lùi, FE → Gateway | 5 |
+| 02 | [[sandbox/planning/plan-milestone-2/plan-m2-01-deployment-research/09-pending-questions/02-pp-team\|Team PP / người dùng]] | Team PP, người dùng | Tài khoản, domain, đường ra, registry, go/no-go k3s, cách lùi, FE → Gateway | 4 |
 | 03 | [[sandbox/planning/plan-milestone-2/plan-m2-01-deployment-research/09-pending-questions/03-cp-team\|Team CP]] | Team CP | Xác nhận Final Plan (PQ-111 cũ), dung lượng CP | 1 (PQ-112) |
 | 04 | [[sandbox/planning/plan-milestone-2/plan-m2-01-deployment-research/09-pending-questions/04-partner-squad\|Squad đối tác]] | Hai squad | Host Máy 5, đường Kafka, cách truy cập | 3 (không chặn GĐ1, chặn GĐ3) |
-| 05 | [[sandbox/planning/plan-milestone-2/plan-m2-01-deployment-research/09-pending-questions/05-closed-history\|Đã chốt]] | - | Lịch sử | 10 mục |
+| 05 | [[sandbox/planning/plan-milestone-2/plan-m2-01-deployment-research/09-pending-questions/05-closed-history\|Đã chốt]] | - | Lịch sử | 11 mục |
 
-**Dashboard (2026-12-14):** 11 mở · 10 đóng (PQ-101, PQ-104, PQ-106, PQ-110, PQ-117, PQ-119, PQ-121, PQ-122, PQ-123, PQ-125) · 3 không còn áp dụng, đánh dấu tại chỗ (PQ-105, PQ-107, PQ-111) · PQ-125 (chặn GĐ3) chốt Tailscale 2026-12-14.
+**Dashboard (2026-12-14):** 11 mở · 10 đóng (PQ-101, PQ-104, PQ-106, PQ-110, PQ-117, PQ-119, PQ-121, PQ-122, PQ-123, PQ-125) · 3 không còn áp dụng, đánh dấu tại chỗ (PQ-105, PQ-107, PQ-111) · PQ-125 (chặn GĐ3) chốt Tailscale 2026-12-14. **2026-12-17:** GĐ1 🟢 (2026-12-16), GĐ2 🟢, GĐ3 🟡 phần PP đạt ([[sandbox/planning/plan-milestone-2/plan-m2-01-deployment-research/02-roadmap#1. Con trỏ hiện tại\|Roadmap §1]]); không PQ nào chặn phần PP. PQ-113 → PQ-115 (squad đối tác) còn mở, chặn phần đối tác của GĐ3; thực tế hiện tại: Shared PMS chạy trên Máy 5, PP gọi qua HTTPS `pms.roomscanner.me`.
 
 ```mermaid
 flowchart LR

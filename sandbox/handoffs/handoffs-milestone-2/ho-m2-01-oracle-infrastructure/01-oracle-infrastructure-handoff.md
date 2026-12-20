@@ -98,6 +98,7 @@ Budget của tài khoản gửi cảnh báo (Actual Spend, 50%) tới email củ
 | Chạy thử `hello-world` | ✅ Cả 4 máy |
 | User `opc` | ✅ Nhóm `docker` |
 | User `bach` | ✅ Máy 1, 2, 3 PP: nhóm `docker`, sudo, khóa ed25519 của Luong Chi Bach; đã đăng nhập thử thành công |
+| User `bachluong` | ✅ Máy 4, 5, 6 (tài khoản anh Ngọc): sudo không mật khẩu, khóa ed25519 của Luong Chi Bach, **chưa** nhóm `docker`; đăng nhập thử 2026-12-15. Máy 5, 6 chưa có Docker; Máy 4 có Docker và 8 container CP |
 
 ## 4. Đầu ra cho CI/CD
 

@@ -9,13 +9,16 @@ updated: 2026-12-14
 # Observability Rationale (GCP → Oracle)
 
 > [!abstract] Tóm tắt
-> **Cập nhật 2026-12-14:** hạ tầng đổi sang Oracle (PQ-121), nên Cloud Monitoring, Cloud Logging và Ops Agent của GCP không còn dùng được. Mục 0 đề xuất cách giám sát mới, **chờ team PP duyệt (PQ-124)**. Mục 1 → 5 giữ quyết định GCP ngày 2026-11-27 làm lịch sử; các tín hiệu cần theo dõi ở mục 1 vẫn giữ nguyên.
+> **Cập nhật 2026-12-14:** hạ tầng đổi sang Oracle (PQ-121), nên Cloud Monitoring, Cloud Logging và Ops Agent của GCP không còn dùng được. Mục 0 đề xuất cách giám sát mới, **chốt Datadog ngày 2026-12-15 (PQ-124)**. Mục 1 → 5 giữ quyết định GCP ngày 2026-11-27 làm lịch sử; các tín hiệu cần theo dõi ở mục 1 vẫn giữ nguyên.
 >
 > Lịch sử: người dùng chọn Cloud Monitoring, Cloud Logging và Ops Agent cho Provider Portal trên GCP ngày 2026-11-27. Bỏ phương án tự vận hành Prometheus và Grafana vì các dịch vụ quản lý của GCP đáp ứng nhu cầu giám sát M2 và giảm số thành phần cần bố trí, cập nhật và khôi phục.
 
 **Điều hướng:** ⬆ [[design-rationales/architecture-design-rationales/00-index|Architecture Design Rationales]] · [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d15-deployment-view/00-index|D15 Deployment View]] · [[sandbox/planning/plan-milestone-2/plan-m2-01-deployment-research/00-index|PLAN-M2-01]]
 
 ## 0. Cập nhật 2026-12-14: giám sát trên Oracle (📝 đề xuất, PQ-124)
+
+> [!important] Cập nhật 2026-12-15: người dùng chọn Datadog (PQ-124 đã chốt)
+> Phương án OCI dưới đây không dùng nữa, giữ làm lịch sử. Giám sát dùng **Datadog**: agent container trên Máy 1 → 6, số đo máy và container, HTTP check tên miền; log, APM bật sau nếu gói cho phép (PLAN-M2-07 PQ-814). Tín hiệu cần theo dõi ở mục 1 không đổi. Cách làm: [[sandbox/planning/plan-milestone-2/plan-m2-07-repo-and-infra-rollout/04-rollout/09-guide-s7-datadog|PLAN-M2-07 Guide S7]].
 
 Tín hiệu cần theo dõi không đổi (mục 1): sức khỏe VM, độ trễ p95 Search, thời gian giao kết quả Booking, Kafka consumer lag, tuổi outbox, lỗi DLT Booking/PMS, log tương quan theo `X-Request-Id` và `correlationId`. Giữ hướng nhóm đã chốt ngày 2026-11-28: **dùng dịch vụ giám sát có sẵn của cloud, không tự vận hành Prometheus và Grafana**. Trên Oracle, phần tương ứng với Cloud Monitoring, Cloud Logging, Ops Agent là:
 

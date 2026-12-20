@@ -86,11 +86,13 @@ Mỗi instance có `outbox_message`, `processed_message` riêng (§6), một use
 | Redis **Account Routing Cache** (Login Routing Cache của D04) | Account | `route:email:*`, `route:phone:*`, `route:provider:*`, `route:sso:*` | RESP · 6382 | 1 user |
 | Redis **Search Cache** | Search | Trang kết quả, phiên bản city / provider, map provider và phòng → shard, response đã trả | RESP · 6383 | 1 user |
 | Redis **Booking Routing Cache** | Booking | `booking:{id}:shard`, `room:{id}:shard` | RESP · 6384 | 1 user |
-| **Elasticsearch** 1 node 🎁 | Search | Index `pp-rooms-vn`, `pp-rooms-th`; chỉ dữ liệu dẫn xuất | HTTPS · 9200 | 1 user chỉ quyền trên `pp-rooms-*` |
+| **Elasticsearch** 1 node 🎁, **đời 9.x** | Search | Index `pp-rooms-vn`, `pp-rooms-th`; chỉ dữ liệu dẫn xuất | HTTPS · 9200 | 1 user chỉ quyền trên `pp-rooms-*` |
 | R2 `pp-room-images`, `pp-provider-logos` | Catalogue, Account | Ảnh (public-read, D03 R9) | S3 API | Mỗi service một access key |
 | **Nơi backup** (private, ngoài Máy 6) | Vận hành | `pg_dump`, bản sao volume; **không** dùng 2 bucket ảnh vì chúng public-read | S3 API (D15 V1: bucket R2 private `pp-db-backups`) | Key riêng cho một bucket; bucket lock chống xóa, ghi đè |
 
 Tổng: 15 PostgreSQL + 4 Redis + 1 Elasticsearch + 2 bucket ảnh + 1 nơi backup.
+
+**Phiên bản Elasticsearch (ghi 2026-12-12, PLAN-M2-07):** server phải cùng đời **9.x** với client. Spring Boot 4.2.0 (PQ-805) đi kèm client Elasticsearch đời 9, image test của Search Service là 9.3.3 và Compose local dùng `elasticsearch:9.3.3`. Đây là ràng buộc kéo theo từ PQ-805, không đổi Q7 (1 node, lùi B1). Các mục §3.2, §7.7 trích tài liệu 8.19 (`node.processors`, thread pool search, `timeout`, `allow_partial_search_results`); khi làm tính năng Search phải đối chiếu lại với tài liệu 9.x.
 
 ## 3. Bố trí vật lý và dung lượng
 

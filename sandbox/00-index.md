@@ -2,7 +2,7 @@
 tags: [moc, sandbox, pps]
 aliases: [Project Sandbox, Planning and Handoffs]
 ---
-# Sandbox — Mục lục
+# Sandbox - Mục lục
 
 > [!abstract] Phạm vi
 > Không gian planning theo dự án/task và handoffs. Mỗi plan/handoff là một folder có mã định danh (`PLAN-M<n>-<NN>` / `HO-M<n>-<NN>`) và phải có dòng trong [[sandbox/status-tracking|Status Tracking]]. Handoff có thể ngắn nhưng phải dẫn tới rationale hoặc tài liệu cần thiết.

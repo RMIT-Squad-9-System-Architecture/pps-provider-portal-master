@@ -1,5 +1,9 @@
+# Hook chạy bằng bash: giữ LF để không lỗi "\r" trên Windows.
+.githooks/* text eol=lf
 # The Obsidian Excalidraw parser matches LF in Drawing and Text Elements.
 technical-documents/c4/02-container-provider-portal.excalidraw.md text eol=lf
 sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d11-be-component-room-catalogue-pms/05-component-pms-integration-service.excalidraw.md text eol=lf
 technical-documents/c4/09-[1-6]-*.excalidraw.md text eol=lf
 technical-documents/c4/10-*.excalidraw.md text eol=lf
+# Script bash ở scripts/: giữ LF để chạy được trên Git Bash, macOS, Linux.
+scripts/*.sh text eol=lf

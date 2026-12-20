@@ -88,7 +88,7 @@ Bản đầy đủ trước khi rút gọn (20 + 28 slide) có thêm: action Git
 ## 5. Lưu ý
 
 - Slide không ghi tên GitHub organization: biên bản ghi `8Knights-Squad-System-Architecture`, link PR gần đây dùng `RMIT-Squad-9-System-Architecture`.
-- Không làm script nói (người dùng không yêu cầu); muốn thêm thì xem PQ-602.
+- Không làm script nói (người dùng không yêu cầu); PQ-602 đóng 2026-12-19: không làm.
 - Câu hỏi còn mở: [[sandbox/planning/plan-milestone-2/plan-m2-05-squad-meeting-slides/02-pending-questions/00-index|Pending Questions]].
 
 ## 🔗 Liên kết kiến thức

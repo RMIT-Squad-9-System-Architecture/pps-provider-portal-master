@@ -4,12 +4,12 @@ tags: [planning, milestone-2, deployment, roadmap, pps]
 aliases: [PLAN-M2-01 Roadmap, Deployment Roadmap, Lộ trình deploy]
 status: In Progress
 created: 2026-11-24
-updated: 2026-11-28
+updated: 2026-12-17
 ---
 # 🗺️ PLAN-M2-01 - Lộ trình tuyến tính GĐ0 → GĐ7
 
 > [!abstract] Tóm tắt
-> Deploy chia thành **8 giai đoạn nối tiếp**, mỗi giai đoạn có điều kiện vào, việc làm và bằng chứng ra. Chỉ làm giai đoạn đầu tiên chưa 🟢; giai đoạn sau không bắt đầu khi giai đoạn trước chưa đủ bằng chứng. Riêng GĐ6 (Kubernetes) được phép bỏ qua theo điều kiện go/no-go. **Hiện tại: GĐ0 (🟡)** - phương án A đã chốt 2026-11-25, còn 3 PQ chặn GĐ1.
+> Deploy chia thành **8 giai đoạn nối tiếp**, mỗi giai đoạn có điều kiện vào, việc làm và bằng chứng ra. Chỉ làm giai đoạn đầu tiên chưa 🟢; giai đoạn sau không bắt đầu khi giai đoạn trước chưa đủ bằng chứng. Riêng GĐ6 (Kubernetes) được phép bỏ qua theo điều kiện go/no-go. **Hiện tại (2026-12-17, theo Oracle): GĐ0 → GĐ2 🟢, GĐ3 🟡 (phần PP đạt), GĐ4 🟡 làm song song qua PLAN-M2-07**; chi tiết §1.
 
 **Điều hướng:** [[sandbox/planning/plan-milestone-2/plan-m2-01-deployment-research/00-index|🏠 PLAN-M2-01]] · ← Prev [[sandbox/planning/plan-milestone-2/plan-m2-01-deployment-research/01-overview|Overview]] · Next → [[sandbox/planning/plan-milestone-2/plan-m2-01-deployment-research/03-vm-options/00-index|VM Options]]
 
@@ -27,11 +27,12 @@ updated: 2026-11-28
 
 | Hạng mục | Giá trị |
 |---|---|
-| Giai đoạn đang làm | **GĐ1 - Tài khoản, quota, domain** (🟡 In Progress, theo Oracle) |
-| Đã xong | GĐ0: phương án đổi sang Oracle (PQ-121), một môi trường main (PQ-122), một tài khoản Pay-As-You-Go không đóng tiền (PQ-123), domain `roomscanner.me` (PQ-106). GĐ1: tài khoản PP, 4 VM, IAM, quota, budget, Docker, user SSH (2026-12-13, [[sandbox/handoffs/handoffs-milestone-2/ho-m2-01-oracle-infrastructure/00-index\|HO-M2-01]]) |
-| Việc tiếp theo | 1) Nối 6 VM tài khoản anh Ngọc vào Tailscale (PQ-125 đã chốt, S3-20) · 2) DNS `roomscanner.me` (S3-18) · 3) Quyền SSH Máy 4, Máy 6 PP ở tài khoản anh Ngọc · 4) CP xác nhận Final Plan |
-| Đang chặn | GĐ3 chờ 6 VM tài khoản CP vào Tailscale (W1) |
-| Cập nhật | 2026-12-14 |
+| Giai đoạn đang làm | **GĐ3 - Walking skeleton trên các VM** (🟡, phần PP đạt: S6 [#251](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/251)) và **GĐ4 - Service thật + CI/CD** (🟡, làm song song qua PLAN-M2-07) |
+| Đã xong | GĐ0: phương án đổi sang Oracle (PQ-121), một môi trường main (PQ-122), một tài khoản Pay-As-You-Go không đóng tiền (PQ-123), domain `roomscanner.me` (PQ-106). GĐ1 🟢 2026-12-16: tài khoản PP, 4 VM, IAM, quota, budget, Docker, user SSH (2026-12-13, [[sandbox/handoffs/handoffs-milestone-2/ho-m2-01-oracle-infrastructure/00-index\|HO-M2-01]]), DNS `roomscanner.me`, SSH Máy 4, Máy 6. GĐ2 🟢 2026-12-17: Compose local một lệnh (`pps-deploy/local`), bảng RAM, CPU đo trên VM (§3 GĐ2) |
+| Việc tiếp theo | 1) Một luồng service → Kafka → service (feature đầu tiên dùng Kafka) để đóng GĐ3 · 2) CP deploy lại lên Máy 4 mới (Lam, gói bàn giao 2026-12-16) · 3) Seed data (GĐ4) · 4) Giám sát: S7 Datadog (PQ-124) |
+| Đang chặn | Phần PP: không. Phần CP của GĐ3 (VM CP trong tailnet, Gateway CP trên Máy 4) do Lam làm |
+| Thực thi | Chi tiết code CI/CD và guide từng bước trên VM: [[sandbox/planning/plan-milestone-2/plan-m2-07-repo-and-infra-rollout/04-rollout/00-index\|PLAN-M2-07 Rollout]] (S0 đóng GĐ1; S1 → S3 ứng GĐ2, GĐ3; S4 → S6 ứng GĐ3, GĐ4) |
+| Cập nhật | 2026-12-17 |
 
 Phần GCP của các giai đoạn bên dưới giữ làm lịch sử; tương ứng Oracle ở [[sandbox/planning/plan-milestone-2/plan-m2-01-deployment-research/10-oracle-infrastructure|note 10]].
 
@@ -42,10 +43,10 @@ Ngày là **đề xuất**, suy từ mốc của tài liệu nguồn (đăng ký
 | GĐ | Tên | Thời gian đề xuất | Điều kiện vào | Bằng chứng ra (rút gọn) | Trạng thái |
 |---|---|---|---|---|---|
 | GĐ0 | Chốt đầu vào | 24/11 → 04/12 | - | Rationale hosting được duyệt (✅ 2026-11-25); PQ nhóm chặn GĐ1 đã đóng | 🟢 Done (2026-12-13, theo Oracle: PQ-121, PQ-122, PQ-106) |
-| GĐ1 | Tài khoản, quota, domain | 05/12 → 08/12 | GĐ0 🟢 | Ảnh trang Quotas; cảnh báo ngân sách; domain phân giải được | 🟡 In Progress (quota, budget xong 2026-12-13; còn DNS) |
-| GĐ2 | Walking skeleton trên 1 máy | 09/12 → 13/12 | GĐ1 🟢 | Compose chạy Gateway, Eureka, Kafka, 2 mock service, DB, Redis, FE | ⚪ Draft |
-| GĐ3 | Walking skeleton trên 10 VM | 14/12 → 19/12 | GĐ2 🟢, registry biến xong | Luồng FE → Gateway → BE → Kafka chạy qua IP nội bộ | ⚪ Draft |
-| GĐ4 | Deploy service thật + CI/CD | 20/12 → 02/01 | GĐ3 🟢 | Mọi service PP chạy đúng máy; image từ registry; seed data | ⚪ Draft |
+| GĐ1 | Tài khoản, quota, domain | 05/12 → 08/12 | GĐ0 🟢 | Ảnh trang Quotas; cảnh báo ngân sách; domain phân giải được | 🟢 Done (2026-12-16: quota, budget 2026-12-13; DNS 2026-12-16; [#234](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/234)) |
+| GĐ2 | Walking skeleton trên 1 máy | 09/12 → 13/12 | GĐ1 🟢 | Compose chạy Gateway, Eureka, Kafka, 2 mock service, DB, Redis, FE | 🟢 Done (2026-12-17, theo Oracle: Compose local `pps-deploy/local`; RAM, CPU đo trên VM, §3) |
+| GĐ3 | Walking skeleton trên 10 VM | 14/12 → 19/12 | GĐ2 🟢, registry biến xong | Luồng FE → Gateway → BE → Kafka chạy qua IP nội bộ | 🟡 In Progress (PP đạt S6 [#251](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/251) 2026-12-17; còn luồng qua Kafka giữa 2 service, phần CP) |
+| GĐ4 | Deploy service thật + CI/CD | 20/12 → 02/01 | GĐ3 🟢 | Mọi service PP chạy đúng máy; image từ registry; seed data | 🟡 In Progress (song song: 10 instance đúng D03, image GHCR private, CI/CD tự quay về [#245](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/245); còn seed data, nghiệp vụ, giám sát) |
 | GĐ5 | Drill failover và bảo mật | 03/01 → 06/01 | GĐ4 🟢 | T01 → T11 đạt, có log/ảnh/clip | ⚪ Draft |
 | GĐ6 | Kubernetes (điểm cộng) | 07/01 → 09/01 | GĐ5 🟢 **và** go ở PQ-109 | Cluster k3s chạy đúng phân bổ máy, hoặc ghi no-go | ⚪ Draft |
 | GĐ7 | Đóng băng và demo | 10/01 → 13/01 18:00, tới hết phỏng vấn | GĐ5 🟢, GĐ6 🟢 hoặc ⚫ | Snapshot, runbook, diễn tập demo, ZIP nộp | ⚪ Draft |
@@ -62,6 +63,8 @@ flowchart TB
     Q -- "Không" --> G7["GĐ7 Đóng băng và demo"]
     G6 --> G7
     style G0 fill:#1F618D,stroke:#154360,color:#ffffff
+    style G1 fill:#1F618D,stroke:#154360,color:#ffffff
+    style G2 fill:#1F618D,stroke:#154360,color:#ffffff
     style Q fill:#fdebd0,stroke:#e67e22,color:#1a1a1a
     style G6 fill:#fdebd0,stroke:#e67e22,color:#1a1a1a
     style G7 fill:#e9f7ef,stroke:#27ae60,color:#1a1a1a
@@ -98,6 +101,8 @@ Chạy song song M1 nên chỉ đọc, hỏi và quyết; không tạo tài nguy
 
 **Ra:** ảnh quota, cảnh báo và kết quả thử peering đính kèm GitHub issue.
 
+**Theo Oracle (🟢 2026-12-16):** tài khoản, VM, IAM, quota, budget theo [[sandbox/handoffs/handoffs-milestone-2/ho-m2-01-oracle-infrastructure/00-index\|HO-M2-01]] (2026-12-13); Tailscale thay peering (PQ-125); DNS `roomscanner.me` phân giải `app-pp`, `api-pp`, `api-cp`, `pms`; SSH Máy 4, Máy 6 PP. Task [#234](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/234).
+
 ### GĐ2 - Walking skeleton trên 1 máy
 
 - [ ] Dockerfile mẫu cho service Spring Boot và cho FE (nginx), build `linux/amd64`
@@ -108,6 +113,19 @@ Chạy song song M1 nên chỉ đọc, hỏi và quyết; không tạo tài nguy
 - [ ] Kiểm thử cách lấy p95 Search và tuổi outbox bằng workload có sẵn hoặc dữ liệu mẫu của walking skeleton. Kiểm thử trường log `X-Request-Id` / `correlationId` và chuẩn bị số đo ứng dụng cần xuất theo [[design-rationales/architecture-design-rationales/09-gcp-observability-rationale|Rationale 09]].
 
 **Ra:** lệnh khởi động một dòng, README, bảng RAM và CPU đo được.
+
+**Theo Oracle (🟢 2026-12-17):** không dựng riêng trên một máy mà đi thẳng lên VM (PLAN-M2-07 S1 → S3). Lệnh một dòng: `cd local && docker compose up -d --build` (README `pps-deploy`, CI kiểm Compose). Arm64 thay `linux/amd64` (Oracle A1). RAM, CPU đo bằng `docker stats` trên VM 2026-12-17, **chưa có tải**:
+
+| Máy | RAM máy (MB) | Đang dùng (MB) | Container: dùng / giới hạn |
+|---|---|---|---|
+| Máy 1 | 5642 | 3039 | 5 service Spring 318 → 389 MiB / 768 MiB |
+| Máy 2 | 5642 | 2965 | 5 service Spring 322 → 391 MiB / 768 MiB |
+| Máy 3 | 5642 | 1280 | Frontend 2 MiB / 128 MiB; Caddy 28 MiB / 128 MiB |
+| Máy 4 | 10897 | 2470 | Kafka 683 MiB / 1 GiB; Eureka 281, 287 MiB / 384 MiB; Gateway 305 MiB / 640 MiB; Caddy 17 MiB; Edge 2 MiB |
+| Máy 5 | 5642 | 1624 | PMS 152, 159 MiB / 512 MiB; PostgreSQL 24 MiB / 384 MiB; Redis 10 MiB / 128 MiB; Caddy 14 MiB |
+| Máy 6 | 10898 | 3524 | 15 PostgreSQL 22 → 53 MiB / 256 MiB; 4 Redis 10 → 11 MiB / 192 MiB; Elasticsearch 1.2 GiB / 1.5 GiB (81%, theo dõi) |
+
+CPU mọi container dưới 3% khi chưa có tải; đo lại dưới tải ở GĐ5. Mock service qua Kafka, `cpus`, p95 Search, outbox, `correlationId`: chuyển sang GĐ3, GĐ4 khi service có code.
 
 ### GĐ3 - Walking skeleton trên 10 VM
 
@@ -120,6 +138,8 @@ Chạy song song M1 nên chỉ đọc, hỏi và quyết; không tạo tài nguy
 
 **Ra:** request từ trình duyệt đi hết FE → Gateway → mock service → Kafka → mock service.
 
+**Theo Oracle (🟡 2026-12-17):** Tailscale thay VPC, peering; Kafka `advertised.listeners` và Eureka đăng ký bằng IP Tailscale; HTTPS Let's Encrypt cho `app-pp`, `api-pp`, `pms`. S6 8/8 [#251](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/251): FE → Gateway → 7 service, Eureka 2 peer, Kafka produce, consume từ Máy 1, 2, 20 kho Máy 6 qua TLS, deploy lại không lỗi request (1492/1492), Shared PMS. **Còn:** luồng service → Kafka → service (chưa service nào có code Kafka); VM CP; giám sát (PQ-124, S7); D15, C4 Deployment theo Oracle.
+
 ### GĐ4 - Deploy service thật + CI/CD
 
 - [ ] 7 service PP (10 instance theo D03; hai instance Search ở Máy 1 và 2, PQ-117) đúng máy theo [[sandbox/planning/plan-milestone-2/plan-m2-01-deployment-research/04-service-placement-and-capacity|Placement]]
@@ -129,6 +149,8 @@ Chạy song song M1 nên chỉ đọc, hỏi và quyết; không tạo tài nguy
 - [ ] Runbook deploy và rollback
 
 **Ra:** luồng FE, CP và PMS chạy trên môi trường đã deploy.
+
+**Theo Oracle (🟡, song song qua PLAN-M2-07):** 7 service PP, 10 instance đúng D03 (Account, Booking, Search ở Máy 1 và 2); image GHCR private, VM pull bằng token chỉ đọc; merge `main` tự deploy, health check, tự quay về, Máy 1 trước Máy 2 ([#245](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/245)); runbook deploy và rollback (runbook CI/CD trong HO-M2-01). Giám sát dùng Datadog thay Cloud Monitoring, Cloud Logging (PQ-124): agent 6 máy, dashboard, 5 monitor xong 2026-12-17 (PLAN-M2-07 S7). **Còn:** seed data, code nghiệp vụ; số đo nghiệp vụ p95 Search, Kafka lag, tuổi outbox là future works, chờ service có code (PLAN-M2-07 TD-04).
 
 ### GĐ5 - Drill failover và bảo mật
 
@@ -176,6 +198,9 @@ Chạy song song M1 nên chỉ đọc, hỏi và quyết; không tạo tài nguy
 | 2026-12-13 | GĐ0 → GĐ1 | Đổi hạ tầng sang Oracle (PQ-121), một môi trường main (PQ-122), domain `roomscanner.me` (PQ-106); Tran Dinh Hai dựng tài khoản PP và 4 VM, IAM, quota, budget, Docker, user SSH. GĐ0 🟢, GĐ1 🟡 | HO-M2-01; review PR #249 của Luong Chi Bach |
 | 2026-12-14 | GĐ1 | Chốt một tài khoản Pay-As-You-Go không đóng tiền (PQ-123); thêm PQ-124 (giám sát), PQ-125 (mạng); PQ-105, PQ-107, PQ-111 không còn áp dụng; thêm note 10 | Tran Dinh Hai |
 | 2026-12-14 | GĐ1 | Chốt Tailscale (PQ-125): tailnet gói Free, 4 VM tài khoản PP đã nối, nối thẳng qua UDP 41641; anh Ngọc làm PIC CP | Tran Dinh Hai |
+| 2026-12-16 | GĐ1 | DNS `roomscanner.me` trỏ đúng máy, Caddy lấy chứng chỉ `api-pp`, `app-pp`; Máy 4 cũ chết, dựng lại trên máy mới; **GĐ1 🟢** | PLAN-M2-07 S3, S4; [#234](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/234); Luong Chi Bach |
+| 2026-12-17 | GĐ2 | Không dựng riêng một máy: PLAN-M2-07 đi thẳng lên VM; Compose local một lệnh, bảng RAM, CPU đo trên 6 máy (§3 GĐ2); **GĐ2 🟢**; GĐ4 chạy song song (🟡) | Luong Chi Bach |
+| 2026-12-17 | GĐ3 | Bằng chứng GĐ3 (PLAN-M2-07 S6, 8/8 đạt): FE → Gateway → 7 service, Eureka 2 peer, Kafka produce/consume từ Máy 1, 2, 20 kho Máy 6 qua TLS, deploy lại không lỗi request (1492/1492), Shared PMS `UP`. GĐ3 🟡: phần PP đạt; còn luồng qua Kafka giữa 2 service, phần CP | [#251](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/251); Luong Chi Bach |
 
 ## 🔗 Liên kết kiến thức
 - [[sandbox/planning/plan-milestone-2/plan-m2-01-deployment-research/01-overview|Overview]]

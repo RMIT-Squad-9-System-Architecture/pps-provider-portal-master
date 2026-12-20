@@ -3,7 +3,7 @@ id: HO-M2-01-06-BACH-03
 tags: [handoffs, milestone-2, deployment, kafka, edge-proxy, runbook, pps]
 aliases: [Máy 4 runbook, shared-m4-gateway runbook]
 created: 2026-12-15
-updated: 2026-12-15
+updated: 2026-12-16
 ---
 # 🌐 Dựng phần chung Máy 4 `shared-m4-gateway` (Luong Chi Bach)
 
@@ -14,29 +14,33 @@ updated: 2026-12-15
 
 ## 1. Máy
 
+> [!warning] Máy 4 cũ chết ngày 2026-12-16
+> Anh Ngọc cấp máy mới cùng tên `shared-m4-gateway`; phần PP dựng lại cùng ngày (S3). Các container CP trên máy cũ mất theo máy, CP deploy lại theo gói [[sandbox/planning/plan-milestone-2/plan-m2-07-repo-and-infra-rollout/07-handoff-cp-lam/00-index|07-handoff-cp-lam]].
+
 | Mục | Giá trị |
 |---|---|
-| Tài khoản | Ngọc A |
-| Cấu hình | 2 OCPU ARM, 12 GB |
-| Hệ điều hành | **TBD** (T6) |
-| User | `bach`; `hai` ⏳; `minh` ⏳ |
-| IP | Tailscale: `tailscale status`; public: hỏi Tran Dinh Hai hoặc anh Ngọc |
+| Tài khoản | Anh Ngọc cấp lại 2026-12-16 |
+| Cấu hình | ARM (Oracle A1), RAM 10 GB |
+| Hệ điều hành | Oracle Linux 9.8 aarch64; Docker 29.10.2, Compose v5.8.1 |
+| User | `bachluong` (sudo); `deploy` (CI, nhóm `docker`) |
+| IP | Tailscale: `tailscale ip -4 shared-m4-gateway`; public: env pool, alias `m4` trong `.local/ssh_config` |
+| Thư mục | `/opt/pps/m4-shared`: Kafka, Edge, `tls/` (dựng tay); `/home/deploy/pps`: Eureka, Gateway, Caddy `api-pp` (CI `pps-deploy`, `machines/m4`) |
 
 ## 2. Các bước
 
 | # | Bước | Ghi chú | Trạng thái |
 |---|---|---|---|
-| 1 | Xem hệ điều hành, cài Docker và Compose, cấp sudo `hai` nếu cần | Ubuntu: `apt`, `ufw`/iptables | ⏳ |
-| 2 | Ký chứng chỉ Máy 4 ([[sandbox/handoffs/handoffs-milestone-2/ho-m2-01-oracle-infrastructure/06-team-runbooks/bach/04-internal-ca\|04 CA]]): SAN có IP Tailscale Máy 4, thêm `DNS:kafka.roomscanner.me` và IP public nếu có client nối Kafka từ ngoài | | ⏳ |
-| 3 | Kafka 1 broker (KRaft), listener `SASL_SSL` 9093, SCRAM-SHA-512 | [[technical-documents/external-systems/01-pp-kafka-message-catalog\|Catalog Kafka]], D06 | ⏳ |
-| 4 | User SCRAM cho 7 service PP (và CP khi CP gửi danh sách), mật khẩu ngẫu nhiên, ACL theo topic | Env pool STT 27 | ⏳ |
-| 5 | Eureka PP 2 peer, cổng `8761`, `8762` (env pool STT 15) | Eureka CP: **TBD** (T3) | ⏳ |
-| 6 | Gateway PP | CI hay tay: **TBD** (T1) | ⏳ |
-| 7 | Edge Proxy: nginx `stream`, chia theo SNI, `api-pp` → Gateway PP, `api-cp` → Gateway CP, chuyển nguyên luồng TLS (CP giữ chứng chỉ `api-cp`) | IP người dùng: **TBD** (T4); có thể phải đổi `TRUSTED_PROXY_CIDRS` | ⏳ |
-| 8 | Redis rate limit cho Gateway CP | Phần CP, **TBD** (T3) | ⏳ |
-| 9 | Mở 443, 9093 ở security list tài khoản A (nhờ anh Ngọc nếu không có Console) và tường lửa trong máy | Cổng khác chỉ qua Tailscale | ⏳ |
-| 10 | Báo CP người giữ phần chung Máy 4 là Luong Chi Bach | Final Plan §3 đang ghi Tran Dinh Hai | ⏳ trước họp 16/12 |
-| 11 | Kiểm: từ `pp-m1-services` nối Kafka bằng `SASL_SSL`, gọi Eureka; từ ngoài `openssl s_client -connect <IP public Máy 4>:443 -servername api-pp.roomscanner.me`; điền env pool STT 27, 29 | | ⏳ |
+| 1 | Cài Docker và Compose, user `deploy`, tường lửa | firewalld: `tailscale0` trusted, mở `https`; `PRESERVE_HOSTINFO=2` giữ tên máy; `ip_nonlocal_bind` | ✅ 2026-12-16 |
+| 2 | Ký chứng chỉ Máy 4 ([[sandbox/handoffs/handoffs-milestone-2/ho-m2-01-oracle-infrastructure/06-team-runbooks/bach/04-internal-ca\|04 CA]]) | SAN: `shared-m4-gateway`, `kafka.roomscanner.me`, IP Tailscale máy mới | ✅ 2026-12-16 |
+| 3 | Kafka 1 broker (KRaft), listener `SASL_SSL` 9093 trên IP Tailscale, SCRAM-SHA-512 | [[technical-documents/external-systems/01-pp-kafka-message-catalog\|Catalog Kafka]], D06 | ✅ 2026-12-16 |
+| 4 | User SCRAM: `pp` dùng chung 7 service PP, 6 user CP; ACL theo topic | Env pool STT 27. ACL chưa bật: làm cùng user PMS ở S5 | 🟡 |
+| 5 | Eureka PP 2 peer, cổng `8771`, `8772` (env pool STT 15) | CI deploy | ✅ 2026-12-16 |
+| 6 | Gateway PP | CI deploy, sau Caddy `api-pp` | ✅ 2026-12-16 |
+| 7 | Edge Proxy: nginx `stream`, chia theo SNI, chuyển nguyên luồng TLS | `api-pp` → Caddy PP `127.0.0.1:8443` (PROXY protocol); `api-cp` → Caddy CP `127.0.0.1:9443` (không PROXY header, CP giữ chứng chỉ) | ✅ 2026-12-16 |
+| 8 | Redis rate limit cho Gateway CP | Phần CP (Lam) | ⏳ |
+| 9 | Mở 443 ở security list và tường lửa trong máy | 443 mở từ Internet; 9093 và cổng khác chỉ qua Tailscale | ✅ 2026-12-16 |
+| 10 | Bàn giao CP: bootstrap, user Kafka CP, `ca.crt` | Gói [[sandbox/planning/plan-milestone-2/plan-m2-07-repo-and-infra-rollout/07-handoff-cp-lam/00-index\|07-handoff-cp-lam]], gửi riêng | 🟡 chờ gửi |
+| 11 | Kiểm | `check-kafka.sh m1` gửi, nhận OK; Eureka 2 peer healthy; `api-pp` có chứng chỉ Let's Encrypt, `/actuator/health` 200; env pool STT 15, 27 đã điền | ✅ 2026-12-16 |
 
 ## 3. Quy tắc phần chung
 

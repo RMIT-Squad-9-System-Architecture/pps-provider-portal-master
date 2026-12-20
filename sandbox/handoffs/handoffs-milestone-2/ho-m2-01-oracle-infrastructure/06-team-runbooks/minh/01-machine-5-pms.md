@@ -31,7 +31,7 @@ updated: 2026-12-15
 | 1 | Nhận quyền SSH và sudo trên `shared-m5-pms` | Gửi khóa `.pub` cho Luong Chi Bach nếu chưa có | ⏳ |
 | 2 | Cài Docker và Compose | Theo hệ điều hành của máy | ⏳ |
 | 3 | PostgreSQL và Redis cho PMS | Cấu hình, phiên bản, backup: **TBD** | ⏳ |
-| 4 | Shared PMS 2 bản | Image `linux/arm64`; cách deploy (CI hay tay): **TBD** | ⏳ |
+| 4 | Shared PMS 2 bản | ✅ chốt cách: skeleton `pms-service` deploy bằng CI khi đẩy tag `pms-v*` (2026-12-15); từ 2026-12-17 mã ở repo riêng `pms-service` (PQ-818), làm theo [[sandbox/planning/plan-milestone-2/plan-m2-07-repo-and-infra-rollout/04-rollout/06-guide-s5-m5-pms\|PLAN-M2-07 Guide S5]] | ⏳ |
 | 5 | Mở cổng PMS ra ngoài, chỉ cho IP các squad đối tác | Cổng và danh sách IP: **TBD** (T5) | ⏳ |
 | 6 | TLS cho PMS | Chứng chỉ công khai cho `pms.roomscanner.me` hay CA nội bộ: **TBD** | ⏳ |
 | 7 | Biến của PMS Integration Service phía PP (địa chỉ PMS) | Ghi env pool; tên biến: **TBD** | ⏳ |

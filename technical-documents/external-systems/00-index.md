@@ -2,7 +2,7 @@
 tags: [moc, technical-documents, external-systems, pps]
 aliases: [External Systems]
 ---
-# External Systems — Mục lục
+# External Systems - Mục lục
 
 > [!abstract] Phạm vi
 > Ghi nhận các hệ thống ngoài, hợp đồng API và Kafka, cùng tài liệu triển khai tích hợp giữa các service.

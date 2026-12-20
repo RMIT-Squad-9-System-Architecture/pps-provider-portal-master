@@ -119,7 +119,7 @@ Field Sprint chỉ chọn được một giá trị, nên Epic ghi sprint của 
 > 57 US trong một tuần là đúng ý PLAN-M2-03 (T2 code xong mọi tính năng) nhưng rủi ro cao. Cách lùi đã có ở PLAN-M2-03 §8: làm theo wave W1 → W2 → W3; US W3 chưa xong thì chuyển sang Sprint 5, **không quá G3 (29/12)**. Khi chuyển, sửa bảng này và board cùng đợt, ghi nhật ký ở [[sandbox/planning/plan-milestone-2/plan-m2-04-sprint-task-breakdown/01-overview#5. Nhật ký đồng bộ|Overview §5]].
 
 > [!info] Việc chưa có US
-> PLAN-M2-03 giao Squad 9 dựng **Shared PMS thật** (D04, trước 22/12), đưa PMS lên cloud (D05) và ra **contract v1.1** cho Squad 4 (D07). PLAN-M2-02 chỉ có US phía PP (M2-04), chưa có US cho chính Shared PMS. Chờ PQ-402.
+> PLAN-M2-03 giao Squad 9 dựng **Shared PMS thật** (D04, trước 22/12), đưa PMS lên cloud (D05) và ra **contract v1.1** cho Squad 4 (D07). PLAN-M2-02 chỉ có US phía PP (M2-04), chưa có US cho chính Shared PMS. PQ-402 hủy 2026-12-19.
 
 ## 🔗 Liên kết kiến thức
 - [[sandbox/planning/plan-milestone-2/plan-m2-02-epic-user-story-breakdown/02-user-stories|PLAN-M2-02 User Stories]]

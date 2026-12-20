@@ -1,0 +1,166 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1800" viewBox="0 0 1600 1800">
+<title>RoomScanner PP - Typography: Thai fallback (Noto Sans Thai)</title>
+<style>@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=Noto+Sans+Thai:wght@400;600;700&amp;display=swap');.num{font-variant-numeric:tabular-nums;}</style>
+<rect x="0" y="0" width="1600" height="1800" rx="0" fill="#F5F7FA"/>
+<rect x="0" y="0" width="1600" height="96" rx="0" fill="#FFFFFF"/>
+<line x1="0" y1="96" x2="1600" y2="96" stroke="#D5DBE5" stroke-width="1"/>
+<rect x="48" y="26" width="44" height="44" fill="#00224F" /><path d="M60.155 56.95664H65.015625V51.037265H66.7L69.8521875 56.95664H75.1459375L71.4884375 50.267265C73.40140625000001 49.35289 74.544375 47.60835875 74.544375 45.11789C74.544375 41.316015 71.8734375 39.030077500000004 67.8790625 39.030077500000004H60.155ZM65.015625 47.2594525V42.9282025H66.7240625C68.44453125 42.9282025 69.4671875 43.58992125 69.4671875 45.11789C69.4671875 46.65789 68.44453125 47.2594525 66.7240625 47.2594525Z" fill="#FFFFFF"/><circle cx="78.5388" cy="53.8766" r="3.08" fill="#6E9EF0"/>
+<text x="108" y="46" font-family="Inter,'Noto Sans Thai','Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="20" font-weight="700" fill="#0B1220" text-anchor="start">RoomScanner for Providers</text>
+<text x="108" y="70" font-family="Inter,'Noto Sans Thai','Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="14" font-weight="400" fill="#46526A" text-anchor="start">Typography: Thai fallback · Brand v2 · PQ-806 (2026-12-12)</text>
+<text x="1552" y="56" font-family="'JetBrains Mono',Consolas,'Courier New',monospace" font-size="14" font-weight="600" fill="#5B6780" text-anchor="end">pp-04-typography-thai</text>
+<text x="48" y="140" font-family="Inter,'Noto Sans Thai','Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="20" font-weight="700" fill="#0B1220" text-anchor="start">01  Font stack</text>
+<text x="48" y="164" font-family="Inter,'Noto Sans Thai','Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="14" font-weight="400" fill="#46526A" text-anchor="start">Inter không có chữ Thái. Trình duyệt lấy glyph Thái từ Noto Sans Thai, chữ Latin và số vẫn là Inter.</text>
+<rect x="48" y="188" width="1504" height="150" rx="12" fill="#FFFFFF" stroke="#D5DBE5" stroke-width="1"/>
+<rect x="72" y="212" width="1456" height="48" rx="8" fill="#E9EDF3"/>
+<text x="92" y="242" font-family="'JetBrains Mono',Consolas,'Courier New',monospace" font-size="16" font-weight="400" fill="#0B1220" text-anchor="start">font-family: "Inter", "Noto Sans Thai", system-ui, sans-serif;</text>
+<text x="72" y="290" font-family="Inter,'Noto Sans Thai','Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="12" font-weight="600" fill="#5B6780" text-anchor="start">Latin, số</text>
+<text x="72" y="312" font-family="Inter,'Noto Sans Thai','Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="16" font-weight="600" fill="#0B1220" text-anchor="start">Inter</text>
+<text x="252" y="312" font-family="Inter,'Noto Sans Thai','Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="13" font-weight="400" fill="#46526A" text-anchor="start">Aa 0123456789 ฿3,450</text>
+<text x="440" y="290" font-family="Inter,'Noto Sans Thai','Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="12" font-weight="600" fill="#5B6780" text-anchor="start">Chữ Thái</text>
+<text x="440" y="312" font-family="Inter,'Noto Sans Thai','Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="16" font-weight="600" fill="#0B1220" text-anchor="start">Noto Sans Thai</text>
+<text x="620" y="312" font-family="Inter,'Noto Sans Thai','Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="13" font-weight="400" fill="#46526A" text-anchor="start">กขค ห้องดีลักซ์</text>
+<text x="808" y="290" font-family="Inter,'Noto Sans Thai','Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="12" font-weight="600" fill="#5B6780" text-anchor="start">Weight</text>
+<text x="808" y="312" font-family="Inter,'Noto Sans Thai','Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="16" font-weight="600" fill="#0B1220" text-anchor="start">400 · 600 · 700</text>
+<text x="988" y="312" font-family="Inter,'Noto Sans Thai','Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="13" font-weight="400" fill="#46526A" text-anchor="start">Tối đa 3 weight / màn hình</text>
+<text x="1176" y="290" font-family="Inter,'Noto Sans Thai','Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="12" font-weight="600" fill="#5B6780" text-anchor="start">Nạp font</text>
+<text x="1176" y="312" font-family="Inter,'Noto Sans Thai','Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="16" font-weight="600" fill="#0B1220" text-anchor="start">@fontsource, tự host</text>
+<text x="1356" y="312" font-family="Inter,'Noto Sans Thai','Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="13" font-weight="400" fill="#46526A" text-anchor="start">unicode-range U+0E01-0E5B</text>
+<text x="48" y="386" font-family="Inter,'Noto Sans Thai','Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="20" font-weight="700" fill="#0B1220" text-anchor="start">02  Type scale với chữ Thái</text>
+<text x="48" y="410" font-family="Inter,'Noto Sans Thai','Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="14" font-weight="400" fill="#46526A" text-anchor="start">Thang §4 giữ nguyên. Mỗi dòng: chữ Latin và chữ Thái trên cùng baseline.</text>
+<rect x="48" y="434" width="1504" height="492" rx="12" fill="#FFFFFF" stroke="#D5DBE5" stroke-width="1"/>
+<text x="72" y="468" font-family="Inter,'Noto Sans Thai','Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="12" font-weight="600" fill="#5B6780" text-anchor="start">STYLE</text>
+<text x="260" y="468" font-family="Inter,'Noto Sans Thai','Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="12" font-weight="600" fill="#5B6780" text-anchor="start">SIZE / LH · WEIGHT</text>
+<text x="460" y="468" font-family="Inter,'Noto Sans Thai','Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="12" font-weight="600" fill="#5B6780" text-anchor="start">MẪU (Inter + Noto Sans Thai)</text>
+<text x="72" y="532.8" font-family="Inter,'Noto Sans Thai','Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="14" font-weight="600" fill="#0B1220" text-anchor="start">Display</text>
+<text x="260" y="532.8" font-family="Inter,'Noto Sans Thai','Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="14" font-weight="400" fill="#46526A" text-anchor="start" class="num">36/44 · 700</text>
+<rect x="456" y="500" width="1072" height="44" rx="0" fill="none" stroke="#E9EDF3" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="460" y="532.8" font-family="Inter,'Noto Sans Thai','Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="36" font-weight="700" fill="#0B1220" text-anchor="start">โรงแรมกรุงเทพ Riverside</text>
+<line x1="72" y1="558" x2="1528" y2="558" stroke="#D5DBE5" stroke-width="1"/>
+<text x="72" y="598.4" font-family="Inter,'Noto Sans Thai','Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="14" font-weight="600" fill="#0B1220" text-anchor="start">Heading 1</text>
+<text x="260" y="598.4" font-family="Inter,'Noto Sans Thai','Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="14" font-weight="400" fill="#46526A" text-anchor="start" class="num">28/36 · 700</text>
+<rect x="456" y="572" width="1072" height="36" rx="0" fill="none" stroke="#E9EDF3" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="460" y="598.4" font-family="Inter,'Noto Sans Thai','Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="28" font-weight="700" fill="#0B1220" text-anchor="start">ห้องพักและราคา Rooms &amp; rates</text>
+<line x1="72" y1="622" x2="1528" y2="622" stroke="#D5DBE5" stroke-width="1"/>
+<text x="72" y="657.6" font-family="Inter,'Noto Sans Thai','Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="14" font-weight="600" fill="#0B1220" text-anchor="start">Heading 2</text>
+<text x="260" y="657.6" font-family="Inter,'Noto Sans Thai','Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="14" font-weight="400" fill="#46526A" text-anchor="start" class="num">22/30 · 600</text>
+<rect x="456" y="636" width="1072" height="30" rx="0" fill="none" stroke="#E9EDF3" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="460" y="657.6" font-family="Inter,'Noto Sans Thai','Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="22" font-weight="600" fill="#0B1220" text-anchor="start">การจองที่รอดำเนินการ Pending bookings</text>
+<line x1="72" y1="680" x2="1528" y2="680" stroke="#D5DBE5" stroke-width="1"/>
+<text x="72" y="712.4" font-family="Inter,'Noto Sans Thai','Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="14" font-weight="600" fill="#0B1220" text-anchor="start">Heading 3</text>
+<text x="260" y="712.4" font-family="Inter,'Noto Sans Thai','Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="14" font-weight="400" fill="#46526A" text-anchor="start" class="num">18/26 · 600</text>
+<rect x="456" y="694" width="1072" height="26" rx="0" fill="none" stroke="#E9EDF3" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="460" y="712.4" font-family="Inter,'Noto Sans Thai','Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="18" font-weight="600" fill="#0B1220" text-anchor="start">สาขาสุขุมวิท Sukhumvit branch</text>
+<line x1="72" y1="734" x2="1528" y2="734" stroke="#D5DBE5" stroke-width="1"/>
+<text x="72" y="764.8" font-family="Inter,'Noto Sans Thai','Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="14" font-weight="600" fill="#0B1220" text-anchor="start">Body L</text>
+<text x="260" y="764.8" font-family="Inter,'Noto Sans Thai','Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="14" font-weight="400" fill="#46526A" text-anchor="start" class="num">16/24 · 400</text>
+<rect x="456" y="748" width="1072" height="24" rx="0" fill="none" stroke="#E9EDF3" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="460" y="764.8" font-family="Inter,'Noto Sans Thai','Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="16" font-weight="400" fill="#0B1220" text-anchor="start">ห้องดีลักซ์ วิวทะเล พร้อมอาหารเช้าสำหรับ 2 ท่าน · Deluxe sea view, breakfast for 2</text>
+<line x1="72" y1="786" x2="1528" y2="786" stroke="#D5DBE5" stroke-width="1"/>
+<text x="72" y="814.2" font-family="Inter,'Noto Sans Thai','Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="14" font-weight="600" fill="#0B1220" text-anchor="start">Body</text>
+<text x="260" y="814.2" font-family="Inter,'Noto Sans Thai','Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="14" font-weight="400" fill="#46526A" text-anchor="start" class="num">14/20 · 400</text>
+<rect x="456" y="800" width="1072" height="20" rx="0" fill="none" stroke="#E9EDF3" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="460" y="814.2" font-family="Inter,'Noto Sans Thai','Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="14" font-weight="400" fill="#0B1220" text-anchor="start">Deluxe ห้องดีลักซ์ วิวทะเล · 2 guests · ฿3,450 / night</text>
+<line x1="72" y1="834" x2="1528" y2="834" stroke="#D5DBE5" stroke-width="1"/>
+<text x="72" y="859.9" font-family="Inter,'Noto Sans Thai','Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="14" font-weight="600" fill="#0B1220" text-anchor="start">Label</text>
+<text x="260" y="859.9" font-family="Inter,'Noto Sans Thai','Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="14" font-weight="400" fill="#46526A" text-anchor="start" class="num">13/16 · 600</text>
+<rect x="456" y="848" width="1072" height="16" rx="0" fill="none" stroke="#E9EDF3" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="460" y="859.9" font-family="Inter,'Noto Sans Thai','Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="13" font-weight="600" fill="#0B1220" text-anchor="start">ชื่อห้อง Room name</text>
+<line x1="72" y1="878" x2="1528" y2="878" stroke="#D5DBE5" stroke-width="1"/>
+<text x="72" y="903.6" font-family="Inter,'Noto Sans Thai','Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="14" font-weight="600" fill="#0B1220" text-anchor="start">Caption</text>
+<text x="260" y="903.6" font-family="Inter,'Noto Sans Thai','Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="14" font-weight="400" fill="#46526A" text-anchor="start" class="num">12/16 · 400</text>
+<rect x="456" y="892" width="1072" height="16" rx="0" fill="none" stroke="#E9EDF3" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="460" y="903.6" font-family="Inter,'Noto Sans Thai','Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="12" font-weight="400" fill="#0B1220" text-anchor="start">อัปเดตล่าสุด Last updated 12/12/2026</text>
+<text x="48" y="974" font-family="Inter,'Noto Sans Thai','Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="20" font-weight="700" fill="#0B1220" text-anchor="start">03  Component có chữ Thái (light / dark)</text>
+<text x="48" y="998" font-family="Inter,'Noto Sans Thai','Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="14" font-weight="400" fill="#46526A" text-anchor="start">Khối màu đậm + chữ trắng ở cả hai theme (§3). Chiều cao cố định của input, button, badge vẫn giữ đủ dấu trên và dưới.</text>
+<rect x="48" y="1022" width="736" height="400" rx="12" fill="#F5F7FA" stroke="#D5DBE5" stroke-width="1"/>
+<text x="72" y="1056" font-family="Inter,'Noto Sans Thai','Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="12" font-weight="600" fill="#5B6780" text-anchor="start">LIGHT</text>
+<rect x="72" y="1086" width="400" height="48" rx="8" fill="#FFFFFF" stroke="#0047AB" stroke-width="2"/>
+<rect x="84" y="1077" width="118" height="18" rx="0" fill="#F5F7FA"/>
+<text x="90" y="1090" font-family="Inter,'Noto Sans Thai','Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="12" font-weight="600" fill="#0047AB" text-anchor="start">ชื่อห้อง Room name</text>
+<text x="88" y="1116" font-family="Inter,'Noto Sans Thai','Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="14" font-weight="400" fill="#0B1220" text-anchor="start">Deluxe ห้องดีลักซ์ วิวทะเล</text>
+<text x="72" y="1156" font-family="Inter,'Noto Sans Thai','Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="12" font-weight="400" fill="#46526A" text-anchor="start">ใช้ได้ทั้งอักษรละตินและอักษรไทย · Latin or Thai script</text>
+<rect x="496" y="1090" width="124" height="40" rx="8" fill="#00224F"/>
+<text x="558" y="1115" font-family="Inter,'Noto Sans Thai','Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="14" font-weight="600" fill="#FFFFFF" text-anchor="middle">บันทึก Save</text>
+<rect x="632" y="1090" width="128" height="40" rx="8" fill="#FFFFFF" stroke="#7D889C" stroke-width="1"/>
+<text x="696" y="1115" font-family="Inter,'Noto Sans Thai','Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="14" font-weight="600" fill="#0B1220" text-anchor="middle">ยกเลิก Cancel</text>
+<text x="72" y="1180" font-family="Inter,'Noto Sans Thai','Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="12" font-weight="600" fill="#5B6780" text-anchor="start">Badge (solid, luôn có chữ)</text>
+<rect x="72" y="1192" width="132" height="24" rx="12" fill="#8A5300"/>
+<text x="138.0" y="1208.5" font-family="Inter,'Noto Sans Thai','Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="12" font-weight="600" fill="#FFFFFF" text-anchor="middle">รอยืนยัน Pending</text>
+<rect x="216" y="1192" width="160" height="24" rx="12" fill="#12693A"/>
+<text x="296.0" y="1208.5" font-family="Inter,'Noto Sans Thai','Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="12" font-weight="600" fill="#FFFFFF" text-anchor="middle">ยืนยันแล้ว Confirmed</text>
+<rect x="388" y="1192" width="132" height="24" rx="12" fill="#B3261E"/>
+<text x="454.0" y="1208.5" font-family="Inter,'Noto Sans Thai','Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="12" font-weight="600" fill="#FFFFFF" text-anchor="middle">ยกเลิก Cancelled</text>
+<rect x="532" y="1192" width="140" height="24" rx="12" fill="#46526A"/>
+<text x="602.0" y="1208.5" font-family="Inter,'Noto Sans Thai','Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="12" font-weight="600" fill="#FFFFFF" text-anchor="middle">เก็บถาวร Archived</text>
+<text x="72" y="1240" font-family="Inter,'Noto Sans Thai','Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="12" font-weight="600" fill="#5B6780" text-anchor="start">Dòng room listing</text>
+<rect x="72" y="1248" width="688" height="72" rx="12" fill="#FFFFFF" stroke="#D5DBE5" stroke-width="1"/>
+<rect x="88" y="1260" width="48" height="48" rx="8" fill="#E9EDF3"/>
+<text x="152" y="1280" font-family="Inter,'Noto Sans Thai','Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="16" font-weight="600" fill="#0B1220" text-anchor="start">โรงแรมกรุงเทพ Riverside</text>
+<text x="152" y="1302" font-family="Inter,'Noto Sans Thai','Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="13" font-weight="400" fill="#46526A" text-anchor="start">ห้องดีลักซ์ วิวทะเล · Deluxe · 12 ห้อง / rooms</text>
+<text x="738" y="1280" font-family="Inter,'Noto Sans Thai','Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="18" font-weight="700" fill="#0B1220" text-anchor="end" class="num">฿3,450</text>
+<text x="738" y="1302" font-family="Inter,'Noto Sans Thai','Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="12" font-weight="400" fill="#46526A" text-anchor="end">ต่อคืน / night</text>
+<text x="72" y="1336" font-family="Inter,'Noto Sans Thai','Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="12" font-weight="600" fill="#5B6780" text-anchor="start">Sidebar active (khối đặc)</text>
+<rect x="72" y="1344" width="220" height="40" rx="8" fill="#00224F"/>
+<text x="92" y="1369" font-family="Inter,'Noto Sans Thai','Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="14" font-weight="600" fill="#FFFFFF" text-anchor="start">การจอง Bookings</text>
+<text x="316" y="1369" font-family="Inter,'Noto Sans Thai','Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="14" font-weight="400" fill="#46526A" text-anchor="start">ห้องพัก Rooms</text>
+<text x="468" y="1369" font-family="Inter,'Noto Sans Thai','Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="14" font-weight="400" fill="#46526A" text-anchor="start">ส่วนลด Discounts</text>
+<rect x="816" y="1022" width="736" height="400" rx="12" fill="#0A0F1A" stroke="#2B3852" stroke-width="1"/>
+<text x="840" y="1056" font-family="Inter,'Noto Sans Thai','Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="12" font-weight="600" fill="#929DB2" text-anchor="start">DARK</text>
+<rect x="840" y="1086" width="400" height="48" rx="8" fill="#101828" stroke="#6E9EF0" stroke-width="2"/>
+<rect x="852" y="1077" width="118" height="18" rx="0" fill="#0A0F1A"/>
+<text x="858" y="1090" font-family="Inter,'Noto Sans Thai','Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="12" font-weight="600" fill="#6E9EF0" text-anchor="start">ชื่อห้อง Room name</text>
+<text x="856" y="1116" font-family="Inter,'Noto Sans Thai','Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="14" font-weight="400" fill="#EEF2F8" text-anchor="start">Deluxe ห้องดีลักซ์ วิวทะเล</text>
+<text x="840" y="1156" font-family="Inter,'Noto Sans Thai','Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="12" font-weight="400" fill="#B2BCCD" text-anchor="start">ใช้ได้ทั้งอักษรละตินและอักษรไทย · Latin or Thai script</text>
+<rect x="1264" y="1090" width="124" height="40" rx="8" fill="#2F6BC9"/>
+<text x="1326" y="1115" font-family="Inter,'Noto Sans Thai','Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="14" font-weight="600" fill="#FFFFFF" text-anchor="middle">บันทึก Save</text>
+<rect x="1400" y="1090" width="128" height="40" rx="8" fill="#101828" stroke="#66758F" stroke-width="1"/>
+<text x="1464" y="1115" font-family="Inter,'Noto Sans Thai','Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="14" font-weight="600" fill="#EEF2F8" text-anchor="middle">ยกเลิก Cancel</text>
+<text x="840" y="1180" font-family="Inter,'Noto Sans Thai','Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="12" font-weight="600" fill="#929DB2" text-anchor="start">Badge (solid, luôn có chữ)</text>
+<rect x="840" y="1192" width="132" height="24" rx="12" fill="#9A5A00"/>
+<text x="906.0" y="1208.5" font-family="Inter,'Noto Sans Thai','Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="12" font-weight="600" fill="#FFFFFF" text-anchor="middle">รอยืนยัน Pending</text>
+<rect x="984" y="1192" width="160" height="24" rx="12" fill="#1E7D45"/>
+<text x="1064.0" y="1208.5" font-family="Inter,'Noto Sans Thai','Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="12" font-weight="600" fill="#FFFFFF" text-anchor="middle">ยืนยันแล้ว Confirmed</text>
+<rect x="1156" y="1192" width="132" height="24" rx="12" fill="#C2352B"/>
+<text x="1222.0" y="1208.5" font-family="Inter,'Noto Sans Thai','Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="12" font-weight="600" fill="#FFFFFF" text-anchor="middle">ยกเลิก Cancelled</text>
+<rect x="1300" y="1192" width="140" height="24" rx="12" fill="#5B6780"/>
+<text x="1370.0" y="1208.5" font-family="Inter,'Noto Sans Thai','Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="12" font-weight="600" fill="#FFFFFF" text-anchor="middle">เก็บถาวร Archived</text>
+<text x="840" y="1240" font-family="Inter,'Noto Sans Thai','Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="12" font-weight="600" fill="#929DB2" text-anchor="start">Dòng room listing</text>
+<rect x="840" y="1248" width="688" height="72" rx="12" fill="#101828" stroke="#2B3852" stroke-width="1"/>
+<rect x="856" y="1260" width="48" height="48" rx="8" fill="#1E2A40"/>
+<text x="920" y="1280" font-family="Inter,'Noto Sans Thai','Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="16" font-weight="600" fill="#EEF2F8" text-anchor="start">โรงแรมกรุงเทพ Riverside</text>
+<text x="920" y="1302" font-family="Inter,'Noto Sans Thai','Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="13" font-weight="400" fill="#B2BCCD" text-anchor="start">ห้องดีลักซ์ วิวทะเล · Deluxe · 12 ห้อง / rooms</text>
+<text x="1506" y="1280" font-family="Inter,'Noto Sans Thai','Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="18" font-weight="700" fill="#EEF2F8" text-anchor="end" class="num">฿3,450</text>
+<text x="1506" y="1302" font-family="Inter,'Noto Sans Thai','Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="12" font-weight="400" fill="#B2BCCD" text-anchor="end">ต่อคืน / night</text>
+<text x="840" y="1336" font-family="Inter,'Noto Sans Thai','Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="12" font-weight="600" fill="#929DB2" text-anchor="start">Sidebar active (khối đặc)</text>
+<rect x="840" y="1344" width="220" height="40" rx="8" fill="#2F6BC9"/>
+<text x="860" y="1369" font-family="Inter,'Noto Sans Thai','Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="14" font-weight="600" fill="#FFFFFF" text-anchor="start">การจอง Bookings</text>
+<text x="1084" y="1369" font-family="Inter,'Noto Sans Thai','Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="14" font-weight="400" fill="#B2BCCD" text-anchor="start">ห้องพัก Rooms</text>
+<text x="1236" y="1369" font-family="Inter,'Noto Sans Thai','Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="14" font-weight="400" fill="#B2BCCD" text-anchor="start">ส่วนลด Discounts</text>
+<text x="48" y="1470" font-family="Inter,'Noto Sans Thai','Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="20" font-weight="700" fill="#0B1220" text-anchor="start">04  Kiểm dấu tiếng Thái không bị cắt</text>
+<text x="48" y="1494" font-family="Inter,'Noto Sans Thai','Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="14" font-weight="400" fill="#46526A" text-anchor="start">Chuỗi kiểm có dấu chồng trên và dưới. Đường đứt là line box; dấu phải nằm trọn trong khung của component.</text>
+<rect x="48" y="1518" width="1504" height="210" rx="12" fill="#FFFFFF" stroke="#D5DBE5" stroke-width="1"/>
+<text x="72" y="1554" font-family="Inter,'Noto Sans Thai','Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="13" font-weight="600" fill="#0B1220" text-anchor="start">Badge · 12/16 · 600 · cao 24</text>
+<rect x="72" y="1590" width="240" height="24" rx="12" fill="#8A5300"/>
+<text x="192" y="1606.5" font-family="Inter,'Noto Sans Thai','Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="12" font-weight="600" fill="#FFFFFF" text-anchor="middle">ปั่น ญี่ปุ่น ฎีกา ฐาน กู้ ป้ำ</text>
+<line x1="64" y1="1590" x2="412" y2="1590" stroke="#B3261E" stroke-width="1" stroke-dasharray="4 3"/>
+<line x1="64" y1="1614" x2="412" y2="1614" stroke="#B3261E" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="72" y="1668" font-family="Inter,'Noto Sans Thai','Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="12" font-weight="600" fill="#12693A" text-anchor="start">Đạt: dấu nằm trong khung</text>
+<text x="72" y="1690" font-family="Inter,'Noto Sans Thai','Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="12" font-weight="400" fill="#46526A" text-anchor="start">Không đạt: tăng chiều cao hoặc line-height,</text>
+<text x="72" y="1708" font-family="Inter,'Noto Sans Thai','Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="12" font-weight="400" fill="#46526A" text-anchor="start">không giảm cỡ chữ</text>
+<text x="560" y="1554" font-family="Inter,'Noto Sans Thai','Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="13" font-weight="600" fill="#0B1220" text-anchor="start">Input · Body 14/20 · cao 40</text>
+<rect x="560" y="1582" width="320" height="40" rx="8" fill="#FFFFFF" stroke="#7D889C" stroke-width="1"/>
+<text x="576" y="1607" font-family="Inter,'Noto Sans Thai','Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="14" font-weight="400" fill="#0B1220" text-anchor="start">ปั่น ญี่ปุ่น ฎีกา ฐาน กู้ ป้ำ</text>
+<line x1="552" y1="1582" x2="900" y2="1582" stroke="#B3261E" stroke-width="1" stroke-dasharray="4 3"/>
+<line x1="552" y1="1622" x2="900" y2="1622" stroke="#B3261E" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="560" y="1668" font-family="Inter,'Noto Sans Thai','Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="12" font-weight="600" fill="#12693A" text-anchor="start">Đạt: dấu nằm trong khung</text>
+<text x="560" y="1690" font-family="Inter,'Noto Sans Thai','Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="12" font-weight="400" fill="#46526A" text-anchor="start">Không đạt: tăng chiều cao hoặc line-height,</text>
+<text x="560" y="1708" font-family="Inter,'Noto Sans Thai','Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="12" font-weight="400" fill="#46526A" text-anchor="start">không giảm cỡ chữ</text>
+<text x="1048" y="1554" font-family="Inter,'Noto Sans Thai','Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="13" font-weight="600" fill="#0B1220" text-anchor="start">Caption 12/16</text>
+<text x="1048" y="1602" font-family="Inter,'Noto Sans Thai','Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="12" font-weight="400" fill="#46526A" text-anchor="start">ปั่น ญี่ปุ่น ฎีกา ฐาน กู้ ป้ำ</text>
+<line x1="1040" y1="1590" x2="1388" y2="1590" stroke="#B3261E" stroke-width="1" stroke-dasharray="4 3"/>
+<line x1="1040" y1="1606" x2="1388" y2="1606" stroke="#B3261E" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="1048" y="1668" font-family="Inter,'Noto Sans Thai','Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="12" font-weight="600" fill="#12693A" text-anchor="start">Đạt: dấu nằm trong khung</text>
+<text x="1048" y="1690" font-family="Inter,'Noto Sans Thai','Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="12" font-weight="400" fill="#46526A" text-anchor="start">Không đạt: tăng chiều cao hoặc line-height,</text>
+<text x="1048" y="1708" font-family="Inter,'Noto Sans Thai','Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="12" font-weight="400" fill="#46526A" text-anchor="start">không giảm cỡ chữ</text>
+<text x="48" y="1760" font-family="Inter,'Noto Sans Thai','Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="12" font-weight="400" fill="#5B6780" text-anchor="start">Nguồn: Guideline §4.1, AGENTS §3l mục 6. Mock minh hoạ; font hiển thị cần Inter và Noto Sans Thai (nạp qua @import hoặc cài trên máy).</text>
+</svg>
