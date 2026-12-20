@@ -4,83 +4,77 @@ tags: [planning, milestone-2, sprint-5, overview, pps]
 aliases: [PLAN-M2-08 Overview, Sprint 5 Overview]
 status: Draft
 created: 2026-12-19
-updated: 2026-12-19
+updated: 2026-12-20
 ---
 # 🧭 PLAN-M2-08 Overview - Sprint 5
 
 > [!abstract] TL;DR
-> Sprint 3, 4 dùng cho infra và PMS nên Sprint 5 là sprint code đầu tiên. Mục tiêu: **luồng chính chạy trên `main`** (đăng nhập, phòng, tìm kiếm, booking, rating, sự kiện) bằng các US W1. W2, W3 và bonus sang Sprint 6. Tải lệch mạnh về một owner (47 h): cần chia lại ở Sprint Planning.
+> Sprint 5 là sprint code đầu tiên. UI mock đã có đủ 9 màn, nên mục tiêu là **mọi tính năng trên UI chạy bằng backend thật trên `main`**, nghiệm thu ngày 29/12 và cải tiến ở Sprint 6.
 
-**Điều hướng:** [[sandbox/planning/plan-milestone-2/plan-m2-08-sprint-5-task-breakdown/00-index|🏠 PLAN-M2-08]] · Next → [[sandbox/planning/plan-milestone-2/plan-m2-08-sprint-5-task-breakdown/02-epic-breakdown/00-index|Epic Breakdown]]
-
-## 📑 Mục lục
-
-| # | Mục |
-|---|---|
-| 1 | [[#1. Sprint 3, 4 thực tế]] |
-| 2 | [[#2. Sprint goal]] |
-| 3 | [[#3. Phạm vi]] |
-| 4 | [[#4. Lịch còn lại của M2]] |
-| 5 | [[#5. Rủi ro]] |
-| 6 | [[#6. Việc đồng bộ với PLAN-M2-03, PLAN-M2-04]] |
+**Điều hướng:** [[sandbox/planning/plan-milestone-2/plan-m2-08-sprint-5-task-breakdown/00-index|🏠 PLAN-M2-08]] · Next → [[sandbox/planning/plan-milestone-2/plan-m2-08-sprint-5-task-breakdown/02-screen-domains/00-index|Screen Domains]]
 
 ## 1. Sprint 3, 4 thực tế
 
-| Sprint                   | Kế hoạch (PLAN-M2-04)              | Thực tế (2026-12-19)                                                                                                                                                                                                                            |
-| ------------------------ | ---------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Sprint 3 (07/12 → 15/12) | Nền móng, đồng bộ 3 squad, cổng G1 | Branding, repo FE và BE, CI, contract PMS; 7 task còn mở trên board (S3-01, 06, 07, 09, 11, 18, 20)                                                                                                                                             |
-| Sprint 4 (16/12 → 22/12) | Code xong 57 US, cổng G2           | Rollout infra và CI/CD ([[sandbox/planning/plan-milestone-2/plan-m2-07-repo-and-infra-rollout/00-index\|PLAN-M2-07]], [[sandbox/handoffs/handoffs-milestone-2/ho-m2-07-infra-rollout/00-index\|HO-M2-07]]) và PMS Integration; **0/67 US đóng** |
+| Sprint | Kế hoạch (PLAN-M2-04) | Thực tế |
+|---|---|---|
+| Sprint 3 (07/12 → 15/12) | Nền móng, đồng bộ 3 squad | Branding, repo, CI, contract PMS; 7 task còn mở |
+| Sprint 4 (16/12 → 22/12) | Code 57 US | Rollout infra, CI/CD ([[sandbox/planning/plan-milestone-2/plan-m2-07-repo-and-infra-rollout/00-index\|PLAN-M2-07]]); UI mock 9 màn ([[sandbox/planning/plan-milestone-2/plan-m2-10-ui-mock-screen-acceptance/00-index\|PLAN-M2-10]]); **0/67 US đóng** |
 
-Đã có sẵn cho dev: merge vào `main` là tự deploy, 15 PostgreSQL, 4 Redis, Elasticsearch, Kafka, SMTP Resend, R2, Google OAuth client, Datadog, manual onboarding.
+Đã có cho dev: merge vào `main` là deploy, 15 PostgreSQL, 4 Redis, Elasticsearch, Kafka, Resend, R2, Google OAuth client, Datadog.
 
 ## 2. Sprint goal
 
 > [!important] Cuối Sprint 5, trên `https://app-pp.roomscanner.me`
-> Provider đăng ký, đăng nhập, tạo chi nhánh và phòng có ảnh; Search trả provider và phòng còn trống; booking tạo từ message mẫu và lễ tân duyệt được; rating, sự kiện, PMS replica nhận event. Có seed data VN, TH.
+> Mọi màn chạy bằng API thật: đăng nhập, Profile, Tổng quan, Properties, Discounts, Bookings, Ratings, PMS. Backend phục vụ CP (Search, booking, Event) trả đúng với message mẫu. Có seed VN, TH.
 
-Điều kiện kiểm: DoD sprint SG1 → SG6 ở [[sandbox/planning/plan-milestone-2/plan-m2-08-sprint-5-task-breakdown/05-definition-of-done#3. DoD sprint|04 DoD §3]].
+## 3. Cách chia việc
 
-## 3. Phạm vi
+```mermaid
+flowchart LR
+    UI["UI mock 9 màn<br/>(đã xong)"] --> D["02 Domain màn<br/>màn + backend ẩn"]
+    D --> NS["03 Backlog không màn<br/>theo Epic"]
+    D --> A["Nghiệm thu 29/12<br/>PLAN-M2-10"]
+    NS --> A
+    A --> S6["Sprint 6<br/>cải tiến"]
+    style D fill:#1F618D,stroke:#154360,color:#ffffff
+    style A fill:#fdebd0,stroke:#e67e22,color:#1a1a1a
+```
 
-| Vào Sprint 5 | Ra khỏi Sprint 5 |
+| Quy tắc | Nội dung |
 |---|---|
-| Mọi US **W1** của 10 Epic service và Epic chung | US W2, W3, bonus 🎁 (Sprint 6, chờ PQ-904) |
-| M2-01.2 (Gateway kiểm JWE), M2-02.5 (logout) dù là W2: cần cho chuỗi đăng nhập và S11-7 | M2-04.1 mua gói PMS: cần PayPal Sandbox (TD-07 hoãn) |
-| Việc treo từ PLAN-M2-07: TD-08 `/privacy`, S11-7, monitor Datadog, `setup-db-viewer -Via` | M2-02.7 Google SSO (W3), redirect URI Google |
-| Khởi động: onboarding, đóng Sprint 3, đồng bộ lịch | M2-12.1 giai đoạn GĐ5 → GĐ7, M2-14 report |
-
-Quy tắc chọn: US có AC kiểm được trên `main` trong sprint và không phụ thuộc CP xong infra. Task phụ thuộc CP thì kiểm bằng message mẫu (03 Dependencies §4).
+| Theo màn | Mỗi domain gồm việc nối màn và mọi backend màn đó cần, kể cả phần không thấy |
+| Không màn | Backend phục vụ CP, Shared PMS ghi ở backlog theo Epic, giao sau |
+| Đụng nhau | Hai người tự trao đổi và rebase nhánh của nhau |
+| PIC | Để `[CẦN ĐIỀN]`, Luong Chi Bach điền theo Epic |
 
 ## 4. Lịch còn lại của M2
 
-Đề xuất, chốt ở PQ-901 rồi ghi vào PLAN-M2-03 (task S5-03).
+Đề xuất, chốt ở PQ-901 rồi ghi vào PLAN-M2-03 (S5-03).
 
 | Sprint | Ngày | Trọng tâm |
 |---|---|---|
-| **Sprint 5** | 23/12 → 29/12 | US W1: luồng chính chạy trên `main` |
-| Sprint 6 | 30/12 → 05/01 | US W2, E2E với CP và Shared PMS (M2-13.2), PMS v1.1 cho Squad 4 |
-| Sprint 7 | 06/01 → 13/01 18:00 | W3, bonus nếu kịp; **tolerance 09/01**; đóng băng, report, nộp |
+| **Sprint 5** | 23/12 → 29/12 | Mọi tính năng trên UI chạy thật, nghiệm thu |
+| Sprint 6 | 30/12 → 05/01 | Cải tiến sau nghiệm thu, backlog không màn còn lại, E2E với CP và Shared PMS |
+| Sprint 7 | 06/01 → 13/01 18:00 | Bonus nếu kịp, đóng băng, report, nộp |
 
 ## 5. Rủi ro
 
-| Rủi ro | Ảnh hưởng | Giảm |
-|---|---|---|
-| Owner Epic Catalogue, Search, Booking là một người: 47 h trong 1 tuần | Đường găng sự kiện dữ liệu trễ, Search không có dữ liệu | Chia lại ở Sprint Planning (PQ-902) |
-| Epic M2-11 (web app), M2-12, M2-13 chưa có owner | Mọi trang FE chờ S5-15, S5-16 | Chốt owner ngày đầu sprint (PQ-903) |
-| CP chưa có client Kafka | Không E2E được search, booking | Message mẫu theo D06; E2E dời Sprint 6 |
-| Giáng sinh (24/12, 25/12) và Tết dương lịch (01/01) | Ít giờ làm hơn | Đợt deadline 1 là 24/12 cho việc nền |
-| Free tier: Resend 100 mail/ngày | Test đăng ký nhiều lần bị chặn | Test ở local với Mailpit, `main` chỉ kiểm cuối |
+| Rủi ro | Cách giảm |
+|---|---|
+| 150.5 h trong 1 tuần, nhiều hơn bản trước (116.5 h) | Ưu tiên đường găng ([[sandbox/planning/plan-milestone-2/plan-m2-08-sprint-5-task-breakdown/05-dependencies\|05]]); màn chưa đạt thì sửa ở Sprint 6 |
+| CP chưa có client Kafka | Message mẫu theo D06 |
+| PayPal Sandbox chưa có (TD-07) | Adapter giả cho S5-36, S5-42 |
+| Nghỉ Giáng sinh 24/12, 25/12 | Đợt deadline 1 chỉ gồm việc nền |
+| Resend 100 mail/ngày | Test ở local với Mailpit |
 
-## 6. Việc đồng bộ với PLAN-M2-03, PLAN-M2-04
+## 6. Đồng bộ với PLAN-M2-03, PLAN-M2-04
 
-AGENTS §3j: lịch chỉ đổi ở PLAN-M2-03 rồi đồng bộ xuống. Task S5-03 làm các việc sau, **trước** khi tạo issue Sprint 5:
+Task S5-03 làm trước khi tạo issue (AGENTS §3j):
 
-1. PLAN-M2-03: ghi T1, T2 thực tế (mục 1), lịch mới (mục 4), dời cổng G2 → G5.
-2. PLAN-M2-04: bảng tuần → sprint mới, Sprint Allocation mới cho 67 US, nhật ký đồng bộ; ghi "backlog từ Sprint 5 ở PLAN-M2-08".
-3. AGENTS §3j: thêm PLAN-M2-08 là nơi giữ backlog từ Sprint 5.
-4. Status Tracking: dòng PLAN-M2-03, PLAN-M2-04, PLAN-M2-08.
+1. PLAN-M2-03: ghi Sprint 3, 4 thực tế và lịch mới (mục 4).
+2. PLAN-M2-04: bảng tuần → sprint, Sprint Allocation mới; ghi "backlog từ Sprint 5 ở PLAN-M2-08".
+3. Status Tracking: dòng PLAN-M2-03, PLAN-M2-04, PLAN-M2-08.
 
 ## 🔗 Liên kết kiến thức
-- [[sandbox/planning/plan-milestone-2/plan-m2-04-sprint-task-breakdown/01-overview|PLAN-M2-04 Overview]] (quy ước board, quy tắc đồng bộ)
-- [[sandbox/planning/plan-milestone-2/plan-m2-07-repo-and-infra-rollout/05-plan-status-tracking|PLAN-M2-07 Plan Status Tracking]]
-- [[sandbox/planning/plan-milestone-2/plan-m2-08-sprint-5-task-breakdown/06-pending-questions/00-index|Pending Questions]]
+- [[sandbox/planning/plan-milestone-2/plan-m2-04-sprint-task-breakdown/01-overview|PLAN-M2-04 Overview]]
+- [[sandbox/planning/plan-milestone-2/plan-m2-08-sprint-5-task-breakdown/07-pending-questions/00-index|Pending Questions]]

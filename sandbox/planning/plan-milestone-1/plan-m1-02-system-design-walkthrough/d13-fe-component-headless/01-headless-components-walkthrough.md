@@ -71,7 +71,7 @@ Trên [[technical-documents/c4/07-component-headless|C4 07]], Booking Components
 ## 3. Hợp đồng của headless table
 
 ```ts
-interface Page<T> { items: T[]; nextCursor: string | null }
+interface Page<T> { items: T[]; nextCursor: string | null; total?: number }
 
 interface HeadlessTableOptions<T, Q> {
   query: Q;
@@ -85,7 +85,9 @@ interface HeadlessTableResult<T> {
   rows: T[];
   status: "loading" | "ready" | "refreshing" | "empty" | "error";
   error: unknown;
+  total: number | null;   // bổ sung 2026-12-20 (PQ-1901): "10 trên 48"
   hasMore: boolean;
+  loadingMore: boolean;
   loadMore(): void;
   reload(): void;
   selectedIds: ReadonlySet<string>;
@@ -95,7 +97,9 @@ interface HeadlessTableResult<T> {
 }
 ```
 
-Kiểu `T`, `Q` do bên gọi quyết định nên trong mã không có chữ "booking".
+Kiểu `T`, `Q` do bên gọi quyết định nên trong mã không có chữ "booking". Sắp xếp nằm trong `Q` (bên gọi gửi `sort` lên service), nên headless không biết cột nào.
+
+**Code (2026-12-20, PQ-1901):** danh sách booking và danh sách phòng dùng `useHeadlessTable`, vẽ qua `DataTable` (Reusable), giao diện có nút "Xem thêm". Discount và comment rating dùng `usePagedList` (có số trang) vì chỉ đọc một bảng nhỏ của một provider.
 
 ## 4. Hành vi khó
 

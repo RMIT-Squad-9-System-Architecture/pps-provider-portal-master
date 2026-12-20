@@ -68,7 +68,7 @@ Theo C4 chuẩn, SPA là **một** container: mọi module chạy chung một ti
 | Utility                            | Không gọi gì                                                                                                             | Giữ state                                                 |
 | Locale Messages                    | Không gọi gì; chỉ UI của gói đọc qua hook `useT`                                                                         | Chứa logic; bị Headless hay Reusable import               |
 
-Hai gói không import nhau. Cần dữ liệu chung thì qua State; cần ghép màn hình thì **Page** ghép.
+Hai gói không import nhau. Cần dữ liệu chung thì qua State; cần ghép màn hình thì **Page** ghép. **Bổ sung 2026-12-20 ([[sandbox/planning/plan-milestone-2/plan-m2-09-web-app-shell/05-pending-questions/02-closed-history|PQ-1905]]):** Layout cũng ghép được, chỉ cho chuông thông báo: chuông cộng số booking chờ duyệt (Booking), nhắc gói PMS (PMS), đánh giá 7 ngày qua (Rating) từ API sẵn có; không có API `/notifications`. Hook không đọc Locale Messages: thông báo mang mã khóa, Layout dịch (PQ-1903). Lint chặn import chéo gói và Page, Layout gọi service (PQ-1906).
 
 **Đa ngôn ngữ (F11, 2026-12-01, chờ review):** ngôn ngữ ở đầu URL (`/th/bookings`), Browser Router đọc nó; nhãn `en`, `vi`, `th` nằm ở Locale Messages; headless nhận chữ đã dịch qua props. Chi tiết: [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d09-frontend-container/02-i18n-design|D09 i18n]].
 

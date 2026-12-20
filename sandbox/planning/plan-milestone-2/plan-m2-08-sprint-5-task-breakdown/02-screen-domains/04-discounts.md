@@ -1,0 +1,73 @@
+---
+id: PLAN-M2-08
+tags: [planning, milestone-2, sprint-5, domain, discount, catalogue, pps]
+aliases: [D04 Discounts, Sprint 5 Discounts]
+domain: D04
+status: Draft
+created: 2026-12-20
+updated: 2026-12-20
+---
+# 🏷️ D04 Discounts
+
+> [!abstract] TL;DR
+> Màn Discounts: gói giảm giá cho khách Premium, chọn gói cho từng phòng (Room Catalogue Service). Phần ẩn: phát chính sách giảm giá cho Booking.
+> **2 task · 6 h · PIC `[CẦN ĐIỀN]`**
+
+**Điều hướng:** ⬆ [[sandbox/planning/plan-milestone-2/plan-m2-08-sprint-5-task-breakdown/02-screen-domains/00-index|🧩 Screen Domains]] · ← Prev [[sandbox/planning/plan-milestone-2/plan-m2-08-sprint-5-task-breakdown/02-screen-domains/03-properties|D03 Properties]] · Next → [[sandbox/planning/plan-milestone-2/plan-m2-08-sprint-5-task-breakdown/02-screen-domains/05-bookings|D05 Bookings]]
+
+Plan của domain: [[sandbox/planning/plan-milestone-2/plan-m2-14-domain-discounts/00-index|PLAN-M2-14]] (người làm domain tự thêm note)
+
+## 1. Luồng
+
+```mermaid
+flowchart LR
+    UI["🖥️ Discounts"] --> GW["Gateway"] --> CAT["Room Catalogue<br/>S5-31, S5-32"]
+    CAT --> K["Kafka<br/>chính sách giảm giá"]
+    K -. "M2-07.6 (backlog không màn)" .-> BK["Booking áp giá"]
+    style UI fill:#1F618D,stroke:#154360,color:#ffffff
+    style K fill:#fdebd0,stroke:#e67e22,color:#1a1a1a
+```
+
+## 2. Việc
+
+| ID | Việc | US | Loại | Deadline | Giờ |
+|---|---|---|---|---|---|
+| S5-31 | Tạo, sửa gói giảm giá | M2-05.7 | Màn | 27/12 | 3 h |
+| S5-32 | Chọn gói cho từng phòng, phát chính sách | M2-05.7 | Màn | 29/12 12:00 | 3 h |
+| | **Tổng** | | | | **6 h** |
+
+## 3. API màn đang gọi
+
+| Method | Path | Task |
+|---|---|---|
+| `GET`, `POST`, `PUT` | `/discounts`, `/discounts/{id}` | S5-31 |
+| `GET` | `/discounts/policies` | S5-32 |
+| `PUT` | `/discounts/policies/{roomId}` | S5-32 |
+
+Nguồn: `discountService.ts`. Danh sách chi nhánh dùng `GET /branches` của D03.
+
+## 4. Chi tiết task
+
+### S5-31 Gói giảm giá
+
+| Phần | Nội dung |
+|---|---|
+| 🖥️ Màn | Nút "+" tạo gói, icon bút sửa; thẻ gói hiện %, hiệu lực, số phòng áp dụng |
+| ⚙️ Backend | Nhiều gói mỗi provider; % 1-90; ngày kết thúc sau ngày bắt đầu; trạng thái tính theo ngày |
+| 🔍 Kiểm | Ngày kết thúc trước ngày bắt đầu bị `400` |
+
+### S5-32 Gói cho từng phòng
+
+| Phần | Nội dung |
+|---|---|
+| 🖥️ Màn | Bảng phòng: tìm, lọc chi nhánh và gói (kể cả "Không giảm giá"), sắp xếp, phân trang; Room detail hiện tên gói |
+| ⚙️ Backend | Một gói (hoặc không) mỗi phòng; hết hạn gói thì hết hiệu lực; phát event chính sách để Booking lưu snapshot |
+| 🔍 Kiểm | Gán gói cho 2 phòng, lọc theo gói ra đúng 2 phòng |
+
+## 5. Xong khi
+
+- [ ] Tạo gói, gán gói cho phòng bằng dữ liệu thật
+- [ ] Đủ [[sandbox/planning/plan-milestone-2/plan-m2-08-sprint-5-task-breakdown/06-definition-of-done|DoD]]; màn 8 ở [[sandbox/planning/plan-milestone-2/plan-m2-10-ui-mock-screen-acceptance/01-screen-acceptance|PLAN-M2-10]] tick cột API
+
+## 🔗 Liên kết kiến thức
+- [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d20-be-component-catalogue/01-catalogue-walkthrough|D20 Catalogue]] · [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d10-be-component-reservation-payment/01-booking-service-walkthrough|D10 Booking]]

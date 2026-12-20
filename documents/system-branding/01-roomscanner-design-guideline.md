@@ -52,16 +52,22 @@ Nguyên tắc chung: **1 màu chính + 1 màu nhấn, cùng họ xanh**. Không 
 
 | Token | Light | Dark | Dùng cho |
 |---|---|---|---|
-| Primary | `#00224F` (Navy) | `#2F6BC9` (Blue 500; trắng 5.2:1, nền 3.4:1) | Nút chính, sidebar active, khối đặc |
+| Primary | `#00224F` (Navy) | `#2F6BC9` (Blue 500; trắng 5.2:1, nền 3.4:1) | Nút chính, khối đặc (không dùng cho trạng thái đang chọn, xem Selected) |
 | Primary hover | `#001433` | `#3570D4` (trắng 4.8:1) | Hover, pressed |
 | Accent fill | `#0047AB` (Cobalt) | `#1A73E8` (trắng 4.5:1) | Checkbox, toggle, chip, nút phụ có nền |
 | Link, focus | `#0047AB` | `#6E9EF0` (Cobalt Light; 7.1:1 trên nền) | Chữ link, focus ring; không làm khối |
+| Selected nền | `#0047AB` 10% (`rgb(0 71 171 / 10%)`) | `#6E9EF0` 15% (`rgb(110 158 240 / 15%)`) | Nền mục sidebar active, tab/filter đang chọn |
+| Selected chữ | `#00224F` (12.3:1) | `#9DBDF5` (6.7:1 trên sidebar, 8.1:1 trên nền) | Chữ của mục đang chọn |
+| Selected vạch | `#0047AB` | `#6E9EF0` | Viền 1px của tab/filter đang chọn |
 | Pending | `#8A5300` | `#9A5A00` | Badge chờ duyệt |
 | Confirmed | `#12693A` | `#1E7D45` | Badge thành công |
 | Cancelled | `#B3261E` | `#C2352B` | Badge huỷ, lỗi |
 | Neutral badge | `#46526A` | `#5B6780` | Archived, Refunded |
 
-Chữ, icon trên mọi khối ở bảng này là `#FFFFFF`, cả hai theme. Viền lỗi và chữ báo lỗi trên nền tối vẫn dùng `#FFB4AB`.
+Chữ, icon trên mọi khối ở bảng này là `#FFFFFF`, cả hai theme, trừ ba dòng Selected (chữ theo token Selected chữ).
+
+> [!important] Đổi 2026-12-20: trạng thái đang chọn không tô khối đặc
+> Bản gốc tô sidebar active bằng khối Primary đặc. Trên nền tối, xanh `#2F6BC9` bão hoà cao gây chói và tách khỏi nền navy; sidebar và tab filter cùng tô đặc thì tranh nhau thu hút mắt; chữ trắng trên xanh trung bình chỉ đạt mức vừa. Từ nay mục đang chọn dùng **nền tint nhạt + chữ xanh**, tab có thêm viền 1px (ba token Selected); sidebar không có vạch trái. Khối đặc Primary chỉ còn cho nút hành động chính. Token code: `--rs-selected-bg`, `--rs-selected-text`, `--rs-selected-indicator`. Viền lỗi và chữ báo lỗi trên nền tối vẫn dùng `#FFB4AB`.
 
 ### 3.2. Customer Portal
 
@@ -99,16 +105,19 @@ Chữ, icon trên mọi khối ở bảng này là `#FFFFFF`, cả hai theme. Vi
 
 Font: **Inter**. Dùng tabular numbers cho giá, điểm, số lượng. Tối đa **3 weight** trên một màn hình hoặc một slide.
 
-| Style | Size / line-height | Weight |
-|---|---|---|
-| Display | 36/44 | 700 |
-| Heading 1 | 28/36 | 700 |
-| Heading 2 | 22/30 | 600 |
-| Heading 3 | 18/26 | 600 |
-| Body L | 16/24 | 400 |
-| Body | 14/20 | 400 |
-| Label | 13/16 | 600 |
-| Caption | 12/16 | 400 |
+> [!important] Đổi 2026-12-20 (người dùng: chữ quá nhỏ, cần dễ nhìn hơn)
+> Thang chữ web app PP nâng hai lần trong ngày: lần 1 lên một bậc, lần 2 phóng toàn bộ khoảng 1.25x (chữ, spacing, chiều cao control, icon). Bản gốc trong `pp-02-tokens.svg` giữ làm tham chiếu; code và tài liệu mới dùng bảng dưới.
+
+| Style | Size / line-height | Weight | Bản gốc SVG |
+|---|---|---|---|
+| Display | 48/56 | 700 | 36/44 |
+| Heading 1 | 40/48 | 700 | 28/36 |
+| Heading 2 | 30/40 | 600 | 22/30 |
+| Heading 3 | 24/32 | 600 | 18/26 |
+| Body L | 22/32 | 400 | 16/24 |
+| Body | 20/28 | 400 | 14/20 |
+| Label | 18/24 | 600 | 13/16 |
+| Caption | 16/24 | 400 | 12/16 |
 
 ### 4.1. Font chữ Thái (fallback)
 
@@ -120,7 +129,7 @@ Font: **Inter**. Dùng tabular numbers cho giá, điểm, số lượng. Tối �
 | Font stack | `"Inter", "Noto Sans Thai", system-ui, sans-serif` |
 | Weight | Dùng đúng 3 weight của bảng §4: 400, 600, 700 (Noto Sans Thai có đủ) |
 | Nạp font (frontend) | Tự host qua `@fontsource/inter` và `@fontsource/noto-sans-thai`; Noto Sans Thai khai báo `unicode-range: U+0E01-0E5B, U+200C-200D, U+25CC` để chỉ tải khi trang có chữ Thái |
-| Line-height | Giữ thang §4; chữ Thái có dấu trên và dưới, kiểm không bị cắt ở Body 14/20, Label 13/16, Caption 12/16 và trong input, badge (chiều cao cố định) |
+| Line-height | Giữ thang §4; chữ Thái có dấu trên và dưới, kiểm không bị cắt ở Body 20/28, Label 18/24, Caption 16/24 và trong input, badge (chiều cao cố định) |
 | Tabular numbers | Số vẫn hiển thị bằng Inter (`font-variant-numeric: tabular-nums`) |
 | Tài liệu, slide | Cùng stack; file xuất (`.pdf`, `.pptx`) có chữ Thái phải nhúng Noto Sans Thai |
 | Logo | Không đổi: chữ trong logo đã outline, không phụ thuộc font |
@@ -131,7 +140,7 @@ Mẫu kiểm khi code: tên phòng `Deluxe ห้องดีลักซ์ ว
 
 ## 5. Spacing, radius, elevation
 
-- **Spacing:** lưới 4pt: `4, 8, 12, 16, 24, 32, 48` px.
+- **Spacing:** web app PP (từ 2026-12-20, x1.25): `4, 10, 16, 20, 32, 40, 60` px. Bản gốc lưới 4pt: `4, 8, 12, 16, 24, 32, 48` px.
 - **Radius:** `xs 4` (checkbox), `sm 8` (button, input), `md 12` (card), `lg 16` (panel), `full` (chip, badge).
 - **Elevation:** chỉ cho lớp nổi. Level 0: card dùng viền 1px, không bóng. Level 1: dropdown, sticky. Level 2: modal, toast.
 
@@ -144,15 +153,28 @@ Mẫu kiểm khi code: tên phòng `Deluxe ห้องดีลักซ์ ว
 - Clear space quanh logo ≥ ½ cạnh ô vuông. Lockup rộng ≥ 120px, mark ≥ 16px.
 - **Không** bo góc ô, đổ bóng, đổi màu chấm hay xoay logo. Dùng file trong `logo-assets/`, không vẽ lại.
 
+> [!important] Đổi 2026-12-20: web app PP dùng logo nền trong suốt
+> Theo yêu cầu người dùng, header và màn đăng nhập của web app PP dùng bản **không có tile** (file trong `pps-provider-client/src/assets/brand/`). Để không bị chìm vào nền, màu đổi theo theme:
+>
+> | Phần | Light | Dark |
+> |---|---|---|
+> | Chữ R | `#00224F` | `#FFFFFF` |
+> | Chấm của R | `#0047AB` | `#6E9EF0` |
+> | Wordmark "RoomScanner." | `#00224F`, chấm `#0047AB` | `#FFFFFF`, chấm `#6E9EF0` |
+> | "for Providers" | `#46526A` | `#EEF2F8` |
+>
+> Mark phóng 1.3x quanh góc dưới trái của chữ R và đặt gần wordmark hơn để cân với chữ khi không còn tile. Clear space còn ¼ chiều cao logo. Bản có tile ở trên vẫn dùng cho favicon, slide, tài liệu và CP.
+
 ## 7. Component
 
 Phong cách: **flat, viền 1px, Material states, icon một màu, không có accent bar**.
 
-- **Button:** `sm 32`, `md 40`, `lg 48` px chiều cao; radius 8; Inter 600; icon nét 2px cùng màu chữ.
+- **Button:** web app PP `sm 40`, `md 48`, `lg 56` px chiều cao (từ 2026-12-20; bản gốc `32/40/48`); icon 24px trong nút; radius 8; Inter 600; icon nét 2px cùng màu chữ.
 - **Text field:** label nổi trên viền. Focus: viền 2px màu accent. Error: viền đỏ + icon + thông báo cụ thể (ví dụ "Email must contain exactly one “@”."). Disabled ghi rõ lý do (ví dụ "Managed by Google").
+- **Trạng thái đang chọn:** sidebar active = nền Selected + chữ Selected, không vạch trái, không viền. Tab/filter đang chọn = nền Selected + chữ Selected + viền 1px Selected vạch, kèm `aria-pressed`. Tab chưa chọn là nút outline. Không tô khối đặc.
 - **Badge, chip:** badge đặc (solid), nền đậm chữ trắng ở cả hai theme (token §3.1). **Luôn có chữ**, không chỉ dựa vào màu.
 - **Icon:** một màu (theo màu chữ hoặc màu brand), nét 2px, ô 24px, đầu nét tròn, không fill, không gradient.
-- **Pattern riêng PP:** sidebar quản trị (active là khối đặc), thẻ KPI, bảng booking (pending mới nhất lên đầu, nút hành động chỉ hiện ở Pending), dòng room listing (archive là chuyển sang bảng lưu trữ, không xoá cứng), thẻ discount, thẻ PMS subscription (khối đặc primary), thống kê rating. Chi tiết xem `pp-03-components-*.svg`.
+- **Pattern riêng PP:** sidebar quản trị (active là nền tint, xem trên), thẻ KPI, bảng booking (pending mới nhất lên đầu, nút hành động chỉ hiện ở Pending), dòng room listing (archive là chuyển sang bảng lưu trữ, không xoá cứng), thẻ discount, thẻ PMS subscription (khối đặc primary), thống kê rating. Chi tiết xem `pp-03-components-*.svg`.
 
 ## 8. Cách dùng theo loại việc
 

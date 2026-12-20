@@ -96,12 +96,14 @@ Booking **không tự hết hạn** khi chờ duyệt (PP-BOOK-S02), nên màn h
 
 | API | Việc | Lỗi riêng |
 |---|---|---|
-| `GET /bookings?list=&branchId=&cursor=&limit=` | Một trang danh sách, keyset | `DATA_SHARD_UNAVAILABLE` khi cả hai shard lỗi |
+| `GET /bookings?list=&branchId=&q=&sort=&cursor=&limit=` | Một trang danh sách, keyset; trả `nextCursor` và `total` (bổ sung 2026-12-20, PQ-1901) | `DATA_SHARD_UNAVAILABLE` khi cả hai shard lỗi |
 | `GET /bookings/{bookingId}` | Chi tiết | `404` |
 | `POST /bookings/{bookingId}/approval` | Duyệt | `409 VERSION_CONFLICT`, `409 INVALID_STATE` |
 | `POST /bookings/{bookingId}/cancellation` | Hủy, có `reason` | như trên, `FUNDS_RELEASED` (PQ-37) |
 | `PUT` / `DELETE /bookings/{bookingId}/workflow-archive` | Archive / khôi phục | `409 INVALID_STATE` |
 | `POST /bookings/{bookingId}/funds-retry` | Tạo thao tác tiền mới khi `FAILED` (SM-09 T7) | `409 INVALID_STATE` |
+
+**Bổ sung 2026-12-20 ([[sandbox/planning/plan-milestone-2/plan-m2-09-web-app-shell/05-pending-questions/02-closed-history|PQ-1901]], chờ D10 xác nhận):** `sort=<cột>,<asc|desc>` cho sắp xếp theo cột (cursor mã hóa giá trị cột và `bookingId`); `total` là tổng số dòng khớp bộ lọc trên cả hai shard, để hiện "10 trên 48". Không có nhảy tới trang N.
 
 Thao tác ghi gửi `If-Match: <version>`. Phản hồi luôn trả trạng thái mới để màn hình không phải đoán. Trang danh sách có `unavailableCountries` cho trường hợp một shard lỗi.
 
