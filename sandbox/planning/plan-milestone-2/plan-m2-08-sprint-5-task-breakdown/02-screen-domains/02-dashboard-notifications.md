@@ -1,30 +1,30 @@
 ---
 id: PLAN-M2-08
 tags: [planning, milestone-2, sprint-5, domain, dashboard, notification, pps]
-aliases: [D02 Tổng quan & thông báo, Sprint 5 Dashboard]
-domain: D02
+aliases: [I02 Tổng quan & thông báo, Sprint 5 Dashboard]
+domain: I02
 status: Draft
 created: 2026-12-20
 updated: 2026-12-20
 ---
-# 📊 D02 Tổng quan & thông báo
+# 📊 I02 Tổng quan & thông báo
 
 > [!abstract] TL;DR
-> Tổng quan và chuông chỉ gom dữ liệu của D03, D05, D06, D07, không cần service mới. Làm sau cùng.
-> **2 task · 3.5 h · PIC `[CẦN ĐIỀN]`**
+> Tổng quan và chuông chỉ gom dữ liệu của I03, I05, I06, I07, không cần service mới. Làm sau cùng.
+> **2 task · 3.5 h · PIC Để sau (phi chức năng) · Reviewer Luong Chi Bach**
 
-**Điều hướng:** ⬆ [[sandbox/planning/plan-milestone-2/plan-m2-08-sprint-5-task-breakdown/02-screen-domains/00-index|🧩 Screen Domains]] · ← Prev [[sandbox/planning/plan-milestone-2/plan-m2-08-sprint-5-task-breakdown/02-screen-domains/01-auth-profile|D01 Auth]] · Next → [[sandbox/planning/plan-milestone-2/plan-m2-08-sprint-5-task-breakdown/02-screen-domains/03-properties|D03 Properties]]
+**Điều hướng:** ⬆ [[sandbox/planning/plan-milestone-2/plan-m2-08-sprint-5-task-breakdown/02-screen-domains/00-index|🧩 Screen Domains]] · ← Prev [[sandbox/planning/plan-milestone-2/plan-m2-08-sprint-5-task-breakdown/02-screen-domains/01-auth-profile|I01 Auth]] · Next → [[sandbox/planning/plan-milestone-2/plan-m2-08-sprint-5-task-breakdown/02-screen-domains/03-properties|I03 Properties]]
 
-Plan của domain: [[sandbox/planning/plan-milestone-2/plan-m2-12-d02-dashboard-notifications/00-index|PLAN-M2-12]] (người làm domain tự thêm note)
+Plan của domain: [[sandbox/planning/plan-milestone-2/plan-m2-12-i02-dashboard-notifications/00-index|PLAN-M2-12]] (người làm domain tự thêm note)
 
 ## 1. Luồng
 
 ```mermaid
 flowchart LR
-    P["D03 Phòng, số trống"] --> DB["📊 Tổng quan<br/>S5-26"]
-    R["D06 Rating summary"] --> DB
-    M["D07 Gói PMS"] --> DB
-    B["D05 Booking chờ duyệt"] --> BELL["🔔 Chuông<br/>S5-27"]
+    P["I03 Phòng, số trống"] --> DB["📊 Tổng quan<br/>S5-26"]
+    R["I06 Rating summary"] --> DB
+    M["I07 Gói PMS"] --> DB
+    B["I05 Booking chờ duyệt"] --> BELL["🔔 Chuông<br/>S5-27"]
     M --> BELL
     R --> BELL
     style DB fill:#1F618D,stroke:#154360,color:#ffffff

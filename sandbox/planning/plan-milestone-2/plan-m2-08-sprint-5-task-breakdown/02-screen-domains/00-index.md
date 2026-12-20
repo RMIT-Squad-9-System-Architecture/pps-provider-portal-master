@@ -18,7 +18,7 @@ updated: 2026-12-20
 | # | Domain | Màn | Phần ẩn chính | Task | Giờ | PIC | Deadline |
 |---|---|---|---|---|---|---|---|
 | 01 | [[sandbox/planning/plan-milestone-2/plan-m2-08-sprint-5-task-breakdown/02-screen-domains/01-auth-profile\|Auth & Profile]] | Đăng nhập, đăng ký, Profile | Discovery, Gateway, security filter, rate limit, partner key, Kafka ACL | S5-06 → S5-25 | 58.5 h | Tran Nhat Minh | 23/12 23:59 |
-| 02 | [[sandbox/planning/plan-milestone-2/plan-m2-08-sprint-5-task-breakdown/02-screen-domains/02-dashboard-notifications\|Tổng quan & thông báo]] | Tổng quan, chuông | Không (dùng API của D03, D05, D06, D07) | S5-26 → S5-27 | 3.5 h | `[CẦN ĐIỀN]` | `[CẦN ĐIỀN]` |
+| 02 | [[sandbox/planning/plan-milestone-2/plan-m2-08-sprint-5-task-breakdown/02-screen-domains/02-dashboard-notifications\|Tổng quan & thông báo]] | Tổng quan, chuông | Không (dùng API của I03, I05, I06, I07) | S5-26 → S5-27 | 3.5 h | Để sau (phi chức năng) | Sau 27/12 |
 | 03 | [[sandbox/planning/plan-milestone-2/plan-m2-08-sprint-5-task-breakdown/02-screen-domains/03-properties\|Properties & Search]] | Properties, Room detail | Event chi nhánh, listing; Search Service | S5-28 → S5-38 | 38 h | Tran Dinh Hai | 23/12 23:59 |
 | 04 | [[sandbox/planning/plan-milestone-2/plan-m2-08-sprint-5-task-breakdown/02-screen-domains/04-discounts\|Discounts]] | Discounts | Chính sách giảm giá cho Booking | S5-39 → S5-40 | 6 h | Tran Dinh Hai | 26/12 12:00 |
 | 05 | [[sandbox/planning/plan-milestone-2/plan-m2-08-sprint-5-task-breakdown/02-screen-domains/05-bookings\|Bookings]] | Bookings | Booking từ CP, giữ phòng, inventory | S5-41 → S5-46 | 20 h | Tran Dinh Hai | 23/12 23:59 |
@@ -32,6 +32,7 @@ Khung app (shell, routing, API client, i18n, `/privacy`) đã xong ở [[sandbox
 
 | Mục | Nội dung |
 |---|---|
+| Mã domain | `I01` → `I07`. Không dùng `D0x` vì trùng mã design D01 → D20 ở PLAN-M1-02; trong plan, `D0x` luôn là design |
 | Màn | UI mock đã có ([[sandbox/planning/plan-milestone-2/plan-m2-10-ui-mock-screen-acceptance/01-screen-acceptance\|PLAN-M2-10]]). Việc FE còn lại: bỏ nhánh mock trong `components/<pkg>/service/*Service.ts`, nối API thật |
 | Ẩn | Việc không thấy trên màn nhưng cần để màn, CP hoặc service khác chạy đúng |
 | Mức | 🔴 bắt buộc cho nghiệm thu 29/12 · 🟡 được trễ sang Sprint 6 |

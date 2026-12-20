@@ -1,21 +1,21 @@
 ---
 id: PLAN-M2-08
 tags: [planning, milestone-2, sprint-5, domain, booking, pps]
-aliases: [D05 Bookings, Sprint 5 Bookings]
-domain: D05
+aliases: [I05 Bookings, Sprint 5 Bookings]
+domain: I05
 status: Draft
 created: 2026-12-20
 updated: 2026-12-20
 ---
-# 📅 D05 Bookings
+# 📅 I05 Bookings
 
 > [!abstract] TL;DR
 > Màn Bookings cho lễ tân: lọc, duyệt, từ chối, hủy, lưu trữ, gửi lại hoàn tiền. Phần ẩn: nhận booking từ CP qua Kafka, giữ phòng, inventory snapshot, báo CP mỗi quyết định.
-> **6 task · 20 h · PIC Tran Dinh Hai · Deadline 23/12 23:59**
+> **6 task · 20 h · PIC Tran Dinh Hai · Deadline 23/12 23:59 · Reviewer Luong Chi Bach**
 
-**Điều hướng:** ⬆ [[sandbox/planning/plan-milestone-2/plan-m2-08-sprint-5-task-breakdown/02-screen-domains/00-index|🧩 Screen Domains]] · ← Prev [[sandbox/planning/plan-milestone-2/plan-m2-08-sprint-5-task-breakdown/02-screen-domains/04-discounts|D04 Discounts]] · Next → [[sandbox/planning/plan-milestone-2/plan-m2-08-sprint-5-task-breakdown/02-screen-domains/06-ratings|D06 Ratings & Event]]
+**Điều hướng:** ⬆ [[sandbox/planning/plan-milestone-2/plan-m2-08-sprint-5-task-breakdown/02-screen-domains/00-index|🧩 Screen Domains]] · ← Prev [[sandbox/planning/plan-milestone-2/plan-m2-08-sprint-5-task-breakdown/02-screen-domains/04-discounts|I04 Discounts]] · Next → [[sandbox/planning/plan-milestone-2/plan-m2-08-sprint-5-task-breakdown/02-screen-domains/06-ratings|I06 Ratings & Event]]
 
-Plan của domain: [[sandbox/planning/plan-milestone-2/plan-m2-15-d05-bookings/00-index|PLAN-M2-15]] (người làm domain tự thêm note)
+Plan của domain: [[sandbox/planning/plan-milestone-2/plan-m2-15-i05-bookings/00-index|PLAN-M2-15]] (người làm domain tự thêm note)
 
 ## 1. Luồng
 
@@ -25,7 +25,7 @@ flowchart LR
     UI["🖥️ Bookings"] --> GW["Gateway"] --> BK
     BK --> K1["Kafka: outcome,<br/>hoàn tiền → CP"]
     BK --> K2["Kafka: inventory<br/>snapshot S5-43"]
-    K2 --> CAT["D03 Catalogue, Search"]
+    K2 --> CAT["I03 Catalogue, Search"]
     style UI fill:#1F618D,stroke:#154360,color:#ffffff
     style K1 fill:#fdebd0,stroke:#e67e22,color:#1a1a1a
     style K2 fill:#fdebd0,stroke:#e67e22,color:#1a1a1a
@@ -46,7 +46,7 @@ Mức: 🔴 bắt buộc trước deadline domain (23/12 23:59) · 🟡 được
 | S5-46 | Infra + seed: topic booking request, reply, outcome, inventory; seed 4 trạng thái | M2-13.1 | Infra | 🔴 | 23/12 23:59 | 1 h |
 | | **Tổng** | | | | | **20 h** |
 
-Sau Sprint 5: M2-07.5 escrow PayPal 🎁 (chờ TD-07), M2-07.6 áp giảm giá Premium (dùng chính sách của D04), M2-07.7 instance dự phòng và shard, M2-07.8 API trạng thái booking cho CP (Sprint 6).
+Sau Sprint 5: M2-07.5 escrow PayPal 🎁 (chờ TD-07), M2-07.6 áp giảm giá Premium (dùng chính sách của I04), M2-07.7 instance dự phòng và shard, M2-07.8 API trạng thái booking cho CP (Sprint 6).
 
 ## 3. API màn đang gọi
 
@@ -74,7 +74,7 @@ Tiền tố `/api/v1`. Nguồn: `bookingService.ts`; mọi lệnh gửi `version
 | Phần | Nội dung |
 |---|---|
 | ⚙️ Backend | Đổi trạng thái theo D10; `version` lệch thì `409`; booking phải thuộc provider đang đăng nhập (`403`); từ chối, hủy cần lý do; duyệt trừ số trống; outbox báo CP |
-| 📌 Role | Sprint 5: tài khoản provider tự duyệt. Tài khoản lễ tân riêng chờ PQ-905 |
+| 📌 Role | Tài khoản provider tự duyệt (PQ-905); tài khoản lễ tân riêng để Sprint 6 nếu cần |
 | 🔍 Kiểm | Duyệt thì thấy event outcome; hai tab cùng duyệt, tab sau nhận `409` |
 
 ### S5-43 Giữ phòng
@@ -107,9 +107,9 @@ Topic booking request, reply, outcome, inventory snapshot qua PR `pps-deploy`; s
 
 | Hướng | Domain | Cái gì |
 |---|---|---|
-| ⬅ Cần | D01, D03 | Route, security filter; phòng có thật |
-| ➡ Cho | D03 | Inventory snapshot (lưu trữ phòng, Search) |
-| ➡ Cho | D02 | Booking chờ duyệt cho chuông |
+| ⬅ Cần | I01, I03 | Route, security filter; phòng có thật |
+| ➡ Cho | I03 | Inventory snapshot (lưu trữ phòng, Search) |
+| ➡ Cho | I02 | Booking chờ duyệt cho chuông |
 
 ## 6. Xong khi
 

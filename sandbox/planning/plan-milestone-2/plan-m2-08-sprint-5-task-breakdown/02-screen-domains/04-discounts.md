@@ -1,21 +1,21 @@
 ---
 id: PLAN-M2-08
 tags: [planning, milestone-2, sprint-5, domain, discount, catalogue, pps]
-aliases: [D04 Discounts, Sprint 5 Discounts]
-domain: D04
+aliases: [I04 Discounts, Sprint 5 Discounts]
+domain: I04
 status: Draft
 created: 2026-12-20
 updated: 2026-12-20
 ---
-# 🏷️ D04 Discounts
+# 🏷️ I04 Discounts
 
 > [!abstract] TL;DR
 > Màn Discounts: gói giảm giá cho khách Premium, chọn gói cho từng phòng (Room Catalogue Service). Phần ẩn: phát chính sách giảm giá cho Booking.
-> **2 task · 6 h · PIC Tran Dinh Hai · Deadline 26/12 12:00**
+> **2 task · 6 h · PIC Tran Dinh Hai · Deadline 26/12 12:00 · Reviewer Luong Chi Bach**
 
-**Điều hướng:** ⬆ [[sandbox/planning/plan-milestone-2/plan-m2-08-sprint-5-task-breakdown/02-screen-domains/00-index|🧩 Screen Domains]] · ← Prev [[sandbox/planning/plan-milestone-2/plan-m2-08-sprint-5-task-breakdown/02-screen-domains/03-properties|D03 Properties]] · Next → [[sandbox/planning/plan-milestone-2/plan-m2-08-sprint-5-task-breakdown/02-screen-domains/05-bookings|D05 Bookings]]
+**Điều hướng:** ⬆ [[sandbox/planning/plan-milestone-2/plan-m2-08-sprint-5-task-breakdown/02-screen-domains/00-index|🧩 Screen Domains]] · ← Prev [[sandbox/planning/plan-milestone-2/plan-m2-08-sprint-5-task-breakdown/02-screen-domains/03-properties|I03 Properties]] · Next → [[sandbox/planning/plan-milestone-2/plan-m2-08-sprint-5-task-breakdown/02-screen-domains/05-bookings|I05 Bookings]]
 
-Plan của domain: [[sandbox/planning/plan-milestone-2/plan-m2-14-d04-discounts/00-index|PLAN-M2-14]] (người làm domain tự thêm note)
+Plan của domain: [[sandbox/planning/plan-milestone-2/plan-m2-14-i04-discounts/00-index|PLAN-M2-14]] (người làm domain tự thêm note)
 
 ## 1. Luồng
 
@@ -23,7 +23,7 @@ Plan của domain: [[sandbox/planning/plan-milestone-2/plan-m2-14-d04-discounts/
 flowchart LR
     UI["🖥️ Discounts"] --> GW["Gateway"] --> CAT["Room Catalogue<br/>S5-39, S5-40"]
     CAT --> K["Kafka<br/>chính sách giảm giá"]
-    K -. "M2-07.6 (D05, Sprint 6)" .-> BK["Booking áp giá"]
+    K -. "M2-07.6 (I05, Sprint 6)" .-> BK["Booking áp giá"]
     style UI fill:#1F618D,stroke:#154360,color:#ffffff
     style K fill:#fdebd0,stroke:#e67e22,color:#1a1a1a
 ```
@@ -46,7 +46,7 @@ Mức: 🔴 bắt buộc trước deadline domain (26/12 12:00) · 🟡 được
 | `GET` | `/api/v1/discounts/policies` | S5-40 |
 | `PUT` | `/api/v1/discounts/policies/{roomId}` | S5-40 |
 
-Tiền tố `/api/v1` (client tự ghép). Nguồn: `discountService.ts`. Danh sách chi nhánh dùng `GET /api/v1/branches` của D03.
+Tiền tố `/api/v1` (client tự ghép). Nguồn: `discountService.ts`. Danh sách chi nhánh dùng `GET /api/v1/branches` của I03.
 
 ## 4. Chi tiết task
 

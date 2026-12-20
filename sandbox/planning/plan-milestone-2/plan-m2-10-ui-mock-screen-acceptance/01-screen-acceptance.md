@@ -28,14 +28,14 @@ Mở `http://localhost:5173` (vào thẳng màn đăng nhập). Đăng nhập b�
 | # | Màn | Route | ID SRS | Domain | UI mock | API |
 |---|---|---|---|---|---|---|
 | 1 | Privacy | `/privacy` (`/` chuyển thẳng vào app hoặc đăng nhập) | TD-08 | Khung app (PLAN-M2-09) | ✅ | ➖ tĩnh |
-| 2 | Auth | `/login`, `/register`, `/activate` | PP-REG-S01→S04, M01→M03; PP-LOGIN-S01, M02 | D01 | ✅ | ⏳ |
-| 3 | Profile | `/profile` | SRS 2.3; PP-ROOM-S06 (loại provider); logo cho PP-SEARCH-S02 | D01 | ✅ | ⏳ |
-| 4 | Properties | `/properties` (tab Chi nhánh, Phòng) | PP-ROOM-S01, S02, S03 | D03 | ✅ | ⏳ |
-| 5 | Room detail | `/properties/rooms/:id` | PP-ROOM-S03, S04, S05, S06, M01 | D03 | ✅ | ⏳ |
-| 6 | Bookings | `/bookings` | PP-BOOK-S01, S02; PP-MONEY-S01; PP-ROOM-M02 | D05 | ✅ | ⏳ |
-| 7 | Ratings | `/ratings` | PP-RATING-S01, M01, U01 | D06 | ✅ | ⏳ |
-| 8 | Discounts | `/discounts` | PP-DISCOUNT-S01 (W2) | D04 | ✅ | ⏳ |
-| 9 | PMS | `/pms` | PP-PMS-S01, S02 (mua, gia hạn; PayPal thật chờ TD-07) | D07 | ✅ | ⏳ |
+| 2 | Auth | `/login`, `/register`, `/activate` | PP-REG-S01→S04, M01→M03; PP-LOGIN-S01, M02 | I01 | ✅ | ⏳ |
+| 3 | Profile | `/profile` | SRS 2.3; PP-ROOM-S06 (loại provider); logo cho PP-SEARCH-S02 | I01 | ✅ | ⏳ |
+| 4 | Properties | `/properties` (tab Chi nhánh, Phòng) | PP-ROOM-S01, S02, S03 | I03 | ✅ | ⏳ |
+| 5 | Room detail | `/properties/rooms/:id` | PP-ROOM-S03, S04, S05, S06, M01 | I03 | ✅ | ⏳ |
+| 6 | Bookings | `/bookings` | PP-BOOK-S01, S02; PP-MONEY-S01; PP-ROOM-M02 | I05 | ✅ | ⏳ |
+| 7 | Ratings | `/ratings` | PP-RATING-S01, M01, U01 | I06 | ✅ | ⏳ |
+| 8 | Discounts | `/discounts` | PP-DISCOUNT-S01 (W2) | I04 | ✅ | ⏳ |
+| 9 | PMS | `/pms` | PP-PMS-S01, S02 (mua, gia hạn; PayPal thật chờ TD-07) | I07 | ✅ | ⏳ |
 
 Không có màn: Search (PP-SEARCH-*), Event (PP-EVENT-*), Gateway, Discovery. Phục vụ CP qua API, Kafka; nghiệm thu bằng Swagger hoặc message mẫu.
 

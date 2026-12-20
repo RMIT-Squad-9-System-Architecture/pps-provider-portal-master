@@ -1,21 +1,21 @@
 ---
 id: PLAN-M2-08
 tags: [planning, milestone-2, sprint-5, domain, catalogue, search, pps]
-aliases: [D03 Properties & Search, Sprint 5 Properties]
-domain: D03
+aliases: [I03 Properties & Search, Sprint 5 Properties]
+domain: I03
 status: Draft
 created: 2026-12-20
 updated: 2026-12-20
 ---
-# 🏨 D03 Properties & Search
+# 🏨 I03 Properties & Search
 
 > [!abstract] TL;DR
 > Màn Properties và Room detail chạy trên Room Catalogue Service. Phần ẩn: event chi nhánh, listing; API thành phố dùng chung với CP; **Search Service** dựng từ chính dữ liệu phòng này để trả CP qua Kafka.
-> **11 task · 38 h · PIC Tran Dinh Hai · Deadline 23/12 23:59**
+> **11 task · 38 h · PIC Tran Dinh Hai · Deadline 23/12 23:59 · Reviewer Luong Chi Bach**
 
-**Điều hướng:** ⬆ [[sandbox/planning/plan-milestone-2/plan-m2-08-sprint-5-task-breakdown/02-screen-domains/00-index|🧩 Screen Domains]] · ← Prev [[sandbox/planning/plan-milestone-2/plan-m2-08-sprint-5-task-breakdown/02-screen-domains/02-dashboard-notifications|D02 Tổng quan]] · Next → [[sandbox/planning/plan-milestone-2/plan-m2-08-sprint-5-task-breakdown/02-screen-domains/04-discounts|D04 Discounts]]
+**Điều hướng:** ⬆ [[sandbox/planning/plan-milestone-2/plan-m2-08-sprint-5-task-breakdown/02-screen-domains/00-index|🧩 Screen Domains]] · ← Prev [[sandbox/planning/plan-milestone-2/plan-m2-08-sprint-5-task-breakdown/02-screen-domains/02-dashboard-notifications|I02 Tổng quan]] · Next → [[sandbox/planning/plan-milestone-2/plan-m2-08-sprint-5-task-breakdown/02-screen-domains/04-discounts|I04 Discounts]]
 
-Plan của domain: [[sandbox/planning/plan-milestone-2/plan-m2-13-d03-properties-search/00-index|PLAN-M2-13]] (người làm domain tự thêm note)
+Plan của domain: [[sandbox/planning/plan-milestone-2/plan-m2-13-i03-properties-search/00-index|PLAN-M2-13]] (người làm domain tự thêm note)
 
 ## 1. Luồng
 
@@ -25,9 +25,9 @@ flowchart LR
     CAT --> R2["R2 pp-room-images"]
     CAT --> K["Kafka: chi nhánh,<br/>listing"]
     K --> SE["Search read model<br/>S5-34"]
-    ACC["D01 ProviderChanged"] --> SE
-    BK["D05 inventory"] --> SE
-    RT["D06 rating summary"] --> SE
+    ACC["I01 ProviderChanged"] --> SE
+    BK["I05 inventory"] --> SE
+    RT["I06 rating summary"] --> SE
     CP["CP"] -- "request Kafka" --> SQ["Search trả lời<br/>S5-35 → S5-37"]
     SE --- SQ
     style UI fill:#1F618D,stroke:#154360,color:#ffffff
@@ -150,11 +150,11 @@ Topic chi nhánh, listing, search request, reply; key R2 qua PR `pps-deploy`; se
 
 | Hướng | Domain             | Cái gì                                                |
 | ----- | ------------------ | ----------------------------------------------------- |
-| ⬅ Cần | D01                | Route, security filter, `ProviderChanged` (cho S5-34) |
-| ⬅ Cần | D05                | Inventory snapshot (S5-33, S5-34)                     |
-| ⬅ Cần | D06                | Rating summary (S5-34)                                |
-| ➡ Cho | D02, D04, D05, D07 | Phòng có thật                                         |
-| ➡ Cho | D06 Event          | Search trả top 2 provider (S5-52)                     |
+| ⬅ Cần | I01                | Route, security filter, `ProviderChanged` (cho S5-34) |
+| ⬅ Cần | I05                | Inventory snapshot (S5-33, S5-34)                     |
+| ⬅ Cần | I06                | Rating summary (S5-34)                                |
+| ➡ Cho | I02, I04, I05, I07 | Phòng có thật                                         |
+| ➡ Cho | I06 Event          | Search trả top 2 provider (S5-52)                     |
 
 ## 6. Xong khi
 

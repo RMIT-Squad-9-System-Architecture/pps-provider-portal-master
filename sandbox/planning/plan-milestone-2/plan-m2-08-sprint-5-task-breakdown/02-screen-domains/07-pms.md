@@ -1,21 +1,21 @@
 ---
 id: PLAN-M2-08
 tags: [planning, milestone-2, sprint-5, domain, pms-integration, pps]
-aliases: [D07 PMS, Sprint 5 PMS]
-domain: D07
+aliases: [I07 PMS, Sprint 5 PMS]
+domain: I07
 status: Draft
 created: 2026-12-20
 updated: 2026-12-20
 ---
-# 🔌 D07 PMS
+# 🔌 I07 PMS
 
 > [!abstract] TL;DR
 > Màn PMS: mua, gia hạn gói 200 USD/năm, tự động gia hạn, lịch sử thanh toán. Phần ẩn: replica provider, chi nhánh, phòng và chặn PMS khi gói hết hạn.
-> **4 task · 11.5 h · PIC Tran Nhat Minh · Deadline 27/12 12:00**
+> **4 task · 11.5 h · PIC Tran Nhat Minh · Deadline 27/12 12:00 · Reviewer Luong Chi Bach**
 
-**Điều hướng:** ⬆ [[sandbox/planning/plan-milestone-2/plan-m2-08-sprint-5-task-breakdown/02-screen-domains/00-index|🧩 Screen Domains]] · ← Prev [[sandbox/planning/plan-milestone-2/plan-m2-08-sprint-5-task-breakdown/02-screen-domains/06-ratings|D06 Ratings]]
+**Điều hướng:** ⬆ [[sandbox/planning/plan-milestone-2/plan-m2-08-sprint-5-task-breakdown/02-screen-domains/00-index|🧩 Screen Domains]] · ← Prev [[sandbox/planning/plan-milestone-2/plan-m2-08-sprint-5-task-breakdown/02-screen-domains/06-ratings|I06 Ratings]]
 
-Plan của domain: [[sandbox/planning/plan-milestone-2/plan-m2-17-d07-pms/00-index|PLAN-M2-17]] (người làm domain tự thêm note)
+Plan của domain: [[sandbox/planning/plan-milestone-2/plan-m2-17-i07-pms/00-index|PLAN-M2-17]] (người làm domain tự thêm note)
 
 ## 1. Luồng
 
@@ -88,9 +88,9 @@ Topic, biến môi trường qua PR `pps-deploy`; khóa PayPal để trống t�
 
 | Hướng | Domain | Cái gì |
 |---|---|---|
-| ⬅ Cần | D01, D03 | `ProviderChanged`; event chi nhánh, listing |
+| ⬅ Cần | I01, I03 | `ProviderChanged`; event chi nhánh, listing |
 | ⬅ Cần | PLAN-M2-07 TD-07 | PayPal Sandbox |
-| ➡ Cho | D01 Profile, D02 | Trạng thái gói, hạn dùng |
+| ➡ Cho | I01 Profile, I02 | Trạng thái gói, hạn dùng |
 | ➡ Cho | Sprint 6 | Replica cho M2-04.3, M2-04.4 |
 
 ## 6. Xong khi

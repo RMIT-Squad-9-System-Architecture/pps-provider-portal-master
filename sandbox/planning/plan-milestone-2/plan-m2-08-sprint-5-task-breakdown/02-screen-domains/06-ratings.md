@@ -1,21 +1,21 @@
 ---
 id: PLAN-M2-08
 tags: [planning, milestone-2, sprint-5, domain, rating, event-notification, pps]
-aliases: [D06 Ratings & Event, Sprint 5 Ratings]
-domain: D06
+aliases: [I06 Ratings & Event, Sprint 5 Ratings]
+domain: I06
 status: Draft
 created: 2026-12-20
 updated: 2026-12-20
 ---
-# ⭐ D06 Ratings & Event
+# ⭐ I06 Ratings & Event
 
 > [!abstract] TL;DR
 > Màn Ratings: điểm tổng, phân bố sao, 3 hạng mục, bình luận. Phần ẩn: hỏi thống kê từ CP qua Kafka, phát rating summary cho Search, và **Event Notification** (top 2 provider theo rating cho sự kiện CP).
-> **7 task · 17 h · PIC Tran Dinh Hai · Deadline 23/12 23:59**
+> **7 task · 17 h · PIC Tran Dinh Hai · Deadline 23/12 23:59 · Reviewer Luong Chi Bach**
 
-**Điều hướng:** ⬆ [[sandbox/planning/plan-milestone-2/plan-m2-08-sprint-5-task-breakdown/02-screen-domains/00-index|🧩 Screen Domains]] · ← Prev [[sandbox/planning/plan-milestone-2/plan-m2-08-sprint-5-task-breakdown/02-screen-domains/05-bookings|D05 Bookings]] · Next → [[sandbox/planning/plan-milestone-2/plan-m2-08-sprint-5-task-breakdown/02-screen-domains/07-pms|D07 PMS]]
+**Điều hướng:** ⬆ [[sandbox/planning/plan-milestone-2/plan-m2-08-sprint-5-task-breakdown/02-screen-domains/00-index|🧩 Screen Domains]] · ← Prev [[sandbox/planning/plan-milestone-2/plan-m2-08-sprint-5-task-breakdown/02-screen-domains/05-bookings|I05 Bookings]] · Next → [[sandbox/planning/plan-milestone-2/plan-m2-08-sprint-5-task-breakdown/02-screen-domains/07-pms|I07 PMS]]
 
-Plan của domain: [[sandbox/planning/plan-milestone-2/plan-m2-16-d06-ratings-event/00-index|PLAN-M2-16]] (người làm domain tự thêm note)
+Plan của domain: [[sandbox/planning/plan-milestone-2/plan-m2-16-i06-ratings-event/00-index|PLAN-M2-16]] (người làm domain tự thêm note)
 
 ## 1. Luồng
 
@@ -23,7 +23,7 @@ Plan của domain: [[sandbox/planning/plan-milestone-2/plan-m2-16-d06-ratings-ev
 flowchart LR
     UI["🖥️ Ratings"] --> GW["Gateway"] --> RT["Rating Service<br/>S5-47, S5-48"]
     RT <-- "request, response<br/>S5-49" --> CP["CP qua Kafka"]
-    RT -- "summary S5-50" --> SE["D03 Search"]
+    RT -- "summary S5-50" --> SE["I03 Search"]
     CP -- "rs.event.favorite<br/>S5-51" --> EV["Event Notification"]
     SE -- "top 2 S5-52" --> EV
     style UI fill:#1F618D,stroke:#154360,color:#ffffff
@@ -102,10 +102,10 @@ Topic rating request, response, summary, event favorite, top providers qua PR `p
 
 | Hướng | Domain | Cái gì |
 |---|---|---|
-| ⬅ Cần | D01 | Route, security filter, `ProviderChanged` |
-| ⬅ Cần | D03 | Search read model cho top 2 (S5-52) |
-| ➡ Cho | D02 | Điểm, phân bố, đánh giá mới |
-| ➡ Cho | D03 | Rating summary cho Search (S5-34) |
+| ⬅ Cần | I01 | Route, security filter, `ProviderChanged` |
+| ⬅ Cần | I03 | Search read model cho top 2 (S5-52) |
+| ➡ Cho | I02 | Điểm, phân bố, đánh giá mới |
+| ➡ Cho | I03 | Rating summary cho Search (S5-34) |
 
 ## 6. Xong khi
 

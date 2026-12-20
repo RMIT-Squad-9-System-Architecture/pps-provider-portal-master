@@ -2,7 +2,7 @@
 tags: [moc, planning, milestone-2, pps]
 aliases: [Milestone 2 Planning]
 ---
-# Milestone 2 Planning — Mục lục
+# Milestone 2 Planning - Mục lục
 
 > [!abstract] Phạm vi
 > Kế hoạch thực hiện Milestone 2 theo yêu cầu assessment chính thức.
@@ -20,16 +20,16 @@ aliases: [Milestone 2 Planning]
 | PLAN-M2-05 | [[sandbox/planning/plan-milestone-2/plan-m2-05-squad-meeting-slides/00-index\|Squad Meeting Slides 2026-12-09]] | Hai bộ slide HTML cho squad meeting 09/12: onboarding agentic workflow cho Squad 4 và squad planning M2 (theo PLAN-M2-03); visual theo PLAN-M1-03; sổ câu hỏi PQ-601 trở đi |
 | PLAN-M2-06 | [[sandbox/planning/plan-milestone-2/plan-m2-06-git-flow-research/00-index\|Git Flow Research]] | Git flow `develop` → `main`, nhánh ↔ môi trường `dev`/`prod`; output ở `technical-documents/git-flow/`; sổ câu hỏi PQ-701 trở đi |
 | PLAN-M2-07 | [[sandbox/planning/plan-milestone-2/plan-m2-07-repo-and-infra-rollout/00-index\|Repo và Infra Rollout]] | Phần 1 (gần xong): 11 repo `pps-*`, scaffold, CI, Compose local. Phần 2 (từ 2026-12-15): đẩy infra và CI/CD lên VM Oracle, guide từng bước S0 → S6, một môi trường từ `main` |
-| PLAN-M2-08 | [[sandbox/planning/plan-milestone-2/plan-m2-08-sprint-5-task-breakdown/00-index\|Sprint 5 Task Breakdown]] | Sprint 5 (23/12 → 29/12) chia theo **7 domain màn** (màn, backend ẩn, bảo mật, việc phục vụ CP): 57 task, 160.5 h (🔴 134 h, 🟡 26.5 h), PIC chờ điền; ⚪ Draft, còn PQ-901, PQ-905 |
+| PLAN-M2-08 | [[sandbox/planning/plan-milestone-2/plan-m2-08-sprint-5-task-breakdown/00-index\|Sprint 5 Task Breakdown]] | Sprint 5 (21/12 → 29/12) chia theo **7 domain màn** (màn, backend ẩn, bảo mật, việc phục vụ CP): 57 task, 160.5 h (🔴 134 h, 🟡 26.5 h), PIC giao ở Sprint 5 Planning 2026-12-21, 50 issue #253 → #302 trên board; 🟡 In Progress |
 | PLAN-M2-09 | [[sandbox/planning/plan-milestone-2/plan-m2-09-web-app-shell/00-index\|Web app shell (khung app)]] | Khung `pps-provider-client`: shell, routing, API client, i18n, `/privacy` (Epic M2-11, xong Sprint 5); đổi số từ PLAN-M2-19 ngày 2026-12-20, mã PQ-1901 → PQ-1907 giữ nguyên |
 | PLAN-M2-10 | [[sandbox/planning/plan-milestone-2/plan-m2-10-ui-mock-screen-acceptance/00-index\|UI Mock Screen Acceptance]] | Mock toàn bộ UI 9 màn, nghiệm thu theo màn, map màn ↔ SRS ↔ domain; đổi số từ PLAN-M2-20 ngày 2026-12-20 |
-| PLAN-M2-11 | [[sandbox/planning/plan-milestone-2/plan-m2-11-d01-auth-profile/00-index\|Domain D01 Auth & Profile]] | Plan của domain màn, để trống cho người làm domain tự thêm note sau khi đọc PLAN-M2-08 |
-| PLAN-M2-12 | [[sandbox/planning/plan-milestone-2/plan-m2-12-d02-dashboard-notifications/00-index\|Domain D02 Tổng quan & thông báo]] | Plan của domain màn, để trống cho người làm domain tự thêm note sau khi đọc PLAN-M2-08 |
-| PLAN-M2-13 | [[sandbox/planning/plan-milestone-2/plan-m2-13-d03-properties-search/00-index\|Domain D03 Properties & Search]] | Plan của domain màn, để trống cho người làm domain tự thêm note sau khi đọc PLAN-M2-08 |
-| PLAN-M2-14 | [[sandbox/planning/plan-milestone-2/plan-m2-14-d04-discounts/00-index\|Domain D04 Discounts]] | Plan của domain màn, để trống cho người làm domain tự thêm note sau khi đọc PLAN-M2-08 |
-| PLAN-M2-15 | [[sandbox/planning/plan-milestone-2/plan-m2-15-d05-bookings/00-index\|Domain D05 Bookings]] | Plan của domain màn, để trống cho người làm domain tự thêm note sau khi đọc PLAN-M2-08 |
-| PLAN-M2-16 | [[sandbox/planning/plan-milestone-2/plan-m2-16-d06-ratings-event/00-index\|Domain D06 Ratings & Event]] | Plan của domain màn, để trống cho người làm domain tự thêm note sau khi đọc PLAN-M2-08 |
-| PLAN-M2-17 | [[sandbox/planning/plan-milestone-2/plan-m2-17-d07-pms/00-index\|Domain D07 PMS]] | Plan của domain màn, để trống cho người làm domain tự thêm note sau khi đọc PLAN-M2-08 |
+| PLAN-M2-11 | [[sandbox/planning/plan-milestone-2/plan-m2-11-i01-auth-profile/00-index\|Domain I01 Auth & Profile]] | Plan của domain màn, để trống cho người làm domain tự thêm note sau khi đọc PLAN-M2-08 |
+| PLAN-M2-12 | [[sandbox/planning/plan-milestone-2/plan-m2-12-i02-dashboard-notifications/00-index\|Domain I02 Tổng quan & thông báo]] | Plan của domain màn, để trống cho người làm domain tự thêm note sau khi đọc PLAN-M2-08 |
+| PLAN-M2-13 | [[sandbox/planning/plan-milestone-2/plan-m2-13-i03-properties-search/00-index\|Domain I03 Properties & Search]] | Plan của domain màn, để trống cho người làm domain tự thêm note sau khi đọc PLAN-M2-08 |
+| PLAN-M2-14 | [[sandbox/planning/plan-milestone-2/plan-m2-14-i04-discounts/00-index\|Domain I04 Discounts]] | Plan của domain màn, để trống cho người làm domain tự thêm note sau khi đọc PLAN-M2-08 |
+| PLAN-M2-15 | [[sandbox/planning/plan-milestone-2/plan-m2-15-i05-bookings/00-index\|Domain I05 Bookings]] | Plan của domain màn, để trống cho người làm domain tự thêm note sau khi đọc PLAN-M2-08 |
+| PLAN-M2-16 | [[sandbox/planning/plan-milestone-2/plan-m2-16-i06-ratings-event/00-index\|Domain I06 Ratings & Event]] | Plan của domain màn, để trống cho người làm domain tự thêm note sau khi đọc PLAN-M2-08 |
+| PLAN-M2-17 | [[sandbox/planning/plan-milestone-2/plan-m2-17-i07-pms/00-index\|Domain I07 PMS]] | Plan của domain màn, để trống cho người làm domain tự thêm note sau khi đọc PLAN-M2-08 |
 
 ## 🔗 Liên kết kiến thức
 - [[assignment-requirements/milestone-2/01-milestone-2-overview|Milestone 2 Overview]]

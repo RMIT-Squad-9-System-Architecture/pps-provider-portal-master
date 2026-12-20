@@ -41,20 +41,20 @@ flowchart LR
 | Quy tắc | Nội dung |
 |---|---|
 | Theo màn | Mỗi domain gồm việc nối màn và mọi backend màn đó cần, kể cả phần không thấy |
-| Việc cho CP | Đặt vào domain dùng chung dữ liệu: Search ở D03, booking từ CP ở D05, Event ở D06, partner key ở D01 |
-| Bảo mật | Nền chung ở D01 (security filter, rate limit, CORS); kiểm file ở task upload; checklist ở DoD §4 |
+| Việc cho CP | Đặt vào domain dùng chung dữ liệu: Search ở I03, booking từ CP ở I05, Event ở I06, partner key ở I01 |
+| Bảo mật | Nền chung ở I01 (security filter, rate limit, CORS); kiểm file ở task upload; checklist ở DoD §4 |
 | Mức | 🔴 bắt buộc cho nghiệm thu; 🟡 được trễ sang Sprint 6 |
 | API | Mọi path có tiền tố `/api/v1` (client đã ghép sẵn trong `urlConfig.ts`); CP dùng `/api/v1/partner` |
 | Đụng nhau | Hai người tự trao đổi và rebase nhánh của nhau |
-| PIC | Giao 2026-12-21: D01, D07 Tran Nhat Minh; D03, D04, D05, D06 Tran Dinh Hai; D02 và việc chung chưa giao. Deadline theo domain ở [[sandbox/planning/plan-milestone-2/plan-m2-08-sprint-5-task-breakdown/00-index\|00-index]] |
+| PIC | Giao ở Sprint 5 Planning 2026-12-21: I01, I07 Tran Nhat Minh; I03, I04, I05, I06 Tran Dinh Hai; I02 và việc chung để sau (phi chức năng); Luong Chi Bach review mọi PR. Deadline theo domain ở [[sandbox/planning/plan-milestone-2/plan-m2-08-sprint-5-task-breakdown/00-index\|00-index]] |
 
 ## 4. Lịch còn lại của M2
 
-Đề xuất, chốt ở PQ-901 rồi ghi vào PLAN-M2-03 (S5-03).
+Sprint 5 chốt ở PQ-901 (Sprint Planning 2026-12-21); Sprint 6, 7 ghi vào PLAN-M2-03 ở S5-03.
 
 | Sprint | Ngày | Trọng tâm |
 |---|---|---|
-| **Sprint 5** | 23/12 → 29/12 | Mọi tính năng trên UI chạy thật, nghiệm thu |
+| **Sprint 5** | 21/12 → 29/12 | Mọi tính năng trên UI chạy thật, nghiệm thu |
 | Sprint 6 | 30/12 → 05/01 | Cải tiến sau nghiệm thu, task 🟡 còn lại, mục "Sau Sprint 5" của mỗi domain, E2E với CP và Shared PMS |
 | Sprint 7 | 06/01 → 13/01 18:00 | Bonus nếu kịp, đóng băng, report, nộp |
 
@@ -62,7 +62,7 @@ flowchart LR
 
 | Rủi ro | Cách giảm |
 |---|---|
-| D01 58.5 h (Minh) và D03 + D05 + D06 75 h (Hai) cùng hạn 23/12 23:59 | Làm 🔴 trước (134 h); 🟡 (26.5 h) được trễ; theo đường găng ở [[sandbox/planning/plan-milestone-2/plan-m2-08-sprint-5-task-breakdown/04-dependencies\|04]] |
+| I01 58.5 h (Minh) và I03 + I05 + I06 75 h (Hai) cùng hạn 23/12 23:59 | Làm 🔴 trước (134 h); 🟡 (26.5 h) được trễ; theo đường găng ở [[sandbox/planning/plan-milestone-2/plan-m2-08-sprint-5-task-breakdown/04-dependencies\|04]] |
 | Security filter (S5-09) trễ thì mọi domain bị chặn | Minh merge trong 22/12; trước đó dùng profile `local` với token test |
 | CP chưa có client Kafka | Message mẫu theo D06 |
 | PayPal Sandbox chưa có (TD-07) | Adapter giả cho S5-45, S5-54 |

@@ -6,7 +6,7 @@ aliases: [PLAN-M2-08 Pending Questions]
 # ❓ PLAN-M2-08 - Pending Questions (Mục lục)
 
 > [!abstract] Phạm vi
-> Câu hỏi của PLAN-M2-08, mã từ **PQ-901**, mã kế tiếp **PQ-906**. Đang mở **2/5**.
+> Câu hỏi của PLAN-M2-08, mã từ **PQ-901**, mã kế tiếp **PQ-906**. Đang mở **0/5**.
 
 **Điều hướng:** ⬆ [[sandbox/planning/plan-milestone-2/plan-m2-08-sprint-5-task-breakdown/00-index|🏠 PLAN-M2-08]]
 

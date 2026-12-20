@@ -1,21 +1,21 @@
 ---
 id: PLAN-M2-08
 tags: [planning, milestone-2, sprint-5, domain, account, gateway, security, pps]
-aliases: [D01 Auth & Profile, Sprint 5 Auth Profile]
-domain: D01
+aliases: [I01 Auth & Profile, Sprint 5 Auth Profile]
+domain: I01
 status: Draft
 created: 2026-12-20
 updated: 2026-12-20
 ---
-# 🔐 D01 Auth & Profile
+# 🔐 I01 Auth & Profile
 
 > [!abstract] TL;DR
 > Màn đăng nhập, đăng ký, kích hoạt, Profile chạy bằng API thật. Phần ẩn: Discovery, Gateway, bảo mật hai lớp (Gateway và từng service), rate limit, partner key cho CP, Kafka ACL, `ProviderChanged`.
-> **20 task · 58.5 h · PIC Tran Nhat Minh · Deadline 23/12 23:59** · PR sớm trước 22/12 23:59 để Bach review
+> **20 task · 58.5 h · PIC Tran Nhat Minh · Deadline 23/12 23:59 · Reviewer Luong Chi Bach** · PR sớm trước 22/12 23:59
 
-**Điều hướng:** ⬆ [[sandbox/planning/plan-milestone-2/plan-m2-08-sprint-5-task-breakdown/02-screen-domains/00-index|🧩 Screen Domains]] · Next → [[sandbox/planning/plan-milestone-2/plan-m2-08-sprint-5-task-breakdown/02-screen-domains/02-dashboard-notifications|D02 Tổng quan]]
+**Điều hướng:** ⬆ [[sandbox/planning/plan-milestone-2/plan-m2-08-sprint-5-task-breakdown/02-screen-domains/00-index|🧩 Screen Domains]] · Next → [[sandbox/planning/plan-milestone-2/plan-m2-08-sprint-5-task-breakdown/02-screen-domains/02-dashboard-notifications|I02 Tổng quan]]
 
-Plan của domain: [[sandbox/planning/plan-milestone-2/plan-m2-11-d01-auth-profile/00-index|PLAN-M2-11]] (người làm domain tự thêm note)
+Plan của domain: [[sandbox/planning/plan-milestone-2/plan-m2-11-i01-auth-profile/00-index|PLAN-M2-11]] (người làm domain tự thêm note)
 
 ## 1. Luồng
 
@@ -231,7 +231,7 @@ Client ghép `VITE_API_BASE_URL` + `/api/v1` (`urlConfig.ts`), nên mọi path d
 | Hướng | Domain | Cái gì |
 |---|---|---|
 | ➡ Cho | Mọi domain | Route, security filter (S5-09), header danh tính |
-| ➡ Cho | D03, D06, D07 | `ProviderChanged` cho Search, Event, replica |
+| ➡ Cho | I03, I06, I07 | `ProviderChanged` cho Search, Event, replica |
 
 ## 6. Xong khi
 

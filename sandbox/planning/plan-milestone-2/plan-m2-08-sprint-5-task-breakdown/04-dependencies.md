@@ -9,8 +9,8 @@ updated: 2026-12-20
 # 🔗 Sprint 5 - Phụ thuộc và thứ tự làm
 
 > [!abstract] TL;DR
-> Tran Nhat Minh làm D01 rồi D07; Tran Dinh Hai làm D03, D05, D06 rồi D04. Minh merge **S5-09 security filter** và **S5-22** trong 22/12 vì Hai cần; phần chưa có thì dùng seed, token test, message mẫu.
-> Hai chỗ phải chờ nhau thật: chuỗi **dữ liệu cho CP** (D03 → D05 → D03 Search → D06 Event) và **D02** (làm cuối).
+> Tran Nhat Minh làm I01 rồi I07; Tran Dinh Hai làm I03, I05, I06 rồi I04. Minh merge **S5-09 security filter** và **S5-22** trong 22/12 vì Hai cần; phần chưa có thì dùng seed, token test, message mẫu.
+> Hai chỗ phải chờ nhau thật: chuỗi **dữ liệu cho CP** (I03 → I05 → I03 Search → I06 Event) và **I02** (làm cuối).
 
 **Điều hướng:** [[sandbox/planning/plan-milestone-2/plan-m2-08-sprint-5-task-breakdown/00-index|🏠 PLAN-M2-08]] · ← Prev [[sandbox/planning/plan-milestone-2/plan-m2-08-sprint-5-task-breakdown/03-github-backlog|GitHub Backlog]] · Next → [[sandbox/planning/plan-milestone-2/plan-m2-08-sprint-5-task-breakdown/05-definition-of-done|DoD]]
 
@@ -18,44 +18,44 @@ updated: 2026-12-20
 
 ```mermaid
 flowchart TB
-    D01["D01 Auth & Profile<br/>Gateway, security filter,<br/>ProviderChanged"]
-    D03["D03 Properties & Search"]
-    D04["D04 Discounts"]
-    D05["D05 Bookings"]
-    D06["D06 Ratings & Event"]
-    D07["D07 PMS"]
-    D02["D02 Tổng quan<br/>(làm cuối)"]
-    D01 --> D03 & D04 & D05 & D06 & D07
-    D03 -- "phòng" --> D04 & D05 & D07
-    D05 -- "inventory" --> D03
-    D06 -- "rating summary" --> D03
-    D03 -- "Search top 2" --> D06
-    D03 & D05 & D06 & D07 --> D02
-    style D01 fill:#1F618D,stroke:#154360,color:#ffffff
-    style D02 fill:#fdebd0,stroke:#e67e22,color:#1a1a1a
+    I01["I01 Auth & Profile<br/>Gateway, security filter,<br/>ProviderChanged"]
+    I03["I03 Properties & Search"]
+    I04["I04 Discounts"]
+    I05["I05 Bookings"]
+    I06["I06 Ratings & Event"]
+    I07["I07 PMS"]
+    I02["I02 Tổng quan<br/>(làm cuối)"]
+    I01 --> I03 & I04 & I05 & I06 & I07
+    I03 -- "phòng" --> I04 & I05 & I07
+    I05 -- "inventory" --> I03
+    I06 -- "rating summary" --> I03
+    I03 -- "Search top 2" --> I06
+    I03 & I05 & I06 & I07 --> I02
+    style I01 fill:#1F618D,stroke:#154360,color:#ffffff
+    style I02 fill:#fdebd0,stroke:#e67e22,color:#1a1a1a
 ```
 
 | Domain | Cần từ domain khác | Cho domain khác |
 |---|---|---|
-| D01 | Không | Route, security filter S5-09, `ProviderChanged` S5-22 |
-| D02 | Phòng (D03), booking chờ (D05), rating (D06), gói PMS (D07) | Không |
-| D03 | S5-09, S5-22; inventory S5-43; rating summary S5-50 | Phòng cho D04, D05, D07; Search cho D06 |
-| D04 | S5-09; phòng S5-29 | Chính sách giảm giá cho M2-07.6 (Sprint 6) |
-| D05 | S5-09; phòng S5-29 | Inventory S5-43 cho D03; booking chờ cho D02 |
-| D06 | S5-09; Search S5-35 (cho S5-52) | Rating summary S5-50 cho D03; số liệu cho D02 |
-| D07 | S5-09; S5-22, event phòng S5-28, S5-29 | Gói PMS cho D01 Profile, D02 |
+| I01 | Không | Route, security filter S5-09, `ProviderChanged` S5-22 |
+| I02 | Phòng (I03), booking chờ (I05), rating (I06), gói PMS (I07) | Không |
+| I03 | S5-09, S5-22; inventory S5-43; rating summary S5-50 | Phòng cho I04, I05, I07; Search cho I06 |
+| I04 | S5-09; phòng S5-29 | Chính sách giảm giá cho M2-07.6 (Sprint 6) |
+| I05 | S5-09; phòng S5-29 | Inventory S5-43 cho I03; booking chờ cho I02 |
+| I06 | S5-09; Search S5-35 (cho S5-52) | Rating summary S5-50 cho I03; số liệu cho I02 |
+| I07 | S5-09; S5-22, event phòng S5-28, S5-29 | Gói PMS cho I01 Profile, I02 |
 
 ## 2. Thứ tự trong từng domain
 
 | Domain | Thứ tự (→ là phải chờ, `,` là song song) |
 |---|---|
-| D01 | S5-25, S5-23 · S5-06 → S5-07 → S5-08, S5-10, S5-11 · S5-09 · S5-12 → S5-14 → S5-13, S5-15, S5-16, S5-17, S5-18 · S5-12 → S5-19 → S5-20, S5-21 · S5-12 → S5-22 · tất cả 🔴 → S5-24 |
-| D02 | (S5-30, S5-47, S5-54) → S5-26 · (S5-41, S5-47, S5-54) → S5-27 |
-| D03 | S5-38 → S5-28 → S5-29 → S5-30, S5-31, S5-32 · (S5-30, S5-43) → S5-33 · (S5-22, S5-29, S5-43, S5-50) → S5-34 → S5-35 → S5-36, S5-37 |
-| D04 | S5-39 · (S5-29, S5-39) → S5-40 |
-| D05 | S5-46 → S5-41 · S5-29 → S5-44 → S5-43 → S5-42 → S5-45 |
-| D06 | S5-53 → S5-47, S5-48, S5-51 · S5-47 → S5-49, S5-50 · (S5-35, S5-51) → S5-52 |
-| D07 | S5-57 → S5-54 → S5-55 · (S5-22, S5-28, S5-29) → S5-56 |
+| I01 | S5-25, S5-23 · S5-06 → S5-07 → S5-08, S5-10, S5-11 · S5-09 · S5-12 → S5-14 → S5-13, S5-15, S5-16, S5-17, S5-18 · S5-12 → S5-19 → S5-20, S5-21 · S5-12 → S5-22 · tất cả 🔴 → S5-24 |
+| I02 | (S5-30, S5-47, S5-54) → S5-26 · (S5-41, S5-47, S5-54) → S5-27 |
+| I03 | S5-38 → S5-28 → S5-29 → S5-30, S5-31, S5-32 · (S5-30, S5-43) → S5-33 · (S5-22, S5-29, S5-43, S5-50) → S5-34 → S5-35 → S5-36, S5-37 |
+| I04 | S5-39 · (S5-29, S5-39) → S5-40 |
+| I05 | S5-46 → S5-41 · S5-29 → S5-44 → S5-43 → S5-42 → S5-45 |
+| I06 | S5-53 → S5-47, S5-48, S5-51 · S5-47 → S5-49, S5-50 · (S5-35, S5-51) → S5-52 |
+| I07 | S5-57 → S5-54 → S5-55 · (S5-22, S5-28, S5-29) → S5-56 |
 
 ## 3. Lịch làm song song
 
@@ -63,9 +63,9 @@ Giao việc ngày 2026-12-21. Hai người chạy song song; trong mỗi ngườ
 
 | Người | 21 → 22/12 | 23/12 | 24 → 26/12 | 27/12 |
 |---|---|---|---|---|
-| Tran Nhat Minh | **D01 trước:** S5-25, S5-06 → S5-07 → S5-08, **S5-09**, S5-12, S5-14, **S5-22** · PR sớm trước **22/12 23:59** | D01 còn lại: S5-10, S5-11, S5-13, S5-15 → S5-21, S5-23, S5-24 · **Hạn D01 23:59** | D07: S5-57 → S5-54 → S5-55, S5-56 | **Hạn D07 12:00** |
-| Tran Dinh Hai | Infra S5-38, S5-46, S5-53 · D03 S5-28 → S5-29 → S5-30 → S5-33 · D05 S5-41, S5-44 → S5-43 → S5-42 · D06 S5-47, S5-48, S5-50 | Search S5-34 → S5-35 → S5-36, S5-37 · S5-45, S5-49, S5-51 → S5-52 · **Hạn D03, D05, D06 23:59** | D04: S5-39 → S5-40 · **Hạn D04 26/12 12:00** | |
-| Chưa giao | S5-01 → S5-05 (việc chung) | | | D02: S5-26, S5-27 (sau khi D03 → D07 lên `main`) |
+| Tran Nhat Minh | **I01 trước:** S5-25, S5-06 → S5-07 → S5-08, **S5-09**, S5-12, S5-14, **S5-22** · PR sớm trước **22/12 23:59** | I01 còn lại: S5-10, S5-11, S5-13, S5-15 → S5-21, S5-23, S5-24 · **Hạn I01 23:59** | I07: S5-57 → S5-54 → S5-55, S5-56 | **Hạn I07 12:00** |
+| Tran Dinh Hai | Infra S5-38, S5-46, S5-53 · I03 S5-28 → S5-29 → S5-30 → S5-33 · I05 S5-41, S5-44 → S5-43 → S5-42 · I06 S5-47, S5-48, S5-50 | Search S5-34 → S5-35 → S5-36, S5-37 · S5-45, S5-49, S5-51 → S5-52 · **Hạn I03, I05, I06 23:59** | I04: S5-39 → S5-40 · **Hạn I04 26/12 12:00** | |
+| Chưa giao | S5-01 → S5-05 (việc chung) | | | I02: S5-26, S5-27 (sau khi I03 → I07 lên `main`) |
 
 | Điểm chờ giữa hai người | Ai chờ ai | Cách xử lý |
 |---|---|---|
@@ -77,17 +77,17 @@ Giao việc ngày 2026-12-21. Hai người chạy song song; trong mỗi ngườ
 
 | Đường | Chuỗi | Đi qua | Cách giảm |
 |---|---|---|---|
-| Bảo mật | S5-06 → S5-07 → S5-08 · S5-09 | D01 → mọi domain | Minh merge trong 22/12 (cùng PR sớm); trước đó service chạy profile `local` với token test |
-| Dữ liệu cho CP | S5-28 → S5-29 → S5-44 → S5-43 → S5-34 → S5-35 → S5-52 | D03 → D05 → D03 → D06 | Cả chuỗi do Hai làm; Search dựng read model từng loại snapshot khi có |
-| Snapshot provider | S5-12 → S5-22 → S5-34, S5-56 | D01 → D03, D07 | S5-22 làm ngay sau đăng ký, trong 22/12 |
-| Tổng quan | D03, D05, D06, D07 → S5-26, S5-27 | Mọi domain → D02 | Làm sau 27/12; mock vẫn chạy nếu một API trễ |
+| Bảo mật | S5-06 → S5-07 → S5-08 · S5-09 | I01 → mọi domain | Minh merge trong 22/12 (cùng PR sớm); trước đó service chạy profile `local` với token test |
+| Dữ liệu cho CP | S5-28 → S5-29 → S5-44 → S5-43 → S5-34 → S5-35 → S5-52 | I03 → I05 → I03 → I06 | Cả chuỗi do Hai làm; Search dựng read model từng loại snapshot khi có |
+| Snapshot provider | S5-12 → S5-22 → S5-34, S5-56 | I01 → I03, I07 | S5-22 làm ngay sau đăng ký, trong 22/12 |
+| Tổng quan | I03, I05, I06, I07 → S5-26, S5-27 | Mọi domain → I02 | Làm sau 27/12; mock vẫn chạy nếu một API trễ |
 
 ## 5. Chạy trước khi phụ thuộc xong
 
 | Chưa có | Dùng tạm |
 |---|---|
 | Gateway, S5-09 | Profile `local`, token test ký bằng khóa dev |
-| Phòng thật (D03) | Seed chi nhánh, phòng của S5-38 |
+| Phòng thật (I03) | Seed chi nhánh, phòng của S5-38 |
 | Booking từ CP | Seed booking 4 trạng thái của S5-46 |
 | CP gửi Kafka | Message mẫu theo catalog D06 |
 | PayPal Sandbox (TD-07) | Adapter giả (S5-45, S5-54) |
