@@ -81,7 +81,7 @@ Chưa có log thì tạm dùng: hằng ngày chạy `ssh m6 'cd /opt/pps/m6 && d
 | Lifecycle xóa sau 8 ngày | Giữ 14 ngày bằng `rclone sync` từ Máy 6, không lifecycle | Lifecycle đánh nhau với `rclone sync`; 14 ngày đủ quay lại sau một sprint |
 | Lock 8 ngày | Lock 8 ngày (Bước 1) | Khớp |
 
-Claude ghi bảng này vào handoff HO-M2-02 và nhắc trong report.
+Claude ghi bảng này vào handoff HO-M2-07 và nhắc trong report.
 
 ## Lỗi thường gặp
 

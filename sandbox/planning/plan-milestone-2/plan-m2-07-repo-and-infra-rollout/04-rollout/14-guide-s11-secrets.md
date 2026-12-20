@@ -21,8 +21,8 @@ updated: 2026-12-19
 | Bước | Việc | Ai | Trạng thái |
 |---|---|---|---|
 | 0 | Chốt PQ-822 | Luong Chi Bach | ✅ 2026-12-19: tách ngay |
-| 1 | User ứng dụng, user Flyway trên 15 database Máy 6 | Claude script, người dùng cho phép | ✅ 2026-12-19 (pps-deploy#20, HO-M2-02 04) |
-| 2 | Redis Revocation: user, chính sách đuổi key | Claude PR, áp tay Máy 6 | ✅ 2026-12-19 (pps-deploy#21, HO-M2-02 05) |
+| 1 | User ứng dụng, user Flyway trên 15 database Máy 6 | Claude script, người dùng cho phép | ✅ 2026-12-19 (pps-deploy#20, HO-M2-07 04) |
+| 2 | Redis Revocation: user, chính sách đuổi key | Claude PR, áp tay Máy 6 | ✅ 2026-12-19 (pps-deploy#21, HO-M2-07 05) |
 | 3 | `gen-app-keys.sh`: khóa JWE, JWT, secret Gateway | Claude PR | ✅ 2026-12-19 (pps-deploy#22) |
 | 4 | Compose truyền giá trị cho 7 service và Gateway | Claude PR | ✅ 2026-12-19 (pps-deploy#22) |
 | 5 | `PARTNER_CP_KEY_HASHES` | PP tự sinh (`gen-app-keys.sh`), Luong Chi Bach gửi Lam | ✅ 2026-12-19 (pps-deploy#23) |
@@ -135,5 +135,5 @@ Như S9 Bước 6: `build-env.sh m1 m2 m4 m6` complete → `gh secret set ENV_M1
 ## 🔗 Liên kết kiến thức
 - [[technical-documents/devops/00-index|DevOps registry]] (`JWE_*`, `JWT_*`, `REVOCATION_*`, `PP_DB_*_MIGRATION_*`)
 - [[technical-documents/sdd/01-edge-security-resilience|SDD 01]] · [[technical-documents/sdd/02-data-storage|SDD 02]]
-- [[sandbox/handoffs/handoffs-milestone-2/ho-m2-02-infra-rollout/03-m6-redis-command-fix/00-index|HO-M2-02 03]] (quy tắc quote lệnh Redis)
+- [[sandbox/handoffs/handoffs-milestone-2/ho-m2-07-infra-rollout/03-m6-redis-command-fix/00-index|HO-M2-07 03]] (quy tắc quote lệnh Redis)
 - [[sandbox/planning/plan-milestone-2/plan-m2-07-repo-and-infra-rollout/04-rollout/12-infra-gap-review|Rà soát infra]] §3 S11

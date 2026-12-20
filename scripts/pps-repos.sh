@@ -61,18 +61,25 @@ for d in "$CODEBASE"/pps-*/; do
 done
 [ ${#REPOS[@]} -gt 0 ] || { echo "No pps-* git repos found in $CODEBASE" >&2; exit 2; }
 
-if [ "$CMD" = list ]; then
-  for r in "${REPOS[@]}"; do
-    b="$(git -C "$CODEBASE/$r" branch --show-current 2>/dev/null)"
-    printf "%-34s %s\n" "$r" "${b:-(detached)}"
-  done
-  exit 0
-fi
-
 STAMP="$(date +%Y%m%d-%H%M%S)"
 LOG_DIR="$LOG_ROOT/$STAMP-$CMD${ARG:+-${ARG//\//_}}"
 mkdir -p "$LOG_DIR"
 SUMMARY="$LOG_DIR/summary.log"
+
+if [ "$CMD" = list ]; then
+  {
+    echo "command : list"
+    echo "codebase: $CODEBASE"
+    echo "time    : $(date '+%Y-%m-%d %H:%M:%S')"
+    echo
+  } > "$SUMMARY"
+  for r in "${REPOS[@]}"; do
+    b="$(git -C "$CODEBASE/$r" branch --show-current 2>/dev/null)"
+    printf "%-34s %s\n" "$r" "${b:-(detached)}" | tee -a "$SUMMARY"
+  done
+  echo "${C_DIM}Summary: $SUMMARY${C_OFF}"
+  exit 0
+fi
 
 OK=(); FAILED=(); SKIPPED=()
 SKIP_REASON=""

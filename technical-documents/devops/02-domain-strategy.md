@@ -86,7 +86,7 @@ flowchart LR
 | 2026-12-12 | Mua `roomscanner.me` (Namecheap, S3-18 #246), thay `roomscanner-s9.me`; bỏ `roomscanner-s9.tech` (PQ-106, PQ-122) | Luong Chi Bach |
 | 2026-12-13 | Domain trỏ về GitHub Pages cá nhân `lbibi1805-dot.github.io` (nhiều khả năng do bước "Connect to GitHub Pages" của GitHub Student Pack) | Tài khoản Luong Chi Bach |
 | 2026-12-15 | Chốt strategy ở bảng §2; bỏ GitHub Pages, `@` và `www` chuyển sang app PP (phương án B); tạo 7 bản ghi A và CAA, kiểm qua DNS Google đều đúng | Luong Chi Bach |
-| 2026-12-18 | Chuyển DNS sang Cloudflare Free (PQ-819 cách A, để gắn tên miền riêng cho R2): 7 bản ghi A DNS only, CAA; nameserver Namecheap đổi sang Cloudflare, zone Active cùng ngày, web, API, PMS không gián đoạn. Thêm `img-pp`, `logo-pp` (custom domain R2). Chi tiết [[sandbox/handoffs/handoffs-milestone-2/ho-m2-02-infra-rollout/01-dns-cloudflare-migration/00-index\|HO-M2-02 chuyển DNS]] | Luong Chi Bach |
+| 2026-12-18 | Chuyển DNS sang Cloudflare Free (PQ-819 cách A, để gắn tên miền riêng cho R2): 7 bản ghi A DNS only, CAA; nameserver Namecheap đổi sang Cloudflare, zone Active cùng ngày, web, API, PMS không gián đoạn. Thêm `img-pp`, `logo-pp` (custom domain R2). Chi tiết [[sandbox/handoffs/handoffs-milestone-2/ho-m2-07-infra-rollout/01-dns-cloudflare-migration/00-index\|HO-M2-07 chuyển DNS]] | Luong Chi Bach |
 | 2026-12-19 | Email gửi qua Resend: thêm 4 bản ghi DKIM, SPF (CNAME `send`, `rsend`), DMARC `p=none` | Luong Chi Bach |
 
 ## 7. Biến liên quan

@@ -14,7 +14,7 @@ aliases: [Milestone 2 Handoffs]
 | ID | Folder handoff | Nội dung |
 |---|---|---|
 | HO-M2-01 | [[sandbox/handoffs/handoffs-milestone-2/ho-m2-01-oracle-infrastructure/00-index\|Hạ tầng Oracle và chiến lược deploy]] | 10 VM Oracle, 4 VM tài khoản PP đã dựng (IAM, quota, Docker, SSH), hướng dẫn CI/CD, Final Plan gửi CP, điểm lệch cần sửa |
-| HO-M2-02 | [[sandbox/handoffs/handoffs-milestone-2/ho-m2-02-infra-rollout/00-index\|Rollout infra và CI/CD (PLAN-M2-07)]] | Bàn giao, nhật ký các thay đổi hạ tầng lớn khi làm PLAN-M2-07: chuyển DNS sang Cloudflare (2026-12-18) |
+| HO-M2-07 | [[sandbox/handoffs/handoffs-milestone-2/ho-m2-07-infra-rollout/00-index\|Rollout infra và CI/CD (PLAN-M2-07)]] | Bàn giao, nhật ký các thay đổi hạ tầng lớn khi làm PLAN-M2-07: chuyển DNS sang Cloudflare (2026-12-18) |
 
 ## 🔗 Liên kết kiến thức
 - [[assignment-requirements/milestone-2/00-index|Milestone 2 Requirements]]

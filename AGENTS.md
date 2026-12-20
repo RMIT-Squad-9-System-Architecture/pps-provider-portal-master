@@ -128,7 +128,7 @@ Mọi thư mục dùng để chứa tài liệu Markdown phải có `00-index.md
 | Handoff | `HO-M<n>-<NN>` | `ho-m<n>-<NN>-<slug>/` | `sandbox/handoffs/handoffs-milestone-<n>/` |
 
 1. **Mỗi plan/handoff = một folder** mang mã định danh (ví dụ `sandbox/planning/plan-milestone-1/plan-m1-01-sprint-1-2-task-breakdown/`). Tên file bên trong không bắt buộc có mã, nhưng frontmatter của file chính và của `00-index.md` trong folder phải có `id: <MÃ>`. Không đặt file plan/handoff trực tiếp trong folder milestone.
-2. `NN` tăng dần trong từng milestone và loại, **không tái sử dụng** kể cả khi plan/handoff bị hủy. Trước khi cấp mã mới, đọc `sandbox/status-tracking.md` để lấy số kế tiếp.
+2. `NN` tăng dần trong từng milestone và loại, **không tái sử dụng** kể cả khi plan/handoff bị hủy. Trước khi cấp mã mới, đọc `sandbox/status-tracking.md` để lấy số kế tiếp. **Handoff đi kèm một plan lấy cùng số với plan đó** (PLAN-M2-07 ↔ HO-M2-07, chốt 2026-12-19) và link chéo với plan; chỉ handoff không gắn plan nào mới lấy số kế tiếp chưa dùng.
 3. Mỗi folder có `00-index.md` (MOC) link ⬆ lên index milestone; index milestone liệt kê folder theo cột ID.
 4. **`sandbox/status-tracking.md` là một bảng duy nhất** chứa mọi plan và handoff. Bất cứ khi nào tạo plan/handoff, đổi trạng thái, đổi owner, hoàn thành hay hủy → cập nhật dòng tương ứng **cùng đợt** với thay đổi. Có plan nào thì phải có dòng ở đây; không xóa dòng cũ.
 5. Trạng thái chỉ dùng: ⚪ Draft · 🟡 In Progress · 🔴 Blocked · 🟢 Done · ⚫ Cancelled. Owner và tiến độ chỉ ghi khi có căn cứ/xác nhận (theo §1); chưa có thì `[CẦN ĐIỀN]`.
