@@ -2,14 +2,67 @@
 id: PLAN-M2-16
 tags: [planning, milestone-2, domain, pps]
 domain: I06
-status: Draft
+status: In Progress
 created: 2026-12-21
-updated: 2026-12-21
+updated: 2026-12-22
 ---
-# PLAN-M2-16 - I06 Luồng end-to-end
+# 🔀 PLAN-M2-16 - I06 Luồng end-to-end
+
+> [!abstract] TL;DR
+> Màn đọc bản đã lưu nên mở nhanh. Bấm reload thì Rating hỏi CP qua Kafka, chờ tối đa 10 giây rồi trả số mới hoặc số cũ kèm giờ lấy.
 
 **Điều hướng:** ⬆ [[sandbox/planning/plan-milestone-2/plan-m2-16-i06-ratings-event/03-design/00-index|03-design]]
 
 ## Luồng màn
 
+```mermaid
+flowchart LR
+    O["Mở màn Ratings"] --> S{"Đã có<br/>bản lưu?"}
+    S -->|"có"| V["Hiện ngay,<br/>kèm giờ lấy"]
+    S -->|"chưa"| A["Hỏi CP"]
+    V -->|"bấm reload"| A
+    A -->|"có trả lời<br/>trong 10 giây"| N["Hiện số mới"]
+    A -->|"không trả lời"| K["Giữ số cũ,<br/>gửi lại ngầm"]
+    style V fill:#1F618D,stroke:#154360,color:#ffffff
+    style K fill:#fdebd0,stroke:#e67e22,color:#1a1a1a
+```
+
+Provider chưa có bản lưu nào mà CP không trả lời thì màn báo lỗi, có nút thử lại.
+
 ## Sequence FE → Gateway → service → DB/Redis/Kafka → CP/PMS
+
+```mermaid
+sequenceDiagram
+    participant W as Web
+    participant R as Rating
+    participant D as Database rating
+    participant K as Kafka
+    participant CP
+    W->>R: GET /api/v1/ratings/me
+    R->>D: ghi rating_request PENDING
+    R->>K: rs.rating.statistics.request, reviews.request
+    K->>CP: chuyển yêu cầu
+    CP->>K: statistics.response, reviews.response
+    K->>R: ghép theo correlationId
+    R->>D: một transaction: số liệu, bình luận, outbox
+    R-->>W: 200 số mới; quá 10 giây thì 202, web hỏi lại
+    R->>K: pp.rating.summary-updated cho Search
+```
+
+**Gửi lại (S5-49).** Mỗi lượt chờ 10 giây. Không có trả lời, hoặc CP báo lỗi thử lại được, thì gửi lại sau 2, 4, 8 giây với cùng `correlationId`. Sau 4 lần thì đánh dấu thất bại. Lịch gửi lại nằm trong database nên khởi động lại không mất. Web chỉ chờ lượt đầu.
+
+**Sự kiện (S5-51, S5-52).**
+
+```mermaid
+flowchart LR
+    CP["CP"] -->|"rs.event.favorite"| E["Event Notification"]
+    E -->|"ADDED: ghi lịch<br/>REMOVED: xóa lịch"| T["event_favorite_schedule"]
+    E -->|"top-providers.request"| SE["Search"]
+    SE -->|"2 provider điểm cao nhất"| E
+    E -.->|"rs.event.notification<br/>Sprint 6"| CP
+    style E fill:#1F618D,stroke:#154360,color:#ffffff
+```
+
+## 🔗 Liên kết kiến thức
+- [[sandbox/handoffs/handoffs-milestone-1/ho-m1-03-d04-data-model-erd-conventions/04-state-machines|State machines]]
+- [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d06-messaging-integration/01-messaging-integration-walkthrough|D06 Messaging]]
