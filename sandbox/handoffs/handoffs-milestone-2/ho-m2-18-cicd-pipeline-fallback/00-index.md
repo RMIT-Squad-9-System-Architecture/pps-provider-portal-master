@@ -8,7 +8,7 @@ updated: 2026-12-24
 # 🏃 HO-M2-18 - CI/CD chạy trên runner tự host (PLAN-M2-18) - Mục lục
 
 > [!abstract] Phạm vi
-> Handoff đi kèm [[sandbox/planning/plan-milestone-2/plan-m2-18-cicd-pipeline-fallback/00-index|PLAN-M2-18]]. Ngày 2026-12-23 org dùng hết 2.000 phút GitHub Actions của gói Free, CI và deploy dừng. Từ tối cùng ngày, 13 repo PP chạy CI và deploy trên runner `pp-m3-runner` ở Máy 3. Plan giữ guide từng bước và số liệu; folder này tóm tắt cho người sau và cho report.
+> Handoff đi kèm [[sandbox/planning/plan-milestone-2/plan-m2-18-cicd-pipeline-fallback/00-index|PLAN-M2-18]]. Ngày 2026-12-23 org dùng hết 2.000 phút GitHub Actions của gói Free, CI và deploy dừng. Từ tối cùng ngày, 13 repo PP chạy CI và deploy trên runner `pp-m3-runner` ở Máy 3. Trên board: [#306](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/306) `S5-58` (Sprint 5, Done). Plan giữ guide từng bước và số liệu; folder này tóm tắt cho người sau và cho report.
 
 **Điều hướng:** ⬆ [[sandbox/handoffs/handoffs-milestone-2/00-index|Milestone 2 Handoffs]] · [[sandbox/status-tracking|Status Tracking]]
 

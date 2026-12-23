@@ -113,7 +113,7 @@ updated: 2026-12-24
 | R7-3 | Cheatsheet lệnh | Claude | ✅ | 2026-12-24 | §6b Runner CI: trạng thái, log, khởi động lại, đổi runner, dọn đĩa; alias `m3` ghi thêm runner. Thêm: note CI/CD của dev onboarding (job Queued là xếp hàng, `docker` PR chỉ khi đổi input) |
 | R7-4 | Callout ở PLAN-M2-07 Thiết kế CI/CD | Claude | ✅ | 2026-12-24 | Callout *Runner đã đổi từ 2026-12-23* trỏ PLAN-M2-18 |
 | R7-5 | Handoff HO-M2-18 | Claude | ✅ | 2026-12-24 | [[sandbox/handoffs/handoffs-milestone-2/ho-m2-18-cicd-pipeline-fallback/00-index\|HO-M2-18]]: `00-index`, `01-runner-summary` (vì sao, ở đâu, đổi gì, tốc độ, việc thường ngày, TD, ý report) |
-| R7-6 | Mục lục handoff M2, Status Tracking | Claude | ✅ | 2026-12-24 | Dòng HO-M2-18; PLAN-M2-18 ✅ |
+| R7-6 | Mục lục handoff M2, Status Tracking | Claude | ✅ | 2026-12-24 | Dòng HO-M2-18; PLAN-M2-18 ✅; issue board [#306](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/306) `S5-58` Sprint 5, ✅ Done |
 | R7-7 | Rationale 11 thêm quyết định runner | Claude | ✅ | 2026-12-24 | V13 ở §2, ba lựa chọn thay thế ở §3, hai rủi ro ở §4, duyệt ở §6 |
 
 ## PQ
