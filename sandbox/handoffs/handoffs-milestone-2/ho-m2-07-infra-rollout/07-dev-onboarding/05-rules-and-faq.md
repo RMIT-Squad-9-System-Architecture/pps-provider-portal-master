@@ -38,7 +38,7 @@ updated: 2026-12-19
 | Dịch vụ | Trạng thái | Dev cần biết |
 |---|---|---|
 | Email Resend | ✅ Account, Event Notification đã có cấu hình SMTP, gửi từ `no-reply@roomscanner.me` | Gói Free **100 mail/ngày**: test gửi hàng loạt ở local (Mailpit), đừng test trên server |
-| Google OAuth | ✅ Client `pp-web`, mọi tài khoản Google đăng nhập được | Redirect URI chưa có: dev làm đăng nhập Google chốt đường dẫn rồi báo infra thêm trên Google Console. Frontend phải có trang `/privacy` (TD-08) |
+| Google OAuth | ✅ Client `pp-web`, mọi tài khoản Google đăng nhập được | Redirect URI đã có từ 2026-12-22: `https://app-pp.roomscanner.me/auth/google/callback`, `http://localhost:3000/auth/google/callback`, `http://localhost:5173/auth/google/callback` (Google trả về trang web). Đổi đường dẫn callback thì phải thêm URL mới trên Google Console. Frontend phải có trang `/privacy` (TD-08) |
 | PayPal Sandbox | ⏸ Chưa có (TD-07) | Dev nhận escrow Booking tự tạo app Sandbox (tài khoản PayPal Personal là đủ), gửi Client ID, Secret cho infra |
 | Ảnh R2 | ✅ 4 bucket | Upload qua service, không ghi thẳng bucket |
 | Khóa token JWE, JWT | ✅ Đã sinh, Account, Gateway đọc | Định dạng khóa: [[sandbox/handoffs/handoffs-milestone-2/ho-m2-07-infra-rollout/06-token-keys/00-index\|HO-M2-07 06]] |

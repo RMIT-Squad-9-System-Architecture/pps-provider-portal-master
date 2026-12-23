@@ -3,14 +3,14 @@ id: PLAN-M2-11
 tags: [moc, planning, milestone-2, domain, pps]
 aliases: [PLAN-M2-11, I01 Auth & Profile]
 domain: I01
-status: Draft
+status: In Progress
 created: 2026-12-20
-updated: 2026-12-21
+updated: 2026-12-22
 ---
 # 🔐 PLAN-M2-11 - I01 Auth & Profile (Mục lục)
 
 > [!abstract] Phạm vi
-> Plan của domain màn I01. **Đang trống:** người làm domain đọc breakdown ở [[sandbox/planning/plan-milestone-2/plan-m2-08-sprint-5-task-breakdown/02-screen-domains/01-auth-profile|PLAN-M2-08 I01]] rồi tự thêm note (frontmatter `id: PLAN-M2-11`) và cập nhật bảng dưới.
+> Plan của domain màn I01, đang làm (🟡 In Progress). Tính tới 2026-12-22 23:00: code theo đúng Milestone 1 đã push lên PR, chưa review và chưa merge, nên chưa task nào Done. Task và API gốc ở [[sandbox/planning/plan-milestone-2/plan-m2-08-sprint-5-task-breakdown/02-screen-domains/01-auth-profile|PLAN-M2-08 I01]]; trạng thái từng task ở [[sandbox/planning/plan-milestone-2/plan-m2-11-i01-auth-profile/07-status-tracking|07 Status Tracking]].
 
 **PIC:** Tran Nhat Minh · **Deadline:** 23/12 23:59 (PR sớm 22/12 23:59) · **Reviewer:** Luong Chi Bach
 

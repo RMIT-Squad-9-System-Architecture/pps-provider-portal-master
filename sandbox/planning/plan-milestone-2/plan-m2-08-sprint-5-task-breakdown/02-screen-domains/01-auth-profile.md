@@ -5,7 +5,7 @@ aliases: [I01 Auth & Profile, Sprint 5 Auth Profile]
 domain: I01
 status: Draft
 created: 2026-12-20
-updated: 2026-12-20
+updated: 2026-12-22
 ---
 # 🔐 I01 Auth & Profile
 
@@ -74,7 +74,7 @@ Client ghép `VITE_API_BASE_URL` + `/api/v1` (`urlConfig.ts`), nên mọi path d
 | `POST` | `/api/v1/auth/login` | S5-14, S5-15 |
 | `POST` | `/api/v1/auth/logout` | S5-16 |
 | `POST` | `/api/v1/auth/refresh` | S5-17 |
-| `GET` | `/oauth2/authorization/google` | S5-18 |
+| `POST` | `/api/v1/auth/sso/google` (gửi `code`, `codeVerifier`, `nonce`), `/api/v1/auth/sso/google/register` (form bổ sung) | S5-18 |
 | `GET`, `PUT` | `/api/v1/providers/me` | S5-19, S5-20 |
 | `PUT`, `DELETE` | `/api/v1/providers/me/logo` | S5-21 |
 
@@ -178,7 +178,7 @@ Client ghép `VITE_API_BASE_URL` + `/api/v1` (`urlConfig.ts`), nên mọi path d
 | Phần | Nội dung |
 |---|---|
 | ⚙️ Backend | OAuth2 Google có `state`; lần đầu tạo tài khoản rồi hỏi trường còn thiếu; tài khoản Google không có đăng nhập mật khẩu; cấp JWE của app |
-| 🧰 Infra | Redirect URI `api-pp.roomscanner.me` vào Google Console; client secret vào env pool |
+| 🧰 Infra | Redirect URI `https://app-pp.roomscanner.me/auth/google/callback`, `http://localhost:3000/auth/google/callback`, `http://localhost:5173/auth/google/callback` (trang web nhận kết quả, D09 §7.3): ✅ đã đăng ký trong Google Console ngày 2026-12-22; client secret vào env pool |
 | 🔍 Kiểm | Bấm "Tiếp tục với Google" vào thẳng Tổng quan |
 
 ### S5-19 Profile

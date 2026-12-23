@@ -79,7 +79,7 @@ Không có màn: Search (PP-SEARCH-*), Event (PP-EVENT-*), Gateway, Discovery. P
 - [ ] Đăng nhập và đăng ký có ảnh nền khách sạn mờ, tối; khung đăng nhập rộng hơn, không còn ô "Tài khoản dùng thử"
 - [ ] Một ô "Email hoặc số điện thoại": có `@` là email; `0905 123 456` hiểu là +84 (tiếng Thái mặc định +66); `+66 …`, `0066…` đọc đúng mã
 - [ ] Ô mật khẩu có nút con mắt hiện/ẩn
-- [ ] "Tiếp tục với Google" có logo Google; mock thì đăng nhập luôn, thật thì chuyển tới `/oauth2/authorization/google`
+- [ ] "Tiếp tục với Google" có logo Google; mock thì đăng nhập luôn, thật thì chuyển sang trang đăng nhập Google rồi quay về `/auth/google/callback` của web
 - [ ] Sai mật khẩu 5 lần trong 60 giây thì báo khóa, kể cả trộn email và điện thoại
 
 **3. Profile**

@@ -79,7 +79,7 @@ docker compose ps                    # đợi mọi service "healthy"
 
 Lần đầu mỗi image tải dependency Maven bên trong container nên mất vài phút một image. Lần sau chỉ build lại layer code.
 
-Kiểm stack theo §4. Thấy 8 app trong Eureka và `/rating-service/actuator/health` qua Gateway trả `UP` là xong.
+Kiểm stack theo §4. Thấy 7 service nghiệp vụ trong Eureka (Gateway chỉ đọc registry, không đăng ký) và `curl http://localhost:8080/actuator/health` (Gateway) trả `UP` là xong.
 
 ### 2.5. Làm việc hằng ngày
 
@@ -126,7 +126,7 @@ Thêm `--only pps-rating-service,pps-account-service` để chạy vài repo. Re
 | `elasticsearch` | `elasticsearch:9.3.3` | 9200 | ES Máy 6 | Single node, tắt security, heap 512 MB. Cùng đời 9 với client của Spring Boot 4.2 và image test |
 | `mailpit` | `axllent/mailpit:v1.35.0` | 8025 (UI), 1025 (SMTP) | Email Service | Xem mail kích hoạt, thông báo |
 | `discovery` | build `pps-discovery-service` | 8761 | Eureka PP (PQ-803) | Một instance; 2 peer là việc deploy |
-| `gateway` | build `pps-gateway-service` | 8080 | Gateway PP | Định tuyến `/<service>/**` qua Eureka |
+| `gateway` | build `pps-gateway-service` | 8080 | Gateway PP | Route cụ thể dưới `/api/v1/**` (SDD Edge §2), tra instance qua Eureka |
 | 7 service | build từng repo | 8081 → 8087 | Máy 1, 2 | Mỗi service một datasource (shard `global`); định tuyến shard làm ở task tính năng |
 | `provider-client` | build `pps-provider-client` | 3000 | Máy 3 | `VITE_API_BASE_URL` truyền lúc build |
 
@@ -136,8 +136,8 @@ Port service theo [[sandbox/planning/plan-milestone-2/plan-m2-07-repo-and-infra-
 
 | Kiểm tra | Cách |
 |---|---|
-| Service đã đăng ký | http://localhost:8761 (đăng nhập bằng `EUREKA_USERNAME` / `EUREKA_PASSWORD`) |
-| Gọi service qua Gateway | `curl http://localhost:8080/rating-service/actuator/health` trả `UP` |
+| Service đã đăng ký | http://localhost:8761 (đăng nhập bằng `eureka-pp-gateway` / `EUREKA_PP_GATEWAY_PASSWORD`, mặc định local `change-me`; user này chỉ đọc) |
+| Gọi service qua Gateway | `curl -X POST -H 'Content-Type: application/json' -d '{"email":"nobody@example.com","password":"x"}' http://localhost:8080/api/v1/auth/login` trả mã `INVALID_CREDENTIALS`; `AUTH_SERVICE_UNAVAILABLE` nghĩa là Account chưa đăng ký với Eureka |
 | Frontend | http://localhost:3000 |
 | Mail | http://localhost:8025 |
 
