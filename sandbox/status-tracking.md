@@ -51,6 +51,7 @@ aliases: [Status Tracking, Sandbox Status Tracking, Plan and Handoff Tracker]
 | PLAN-M2-15 | Plan | [[sandbox/planning/plan-milestone-2/plan-m2-15-i05-bookings/00-index\|Domain I05 Bookings]] | M2 | Tran Dinh Hai | ⚪ Draft | PLAN-M2-08 · PLAN-M2-10 | 2026-12-20 | Tạo rỗng 2026-12-20 theo yêu cầu người dùng: mỗi domain màn một plan, người làm domain tự thêm note sau khi đọc PLAN-M2-08 |
 | PLAN-M2-16 | Plan | [[sandbox/planning/plan-milestone-2/plan-m2-16-i06-ratings-event/00-index\|Domain I06 Ratings & Event]] | M2 | Tran Dinh Hai | ⚪ Draft | PLAN-M2-08 · PLAN-M2-10 | 2026-12-20 | Tạo rỗng 2026-12-20 theo yêu cầu người dùng: mỗi domain màn một plan, người làm domain tự thêm note sau khi đọc PLAN-M2-08 |
 | PLAN-M2-17 | Plan | [[sandbox/planning/plan-milestone-2/plan-m2-17-i07-pms/00-index\|Domain I07 PMS]] | M2 | Tran Nhat Minh | ⚪ Draft | PLAN-M2-08 · PLAN-M2-10 | 2026-12-20 | Tạo rỗng 2026-12-20 theo yêu cầu người dùng: mỗi domain màn một plan, người làm domain tự thêm note sau khi đọc PLAN-M2-08 |
+| PLAN-M2-18 | Plan | [[sandbox/planning/plan-milestone-2/plan-m2-18-cicd-pipeline-fallback/00-index\|CI/CD Pipeline Fallback]] | M2 | Luong Chi Bach | 🟡 In Progress | PLAN-M2-07 · HO-M2-07 · HO-M2-01 | 2026-12-23 | Tạo 2026-12-23 trên nhánh `feature/bach/cicd-pipeline-fallback`: org hết 2.009/2.000 phút Actions, CI không chạy nên merge không deploy. Self-hosted runner trên Máy 3 cho 13 repo PP; PQ-1801 → PQ-1806 chốt hết (nhường frontend; runner group `pp-runners` chỉ cho repo PP, R0-3 xong; chuyển hẳn sang Máy 3) |
 
 ## 2. Quy ước
 
