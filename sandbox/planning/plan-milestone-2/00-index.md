@@ -30,6 +30,7 @@ aliases: [Milestone 2 Planning]
 | PLAN-M2-15 | [[sandbox/planning/plan-milestone-2/plan-m2-15-i05-bookings/00-index\|Domain I05 Bookings]] | Plan của domain màn, để trống cho người làm domain tự thêm note sau khi đọc PLAN-M2-08 |
 | PLAN-M2-16 | [[sandbox/planning/plan-milestone-2/plan-m2-16-i06-ratings-event/00-index\|Domain I06 Ratings & Event]] | Plan của domain màn, để trống cho người làm domain tự thêm note sau khi đọc PLAN-M2-08 |
 | PLAN-M2-17 | [[sandbox/planning/plan-milestone-2/plan-m2-17-i07-pms/00-index\|Domain I07 PMS]] | Plan của domain màn, để trống cho người làm domain tự thêm note sau khi đọc PLAN-M2-08 |
+| PLAN-M2-18 | [[sandbox/planning/plan-milestone-2/plan-m2-18-cicd-pipeline-fallback/00-index\|CI/CD Pipeline Fallback]] | Hết phút GitHub Actions (2026-12-23): self-hosted runner trên Máy 3 cho 13 repo PP, biến `PP_RUNNER` để đổi runner, guide R0 → R7 và runbook. ✅ Xong 2026-12-24, handoff HO-M2-18 |
 
 ## 🔗 Liên kết kiến thức
 - [[assignment-requirements/milestone-2/01-milestone-2-overview|Milestone 2 Overview]]

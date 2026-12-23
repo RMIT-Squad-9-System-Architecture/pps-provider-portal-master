@@ -4,13 +4,13 @@ tags: [c4, deployment, devops, architecture, milestone-2, pps]
 aliases: [Provider Portal Deployment Diagram, D15 C4 Deployment, C4 Deployment Provider Portal]
 status: Draft
 created: 2026-11-26
-updated: 2026-12-14
+updated: 2026-12-24
 design: D15
 ---
 # 🚀 C4 Deployment - Provider Portal
 
 > [!abstract] Tóm tắt
-> **Bản v2 (2026-12-14): hạ tầng Oracle Cloud** (PQ-121): 10 VM A1.Flex ARM64, một môi trường main (PQ-122), các VM nối nhau qua Tailscale (PQ-125, chốt 2026-12-14), giám sát chờ PQ-124; bố cục và container giữ nguyên v1. Sơ đồ deploy chính thức của Provider Portal cho Milestone 2 (D15, Draft v1, 2026-11-26), vẽ bằng Excalidraw. Sơ đồ đặt 10 instance service lên Máy 1 và Máy 2, frontend lên Máy 3, 15 PostgreSQL + 4 Redis + Elasticsearch lên Máy 6, Kafka, Gateway, Discovery lên Máy 4 dùng chung và PMS lên Máy 5, trên ba tài khoản GCP. V1 → V3 và V5 đã chốt (Tran Dinh Hai; TLS trên Máy 4 dùng chung CP đồng ý 2026-11-28); V4: giám sát theo Rationale 09 GCP (Cloud Monitoring, Cloud Logging, Ops Agent); V6 → V12 team duyệt 2026-11-28 (PQ-63). Lý do ở [[design-rationales/architecture-design-rationales/11-deployment-view-rationale|Rationale 11]].
+> **Cập nhật 2026-12-24 (PLAN-M2-18): Máy 3 chạy thêm CI Runner** (GitHub Actions runner tự host) cho 13 repo PP, vì gói Free của org hết phút GitHub Actions; xem §2, §3, §5.2. **Bản v2 (2026-12-14): hạ tầng Oracle Cloud** (PQ-121): 10 VM A1.Flex ARM64, một môi trường main (PQ-122), các VM nối nhau qua Tailscale (PQ-125, chốt 2026-12-14), giám sát chờ PQ-124; bố cục và container giữ nguyên v1. Sơ đồ deploy chính thức của Provider Portal cho Milestone 2 (D15, Draft v1, 2026-11-26), vẽ bằng Excalidraw. Sơ đồ đặt 10 instance service lên Máy 1 và Máy 2, frontend lên Máy 3, 15 PostgreSQL + 4 Redis + Elasticsearch lên Máy 6, Kafka, Gateway, Discovery lên Máy 4 dùng chung và PMS lên Máy 5, trên ba tài khoản GCP. V1 → V3 và V5 đã chốt (Tran Dinh Hai; TLS trên Máy 4 dùng chung CP đồng ý 2026-11-28); V4: giám sát theo Rationale 09 GCP (Cloud Monitoring, Cloud Logging, Ops Agent); V6 → V12 team duyệt 2026-11-28 (PQ-63). Lý do ở [[design-rationales/architecture-design-rationales/11-deployment-view-rationale|Rationale 11]].
 
 **Điều hướng:** [[technical-documents/c4/00-index|🏠 C4 Architecture]] · ← Prev [[technical-documents/c4/06-component-booking-components|C4 L3 Booking Components]] · [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d15-deployment-view/01-deployment-view-walkthrough|D15 Walkthrough]]
 
@@ -42,7 +42,7 @@ design: D15
 | Mũi tên cấp máy | Mũi tên nối vào **khung máy** áp dụng cho mọi container trên máy đó: Gateway → Máy 1, Máy 2 (định tuyến REST), Máy 1, 2 → khung Máy 4 (đăng ký Discovery, Kafka), Máy 1, 2 → Máy 6, Máy 1, 2, 6 → Cloud NAT. Đường đi của từng service tới đúng kho của nó đã vẽ ở [[technical-documents/c4/02-container-provider-portal\|D08]] và [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d15-deployment-view/03-machine-6-data-view.excalidraw\|View 2]] |
 | Giao cắt | **Không có đường nào cắt nhau.** Bố cục chọn cho việc đó: API Gateway nằm ngay trên khe giữa Máy 1 và Máy 2, nên ba đường xuống (Máy 1, Máy 2, Token Revocation Store) đều thẳng; Kafka sát Máy 5 và nằm dưới CP; Máy 6 xếp cột theo service, cột Account ở giữa để đón đường của Gateway |
 | Sinh file | Script kiểm trước khi ghi: không có đường cắt nhau, nhãn không chạm box, đường kẻ hay viền khung, chữ không rộng hơn box, id text đúng 8 ký tự (AGENTS §3a.6). Bản 2026-11-26 thay bản đầu bị chữ dồn sai box và đường đan vào nhau |
-| Không vẽ | Container của CP trên Máy 1 → 4, 6 của CP; đường ra internet của Máy 5 (chưa chốt, PQ-107, PQ-113); đường trình duyệt → R2 (ảnh public, xem §3); Ops Agent trên Máy 1, 2, 6 ([[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d15-deployment-view/03-machine-6-data-view.excalidraw\|View 2]]) |
+| Không vẽ | Đường của CI Runner (Máy 3 → GitHub, GHCR; SSH tới Máy 1 → 5): ghi ở §3 để giữ không có đường cắt nhau; Container của CP trên Máy 1 → 4, 6 của CP; đường ra internet của Máy 5 (chưa chốt, PQ-107, PQ-113); đường trình duyệt → R2 (ảnh public, xem §3); Ops Agent trên Máy 1, 2, 6 ([[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d15-deployment-view/03-machine-6-data-view.excalidraw\|View 2]]) |
 
 ## 2. Node và instance
 
@@ -50,7 +50,7 @@ design: D15
 |---|---|---|---|
 | Máy 1 `pp-be-1` | A1.Flex 1 OCPU, 6 GB, ARM64 | Account 1/2, Booking 1/2, Search 1/2, Catalogue, Rating | Search hai máy chờ PQ-117 |
 | Máy 2 `pp-be-2` | A1.Flex 1 OCPU, 6 GB, ARM64 | Account 2/2, Booking 2/2, Search 2/2, Event Notification, PMS Integration | Mất Máy 1 thì luồng PMS vẫn chạy |
-| Máy 3 `pp-fe` | A1.Flex 1 OCPU, 6 GB, ARM64 | Web Server x 1 (nginx) | Phục vụ bundle SPA, CSP, `config.json` lúc chạy (D09 F10) |
+| Máy 3 `pp-fe` | A1.Flex 1 OCPU, 6 GB, ARM64 | Web Server x 1 (nginx); CI Runner x 1 (GitHub Actions runner `pp-m3-runner`, service systemd, không phải container) | Phục vụ bundle SPA, CSP, `config.json` lúc chạy (D09 F10). Runner chạy CI và deploy của 13 repo PP từ 2026-12-23, giới hạn `MemoryMax=3G`, `CPUWeight=20` để nhường frontend ([[sandbox/planning/plan-milestone-2/plan-m2-18-cicd-pipeline-fallback/00-index\|PLAN-M2-18]]) |
 | Máy 4 `squad-infra` (dùng chung) | A1.Flex 12 GB, ARM64 | Edge Proxy x 1, API Gateway x 1, Discovery Service x 2, Kafka Broker x 1 | Gateway CP cũng ở đây (CP K76); phần chung ở repo chung của squad (K80) |
 | Máy 5 `shared-pms` (dùng chung) | A1.Flex 6 GB, ARM64 | Không có container PP | Shared PMS, Squad 9 host theo đề xuất (PQ-113) |
 | Máy 6 `pp-data` | A1.Flex 12 GB, ARM64 | 15 PostgreSQL, 4 Redis, 1 Elasticsearch | Không standby; port theo D05 §2 |
@@ -75,6 +75,9 @@ Bên ngoài Oracle Cloud: GitHub Container Registry, Google Identity, Email Serv
 | Máy 1, 2, 6 → Internet Gateway → bên ngoài | HTTPS, SMTP 587, S3 API, API Google | PP-LOGIN-U01, PP-REG-S03, PP-MONEY-U01 🎁, PP-ROOM-S05 | PLAN-M2-01 §3, V8 |
 | Máy 6 → R2 `pp-db-backups` | S3 API qua HTTPS | DEP-U02 (bền dữ liệu) | D05 §9.2, V1 |
 | Mọi VM → GitHub Container Registry | HTTPS, token chỉ đọc | DEP-M02 | V10, PQ-108 |
+| CI Runner (Máy 3) → GitHub Actions | HTTPS 443 ra ngoài (runner hỏi job, không mở cổng vào) | DEP-M02 | PLAN-M2-18 D1, D2 |
+| CI Runner (Máy 3) → GitHub Container Registry | HTTPS, `GITHUB_TOKEN` của job (`packages: write`) | DEP-M02 | PLAN-M2-18 D10 |
+| CI Runner (Máy 3) → Máy 1 → 5 | SSH user `deploy` qua Tailscale, khóa chỉ nằm trong thư mục tạm của job | DEP-M02 | PLAN-M2-07 S1, PLAN-M2-18 D5 |
 | Máy 1, 2, 6 → giám sát (PQ-124) | Oracle Cloud Agent, API Monitoring qua HTTPS (v1: Ops Agent → Cloud Monitoring, Cloud Logging) | Quan sát (D02 §5.4), ngưỡng D05 §9.5 | V4 ([[design-rationales/architecture-design-rationales/09-gcp-observability-rationale\|Rationale 09 GCP Observability]]) |
 
 Mọi service, DB, cache, frontend đều chạy trong container Docker (DEP-M02). Mỗi team có Máy 1, 2, 3 riêng và dùng chung Máy 4, 5 (DEP-U01 → DEP-U05). Máy 6 là máy thứ sáu được DEP-U02 cho phép (PQ-103 chờ thầy xác nhận).
@@ -106,6 +109,7 @@ Sinh cùng sơ đồ; `parent` là node chứa element. Với mũi tên cấp m�
   {"id": "api_gateway", "kind": "container", "name": "API Gateway", "tech": "Spring Cloud Gateway", "desc": "Rate limit, JWE check, breakers", "parent": "machine_4", "covers": ["BE-U04", "BE-U05", "BE-U07", "DEP-U04"], "instances": "1"},
   {"id": "discovery_service", "kind": "container", "name": "Discovery Service", "tech": "Eureka", "desc": "Two peers, one credential per service", "parent": "machine_4", "covers": ["BE-U06", "DEP-U04"], "instances": "2"},
   {"id": "pp_web_server", "kind": "container", "name": "Web Server", "tech": "nginx", "desc": "Serves SPA, CSP, runtime config", "parent": "machine_3", "covers": ["DEP-U03", "DEP-M02"], "instances": "1"},
+  {"id": "pp_ci_runner", "kind": "container", "name": "CI Runner", "tech": "GitHub Actions runner", "desc": "Builds images, runs tests, deploys over SSH (PLAN-M2-18)", "parent": "machine_3", "covers": ["DEP-M02"], "instances": "1"},
   {"id": "account_service_1", "kind": "container", "name": "Account Service", "tech": "Spring Boot", "desc": "Instance 1 of 2", "parent": "machine_1", "covers": ["BE-U01", "DEP-U02", "PP-LOGIN-U06", "BE-U08"], "instances": "1 here"},
   {"id": "booking_service_1", "kind": "container", "name": "Booking Service", "tech": "Spring Boot", "desc": "Instance 1 of 2", "parent": "machine_1", "covers": ["BE-U01", "DEP-U02", "PP-BOOK-U01"], "instances": "1 here"},
   {"id": "search_service_1", "kind": "container", "name": "Search Service", "tech": "Spring Boot", "desc": "Instance 1 of 2 (PQ-117)", "parent": "machine_1", "covers": ["BE-U01", "DEP-U02", "PP-SEARCH-U01"], "instances": "1 here"},
@@ -182,7 +186,7 @@ Everything that the Provider Portal runs moves to Oracle Cloud (Singapore and Si
 
 ### 2. Deployment strategy
 
-There is **one main environment** and no separate dev environment (PQ-122): about four weeks remain, resources are limited, and the rubric grades the deployment on five machines, not the number of environments. Developers run their part locally with Docker Compose. Each machine has its own Compose file (`machine-1` to `machine-6`). On Machine 4 the shared part (Kafka, Discovery, Edge Proxy, ACLs and quotas) lives in one squad repository and changes only through a pull request reviewed by both teams; each team keeps its own Compose file for its gateway (CP K80). A pull request merges only with green CI. GitHub Actions builds `linux/arm64` images tagged with the commit SHA into GitHub Container Registry, and each VM pulls them with a read-only token (PQ-108). A release is rolling: Machine 1 first, and Machine 2 only after Machine 1's health check is green, so Account, Booking and Search always keep one running instance. A failed health check rolls the machine back to the previous image tag. Database migrations only add, never drop or change columns. Shared PMS is deployed only on a version (v1.0, v1.1); Kafka and the Edge Proxy change by hand with 30 minutes' notice; every deploy is announced in the squad channel, and code freezes on 10/01/2027 except for bug fixes (HO-M2-01 §4.1).
+There is **one main environment** and no separate dev environment (PQ-122): about four weeks remain, resources are limited, and the rubric grades the deployment on five machines, not the number of environments. Developers run their part locally with Docker Compose. Each machine has its own Compose file (`machine-1` to `machine-6`). On Machine 4 the shared part (Kafka, Discovery, Edge Proxy, ACLs and quotas) lives in one squad repository and changes only through a pull request reviewed by both teams; each team keeps its own Compose file for its gateway (CP K80). A pull request merges only with green CI. GitHub Actions builds `linux/arm64` images tagged with the commit SHA into GitHub Container Registry, and each VM pulls them with a read-only token (PQ-108). Since 2026-12-23 the jobs run on a self-hosted runner on Machine 3 instead of GitHub-hosted runners: the organisation's free 2,000 Actions minutes ran out, and self-hosted minutes are free (PLAN-M2-18). The runner only accepts jobs from the 13 Provider Portal repositories, runs with a lower CPU and I/O weight than the web server, and builds the arm64 images natively; one repository variable switches a repository back to GitHub-hosted runners if Machine 3 is down. A release is rolling: Machine 1 first, and Machine 2 only after Machine 1's health check is green, so Account, Booking and Search always keep one running instance. A failed health check rolls the machine back to the previous image tag. Database migrations only add, never drop or change columns. Shared PMS is deployed only on a version (v1.0, v1.1); Kafka and the Edge Proxy change by hand with 30 minutes' notice; every deploy is announced in the squad channel, and code freezes on 10/01/2027 except for bug fixes (HO-M2-01 §4.1).
 
 ### 3. Resilience
 

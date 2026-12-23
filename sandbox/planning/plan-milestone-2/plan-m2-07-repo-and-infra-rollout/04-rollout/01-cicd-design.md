@@ -3,7 +3,7 @@ id: PLAN-M2-07-04-01
 tags: [planning, milestone-2, deployment, cicd, github-actions, ghcr, devops, pps]
 aliases: [Thiết kế CI/CD M2, CI/CD Design]
 created: 2026-12-15
-updated: 2026-12-15
+updated: 2026-12-24
 ---
 # 🔁 Thiết kế CI/CD và việc code ở S1
 
@@ -11,6 +11,9 @@ updated: 2026-12-15
 > Merge vào `main` của một repo service → CI build image `linux/arm64`, đẩy GHCR với tag `sha-<7>` → báo repo `pps-deploy` → workflow `deploy.yml` SSH bằng user `deploy`, đồng bộ Compose và `.env` của máy, kéo image, chờ healthcheck, lỗi thì quay về tag cũ; Máy 1 xanh rồi mới tới Máy 2 (R3, R4). Hạ tầng (Máy 6, Kafka và Edge Proxy ở Máy 4, Máy 5) **không** qua CI: Compose nằm trong `pps-deploy`, người dùng chạy tay theo guide (C5, R6).
 
 **Điều hướng:** ⬆ [[sandbox/planning/plan-milestone-2/plan-m2-07-repo-and-infra-rollout/04-rollout/00-index|Rollout]] · Next → [[sandbox/planning/plan-milestone-2/plan-m2-07-repo-and-infra-rollout/04-rollout/02-guide-s0-prepare|02 Guide S0]]
+
+> [!note] Runner đã đổi từ 2026-12-23
+> Luồng dưới đây giữ nguyên, nhưng job không còn chạy trên `ubuntu-latest`: gói Free của org hết phút GitHub Actions, 13 repo PP chuyển sang runner tự host `pp-m3-runner` trên Máy 3 (biến repo `PP_RUNNER`). Build image không dùng QEMU, cache build nằm trên Máy 3. Chi tiết và cách đổi lại: [[sandbox/planning/plan-milestone-2/plan-m2-18-cicd-pipeline-fallback/00-index|PLAN-M2-18]].
 
 ## 1. Luồng
 
