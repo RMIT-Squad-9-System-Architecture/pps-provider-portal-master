@@ -3,7 +3,7 @@ id: PLAN-M2-18-03-08
 tags: [planning, milestone-2, cicd, guide, documentation, handoff, pps]
 aliases: [Guide R7 Tài liệu và handoff runner, Rollout R7]
 created: 2026-12-23
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 # 📝 Guide R7 - Tài liệu và handoff
 

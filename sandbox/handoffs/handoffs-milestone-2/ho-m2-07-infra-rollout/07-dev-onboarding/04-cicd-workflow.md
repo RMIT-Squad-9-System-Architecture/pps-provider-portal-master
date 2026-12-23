@@ -3,7 +3,7 @@ id: HO-M2-07-07
 tags: [handoffs, milestone-2, onboarding, developer-guide, cicd, git-flow, pps]
 aliases: [Onboarding 04 CI/CD, Code PR CI deploy]
 created: 2026-12-19
-updated: 2026-12-19
+updated: 2026-12-24
 ---
 # 🔁 Onboarding 04 - Code → PR → CI → merge → deploy
 
@@ -45,9 +45,11 @@ gh pr create --base main
 
 | Repo | Job trên PR | Khi merge `main` |
 |---|---|---|
-| 9 repo service | `verify` (`./mvnw verify`, có Testcontainers), `docker` (build thử) | `publish`: build `arm64`, đẩy GHCR, gọi deploy |
+| 9 repo service | `verify` (`./mvnw verify`, có Testcontainers), `docker` (build thử, chỉ khi đổi `Dockerfile`, `pom.xml`, `.mvn/`) | `publish`: build `arm64`, đẩy GHCR, gọi deploy |
 | `pps-provider-client` | `build` (lint, build, test), `docker` | Như trên |
 | `pps-deploy` | `compose`, `scripts` | Không tự deploy |
+
+Từ 2026-12-23 mọi job chạy trên **một** runner ở Máy 3 (`pp-m3-runner`, PLAN-M2-18), không phải runner GitHub: job đứng **Queued** vài phút là đang xếp hàng, không phải lỗi. Một PR mất khoảng 1,5 phút, merge đến lúc deploy xong khoảng 4 phút.
 
 CI đỏ: tab **Checks** của PR → job ❌ → mở bước đỏ đọc log. Chạy lại: **Re-run failed jobs**. Xem cả 11 repo một lúc: [[technical-documents/git-flow/04-ci-and-branch-health|CI & Branch Health §2]].
 

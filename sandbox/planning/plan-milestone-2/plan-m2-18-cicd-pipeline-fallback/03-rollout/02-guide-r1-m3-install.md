@@ -3,7 +3,7 @@ id: PLAN-M2-18-03-02
 tags: [planning, milestone-2, cicd, guide, vm, self-hosted-runner, pps]
 aliases: [Guide R1 Cài runner Máy 3, Rollout R1]
 created: 2026-12-23
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 # 🛠️ Guide R1 - Cài runner trên Máy 3
 

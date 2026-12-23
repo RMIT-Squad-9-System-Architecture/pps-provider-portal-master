@@ -3,7 +3,7 @@ id: PLAN-M2-18-03-09
 tags: [planning, milestone-2, cicd, runbook, self-hosted-runner, pps]
 aliases: [Runbook đổi runner, Runbook runner Máy 3]
 created: 2026-12-23
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 # 🔁 Runbook - Đổi runner, Máy 3 hỏng, chạy lại run bị chặn
 

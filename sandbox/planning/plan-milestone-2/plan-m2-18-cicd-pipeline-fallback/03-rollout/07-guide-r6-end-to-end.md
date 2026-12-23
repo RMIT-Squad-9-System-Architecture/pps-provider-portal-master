@@ -3,7 +3,7 @@ id: PLAN-M2-18-03-07
 tags: [planning, milestone-2, cicd, guide, testing, pps]
 aliases: [Guide R6 Kiểm đầu cuối runner, Rollout R6]
 created: 2026-12-23
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 # ✅ Guide R6 - Kiểm đầu cuối
 
@@ -83,6 +83,9 @@ gh api "repos/$ORG/pps-account-service/actions/runs?branch=main&status=success&p
 **Kiểm:** ghi vào tracking R6-5: thời gian `verify`, `publish`, deploy trên Máy 3 so với runner GitHub; RAM `available` thấp nhất của Máy 3. RAM dưới 800 MB thì hạ giới hạn theo PQ-1804 (`MemoryMax=2G`, `MaxRAMPercentage=15`). Mở `https://app-pp.roomscanner.me` trong lúc build: trang chậm thấy rõ thì báo để xem lại.
 
 **R6 xong:** năm phép thử đạt, số liệu đã ghi.
+
+> [!success] Kết quả 2026-12-24
+> Năm phép thử đạt (tracking R6-1 → R6-5). Phép 1 dùng merge thật của `pps-provider-client` ở R4 thay vì PR README riêng. Phép 3 không đọc danh sách tag bằng API (cần scope `read:packages`); dùng hai tag Account đã biết từ R4.
 
 ## 🔗 Liên kết kiến thức
 - [[sandbox/planning/plan-milestone-2/plan-m2-18-cicd-pipeline-fallback/03-rollout/09-runbook-switch-runner|Runbook]]

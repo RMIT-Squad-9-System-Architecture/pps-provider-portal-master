@@ -2,9 +2,9 @@
 id: PLAN-M2-18
 tags: [moc, planning, milestone-2, cicd, github-actions, self-hosted-runner, devops, pps]
 aliases: [PLAN-M2-18, CI/CD Pipeline Fallback, Runner dự phòng Máy 3]
-status: In Progress
+status: Done
 created: 2026-12-23
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 # 🛟 PLAN-M2-18 - CI/CD dự phòng bằng self-hosted runner trên Máy 3 (Mục lục)
 
@@ -39,7 +39,7 @@ Theo dõi ở [[sandbox/planning/plan-milestone-2/plan-m2-18-cicd-pipeline-fallb
 - [[sandbox/handoffs/handoffs-milestone-2/ho-m2-01-oracle-infrastructure/00-index|HO-M2-01]] (10 VM, quy tắc R1 → R9)
 - [[design-rationales/architecture-design-rationales/16-git-flow-and-environment-promotion-rationale|Rationale 16 Git flow]] (merge là deploy)
 - [[technical-documents/c4/08-deployment-provider-portal|C4 Deployment (D15)]]
-- Handoff của plan này: HO-M2-18 (tạo ở R7, cùng số với plan)
+- Handoff của plan này: [[sandbox/handoffs/handoffs-milestone-2/ho-m2-18-cicd-pipeline-fallback/00-index|HO-M2-18]]
 
 ## 🔗 Liên kết kiến thức
 - [[technical-documents/devops/00-index|DevOps registry]]

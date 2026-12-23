@@ -104,6 +104,18 @@ Thêm khi viết `pps-deploy/machines/` (S1-05) và cấu hình `prod` của 9 r
 | `DD_HOSTNAME` / `DD_TAGS` / `DD_CONTAINER_EXCLUDE` / `DD_CONTAINER_INCLUDE` / `DD_CONTAINER_EXCLUDE_LOGS` | Tên host, tag `env:main team:pp machine:mX`, bộ lọc container và log | `/opt/pps/datadog/.env` | Tùy chọn | Guide S7 §4, `monitoring/datadog/compose.yaml` | Máy 4, 5 chỉ thu `pps-*`; mặc định không thu log PostgreSQL, Redis, Elasticsearch (`pps-deploy` PR #11) | Không | Sai bộ lọc thì thu cả container CP hoặc log database |
 | `PP_INTERNAL_CA_CERT` (cập nhật) | CA nội bộ PP | `.env` Máy 1, 2, 4 | Bắt buộc | `build-env.sh` đọc `.secrets/tls/ca.crt` | Nội dung PEM (Kafka client cần nội dung, không nhận đường dẫn); Compose còn ghi ra `/etc/pps/tls/ca.crt` cho JDBC `sslrootcert` | Không | Đổi CA phải ký lại chứng chỉ Máy 4, Máy 6 |
 
+### Runner CI tự host (PLAN-M2-18, 2026-12-23)
+
+Gói Free của org hết phút GitHub Actions ngày 2026-12-23; từ đó 13 repo PP chạy CI và deploy trên runner `pp-m3-runner` ở Máy 3. Cách đổi runner, xử lý khi Máy 3 hỏng: [[sandbox/planning/plan-milestone-2/plan-m2-18-cicd-pipeline-fallback/03-rollout/09-runbook-switch-runner|Runbook đổi runner]].
+
+| Variable | Purpose | Environment/scope | Required | Source/owner | Value constraints/default | Secret? | Change impact |
+|---|---|---|---|---|---|---|---|
+| `PP_RUNNER` | Runner cho mọi job: `runs-on: ${{ fromJSON(vars.PP_RUNNER \|\| '"ubuntu-latest"') }}` | Biến **repo** (Settings → Variables) của 13 repo PP: `pps-deploy`, 10 repo service, `pps-security-lib`, `pms-service` | Tùy chọn | Owner org, [[sandbox/planning/plan-milestone-2/plan-m2-18-cicd-pipeline-fallback/00-index\|PLAN-M2-18]] D2 | `["self-hosted","Linux","ARM64","pp-m3"]` (mặc định lâu dài, PQ-1806); xóa biến = về `ubuntu-latest`. Biến cấp org không dùng được cho repo private trên gói Free | Không | Đổi là chuyển runner ở job kế tiếp; về `ubuntu-latest` thì tốn phút GitHub |
+| `JAVA_TOOL_OPTIONS` (runner) | Giới hạn heap mọi JVM trong job (Maven, Surefire) | `/opt/actions-runner/.env` trên Máy 3 | Bắt buộc | [[sandbox/planning/plan-milestone-2/plan-m2-18-cicd-pipeline-fallback/00-index\|PLAN-M2-18]] PQ-1804 | `-XX:MaxRAMPercentage=20` | Không | Tăng thì job có thể lấn RAM frontend |
+| Runner group `pp-runners` | Group mặc định của org (tên cũ `Default`), chỉ 13 repo PP dùng được | Org Settings → Actions → Runner groups | Bắt buộc | Owner org, [[sandbox/planning/plan-milestone-2/plan-m2-18-cicd-pipeline-fallback/00-index\|PLAN-M2-18]] PQ-1805 | *Selected repositories* 13 repo; không public; *All workflows* | Không | Thêm repo CP vào thì job CP chạy được trên Máy 3; runner cấp org đăng ký mới cũng vào group này |
+| Service `actions.runner.<org>.pp-m3-runner` | Runner chạy bằng user `ghrunner` (nhóm `docker`) ở `/opt/actions-runner` | Máy 3, systemd | Bắt buộc | [[sandbox/planning/plan-milestone-2/plan-m2-18-cicd-pipeline-fallback/00-index\|PLAN-M2-18]] R2 | Drop-in `limits.conf`: `MemoryMax=3G`, `CPUWeight=20`, `IOWeight=20` | Không | Tắt service thì job đứng `queued` cho tới khi bật lại |
+| `/etc/cron.hourly/pp-runner-prune` | Dọn image, cache build, `.m2` mỗi giờ | Máy 3 | Bắt buộc | [[sandbox/planning/plan-milestone-2/plan-m2-18-cicd-pipeline-fallback/00-index\|PLAN-M2-18]] R5 | Bỏ qua khi có job; giữ image `pps-provider-client`; cache build tối đa 4 GB; xóa `.m2` khi ổ > 75% | Không | Bỏ thì ổ Máy 3 đầy sau vài ngày merge nhiều |
+
 ## Cấu hình giám sát GCP
 
 D15 và [[design-rationales/architecture-design-rationales/09-gcp-observability-rationale|Rationale 09]] xác định cấu hình dưới đây cho môi trường demo M2. GĐ3 xác minh quyền và luồng dữ liệu bằng project thực tế.

@@ -3,7 +3,7 @@ id: PLAN-M2-18-03
 tags: [moc, planning, milestone-2, cicd, rollout, self-hosted-runner, pps]
 aliases: [PLAN-M2-18 Rollout, Rollout runner dự phòng]
 created: 2026-12-23
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 # 🚀 Rollout runner dự phòng - Mục lục
 

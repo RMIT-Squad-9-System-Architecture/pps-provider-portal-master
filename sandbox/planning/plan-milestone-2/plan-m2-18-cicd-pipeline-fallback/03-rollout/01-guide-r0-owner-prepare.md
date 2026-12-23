@@ -3,7 +3,7 @@ id: PLAN-M2-18-03-01
 tags: [planning, milestone-2, cicd, guide, github, owner, pps]
 aliases: [Guide R0 Chuẩn bị owner, Rollout R0]
 created: 2026-12-23
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 # 🧰 Guide R0 - Chuẩn bị của owner org
 

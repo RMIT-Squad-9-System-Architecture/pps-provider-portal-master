@@ -3,7 +3,7 @@ id: PLAN-M2-18-01
 tags: [planning, milestone-2, cicd, github-actions, self-hosted-runner, design, pps]
 aliases: [PLAN-M2-18 Vấn đề và thiết kế, Thiết kế runner dự phòng]
 created: 2026-12-23
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 # 🔍 Vấn đề và thiết kế runner dự phòng
 
@@ -55,6 +55,8 @@ Máy 3: Oracle Linux 9.9 `aarch64`, Docker 29.10.2, Compose 5.8.1, có Tailscale
 | D7 | Giới hạn tài nguyên runner, **nhường frontend** | Một runner (job xếp hàng). Service systemd: `MemoryMax=3G`, `CPUWeight=20`, `IOWeight=20`: khi tranh nhau, container frontend (mặc định 100) được khoảng 5 phần CPU và đọc ghi đĩa, job được 1 phần. `.env` của runner: `JAVA_TOOL_OPTIONS=-XX:MaxRAMPercentage=20` để mọi JVM trong job (Maven và JVM test Surefire tách ra) tối đa khoảng 1,1 GB. Giới hạn **không** áp lên container do job tạo qua Docker (Testcontainers, `docker build`): R6 đo RAM cả máy | PQ-1804 ✅ |
 | D8 | Giới hạn ai dùng được runner | Runner group mặc định của org, đổi tên thành `pp-runners`, đặt *Selected repositories*: 13 repo PP, không cho public, *Workflow access* All workflows. Repo CP không có trong danh sách nên không dùng được runner. Lưu ý: runner cấp org nào đăng ký sau này cũng vào group này (gói Free chỉ có một group) | PQ-1805 ✅ |
 | D9 | Mặc định sau khi quota reset | **Chuyển hẳn sang Máy 3**: mặc định cả sau khi quota reset, không tốn phút; runner GitHub chỉ là dự phòng khi Máy 3 hỏng | PQ-1806 ✅ |
+| D10 | Cache build image trên Máy 3 | Khi `runner.environment == 'self-hosted'`: buildx dùng driver `docker` (Docker của máy), bỏ `cache-from/to: type=gha`. Cache layer nằm sẵn trên đĩa Máy 3. Lý do (đo 2026-12-23, job `docker` booking 380 s): 286 s là upload cache lên GitHub, biên dịch chỉ 22 s. Runner GitHub vẫn dùng `type=gha` | Luong Chi Bach chọn, 2026-12-23 |
+| D11 | Build image ở PR chỉ khi cần | Job `docker` của PR so commit với nhánh gốc; chỉ build khi đổi `Dockerfile`, `.dockerignore`, `pom.xml`, `.mvn/`, `package*.json`, `nginx.conf`. Merge vẫn luôn build và publish. Giảm khoảng một nửa số job xếp hàng trên runner duy nhất | Luong Chi Bach chọn, 2026-12-23 |
 
 Pipeline sau khi job đã chạy trên runner **giữ nguyên**: GHCR tag `sha-<7>`, dispatch sang `pps-deploy`, `deploy.yml` SSH bằng user `deploy`, rolling Máy 1 rồi Máy 2, healthcheck lỗi thì quay về tag cũ ([[sandbox/planning/plan-milestone-2/plan-m2-07-repo-and-infra-rollout/04-rollout/01-cicd-design#1. Luồng|PLAN-M2-07 §1]]).
 
@@ -66,7 +68,7 @@ Pipeline sau khi job đã chạy trên runner **giữ nguyên**: GHCR tag `sha-<
 | `pps-deploy` | `.github/workflows/deploy.yml` | `runs-on` theo D2 cho `plan`, `deploy-first`, `deploy-second` |
 | `pps-deploy` | `.github/actions/deploy-machine/action.yml` | Thư mục SSH trong `$RUNNER_TEMP` (D5); bước dọn luôn chạy |
 | 10 repo service, `pms-service` | `.github/workflows/ci.yml` | `runs-on` cho `verify`, `docker`, `publish`; `if` cho QEMU (D4) |
-| `pps-provider-client` | `.github/workflows/ci.yml` | `runs-on` cho `build`, `docker`, `publish`; `if` cho QEMU |
+| `pps-provider-client` | `.github/workflows/ci.yml` | `runs-on` cho `build`, `docker`, `publish`; `if` cho QEMU; D10, D11 |
 | `pps-security-lib` | `ci.yml`, `publish.yml` | `runs-on` theo D2 |
 
 Ví dụ một job sau khi sửa:
@@ -94,7 +96,7 @@ Ví dụ một job sau khi sửa:
 | Máy 3 chỉ 1 lõi: job xếp hàng, một lần `mvnw verify` có Testcontainers có thể 5 → 10 phút | Đo ở R6; vẫn giữ `cancel-in-progress` trên PR; runner thứ hai ở Máy 5 là TD-1801 |
 | Frontend chậm hoặc thiếu RAM lúc build | `MemoryMax=3G`, `CPUWeight=20`, `IOWeight=20`, `JAVA_TOOL_OPTIONS=-XX:MaxRAMPercentage=20` (D7); Datadog theo dõi RAM Máy 3 |
 | User `ghrunner` ở nhóm `docker` tương đương root trên Máy 3; job có secret deploy | Chỉ repo private của PP, không có fork; khóa SSH chỉ nằm trong `$RUNNER_TEMP` lúc job chạy (D5); ghi TD-1803 |
-| Ổ đĩa đầy dần vì image, cache build, `~/.m2` | Cron dọn hằng ngày và monitor đĩa (R5) |
+| Ổ đĩa đầy dần vì image, cache build, `~/.m2` | Script dọn mỗi giờ (`/etc/cron.hourly/pp-runner-prune`) và monitor đĩa (R5) |
 | Máy 3 hỏng thì mất cả CI lẫn frontend | Runbook chuyển runner: đặt `PP_RUNNER` về `ubuntu-latest` (khi quota còn) |
 | Runner ARM64 của GitHub đang ở dạng *public preview* | Runner tự cập nhật; theo dõi log service; ghi TD-1802 |
 

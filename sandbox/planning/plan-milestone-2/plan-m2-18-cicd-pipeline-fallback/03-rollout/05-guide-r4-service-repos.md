@@ -3,7 +3,7 @@ id: PLAN-M2-18-03-05
 tags: [planning, milestone-2, cicd, guide, github-actions, pps]
 aliases: [Guide R4 Repo service lên runner, Rollout R4]
 created: 2026-12-23
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 # 🧩 Guide R4 - 12 repo còn lại lên runner
 
@@ -16,11 +16,14 @@ updated: 2026-12-23
 
 ## Thay đổi trong mỗi repo (Claude viết)
 
-| Repo | Job đổi `runs-on` | QEMU |
-|---|---|---|
-| 9 repo service Java, `pms-service` | `verify`, `docker`, `publish` | `if: runner.arch != 'ARM64'` ở cả `docker` và `publish` |
-| `pps-provider-client` | `build`, `docker`, `publish` | như trên |
-| `pps-security-lib` | `ci.yml`, `publish.yml` (một job mỗi file) | không có |
+| Repo | Job đổi `runs-on` | QEMU | Tốc độ (D10, D11) |
+|---|---|---|---|
+| 9 repo service Java, `pms-service` | `verify`, `docker`, `publish` | `if: runner.arch != 'ARM64'` ở cả `docker` và `publish` | buildx driver `docker` và không `type=gha` khi self-hosted; job `docker` của PR chỉ build khi đổi input của image |
+| `pps-provider-client` | `build`, `docker`, `publish` | như trên | như trên |
+| `pps-security-lib` | `ci.yml`, `publish.yml` (một job mỗi file) | không có | không build image |
+
+> [!note] D10, D11 thêm giữa R4 (2026-12-23)
+> Bản đầu của R4 chỉ đổi `runs-on`. Lúc chạy, job build image trên Máy 3 mất khoảng 7 phút, trong đó khoảng 5 phút là upload cache lên GitHub. Luong Chi Bach chọn sửa ngay trên các PR còn mở: commit thứ hai trong mỗi PR. `pps-account-service` (đã merge trước đó) và `pps-security-lib` (không build image) không có commit này; Account được sửa bằng một PR nhỏ sau R4.
 
 Nhánh `chore/self-hosted-runner`, PR theo template, mô tả link PLAN-M2-18. Không đổi gì khác (không nâng phiên bản action trong cùng PR).
 
@@ -95,6 +98,16 @@ done
 ```
 
 Mọi repo có run `main` mới nhất `success`. Ghi link vào tracking R4-3.
+
+## Kết quả chạy 2026-12-23 → 2026-12-24
+
+| Điều gặp | Cách xử lý |
+|---|---|
+| Bước `publish` gọi `gh api`, Máy 3 không có `gh` | Cài `gh` từ kho RPM chính thức (Guide R1 Bước 1 đã thêm) |
+| `search` đỏ ở `contextLoads`: Elasticsearch chiếm nửa RAM máy, không khởi động kịp trên 1 lõi | Sửa `TestcontainersConfiguration` trong PR: `ES_JAVA_OPTS=-Xms512m -Xmx512m`, `withStartupTimeout(4 phút)`. Báo người làm Search |
+| Build image trên Máy 3 mất khoảng 7 phút, 75% là upload cache lên GitHub | D10, D11; đo lại trên `discovery`: PR CI 82 s, build và push 131 s, deploy 41 s |
+| Runner nhận job không theo thứ tự mở PR | Script merge chờ từng repo theo thứ tự; không ảnh hưởng kết quả |
+| Ổ Máy 3 từ 43% lên 80% sau 13 repo | Làm R5 (cron dọn) ngay sau R4 |
 
 ## 🔗 Liên kết kiến thức
 - [[sandbox/planning/plan-milestone-2/plan-m2-18-cicd-pipeline-fallback/01-problem-and-design#1. Bằng chứng hết quota (đo 2026-12-23)|Lỗi test có sẵn của Account]]

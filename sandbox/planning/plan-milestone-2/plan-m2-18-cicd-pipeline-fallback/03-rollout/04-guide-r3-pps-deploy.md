@@ -3,7 +3,7 @@ id: PLAN-M2-18-03-04
 tags: [planning, milestone-2, cicd, guide, github-actions, pps-deploy, pps]
 aliases: [Guide R3 pps-deploy lên runner, Rollout R3]
 created: 2026-12-23
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 # 🚚 Guide R3 - `pps-deploy` chạy trên runner Máy 3
 

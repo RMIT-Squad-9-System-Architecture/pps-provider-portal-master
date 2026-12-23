@@ -8,7 +8,7 @@ aliases: [Provider Portal Deployment Diagram, C4 Deployment Provider Portal]
 # ✏️ D15 - Sơ đồ Deployment
 
 > [!abstract] Tóm tắt
-> Sơ đồ C4 Deployment của Provider Portal cho Milestone 2. **Bản v2 (2026-12-14): hạ tầng Oracle Cloud** (PQ-121): 10 VM A1.Flex ARM64, một môi trường main, các máy nối nhau qua Tailscale (PQ-125, chốt 2026-12-14). Bố cục giữ nguyên bản v1 (2026-11-26, GCP); đổi nhãn khung, loại máy, Cloud NAT thành Internet Gateway, giám sát chờ PQ-124. Nhãn đường vào Máy 1, 2, 6 ghi chỉ nhận SSH và Tailscale. Dữ liệu lưu `json` thường (bản v1 lưu nén).
+> Sơ đồ C4 Deployment của Provider Portal cho Milestone 2. **Cập nhật 2026-12-24:** thêm box CI Runner trong Máy 3 (PLAN-M2-18), khung Máy 3 cao thêm 130 px; đường của runner ghi ở bảng §3 của D15. **Bản v2 (2026-12-14): hạ tầng Oracle Cloud** (PQ-121): 10 VM A1.Flex ARM64, một môi trường main, các máy nối nhau qua Tailscale (PQ-125, chốt 2026-12-14). Bố cục giữ nguyên bản v1 (2026-11-26, GCP); đổi nhãn khung, loại máy, Cloud NAT thành Internet Gateway, giám sát chờ PQ-124. Nhãn đường vào Máy 1, 2, 6 ghi chỉ nhận SSH và Tailscale. Dữ liệu lưu `json` thường (bản v1 lưu nén).
 
 **Điều hướng:** ⬆ [[technical-documents/c4/00-index|C4 Architecture]] · [[technical-documents/c4/08-deployment-provider-portal|Đặc tả D15]]
 
@@ -118,6 +118,13 @@ Web Server x 1 ^2cfa5894
 
 SPA bundle, CSP,
 config.json ^2dd9e1b8
+
+CI Runner x 1 ^224f80f8
+
+[Container: GitHub Actions runner] ^efe49dbb
+
+Builds images, runs tests,
+deploys over SSH (PLAN-M2-18) ^44fa05c3
 
 Account Service ^02da5a55
 
@@ -1049,7 +1056,7 @@ No crossing lines; arrows between VMs go over Tailscale ^632c1872
 			"x": 720,
 			"y": 1180,
 			"width": 320,
-			"height": 290,
+			"height": 420,
 			"angle": 0,
 			"strokeColor": "#444444",
 			"backgroundColor": "transparent",
@@ -1079,7 +1086,7 @@ No crossing lines; arrows between VMs go over Tailscale ^632c1872
 			"id": "0ecbb9d1",
 			"type": "text",
 			"x": 734,
-			"y": 1424,
+			"y": 1554,
 			"width": 251.06973266601562,
 			"height": 34.5,
 			"angle": 0,
@@ -15377,6 +15384,172 @@ No crossing lines; arrows between VMs go over Tailscale ^632c1872
 			"rawText": "No crossing lines; arrows between VMs go over Tailscale",
 			"hasTextLink": false,
 			"index": "b4f",
+			"created": null,
+			"labelPosition": null,
+			"baseFontSize": null
+		},
+		{
+			"id": "pp_ci_runner",
+			"type": "rectangle",
+			"x": 745,
+			"y": 1385,
+			"width": 270,
+			"height": 130,
+			"angle": 0,
+			"strokeColor": "#2E6295",
+			"backgroundColor": "#438DD5",
+			"fillStyle": "solid",
+			"strokeWidth": 2,
+			"strokeStyle": "solid",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [
+				"g_pp_ci_runner"
+			],
+			"frameId": null,
+			"roundness": {
+				"type": 3
+			},
+			"seed": 1166063956,
+			"version": 1,
+			"versionNonce": 304038158,
+			"isDeleted": false,
+			"boundElements": [],
+			"updated": 1796544532752,
+			"link": null,
+			"locked": false,
+			"index": "b0a",
+			"created": null,
+			"hasTextLink": false
+		},
+		{
+			"id": "224f80f8",
+			"type": "text",
+			"x": 830.4565713065011,
+			"y": 1410,
+			"width": 99.08685738699776,
+			"height": 19.549999999999997,
+			"angle": 0,
+			"strokeColor": "#ffffff",
+			"backgroundColor": "transparent",
+			"fillStyle": "solid",
+			"strokeWidth": 1,
+			"strokeStyle": "solid",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [
+				"g_pp_ci_runner"
+			],
+			"frameId": null,
+			"roundness": null,
+			"seed": 235909715,
+			"version": 1,
+			"versionNonce": 1074162318,
+			"isDeleted": false,
+			"boundElements": [],
+			"updated": 1796544532752,
+			"link": null,
+			"locked": false,
+			"text": "CI Runner x 1",
+			"originalText": "CI Runner x 1",
+			"fontSize": 17,
+			"fontFamily": 7,
+			"textAlign": "center",
+			"verticalAlign": "top",
+			"containerId": null,
+			"lineHeight": 1.15,
+			"autoResize": true,
+			"rawText": "CI Runner x 1",
+			"hasTextLink": false,
+			"index": "b0b",
+			"created": null,
+			"labelPosition": null,
+			"baseFontSize": null
+		},
+		{
+			"id": "efe49dbb",
+			"type": "text",
+			"x": 783.0179375542534,
+			"y": 1436,
+			"width": 193.96412489149307,
+			"height": 14.95,
+			"angle": 0,
+			"strokeColor": "#ffffff",
+			"backgroundColor": "transparent",
+			"fillStyle": "solid",
+			"strokeWidth": 1,
+			"strokeStyle": "solid",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [
+				"g_pp_ci_runner"
+			],
+			"frameId": null,
+			"roundness": null,
+			"seed": 25668680,
+			"version": 1,
+			"versionNonce": 803523871,
+			"isDeleted": false,
+			"boundElements": [],
+			"updated": 1796544532752,
+			"link": null,
+			"locked": false,
+			"text": "[Container: GitHub Actions runner]",
+			"originalText": "[Container: GitHub Actions runner]",
+			"fontSize": 13,
+			"fontFamily": 7,
+			"textAlign": "center",
+			"verticalAlign": "top",
+			"containerId": null,
+			"lineHeight": 1.15,
+			"autoResize": true,
+			"rawText": "[Container: GitHub Actions runner]",
+			"hasTextLink": false,
+			"index": "b0c",
+			"created": null,
+			"labelPosition": null,
+			"baseFontSize": null
+		},
+		{
+			"id": "44fa05c3",
+			"type": "text",
+			"x": 800.8083443641663,
+			"y": 1459,
+			"width": 158.38331127166748,
+			"height": 27.599999999999998,
+			"angle": 0,
+			"strokeColor": "#ffffff",
+			"backgroundColor": "transparent",
+			"fillStyle": "solid",
+			"strokeWidth": 1,
+			"strokeStyle": "solid",
+			"roughness": 0,
+			"opacity": 100,
+			"groupIds": [
+				"g_pp_ci_runner"
+			],
+			"frameId": null,
+			"roundness": null,
+			"seed": 145584549,
+			"version": 1,
+			"versionNonce": 1092403455,
+			"isDeleted": false,
+			"boundElements": [],
+			"updated": 1796544532752,
+			"link": null,
+			"locked": false,
+			"text": "Builds images, runs tests,\ndeploys over SSH (PLAN-M2-18)",
+			"originalText": "Builds images, runs tests,\ndeploys over SSH (PLAN-M2-18)",
+			"fontSize": 12,
+			"fontFamily": 7,
+			"textAlign": "center",
+			"verticalAlign": "top",
+			"containerId": null,
+			"lineHeight": 1.15,
+			"autoResize": true,
+			"rawText": "Builds images, runs tests,\ndeploys over SSH (PLAN-M2-18)",
+			"hasTextLink": false,
+			"index": "b0d",
 			"created": null,
 			"labelPosition": null,
 			"baseFontSize": null
