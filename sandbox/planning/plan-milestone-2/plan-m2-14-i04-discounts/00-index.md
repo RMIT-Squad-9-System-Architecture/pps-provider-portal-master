@@ -5,12 +5,12 @@ aliases: [PLAN-M2-14, I04 Discounts]
 domain: I04
 status: In Progress
 created: 2026-12-20
-updated: 2026-12-22
+updated: 2026-12-23
 ---
 # 🏷️ PLAN-M2-14 - I04 Discounts (Mục lục)
 
 > [!abstract] Phạm vi
-> Plan của domain màn I04: gói giảm giá cho khách Premium, gán gói cho phòng, hủy gói. Thiết kế theo spec M1; đang code.
+> Plan của domain màn I04: gói giảm giá cho khách Premium, gán gói cho phòng, hủy gói. Thiết kế theo spec M1; đã code xong, chờ review. Merge và deploy: [[sandbox/planning/plan-milestone-2/plan-m2-13-i03-properties-search/06-rollout/05-release-all-domains|Phát hành I03 đến I06]].
 
 **PIC:** Tran Dinh Hai · **Deadline:** 26/12 12:00 · **Reviewer:** Luong Chi Bach
 

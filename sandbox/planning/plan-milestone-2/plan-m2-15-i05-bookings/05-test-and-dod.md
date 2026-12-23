@@ -4,7 +4,7 @@ tags: [planning, milestone-2, domain, pps]
 domain: I05
 status: In Progress
 created: 2026-12-21
-updated: 2026-12-21
+updated: 2026-12-23
 ---
 # ✅ PLAN-M2-15 - I05 Kiểm và DoD
 
@@ -39,7 +39,7 @@ updated: 2026-12-21
 
 ## Kiểm trên môi trường thật
 
-Chưa làm, chờ merge. Các bước ở [[sandbox/planning/plan-milestone-2/plan-m2-15-i05-bookings/06-rollout/03-verify-on-main|Kiểm trên main]].
+Chưa làm, chờ merge. Thứ tự merge và deploy ở [[sandbox/planning/plan-milestone-2/plan-m2-13-i03-properties-search/06-rollout/05-release-all-domains|Phát hành I03 đến I06]], script đóng vai CP ở [[sandbox/planning/plan-milestone-2/plan-m2-13-i03-properties-search/06-rollout/06-kafka-smoke-test|Kiểm Kafka]]; các bước ở [[sandbox/planning/plan-milestone-2/plan-m2-15-i05-bookings/06-rollout/03-verify-on-main|Kiểm trên main]].
 
 ## Screen Acceptance
 

@@ -4,7 +4,7 @@ tags: [planning, milestone-2, domain, pps]
 domain: I04
 status: In Progress
 created: 2026-12-21
-updated: 2026-12-22
+updated: 2026-12-23
 ---
 # 📊 PLAN-M2-14 - I04 Status Tracking
 
@@ -19,6 +19,26 @@ updated: 2026-12-22
 |---|---|---|---|
 | S5-39 | [#284](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/284) | 🟡 Đã push, chờ review | Catalogue #4, UI #9 |
 | S5-40 | [#285](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/285) | 🟡 Đã push, chờ review | Catalogue #4, UI #9 |
+
+## Chi tiết từng task
+
+### S5-39 Gói giảm giá
+
+| | |
+|---|---|
+| **Làm được** | Tạo, sửa, hủy gói; ẩn gói đã hủy khỏi danh sách; không có ngày bắt đầu, kết thúc (PQ-1401) |
+| **Code** | `DiscountController` → `DiscountService` → `DiscountRepository` |
+| **Test** | `aDiscountPackageIsKeptEditedAndChecked` |
+| **Còn lại** | Kiểm trên `main` |
+
+### S5-40 Gán gói cho phòng
+
+| | |
+|---|---|
+| **Làm được** | Gán, gỡ gói cho phòng ở cả hai nước; lọc phòng theo gói; hủy gói thì mọi phòng về giá gốc |
+| **Cách chạy** | Đổi gói ghi event ở `catalogue_global`, rồi áp vào từng shard và gửi lại event phòng. Phòng còn sót được quét lại mỗi 10 phút |
+| **Test** | `roomsFollowTheirPackageInBothCountries`, `aPackageGoesOnlyToAnActiveRoomOfItsProvider`, `aLeftoverOfACancelledPackageIsTakenOff` |
+| **Còn lại** | Kiểm trên `main` |
 
 ## 🔗 Liên kết kiến thức
 - [[sandbox/planning/plan-milestone-2/plan-m2-08-sprint-5-task-breakdown/02-screen-domains/04-discounts|PLAN-M2-08 I04]]

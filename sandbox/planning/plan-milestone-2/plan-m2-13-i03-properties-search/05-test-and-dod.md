@@ -4,12 +4,12 @@ tags: [planning, milestone-2, domain, pps]
 domain: I03
 status: In Progress
 created: 2026-12-21
-updated: 2026-12-21
+updated: 2026-12-23
 ---
 # ✅ PLAN-M2-13 - I03 Kiểm và DoD
 
 > [!abstract] TL;DR
-> `mvn clean verify` xanh 16/16 với PostgreSQL và Kafka thật (Testcontainers). Chưa kiểm gì trên `main`.
+> Catalogue 29/29 (gồm 4 test của I04), Search 19/19, với PostgreSQL và Kafka thật (Testcontainers). Chưa kiểm gì trên `main`.
 
 **Điều hướng:** ⬆ [[sandbox/planning/plan-milestone-2/plan-m2-13-i03-properties-search/00-index|PLAN-M2-13]]
 
@@ -27,16 +27,23 @@ updated: 2026-12-21
 | Danh sách qua hai nước: lọc, tìm, sắp xếp, trang | ✅ |
 | PP-API-01 đúng 12 thành phố; sai `X-Gateway-Auth` bị `401` | ✅ |
 | Seed chạy lại không nhân bản | ✅ |
+| Ảnh: hai cỡ WebP, xoay đúng chiều, sai định dạng bị từ chối, tối đa 10, không xóa được ảnh cuối | ✅ |
+| Search: tin trùng, tin cũ, đến sai thứ tự không làm sai bản sao | ✅ |
+| Search: phòng ẩn không hiện; phân trang; provider ở hai nước | ✅ |
+| Search: mất index thì dựng lại; request sai trả đúng mã của contract | ✅ |
+| Search: tin hỏng để riêng, tin sau vẫn được trả lời | ✅ |
 
 ## Chạy local mock
 
 - UI mock: `npm run dev` với `VITE_USE_MOCK=true`.
 - Backend: `mvn clean verify` (cần Docker), hoặc chạy service với PostgreSQL, Kafka của Compose và `PPS_DEV_TOKEN_ENABLED=true`.
 - Đã chạy thật ở laptop: user database tách `app` và `migration` như Máy 6; tắt Kafka giữa chừng rồi bật lại, event được gửi bù.
+- Ảnh phòng với bucket R2 dev thật (2026-12-23): tải lên `201`, mở công khai được cả hai cỡ, xóa được.
+- Kafka: [[sandbox/planning/plan-milestone-2/plan-m2-13-i03-properties-search/06-rollout/06-kafka-smoke-test|Kiểm Kafka]].
 
 ## Kiểm trên môi trường thật
 
-Chưa làm, chờ merge. Các bước ở [[sandbox/planning/plan-milestone-2/plan-m2-13-i03-properties-search/06-rollout/03-verify-on-main|Kiểm trên main]].
+Chưa làm, chờ merge. Thứ tự merge và deploy ở [[sandbox/planning/plan-milestone-2/plan-m2-13-i03-properties-search/06-rollout/05-release-all-domains|Phát hành I03 đến I06]]; các bước ở [[sandbox/planning/plan-milestone-2/plan-m2-13-i03-properties-search/06-rollout/03-verify-on-main|Kiểm trên main]].
 
 ## Screen Acceptance
 

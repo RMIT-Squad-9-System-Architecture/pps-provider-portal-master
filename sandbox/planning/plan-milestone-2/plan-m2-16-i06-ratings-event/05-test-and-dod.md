@@ -4,18 +4,18 @@ tags: [planning, milestone-2, domain, pps]
 domain: I06
 status: In Progress
 created: 2026-12-21
-updated: 2026-12-22
+updated: 2026-12-23
 ---
 # ✅ PLAN-M2-16 - I06 Kiểm và DoD
 
 > [!abstract] TL;DR
-> Danh sách test sẽ viết, dùng PostgreSQL và Kafka thật (Testcontainers) như I03, I05.
+> Rating 8/8, Event Notification 11/11, top 2 nằm trong 19/19 của Search, với PostgreSQL và Kafka thật (Testcontainers). Chưa kiểm trên `main`.
 
 **Điều hướng:** ⬆ [[sandbox/planning/plan-milestone-2/plan-m2-16-i06-ratings-event/00-index|PLAN-M2-16]]
 
 ## Test case theo AC
 
-| AC | Test sẽ viết |
+| AC | Test tự động (đã có) |
 |---|---|
 | Điểm khớp tính tay từ seed | So điểm tổng, phân bố sao với bình luận mẫu |
 | Số lượt, % mỗi lựa chọn đúng số CP gửi | Gửi tin mẫu của contract, so từng số |
@@ -27,7 +27,7 @@ updated: 2026-12-22
 | Điểm mới thì có event cho Search; số cũ hơn thì không | So `asOf`, `sourceVersion` |
 | `ADDED` tạo lịch, `REMOVED` xóa; gửi trùng không nhân bản | Tin mẫu của contract |
 | Tin sự kiện sai vào DLT, consumer chạy tiếp | Tin hỏng rồi tin đúng |
-| 3 provider cùng thành phố, trả đúng 2 điểm cao nhất | Khi có Search |
+| 3 provider cùng thành phố, trả đúng 2 điểm cao nhất | `anEventGetsTheTwoBestProvidersWithAFreeRoom` ở Search |
 
 ## Chạy local mock
 
@@ -35,7 +35,7 @@ UI mock: `npm run dev` với `VITE_USE_MOCK=true`. Backend: chạy cùng Catalog
 
 ## Kiểm trên môi trường thật
 
-Các bước ở [[sandbox/planning/plan-milestone-2/plan-m2-16-i06-ratings-event/06-rollout/03-verify-on-main|Kiểm trên main]].
+Chưa làm, chờ merge. Thứ tự merge và deploy ở [[sandbox/planning/plan-milestone-2/plan-m2-13-i03-properties-search/06-rollout/05-release-all-domains|Phát hành I03 đến I06]]; các bước ở [[sandbox/planning/plan-milestone-2/plan-m2-16-i06-ratings-event/06-rollout/03-verify-on-main|Kiểm trên main]].
 
 ## Screen Acceptance
 

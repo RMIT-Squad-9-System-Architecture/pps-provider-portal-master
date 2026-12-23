@@ -4,7 +4,7 @@ tags: [planning, milestone-2, domain, pps]
 domain: I05
 status: In Progress
 created: 2026-12-21
-updated: 2026-12-21
+updated: 2026-12-23
 ---
 # 🔎 PLAN-M2-15 - I05 Kiểm trên main
 
@@ -15,16 +15,18 @@ updated: 2026-12-21
 
 ## Smoke test
 
-- [ ] Workflow **deploy** xanh, container `booking` ở Máy 1 và Máy 2 healthy
+- [ ] Container `booking` ở Máy 1 và Máy 2 healthy
 - [ ] `owner.vn` thấy 12 booking chờ duyệt, trang đầu 10
-- [ ] Tin quote rồi create mẫu: booking hiện ở màn; gửi lại không thêm booking
+- [ ] Tin quote rồi create mẫu ([[sandbox/planning/plan-milestone-2/plan-m2-13-i03-properties-search/06-rollout/06-kafka-smoke-test|Kiểm Kafka]], lệnh 2): booking hiện ở màn; gửi lại không thêm booking
 - [ ] Duyệt: có tin trên `rs.booking.outcome`; số trống ở Room detail giảm
-- [ ] Hai tab cùng duyệt: tab sau thấy thông báo booking đã đổi
+- [ ] Hai tab cùng duyệt: tab sau cũng nhận `200`, booking chỉ duyệt một lần. Tab sau chọn hủy trên bản cũ thì thấy thông báo booking đã đổi (`409`)
+- [ ] Lễ tân hủy booking escrow: trạng thái tiền từ đang hoàn sang đã hoàn
+- [ ] Khách hủy từ CP (lệnh 4, 5): booking sang Đã hủy, có hai tin trên `rs.booking.outcome`
 - [ ] `owner.th` mở booking của `owner.vn` bị `403`
 
 ## Log và Datadog
 
-Lọc `service:booking`. Tìm `Every seed booking is in place` (seed xong) và `Outbox message ... not sent` (thường do CP chưa tạo `rs.booking.outcome`). Log không được có tên, email, điện thoại khách.
+Lọc `service:pps-booking-service`. Tìm `Every seed booking is in place` (seed xong) và `Outbox message ... not sent` (thường do CP chưa tạo `rs.booking.outcome`). Log không được có tên, email, điện thoại khách.
 
 ## Bằng chứng
 

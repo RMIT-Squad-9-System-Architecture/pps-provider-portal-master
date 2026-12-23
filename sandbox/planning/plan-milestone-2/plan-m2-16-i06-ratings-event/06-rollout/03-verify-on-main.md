@@ -4,7 +4,7 @@ tags: [planning, milestone-2, domain, pps]
 domain: I06
 status: In Progress
 created: 2026-12-21
-updated: 2026-12-22
+updated: 2026-12-23
 ---
 # 🔎 PLAN-M2-16 - I06 Kiểm trên main
 
@@ -15,15 +15,17 @@ updated: 2026-12-22
 
 ## Smoke test
 
-- [ ] Workflow **deploy** xanh, container `rating` healthy
-- [ ] Gọi `/api/v1/ratings/me` không có token trả `401`
+- [ ] Container `rating` (Máy 1), `event-notification` (Máy 2) healthy
+- [ ] Gọi `/api/v1/ratings/me` qua `api-pp` không có token trả `401`
 - [ ] `owner.vn` thấy điểm và 24 bình luận mẫu; `owner.th` thấy 8
 - [ ] Gửi tin trả lời mẫu thay CP: bấm reload thì giờ lấy đổi
 - [ ] CP không chạy: reload vẫn hiện số cũ, không quá 12 giây
+- [ ] Yêu thích sự kiện: lệnh 6, 7 của [[sandbox/planning/plan-milestone-2/plan-m2-13-i03-properties-search/06-rollout/06-kafka-smoke-test|Kiểm Kafka]] ghi rồi xóa đúng một dòng
+- Top 2 provider chưa kiểm trên server được: công tắc đang tắt tới M2-09.3
 
 ## Log và Datadog
 
-Lọc `service:rating`, `service:event-notification`. Log không được có nội dung bình luận hay tên khách.
+Lọc `service:pps-rating-service`, `service:pps-event-notification-service`. Log không được có nội dung bình luận hay tên khách.
 
 ## Bằng chứng
 

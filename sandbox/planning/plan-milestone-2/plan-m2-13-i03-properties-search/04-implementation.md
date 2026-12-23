@@ -4,12 +4,12 @@ tags: [planning, milestone-2, domain, pps]
 domain: I03
 status: In Progress
 created: 2026-12-21
-updated: 2026-12-22
+updated: 2026-12-23
 ---
 # 🛠️ PLAN-M2-13 - I03 Triển khai
 
 > [!abstract] TL;DR
-> Catalogue xong trừ ảnh; Search xong backend S5-34 → S5-37. Mỗi PR service đi sau PR `pps-deploy` tương ứng.
+> Backend xong cả Catalogue (S5-28 → S5-33, S5-38) và Search (S5-34 → S5-37). Mỗi PR service đi sau PR `pps-deploy` tương ứng.
 
 **Điều hướng:** ⬆ [[sandbox/planning/plan-milestone-2/plan-m2-13-i03-properties-search/00-index|PLAN-M2-13]]
 
@@ -19,8 +19,8 @@ updated: 2026-12-22
 |---|---|---|
 | BE Catalogue | S5-28, S5-29, S5-30, S5-31, S5-32, S5-33, seed | Đổi thứ tự ảnh (TD-I03-10) |
 | BE Search | S5-34, S5-35, S5-36, S5-37 | Kiểm với CP thật; `ANY` ở Sprint 6 |
-| FE | Nhãn USD, đường dẫn, loại giường, 12 thành phố | Bỏ mock, 3 câu dịch lỗi |
-| Infra | Biến database, 6 topic | Topic inventory đi cùng I05 |
+| FE | Nhãn USD, đường dẫn, loại giường, 12 thành phố | Bỏ mock sau khi I01 lên server; 3 câu dịch lỗi |
+| Infra | Biến database, topic của I03 đến I06 (22 dòng trong `topics.txt`, chung PR #26) | Chạy trên server |
 
 ## Branch và PR
 
@@ -31,7 +31,7 @@ updated: 2026-12-22
 | `pps-search-service` | `feature/hai/s5-34-search` | [#5](https://github.com/RMIT-Squad-9-System-Architecture/pps-search-service/pull/5) |
 | `pps-provider-client` | `fix/hai/s5-29-price-usd` | [#9](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-client/pull/9) |
 
-Mỗi repo một PR. S5-30, S5-31, S5-33 đi chung PR #4.
+Mỗi repo một PR. S5-28 → S5-33 và gói giảm giá của I04 đi chung PR #4.
 
 > [!warning] Đụng PR S5-09
 > Catalogue #5 của I01 xóa `SecurityConfig`, còn #4 có sửa file này. Merge #5 trước, rồi chuyển #4 sang dùng `pps-security-lib` và bỏ `PartnerSecurityConfig`, `DevTokenSecurityConfig`.

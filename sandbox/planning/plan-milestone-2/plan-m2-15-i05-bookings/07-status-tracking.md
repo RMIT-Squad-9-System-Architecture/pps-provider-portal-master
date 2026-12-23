@@ -4,12 +4,12 @@ tags: [planning, milestone-2, domain, pps]
 domain: I05
 status: In Progress
 created: 2026-12-21
-updated: 2026-12-22
+updated: 2026-12-23
 ---
 # 📍 PLAN-M2-15 - I05 Status Tracking
 
 > [!abstract] TL;DR
-> Cập nhật 2026-12-22. Backend xong 6/6 task. PR #5 chờ review.
+> Cập nhật 2026-12-23. Backend xong 6/6 task. PR #5 chờ review.
 
 **Điều hướng:** ⬆ [[sandbox/planning/plan-milestone-2/plan-m2-15-i05-bookings/00-index|PLAN-M2-15]]
 
@@ -31,9 +31,9 @@ updated: 2026-12-22
 | | |
 |---|---|
 | **Làm được** | 4 danh sách kèm số đếm; lọc theo chi nhánh; tìm theo tên khách hoặc mã; sắp xếp 5 cột; 10 dòng mỗi trang |
-| **Cách chạy** | Chờ duyệt mới nhất lên đầu. Đọc cả hai database rồi trộn, phân trang bằng cursor như danh sách phòng ở I03. Một database không trả lời thì báo lỗi, không trả danh sách thiếu |
+| **Cách chạy** | Mỗi danh sách có thứ tự mặc định riêng; Chờ duyệt mới nhất lên đầu. Đọc cả hai database rồi trộn, phân trang bằng cursor như danh sách phòng ở I03. Một database không trả lời thì vẫn hiện booking của nước còn lại và ghi rõ nước nào đang thiếu |
 | **Code** | `BookingController` → `FrontDeskService.list`, `counts` → `BookingRepository` |
-| **Test** | `listsAreSearchedSortedAndPagedAcrossBothCountries` |
+| **Test** | `listsAreSearchedSortedAndPagedAcrossBothCountries`, `everyListStartsInItsOwnOrder`, `aCountryThatCannotBeReadIsNamed` |
 | **Còn lại** | Kiểm trên `main` |
 
 ### S5-42 Duyệt, từ chối, hủy, lưu trữ
@@ -67,21 +67,21 @@ updated: 2026-12-22
 | **Làm được** | Trả báo giá, nhận đặt phòng, trả lời khách có được đánh giá không |
 | **Báo giá** | Kỳ ở 1 đến 30 đêm, bắt đầu từ hôm nay theo giờ chi nhánh; 1 đến 20 phòng; hạn 15 phút; không giữ phòng |
 | **Đặt phòng** | Kiểm lần lượt: báo giá có thật, khớp phòng, ngày, số phòng và chưa dùng; số phòng không quá số khách; đã trả tiền đúng số; báo giá còn hạn lúc trả tiền; còn phòng |
-| **Gửi lại** | Cùng `correlationId` thì trả đúng câu cũ, kể cả câu từ chối. Cùng `orderId` thì trả booking đã có |
+| **Gửi lại** | Cùng `correlationId` thì trả đúng câu cũ, kể cả câu từ chối. Cùng `orderId` thì trả kết quả đã có của đơn đó, kể cả khi đã bị từ chối. Phòng PP chưa biết: đặt phòng trả `BOOKING_UNAVAILABLE`, báo giá trả `ROOM_NOT_FOUND` |
 | **Tin sai** | Vào bảng `message_quarantine`, consumer chạy tiếp; đọc được `correlationId` thì trả thêm `INVALID_REQUEST` |
 | **Code** | `CpRequestListener` → `CpBookingService`; kiểm trường ở `CpRequests`; `ReplicaListener` giữ bản sao phòng, chi nhánh |
-| **Test** | `aBookingOfCpIsApprovedAndReported`, `requestsThatBreakTheContractAreRefused`, `aWrongMessageGoesToTheDeadLetterTopicAndTheConsumerGoesOn`, `onlyAConfirmedStayThatHasStartedMayBeReviewed` |
+| **Test** | `aBookingOfCpIsApprovedAndReported`, `requestsThatBreakTheContractAreRefused`, `aWrongMessageIsQuarantinedWithoutItsContentAndTheConsumerGoesOn`, `onlyAConfirmedStayThatHasStartedMayBeReviewed` |
 | **Còn lại** | CP tạo topic `.response`; thử với CP thật (M2-13.2, Sprint 6) |
 
 ### S5-46 Hạ tầng, dữ liệu mẫu
 
 | | |
 |---|---|
-| **Làm được** | Service nối 3 database ở Máy 1, Máy 2; thêm 9 topic; 25 booking mẫu đủ 4 danh sách |
+| **Làm được** | Service nối 3 database ở Máy 1, Máy 2; thêm topic của Booking; 25 booking mẫu đủ 4 danh sách |
 | **Cách chạy** | Seed chờ phòng mẫu từ Catalogue tới, thử lại mỗi 5 giây. ID cố định nên hai bản service cùng chạy cũng không nhân bản |
 | **Code** | `BookingSeeder`, `seed/bookings.json`; `pps-deploy`: `machines/m1`, `machines/m2`, `topics.txt` |
-| **Test** | Chạy thử ở laptop đủ 12, 4, 2, 2 booking của `owner.vn`; script topic `OK 14/14` trên broker tạm. Chưa có test tự động cho seed |
-| **Còn lại** | thêm secret ở hai máy |
+| **Test** | Chạy thử ở laptop đủ 12, 4, 2, 2 booking của `owner.vn`; script topic `OK 22/22` trên broker tạm. Chưa có test tự động cho seed |
+| **Còn lại** | Thêm secret ở hai máy |
 
 ### S5-45 Hoàn tiền
 

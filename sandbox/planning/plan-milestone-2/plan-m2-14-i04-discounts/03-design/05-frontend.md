@@ -30,7 +30,7 @@ Giữ `useAsyncData` cho gói, `usePagedList` cho phòng (D13).
 
 ## Trạng thái rỗng, lỗi, loading
 
-Giữ như mock. Gói đã hủy vẫn hiện với nhãn "Đã hủy", không chọn được cho phòng.
+Giữ như mock. Gói đã hủy mặc định ẩn, có nút hiện lại kèm số lượng; không chọn được cho phòng. Thẻ gói đã hủy có nút xóa thẻ, chỉ ẩn trên màn, không xóa dữ liệu.
 
 ## i18n
 

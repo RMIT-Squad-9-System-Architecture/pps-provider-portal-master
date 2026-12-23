@@ -4,7 +4,7 @@ tags: [planning, milestone-2, domain, pps]
 domain: I06
 status: In Progress
 created: 2026-12-21
-updated: 2026-12-22
+updated: 2026-12-23
 ---
 # 📦 PLAN-M2-16 - I06 Deploy và migration
 
@@ -19,11 +19,11 @@ Flyway tạo bảng khi service khởi động, bằng user migration đã có.
 
 ## Deploy service
 
-Merge vào `main` là deploy.
+Khi GitHub Actions hết phút, merge không tự deploy: deploy tay, xem [[sandbox/planning/plan-milestone-2/plan-m2-13-i03-properties-search/06-rollout/05-release-all-domains|Phát hành I03 đến I06]].
 
 ## Thứ tự bật
 
-Rating trước Search cũng được: topic dạng compact nên Search lên sau vẫn đọc lại được điểm. Event lên trước Search thì yêu cầu top 2 được thử lại mỗi phút.
+Rating chờ CP báo có dữ liệu mẫu, xem [[sandbox/planning/plan-milestone-2/plan-m2-13-i03-properties-search/06-rollout/05-release-all-domains|Phát hành I03 đến I06]]. Rating trước hay sau Search đều được: topic dạng compact nên Search lên sau vẫn đọc lại được điểm. Event lên trước Search thì yêu cầu top 2 được thử lại mỗi phút.
 
 ## 🔗 Liên kết kiến thức
 - [[sandbox/handoffs/handoffs-milestone-2/ho-m2-07-infra-rollout/07-dev-onboarding/04-cicd-workflow|Onboarding 04 CI/CD]]

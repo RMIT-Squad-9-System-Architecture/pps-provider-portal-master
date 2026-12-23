@@ -4,12 +4,12 @@ tags: [planning, milestone-2, domain, pps]
 domain: I06
 status: In Progress
 created: 2026-12-21
-updated: 2026-12-22
+updated: 2026-12-23
 ---
 # 📍 PLAN-M2-16 - I06 Status Tracking
 
 > [!abstract] TL;DR
-> Cập nhật 2026-12-22. Rating xong ở laptop, 8/8 test; [PR #6](https://github.com/RMIT-Squad-9-System-Architecture/pps-rating-service/pull/6) chờ review, chưa lên `main`. Event 11/11 test, [Event Notification #5](https://github.com/RMIT-Squad-9-System-Architecture/pps-event-notification-service/pull/5) chờ review.
+> Cập nhật 2026-12-23. Rating xong ở laptop, 8/8 test; [PR #6](https://github.com/RMIT-Squad-9-System-Architecture/pps-rating-service/pull/6) chờ review, chưa lên `main`. Event 11/11 test, [Event Notification #5](https://github.com/RMIT-Squad-9-System-Architecture/pps-event-notification-service/pull/5) chờ review.
 
 **Điều hướng:** ⬆ [[sandbox/planning/plan-milestone-2/plan-m2-16-i06-ratings-event/00-index|PLAN-M2-16]]
 
@@ -37,36 +37,46 @@ updated: 2026-12-22
 
 | | |
 |---|---|
-| **Sẽ làm** | Khai báo topic; thống kê và bình luận mẫu cho 2 provider |
-| **Xong khi** | Mở màn Ratings thấy số mẫu; tính tay khớp |
+| **Làm được** | Topic của I06 khai báo trong `topics.txt`; `owner.vn` có 24 đánh giá mẫu, `owner.th` có 8 |
+| **Code** | `RatingSeeder`; `pps-deploy`: `topics.txt`, `PPS_SEED_ENABLED` ở Máy 1 |
+| **Test** | `theDemoNumbersMatchACountByHand` |
+| **Còn lại** | Merge Rating sau khi CP báo dữ liệu mẫu đã lên (comment ở [PR #6](https://github.com/RMIT-Squad-9-System-Architecture/pps-rating-service/pull/6)); nếu không, câu trả lời đầu tiên của CP đưa số mẫu về 0 |
 
 ### S5-47 Điểm tổng, bình luận
 
 | | |
 |---|---|
-| **Sẽ làm** | Hai API đọc từ bản đã lưu; lọc, sắp xếp, phân trang bình luận |
-| **Xong khi** | Màn hiện đúng, provider khác không thấy |
+| **Làm được** | Điểm tổng, phân bố sao, bình luận lọc theo sao, sắp xếp, 5 dòng mỗi trang; provider chỉ thấy của mình |
+| **Code** | `RatingController` → `RatingService` → `StatisticsRepository`, `ReviewRepository` |
+| **Test** | `commentsAreCopiedFilteredSortedAndPaged`, `theDemoNumbersMatchACountByHand` |
+| **Còn lại** | Kiểm trên `main` |
 
 ### S5-48 Ba hạng mục
 
 | | |
 |---|---|
-| **Sẽ làm** | Service, Friendliness, Room: điểm, số lượt, % từng câu phản hồi, đúng số CP gửi |
-| **Xong khi** | So khớp với tin mẫu của contract |
+| **Làm được** | Service, Friendliness, Room: điểm, số lượt, % từng câu phản hồi, đúng số CP gửi |
+| **Code** | `RatingStatistics`, `Subcategory` |
+| **Test** | `openingTheScreenAsksCpAndShowsExactlyItsNumbers` |
+| **Còn lại** | Kiểm trên `main` |
 
 ### S5-50 Điểm cho Search
 
 | | |
 |---|---|
-| **Sẽ làm** | Có số mới từ CP thì gửi `pp.rating.summary-updated`; hỏi CP mỗi 10 phút nếu chốt PQ-1605 |
-| **Xong khi** | Tin mẫu làm điểm trong event đổi; tin cũ hơn không làm đổi |
+| **Làm được** | Mỗi 10 phút hỏi CP điểm tổng (PQ-1605); điểm đổi thì gửi `pp.rating.summary-updated`, không đổi hoặc cũ hơn thì không gửi |
+| **Code** | `SummaryService`, `SummaryRepository` |
+| **Test** | `summariesOfCpReachSearchOnlyWhenTheyChange` |
+| **Còn lại** | Provider mới cần S5-22 (TD-I06-04); kiểm trên `main` |
 
 ### S5-49 Hỏi CP khi reload
 
 | | |
 |---|---|
-| **Sẽ làm** | Gửi yêu cầu, ghép trả lời, gửi lại 2, 4, 8 giây, tối đa 4 lần |
-| **Xong khi** | Trả lời mẫu làm giờ lấy đổi; CP tắt thì vẫn xem được số cũ |
+| **Làm được** | Gửi yêu cầu, ghép trả lời, gửi lại sau 2, 4, 8 giây, tối đa 4 lần; CP im lặng thì vẫn hiện số cũ |
+| **Code** | `RequestService`, `RequestSender`, `AnswerListener`, `AnswerService` |
+| **Test** | `aSilentCpGetsFourSendsAndTheOldNumbersStay`, `anErrorOfCpIsRetriedOnlyWhenItCanBe`, `wrongAndRepeatedAnswersChangeNothing` |
+| **Còn lại** | CP tạo 3 topic `rs.rating.*.request`; thử với CP thật |
 
 ### S5-51 Nhận yêu thích sự kiện
 

@@ -9,7 +9,7 @@ updated: 2026-12-21
 # 🧩 PLAN-M2-13 - I03 Design (Mục lục)
 
 > [!abstract] TL;DR
-> Design của I03. Phần Catalogue mô tả code đã viết; phần Search mới là hướng, sẽ viết chi tiết trước khi code S5-34.
+> Design của I03. Mô tả code đã viết của cả Catalogue và Search.
 
 **Điều hướng:** ⬆ [[sandbox/planning/plan-milestone-2/plan-m2-13-i03-properties-search/00-index|PLAN-M2-13]]
 

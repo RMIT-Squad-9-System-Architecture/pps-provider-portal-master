@@ -5,7 +5,7 @@ aliases: [PLAN-M2-15, I05 Bookings]
 domain: I05
 status: In Progress
 created: 2026-12-20
-updated: 2026-12-21
+updated: 2026-12-23
 ---
 # 📅 PLAN-M2-15 - I05 Bookings (Mục lục)
 
@@ -31,10 +31,10 @@ updated: 2026-12-21
 
 ## 📊 Trạng thái
 
-🟡 In Progress (2026-12-21). Xong backend 6/6 task; PR #5 chờ review. Chi tiết: [[sandbox/planning/plan-milestone-2/plan-m2-15-i05-bookings/07-status-tracking|Status Tracking]].
+🟡 In Progress (2026-12-23). Xong backend 6/6 task; PR #5 chờ review. Merge, deploy và tự kiểm: [[sandbox/planning/plan-milestone-2/plan-m2-13-i03-properties-search/06-rollout/05-release-all-domains|Phát hành I03 đến I06]]. Chi tiết: [[sandbox/planning/plan-milestone-2/plan-m2-15-i05-bookings/07-status-tracking|Status Tracking]].
 
 > [!note] Thứ tự làm
-> Plan này được viết **sau** khi code. S5-45 sẽ được viết design ở đây trước khi làm.
+> Plan này được viết **sau** khi code. S5-45 (hoàn tiền) đã xong, PayPal còn giả lập (TD-07).
 
 ## 🧭 Design Source
 

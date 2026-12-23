@@ -4,7 +4,7 @@ tags: [planning, milestone-2, domain, pps]
 domain: I05
 status: In Progress
 created: 2026-12-21
-updated: 2026-12-22
+updated: 2026-12-23
 ---
 # 🛠️ PLAN-M2-15 - I05 Triển khai
 
@@ -20,7 +20,7 @@ updated: 2026-12-22
 | BE Booking | S5-41 → S5-45, seed | PayPal thật (TD-07) |
 | BE Catalogue | Nhận inventory: số trống, chặn lưu trữ | |
 | FE | Nhãn hoàn tiền, nút gửi lại, tự đọc lại khi đang hoàn | Bỏ mock |
-| Infra | Biến database Máy 1, Máy 2; 9 topic | |
+| Infra | Biến database Máy 1, Máy 2; topic chung ở PR #26 | |
 
 ## Branch và PR
 

@@ -4,12 +4,12 @@ tags: [moc, planning, milestone-2, domain, pps]
 domain: I05
 status: In Progress
 created: 2026-12-21
-updated: 2026-12-21
+updated: 2026-12-23
 ---
 # 🚀 PLAN-M2-15 - I05 Rollout (Mục lục)
 
 > [!abstract] TL;DR
-> Đi sau I03. Merge `pps-deploy` trước, thêm secret và tạo topic, rồi mới merge service.
+> Đi sau Catalogue. Các bước chung (biến, topic, deploy tay) ở [[sandbox/planning/plan-milestone-2/plan-m2-13-i03-properties-search/06-rollout/05-release-all-domains|Phát hành I03 đến I06]].
 
 **Điều hướng:** ⬆ [[sandbox/planning/plan-milestone-2/plan-m2-15-i05-bookings/00-index|PLAN-M2-15]]
 
@@ -17,12 +17,9 @@ updated: 2026-12-21
 
 | Bước | Việc | Ai |
 |---|---|---|
-| S1 | Xong rollout I03 tới bước S5 | Tran Dinh Hai |
-| S2 | Mở, merge PR `pps-deploy` của S5-46 | Tran Dinh Hai, sau khi được review |
-| S3 | Thêm 4 biến vào `ENV_M1` **và** `ENV_M2` | Luong Chi Bach |
-| S4 | Báo kênh squad, chạy lại `create-topics.sh` trên Máy 4 | Luong Chi Bach |
-| S5 | Merge PR `pps-booking-service`, rồi nhánh S5-30 của Catalogue | Tran Dinh Hai |
-| S6 | Kiểm trên `main` | Tran Dinh Hai |
+| S1 | Xong bước S1, S2 của I03 (biến, topic), Catalogue #4 đã chạy | Luong Chi Bach |
+| S2 | Merge, deploy `pps-booking-service` #5: Máy 1 rồi Máy 2 | Luong Chi Bach |
+| S3 | Chạy [[sandbox/planning/plan-milestone-2/plan-m2-13-i03-properties-search/06-rollout/06-kafka-smoke-test\|Kiểm Kafka]], kiểm trên `main` | Luong Chi Bach, Tran Dinh Hai |
 
 ## Danh sách
 

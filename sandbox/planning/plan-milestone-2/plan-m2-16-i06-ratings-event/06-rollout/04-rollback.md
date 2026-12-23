@@ -4,7 +4,7 @@ tags: [planning, milestone-2, domain, pps]
 domain: I06
 status: In Progress
 created: 2026-12-21
-updated: 2026-12-22
+updated: 2026-12-23
 ---
 # ⏪ PLAN-M2-16 - I06 Rollback
 
@@ -18,7 +18,7 @@ updated: 2026-12-22
 Khi service không `healthy` sau deploy, hoặc bản mới làm hỏng màn đang chạy:
 
 1. `remote-deploy.sh` tự quay về tag trước nếu service không `healthy` trong 240 giây.
-2. Cần quay tay: báo Luong Chi Bach chạy lại workflow **deploy** của `pps-deploy` với tag `sha-<7>` trước đó. Dev không SSH vào máy.
+2. Cần quay tay: Luong Chi Bach chạy `DEPLOY_TAG=sha-<7 ký tự cũ> bash scripts/deploy-manual.sh <service> --go`, hoặc workflow **deploy** khi GitHub Actions chạy lại được. Xem [[sandbox/planning/plan-milestone-2/plan-m2-13-i03-properties-search/06-rollout/05-release-all-domains|Phát hành I03 đến I06]]. Dev không SSH vào máy.
 3. CP không giữ trạng thái của PP, nên quay về bản cũ rồi bấm reload là có lại số mới.
 
 ## Dữ liệu cần dọn

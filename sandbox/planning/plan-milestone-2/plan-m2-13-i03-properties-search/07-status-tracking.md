@@ -4,12 +4,12 @@ tags: [planning, milestone-2, domain, pps]
 domain: I03
 status: In Progress
 created: 2026-12-21
-updated: 2026-12-22
+updated: 2026-12-23
 ---
 # 📍 PLAN-M2-13 - I03 Status Tracking
 
 > [!abstract] TL;DR
-> Cập nhật 2026-12-22. Backend xong 11/11 task, đã push, chờ review. Chưa task nào lên `main`.
+> Cập nhật 2026-12-23. Backend xong 11/11 task, đã push, chờ review. Chưa task nào lên `main`.
 
 **Điều hướng:** ⬆ [[sandbox/planning/plan-milestone-2/plan-m2-13-i03-properties-search/00-index|PLAN-M2-13]]
 
@@ -21,10 +21,10 @@ updated: 2026-12-22
 | S5-29 | [#274](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/274) | 🟡 Chờ review | PR #4 |
 | S5-30 | [#275](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/275) | 🟡 Chờ review | PR #4 |
 | S5-31 | [#276](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/276) | 🟡 Chờ review | PR #4 |
-| S5-32 | [#277](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/277) | 🟡 Chờ review | PR #4, test 7/7, image Docker chạy được |
+| S5-32 | [#277](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/277) | 🟡 Chờ review | PR #4, test ảnh 7/7, đã thử R2 dev thật |
 | S5-33 | [#278](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/278) | 🟡 Chờ review | PR #4 |
 | S5-34 → S5-37 | [#279](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/279) → [#282](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/282) | 🟡 Chờ review | [PR #5](https://github.com/RMIT-Squad-9-System-Architecture/pps-search-service/pull/5), 19/19 test |
-| S5-38 | [#283](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/283) | 🟡 Chờ review; ảnh mẫu chưa push | [PR #26](https://github.com/RMIT-Squad-9-System-Architecture/pps-deploy/pull/26), PR #4 |
+| S5-38 | [#283](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/283) | 🟡 Chờ review | [PR #26](https://github.com/RMIT-Squad-9-System-Architecture/pps-deploy/pull/26), PR #4 |
 
 ## Chi tiết từng task
 
@@ -79,7 +79,7 @@ updated: 2026-12-22
 | **Cách chạy** | Đọc ảnh, xoay đúng chiều, nén WebP 1600 px và 400 px, đưa lên R2 trước, rồi ghi database và event trong một transaction. Ghi lỗi thì xóa lại file trên R2 |
 | **Code** | `RoomImageService`, `ImageProcessor`, `WebpEncoder`, `R2ObjectStorageClient`; ảnh mẫu ở `SamplePhotos` |
 | **Test** | `RoomImageTests` 7/7 với S3 giả lập; image Docker tự tải đủ ảnh mẫu; Search nhận được link ảnh |
-| **Còn lại** | Push, review; kiểm với R2 thật |
+| **Còn lại** | Review; kiểm với bucket R2 của server (đã đạt với bucket R2 dev, 2026-12-23) |
 
 ### S5-33 Lưu trữ phòng
 
@@ -90,7 +90,7 @@ updated: 2026-12-22
 | **Chặn** | Số booking lấy từ `pp.booking.inventory-changed`. Bản cũ hoặc gửi trùng bị bỏ qua. Số này trễ vài giây (TD-I03-03) |
 | **Code** | `RoomListingService.archive`, `InventoryListener`, `RoomRepository.archive` |
 | **Test** | `aRoomIsArchivedOnlyWithoutActiveBookings`, gồm cả tin sai và tin cũ |
-| **Còn lại** | topic inventory (PR deploy của I05); kiểm trên `main` |
+| **Còn lại** | Kiểm trên `main` |
 
 ### S5-34 → S5-37 Search
 
@@ -105,11 +105,11 @@ updated: 2026-12-22
 
 | | |
 |---|---|
-| **Làm được** | Service nối 3 database; 6 topic khai báo trong `topics.txt`; 4 chi nhánh, 14 phòng mẫu |
-| **Cách chạy** | `create-topics.sh` tạo topic còn thiếu, chỉnh cấu hình cho đúng, rồi in `OK 6/6`. Không xóa topic, không đổi số partition |
+| **Làm được** | Service nối 3 database; Topic khai báo trong `topics.txt`; 4 chi nhánh, 14 phòng mẫu, có ảnh |
+| **Cách chạy** | `create-topics.sh` tạo topic còn thiếu, chỉnh cấu hình cho đúng, rồi in số topic đúng, hiện là `OK 22/22` (`OK 24/24` khi gộp với #27). Không xóa topic, không đổi số partition |
 | **Code** | `pps-deploy`: `machines/m1/compose.yaml`, `machines/m4-shared/kafka/`; `CatalogueSeeder`, `seed/catalogue.json` |
-| **Test** | `theSeedCanRunAgainWithoutDuplicates`; script chạy 2 lần trên broker tạm đều `OK 6/6` |
-| **Còn lại** | Ảnh mẫu; chạy script trên Máy 4 |
+| **Test** | `theSeedCanRunAgainWithoutDuplicates`; script chạy 2 lần trên broker tạm đều `OK` đủ số topic |
+| **Còn lại** | Thêm biến, chạy script trên Máy 4 |
 
 ## 🔗 Liên kết kiến thức
 - [[sandbox/status-tracking|Status Tracking chung]]

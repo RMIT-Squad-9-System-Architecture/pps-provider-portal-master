@@ -4,7 +4,7 @@ tags: [planning, milestone-2, domain, pps]
 domain: I05
 status: In Progress
 created: 2026-12-21
-updated: 2026-12-21
+updated: 2026-12-23
 ---
 # 🔧 PLAN-M2-15 - I05 Cấu hình và secret
 
@@ -27,7 +27,7 @@ updated: 2026-12-21
 
 ## Topic và ACL Kafka
 
-Thêm vào `topics.txt`: `rs.booking.quote.request`, `rs.booking.create.request`, `rs.booking.eligibility.request` (không có `.dlt`, PQ-1501); `pp.booking.inventory-changed` và `.dlt`. Topic `.response` và `rs.booking.outcome` do CP tạo. `pp.account.provider-changed` do I01 thêm. ACL: TD-06.
+Thêm vào `topics.txt`: `rs.booking.quote.request`, `rs.booking.create.request`, `rs.booking.cancel.request`, `rs.booking.eligibility.request` (không có `.dlt`, PQ-1501); `pp.booking.inventory-changed` và `.dlt`. Topic `.response` và `rs.booking.outcome` do CP tạo. `pp.account.provider-changed` do I01 thêm. ACL: TD-06.
 
 ## 🔗 Liên kết kiến thức
 - [[sandbox/planning/plan-milestone-2/plan-m2-07-repo-and-infra-rollout/04-rollout/13-guide-s10-kafka-topics|Guide S10 Topic Kafka]]

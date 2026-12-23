@@ -4,12 +4,12 @@ tags: [planning, milestone-2, domain, pps]
 domain: I06
 status: In Progress
 created: 2026-12-21
-updated: 2026-12-22
+updated: 2026-12-23
 ---
 # 🛠️ PLAN-M2-16 - I06 Triển khai
 
 > [!abstract] TL;DR
-> Làm Rating trước, Event sau. S5-52 phải chờ Search (S5-35).
+> Rating, Event và phần top 2 ở Search đều xong, chờ review.
 
 **Điều hướng:** ⬆ [[sandbox/planning/plan-milestone-2/plan-m2-16-i06-ratings-event/00-index|PLAN-M2-16]]
 
@@ -25,13 +25,13 @@ updated: 2026-12-22
 
 ## Branch và PR
 
-`pps-rating-service`: nhánh `feature/hai/s5-47-ratings`, [PR #6](https://github.com/RMIT-Squad-9-System-Architecture/pps-rating-service/pull/6). UI ở `pps-provider-client` #9, topic ở `pps-deploy` #26:
-
-| Repo | Nội dung | PR |
-|---|---|---|
-| `pps-rating-service` | S5-47 → S5-50, seed | 1 |
-| `pps-event-notification-service` | S5-51, rồi S5-52 | 1 đến 2 |
-| `pps-deploy` | Topic của S5-53; gộp vào nhánh deploy của I05 nếu nhánh đó chưa mở PR | 0 đến 1 |
+| Repo | Nhánh | PR | Nội dung |
+|---|---|---|---|
+| `pps-rating-service` | `feature/hai/s5-47-ratings` | [#6](https://github.com/RMIT-Squad-9-System-Architecture/pps-rating-service/pull/6) | S5-47 → S5-50, seed |
+| `pps-event-notification-service` | `feature/hai/s5-51-event-favorites` | [#5](https://github.com/RMIT-Squad-9-System-Architecture/pps-event-notification-service/pull/5) | S5-51, S5-52 |
+| `pps-search-service` | `feature/hai/s5-34-search` | [#5](https://github.com/RMIT-Squad-9-System-Architecture/pps-search-service/pull/5) | Trả lời top 2 (S5-52) |
+| `pps-provider-client` | `fix/hai/s5-29-price-usd` | [#9](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-client/pull/9) | Màn Ratings |
+| `pps-deploy` | `feature/hai/s5-38-catalogue-shards-topics` | [#26](https://github.com/RMIT-Squad-9-System-Architecture/pps-deploy/pull/26) | Topic của S5-53 |
 
 ## Thứ tự làm và phụ thuộc
 
@@ -48,6 +48,18 @@ flowchart LR
 ```
 
 Cần từ I01: S5-07, S5-09; S5-22 cho PQ-1605. Cần từ CP: 3 topic `rs.rating.*.request`, `rs.event.favorite`. Chưa có thì dùng tin mẫu.
+
+## Bản đồ code
+
+| File | Làm gì |
+|---|---|
+| Rating `RatingController`, `RatingService`, `RatingView` | Hai API của màn, đọc từ bản đã lưu |
+| Rating `RequestService`, `RequestSender` | Hỏi CP, gửi lại 2, 4, 8 giây |
+| Rating `AnswerListener`, `AnswerService` | Ghép trả lời theo `correlationId`, lưu lại |
+| Rating `SummaryService` | Mỗi 10 phút hỏi điểm tổng, gửi event cho Search khi điểm đổi |
+| Rating `RatingSeeder` | Dữ liệu mẫu |
+| Event `FavoriteListener`, `FavoriteService` | Nhận yêu thích, ghi hoặc xóa lịch |
+| Event `SuggestionJob`, `SuggestionService`, `TopProvidersListener` | Tới hạn thì hỏi Search top 2, lưu kết quả |
 
 ## 🔗 Liên kết kiến thức
 - [[sandbox/handoffs/handoffs-milestone-2/ho-m2-07-infra-rollout/07-dev-onboarding/04-cicd-workflow|Onboarding 04 CI/CD]]

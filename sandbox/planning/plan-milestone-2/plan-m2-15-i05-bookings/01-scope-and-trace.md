@@ -4,7 +4,7 @@ tags: [planning, milestone-2, domain, pps]
 domain: I05
 status: In Progress
 created: 2026-12-21
-updated: 2026-12-21
+updated: 2026-12-23
 ---
 # 🎯 PLAN-M2-15 - I05 Phạm vi và truy vết
 
@@ -27,7 +27,7 @@ updated: 2026-12-21
 
 ## Ngoài phạm vi
 
-- Khách tự hủy từ CP (`rs.booking.cancel`, PP-API-08): contract có, không task Sprint 5 nào nhắc tới; làm cùng S5-45 (PQ-1502).
+- Khách tự hủy từ CP (`rs.booking.cancel`, PP-API-08): không task Sprint 5 nào nhắc tới, đã làm cùng S5-45 (PQ-1502).
 - PayPal thật (TD-07), giảm giá Premium (M2-07.6), API trạng thái booking cho CP (M2-07.8): Sprint 6.
 - Booking của squad đối tác qua PMS: bảng đã có cột, chưa có luồng.
 
