@@ -7,12 +7,12 @@ sprint-start: 2026-12-21
 sprint-end: 2026-12-29
 status: Draft
 created: 2026-12-19
-updated: 2026-12-20
+updated: 2026-12-24
 ---
 # 🏁 Sprint 5 GitHub Backlog
 
 > [!abstract] TL;DR
-> **Chỉ dùng để tạo issue trên GitHub Project.** 57 task, 160.5 h, xếp theo domain; 🔴 bắt buộc cho nghiệm thu 134 h, 🟡 được trễ 26.5 h. Mỗi task là sub-issue của US ở cột Cha.
+> **Chỉ dùng để tạo issue trên GitHub Project.** 58 task, 166.5 h (57 từ Sprint Planning, thêm `S5-58` phát sinh 2026-12-23), xếp theo domain; 🔴 bắt buộc cho nghiệm thu 140 h, 🟡 được trễ 26.5 h. Mỗi task là sub-issue của US ở cột Cha.
 
 **Điều hướng:** [[sandbox/planning/plan-milestone-2/plan-m2-08-sprint-5-task-breakdown/00-index|🏠 PLAN-M2-08]] · ← Prev [[sandbox/planning/plan-milestone-2/plan-m2-08-sprint-5-task-breakdown/02-screen-domains/00-index|Screen Domains]] · Next → [[sandbox/planning/plan-milestone-2/plan-m2-08-sprint-5-task-breakdown/04-dependencies|Dependencies]]
 
@@ -38,6 +38,7 @@ updated: 2026-12-20
 | S5-03 | Đồng bộ lịch PLAN-M2-03, PLAN-M2-04 (AGENTS §3j) | - | 🔴 | Để sau (phi chức năng) | Luong Chi Bach | 23/12 | 2 h |
 | S5-04 | Sửa monitor Datadog "restart liên tục" | M2-12.1 #220 | 🟡 | Để sau (phi chức năng) | Luong Chi Bach | 24/12 | 0.5 h |
 | S5-05 | `setup-db-viewer.ps1 -Via m1` lấy được CA | M2-12.1 #220 | 🟡 | Để sau (phi chức năng) | Luong Chi Bach | 27/12 | 1 h |
+| S5-58 | Chạy CI và deploy trên runner tự host ở Máy 3 khi hết phút GitHub Actions (phát sinh 2026-12-23, [[sandbox/planning/plan-milestone-2/plan-m2-18-cicd-pipeline-fallback/00-index\|PLAN-M2-18]]) | M2-12.1 #220 | 🔴 | Luong Chi Bach | Luong Chi Bach | 24/12 | 6 h |
 
 ### I01 Auth & Profile
 
@@ -130,7 +131,7 @@ updated: 2026-12-20
 
 | Nhóm | Task | Giờ |
 |---|---|---|
-| Việc chung | 5 | 6 h |
+| Việc chung | 6 | 12 h |
 | I01 Auth & Profile | 20 | 58.5 h |
 | I02 Tổng quan & thông báo | 2 | 3.5 h |
 | I03 Properties & Search | 11 | 38 h |
@@ -138,11 +139,13 @@ updated: 2026-12-20
 | I05 Bookings | 6 | 20 h |
 | I06 Ratings & Event | 7 | 17 h |
 | I07 PMS | 4 | 11.5 h |
-| **Tổng** | **57** | **160.5 h** |
+| **Tổng** | **58** | **166.5 h** |
 
 ## 4. Issue trên GitHub Project
 
 Tạo ngày 2026-12-21: 50 issue [#253](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/253) → [#302](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/302), mỗi issue là sub-issue của US ở cột Cha; field Sprint 5, Sprint Backlog, Deadline, Effort, Task Reviewer đã điền. Biên bản họp: [#303](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/303). I02 (S5-26, S5-27) và việc chung (S5-01 → S5-05) không tạo issue.
+
+Phát sinh ngày 2026-12-24: [#306](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/306) `S5-58` (PLAN-M2-18), sub-issue của #220, đã ✅ Done trên board.
 
 ## 🔗 Liên kết kiến thức
 - [[sandbox/planning/plan-milestone-2/plan-m2-04-sprint-task-breakdown/01-overview|PLAN-M2-04 Overview]] (quy ước board)

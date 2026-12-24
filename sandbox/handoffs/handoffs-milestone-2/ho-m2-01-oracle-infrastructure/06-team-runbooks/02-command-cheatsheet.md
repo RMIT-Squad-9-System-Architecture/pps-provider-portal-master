@@ -3,7 +3,7 @@ id: HO-M2-01-06-02
 tags: [handoffs, milestone-2, deployment, devops, runbook, cheatsheet, ssh, docker, pps]
 aliases: [Cheatsheet lệnh M2, Command Cheatsheet M2]
 created: 2026-12-15
-updated: 2026-12-15
+updated: 2026-12-24
 ---
 # ⌨️ Cheatsheet lệnh SSH, Docker, Tailscale
 
@@ -21,7 +21,7 @@ updated: 2026-12-15
 |---|---|---|---|
 | `m1` | `pp-m1-services` | Account, Booking, Search, Catalogue, Rating | người (`bach`, `minh`, `hai`) |
 | `m2` | `pp-m2-services` | Account, Booking, Search, Event Notification, PMS Integration | người |
-| `m3` | `pp-m3-frontend` | Frontend PP | người |
+| `m3` | `pp-m3-frontend` | Frontend PP; runner CI `pp-m3-runner` (từ 2026-12-23) | người |
 | `m4` | `shared-m4-gateway` | Edge Proxy, Gateway, Eureka, Kafka (chung với CP) | người |
 | `m5` | `shared-m5-pms` | Shared PMS | người |
 | `m6` | `pp-m6-db` | PostgreSQL, Redis, Elasticsearch | người |
@@ -100,6 +100,20 @@ Chỉ lệnh `tailscale` hiểu tên máy. `curl`, `ping`, JDBC phải dùng IP 
 | `docker: command not found` trên Máy 6 | Máy 6 chưa cài Docker: [[sandbox/handoffs/handoffs-milestone-2/ho-m2-01-oracle-infrastructure/06-team-runbooks/bach/02-machine-6-database\|bach/02]] |
 | Không vào được `/home/deploy` | Thư mục riêng của user CI: `sudo ls /home/deploy` |
 | Cần mở cổng ra Internet | Máy 1, 2, 3: Tran Dinh Hai. Máy 4, 5, 6: anh Ngọc |
+
+## 6b. Runner CI trên Máy 3 (PLAN-M2-18)
+
+| Muốn | Lệnh |
+|---|---|
+| Runner có online, đang bận không | `gh api orgs/RMIT-Squad-9-System-Architecture/actions/runners --jq '.runners[]\|"\(.name) \(.status) busy=\(.busy)"'` |
+| Trạng thái service trên máy | `ssh m3 'systemctl status "$(sudo cat /opt/actions-runner/.service)" \| head -5'` |
+| Log runner | `ssh m3 'sudo journalctl -u "$(sudo cat /opt/actions-runner/.service)" -n 50 --no-pager'` |
+| Khởi động lại runner | `ssh m3 "sudo bash -c 'cd /opt/actions-runner && ./svc.sh stop && ./svc.sh start'"` |
+| Job đang xếp hàng của một repo | `gh run list -R RMIT-Squad-9-System-Architecture/<repo> --status queued` |
+| Một repo về runner GitHub (Máy 3 hỏng) | `gh variable delete PP_RUNNER -R RMIT-Squad-9-System-Architecture/<repo>` (cả 13 repo: [[sandbox/planning/plan-milestone-2/plan-m2-18-cicd-pipeline-fallback/03-rollout/09-runbook-switch-runner\|Runbook đổi runner]]) |
+| Về lại Máy 3 | `gh variable set PP_RUNNER -R RMIT-Squad-9-System-Architecture/<repo> --body '["self-hosted","Linux","ARM64","pp-m3"]'` |
+| Dọn đĩa ngay (không chờ giờ sau) | `ssh m3 'sudo /etc/cron.hourly/pp-runner-prune; df -h / \| tail -1'` |
+| Lần dọn gần nhất | `ssh m3 'sudo journalctl -t pp-runner-prune -n 3 --no-pager'` |
 
 ## 7. Giữ an toàn
 
