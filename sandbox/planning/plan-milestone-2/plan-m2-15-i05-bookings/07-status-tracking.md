@@ -4,7 +4,7 @@ tags: [planning, milestone-2, domain, pps]
 domain: I05
 status: In Progress
 created: 2026-12-21
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 # 📍 PLAN-M2-15 - I05 Status Tracking
 
@@ -46,7 +46,7 @@ updated: 2026-12-23
 | **Tiền** | Duyệt: tiền escrow vẫn giữ. Hủy: ghi đang chờ hoàn và báo CP `ESCROW_REFUND`, `PENDING`; phần hoàn ở S5-45 |
 | **Code** | `FrontDeskService.approve`, `cancel`, `archive`, `restore`; luật thao tác ở `Booking.allowedActions`; `BookingEvents.outcome` |
 | **Test** | `aBookingOfCpIsApprovedAndReported` |
-| **Còn lại** | CP tạo topic `rs.booking.outcome`; kiểm trên `main` |
+| **Còn lại** | Kiểm trên `main` |
 
 ### S5-43 Giữ phòng, gửi inventory
 
@@ -71,7 +71,7 @@ updated: 2026-12-23
 | **Tin sai** | Vào bảng `message_quarantine`, consumer chạy tiếp; đọc được `correlationId` thì trả thêm `INVALID_REQUEST` |
 | **Code** | `CpRequestListener` → `CpBookingService`; kiểm trường ở `CpRequests`; `ReplicaListener` giữ bản sao phòng, chi nhánh |
 | **Test** | `aBookingOfCpIsApprovedAndReported`, `requestsThatBreakTheContractAreRefused`, `aWrongMessageIsQuarantinedWithoutItsContentAndTheConsumerGoesOn`, `onlyAConfirmedStayThatHasStartedMayBeReviewed` |
-| **Còn lại** | CP tạo topic `.response`; thử với CP thật (M2-13.2, Sprint 6) |
+| **Còn lại** | Thử với CP thật (M2-13.2, Sprint 6) |
 
 ### S5-46 Hạ tầng, dữ liệu mẫu
 
@@ -93,7 +93,7 @@ updated: 2026-12-23
 | **PayPal giả** | Chưa có tài khoản sandbox (TD-07), không có tiền thật chuyển. Mã thanh toán bắt đầu bằng `DECLINE` thì lần đầu bị từ chối, để demo |
 | **Code** | `BookingCancellation`, `EscrowService`, `EscrowRepository`, `PayPalGateway`, `CpBookingService.cancel` |
 | **Test** | `aDeclinedRefundIsSentAgainByTheFrontDesk`, `aRefundWithoutAnAnswerIsAskedForAgainWithTheSameKey`, `theGuestCancelsBeforeTheCheckInDay`, `moneyThatIsWithTheProviderBlocksTheCancellation`, `PayPalGatewayTests` |
-| **Còn lại** | PayPal thật và chuyển tiền cho provider ngày check-in (M2-07.5); CP tạo topic `rs.booking.cancel.response`; kiểm trên `main` |
+| **Còn lại** | PayPal thật và chuyển tiền cho provider ngày check-in (M2-07.5); kiểm trên `main` |
 
 ## 🔗 Liên kết kiến thức
 - [[sandbox/status-tracking|Status Tracking chung]]

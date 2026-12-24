@@ -4,12 +4,12 @@ tags: [moc, planning, milestone-2, domain, pps]
 domain: I06
 status: In Progress
 created: 2026-12-21
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 # 🚀 PLAN-M2-16 - I06 Rollout (Mục lục)
 
 > [!abstract] TL;DR
-> Không cần secret mới. Rating chờ CP báo có dữ liệu mẫu. Các bước chung ở [[sandbox/planning/plan-milestone-2/plan-m2-13-i03-properties-search/06-rollout/05-release-all-domains|Phát hành I03 đến I06]].
+> Không cần secret mới. CP đã có dữ liệu mẫu nên Rating merge được. Các bước chung ở [[sandbox/planning/plan-milestone-2/plan-m2-13-i03-properties-search/06-rollout/05-release-all-domains|Phát hành I03 đến I06]].
 
 **Điều hướng:** ⬆ [[sandbox/planning/plan-milestone-2/plan-m2-16-i06-ratings-event/00-index|PLAN-M2-16]]
 
@@ -19,9 +19,8 @@ updated: 2026-12-23
 |---|---|---|
 | S1 | Xong bước S1, S2 của I03 (biến, topic) | Luong Chi Bach |
 | S2 | Merge, deploy `pps-event-notification-service` #5 ở Máy 2 | Luong Chi Bach |
-| S3 | CP báo dữ liệu mẫu đã lên | Team CP |
-| S4 | Merge, deploy `pps-rating-service` #6 ở Máy 1 | Luong Chi Bach |
-| S5 | Kiểm trên `main` | Luong Chi Bach, Tran Dinh Hai |
+| S3 | Merge, deploy `pps-rating-service` #6 ở Máy 1 | Luong Chi Bach |
+| S4 | Kiểm trên `main` | Luong Chi Bach, Tran Dinh Hai |
 
 ## Danh sách
 

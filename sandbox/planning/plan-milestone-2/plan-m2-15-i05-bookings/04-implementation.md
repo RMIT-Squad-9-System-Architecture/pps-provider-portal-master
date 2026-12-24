@@ -4,7 +4,7 @@ tags: [planning, milestone-2, domain, pps]
 domain: I05
 status: In Progress
 created: 2026-12-21
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 # 🛠️ PLAN-M2-15 - I05 Triển khai
 
@@ -43,7 +43,7 @@ flowchart LR
     style INV fill:#fdebd0,stroke:#e67e22,color:#1a1a1a
 ```
 
-Cần từ I01: S5-07, S5-09 để màn chạy trên server; S5-22 để có tên provider. Cần từ CP: topic `rs.booking.*.response` và `rs.booking.outcome` do CP tạo.
+Cần từ I01: S5-07, S5-09 để màn chạy trên server; S5-22 để có tên provider. Cần từ CP: topic `rs.booking.*.response` và `rs.booking.outcome`, CP đã tạo ngày 2026-12-23.
 
 ## Bản đồ code
 

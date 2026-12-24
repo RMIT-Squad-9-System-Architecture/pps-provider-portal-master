@@ -4,7 +4,7 @@ tags: [planning, milestone-2, domain, pps]
 domain: I03
 status: In Progress
 created: 2026-12-23
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 # 🧪 PLAN-M2-13 - Kiểm Kafka cho I03, I05, I06
 
@@ -17,7 +17,7 @@ updated: 2026-12-23
 > [!warning] Trước khi chạy trên server
 > - Kafka dùng chung với CP: báo kênh squad. Sau khi CP nối thật thì không chạy `book`, `cancel`, `favorite` nữa.
 > - `book` tạo một booking thật trong danh sách của `owner.vn`, tên khách `Smoke Test`. Kiểm xong thì chạy `cancel`.
-> - Topic trả lời do CP tạo phải có sẵn.
+> - Topic của CP đã có đủ. Topic của PP có sau khi chạy `create-topics.sh`.
 
 ## Lấy script
 
@@ -56,7 +56,7 @@ select status, due_at from event_favorite_schedule where favorite_id = '<favorit
 
 | Thấy | Xem |
 |---|---|
-| `NO ANSWER on ...` | Service có `healthy` không; CP đã tạo topic `.response` chưa; log có `Outbox message ... not sent` không |
+| `NO ANSWER on ...` | Service có `healthy` không; `create-topics.sh` đã chạy chưa; log có `Outbox message ... not sent` không |
 | `ROOM_NOT_FOUND` | Catalogue đã seed chưa, Booking đã nhận event phòng chưa |
 | `INVALID_REQUEST` | Tin sai contract: xem bảng `message_quarantine` của service |
 

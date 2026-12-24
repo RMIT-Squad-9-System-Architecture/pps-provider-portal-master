@@ -4,7 +4,7 @@ tags: [planning, milestone-2, domain, pps]
 domain: I06
 status: In Progress
 created: 2026-12-21
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 # 📍 PLAN-M2-16 - I06 Status Tracking
 
@@ -40,7 +40,7 @@ updated: 2026-12-23
 | **Làm được** | Topic của I06 khai báo trong `topics.txt`; `owner.vn` có 24 đánh giá mẫu, `owner.th` có 8 |
 | **Code** | `RatingSeeder`; `pps-deploy`: `topics.txt`, `PPS_SEED_ENABLED` ở Máy 1 |
 | **Test** | `theDemoNumbersMatchACountByHand` |
-| **Còn lại** | Merge Rating sau khi CP báo dữ liệu mẫu đã lên (comment ở [PR #6](https://github.com/RMIT-Squad-9-System-Architecture/pps-rating-service/pull/6)); nếu không, câu trả lời đầu tiên của CP đưa số mẫu về 0 |
+| **Còn lại** | Kiểm trên `main`. CP báo dữ liệu mẫu đã lên server ngày 2026-12-23 ([PR #6](https://github.com/RMIT-Squad-9-System-Architecture/pps-rating-service/pull/6)) |
 
 ### S5-47 Điểm tổng, bình luận
 
@@ -76,7 +76,7 @@ updated: 2026-12-23
 | **Làm được** | Gửi yêu cầu, ghép trả lời, gửi lại sau 2, 4, 8 giây, tối đa 4 lần; CP im lặng thì vẫn hiện số cũ |
 | **Code** | `RequestService`, `RequestSender`, `AnswerListener`, `AnswerService` |
 | **Test** | `aSilentCpGetsFourSendsAndTheOldNumbersStay`, `anErrorOfCpIsRetriedOnlyWhenItCanBe`, `wrongAndRepeatedAnswersChangeNothing` |
-| **Còn lại** | CP tạo 3 topic `rs.rating.*.request`; thử với CP thật |
+| **Còn lại** | Thử với CP thật |
 
 ### S5-51 Nhận yêu thích sự kiện
 

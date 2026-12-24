@@ -4,7 +4,7 @@ tags: [planning, milestone-2, domain, pps]
 domain: I05
 status: In Progress
 created: 2026-12-21
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 # 📦 PLAN-M2-15 - I05 Deploy và migration
 
@@ -19,7 +19,7 @@ Flyway chạy cho `booking_global`, rồi `booking_vn`, `booking_th`. Flyway t�
 
 ## Deploy service
 
-Bình thường: merge vào `main` → CI build image → `pps-deploy` đưa lên Máy 1 rồi Máy 2. Khi GitHub Actions hết phút: deploy tay, xem [[sandbox/planning/plan-milestone-2/plan-m2-13-i03-properties-search/06-rollout/05-release-all-domains|Phát hành I03 đến I06]]. Trong lúc đổi, bản còn lại vẫn nhận yêu cầu của CP.
+Merge vào `main` → CI build image → `pps-deploy` đưa lên Máy 1 rồi Máy 2. Thứ tự và cách kiểm: [[sandbox/planning/plan-milestone-2/plan-m2-13-i03-properties-search/06-rollout/05-release-all-domains|Phát hành I03 đến I06]]. Trong lúc đổi, bản còn lại vẫn nhận yêu cầu của CP.
 
 ## Thứ tự bật
 

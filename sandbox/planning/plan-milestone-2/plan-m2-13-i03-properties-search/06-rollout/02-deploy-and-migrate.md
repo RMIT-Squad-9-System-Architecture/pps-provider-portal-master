@@ -4,7 +4,7 @@ tags: [planning, milestone-2, domain, pps]
 domain: I03
 status: In Progress
 created: 2026-12-21
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 # 📦 PLAN-M2-13 - I03 Deploy và migration
 
@@ -19,7 +19,7 @@ Flyway chạy cho `catalogue_global`, rồi `catalogue_vn`, `catalogue_th`. Sear
 
 ## Deploy service
 
-Bình thường: merge vào `main` → CI build image → `pps-deploy` đưa lên máy. Khi GitHub Actions hết phút: deploy tay, xem [[sandbox/planning/plan-milestone-2/plan-m2-13-i03-properties-search/06-rollout/05-release-all-domains|Phát hành I03 đến I06]]. Catalogue chạy một bản ở Máy 1; Search chạy hai bản ở Máy 1, Máy 2.
+Merge vào `main` → CI build image → `pps-deploy` đưa lên máy. Thứ tự và cách kiểm: [[sandbox/planning/plan-milestone-2/plan-m2-13-i03-properties-search/06-rollout/05-release-all-domains|Phát hành I03 đến I06]]. Catalogue chạy một bản ở Máy 1; Search chạy hai bản ở Máy 1, Máy 2.
 
 ## Thứ tự bật
 

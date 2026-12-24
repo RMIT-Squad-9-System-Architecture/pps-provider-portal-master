@@ -5,7 +5,7 @@ aliases: [PLAN-M2-13, I03 Properties & Search]
 domain: I03
 status: In Progress
 created: 2026-12-20
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 # 🏨 PLAN-M2-13 - I03 Properties & Search (Mục lục)
 
@@ -31,7 +31,7 @@ updated: 2026-12-23
 
 ## 📊 Trạng thái
 
-🟡 In Progress (2026-12-23). Xong backend 11/11 task, chờ review; topic trả lời của Search do CP tạo. Merge, deploy và tự kiểm cả I03 đến I06: [[sandbox/planning/plan-milestone-2/plan-m2-13-i03-properties-search/06-rollout/05-release-all-domains|Phát hành I03 đến I06]]. Chi tiết: [[sandbox/planning/plan-milestone-2/plan-m2-13-i03-properties-search/07-status-tracking|Status Tracking]].
+🟡 In Progress (2026-12-23). Xong backend 11/11 task, chờ review. Merge, deploy và tự kiểm cả I03 đến I06: [[sandbox/planning/plan-milestone-2/plan-m2-13-i03-properties-search/06-rollout/05-release-all-domains|Phát hành I03 đến I06]]. Chi tiết: [[sandbox/planning/plan-milestone-2/plan-m2-13-i03-properties-search/07-status-tracking|Status Tracking]].
 
 > [!note] Thứ tự làm
 > Plan này được viết **sau** khi code Catalogue, và cập nhật theo từng phần khi ảnh, Search xong.

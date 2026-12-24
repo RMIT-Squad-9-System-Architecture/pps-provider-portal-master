@@ -4,12 +4,12 @@ tags: [planning, milestone-2, domain, pps]
 domain: I03
 status: In Progress
 created: 2026-12-23
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 # 🚚 PLAN-M2-13 - Phát hành I03 đến I06
 
 > [!abstract] TL;DR
-> Một trang cho cả bốn domain của Tran Dinh Hai: merge gì trước, chuẩn bị gì trên server, deploy tay thế nào khi GitHub Actions hết phút.
+> Một trang cho cả bốn domain của Tran Dinh Hai: merge gì trước, chuẩn bị gì trên server, kiểm gì sau mỗi lần deploy.
 > Bắt đầu **sau khi I01 xong bước 8** của runbook trong [#27](https://github.com/RMIT-Squad-9-System-Architecture/pps-deploy/pull/27). Chưa bước nào ở đây được chạy trên server.
 
 **Điều hướng:** ⬆ [[sandbox/planning/plan-milestone-2/plan-m2-13-i03-properties-search/06-rollout/00-index|06-rollout]] · [[sandbox/planning/plan-milestone-2/plan-m2-13-i03-properties-search/06-rollout/06-kafka-smoke-test|Kiểm Kafka]]
@@ -21,10 +21,9 @@ flowchart LR
     A["I01 xong bước 8<br/>và S5-09"] --> B["Biến ENV_M1, ENV_M2<br/>rồi Deploy #26"]
     B --> C["Topic, pg_trgm"]
     C --> D["Catalogue #4"] --> E["Booking #5"] --> F["Event #5"] --> G["Search #5"]
-    G --> H["Rating #6<br/>chờ CP có dữ liệu mẫu"]
+    G --> H["Rating #6"]
     I["Client #8"] --> J["UI #9"]
     style A fill:#fdebd0,stroke:#e67e22,color:#1a1a1a
-    style H fill:#fdebd0,stroke:#e67e22,color:#1a1a1a
     style B fill:#1F618D,stroke:#154360,color:#ffffff
 ```
 
@@ -35,11 +34,11 @@ flowchart LR
 | 3 | `pps-booking-service` [#5](https://github.com/RMIT-Squad-9-System-Architecture/pps-booking-service/pull/5) | S5-09 [#4](https://github.com/RMIT-Squad-9-System-Architecture/pps-booking-service/pull/4) | Dữ liệu mẫu cần phòng mẫu của Catalogue |
 | 4 | `pps-event-notification-service` [#5](https://github.com/RMIT-Squad-9-System-Architecture/pps-event-notification-service/pull/5) | S5-09 [#4](https://github.com/RMIT-Squad-9-System-Architecture/pps-event-notification-service/pull/4) | Không chờ service nào |
 | 5 | `pps-search-service` [#5](https://github.com/RMIT-Squad-9-System-Architecture/pps-search-service/pull/5) | S5-09 [#4](https://github.com/RMIT-Squad-9-System-Architecture/pps-search-service/pull/4), `pg_trgm` | Thiếu `pg_trgm` thì không khởi động |
-| 6 | `pps-rating-service` [#6](https://github.com/RMIT-Squad-9-System-Architecture/pps-rating-service/pull/6) | S5-09 [#5](https://github.com/RMIT-Squad-9-System-Architecture/pps-rating-service/pull/5), CP báo có dữ liệu mẫu | Xem cảnh báo dưới |
+| 6 | `pps-rating-service` [#6](https://github.com/RMIT-Squad-9-System-Architecture/pps-rating-service/pull/6) | S5-09 [#5](https://github.com/RMIT-Squad-9-System-Architecture/pps-rating-service/pull/5) | CP đã có dữ liệu mẫu, xem ghi chú dưới |
 | 7 | `pps-provider-client` [#9](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-client/pull/9) | [#8](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-client/pull/8) | Không chờ backend: màn vẫn dùng mock |
 
-> [!warning] Rating chờ CP
-> Team CP nhắn ở [#6](https://github.com/RMIT-Squad-9-System-Architecture/pps-rating-service/pull/6): đừng nối PP với CP thật tới khi CP báo dữ liệu mẫu (24 đánh giá cho `owner.vn`, 8 cho `owner.th`) đã lên. Rating hỏi CP mỗi 10 phút và khi mở màn, nên câu trả lời đầu tiên của CP sẽ đưa số mẫu về 0. Không hỏng dữ liệu: CP có mẫu thì lần hỏi sau có số lại.
+> [!note] Rating không còn chờ CP
+> Team CP báo ngày 2026-12-23 ở [#6](https://github.com/RMIT-Squad-9-System-Architecture/pps-rating-service/pull/6): dữ liệu mẫu đã có trên server CP (24 đánh giá cho `owner.vn`, 8 cho `owner.th`), và 3 topic `rs.rating.*.request` đã có. Hai server chưa thử trao đổi qua Kafka, vì 3 topic `rs.rating.*.response` của PP chỉ có sau bước 2.
 
 > [!warning] Sau khi S5-09 merge
 > Catalogue, Booking, Search, Rating phải gộp `main` mới rồi mới merge được: chuyển sang `pps-security-lib`, bỏ token giả. Tran Dinh Hai làm việc này.
@@ -102,9 +101,9 @@ scripts/create-db-users.sh m6
 
 **Kiểm:** 15 dòng `OK`, không có `FAIL`.
 
-## Bước 4. CI bằng tay trước mỗi lần merge
+## Bước 4. CI xanh trước mỗi lần merge
 
-GitHub Actions hết phút, nên PR đỏ với câu "job was not started" không phải lỗi code. Cần Docker đang chạy.
+CI tự chạy trên runner của PP ở Máy 3, xem [[sandbox/planning/plan-milestone-2/plan-m2-18-cicd-pipeline-fallback/00-index|PLAN-M2-18]]. Mỗi lúc chỉ một job, nên nhiều PR cùng lúc thì xếp hàng. Muốn chạy ở laptop thì cần Docker:
 
 | Repo | Lệnh | Kết quả lần cuối ở laptop |
 |---|---|---|
@@ -114,33 +113,30 @@ GitHub Actions hết phút, nên PR đỏ với câu "job was not started" khôn
 | Search | Như trên | 19/19 |
 | Event Notification | Như trên | 11/11 |
 | Client | `npm ci && npm run lint && npm run build && npm test` | 53/53 |
-| Deploy | `bash tests/scripts-smoke.sh` | Đạt, trước khi gộp #27 |
+| Deploy | `bash tests/scripts-smoke.sh` | 11/11, trước khi gộp #27 |
 
 - `mvn clean package` chạy đủ test. `-DskipTests` chỉ kiểm biên dịch, không thay được CI.
 - Sau S5-09, máy chạy cần `PACKAGES_TOKEN` (quyền `read:packages`) để tải `pps-security-lib`.
-- Số trên là trước khi gộp S5-09, nên phải chạy lại sau khi gộp.
+- Số trên chạy ngày 2026-12-24, sau khi gộp CI mới của `main` và trước khi gộp S5-09.
 
-## Bước 5. Deploy tay từng service
+## Bước 5. Merge là deploy
 
-Dùng `scripts/deploy-manual.sh` có từ #27: build image arm64 từ `main`, đẩy lên GHCR, đưa lên từng máy. Phải đứng ở `main` mới nhất của `pps-deploy`; điều kiện (`docker login`, `PACKAGES_TOKEN`, alias `m1d`, `m2d`, `m3d`) ghi trong runbook của #27.
+Merge vào `main` thì CI build image, đẩy lên GHCR và `pps-deploy` tự đưa lên máy, khoảng 4 phút. Xem ở tab **Actions** của `pps-deploy`.
 
-```bash
-bash scripts/deploy-manual.sh catalogue           # chỉ in lệnh, xem trước
-bash scripts/deploy-manual.sh catalogue --go      # làm thật
-```
+Merge một PR, chờ deploy xanh, kiểm xong mới sang PR tiếp theo:
 
-Merge một PR, deploy, kiểm xong mới sang PR tiếp theo:
-
-| # | Lệnh | Máy | Kiểm xong mới đi tiếp |
+| # | Service | Máy | Kiểm xong mới đi tiếp |
 |---|---|---|---|
-| 1 | `deploy-manual.sh catalogue --go` | M1 | `healthy`, log có `Seed checked` |
-| 2 | `deploy-manual.sh booking --go` | M1, M2 | `healthy` cả hai, log M1 có `Every seed booking is in place` |
-| 3 | `deploy-manual.sh event-notification --go` | M2 | `healthy` |
-| 4 | `deploy-manual.sh search --go` | M1, M2 | `healthy` cả hai |
-| 5 | `deploy-manual.sh rating --go` | M1 | `healthy` |
-| 6 | `deploy-manual.sh provider-client --go` | M3 | Mở được `app-pp` |
+| 1 | `catalogue` | M1 | `healthy`, log có `Seed checked` |
+| 2 | `booking` | M1, M2 | `healthy` cả hai, log M1 có `Every seed booking is in place` |
+| 3 | `event-notification` | M2 | `healthy` |
+| 4 | `search` | M1, M2 | `healthy` cả hai |
+| 5 | `rating` | M1 | `healthy` |
+| 6 | `provider-client` | M3 | Mở được `app-pp` |
 
 `scripts/status.sh` cho biết container nào `healthy`.
+
+**Dự phòng khi CI không chạy được:** `bash scripts/deploy-manual.sh <service> --go`, có từ #27. Bỏ `--go` thì chỉ in lệnh. Điều kiện ghi trong runbook của #27.
 
 ## Bước 6. Kiểm
 
@@ -154,7 +150,7 @@ Merge một PR, deploy, kiểm xong mới sang PR tiếp theo:
 
 ## Topic do CP tạo
 
-Thiếu topic nào thì service vẫn chạy, nhưng tin nằm chờ trong outbox hoặc request của CP không tới.
+CP đã tạo đủ 12 topic, mỗi topic 3 partition (Lam báo ngày 2026-12-23, kiểm trên broker).
 
 | Luồng | Topic của CP |
 |---|---|
@@ -165,11 +161,7 @@ Thiếu topic nào thì service vẫn chạy, nhưng tin nằm chờ trong outbo
 
 ## Quay lại
 
-`remote-deploy.sh` tự quay về bản trước nếu service không `healthy` trong 240 giây. Quay tay:
-
-```bash
-DEPLOY_TAG=sha-xxxxxxx bash scripts/deploy-manual.sh booking --go    # tag cũ, không build lại
-```
+`remote-deploy.sh` tự quay về bản trước nếu service không `healthy` trong 240 giây. Quay tay: chạy workflow **deploy** của `pps-deploy` với tag `sha-<7 ký tự>` cũ.
 
 Không cần quay ngược database: migration chỉ thêm bảng và cột.
 
