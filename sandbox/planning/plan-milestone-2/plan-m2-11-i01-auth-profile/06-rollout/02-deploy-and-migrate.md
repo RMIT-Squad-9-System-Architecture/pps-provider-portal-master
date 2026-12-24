@@ -4,7 +4,7 @@ tags: [planning, milestone-2, domain, pps]
 domain: I01
 status: In Progress
 created: 2026-12-21
-updated: 2026-12-22
+updated: 2026-12-24
 ---
 # PLAN-M2-11 - I01 Deploy và migration
 
@@ -13,11 +13,11 @@ updated: 2026-12-22
 
 **Điều hướng:** ⬆ [[sandbox/planning/plan-milestone-2/plan-m2-11-i01-auth-profile/06-rollout/00-index|06-rollout]]
 
-Người làm: Luong Chi Bach. Viết ngày 2026-12-22.
+Người làm: Luong Chi Bach. Viết ngày 2026-12-22, cập nhật 2026-12-24 (CI và deploy chạy trên runner tự host).
 
 Runbook này đổi ba thứ cùng lúc: mỗi service có user Eureka riêng, mỗi service có user Redis riêng (user `default` bị tắt), và Account, Gateway, frontend bản mới. **Phải làm đúng thứ tự từ bước 1 tới bước 9.** Làm sai thứ tự thì container vẫn báo `healthy` nhưng Gateway không tìm thấy service.
 
-Đã thử trên laptop với container tạm: user Redis, cập nhật Discovery từ bản cũ lên bản mới, đăng nhập, đăng xuất. **Chưa thử** trên VM thật, image arm64, gửi mail, R2, Google và Kafka ACL.
+Đã thử trên laptop với container tạm: user Redis, cập nhật Discovery từ bản cũ lên bản mới, đăng nhập, đăng xuất. Image `linux/arm64` của Account, Gateway, web và 6 PR security filter đã build được trong CI (Discovery build lần đầu khi merge). **Chưa thử** trên VM thật, gửi mail, R2, Google và Kafka ACL.
 
 ## 0. Trước khi bắt đầu
 
@@ -33,7 +33,17 @@ source ../../.local/hosts.env      # cần TS_M4 cho phần kiểm Eureka
 # deploy lại một service và chờ xong: redeploy <service> <tag>
 redeploy() {
   [ -n "$2" ] || { echo "thiếu tag cho $1"; return 1; }
-  DEPLOY_TAG="$2" bash scripts/deploy-manual.sh "$1" --go
+  gh workflow run deploy.yml -R $D -f service=$1 -f tag=$2 || return 1
+  sleep 15
+  gh run watch -R $D --exit-status "$(gh run list -R $D -w deploy.yml -L 1 --json databaseId -q '.[0].databaseId')"
+}
+
+# sau khi merge: chờ CI trên main của repo, rồi lượt deploy nó gọi: wait_merge <repo>
+wait_merge() {
+  sleep 15
+  gh run watch -R $ORG/$1 --exit-status "$(gh run list -R $ORG/$1 -b main -w CI -L 1 --json databaseId -q '.[0].databaseId')" || return 1
+  sleep 15
+  gh run watch -R $D --exit-status "$(gh run list -R $D -w deploy.yml -L 1 --json databaseId -q '.[0].databaseId')"
 }
 
 # danh sách service đang đăng ký trên cả hai Eureka (dùng từ bước 4 trở đi)
@@ -48,24 +58,24 @@ eureka_list() {
 }
 ```
 
-### GitHub Actions hết phút: CI và deploy làm tay
+### CI và deploy chạy trên runner tự host
 
-Tổ chức đã dùng hết phút miễn phí tháng 12. Tới đầu tháng sau, workflow không chạy (merge xong CI đỏ là bình thường) và không có gì tự đẩy image hay deploy.
+Từ 2026-12-23, CI và deploy chạy trên runner `pp-m3-runner` ở Máy 3 (PLAN-M2-18), không tốn phút GitHub Actions. Merge vào `main` của một repo service là test, đẩy image và tự deploy.
 
-- Thay vào đó dùng `scripts/deploy-manual.sh <service>` (không có `--go` thì chỉ in lệnh). Script có trên `main` sau khi merge `pps-deploy` #27.
-- Người chạy cần: `docker login ghcr.io` (quyền `write:packages`), `export PACKAGES_TOKEN=...` (`read:packages`), đủ `.secrets/env-m1` tới `env-m4`, và alias SSH `m1d` tới `m4d` vào được user `deploy`. Tài liệu squad mới có `m1d`, `m2d`, `m3d`: **Máy 4 cần thêm đường vào user `deploy` trước bước 4**.
-- Script ghi đè `~/pps/.env` bằng file trong `.secrets/` (bản cũ giữ ở `~/pps/.env.bak-manual`), nên `.secrets/` phải đầy đủ và mới nhất.
+- Runner chạy mỗi lúc một job: nhiều merge cùng lúc thì job xếp hàng (`Queued`). Chờ deploy xanh rồi mới merge PR kế tiếp.
+- Máy 3 hỏng: đổi về runner GitHub theo [[sandbox/planning/plan-milestone-2/plan-m2-18-cicd-pipeline-fallback/03-rollout/09-runbook-switch-runner|Runbook đổi runner]] (tốn phút GitHub), hoặc dùng `scripts/deploy-manual.sh <service>` (không có `--go` thì chỉ in lệnh). Script cần `docker login ghcr.io` (quyền `write:packages`), `PACKAGES_TOKEN` (`read:packages`), đủ `.secrets/env-m1` tới `env-m4` và alias SSH `m1d` tới `m4d` vào được user `deploy`; nó ghi đè `~/pps/.env` bằng file trong `.secrets/`.
 
 ### Việc phải xong trước
 
-- [ ] Đã kiểm (CI cũ; Account kiểm tay, xem comment trên PR) và đã review: `pps-deploy` #27, `pps-discovery-service` #4, `pps-gateway-service` #5, `pps-account-service` #4, `pps-provider-client` #8.
+- [ ] CI xanh và đã review: `pps-deploy` #27, `pps-discovery-service` #4, `pps-gateway-service` #5, `pps-account-service` #4, `pps-provider-client` #8.
 - [ ] Năm PR chứa đúng commit sắp deploy (người push điền SHA). Lệch một dòng thì **dừng**, vì Discovery hay Account bản cũ đi với Compose mới sẽ làm service rớt khỏi Eureka:
 
 ```bash
-for x in "pps-deploy 27 f03a24d" "pps-discovery-service 4 6a6f11f" "pps-gateway-service 5 704df3d" \
-         "pps-account-service 4 23dd04d" "pps-provider-client 8 436ba62"; do
+for x in "pps-deploy 27 c8aefa0" "pps-discovery-service 4 61ad72f" "pps-gateway-service 5 a8a3409" \
+         "pps-account-service 4 37b555d" "pps-provider-client 8 d915fde"; do
   set -- $x; echo "$1 #$2: cần $3, đang $(gh pr view $2 -R $ORG/$1 --json headRefOid -q '.headRefOid[0:7]')"; done
 ```
+- [ ] Từ bây giờ tới hết bước 9, **không merge** 6 PR security filter (S5-09) và PR service của Tran Dinh Hai: merge là tự deploy. PR filter của Rating, Search, PMS Integration vào trước `pps-deploy` #27 thì service không khởi động được (thiếu `GATEWAY_SERVICE_SECRET_*`). Catalogue #4, Booking #5, Search #5 của Hải cần biến database VN, TH mà chỉ `pps-deploy` #26 khai.
 - [ ] Google Console, client `pp-web`, có hai redirect URI mới (Account không còn dùng địa chỉ callback cũ ở backend):
   - `https://app-pp.roomscanner.me/auth/google/callback`
   - `http://localhost:3000/auth/google/callback`
@@ -155,13 +165,12 @@ for m in 1 2 3 4; do gh secret set ENV_M$m -R $D < .secrets/env-m$m; done
 ## 4. pps-deploy, rồi Discovery ngay sau đó
 
 1. Merge `pps-deploy` #27. Việc này chưa deploy gì.
-2. Merge `pps-discovery-service` #4 **ngay sau đó**. Rồi chạy hai lệnh dưới đây: build, đẩy image và deploy `eureka-1`, `eureka-2` trên Máy 4.
+2. Merge `pps-discovery-service` #4 **ngay sau đó**. CI build image rồi tự deploy `eureka-1`, `eureka-2` trên Máy 4.
 
 Giữa hai việc này không được deploy service nào: service sẽ mang user mới, còn Eureka cũ không nhận.
 
 ```bash
-git switch main && git pull
-bash scripts/deploy-manual.sh discovery --go
+wait_merge pps-discovery-service   # CI hoặc deploy đỏ thì lệnh báo lỗi: dừng lại
 ```
 
 Có thể có vài giây `503` lúc hai Eureka đổi bản.
@@ -189,11 +198,11 @@ ssh m4 'cd /opt/pps/m4-shared && docker compose exec -T kafka sh -c "$(cat kafka
 
 Đúng thứ tự này. Gateway mới mà chưa có Account mới thì mọi API cần đăng nhập trả `503 AUTH_STATE_UNAVAILABLE`.
 
-**5a. Account.** Merge `pps-account-service` #4, rồi `bash scripts/deploy-manual.sh account --go` (Máy 1 rồi Máy 2).
+**5a. Account.** Merge `pps-account-service` #4, rồi `wait_merge pps-account-service` (deploy Máy 1 rồi Máy 2).
 
-**Kiểm:** `scripts/status.sh m1d m2d` thấy account `healthy`, và `eureka_list` vẫn có `ACCOUNT-SERVICE` 2. Nếu Account không lên vì sai mật khẩu `account_vn`, `account_th`: chạy lại `scripts/create-db-users.sh m6` (an toàn khi chạy lại).
+**Kiểm:** `scripts/status.sh m1d m2d` thấy account `healthy`, và `eureka_list` vẫn có `ACCOUNT-SERVICE` 2. Nếu Account không lên vì sai mật khẩu `account_vn`, `account_th`: chạy lại `scripts/create-db-users.sh m6` (an toàn khi chạy lại). Lượt deploy hỏng đã tự quay về bản cũ, nên sau đó phải `redeploy account sha-<7 ký tự đầu của commit merge>`.
 
-**5b. Gateway.** Merge `pps-gateway-service` #5, rồi `bash scripts/deploy-manual.sh gateway --go`.
+**5b. Gateway.** Merge `pps-gateway-service` #5, rồi `wait_merge pps-gateway-service`.
 
 **Kiểm:**
 
@@ -207,7 +216,7 @@ Dòng một có `UP`. Dòng hai có mã `INVALID_CREDENTIALS`. Nếu là `AUTH_S
 
 Từ đây Gateway không còn cổng 8080 trên Máy 4, chỉ gọi được qua `api-pp`. Trước đây ai gọi thẳng cổng này có thể giả địa chỉ IP của mình.
 
-**5c. Frontend.** Merge `pps-provider-client` #8, rồi `bash scripts/deploy-manual.sh provider-client --go`.
+**5c. Frontend.** Merge `pps-provider-client` #8, rồi `wait_merge pps-provider-client`.
 
 **Kiểm:**
 
@@ -217,7 +226,7 @@ curl -s https://app-pp.roomscanner.me/config.json; echo     # có PP_API_BASE_UR
 
 Sau đó mở `https://app-pp.roomscanner.me`: đăng nhập bằng một tài khoản mẫu, mở trang Profile, đăng xuất, thử đăng nhập Google.
 
-**Quay lại:** `redeploy <service> <tag cũ>`, theo thứ tự ngược: `provider-client`, `gateway`, `account`. Gateway và Account bản cũ khởi động được với Compose mới. Chưa thử Account bản cũ sau khi bản mới đã cập nhật schema database, nên ưu tiên sửa tiến.
+**Quay lại:** `redeploy <service> <tag cũ>`, theo thứ tự ngược: `provider-client`, `gateway`, `account`. Gateway và Account bản cũ khởi động được với Compose mới. Chưa thử Account bản cũ sau khi bản mới đã cập nhật schema database, nên ưu tiên sửa tiến. `main` của repo vẫn giữ code mới: lần merge kế tiếp vào repo đó sẽ deploy lại nó, nên quay lại lâu thì Revert PR.
 
 ## 6. Deploy lại sáu service còn lại bằng tag đang chạy
 
@@ -304,7 +313,7 @@ for p in 18771 18772; do printf 'user = "%s:%s"\n' "$U" "$P" |
 ## 9. Kết thúc
 
 - [ ] `scripts/status.sh`: mọi container `healthy`.
-- [ ] Báo squad được merge lại.
+- [ ] Báo squad được merge lại. Lúc này mới merge 6 PR security filter. Catalogue #4, Booking #5, Search #5 của Hải chờ thêm: `pps-deploy` #26 gỡ xung đột và merge, `ENV_M1`, `ENV_M2` có biến mới.
 - [ ] Cập nhật env pool với các biến mới.
 - [ ] Theo dõi 24 giờ, rồi xóa `compose.yaml.bak-i01`, `.env.bak-i01` trên Máy 6 và các bản sao trên laptop.
 - [ ] Mở PR nhỏ xóa `EUREKA_USERNAME`, `EUREKA_PASSWORD` khỏi `machines/m1`, `m2`, `m4`: cả `env.example`, hai dòng `EUREKA_*` trong `machines/m4/compose.yaml`, và vòng kiểm "EUREKA_USERNAME must be a required name" trong `tests/scripts-smoke.sh` (thiếu một chỗ thì CI đỏ).
