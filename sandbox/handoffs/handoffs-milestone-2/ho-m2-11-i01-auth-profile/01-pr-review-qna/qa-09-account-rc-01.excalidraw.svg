@@ -1,0 +1,75 @@
+<svg version="1.1" xmlns="http://www.w3.org/2000/svg" viewBox="20 -20 1420 945" width="1420" height="945">
+<defs><marker id="mB3261E" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="#B3261E" stroke-width="1.5"/></marker><marker id="m46526A" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="#46526A" stroke-width="1.5"/></marker></defs>
+<rect x="20" y="-20" width="1420" height="945" fill="#ffffff"/>
+<text x="40.0" y="25.5" font-family="Helvetica, Arial, sans-serif" font-size="26" fill="#0B1220" text-anchor="start">Đăng xuất trùng lúc refresh: hai cách khóa khác nhau thế nào</text>
+<text x="40.0" y="51.7" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#46526A" text-anchor="start">QA-09 | HO-M2-11 | pps-account-service PR#4 | T1: token cũ, T2: token mới | Thời gian đi từ trên xuống</text>
+<text x="40.0" y="99.6" font-family="Helvetica, Arial, sans-serif" font-size="20" fill="#0047AB" text-anchor="start">A. Code hiện tại: đăng xuất dùng lockForChildren()</text>
+<text x="190.0" y="133.7" font-family="Helvetica, Arial, sans-serif" font-size="16" fill="#0B1220" text-anchor="middle">Tab A: refresh</text>
+<text x="530.0" y="133.7" font-family="Helvetica, Arial, sans-serif" font-size="16" fill="#0B1220" text-anchor="middle">Tab B: đăng xuất</text>
+<rect x="40" y="150" width="300" height="74" rx="16" fill="#0047AB" stroke="#0047AB"/>
+<text x="190.0" y="180.9" font-family="Helvetica, Arial, sans-serif" font-size="16" fill="#FFFFFF" text-anchor="middle">1. lockForChildren()</text>
+<text x="190.0" y="205.0" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#FFFFFF" text-anchor="middle">FOR SHARE: vào được</text>
+<rect x="40" y="250" width="300" height="74" rx="16" fill="#0047AB" stroke="#0047AB"/>
+<text x="190.0" y="280.9" font-family="Helvetica, Arial, sans-serif" font-size="16" fill="#FFFFFF" text-anchor="middle">2. insertRefresh(), markReplaced()</text>
+<text x="190.0" y="305.0" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#FFFFFF" text-anchor="middle">Đã tạo T2 nhưng chưa commit</text>
+<line x1="190" y1="224" x2="190" y2="250" stroke="#46526A" stroke-width="2" marker-end="url(#m46526A)"/>
+<rect x="380" y="350" width="300" height="74" rx="16" fill="#00224F" stroke="#00224F"/>
+<text x="530.0" y="380.9" font-family="Helvetica, Arial, sans-serif" font-size="16" fill="#FFFFFF" text-anchor="middle">3. lockForChildren()</text>
+<text x="530.0" y="405.0" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#FFFFFF" text-anchor="middle">FOR SHARE: cũng vào được ngay</text>
+<rect x="380" y="450" width="300" height="74" rx="16" fill="#00224F" stroke="#00224F"/>
+<text x="530.0" y="480.9" font-family="Helvetica, Arial, sans-serif" font-size="16" fill="#FFFFFF" text-anchor="middle">4. revokeFamily() bắt đầu</text>
+<text x="530.0" y="505.0" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#FFFFFF" text-anchor="middle">Chỉ thấy T1, chưa thấy T2</text>
+<line x1="530" y1="424" x2="530" y2="450" stroke="#46526A" stroke-width="2" marker-end="url(#m46526A)"/>
+<rect x="40" y="550" width="300" height="74" rx="16" fill="#0047AB" stroke="#0047AB"/>
+<text x="190.0" y="580.9" font-family="Helvetica, Arial, sans-serif" font-size="16" fill="#FFFFFF" text-anchor="middle">5. COMMIT</text>
+<text x="190.0" y="605.0" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#FFFFFF" text-anchor="middle">T2 được lưu</text>
+<line x1="190" y1="324" x2="190" y2="550" stroke="#46526A" stroke-width="2" marker-end="url(#m46526A)"/>
+<rect x="380" y="650" width="300" height="74" rx="16" fill="#00224F" stroke="#00224F"/>
+<text x="530.0" y="680.9" font-family="Helvetica, Arial, sans-serif" font-size="16" fill="#FFFFFF" text-anchor="middle">6. Hủy T1, COMMIT</text>
+<text x="530.0" y="705.0" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#FFFFFF" text-anchor="middle">Không biết có T2</text>
+<line x1="530" y1="524" x2="530" y2="650" stroke="#46526A" stroke-width="2" marker-end="url(#m46526A)"/>
+<rect x="40" y="770" width="640" height="84" rx="16" fill="#B3261E" stroke="#B3261E"/>
+<text x="360.0" y="807.4" font-family="Helvetica, Arial, sans-serif" font-size="20" fill="#FFFFFF" text-anchor="middle">T2 vẫn còn hiệu lực</text>
+<text x="360.0" y="832.5" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#FFFFFF" text-anchor="middle">Đã đăng xuất nhưng phiên có thể mở lại</text>
+<text x="780.0" y="99.6" font-family="Helvetica, Arial, sans-serif" font-size="20" fill="#0047AB" text-anchor="start">B. Sau khi sửa: đăng xuất dùng lockForUpdate()</text>
+<text x="930.0" y="133.7" font-family="Helvetica, Arial, sans-serif" font-size="16" fill="#0B1220" text-anchor="middle">Tab A: refresh</text>
+<text x="1270.0" y="133.7" font-family="Helvetica, Arial, sans-serif" font-size="16" fill="#0B1220" text-anchor="middle">Tab B: đăng xuất</text>
+<rect x="780" y="150" width="300" height="74" rx="16" fill="#0047AB" stroke="#0047AB"/>
+<text x="930.0" y="180.9" font-family="Helvetica, Arial, sans-serif" font-size="16" fill="#FFFFFF" text-anchor="middle">1. lockForChildren()</text>
+<text x="930.0" y="205.0" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#FFFFFF" text-anchor="middle">FOR SHARE: vào được</text>
+<rect x="780" y="250" width="300" height="74" rx="16" fill="#0047AB" stroke="#0047AB"/>
+<text x="930.0" y="280.9" font-family="Helvetica, Arial, sans-serif" font-size="16" fill="#FFFFFF" text-anchor="middle">2. insertRefresh(), markReplaced()</text>
+<text x="930.0" y="305.0" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#FFFFFF" text-anchor="middle">Đã tạo T2 nhưng chưa commit</text>
+<line x1="930" y1="224" x2="930" y2="250" stroke="#46526A" stroke-width="2" marker-end="url(#m46526A)"/>
+<rect x="1120" y="350" width="300" height="74" rx="16" fill="#46526A" stroke="#46526A"/>
+<text x="1270.0" y="380.9" font-family="Helvetica, Arial, sans-serif" font-size="16" fill="#FFFFFF" text-anchor="middle">3. lockForUpdate()</text>
+<text x="1270.0" y="405.0" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#FFFFFF" text-anchor="middle">FOR NO KEY UPDATE: phải đứng chờ</text>
+<rect x="780" y="450" width="300" height="74" rx="16" fill="#0047AB" stroke="#0047AB"/>
+<text x="930.0" y="480.9" font-family="Helvetica, Arial, sans-serif" font-size="16" fill="#FFFFFF" text-anchor="middle">4. COMMIT</text>
+<text x="930.0" y="505.0" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#FFFFFF" text-anchor="middle">T2 được lưu, nhả khóa</text>
+<line x1="930" y1="324" x2="930" y2="450" stroke="#46526A" stroke-width="2" marker-end="url(#m46526A)"/>
+<rect x="1120" y="550" width="300" height="74" rx="16" fill="#00224F" stroke="#00224F"/>
+<text x="1270.0" y="580.9" font-family="Helvetica, Arial, sans-serif" font-size="16" fill="#FFFFFF" text-anchor="middle">5. Lấy được khóa</text>
+<text x="1270.0" y="605.0" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#FFFFFF" text-anchor="middle">Giờ mới đi tiếp</text>
+<line x1="1270" y1="424" x2="1270" y2="550" stroke="#46526A" stroke-width="2" marker-end="url(#m46526A)"/>
+<rect x="1120" y="650" width="300" height="74" rx="16" fill="#00224F" stroke="#00224F"/>
+<text x="1270.0" y="680.9" font-family="Helvetica, Arial, sans-serif" font-size="16" fill="#FFFFFF" text-anchor="middle">6. revokeFamily()</text>
+<text x="1270.0" y="705.0" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#FFFFFF" text-anchor="middle">Thấy và hủy cả T1 lẫn T2</text>
+<line x1="1270" y1="624" x2="1270" y2="650" stroke="#46526A" stroke-width="2" marker-end="url(#m46526A)"/>
+<rect x="780" y="770" width="640" height="84" rx="16" fill="#12693A" stroke="#12693A"/>
+<text x="1100.0" y="807.4" font-family="Helvetica, Arial, sans-serif" font-size="20" fill="#FFFFFF" text-anchor="middle">T1 và T2 đều bị hủy</text>
+<text x="1100.0" y="832.5" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#FFFFFF" text-anchor="middle">Đăng xuất là hết phiên</text>
+<text x="40.0" y="900.7" font-family="Helvetica, Arial, sans-serif" font-size="16" fill="#0B1220" text-anchor="start">Chú giải</text>
+<rect x="130" y="885" width="30" height="20" rx="5" fill="#0047AB" stroke="#0047AB"/>
+<text x="170.0" y="899.7" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#0B1220" text-anchor="start">Refresh</text>
+<rect x="260" y="885" width="30" height="20" rx="5" fill="#00224F" stroke="#00224F"/>
+<text x="300.0" y="899.7" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#0B1220" text-anchor="start">Đăng xuất</text>
+<rect x="410" y="885" width="30" height="20" rx="5" fill="#46526A" stroke="#46526A"/>
+<text x="450.0" y="899.7" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#0B1220" text-anchor="start">Đứng chờ khóa</text>
+<rect x="590" y="885" width="30" height="20" rx="5" fill="#B3261E" stroke="#B3261E"/>
+<text x="630.0" y="899.7" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#0B1220" text-anchor="start">Kết quả sai</text>
+<rect x="750" y="885" width="30" height="20" rx="5" fill="#12693A" stroke="#12693A"/>
+<text x="790.0" y="899.7" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#0B1220" text-anchor="start">Kết quả đúng</text>
+<line x1="910" y1="895" x2="950" y2="895" stroke="#46526A" stroke-width="2" marker-end="url(#m46526A)"/>
+<text x="960.0" y="899.7" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#0B1220" text-anchor="start">Bước kế tiếp của cùng một tab</text>
+</svg>

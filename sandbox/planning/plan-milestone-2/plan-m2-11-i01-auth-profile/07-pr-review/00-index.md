@@ -22,3 +22,16 @@ updated: 2026-12-24
 |---|---|---|
 | 01 | [[sandbox/planning/plan-milestone-2/plan-m2-11-i01-auth-profile/07-pr-review/01-pr-list-and-merge-order\|Danh sách PR và thứ tự merge]] | 12 PR, thứ tự merge, điều kiện trước khi merge |
 | 02 | [[sandbox/planning/plan-milestone-2/plan-m2-11-i01-auth-profile/07-pr-review/02-summary\|Tóm tắt review]] | Quy trình review, bảng trạng thái 12 PR, mẫu bảng comment |
+| 03 | [[sandbox/planning/plan-milestone-2/plan-m2-11-i01-auth-profile/07-pr-review/03-pps-deploy-pr-27\|pps-deploy#27]] | 2 comment: 0 🔴, 1 🟡, 1 ⚪ |
+| 04 | [[sandbox/planning/plan-milestone-2/plan-m2-11-i01-auth-profile/07-pr-review/04-pps-discovery-service-pr-4\|pps-discovery-service#4]] | 1 comment: 0 🔴, 0 🟡, 1 ⚪ |
+| 05 | [[sandbox/planning/plan-milestone-2/plan-m2-11-i01-auth-profile/07-pr-review/05-pps-account-service-pr-4\|pps-account-service#4]] | 12 comment: 2 🔴, 8 🟡, 2 ⚪. Đã sửa 3; còn cả 2 🔴 |
+| 06 | [[sandbox/planning/plan-milestone-2/plan-m2-11-i01-auth-profile/07-pr-review/06-pps-gateway-service-pr-5\|pps-gateway-service#5]] | 3 comment: 0 🔴, 3 🟡, 0 ⚪. RC-01 chờ Submit review; chưa sửa cái nào |
+| 07 | [[sandbox/planning/plan-milestone-2/plan-m2-11-i01-auth-profile/07-pr-review/07-pps-provider-client-pr-8\|pps-provider-client#8]] | 2 comment: 1 🔴, 1 🟡, 0 ⚪. RC-01, RC-02 đã đăng, chờ sửa; RC-02 cần cập nhật SDD 01 |
+| 08 | [[sandbox/planning/plan-milestone-2/plan-m2-11-i01-auth-profile/07-pr-review/08-pps-catalogue-service-pr-5\|pps-catalogue-service#5]] | 1 comment: 0 🔴, 1 🟡, 0 ⚪. Đã đăng, chờ sửa |
+| 09 | [[sandbox/planning/plan-milestone-2/plan-m2-11-i01-auth-profile/07-pr-review/09-pps-booking-service-pr-4\|pps-booking-service#4]] | 1 comment: 0 🔴, 1 🟡, 0 ⚪. Đã đăng, chờ sửa |
+| 10 | [[sandbox/planning/plan-milestone-2/plan-m2-11-i01-auth-profile/07-pr-review/10-pps-search-service-pr-4\|pps-search-service#4]] | 1 comment: 0 🔴, 1 🟡, 0 ⚪. Đã đăng, chờ sửa |
+| 11 | [[sandbox/planning/plan-milestone-2/plan-m2-11-i01-auth-profile/07-pr-review/11-pps-rating-service-pr-5\|pps-rating-service#5]] | 1 comment: 0 🔴, 1 🟡, 0 ⚪. Đã đăng, chờ sửa |
+| 12 | [[sandbox/planning/plan-milestone-2/plan-m2-11-i01-auth-profile/07-pr-review/12-pps-event-notification-service-pr-4\|pps-event-notification-service#4]] | 1 comment: 0 🔴, 1 🟡, 0 ⚪. Đã đăng, chờ sửa |
+| 13 | [[sandbox/planning/plan-milestone-2/plan-m2-11-i01-auth-profile/07-pr-review/13-pps-pms-integration-service-pr-4\|pps-pms-integration-service#4]] | 1 comment: 0 🔴, 1 🟡, 0 ⚪. Đã đăng, chờ sửa |
+| 14 | [[sandbox/planning/plan-milestone-2/plan-m2-11-i01-auth-profile/07-pr-review/14-pps-security-lib-pr-2\|pps-security-lib#2]] | 0 comment: 0 🔴, 0 🟡, 0 ⚪ |
+| 15 | [[sandbox/planning/plan-milestone-2/plan-m2-11-i01-auth-profile/07-pr-review/15-pps-provider-portal-master-pr-305\|pps-provider-portal-master#305]] | 3 comment: 0 🔴, 3 🟡, 0 ⚪ |

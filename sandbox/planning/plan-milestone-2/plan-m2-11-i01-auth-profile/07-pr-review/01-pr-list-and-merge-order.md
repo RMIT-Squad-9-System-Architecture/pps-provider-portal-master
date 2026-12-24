@@ -28,8 +28,8 @@ CI và deploy chạy trên runner ở Máy 3, nên **merge vào `main` là tự 
 |---|---|---|---|---|---|---|
 | 1 | [pps-deploy PR#27](https://github.com/RMIT-Squad-9-System-Architecture/pps-deploy/pull/27) | S5-25: I01 infra: secrets, per-service Eureka and Redis users, Account topic, rollout | 21 file, +632 -152 | `feature/minh/s5-25-i01-infra` | `c8aefa0` | ✅ Khớp |
 | 2 | [pps-discovery-service PR#4](https://github.com/RMIT-Squad-9-System-Architecture/pps-discovery-service/pull/4) | S5-06: Discovery: evict a dead instance in seconds, self-preservation off | 14 file, +785 -15 | `feature/minh/i01-discovery` | `61ad72f` | ✅ Khớp |
-| 3 | [pps-account-service PR#4](https://github.com/RMIT-Squad-9-System-Architecture/pps-account-service/pull/4) | I01: Auth & Profile: Account Service (integration PR, starts with S5-09) | 81 file, +11898 -40 | `feature/minh/s5-09-security-lib` | `37b555d` | ✅ Khớp |
-| 4 | [pps-gateway-service PR#5](https://github.com/RMIT-Squad-9-System-Architecture/pps-gateway-service/pull/5) | I01: Gateway: routes, token check, revocation, rate limit, partner key (S5-06, 07, 08, 10, 11) | 38 file, +2629 -38 | `feature/minh/i01-gateway` | `a8a3409` | ✅ Khớp |
+| 3 | [pps-account-service PR#4](https://github.com/RMIT-Squad-9-System-Architecture/pps-account-service/pull/4) | I01: Auth & Profile: Account Service (integration PR, starts with S5-09) | 81 file, +11898 -40 | `feature/minh/s5-09-security-lib` | `ff32a62` | ✅ Khớp |
+| 4 | [pps-gateway-service PR#5](https://github.com/RMIT-Squad-9-System-Architecture/pps-gateway-service/pull/5) | I01: Gateway: routes, token check, revocation, rate limit, partner key (S5-06, 07, 08, 10, 11) | 38 file, +2629 -38 | `feature/minh/i01-gateway` | `0e634b5` | ✅ Khớp |
 | 5 | [pps-provider-client PR#8](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-client/pull/8) | I01: Client: Auth and Profile against the real Account Service | 83 file, +3111 -205 | `fix/minh/error-body-and-codes` | `d915fde` | ✅ Khớp |
 
 ## 3. Nhóm 2: chỉ merge sau khi xong cả hướng dẫn, tới bước 9

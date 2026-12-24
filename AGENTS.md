@@ -293,7 +293,7 @@ Mọi thư mục dùng để chứa tài liệu Markdown phải có `00-index.md
 
 1. **PIC (tác giả PR) không được viết vào `pr-review/`.** PIC chỉ sửa code trên branch của PR và trả lời comment ngay trên PR. Claude làm việc cho PIC cũng theo quy tắc này: không tạo, sửa hay xóa file trong folder đó.
 2. **Luồng comment:** reviewer ghi nháp vào bảng trong `pr-review/` → duyệt lại → đưa lên PR → PIC sửa và trả lời trên PR → reviewer kiểm lại rồi cập nhật bảng. Claude chỉ đăng comment, approve hay request changes lên PR khi reviewer yêu cầu rõ.
-3. **Comment trong `pr-review/` bắt buộc dạng bảng**, mỗi comment một dòng, không viết thành đoạn văn hay danh sách. Đủ các cột: Mã (`RC-NN`), File:dòng, Khía cạnh (K1 → K10), Mức (🔴 / 🟡 / ⚪), Vấn đề, Đề xuất sửa, Link PR, Trạng thái. Mỗi PR một note `NN-<repo>-pr-<số>.md`. Hỏi đáp cũng ghi thành bảng, không trộn vào bảng comment.
+3. **Comment trong `pr-review/` bắt buộc dạng bảng**, mỗi comment một dòng, không viết thành đoạn văn hay danh sách. Đủ các cột: Mã (`RC-NN`), File:dòng, Khía cạnh (K1 → K10), Mức (🔴 / 🟡 / ⚪), Vấn đề, Đề xuất sửa, Link PR, Trạng thái. Mỗi PR một note `NN-<repo>-pr-<số>.md`. Hỏi đáp không trộn vào bảng comment: mỗi câu hỏi hay chủ đề một file `qa-NN-<slug>.md` trong `NN-pr-review-qna/`, kèm một dòng trong bảng `01-qna-log`.
 4. **Khía cạnh và mức** theo [[technical-documents/codestyles/01-pr-review-checklist|PR Review Checklist]]. Còn 🔴 đang mở thì không approve.
 5. **Trạng thái review** của từng PR chỉ ghi ở note `02-summary` của folder; thêm hay đóng comment thì cập nhật cùng đợt.
 
