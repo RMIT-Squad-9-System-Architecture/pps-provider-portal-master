@@ -5,7 +5,7 @@ aliases: [PLAN-M2-11, I01 Auth & Profile]
 domain: I01
 status: In Progress
 created: 2026-12-20
-updated: 2026-12-22
+updated: 2026-12-24
 ---
 # 🔐 PLAN-M2-11 - I01 Auth & Profile (Mục lục)
 
@@ -27,8 +27,10 @@ updated: 2026-12-22
 | 05 | [[sandbox/planning/plan-milestone-2/plan-m2-11-i01-auth-profile/05-test-and-dod\|Kiểm và DoD]] | Test case, kiểm local và thật, DoD |
 | 06 | [[sandbox/planning/plan-milestone-2/plan-m2-11-i01-auth-profile/06-rollout/00-index\|Rollout (Mục lục)]] | Cấu hình, deploy, kiểm trên main, rollback |
 | 07 | [[sandbox/planning/plan-milestone-2/plan-m2-11-i01-auth-profile/07-status-tracking\|Status Tracking]] | Trạng thái từng task, PR, bằng chứng |
+| 07 | [[sandbox/planning/plan-milestone-2/plan-m2-11-i01-auth-profile/07-pr-review/00-index\|PR Review (Mục lục)]] | Danh sách PR I01, thứ tự merge, trạng thái review |
 | 08 | [[sandbox/planning/plan-milestone-2/plan-m2-11-i01-auth-profile/08-technical-debt\|Technical Debt]] | Việc trễ, chỗ làm tắt, rủi ro |
 
 ## 🔗 Liên kết kiến thức
+- [[sandbox/handoffs/handoffs-milestone-2/ho-m2-11-i01-auth-profile/00-index|HO-M2-11]] (handoff, log hỏi đáp review PR)
 - [[sandbox/planning/plan-milestone-2/plan-m2-08-sprint-5-task-breakdown/02-screen-domains/01-auth-profile|PLAN-M2-08 I01]] (task, API, kiểm)
 - [[sandbox/planning/plan-milestone-2/plan-m2-10-ui-mock-screen-acceptance/01-screen-acceptance|PLAN-M2-10 Screen Acceptance]]
