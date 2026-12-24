@@ -3,7 +3,7 @@ tags: [design-rationale, architecture, deployment, devops, backup, observability
 aliases: [Deployment View Rationale, Rationale D15, Rationale 11]
 status: approved
 created: 2026-11-26
-updated: 2026-12-14
+updated: 2026-12-24
 ---
 # 🚀 Deployment View (D15) - Design Rationale
 
@@ -72,6 +72,7 @@ Năm điểm D15 phải chốt (AGENTS §6.3 #8): nơi và chu kỳ backup, `lc_
 | V10 | ⚫ *v1, thay ở §0 (v2: `linux/arm64`).* Image ở GitHub Container Registry, build bằng GitHub Actions `linux/amd64`, VM dùng token chỉ đọc | Dựng lại một máy từ GitHub (drill T10) | ✅ Team PP 2026-11-28 (PQ-63) (PQ-108) |
 | V11 | Khi mất Máy 6: M2 **không có quy trình dựng lại Máy 6**. Thiết kế chỉ bảo đảm luôn có một bản dữ liệu ở ngoài GCP (V1: bucket R2 private, bucket lock 8 ngày). Máy 6 hỏng thì Provider Portal dừng: API cần dữ liệu trả `503` kèm `Retry-After` (BE-U07) | Máy 6 là điểm lỗi đơn đã chấp nhận ở Rationale 04 (không standby, PQ-44). Bản backup ở ngoài GCP giữ được dữ liệu cả khi tài khoản B bị khóa, là rủi ro lớn nhất của phương án A | ✅ Team PP 2026-11-28 (PQ-63) |
 | V12 | Kubernetes không có sơ đồ riêng: k3s giữ đúng phân bổ này bằng `nodeSelector` (`machine`, `team`) và taint, theo [[sandbox/planning/plan-milestone-2/plan-m2-01-deployment-research/06-kubernetes-bonus\|PLAN-M2-01 06]] | Một sơ đồ cho cả hai cách chạy; k3s là điểm cộng, có thể bỏ | ✅ Team PP 2026-11-28 (PQ-63); go/no-go ở PQ-109 |
+| V13 | **CI chạy trên runner tự host ở Máy 3** (`pp-m3-runner`, từ 2026-12-23) cho 13 repo PP; biến repo `PP_RUNNER` chọn runner, không có biến thì về `ubuntu-latest`. Runner group chỉ cho repo PP; service giới hạn `MemoryMax=3G`, `CPUWeight=20`, `IOWeight=20` để nhường frontend; cache build nằm trên Máy 3; script dọn đĩa mỗi giờ | Gói Free của org hết 2.000 phút Actions ngày 2026-12-23 (CP dùng chung quota); phút runner tự host miễn phí. Máy 3 rảnh nhất và là ARM64 như image nên build không cần QEMU. Đo lại: một lần merge khoảng 4 phút, ngang runner GitHub ([[sandbox/planning/plan-milestone-2/plan-m2-18-cicd-pipeline-fallback/00-index\|PLAN-M2-18]] R6) | ✅ Luong Chi Bach 2026-12-23 (PQ-1801 → PQ-1806) |
 
 ## 3. Lựa chọn thay thế đã cân nhắc
 
@@ -92,6 +93,9 @@ Năm điểm D15 phải chốt (AGENTS §6.3 #8): nơi và chu kỳ backup, `lc_
 | V7 | Hai Gateway dùng hai port khác 443 | Mạng RMIT có thể chặn port lạ (drill T12) |
 | V8 | IP ngoài + firewall chặn chiều vào | Máy có địa chỉ công khai, an toàn phụ thuộc hoàn toàn vào firewall đúng |
 | V11 | Dựng Máy 6 mới, chặn writer cũ bằng ACL Kafka, khôi phục, đối soát rồi cắt chuyển (bản D15 v1, 2026-11-26) | Team chốt 2026-11-28: M2 không dựng lại Máy 6, chỉ giữ bản backup ngoài GCP |
+| V13 | Trả tiền phút Actions (khoảng 30 → 62 USD tới 2027-02) | Tốn tiền mỗi tháng; quota chung với CP nên vẫn có thể hết giữa tháng |
+| V13 | Runner trên Máy 4 hoặc Máy 5 | Máy 4 bận và dùng chung CP; Máy 5 dùng chung, giữ làm chỗ cho runner thứ hai (TD-1801) |
+| V13 | Quay về runner GitHub sau khi quota reset | Chọn không (PQ-1806): tháng 12 hết quota ngày 23; vẫn giữ làm dự phòng bằng xóa biến `PP_RUNNER` |
 
 ## 4. Trade-off và rủi ro
 
@@ -107,6 +111,8 @@ Năm điểm D15 phải chốt (AGENTS §6.3 #8): nơi và chu kỳ backup, `lc_
 | Job backup chết mà không ai biết thì lifecycle xóa dần bản cũ | Cảnh báo khi bản mới nhất cũ hơn 26 giờ (V1) |
 | Hai phiên bản chạy cùng lúc khi cập nhật | Migration và envelope tương thích ngược một phiên bản (V9) |
 | Máy 4, Máy 6 vẫn là điểm lỗi đơn | Không đổi so với Rationale 04, 05. Mất Máy 1 thì breaker ở Gateway trả `503` cho service một instance (V6, drill T06); mất Máy 6 thì PP dừng, dữ liệu còn ở bucket R2 ngoài GCP (V1, V11) |
+| Máy 3 gánh thêm CI; một runner nên job xếp hàng, Máy 3 hỏng là mất CI | Giới hạn CPU, RAM, I/O của runner; frontend vẫn `200` suốt lúc build 13 repo (R4 → R6). Máy 3 hỏng thì xóa `PP_RUNNER` để chạy trên GitHub (Runbook PLAN-M2-18). Runner thứ hai trên Máy 5 nếu cần (TD-1801) |
+| `ghrunner` ở nhóm `docker`, tương đương root trên Máy 3; job có khóa deploy | Chỉ repo private của PP, không chạy PR từ fork; khóa SSH chỉ ở thư mục tạm của job (TD-1803) |
 | `en_US.UTF-8` có thể không sinh trigram cho dấu thanh tiếng Thái | Kết quả vẫn đúng vì `LIKE` không phụ thuộc trigram; chỉ chậm hơn trong phạm vi một city (D05 §7.2) |
 
 ## 5. Tác động tới quality attributes
@@ -128,6 +134,7 @@ Năm điểm D15 phải chốt (AGENTS §6.3 #8): nơi và chu kỳ backup, `lc_
 | V4 | ✅ Tran Dinh Hai chốt 2026-11-28 theo đề xuất của Tran Nhat Minh ở Rationale 09 (2026-11-27); Team Meeting 2026-11-28 (#98) bỏ Prometheus, Grafana |
 | V5 | ✅ Tran Dinh Hai 2026-11-26 cho các chặng của PP · ✅ phần trên Máy 4 dùng chung CP đồng ý 2026-11-28 (K78) |
 | V6 → V12 | ✅ Team PP 2026-11-28 (PQ-63) theo đề xuất; V6 thêm circuit breaker, V11 chỉ giữ backup ngoài GCP. Phần trên Máy 4, 5 dùng chung CP đồng ý 2026-11-28 (K76 → K80); phần cần Squad 10 vẫn chờ PQ-113, PQ-114 |
+| V13 | ✅ Luong Chi Bach 2026-12-23 (PQ-1801 → PQ-1806, [[sandbox/planning/plan-milestone-2/plan-m2-18-cicd-pipeline-fallback/00-index\|PLAN-M2-18]]); chạy từ 2026-12-23, kiểm đầu cuối 2026-12-24 |
 
 ## 🔗 Liên kết kiến thức
 - [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d15-deployment-view/01-deployment-view-walkthrough|D15 Walkthrough]]
