@@ -279,6 +279,31 @@ Mọi thư mục dùng để chứa tài liệu Markdown phải có `00-index.md
 5. **Code frontend:** khai báo token thành biến theme light và dark trong repo ứng dụng ở `codebase/`, không hard-code mã màu trong component.
 6. **Chữ Thái:** Inter không có chữ Thái (D12, PQ-51, S1-25); font dự phòng là **Noto Sans Thai**, stack `"Inter", "Noto Sans Thai", system-ui, sans-serif` (chốt 2026-12-12, PQ-806). Chi tiết: [[documents/system-branding/01-roomscanner-design-guideline#4.1. Font chữ Thái (fallback)|Guideline §4.1]].
 
+## 3m. Quy tắc bắt buộc: review PR và folder `pr-review`
+
+**Strictly follow, không có ngoại lệ.** Người dùng quyết định ngày 2026-12-24. Áp dụng cho mọi đợt review PR về sau.
+
+**Ai làm gì, ở đâu:**
+
+| Nơi | Dùng để | Ai được viết |
+|---|---|---|
+| `NN-pr-review/` trong folder plan | Reviewer lên kế hoạch review và tự audit | **Chỉ reviewer** (và Claude khi reviewer yêu cầu) |
+| PR trên GitHub | Comment chính thức gửi PIC, PIC trả lời, approve | Reviewer và PIC |
+| `NN-pr-review-qna/` trong handoff cùng số với plan | Log hỏi đáp của reviewer khi review (với Claude hay với bất kỳ ai) | Chỉ reviewer (và Claude khi reviewer yêu cầu) |
+
+1. **PIC (tác giả PR) không được viết vào `pr-review/`.** PIC chỉ sửa code trên branch của PR và trả lời comment ngay trên PR. Claude làm việc cho PIC cũng theo quy tắc này: không tạo, sửa hay xóa file trong folder đó.
+2. **Luồng comment:** reviewer ghi nháp vào bảng trong `pr-review/` → duyệt lại → đưa lên PR → PIC sửa và trả lời trên PR → reviewer kiểm lại rồi cập nhật bảng. Claude chỉ đăng comment, approve hay request changes lên PR khi reviewer yêu cầu rõ.
+3. **Comment trong `pr-review/` bắt buộc dạng bảng**, mỗi comment một dòng, không viết thành đoạn văn hay danh sách. Đủ các cột: Mã (`RC-NN`), File:dòng, Khía cạnh (K1 → K10), Mức (🔴 / 🟡 / ⚪), Vấn đề, Đề xuất sửa, Link PR, Trạng thái. Mỗi PR một note `NN-<repo>-pr-<số>.md`. Hỏi đáp không trộn vào bảng comment: mỗi câu hỏi hay chủ đề một file `qa-NN-<slug>.md` trong `NN-pr-review-qna/`, kèm một dòng trong bảng `01-qna-log`.
+4. **Khía cạnh và mức** theo [[technical-documents/codestyles/01-pr-review-checklist|PR Review Checklist]]. Còn 🔴 đang mở thì không approve.
+5. **Trạng thái review** của từng PR chỉ ghi ở note `02-summary` của folder; thêm hay đóng comment thì cập nhật cùng đợt.
+
+**Bắt đầu một đợt review mới** (mẫu: [[sandbox/planning/plan-milestone-2/plan-m2-11-i01-auth-profile/07-pr-review/00-index|PLAN-M2-11 PR Review]]):
+
+1. Tạo `NN-pr-review/` trong folder plan của domain, gồm `00-index.md`, `01-pr-list-and-merge-order.md` (PR, branch, commit, thứ tự merge, điều kiện trước khi merge) và `02-summary.md` (quy trình, bảng trạng thái, mẫu bảng comment).
+2. Tạo `NN-pr-review-qna/` trong handoff cùng số với plan (chưa có handoff thì tạo theo §3c), link hai chiều với `02-summary`.
+3. Checkout branch của từng PR trong `codebase/`, đối chiếu commit với head của PR trên GitHub.
+4. Cập nhật index của plan, index handoff và `sandbox/status-tracking.md`, rồi review theo checklist K1 → K10.
+
 ## 4. Quy trình cập nhật và lưu vết
 
 1. Với yêu cầu/ý định thay đổi kỹ thuật, tạo hoặc cập nhật rationale trong `design-rationales/`; ghi bối cảnh, quyết định/đề xuất, lựa chọn thay thế, trade-offs, tác động quality attributes và trạng thái phê duyệt.

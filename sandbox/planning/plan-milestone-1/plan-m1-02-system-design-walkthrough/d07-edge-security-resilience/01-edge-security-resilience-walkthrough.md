@@ -101,26 +101,31 @@ Thứ tự kiểm được chọn để **việc rẻ chạy trước, việc đ
 ```mermaid
 flowchart TB
     A["1. Gắn X-Request-Id<br/>xóa header nội bộ do client gửi"] --> B["2. CORS, giới hạn kích thước body"]
-    B --> C{"3. Có route?"}
-    C -- "Không" --> C4["404"]
-    C -- "Có" --> D{"4. Rate limit<br/>theo IP hoặc partner"}
+    B --> D{"3. Rate limit theo IP<br/>(route /auth)"}
     D -- "Vượt" --> D4["429 + Retry-After"]
-    D -- "Đạt" --> E{"5. Danh tính hợp lệ?<br/>JWE, partner key hoặc route công khai"}
+    D -- "Đạt hoặc không áp dụng" --> E{"4. Danh tính hợp lệ?<br/>JWE, partner key hoặc route công khai"}
     E -- "Không" --> E4["401 hoặc 403"]
-    E -- "JWE hợp lệ" --> F{"6. Đã thu hồi?"}
+    E -- "JWE hợp lệ" --> F{"5. Đã thu hồi?"}
     F -- "Đã thu hồi" --> E4
     F -- "Không kiểm được" --> F5["503 AUTH_STATE_UNAVAILABLE"]
-    F -- "Chưa" --> G{"7. Rate limit<br/>theo providerId"}
-    E -- "Công khai, partner" --> H
+    F -- "Chưa" --> G{"6. Rate limit theo<br/>providerId, upload hoặc partner"}
+    E -- "Partner key đúng" --> G
+    E -- "Route công khai" --> R{"7. Rate limit<br/>toàn Gateway"}
     G -- "Vượt" --> D4
-    G -- "Đạt" --> H{"8. Có instance khỏe?"}
+    G -- "Đạt" --> R
+    R -- "Vượt" --> D4
+    R -- "Đạt" --> C{"8. Có route?"}
+    C -- "Không" --> C4["404"]
+    C -- "Có" --> H{"9. Có instance khỏe?"}
     H -- "Không" --> H5["503 có kiểm soát"]
-    H -- "Có" --> I["9. Chuyển tới service<br/>service tự kiểm lại token và quyền sở hữu"]
+    H -- "Có" --> I["10. Chuyển tới service<br/>service tự kiểm lại token và quyền sở hữu"]
     style F5 fill:#922B21,stroke:#641E16,color:#ffffff
     style H5 fill:#922B21,stroke:#641E16,color:#ffffff
     style I fill:#1E8449,stroke:#145A32,color:#ffffff
     style A fill:#d6eaf8,stroke:#2980b9,color:#1a1a1a
 ```
+
+Đường dẫn `/api/v1` lạ được coi là route cần đăng nhập: không có token thì `401`, có token hợp lệ thì `404`.
 
 Bảng route, timeout, mã lỗi: [[technical-documents/sdd/01-edge-security-resilience#2. Route|SDD §2]] và [[technical-documents/sdd/01-edge-security-resilience#9. Mã lỗi|§9]].
 
@@ -326,10 +331,13 @@ sequenceDiagram
 | Kết quả | Tính vào breaker? | Vì sao |
 |---|---|---|
 | Từ chối kết nối, đứt kết nối, hết timeout, `500`, `502`, `504` | **Có** | Instance có vấn đề |
+| `503` không có `X-Dependency-Failure` | **Có** | Service không chỉ ra phụ thuộc phía sau, nên coi là lỗi của instance |
 | `400`, `401`, `403`, `409`, `423`, `429` | Không | Service vẫn sống; sai mật khẩu không phải là sự cố |
 | `503` có `X-Dependency-Failure` | Không | Instance khỏe, một shard phía sau lỗi. Tính vào thì `account_vn` chết sẽ chặn cả provider Thái |
 
 Để timeout của shard không biến thành timeout của instance, timeout SQL (1 s) phải **ngắn hơn** timeout của Gateway (3 s).
+
+**Ngoại lệ về chậm:** route `/auth/sso/**`, `/ratings/**`, `/pms/**` và hai route upload ảnh chờ Google, CP, PayPal hoặc R2 nên câu trả lời chậm ở đó không tính vào luật chậm của breaker; lỗi và hết timeout vẫn tính. `503` có `X-Dependency-Failure` cũng không tính là chậm, dù trả lời sau bao lâu.
 
 ### 7.3. Không bao giờ lẫn "sai mật khẩu" với "hệ thống lỗi"
 
@@ -390,6 +398,8 @@ sequenceDiagram
 Nếu lần 1 của CP hết 10 s, lần gửi lại mang cùng `orderId` nên nhận đúng kết quả đã lưu. Tắt có chủ đích thì instance rời group ngay, không phải chờ 10 s.
 
 **Duyệt booking mà hết thời gian chờ:** Gateway trả `504 OUTCOME_UNKNOWN`; FE **đọc lại trạng thái** thay vì bấm lại. Duyệt một booking đã `CONFIRMED` trả lại trạng thái hiện tại, không tạo hiệu ứng lần hai (D10 xác nhận).
+
+**Client web chờ lâu hơn Gateway** (upload logo 35 s, Gateway 30 s; Tran Nhat Minh 2026-12-25): khi service chậm, FE nhận được `504 OUTCOME_UNKNOWN` của Gateway rồi đọc lại trạng thái, thay vì tự cắt trước và gửi lại một thao tác có thể vẫn đang chạy.
 
 **Nói thẳng giới hạn:** dự phòng ở đây là dự phòng **service**, đúng chữ của PP-BOOK-U01. Cả hai instance dùng chung DB ở Máy 6, không có standby (PQ-44).
 

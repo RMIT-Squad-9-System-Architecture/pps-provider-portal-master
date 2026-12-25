@@ -183,7 +183,7 @@ flowchart TB
 | Hạng mục | Nội dung |
 |---|---|
 | Vị trí | shard: vn \| th |
-| Mục đích | Nhật ký **audit** từng lần đăng nhập: điều tra dò mật khẩu theo IP (D07) và làm nguồn đếm **dự phòng** khi Redis lỗi. Từ 2026-11-24, điều kiện khóa "5 lần sai trong 60 giây" được đếm bằng Redis `login:fail:{providerId}` (cửa sổ trượt, atomic), không còn `COUNT` trên bảng này ở mỗi lần login - xem [[design-rationales/architecture-design-rationales/03-data-model-per-service-rationale#2a. R11 - Bộ đếm login sai bằng Redis\|Rationale R11]]. Cả Redis và bảng đều gắn với `provider_id` nên login bằng email hay phone đều cộng chung. Cần index `(provider_id, attempted_at)` cho đường dự phòng. Hạn giữ log: đề xuất 90 ngày, chờ team chốt. |
+| Mục đích | Nhật ký **audit** từng lần đăng nhập: điều tra dò mật khẩu theo IP (D07) và làm nguồn đếm **dự phòng** khi Redis lỗi. Từ 2026-11-24, điều kiện khóa "5 lần sai trong 60 giây" được đếm bằng Redis `login:fail:{providerId}` (cửa sổ trượt, atomic), không còn `COUNT` trên bảng này ở mỗi lần login - xem [[design-rationales/architecture-design-rationales/03-data-model-per-service-rationale#2a. R11 - Bộ đếm login sai bằng Redis\|Rationale R11]]. Cả Redis và bảng đều gắn với `provider_id` nên login bằng email hay phone đều cộng chung. Cần index `(provider_id, attempted_at)` cho đường dự phòng. Hạn giữ log: 90 ngày, job hằng ngày của Account Service xóa dòng cũ hơn (Tran Nhat Minh chốt 2026-12-25). |
 | Requirement | PP-LOGIN-M02, D07 (rate limit theo IP login) |
 | State machine | [[sandbox/handoffs/handoffs-milestone-1/ho-m1-03-d04-data-model-erd-conventions/04-state-machines#SM-02 Account lock\|SM-02]] T1 |
 
@@ -194,7 +194,7 @@ flowchart TB
 | - | `identifier_type` | `ENUM(EMAIL, PHONE)` | Người dùng nhập email hay phone; chỉ để audit, không tách bộ đếm | - |
 | - | `succeeded` | `BOOLEAN` | Lần thử thành công hay thất bại; chỉ lần sai được đếm | SM-02 T1 |
 | - | `source_ip` | `INET` | IP gửi request (kiểu `INET`); dùng cho rate limit và điều tra tấn công dò mật khẩu | D07 |
-| - | `attempted_at` | `TIMESTAMPTZ` | Thời điểm thử. Chỉ dùng để đếm khi Redis lỗi: `COUNT(sai) >= 5` với `attempted_at > now - 60 s`; bình thường bộ đếm Redis quyết định | PP-LOGIN-M02, R11 |
+| - | `attempted_at` | `TIMESTAMPTZ` | Thời điểm thử. Chỉ dùng để đếm khi Redis lỗi: `COUNT(sai) >= 5` với `attempted_at > now - 60 s`; bình thường bộ đếm Redis quyết định. Job dọn hằng ngày xóa dòng cũ hơn 90 ngày, tìm qua index `login_attempt (attempted_at)`; hình ERD không vẽ index (`outbox_message` có index tương tự trên `published_at`) | PP-LOGIN-M02, R11 |
 
 ### 3.6. account_lock
 

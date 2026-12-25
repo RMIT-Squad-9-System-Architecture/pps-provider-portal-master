@@ -57,7 +57,8 @@ Trạng thái: **đã chốt bởi người dùng 2026-11-24**. Team PP review v
 | Instance | **Token Revocation Store** (Redis riêng của Account, không cho evict key). Không dùng Login Routing Cache vì cache được phép evict, mất bộ đếm = nới điều kiện khóa. Gateway vẫn chỉ đọc được `revoked:*` theo ACL (D03 R7) |
 | `login_attempt` | Vẫn `INSERT` đồng bộ mỗi lần thử (append-only, rẻ). Dùng cho audit, điều tra theo `source_ip` (D07) và làm nguồn dự phòng; cần index `(provider_id, attempted_at)` |
 | Redis lỗi | Circuit breaker mở → Account đếm bằng `COUNT` trên `login_attempt` qua index trên (cách A). Chậm hơn nhưng vẫn khóa đúng; không bỏ qua bước khóa |
-| Hạn giữ `login_attempt` | Đề xuất job dọn dẹp xóa dòng cũ hơn 90 ngày, **chờ team chốt** |
+| Hạn giữ `login_attempt` | ✅ Tran Nhat Minh chốt 2026-12-25: job hằng ngày của Account Service xóa dòng cũ hơn 90 ngày |
+| Hạn giữ outbox của Account | ✅ Tran Nhat Minh chốt 2026-12-25: cùng job xóa dòng `outbox_message` `PUBLISHED` cũ hơn 7 ngày (📝 ước tính của nhóm); dòng `PENDING`, `FAILED` giữ lại |
 
 **Trade-off.** Thêm một loại key trên instance Redis đã có (không thêm instance, D03 vẫn 4 Redis). Bộ đếm và log nằm ở hai nơi, nhưng chỉ Redis quyết định khóa, còn DB là bản ghi lịch sử, nên không cần đồng bộ hai chiều.
 
@@ -186,7 +187,7 @@ sequenceDiagram
 |---|---|
 | Team PP review (S1-17 → S1-19) | ⏳ Chờ |
 | CP đồng ý ký hiệu (S1-14) | ✅ CP nhận toàn bộ HO-M1-03 (CP C1, K45, 2026-11-24) |
-| R11 bộ đếm login sai bằng Redis | ✅ Người dùng chốt 2026-11-24 (hạn giữ `login_attempt` còn chờ team) |
+| R11 bộ đếm login sai bằng Redis | ✅ Người dùng chốt 2026-11-24 (hạn giữ `login_attempt` 90 ngày: ✅ Tran Nhat Minh 2026-12-25) |
 | R12 khóa 15 phút + reset mật khẩu | ✅ Người dùng chốt 2026-11-24 |
 | R13 luật hủy escrow | ✅ Phương án A - release ngày check-in (CP C4, người dùng duyệt 2026-11-24; thay phương án B); ✅ luật lễ tân hủy từ ngày check-in (PQ-37, chốt theo đề xuất 2026-11-24); ⏳ sửa contract X1 → X4 trong PR #3 |
 | R14 công cụ vẽ | ✅ Cả squad dùng Excalidraw (CP C3, K46, 2026-11-24) |
