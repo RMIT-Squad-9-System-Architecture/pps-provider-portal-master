@@ -75,7 +75,7 @@ Từ 2026-12-23, CI và deploy chạy trên runner `pp-m3-runner` ở Máy 3 (PL
 
 ```bash
 for x in "pps-deploy 27 6b39d25" "pps-discovery-service 4 44be816" "pps-gateway-service 5 d3d86b6" \
-         "pps-account-service 4 e4cbc97" "pps-provider-client 8 243564e"; do
+         "pps-account-service 4 8fb5a66" "pps-provider-client 8 243564e"; do
   set -- $x; echo "$1 #$2: cần $3, đang $(gh pr view $2 -R $ORG/$1 --json headRefOid -q '.headRefOid[0:7]')"; done
 ```
 - [ ] Từ bây giờ tới hết bước 9, **không merge** 6 PR security filter (S5-09) và PR service của Tran Dinh Hai: merge là tự deploy. PR filter của Rating, Search, PMS Integration vào trước `pps-deploy` #27 thì service không khởi động được (thiếu `GATEWAY_SERVICE_SECRET_*`). Catalogue #4, Booking #5, Search #5 của Hải cần biến database VN, TH mà chỉ `pps-deploy` #26 khai.
