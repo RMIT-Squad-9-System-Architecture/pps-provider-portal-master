@@ -176,7 +176,9 @@ Các tab dùng chung cookie nhưng mỗi tab có access token riêng. Hai tab re
 | Trong một tab | Một promise refresh dùng chung cho mọi request đang chờ |
 | Giữa các tab | `navigator.locks` để chỉ một tab refresh tại một thời điểm; tab sau gửi cookie mới nhất |
 | Vẫn lọt | Backend trả `409 REFRESH_IN_PROGRESS` (E5), FE chờ ngắn rồi thử lại, tối đa 3 lần |
-| Logout | `BroadcastChannel` báo các tab khác xóa phiên |
+| Logout | `BroadcastChannel` `pps.auth` gửi `signed-out`, các tab khác xóa phiên |
+| Đổi tài khoản (Tran Nhat Minh 2026-12-25) | Tab mở phiên gửi trên cùng kênh `{ type: 'session-opened', providerId }` (không có token hay email). Tab đang đăng nhập bằng provider khác tự đóng phiên tại chỗ và báo `accountChanged`: không gọi logout, không gửi `signed-out`, nên tài khoản mới vẫn đăng nhập. Tab đó không nhớ trang đang mở cho lần đăng nhập sau, xóa tên và logo đã tải, và thông báo chỉ tự tắt khi tab đang hiện. Một request chỉ được gửi lại (sau refresh, hay `GET` gặp `503`) khi người đang đăng nhập vẫn là người lúc gửi lần đầu |
+| Refresh trả `providerId` khác | Lớp dự phòng khi tin không tới: tab tự đóng như trên và **không** gửi lại request đang chờ, để request đó không ghi vào tài khoản kia |
 
 ### 7.3. Đăng nhập Google
 

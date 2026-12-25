@@ -4,7 +4,7 @@ tags: [planning, milestone-2, domain, pps]
 domain: I01
 status: In Progress
 created: 2026-12-21
-updated: 2026-12-24
+updated: 2026-12-25
 ---
 # PLAN-M2-11 - I01 Deploy và migration
 
@@ -58,6 +58,9 @@ eureka_list() {
 }
 ```
 
+> [!note] Sau khi Eureka đóng HTTP
+> `eureka_list` và lệnh gọi `http://localhost:$p` ở bước 8 đọc Eureka bằng HTTP, nên không còn chạy được khi công tắc `EUREKA_PLAIN_OFF=on` (Eureka HTTPS, nhánh `feature/minh/eureka-tls`, chưa merge, mặc định tắt). Khi đó dùng `scripts/check-eureka.sh m1`.
+
 ### CI và deploy chạy trên runner tự host
 
 Từ 2026-12-23, CI và deploy chạy trên runner `pp-m3-runner` ở Máy 3 (PLAN-M2-18), không tốn phút GitHub Actions. Merge vào `main` của một repo service là test, đẩy image và tự deploy.
@@ -71,12 +74,12 @@ Từ 2026-12-23, CI và deploy chạy trên runner `pp-m3-runner` ở Máy 3 (PL
 - [ ] Năm PR chứa đúng commit sắp deploy (người push điền SHA). Lệch một dòng thì **dừng**, vì Discovery hay Account bản cũ đi với Compose mới sẽ làm service rớt khỏi Eureka:
 
 ```bash
-for x in "pps-deploy 27 c8aefa0" "pps-discovery-service 4 61ad72f" "pps-gateway-service 5 a8a3409" \
-         "pps-account-service 4 37b555d" "pps-provider-client 8 d915fde"; do
+for x in "pps-deploy 27 6b39d25" "pps-discovery-service 4 44be816" "pps-gateway-service 5 d3d86b6" \
+         "pps-account-service 4 e4cbc97" "pps-provider-client 8 243564e"; do
   set -- $x; echo "$1 #$2: cần $3, đang $(gh pr view $2 -R $ORG/$1 --json headRefOid -q '.headRefOid[0:7]')"; done
 ```
 - [ ] Từ bây giờ tới hết bước 9, **không merge** 6 PR security filter (S5-09) và PR service của Tran Dinh Hai: merge là tự deploy. PR filter của Rating, Search, PMS Integration vào trước `pps-deploy` #27 thì service không khởi động được (thiếu `GATEWAY_SERVICE_SECRET_*`). Catalogue #4, Booking #5, Search #5 của Hải cần biến database VN, TH mà chỉ `pps-deploy` #26 khai.
-- [ ] Google Console, client `pp-web`, có hai redirect URI mới (Account không còn dùng địa chỉ callback cũ ở backend):
+- [x] Google Console, client `pp-web`, có hai redirect URI mới (Account không còn dùng địa chỉ callback cũ ở backend; người dùng xác nhận 2026-12-25):
   - `https://app-pp.roomscanner.me/auth/google/callback`
   - `http://localhost:3000/auth/google/callback`
 - [ ] Báo kênh squad trước 30 phút vì có đụng Máy 4 dùng chung. Eureka của CP là bản riêng, không bị ảnh hưởng.

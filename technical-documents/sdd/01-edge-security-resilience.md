@@ -42,6 +42,8 @@ Tiền tố `/api/v1`. Timeout kết nối 500 ms cho mọi route.
 
 Không có route cho Event Notification và `/actuator/**`. Search có route `/search/**` từ 2026-12-01 (CL-04). Đường dẫn partner khác trả `403` nếu key hợp lệ. Body tối đa 1 MB, riêng upload 6 MB (file 5 MB + phần bọc).
 
+**Timeout của client web** (✅ Tran Nhat Minh 2026-12-25): client web phải chờ **lâu hơn** timeout Gateway của route đang gọi; upload logo client chờ **35 s** (Gateway 30 s).
+
 ## 3. Filter và danh tính
 
 | # | Filter | Hành vi |
@@ -49,11 +51,12 @@ Không có route cho Event Notification và `/actuator/**`. Search có route `/s
 | 1 | Request ID | Nhận `X-Request-Id` dạng UUID, không có thì sinh; trả lại trong response |
 | 2 | Làm sạch header | Xóa `X-Internal-*`, `X-Gateway-Auth`, `X-Dependency-Failure` do client gửi; chỉ tin `X-Forwarded-For` từ proxy trong `TRUSTED_PROXY_CIDRS` |
 | 3 | CORS | Đúng `PP_FE_ORIGIN`; `Allow-Credentials: true`; không dùng `*`; cho phép `Authorization`, `Content-Type`, `Idempotency-Key`, `If-Match`, `X-Request-Id`, `X-PP-Client`; lộ `Retry-After`, `X-Request-Id` |
-| 4 | Rate limit IP / partner | §4 |
+| 4 | Rate limit IP | §4; chỉ các route `/auth` công khai, refresh và logout |
 | 5 | Xác thực | JWE §5, partner key, hoặc route công khai |
 | 6 | Thu hồi | `MGET revoked:ready revoked:{jti} revoked:sid:{sid}`, timeout 100 ms, breaker riêng |
-| 7 | Rate limit provider | §4 |
-| 8 | Breaker, chọn instance, gửi lại | §10 |
+| 7 | Rate limit partner / provider / upload | §4; giới hạn partner chỉ đếm sau khi partner key đúng (bước 5) |
+| 8 | Rate limit toàn Gateway | RL-8 (§4), đếm sau cùng, chỉ với request đã qua mọi bước kiểm riêng ở trên |
+| 9 | Breaker, chọn instance, gửi lại | §10 |
 
 **Partner key:** lưu hash SHA-256, so sánh thời gian cố định, cho phép hai key cùng lúc khi xoay. Thiếu hoặc sai key → `401`; key đúng nhưng sai endpoint → `403` (contract `00-conventions` §3). Gateway gửi kèm `X-Gateway-Auth`, secret riêng cho từng service; service từ chối request partner không có header này.
 
@@ -72,7 +75,7 @@ Cửa sổ trượt trong bộ nhớ, giữ tối đa 50 000 khóa. Vượt thì
 | RL-5 | IP, `/auth/refresh`, `/auth/logout` | 60 | 60 s | 📝 |
 | RL-6 | `providerId`, mọi API cần đăng nhập | 30 | 1 s | 📝 Lễ tân dùng chung tài khoản nên để cao |
 | RL-7 | `providerId`, upload ảnh | 30 | 60 s | 📝 |
-| RL-8 | Toàn Gateway | 300 | 1 s | 📝 Chặn cuối |
+| RL-8 | Toàn Gateway | 300 | 1 s | 📝 Chặn cuối: đếm sau cùng, chỉ request đã qua mọi bước kiểm riêng (IP, `Origin`, partner key, token, thu hồi, giới hạn partner / provider / upload) |
 
 IPv6 gộp theo `/64`. Mọi ngưỡng là cấu hình, không ghi cứng.
 
@@ -135,6 +138,8 @@ Phiên local có `"idp": "LOCAL"` và không có `idp_sub`. `sid` = `refresh_tok
 
 User `default` của mọi Redis bị tắt. TLS cho Redis, Eureka, Elasticsearch dùng CA nội bộ; D15 V5 (Tran Dinh Hai chốt 2026-11-26) mở rộng TLS cho mọi kết nối giữa các VM của PP; Kafka `SASL_SSL` 9093 và TLS cho Eureka chung trên Máy 4 CP đồng ý 2026-11-28 (K78), CP để CA của PP trong truststore riêng ([[design-rationales/architecture-design-rationales/11-deployment-view-rationale|Rationale 11]]).
 
+**Eureka qua HTTPS** (2026-12-25, chưa merge, mặc định tắt): hai peer nghe HTTPS ở **28771, 28772**; HTTP 8771, 8772 chỉ còn mở trong lúc chuyển client, sau đó đóng. Công tắc và chứng chỉ ở [[technical-documents/devops/00-index|DevOps registry]].
+
 | Key | TTL | Ghi bởi |
 |---|---|---|
 | `revoked:{jti}` | Thời gian còn lại + 60 s | Logout, luôn cùng với `revoked:sid`; không dựng lại từ DB |
@@ -169,7 +174,7 @@ Thân lỗi theo contract `00-conventions` §6.
 | 423 | `ACCOUNT_LOCKED` | Đang khóa | Hiện thời điểm mở |
 | 429 | `RATE_LIMITED` | Vượt ngưỡng | Chờ `Retry-After` |
 | 503 | `AUTH_SERVICE_UNAVAILABLE` | Không còn Account | Báo tạm gián đoạn, **không** báo sai mật khẩu |
-| 503 | `AUTH_DATA_UNAVAILABLE` | Directory hoặc shard tài khoản lỗi | Như trên |
+| 503 | `AUTH_DATA_UNAVAILABLE` | Directory hoặc shard tài khoản lỗi, hoặc đang chuyển quốc gia (D05 §5.2) | Như trên; sau thao tác ghi hồ sơ thì đọc lại hồ sơ, không tự gửi lại |
 | 503 | `AUTH_STATE_UNAVAILABLE` | Token Revocation Store lỗi | Giữ phiên, thử lại sau |
 | 503 | `LOGOUT_PENDING` | Đăng xuất chưa ghi được thu hồi | Xóa token trong bộ nhớ, báo chưa hoàn tất |
 | 503 | `SSO_PROVIDER_UNAVAILABLE` | Google lỗi | Gợi ý thử lại |
@@ -190,12 +195,16 @@ Route partner chỉ dùng mã có trong contract: `GET` hết thời gian chờ 
 | | Chờ khi mở | 10 s |
 | | Lời gọi thử | 2 |
 | Breaker Token Revocation Store | Mở khi | 5 lời gọi gần nhất lỗi từ 50%; chờ 2 s |
-| Gửi lại | Số lần | 1, sang instance khác, chỉ khi chưa kết nối được |
+| Gửi lại | Số lần | 1, sang instance khác. Thao tác ghi: chỉ khi chưa gửi được gì (không mở được kết nối). `GET`, `HEAD`: cả khi kết nối bị đứt. Service đã trả lời hoặc hết timeout chờ trả lời thì không gửi lại |
 | Health check của Gateway | Chu kỳ / timeout | 5 s / 1 s, gọi readiness |
 | Eureka | Heartbeat / hết hạn lease / dọn | 5 s / 15 s / 5 s |
 | | Gateway lấy danh sách | 5 s |
 | | Self-preservation | Tắt |
 | Timeout SQL, Redis trong service | | 1 s / 100 ms, luôn ngắn hơn timeout Gateway |
+
+**Lỗi của instance (breaker):** không kết nối được, kết nối bị đứt, hết timeout, `500`, `502`, `504`, và `503` không có `X-Dependency-Failure`. **Không tính là lỗi:** mọi `4xx`, `503` có `X-Dependency-Failure`, client tự ngắt kết nối. Route `/auth/sso/**`, `/ratings/**`, `/pms/**` và hai route upload ảnh (`/providers/me/logo`, `/rooms/*/images/**`, chờ R2) chờ hệ thống ngoài subsystem nên câu trả lời chậm **không** tính vào luật chậm hơn 2 s; lỗi và hết timeout vẫn tính. `503` có `X-Dependency-Failure` được ghi với thời gian 0: thời gian chờ phía sau instance không làm nó thành lời gọi chậm. Breaker ghi kết quả khi nhận được header của câu trả lời, nên lỗi xảy ra trong lúc gửi body không được tính. Khi instance đang được thử lại (half-open) đã dùng hết lời gọi thử, request chuyển sang instance khác (chưa gửi đi nên cả thao tác ghi cũng chuyển được); không còn instance khác thì `503`.
+
+**Hai giới hạn đã biết (Tran Nhat Minh ghi 2026-12-25 từ review code; giữ nguyên số ở bảng trên):** một lần health check không kịp 1 s loại instance đó tới vòng kiểm sau (khoảng 5 s), và nếu mọi instance của một service cùng trượt thì request tới service đó nhận `503` trong khoảng đó; sau khi mọi instance chết rồi bật lại, Gateway dùng lại chúng chậm hơn tối đa khoảng 6 s so với chỉ dựa vào Eureka (đo thử ở máy local: 30 s so với 24 s). Request bị RL-8 từ chối vẫn đã tính vào giới hạn riêng của người gọi (RL-3, RL-4, RL-5, RL-6, RL-7).
 
 Eureka có thể giữ instance chết lâu hơn thời hạn lease; phải đo ở GĐ2. Failover nhanh dựa vào kết nối lỗi, breaker và health check, không dựa vào Eureka.
 
