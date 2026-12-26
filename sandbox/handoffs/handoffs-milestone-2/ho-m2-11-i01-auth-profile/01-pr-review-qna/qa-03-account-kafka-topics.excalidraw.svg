@@ -1,0 +1,57 @@
+<svg version="1.1" xmlns="http://www.w3.org/2000/svg" viewBox="20 -20 1200 720" width="1200" height="720">
+<defs><marker id="mB3261E" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="#B3261E" stroke-width="1.5"/></marker><marker id="m46526A" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="#46526A" stroke-width="1.5"/></marker></defs>
+<rect x="20" y="-20" width="1200" height="720" fill="#ffffff"/>
+<text x="40.0" y="25.5" font-family="Helvetica, Arial, sans-serif" font-size="26" fill="#0B1220" text-anchor="start">QA-03: create-topics.sh và hai topic của Account</text>
+<text x="40.0" y="51.7" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#46526A" text-anchor="start">QA-03 | HO-M2-11 | pps-deploy PR#27 | 2026-12-24</text>
+<text x="40.0" y="99.6" font-family="Helvetica, Arial, sans-serif" font-size="20" fill="#0047AB" text-anchor="start">A. Tạo topic: chạy một lần trước khi merge Account</text>
+<rect x="40" y="120" width="280" height="90" rx="16" fill="#00224F" stroke="#00224F"/>
+<text x="180.0" y="159.6" font-family="Helvetica, Arial, sans-serif" font-size="18" fill="#FFFFFF" text-anchor="middle">topics.txt</text>
+<text x="180.0" y="184.2" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#FFFFFF" text-anchor="middle">Tên topic, partition, thời gian giữ</text>
+<rect x="460" y="120" width="280" height="90" rx="16" fill="#0047AB" stroke="#0047AB"/>
+<text x="600.0" y="159.6" font-family="Helvetica, Arial, sans-serif" font-size="18" fill="#FFFFFF" text-anchor="middle">create-topics.sh</text>
+<text x="600.0" y="184.2" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#FFFFFF" text-anchor="middle">Tạo topic, không xóa topic nào</text>
+<rect x="880" y="120" width="320" height="90" rx="16" fill="#12693A" stroke="#12693A"/>
+<text x="1040.0" y="159.6" font-family="Helvetica, Arial, sans-serif" font-size="18" fill="#FFFFFF" text-anchor="middle">Kafka trên Máy 4</text>
+<text x="1040.0" y="184.2" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#FFFFFF" text-anchor="middle">Không tự tạo topic</text>
+<line x1="320" y1="165" x2="460" y2="165" stroke="#46526A" stroke-width="2" marker-end="url(#m46526A)"/>
+<line x1="740" y1="165" x2="880" y2="165" stroke="#46526A" stroke-width="2" marker-end="url(#m46526A)"/>
+<text x="390.0" y="153.7" font-family="Helvetica, Arial, sans-serif" font-size="16" fill="#0B1220" text-anchor="middle">Đọc</text>
+<text x="810.0" y="153.7" font-family="Helvetica, Arial, sans-serif" font-size="16" fill="#0B1220" text-anchor="middle">Tạo</text>
+<text x="40.0" y="289.6" font-family="Helvetica, Arial, sans-serif" font-size="20" fill="#0047AB" text-anchor="start">B. Dữ liệu đi qua topic khi hồ sơ provider thay đổi</text>
+<rect x="40" y="320" width="280" height="110" rx="16" fill="#0047AB" stroke="#0047AB"/>
+<text x="180.0" y="360.9" font-family="Helvetica, Arial, sans-serif" font-size="18" fill="#FFFFFF" text-anchor="middle">Account Service</text>
+<text x="180.0" y="385.5" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#FFFFFF" text-anchor="middle">Ghi hồ sơ và outbox,</text>
+<text x="180.0" y="403.0" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#FFFFFF" text-anchor="middle">rồi phát sự kiện</text>
+<rect x="460" y="320" width="280" height="110" rx="16" fill="#12693A" stroke="#12693A"/>
+<text x="600.0" y="360.9" font-family="Helvetica, Arial, sans-serif" font-size="18" fill="#FFFFFF" text-anchor="middle">provider-changed</text>
+<text x="600.0" y="385.5" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#FFFFFF" text-anchor="middle">3 partition, giữ bản mới nhất</text>
+<text x="600.0" y="403.0" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#FFFFFF" text-anchor="middle">của mỗi provider</text>
+<rect x="880" y="320" width="320" height="110" rx="16" fill="#0047AB" stroke="#0047AB"/>
+<text x="1040.0" y="360.9" font-family="Helvetica, Arial, sans-serif" font-size="18" fill="#FFFFFF" text-anchor="middle">4 service nghe</text>
+<text x="1040.0" y="385.5" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#FFFFFF" text-anchor="middle">Search, Booking, PMS Integration,</text>
+<text x="1040.0" y="403.0" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#FFFFFF" text-anchor="middle">Event Notification</text>
+<line x1="320" y1="375" x2="460" y2="375" stroke="#46526A" stroke-width="2" stroke-dasharray="8 6" marker-end="url(#m46526A)"/>
+<line x1="740" y1="375" x2="880" y2="375" stroke="#46526A" stroke-width="2" stroke-dasharray="8 6" marker-end="url(#m46526A)"/>
+<text x="390.0" y="363.7" font-family="Helvetica, Arial, sans-serif" font-size="16" fill="#0B1220" text-anchor="middle">Phát</text>
+<text x="810.0" y="363.7" font-family="Helvetica, Arial, sans-serif" font-size="16" fill="#0B1220" text-anchor="middle">Nhận</text>
+<rect x="880" y="520" width="320" height="90" rx="16" fill="#B3261E" stroke="#B3261E"/>
+<text x="1040.0" y="559.6" font-family="Helvetica, Arial, sans-serif" font-size="18" fill="#FFFFFF" text-anchor="middle">provider-changed.dlt</text>
+<text x="1040.0" y="584.2" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#FFFFFF" text-anchor="middle">1 partition, giữ 7 ngày</text>
+<line x1="1040" y1="430" x2="1040" y2="520" stroke="#46526A" stroke-width="2" stroke-dasharray="8 6" marker-end="url(#m46526A)"/>
+<text x="1055.0" y="480.7" font-family="Helvetica, Arial, sans-serif" font-size="16" fill="#0B1220" text-anchor="start">Xử lý lỗi</text>
+<text x="40.0" y="545.7" font-family="Helvetica, Arial, sans-serif" font-size="16" fill="#12693A" text-anchor="start">Tên đầy đủ có tiền tố pp.account.</text>
+<text x="40.0" y="565.7" font-family="Helvetica, Arial, sans-serif" font-size="16" fill="#12693A" text-anchor="start">Chưa có topic thì sự kiện nằm chờ trong outbox, Account vẫn chạy.</text>
+<text x="40.0" y="675.7" font-family="Helvetica, Arial, sans-serif" font-size="16" fill="#0B1220" text-anchor="start">Chú giải</text>
+<rect x="130" y="660" width="30" height="20" rx="5" fill="#00224F" stroke="#00224F"/>
+<text x="170.0" y="674.7" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#0B1220" text-anchor="start">File khai báo</text>
+<rect x="286" y="660" width="30" height="20" rx="5" fill="#0047AB" stroke="#0047AB"/>
+<text x="326.0" y="674.7" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#0B1220" text-anchor="start">Script, service</text>
+<rect x="450" y="660" width="30" height="20" rx="5" fill="#12693A" stroke="#12693A"/>
+<text x="490.0" y="674.7" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#0B1220" text-anchor="start">Kafka, topic</text>
+<rect x="599" y="660" width="30" height="20" rx="5" fill="#B3261E" stroke="#B3261E"/>
+<text x="639.0" y="674.7" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#0B1220" text-anchor="start">Topic chứa lỗi</text>
+<line x1="762.984" y1="670" x2="802.984" y2="670" stroke="#46526A" stroke-width="2" marker-end="url(#m46526A)"/>
+<text x="813.0" y="674.7" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#0B1220" text-anchor="start">Gọi trực tiếp</text>
+<line x1="925.984" y1="670" x2="965.984" y2="670" stroke="#46526A" stroke-width="2" stroke-dasharray="8 6" marker-end="url(#m46526A)"/>
+<text x="976.0" y="674.7" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#0B1220" text-anchor="start">Qua Kafka</text>
+</svg>

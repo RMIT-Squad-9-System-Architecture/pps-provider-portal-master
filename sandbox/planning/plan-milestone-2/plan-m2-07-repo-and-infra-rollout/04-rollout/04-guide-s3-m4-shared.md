@@ -3,7 +3,7 @@ id: PLAN-M2-07-04-04
 tags: [planning, milestone-2, deployment, guide, kafka, eureka, gateway, edge-proxy, pps]
 aliases: [Guide S3 Máy 4, Rollout S3]
 created: 2026-12-15
-updated: 2026-12-15
+updated: 2026-12-25
 ---
 # 🔀 Guide S3 - Máy 4 (`shared-m4-gateway`): Kafka, Edge Proxy, Eureka PP, Gateway PP
 
@@ -64,6 +64,14 @@ scp .secrets/env-m4-shared m4:/opt/pps/m4-shared/.env && ssh m4 'chmod 600 /opt/
 
 Chép mật khẩu vào env pool STT 15, 27 (mục bí mật). **Kiểm:** `ssh m4 'cd /opt/pps/m4-shared && docker compose config --quiet && echo valid'`.
 
+**Chứng chỉ Eureka cho HTTPS** (nhánh `feature/minh/eureka-tls`, chưa merge, mặc định tắt). Người giữ khóa CA chạy, với `TS_M4` như trên:
+
+```bash
+scripts/sign-cert.sh pp-m4-eureka "$TS_M4" eureka-1 eureka-2
+```
+
+rồi gửi **riêng** `.secrets/tls/pp-m4-eureka.crt` và `.key` cho người build `ENV_M4`; người đó đặt hai file vào `.secrets/tls/` trước khi chạy `scripts/build-env.sh m4`. Không dán khóa vào kênh chung, issue hay PR. Thứ tự bật ba công tắc: README của `pps-deploy`, mục Eureka over HTTPS; biến: [[technical-documents/devops/00-index|DevOps registry]].
+
 ## Bước 4. Kafka
 
 Cấu hình ở `machines/m4-shared/kafka/` lấy mẫu từ bản tạm của Lam (KRaft, `SASL_SSL` SCRAM-SHA-512), đổi sang CA nội bộ PP. Bản tạm `cp-kafka-tmp` đang giữ 9093 trên IP Tailscale, nên làm hai đợt.
@@ -100,7 +108,7 @@ Lần đầu nếu CI chưa sẵn sàng có thể chạy tay: `scp -r machines/m
 
 **Kiểm:**
 - `docker compose ps`: `eureka-1`, `eureka-2`, `gateway` đều `healthy`.
-- Xem bảng Eureka từ laptop: `source ../../.local/hosts.env; ssh -L 8761:$TS_M4:8761 m4`, mở `http://localhost:8761` (user, mật khẩu Eureka PP): thấy 2 peer và `GATEWAY-SERVICE`.
+- Xem bảng Eureka từ laptop: `source ../../.local/hosts.env; ssh -L 8771:$TS_M4:8771 m4`, mở `http://localhost:8771` (user, mật khẩu Eureka PP): thấy 2 peer và `GATEWAY-SERVICE`. Sau khi đóng HTTP (`EUREKA_PLAIN_OFF`, nhánh `feature/minh/eureka-tls`, chưa merge) thì dùng `scripts/check-eureka.sh m1`.
 
 ## Bước 6. Edge Proxy và chứng chỉ `api-pp`
 

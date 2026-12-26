@@ -339,7 +339,7 @@ Tổng `cpus` lớn hơn 2 nên trần không phải phần dành riêng; `cpu_s
 | Hỏng, mất đĩa Máy 6 | VM không lên | M2 **không có quy trình dựng lại Máy 6** (D15 V11): PP dừng, API cần dữ liệu trả `503` kèm `Retry-After`; backup R2 ngoài GCP được giữ | Tới bản `pg_dump` đêm gần nhất (RPO tới 24 giờ) |
 | Xóa nhầm dữ liệu | Người dùng báo | `pg_dump` vào DB phụ, chép lại dòng cần | như trên |
 
-Backup (D15 V1, PQ-50): `pg_dump` từng instance mỗi đêm vào bucket R2 private `pp-db-backups`, bucket lock, lifecycle 8 ngày, cảnh báo khi bản mới nhất quá 26 giờ, snapshot đĩa trước demo. `login_attempt` giữ 90 ngày là đề xuất của D04 R11.
+Backup (D15 V1, PQ-50): `pg_dump` từng instance mỗi đêm vào bucket R2 private `pp-db-backups`, bucket lock, lifecycle 8 ngày, cảnh báo khi bản mới nhất quá 26 giờ, snapshot đĩa trước demo. Job hằng ngày của Account Service xóa `login_attempt` cũ hơn 90 ngày và dòng outbox `PUBLISHED` cũ hơn 7 ngày, giữ `PENDING` và `FAILED` (Tran Nhat Minh 2026-12-25; D04 R11). Job tìm dòng qua index theo thời gian để mỗi lô nằm trong `statement_timeout` 1 s.
 
 ### 9.3. Ngưỡng vận hành 📝 (PQ-62)
 
@@ -392,7 +392,7 @@ Các ID không tạo yêu cầu riêng về kho (PP-REG-M01 → M03, PP-LOGIN-M0
 | Cách CP đếm `matchScore` (mỗi giá trị lọc một điểm), mã `BOOKING_UNAVAILABLE` cho quote, tên chữ Thái | ✅ PQ-47 đóng 2026-12-02: CP không phản đối; contract 1.0.0 không đổi, bảng lỗi quote không thêm `BOOKING_UNAVAILABLE` |
 | Semantics attempt hết hạn, kết quả create chưa xác định, ACL Kafka với CP | ✅ PQ-53 đóng 2026-12-02 (người dùng duyệt); quota, ACL ✅ K75; lookup theo `orderId` và deadline cho `rs.booking.*` PP duyệt, CP đồng ý chữ contract 2026-12-03 (người dùng xác nhận; contract 1.0.0 chưa thấy sửa) |
 | Port, pool, timeout, RAM, CPU, ngưỡng ES → B1, ngưỡng vận hành | 📝 Ước tính; đo ở GĐ2 theo PLAN-M2-01 và thay số ở D05 §3.2, §7.8 |
-| `login_attempt` giữ 90 ngày | 📝 Đề xuất của D04 R11 |
+| `login_attempt` giữ 90 ngày | ✅ Tran Nhat Minh 2026-12-25 (D04 R11) |
 
 ## 🔗 Liên kết kiến thức
 - [[design-rationales/architecture-design-rationales/06-data-storage-strategy-rationale|Rationale 06 - Data Storage Strategy]]

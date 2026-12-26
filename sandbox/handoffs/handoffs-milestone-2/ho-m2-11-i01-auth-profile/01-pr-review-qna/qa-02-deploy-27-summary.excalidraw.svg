@@ -1,0 +1,67 @@
+<svg version="1.1" xmlns="http://www.w3.org/2000/svg" viewBox="20 -20 1250 680" width="1250" height="680">
+<defs><marker id="mB3261E" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="#B3261E" stroke-width="1.5"/></marker><marker id="m46526A" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="#46526A" stroke-width="1.5"/></marker></defs>
+<rect x="20" y="-20" width="1250" height="680" fill="#ffffff"/>
+<text x="40.0" y="25.5" font-family="Helvetica, Arial, sans-serif" font-size="26" fill="#0B1220" text-anchor="start">QA-02: PR pps-deploy#27 chuẩn bị gì cho I01</text>
+<text x="40.0" y="51.7" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#46526A" text-anchor="start">QA-02 | HO-M2-11 | pps-deploy PR#27 | 2026-12-24</text>
+<text x="40.0" y="99.6" font-family="Helvetica, Arial, sans-serif" font-size="20" fill="#0047AB" text-anchor="start">A. Bốn nhóm thay đổi</text>
+<rect x="40" y="120" width="280" height="130" rx="16" fill="#0047AB" stroke="#0047AB"/>
+<text x="180.0" y="162.1" font-family="Helvetica, Arial, sans-serif" font-size="18" fill="#FFFFFF" text-anchor="middle">Quyền riêng</text>
+<text x="180.0" y="186.7" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#FFFFFF" text-anchor="middle">Mỗi service một user Eureka</text>
+<text x="180.0" y="204.2" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#FFFFFF" text-anchor="middle">Mỗi service một user Redis</text>
+<text x="180.0" y="221.7" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#FFFFFF" text-anchor="middle">Secret để biết request qua Gateway</text>
+<rect x="350" y="120" width="280" height="130" rx="16" fill="#0047AB" stroke="#0047AB"/>
+<text x="490.0" y="162.1" font-family="Helvetica, Arial, sans-serif" font-size="18" fill="#FFFFFF" text-anchor="middle">Dữ liệu</text>
+<text x="490.0" y="186.7" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#FFFFFF" text-anchor="middle">User database account_vn, account_th</text>
+<text x="490.0" y="204.2" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#FFFFFF" text-anchor="middle">Redis không quên token đã thu hồi</text>
+<text x="490.0" y="221.7" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#FFFFFF" text-anchor="middle">Tạo topic Kafka của Account</text>
+<rect x="660" y="120" width="280" height="130" rx="16" fill="#0047AB" stroke="#0047AB"/>
+<text x="800.0" y="162.1" font-family="Helvetica, Arial, sans-serif" font-size="18" fill="#FFFFFF" text-anchor="middle">Cấu hình</text>
+<text x="800.0" y="186.7" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#FFFFFF" text-anchor="middle">PP_FE_ORIGIN, khóa HMAC</text>
+<text x="800.0" y="204.2" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#FFFFFF" text-anchor="middle">Biến Google</text>
+<text x="800.0" y="221.7" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#FFFFFF" text-anchor="middle">URL API và URL ảnh cho web</text>
+<rect x="970" y="120" width="280" height="130" rx="16" fill="#0047AB" stroke="#0047AB"/>
+<text x="1110.0" y="162.1" font-family="Helvetica, Arial, sans-serif" font-size="18" fill="#FFFFFF" text-anchor="middle">Vận hành</text>
+<text x="1110.0" y="186.7" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#FFFFFF" text-anchor="middle">Đóng cổng 8080 của Gateway</text>
+<text x="1110.0" y="204.2" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#FFFFFF" text-anchor="middle">Script tạo topic Kafka</text>
+<text x="1110.0" y="221.7" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#FFFFFF" text-anchor="middle">Script deploy tay khi CI hỏng</text>
+<text x="40.0" y="319.6" font-family="Helvetica, Arial, sans-serif" font-size="20" fill="#0047AB" text-anchor="start">B. Merge đúng thứ tự, vì merge vào main là tự deploy</text>
+<rect x="40" y="340" width="160" height="90" rx="16" fill="#12693A" stroke="#12693A"/>
+<text x="120.0" y="378.9" font-family="Helvetica, Arial, sans-serif" font-size="16" fill="#FFFFFF" text-anchor="middle">1. Deploy #27</text>
+<text x="120.0" y="403.0" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#FFFFFF" text-anchor="middle">Hạ tầng, secret</text>
+<rect x="250" y="340" width="160" height="90" rx="16" fill="#0047AB" stroke="#0047AB"/>
+<text x="330.0" y="378.9" font-family="Helvetica, Arial, sans-serif" font-size="16" fill="#FFFFFF" text-anchor="middle">2. Discovery #4</text>
+<text x="330.0" y="403.0" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#FFFFFF" text-anchor="middle">Danh bạ service</text>
+<line x1="200" y1="385" x2="250" y2="385" stroke="#46526A" stroke-width="2" marker-end="url(#m46526A)"/>
+<rect x="460" y="340" width="160" height="90" rx="16" fill="#0047AB" stroke="#0047AB"/>
+<text x="540.0" y="378.9" font-family="Helvetica, Arial, sans-serif" font-size="16" fill="#FFFFFF" text-anchor="middle">3. Account #4</text>
+<text x="540.0" y="403.0" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#FFFFFF" text-anchor="middle">Đăng nhập, hồ sơ</text>
+<line x1="410" y1="385" x2="460" y2="385" stroke="#46526A" stroke-width="2" marker-end="url(#m46526A)"/>
+<rect x="670" y="340" width="160" height="90" rx="16" fill="#0047AB" stroke="#0047AB"/>
+<text x="750.0" y="378.9" font-family="Helvetica, Arial, sans-serif" font-size="16" fill="#FFFFFF" text-anchor="middle">4. Gateway #5</text>
+<text x="750.0" y="403.0" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#FFFFFF" text-anchor="middle">Cổng vào API</text>
+<line x1="620" y1="385" x2="670" y2="385" stroke="#46526A" stroke-width="2" marker-end="url(#m46526A)"/>
+<rect x="880" y="340" width="160" height="90" rx="16" fill="#0047AB" stroke="#0047AB"/>
+<text x="960.0" y="378.9" font-family="Helvetica, Arial, sans-serif" font-size="16" fill="#FFFFFF" text-anchor="middle">5. Client #8</text>
+<text x="960.0" y="403.0" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#FFFFFF" text-anchor="middle">Web</text>
+<line x1="830" y1="385" x2="880" y2="385" stroke="#46526A" stroke-width="2" marker-end="url(#m46526A)"/>
+<rect x="1090" y="340" width="160" height="90" rx="16" fill="#0047AB" stroke="#0047AB"/>
+<text x="1170.0" y="378.9" font-family="Helvetica, Arial, sans-serif" font-size="16" fill="#FFFFFF" text-anchor="middle">6. Nhóm 2</text>
+<text x="1170.0" y="403.0" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#FFFFFF" text-anchor="middle">6 service, 1 PR docs</text>
+<line x1="1040" y1="385" x2="1090" y2="385" stroke="#46526A" stroke-width="2" marker-end="url(#m46526A)"/>
+<rect x="40" y="490" width="370" height="80" rx="16" fill="#B3261E" stroke="#B3261E"/>
+<text x="225.0" y="524.6" font-family="Helvetica, Arial, sans-serif" font-size="18" fill="#FFFFFF" text-anchor="middle">Trước khi merge</text>
+<text x="225.0" y="549.2" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#FFFFFF" text-anchor="middle">Làm xong bước 1 đến 3 của hướng dẫn</text>
+<rect x="880" y="490" width="370" height="80" rx="16" fill="#B3261E" stroke="#B3261E"/>
+<text x="1065.0" y="524.6" font-family="Helvetica, Arial, sans-serif" font-size="18" fill="#FFFFFF" text-anchor="middle">PR deploy#26 của Hải</text>
+<text x="1065.0" y="549.2" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#FFFFFF" text-anchor="middle">Chờ tới khi xong hết I01</text>
+<line x1="120" y1="490" x2="120" y2="430" stroke="#46526A" stroke-width="2" marker-end="url(#m46526A)"/>
+<text x="40.0" y="635.7" font-family="Helvetica, Arial, sans-serif" font-size="16" fill="#0B1220" text-anchor="start">Chú giải</text>
+<rect x="130" y="620" width="30" height="20" rx="5" fill="#12693A" stroke="#12693A"/>
+<text x="170.0" y="634.7" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#0B1220" text-anchor="start">PR đang nói tới</text>
+<rect x="303" y="620" width="30" height="20" rx="5" fill="#0047AB" stroke="#0047AB"/>
+<text x="343.0" y="634.7" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#0B1220" text-anchor="start">Thay đổi, PR khác</text>
+<rect x="494" y="620" width="30" height="20" rx="5" fill="#B3261E" stroke="#B3261E"/>
+<text x="534.0" y="634.7" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#0B1220" text-anchor="start">Điều kiện, phải chờ</text>
+<line x1="691" y1="630" x2="731" y2="630" stroke="#46526A" stroke-width="2" marker-end="url(#m46526A)"/>
+<text x="741.0" y="634.7" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#0B1220" text-anchor="start">Làm trước, rồi tới</text>
+</svg>

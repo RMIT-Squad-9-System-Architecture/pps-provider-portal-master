@@ -178,11 +178,13 @@ Hệ quả của public-read: ảnh không được chứa thông tin riêng. V�
 | Loại nhận | JPEG, PNG, WebP; kiểm bằng magic bytes, không tin đuôi file hay `Content-Type` | Như logo | 📝 I2 |
 | Dung lượng mỗi file | 5 MB | 5 MB | 📝 I2 |
 | Số file mỗi request | 1 | 1 → 10, không vượt số chỗ còn trống | ✅ R16 (tối đa 10) · 📝 số mỗi request |
-| Giới hạn điểm ảnh khi decode | 40 megapixel, chống "decompression bomb" | Như logo | 📝 I3 |
+| Giới hạn điểm ảnh khi decode | 40 megapixel, chống "decompression bomb"; WebP và JPEG progressive 10 megapixel; mỗi cạnh tối đa 16.383 px; JPEG tối đa 100 scan | Như logo | 📝 I3; hai mức 10 megapixel: Tran Nhat Minh chốt 2026-12-25 cho logo |
 | Kích thước ra | Vuông 256 x 256, cắt giữa | Cạnh dài 1600 px; thumbnail cạnh dài 400 px; giữ tỉ lệ, không phóng to | ✅ D04 · 📝 cắt giữa, không phóng to |
 | Định dạng ra | WebP, chất lượng 80 | WebP, chất lượng 80 | ✅ WebP (D04) · 📝 chất lượng |
 | Giới hạn body ở Gateway | Route ảnh 55 MB (10 x 5 MB + phần đầu multipart); route khác giữ mặc định | | 📝 I2, phần của D07 |
 | Xử lý | Đồng bộ trong request, trong service sở hữu | Như logo | ✅ G07 · 📝 đồng bộ |
+
+**WebP được giải mã bằng `dwebp` (libwebp) trong tiến trình riêng** 📝 (code Account, 2026-12-25), không bằng thư viện Java: file do người dùng gửi, và khi kiểm thử, một file vài KB làm thư viện Java cấp bộ nhớ đến mức service sập, kể cả khi đã giới hạn điểm ảnh. Tiến trình `dwebp` bị giới hạn 128 MiB bộ nhớ (`ulimit -v`), vì nó dùng chung bộ nhớ của container với Java: hết bộ nhớ thì hệ điều hành tắt Java. Ảnh thật 10 megapixel cần nhiều nhất 64 MiB. Image đã có `libwebp-tools` vì dùng `cwebp` để ghi. Ảnh phòng ở Catalogue nên theo cùng cách.
 
 **Vì sao xử lý đồng bộ** 📝: ảnh nhỏ và số lượng ít ở demo; provider cần thấy kết quả ngay. Làm bất đồng bộ (hàng đợi, worker) phải thêm trạng thái "đang xử lý" vào `room_image` và một luồng báo kết quả, không đáng ở quy mô này. Rủi ro là request upload chiếm CPU của Catalogue; giới hạn dung lượng và số file ở trên chặn trường hợp xấu nhất.
 
@@ -279,6 +281,7 @@ Chưa làm, theo yêu cầu chỉ ghi trong folder D19. Làm cùng đợt khi m�
 | [[technical-documents/devops/00-index\|DevOps registry]] | Phạm vi biến base URL (I9), biến giới hạn upload (I2) | Bach |
 | D07 | Giới hạn body route ảnh ở Gateway (I2) | Tran Dinh Hai |
 | Dependency Matrix, `01-overview.md`, Status Tracking, AGENTS §1 | Thêm D19 | Bach |
+| D19 §8, §14 (I3, giới hạn điểm ảnh) | Ghi: logo WebP và JPEG progressive giới hạn 10 megapixel, JPEG baseline và PNG giữ 40 megapixel. Lý do: bộ đọc WebP (TwelveMonkeys) không giảm bộ nhớ khi subsampling (đo trên máy local: ảnh 40 megapixel cần khoảng 2,9 GB); JPEG progressive tốn thêm bộ nhớ ngoài heap. Kèm theo: Account `MaxRAMPercentage` 60 và `mem_limit` 1 GB. Tran Nhat Minh chốt 2026-12-25 khi sửa RC-02 của [pps-account-service#4](https://github.com/RMIT-Squad-9-System-Architecture/pps-account-service/pull/4). Ảnh phòng ở Catalogue dùng cùng bộ đọc, cần rà | Bach (owner D19); Hai cho Catalogue |
 
 ## 16. Vấn đáp
 

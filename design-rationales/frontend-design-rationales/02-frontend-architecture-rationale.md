@@ -22,6 +22,7 @@ created: 2026-11-25
 | 5 | [[#5. Tác động tới quality attributes]] |
 | 6 | [[#6. Trạng thái phê duyệt]] |
 | 7 | [[#7. Sửa sơ đồ 2026-11-30]] |
+| 8 | [[#8. Đổi tài khoản giữa các tab 2026-12-25]] |
 
 ## 1. Bối cảnh
 
@@ -121,6 +122,10 @@ Tran Dinh Hai chốt, chờ team review. Không đổi các quyết định đã
 | Reusable → Headless là `[props]`, có cả hộp thoại | Khớp C4 07: Reusable đi qua component headless, component đó mới gọi hook |
 | Nhãn quan hệ dưới 6 từ | C4 Level Rules §1 |
 | Xếp lại để mũi tên vào giữa cạnh hộp; mỗi hệ thống ngoài đứng dưới gói gọi nó | Nhiều mũi tên chạm sát góc hộp nên khó đọc (Tran Dinh Hai xem sơ đồ). Đổi thứ tự bảy gói trên hình, không đổi gói hay quan hệ |
+
+## 8. Đổi tài khoản giữa các tab 2026-12-25
+
+Tran Nhat Minh chốt; cách làm ở [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d09-frontend-container/01-frontend-architecture-walkthrough#7.2. Nhiều tab (F5)|D09 §7.2]]. Các tab dùng chung cookie refresh, nên sau khi một tab đăng nhập tài khoản khác, tab cũ có thể nhận token của provider đó và ghi vào nhầm tài khoản. Tab cũ chỉ đóng phiên tại chỗ; gọi logout hoặc gửi `signed-out` bị loại vì sẽ đăng xuất luôn tài khoản vừa đăng nhập. Tin chỉ mang `providerId`, access token vẫn không rời bộ nhớ của tab (khác phương án chia sẻ token đã loại ở §3).
 
 ## 🔗 Liên kết kiến thức
 - [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d09-frontend-container/01-frontend-architecture-walkthrough|D09 Walkthrough]]

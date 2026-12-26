@@ -102,7 +102,7 @@ Trước khi merge: kiểm cổng 587 ra ngoài từ Máy 1, 2 (Oracle chặn 25
 
 1. `https://console.cloud.google.com` → tạo project `roomscanner-pp`.
 2. **Google Auth Platform** (OAuth consent screen): External. Đã **Publish** (In production) 2026-12-19: Branding điền homepage `https://app-pp.roomscanner.me`, privacy `https://app-pp.roomscanner.me/privacy` (trang chưa có, TD-08), authorized domain `roomscanner.me`, không logo (có logo thì Google bắt xét duyệt thương hiệu).
-3. **Clients → Create client**: Web application; Authorized JavaScript origins `https://app-pp.roomscanner.me`, `http://localhost:3000`. Redirect URI thêm khi code đăng nhập Google chốt luồng.
+3. **Clients → Create client**: Web application; Authorized JavaScript origins `https://app-pp.roomscanner.me`, `http://localhost:3000`. Authorized redirect URIs (thêm 2026-12-22, Google trả về trang web theo D09 §7.3; Account dùng `PP_FE_ORIGIN` + `/auth/google/callback`, phải khớp từng ký tự): `https://app-pp.roomscanner.me/auth/google/callback`, `http://localhost:3000/auth/google/callback`, `http://localhost:5173/auth/google/callback`. Hai URI cũ `/api/v1/auth/sso/google/callback` (cổng API) xóa sau khi luồng mới lên `main`.
 4. `GOOGLE_CLIENT_ID` (không bí mật, dùng cả ở frontend), `GOOGLE_CLIENT_SECRET` vào env pool. Compose truyền khi code đọc.
 
 ## Bước 7: secret, deploy lại, gửi thử

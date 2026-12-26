@@ -11,10 +11,9 @@ aliases: [Code Styles]
 
 ## 📚 Danh sách
 
-Chưa có quy ước code nào được ghi nhận.
-
 | # | Tài liệu | Nội dung |
 |---|---|---|
+| 01 | [[technical-documents/codestyles/01-pr-review-checklist\|PR Review Checklist]] | Mười khía cạnh K1 → K10 cần kiểm tra trong một PR, mức độ comment |
 
 ## 🔗 Liên kết kiến thức
 - [[technical-documents/00-index|Technical Documents]]

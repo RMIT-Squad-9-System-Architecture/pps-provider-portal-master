@@ -128,6 +128,8 @@ Nguồn: Tran Nhat Minh yêu cầu (trao đổi trực tiếp, 2026-11-25) tính
 | 20 container trên 2 vCPU (hai luồng của một core) | Ước tính ~6.6 / 8 GB, chưa gồm Ops Agent; CPU 0.35 vCPU ở demo, 1.0 ở trần contract, **mức cao vượt máy** (D05 §3.2). **Phải đo ở GĐ2**; giới hạn RAM / CPU, pool nhỏ, bulkhead Search. Máy 6 không nâng tại chỗ được vì tài khoản B hết 8 vCPU |
 | ES cùng Máy 6 nên gần như không giảm tổng CPU (13 so với 14 ms ở mức cơ sở) | Nói thẳng khi vấn đáp; ES chuyển sang máy khác chỉ đổi cấu hình. Đo thấy B1 nhanh bằng ES thì báo người dùng xem lại Q7 |
 | Ngưỡng ES → B1 đặt trước khi có số đo | Mọi ngưỡng là cấu hình, hiệu chỉnh ở GĐ2 (D05 §7.8) |
+| Đổi quốc gia chạy lâu hơn timeout 5 s của Gateway (Tran Nhat Minh chốt hướng 2026-12-25; số 4 s là 📝 giá trị cài đặt) | Request chờ tối đa 4 s rồi trả `503`, việc chuyển chạy tiếp trên worker riêng (D05 §5.2); đổi lại người dùng phải đọc lại hồ sơ để biết kết quả. Đã loại: chỉ ghi nợ (người dùng nhận `504` của Gateway), tăng timeout Gateway (lệch SDD) |
+| Job chạy tiếp một lần chuyển chưa đóng băng thì đổi nước mà mất các trường mới khác (tái hiện 2026-12-25; Tran Nhat Minh chốt cùng ngày) | Job rollback lần chuyển đó, người dùng lưu lại (D05 §5.2). Đã loại: chỉ ghi nợ; lưu giá trị mới ngay ở bước 1 (thêm cột) |
 | Giao thức nhiều bước dễ sai | Từng điểm lỗi ghi ở D05 §5; test crash giữa các bước ở M2 |
 | Giải thích lựa chọn công nghệ FTS | Giảng viên xác nhận được dùng Elasticsearch cho PP-SEARCH-M01. Trình bày cách Elasticsearch xử lý khớp chữ cho `ANY`, cách dựng lại chỉ mục từ PostgreSQL và đường lùi B1. [[assignment-requirements/clarifications/02-2026-11-25-elasticsearch-fts\|CL-02]] |
 | ERD v03 nở phạm vi | PQ-46 báo Bách trước khi sinh lại hình |

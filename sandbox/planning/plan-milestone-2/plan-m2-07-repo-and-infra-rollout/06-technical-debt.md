@@ -3,7 +3,7 @@ id: PLAN-M2-07-06
 tags: [planning, milestone-2, technical-debt, deployment, pps]
 aliases: [Technical Debt PLAN-M2-07, Nợ kỹ thuật Rollout]
 created: 2026-12-15
-updated: 2026-12-19
+updated: 2026-12-22
 ---
 # 🧾 Technical Debt - PLAN-M2-07
 
@@ -24,6 +24,7 @@ updated: 2026-12-19
 | TD-06 | ACL Kafka trên broker chung Máy 4: bật authorizer, quyền đọc, ghi theo topic cho từng principal như D06 §8 (PQ-821) | Người dùng 2026-12-19: bật authorizer trên broker chung dễ làm CP mất kết nối; chờ topic hai bên ổn định | User Kafka nào đăng nhập được cũng đọc, ghi, xóa mọi topic, kể cả topic của bên kia | Sprint sau: người dùng plan ở sprint planning kế tiếp, sau S10 | Luong Chi Bach, báo Lam | PQ-821, S10 | ⏸ |
 | TD-07 | PayPal Sandbox cho Booking (S12-3): tạo app Sandbox `pps-booking-sandbox` (Merchant) trên `developer.paypal.com`, lấy Client ID, Secret; PR `pps-deploy` truyền `PAYPAL_BASE_URL`, `PAYPAL_CLIENT_ID`, `PAYPAL_CLIENT_SECRET` cho Booking (Máy 1, 2); env pool, `ENV_M1`, `ENV_M2`, deploy lại; thử lấy access token sandbox. Cách làm ở Guide S12 Bước 5 | Người dùng 2026-12-19: đăng ký PayPal bị kẹt mã SMS ("can't send a new code"); Booking chưa có luồng escrow chạy thật nên chưa cần | Dev làm escrow không có credential sandbox, gọi PayPal trả 401 | **Giai đoạn dev**: ai nhận feature escrow của Booking thì tạo app Sandbox (tài khoản PayPal Personal là đủ) và báo PP infra để nối biến | Dev nhận escrow Booking; Luong Chi Bach nối deploy | S12-3 | ⏸ |
 | TD-08 | Trang `https://app-pp.roomscanner.me/privacy` (chính sách quyền riêng tư) và trang chủ `app-pp` phải mở được: Google OAuth consent screen của client `pp-web` đã điền hai link này để Publish (In production 2026-12-19) dù trang `/privacy` chưa có. Nội dung tối thiểu: dữ liệu Google mình lấy (email, tên, ảnh), dùng để làm gì, cách xin xóa | Người dùng 2026-12-19: Publish ngay để ai cũng đăng nhập Google được; Google bắt có homepage, privacy URL | Google kiểm thấy link hỏng thì có thể bắt sửa hoặc chặn app, người dùng thấy màn hình cảnh báo | **Giai đoạn dev**, trước demo hoặc trước khi bật nút đăng nhập Google: dev frontend làm trang `/privacy` | Dev frontend PP; Luong Chi Bach kiểm link | S12-4 | ⏸ |
+| TD-M2-I1-07 | Kafka một principal mỗi service (S5-23): mọi service còn dùng user chung `pp`; chưa đổi `PP_KAFKA_<SERVICE>_SASL_USERNAME` trong `pps-deploy`, chưa đặt ACL theo topic | Luong Chi Bach đồng ý 2026-12-24: mức 🟡 được trễ sang Sprint 6 (PLAN-M2-08), phải đụng broker Máy 4 dùng chung với CP | Một service bị lộ hoặc lỗi ghi được vào mọi topic của PP | Sprint 6, cùng lúc bật authorizer (TD-06) | Tran Nhat Minh | S5-23 | ⏸ Hoãn |
 
 Trạng thái: ⏸ Hoãn · 🟡 Đang trả · ✅ Đã trả · ⚫ Bỏ (ghi lý do).
 

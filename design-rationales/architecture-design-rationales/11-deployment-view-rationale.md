@@ -3,7 +3,7 @@ tags: [design-rationale, architecture, deployment, devops, backup, observability
 aliases: [Deployment View Rationale, Rationale D15, Rationale 11]
 status: approved
 created: 2026-11-26
-updated: 2026-12-24
+updated: 2026-12-25
 ---
 # 🚀 Deployment View (D15) - Design Rationale
 
@@ -74,6 +74,12 @@ Năm điểm D15 phải chốt (AGENTS §6.3 #8): nơi và chu kỳ backup, `lc_
 | V12 | Kubernetes không có sơ đồ riêng: k3s giữ đúng phân bổ này bằng `nodeSelector` (`machine`, `team`) và taint, theo [[sandbox/planning/plan-milestone-2/plan-m2-01-deployment-research/06-kubernetes-bonus\|PLAN-M2-01 06]] | Một sơ đồ cho cả hai cách chạy; k3s là điểm cộng, có thể bỏ | ✅ Team PP 2026-11-28 (PQ-63); go/no-go ở PQ-109 |
 | V13 | **CI chạy trên runner tự host ở Máy 3** (`pp-m3-runner`, từ 2026-12-23) cho 13 repo PP; biến repo `PP_RUNNER` chọn runner, không có biến thì về `ubuntu-latest`. Runner group chỉ cho repo PP; service giới hạn `MemoryMax=3G`, `CPUWeight=20`, `IOWeight=20` để nhường frontend; cache build nằm trên Máy 3; script dọn đĩa mỗi giờ | Gói Free của org hết 2.000 phút Actions ngày 2026-12-23 (CP dùng chung quota); phút runner tự host miễn phí. Máy 3 rảnh nhất và là ARM64 như image nên build không cần QEMU. Đo lại: một lần merge khoảng 4 phút, ngang runner GitHub ([[sandbox/planning/plan-milestone-2/plan-m2-18-cicd-pipeline-fallback/00-index\|PLAN-M2-18]] R6) | ✅ Luong Chi Bach 2026-12-23 (PQ-1801 → PQ-1806) |
 
+### V5: chuyển Eureka sang HTTPS bằng hai cổng (2026-12-25)
+
+Tran Nhat Minh chốt bật TLS cho Eureka bằng PR riêng ngày 2026-12-25. Cách chuyển bằng hai cổng dưới đây là 📝 đề xuất khi cài đặt, chờ team review. Code ở nhánh `feature/minh/eureka-tls`, **chưa merge**, mặc định tắt. Hai peer mở HTTPS ở 28771, 28772 **cạnh** HTTP 8771, 8772; Gateway và 7 service chuyển sang HTTPS sau, theo từng lần deploy; khi mọi client đã chuyển mới đóng HTTP. Công tắc ở [[technical-documents/devops/00-index|DevOps registry]].
+
+**Vì sao:** đổi giao thức ngay trên 8771, 8772 sẽ cắt mọi client chưa chuyển khỏi Eureka, mà client nằm ở ba máy và không deploy cùng một lúc được. **Đánh đổi:** trong lúc chuyển, HTTP vẫn mở nên mật khẩu Eureka của client chưa chuyển chỉ được mã hóa bởi Tailscale, và Máy 4 có thêm hai cổng.
+
 ## 3. Lựa chọn thay thế đã cân nhắc
 
 | Điểm | Phương án đã loại | Vì sao loại |
@@ -90,6 +96,7 @@ Năm điểm D15 phải chốt (AGENTS §6.3 #8): nơi và chu kỳ backup, `lc_
 | V4 | Không triển khai công cụ giám sát (đề bài và rubric không chấm) | Cân nhắc ngày 2026-11-28, không chọn: các ngưỡng "Tay" của D05 §9.5 không còn gì báo động, và khó trả lời "làm sao biết Máy 6 sắp đầy" khi vấn đáp |
 | V5 | Chỉ TLS cho kết nối chở mật khẩu | Gateway → service chở JWE và partner key, nên vẫn phải bật; khó chứng minh khi vấn đáp |
 | V5 | Dựa vào mã hóa mạng của GCP | Là cam kết của nhà cung cấp, không nằm trong thiết kế của nhóm và không demo được |
+| V5 | Bật TLS ngay trên cổng 8771, 8772 của Eureka | Peer, Gateway và 7 service phải đổi cùng một lúc; client chưa chuyển biến khỏi Eureka |
 | V7 | Hai Gateway dùng hai port khác 443 | Mạng RMIT có thể chặn port lạ (drill T12) |
 | V8 | IP ngoài + firewall chặn chiều vào | Máy có địa chỉ công khai, an toàn phụ thuộc hoàn toàn vào firewall đúng |
 | V11 | Dựng Máy 6 mới, chặn writer cũ bằng ACL Kafka, khôi phục, đối soát rồi cắt chuyển (bản D15 v1, 2026-11-26) | Team chốt 2026-11-28: M2 không dựng lại Máy 6, chỉ giữ bản backup ngoài GCP |
@@ -132,7 +139,7 @@ Năm điểm D15 phải chốt (AGENTS §6.3 #8): nơi và chu kỳ backup, `lc_
 |---|---|
 | V1, V2, V3 | ✅ Tran Dinh Hai 2026-11-26; đóng PQ-50. Đo và kiểm ở GĐ2 |
 | V4 | ✅ Tran Dinh Hai chốt 2026-11-28 theo đề xuất của Tran Nhat Minh ở Rationale 09 (2026-11-27); Team Meeting 2026-11-28 (#98) bỏ Prometheus, Grafana |
-| V5 | ✅ Tran Dinh Hai 2026-11-26 cho các chặng của PP · ✅ phần trên Máy 4 dùng chung CP đồng ý 2026-11-28 (K78) |
+| V5 | ✅ Tran Dinh Hai 2026-11-26 cho các chặng của PP · ✅ phần trên Máy 4 dùng chung CP đồng ý 2026-11-28 (K78) · Bật TLS cho Eureka: Tran Nhat Minh 2026-12-25 · cách chuyển hai cổng: 📝 đề xuất, chưa merge |
 | V6 → V12 | ✅ Team PP 2026-11-28 (PQ-63) theo đề xuất; V6 thêm circuit breaker, V11 chỉ giữ backup ngoài GCP. Phần trên Máy 4, 5 dùng chung CP đồng ý 2026-11-28 (K76 → K80); phần cần Squad 10 vẫn chờ PQ-113, PQ-114 |
 | V13 | ✅ Luong Chi Bach 2026-12-23 (PQ-1801 → PQ-1806, [[sandbox/planning/plan-milestone-2/plan-m2-18-cicd-pipeline-fallback/00-index\|PLAN-M2-18]]); chạy từ 2026-12-23, kiểm đầu cuối 2026-12-24 |
 

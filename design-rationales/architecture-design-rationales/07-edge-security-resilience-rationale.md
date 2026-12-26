@@ -23,6 +23,8 @@ created: 2026-11-25
 | 6 | [[#6. Trạng thái phê duyệt]] |
 | 7 | [[#7. Sửa sơ đồ 2026-11-30]] |
 | 8 | [[#8. Route cho Search 2026-12-01]] |
+| 9 | [[#9. Timeout của client web 2026-12-25]] |
+| 10 | [[#10. Thứ tự đếm RL-8 và breaker theo instance 2026-12-25]] |
 
 ## 1. Bối cảnh
 
@@ -143,6 +145,25 @@ Tran Dinh Hai thêm theo [[assignment-requirements/clarifications/04-2026-11-30-
 | Rate limit theo provider, breaker theo instance (D15 V6) dùng như các route khác | Search có 2 instance; một instance treo không chặn instance còn lại |
 | Comment không đi qua Search mà qua `/ratings/**` có sẵn | Comment là dữ liệu của CP; Rating đã hỏi CP qua `rs.rating.reviews.*` |
 | Lựa chọn đã loại: cho Search trả cả comment | Search phải gọi CP mỗi lần tìm, chậm và tăng tải Kafka; comment chỉ cần khi mở một provider |
+
+## 9. Timeout của client web 2026-12-25
+
+Tran Nhat Minh chốt: client web chờ lâu hơn Gateway, upload logo chờ 35 s khi Gateway chờ 30 s ([[technical-documents/sdd/01-edge-security-resilience#2. Route|SDD §2]]). Lý do: client tự cắt trước thì không nhận được câu trả lời của Gateway (kết quả hoặc `504 OUTCOME_UNKNOWN`), trong khi thao tác ghi có thể vẫn đang chạy và người dùng gửi lại lần nữa.
+
+## 10. Thứ tự đếm RL-8 và breaker theo instance 2026-12-25
+
+Theo cài đặt trong PR [pps-gateway-service#5](https://github.com/RMIT-Squad-9-System-Architecture/pps-gateway-service/pull/5) (chưa merge), chờ team review. Không đổi E6, E7, E10. Cấu hình ở [[technical-documents/sdd/01-edge-security-resilience#10. Breaker, health check, Discovery|SDD §10]].
+
+Tran Nhat Minh chấp nhận ngày 2026-12-25 hai cách hiểu: câu trả lời chậm của `/auth/sso/**`, `/ratings/**`, `/pms/**` không tính vào breaker, và `503` không có `X-Dependency-Failure` tính là lỗi. Cùng ngày, Tran Nhat Minh duyệt sửa hai chỗ tài liệu lệch code: khóa partner được kiểm **trước** giới hạn partner ([[technical-documents/sdd/01-edge-security-resilience#3. Filter và danh tính|SDD §3]]), và `GET` được gửi lại cả khi đứt kết nối (SDD §10).
+
+| Điểm | Vì sao |
+|---|---|
+| RL-8 đếm sau cùng, chỉ request đã qua mọi bước kiểm riêng | Request bị từ chối của một client không dùng hết hạn mức chung của cả Gateway |
+| `503` không có `X-Dependency-Failure` tính là lỗi instance | E10 chỉ miễn `503` do phụ thuộc, và header là cách service nói ra điều đó |
+| `/auth/sso/**`, `/ratings/**`, `/pms/**`, hai route upload ảnh và mọi `503` có `X-Dependency-Failure` không tính độ chậm | Chờ Google, CP, PayPal, R2 hay một phụ thuộc không nói gì về instance, mà breaker mở thì chặn mọi route của instance đó. Trước khi sửa (2026-12-25), R2 chậm hoặc hàng đợi upload logo đủ để mở breaker của Account và chặn đăng nhập |
+| Hết lượt gọi thử thì chuyển instance khác | Request chưa được gửi nên chuyển an toàn, kể cả thao tác ghi (E8) |
+
+Đánh đổi của RL-8 đếm sau cùng: request sai token hoặc sai partner key không tính vào giới hạn nào (các route đó không giới hạn theo IP), nên client gửi sai liên tục chỉ nhận `401` mà không bị `429`.
 
 ## 🔗 Liên kết kiến thức
 - [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d07-edge-security-resilience/01-edge-security-resilience-walkthrough|D07 Walkthrough]]

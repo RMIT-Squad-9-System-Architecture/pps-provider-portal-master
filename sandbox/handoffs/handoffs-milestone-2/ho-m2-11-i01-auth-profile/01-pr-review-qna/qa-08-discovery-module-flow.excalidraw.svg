@@ -1,0 +1,111 @@
+<svg version="1.1" xmlns="http://www.w3.org/2000/svg" viewBox="20 -20 1420 1035" width="1420" height="1035">
+<defs><marker id="mB3261E" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="#B3261E" stroke-width="1.5"/></marker><marker id="m46526A" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="#46526A" stroke-width="1.5"/></marker></defs>
+<rect x="20" y="-20" width="1420" height="1035" fill="#ffffff"/>
+<text x="40.0" y="25.5" font-family="Helvetica, Arial, sans-serif" font-size="26" fill="#0B1220" text-anchor="start">Luồng dữ liệu bên trong repo pps-discovery-service</text>
+<text x="40.0" y="51.7" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#46526A" text-anchor="start">QA-08 | HO-M2-11 | pps-discovery-service PR#4 | 2026-12-24</text>
+<text x="40.0" y="99.6" font-family="Helvetica, Arial, sans-serif" font-size="20" fill="#0047AB" text-anchor="start">A. Lúc khởi động: cấu hình thành luật kiểm</text>
+<rect x="40" y="125" width="280" height="95" rx="16" fill="#00224F" stroke="#00224F"/>
+<text x="180.0" y="167.1" font-family="Helvetica, Arial, sans-serif" font-size="18" fill="#FFFFFF" text-anchor="middle">Biến môi trường</text>
+<text x="180.0" y="191.7" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#FFFFFF" text-anchor="middle">Mật khẩu từng user, địa chỉ peer</text>
+<rect x="395" y="125" width="280" height="95" rx="16" fill="#12693A" stroke="#12693A"/>
+<text x="535.0" y="167.1" font-family="Helvetica, Arial, sans-serif" font-size="18" fill="#FFFFFF" text-anchor="middle">application*.yaml</text>
+<text x="535.0" y="191.7" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#FFFFFF" text-anchor="middle">User nào, service nào, mật khẩu</text>
+<rect x="750" y="125" width="280" height="95" rx="16" fill="#0047AB" stroke="#0047AB"/>
+<text x="890.0" y="167.1" font-family="Helvetica, Arial, sans-serif" font-size="18" fill="#FFFFFF" text-anchor="middle">DiscoveryUsers</text>
+<text x="890.0" y="191.7" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#FFFFFF" text-anchor="middle">Thiếu mật khẩu thì dừng khởi động</text>
+<rect x="1105" y="125" width="280" height="95" rx="16" fill="#0047AB" stroke="#0047AB"/>
+<text x="1245.0" y="167.1" font-family="Helvetica, Arial, sans-serif" font-size="18" fill="#FFFFFF" text-anchor="middle">discoveryUserDetails()</text>
+<text x="1245.0" y="191.7" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#FFFFFF" text-anchor="middle">Danh sách user kèm quyền</text>
+<line x1="320" y1="172" x2="395" y2="172" stroke="#46526A" stroke-width="2" marker-end="url(#m46526A)"/>
+<line x1="675" y1="172" x2="750" y2="172" stroke="#46526A" stroke-width="2" marker-end="url(#m46526A)"/>
+<line x1="1030" y1="172" x2="1105" y2="172" stroke="#46526A" stroke-width="2" marker-end="url(#m46526A)"/>
+<rect x="40" y="290" width="280" height="95" rx="16" fill="#0047AB" stroke="#0047AB"/>
+<text x="180.0" y="332.1" font-family="Helvetica, Arial, sans-serif" font-size="18" fill="#FFFFFF" text-anchor="middle">main()</text>
+<text x="180.0" y="356.7" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#FFFFFF" text-anchor="middle">Nhớ kết quả tra tên máy 5 giây</text>
+<rect x="395" y="290" width="280" height="95" rx="16" fill="#0047AB" stroke="#0047AB"/>
+<text x="535.0" y="332.1" font-family="Helvetica, Arial, sans-serif" font-size="18" fill="#FFFFFF" text-anchor="middle">RegistryAccess</text>
+<text x="535.0" y="356.7" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#FFFFFF" text-anchor="middle">Giữ tên máy của peer</text>
+<line x1="535" y1="220" x2="535" y2="290" stroke="#46526A" stroke-width="2" marker-end="url(#m46526A)"/>
+<text x="547.0" y="260.7" font-family="Helvetica, Arial, sans-serif" font-size="16" fill="#0B1220" text-anchor="start">Địa chỉ peer</text>
+<line x1="320" y1="337" x2="395" y2="337" stroke="#46526A" stroke-width="2" marker-end="url(#m46526A)"/>
+<rect x="750" y="290" width="280" height="95" rx="16" fill="#0047AB" stroke="#0047AB"/>
+<text x="890.0" y="332.1" font-family="Helvetica, Arial, sans-serif" font-size="18" fill="#FFFFFF" text-anchor="middle">ownApplicationCheck()</text>
+<text x="890.0" y="356.7" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#FFFFFF" text-anchor="middle">Gắn lớp kiểm vào API của Eureka</text>
+<rect x="1105" y="290" width="280" height="95" rx="16" fill="#0047AB" stroke="#0047AB"/>
+<text x="1245.0" y="332.1" font-family="Helvetica, Arial, sans-serif" font-size="18" fill="#FFFFFF" text-anchor="middle">OwnApplicationInterceptor</text>
+<text x="1245.0" y="356.7" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#FFFFFF" text-anchor="middle">Sẵn sàng đọc nội dung đăng ký</text>
+<line x1="1030" y1="337" x2="1105" y2="337" stroke="#46526A" stroke-width="2" marker-end="url(#m46526A)"/>
+<text x="40.0" y="459.6" font-family="Helvetica, Arial, sans-serif" font-size="20" fill="#0047AB" text-anchor="start">B. Lúc chạy: một lần đăng ký POST /eureka/apps/ACCOUNT-SERVICE</text>
+<rect x="40" y="485" width="240" height="110" rx="16" fill="#00224F" stroke="#00224F"/>
+<text x="160.0" y="525.9" font-family="Helvetica, Arial, sans-serif" font-size="18" fill="#FFFFFF" text-anchor="middle">Account Service</text>
+<text x="160.0" y="550.5" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#FFFFFF" text-anchor="middle">user, mật khẩu và</text>
+<text x="160.0" y="568.0" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#FFFFFF" text-anchor="middle">nội dung đăng ký</text>
+<rect x="325" y="485" width="240" height="110" rx="16" fill="#0047AB" stroke="#0047AB"/>
+<text x="445.0" y="525.9" font-family="Helvetica, Arial, sans-serif" font-size="18" fill="#FFFFFF" text-anchor="middle">Spring Security</text>
+<text x="445.0" y="550.5" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#FFFFFF" text-anchor="middle">So với danh sách user</text>
+<text x="445.0" y="568.0" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#FFFFFF" text-anchor="middle">của discoveryUserDetails()</text>
+<rect x="610" y="485" width="240" height="110" rx="16" fill="#0047AB" stroke="#0047AB"/>
+<text x="730.0" y="534.6" font-family="Helvetica, Arial, sans-serif" font-size="18" fill="#FFFFFF" text-anchor="middle">RegistryAccess</text>
+<text x="730.0" y="559.2" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#FFFFFF" text-anchor="middle">Hàm allowed(), xem phần C</text>
+<rect x="895" y="485" width="240" height="110" rx="16" fill="#0047AB" stroke="#0047AB"/>
+<text x="1015.0" y="533.9" font-family="Helvetica, Arial, sans-serif" font-size="16" fill="#FFFFFF" text-anchor="middle">OwnApplicationInterceptor</text>
+<text x="1015.0" y="558.0" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#FFFFFF" text-anchor="middle">owns(): tên trong nội dung</text>
+<rect x="1180" y="485" width="240" height="110" rx="16" fill="#12693A" stroke="#12693A"/>
+<text x="1300.0" y="525.9" font-family="Helvetica, Arial, sans-serif" font-size="18" fill="#FFFFFF" text-anchor="middle">Eureka (thư viện)</text>
+<text x="1300.0" y="550.5" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#FFFFFF" text-anchor="middle">Ghi danh bạ,</text>
+<text x="1300.0" y="568.0" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#FFFFFF" text-anchor="middle">chép sang peer</text>
+<line x1="280" y1="540" x2="325" y2="540" stroke="#46526A" stroke-width="2" marker-end="url(#m46526A)"/>
+<line x1="565" y1="540" x2="610" y2="540" stroke="#46526A" stroke-width="2" marker-end="url(#m46526A)"/>
+<line x1="850" y1="540" x2="895" y2="540" stroke="#46526A" stroke-width="2" marker-end="url(#m46526A)"/>
+<line x1="1135" y1="540" x2="1180" y2="540" stroke="#46526A" stroke-width="2" marker-end="url(#m46526A)"/>
+<line x1="445" y1="595" x2="445" y2="650" stroke="#B3261E" stroke-width="2" marker-end="url(#mB3261E)"/>
+<text x="457.0" y="626.7" font-family="Helvetica, Arial, sans-serif" font-size="16" fill="#B3261E" text-anchor="start">Sai</text>
+<rect x="325" y="650" width="240" height="60" rx="15" fill="#B3261E" stroke="#B3261E"/>
+<text x="445.0" y="673.9" font-family="Helvetica, Arial, sans-serif" font-size="16" fill="#FFFFFF" text-anchor="middle">401</text>
+<text x="445.0" y="698.0" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#FFFFFF" text-anchor="middle">Sai user hoặc mật khẩu</text>
+<line x1="730" y1="595" x2="730" y2="650" stroke="#B3261E" stroke-width="2" marker-end="url(#mB3261E)"/>
+<text x="742.0" y="626.7" font-family="Helvetica, Arial, sans-serif" font-size="16" fill="#B3261E" text-anchor="start">Sai</text>
+<rect x="610" y="650" width="240" height="60" rx="15" fill="#B3261E" stroke="#B3261E"/>
+<text x="730.0" y="673.9" font-family="Helvetica, Arial, sans-serif" font-size="16" fill="#FFFFFF" text-anchor="middle">403</text>
+<text x="730.0" y="698.0" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#FFFFFF" text-anchor="middle">Không có quyền</text>
+<line x1="1015" y1="595" x2="1015" y2="650" stroke="#B3261E" stroke-width="2" marker-end="url(#mB3261E)"/>
+<text x="1027.0" y="626.7" font-family="Helvetica, Arial, sans-serif" font-size="16" fill="#B3261E" text-anchor="start">Sai</text>
+<rect x="895" y="650" width="240" height="60" rx="15" fill="#B3261E" stroke="#B3261E"/>
+<text x="1015.0" y="673.9" font-family="Helvetica, Arial, sans-serif" font-size="16" fill="#FFFFFF" text-anchor="middle">403</text>
+<text x="1015.0" y="698.0" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#FFFFFF" text-anchor="middle">Mạo tên service khác</text>
+<text x="40.0" y="784.6" font-family="Helvetica, Arial, sans-serif" font-size="20" fill="#0047AB" text-anchor="start">C. Bên trong RegistryAccess.allowed(): hỏi lần lượt, khớp ô nào thì ô đó quyết định</text>
+<rect x="40" y="810" width="240" height="110" rx="16" fill="#0047AB" stroke="#0047AB"/>
+<text x="160.0" y="850.9" font-family="Helvetica, Arial, sans-serif" font-size="18" fill="#FFFFFF" text-anchor="middle">Quyền PEER?</text>
+<text x="160.0" y="875.5" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#FFFFFF" text-anchor="middle">Cho qua nếu đến từ</text>
+<text x="160.0" y="893.0" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#FFFFFF" text-anchor="middle">địa chỉ của peer</text>
+<rect x="325" y="810" width="240" height="110" rx="16" fill="#0047AB" stroke="#0047AB"/>
+<text x="445.0" y="850.9" font-family="Helvetica, Arial, sans-serif" font-size="18" fill="#FFFFFF" text-anchor="middle">Quyền SHARED?</text>
+<text x="445.0" y="875.5" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#FFFFFF" text-anchor="middle">Cho qua hết</text>
+<text x="445.0" y="893.0" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#FFFFFF" text-anchor="middle">(user dùng chung cũ)</text>
+<rect x="610" y="810" width="240" height="110" rx="16" fill="#0047AB" stroke="#0047AB"/>
+<text x="730.0" y="850.9" font-family="Helvetica, Arial, sans-serif" font-size="18" fill="#FFFFFF" text-anchor="middle">GET hoặc HEAD?</text>
+<text x="730.0" y="875.5" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#FFFFFF" text-anchor="middle">Cho qua nếu có</text>
+<text x="730.0" y="893.0" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#FFFFFF" text-anchor="middle">quyền READ</text>
+<rect x="895" y="810" width="240" height="110" rx="16" fill="#0047AB" stroke="#0047AB"/>
+<text x="1015.0" y="850.9" font-family="Helvetica, Arial, sans-serif" font-size="18" fill="#FFFFFF" text-anchor="middle">Ghi dữ liệu?</text>
+<text x="1015.0" y="875.5" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#FFFFFF" text-anchor="middle">Cho qua nếu đường dẫn</text>
+<text x="1015.0" y="893.0" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#FFFFFF" text-anchor="middle">mang tên của mình</text>
+<rect x="1180" y="810" width="240" height="110" rx="16" fill="#B3261E" stroke="#B3261E"/>
+<text x="1300.0" y="859.6" font-family="Helvetica, Arial, sans-serif" font-size="18" fill="#FFFFFF" text-anchor="middle">403</text>
+<text x="1300.0" y="884.2" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#FFFFFF" text-anchor="middle">Mọi trường hợp còn lại</text>
+<line x1="280" y1="865" x2="325" y2="865" stroke="#46526A" stroke-width="2" marker-end="url(#m46526A)"/>
+<line x1="565" y1="865" x2="610" y2="865" stroke="#46526A" stroke-width="2" marker-end="url(#m46526A)"/>
+<line x1="850" y1="865" x2="895" y2="865" stroke="#46526A" stroke-width="2" marker-end="url(#m46526A)"/>
+<line x1="1135" y1="865" x2="1180" y2="865" stroke="#46526A" stroke-width="2" marker-end="url(#m46526A)"/>
+<text x="40.0" y="990.7" font-family="Helvetica, Arial, sans-serif" font-size="16" fill="#0B1220" text-anchor="start">Chú giải</text>
+<rect x="130" y="975" width="30" height="20" rx="5" fill="#00224F" stroke="#00224F"/>
+<text x="170.0" y="989.7" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#0B1220" text-anchor="start">Đầu vào</text>
+<rect x="280" y="975" width="30" height="20" rx="5" fill="#0047AB" stroke="#0047AB"/>
+<text x="320.0" y="989.7" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#0B1220" text-anchor="start">Code của repo, Spring Security</text>
+<rect x="580" y="975" width="30" height="20" rx="5" fill="#12693A" stroke="#12693A"/>
+<text x="620.0" y="989.7" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#0B1220" text-anchor="start">Cấu hình, danh bạ</text>
+<rect x="790" y="975" width="30" height="20" rx="5" fill="#B3261E" stroke="#B3261E"/>
+<text x="830.0" y="989.7" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#0B1220" text-anchor="start">Từ chối</text>
+<line x1="930" y1="985" x2="970" y2="985" stroke="#46526A" stroke-width="2" marker-end="url(#m46526A)"/>
+<text x="980.0" y="989.7" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#0B1220" text-anchor="start">Dữ liệu đi tiếp, hoặc hỏi ô kế tiếp ở phần C</text>
+</svg>
