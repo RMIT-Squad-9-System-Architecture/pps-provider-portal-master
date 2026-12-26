@@ -3,14 +3,14 @@ id: PLAN-M2-14
 tags: [moc, planning, milestone-2, domain, pps]
 aliases: [PLAN-M2-14, I04 Discounts]
 domain: I04
-status: Draft
+status: In Progress
 created: 2026-12-20
-updated: 2026-12-21
+updated: 2026-12-23
 ---
 # 🏷️ PLAN-M2-14 - I04 Discounts (Mục lục)
 
 > [!abstract] Phạm vi
-> Plan của domain màn I04. **Đang trống:** người làm domain đọc breakdown ở [[sandbox/planning/plan-milestone-2/plan-m2-08-sprint-5-task-breakdown/02-screen-domains/04-discounts|PLAN-M2-08 I04]] rồi tự thêm note (frontmatter `id: PLAN-M2-14`) và cập nhật bảng dưới.
+> Plan của domain màn I04: gói giảm giá cho khách Premium, gán gói cho phòng, hủy gói. Thiết kế theo spec M1; đã code xong, chờ review. Merge và deploy: [[sandbox/planning/plan-milestone-2/plan-m2-13-i03-properties-search/06-rollout/05-release-all-domains|Phát hành I03 đến I06]].
 
 **PIC:** Tran Dinh Hai · **Deadline:** 26/12 12:00 · **Reviewer:** Luong Chi Bach
 

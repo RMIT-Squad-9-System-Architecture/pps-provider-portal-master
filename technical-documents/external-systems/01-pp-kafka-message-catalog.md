@@ -279,7 +279,7 @@ Event gọi Search theo thành phố và khoảng ngày địa phương của s�
 
 ### TopProvidersResponse
 
-Kết quả có 0 đến 2 provider có phòng còn trống cho ngày sự kiện. Sắp theo rating giảm dần, số review giảm dần, tên A–Z, cuối cùng `providerId` để ổn định thứ tự khi các tiêu chí bằng nhau. `pricePerNight` là giá thấp nhất của phòng đủ điều kiện trong city trước giảm giá. Event ánh xạ `logoObjectKey` thành URL công khai đúng contract `rs.event.notification`.
+Kết quả có 0 đến 2 provider có phòng còn trống cho ngày sự kiện. Sắp theo rating giảm dần, số review giảm dần, tên A–Z, cuối cùng `providerId` để ổn định thứ tự khi các tiêu chí bằng nhau. `pricePerNight` là giá thấp nhất của phòng đủ điều kiện trong city trước giảm giá; `branchName` là tên chi nhánh của chính phòng đó. Event ánh xạ `logoObjectKey` thành URL công khai đúng contract `rs.event.notification`. Trường `branchName` thêm ngày 2026-12-22 (Tran Dinh Hai, PQ-1606) vì contract PP-API-12 bắt buộc có và D04 đã có cột `suggested_provider.branch_name`; message chưa chạy trên `main` nên giữ `version` 1.
 
 ```json
 {
@@ -296,6 +296,7 @@ Kết quả có 0 đến 2 provider có phòng còn trống cho ngày sự kiệ
       {
         "providerId": "10000000-0000-4000-8000-000000000001",
         "providerName": "Lotus Hotel",
+        "branchName": "Lotus Hotel Saigon",
         "providerCategory": "HOTEL",
         "logoObjectKey": "providers/lotus/logo.webp",
         "pricePerNight": {
