@@ -4,7 +4,7 @@ tags: [planning, milestone-2, domain, pps]
 domain: I06
 status: In Progress
 created: 2026-12-21
-updated: 2026-12-23
+updated: 2026-12-26
 ---
 # 🔧 PLAN-M2-16 - I06 Cấu hình và secret
 
@@ -21,7 +21,7 @@ updated: 2026-12-23
 | `PPS_SEED_ENABLED` | Thêm `true` cho Rating ở Máy 1 |
 | `R2_PROVIDER_LOGOS_PUBLIC_URL` | Event Notification ở Máy 2 dùng để ghép link logo; đã có trong `ENV_M2` cho Account |
 | `PPS_EVENT_SUGGESTIONS_ENABLED` | Không đặt (mặc định tắt). Bật khi có M2-09.3 |
-| `PPS_DEV_TOKEN_ENABLED` | Không đặt trên máy; chỉ dùng ở laptop |
+| `JWE_ENC_KEYS`, `JWT_VERIFY_PUBLIC_KEYS` | Đã có sẵn từ I01. Thiếu thì service không khởi động |
 
 ## Secret (chỉ ghi tên)
 

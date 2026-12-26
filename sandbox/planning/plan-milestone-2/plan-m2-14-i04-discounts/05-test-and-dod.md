@@ -4,12 +4,12 @@ tags: [planning, milestone-2, domain, pps]
 domain: I04
 status: In Progress
 created: 2026-12-21
-updated: 2026-12-23
+updated: 2026-12-26
 ---
 # ✅ PLAN-M2-14 - I04 Kiểm và DoD
 
 > [!abstract] TL;DR
-> 4 test của Discounts đều đạt, trong 29/29 của Catalogue, trên PostgreSQL và Kafka thật (Testcontainers). UI 53/53. Chưa kiểm trên `main`.
+> 4 test của Discounts đều đạt, trong 36/36 của Catalogue, trên PostgreSQL và Kafka thật (Testcontainers). UI 197/197. Chưa kiểm trên `main`.
 
 **Điều hướng:** ⬆ [[sandbox/planning/plan-milestone-2/plan-m2-14-i04-discounts/00-index|PLAN-M2-14]]
 
@@ -31,7 +31,7 @@ updated: 2026-12-23
 
 ## Kiểm trên môi trường thật
 
-Sau khi S5-09 lên `main`.
+Sau khi Catalogue #4 và UI #9 lên `main`.
 
 ## Screen Acceptance
 

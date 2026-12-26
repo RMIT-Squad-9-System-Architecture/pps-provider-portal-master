@@ -4,7 +4,7 @@ tags: [planning, milestone-2, domain, pps]
 domain: I03
 status: In Progress
 created: 2026-12-21
-updated: 2026-12-23
+updated: 2026-12-26
 ---
 # 🔧 PLAN-M2-13 - I03 Cấu hình và secret
 
@@ -22,7 +22,7 @@ updated: 2026-12-23
 | `R2_ROOM_IMAGES_PUBLIC_URL` trên Máy 2 | Search ghép `imageUrls`. Để trống thì Search không khởi động |
 | `PPS_SEED_ENABLED` | `true` trên Máy 1 |
 | `GATEWAY_SERVICE_SECRET_CATALOGUE`, `R2_ROOM_IMAGES_PUBLIC_URL` | Đã có sẵn |
-| `PPS_DEV_TOKEN_ENABLED` | Không đặt trên máy; chỉ dùng ở laptop |
+| `JWE_ENC_KEYS`, `JWT_VERIFY_PUBLIC_KEYS` | Đã có sẵn từ I01. Thiếu thì service không khởi động |
 
 ## Secret (chỉ ghi tên)
 

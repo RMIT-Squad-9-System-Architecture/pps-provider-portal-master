@@ -4,12 +4,12 @@ tags: [planning, milestone-2, domain, pps]
 domain: I03
 status: In Progress
 created: 2026-12-21
-updated: 2026-12-23
+updated: 2026-12-26
 ---
 # ✅ PLAN-M2-13 - I03 Kiểm và DoD
 
 > [!abstract] TL;DR
-> Catalogue 29/29 (gồm 4 test của I04), Search 19/19, với PostgreSQL và Kafka thật (Testcontainers). Chưa kiểm gì trên `main`.
+> Catalogue 36/36 (gồm 4 test của I04), Search 23/23, với PostgreSQL và Kafka thật (Testcontainers). Chưa kiểm gì trên `main`.
 
 **Điều hướng:** ⬆ [[sandbox/planning/plan-milestone-2/plan-m2-13-i03-properties-search/00-index|PLAN-M2-13]]
 
@@ -36,7 +36,7 @@ updated: 2026-12-23
 ## Chạy local mock
 
 - UI mock: `npm run dev` với `VITE_USE_MOCK=true`.
-- Backend: `mvn clean verify` (cần Docker), hoặc chạy service với PostgreSQL, Kafka của Compose và `PPS_DEV_TOKEN_ENABLED=true`.
+- Backend: `mvn clean verify` (cần Docker), hoặc chạy service với PostgreSQL, Kafka của Compose và hai khóa token.
 - Đã chạy thật ở laptop: user database tách `app` và `migration` như Máy 6; tắt Kafka giữa chừng rồi bật lại, event được gửi bù.
 - Ảnh phòng với bucket R2 dev thật (2026-12-23): tải lên `201`, mở công khai được cả hai cỡ, xóa được.
 - Kafka: [[sandbox/planning/plan-milestone-2/plan-m2-13-i03-properties-search/06-rollout/06-kafka-smoke-test|Kiểm Kafka]].

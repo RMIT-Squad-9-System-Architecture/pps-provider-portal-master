@@ -4,12 +4,12 @@ tags: [planning, milestone-2, domain, pps]
 domain: I06
 status: In Progress
 created: 2026-12-21
-updated: 2026-12-23
+updated: 2026-12-26
 ---
 # ✅ PLAN-M2-16 - I06 Kiểm và DoD
 
 > [!abstract] TL;DR
-> Rating 8/8, Event Notification 11/11, top 2 nằm trong 19/19 của Search, với PostgreSQL và Kafka thật (Testcontainers). Chưa kiểm trên `main`.
+> Rating 13/13, Event Notification 14/14, top 2 nằm trong 23/23 của Search, với PostgreSQL và Kafka thật (Testcontainers). Chưa kiểm trên `main`.
 
 **Điều hướng:** ⬆ [[sandbox/planning/plan-milestone-2/plan-m2-16-i06-ratings-event/00-index|PLAN-M2-16]]
 

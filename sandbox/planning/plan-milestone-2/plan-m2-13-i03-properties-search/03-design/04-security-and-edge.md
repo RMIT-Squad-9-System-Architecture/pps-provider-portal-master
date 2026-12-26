@@ -4,12 +4,12 @@ tags: [planning, milestone-2, domain, pps]
 domain: I03
 status: In Progress
 created: 2026-12-21
-updated: 2026-12-21
+updated: 2026-12-26
 ---
 # 🔒 PLAN-M2-13 - I03 Bảo mật và edge
 
 > [!abstract] TL;DR
-> Chủ sở hữu luôn lấy từ access token, không lấy từ body hay query. Chờ security filter chung S5-09 của Tran Nhat Minh.
+> Chủ sở hữu luôn lấy từ access token, không lấy từ body hay query. Dùng security filter chung S5-09 của Tran Nhat Minh.
 
 **Điều hướng:** ⬆ [[sandbox/planning/plan-milestone-2/plan-m2-13-i03-properties-search/03-design/00-index|03-design]]
 
@@ -18,8 +18,7 @@ updated: 2026-12-21
 - `providerId` là `sub` của access token. Code đọc từ security context (DoD B5).
 - Mọi thao tác kiểm chi nhánh, phòng có thuộc provider không; sai thì `403`.
 - Route partner: Gateway kiểm partner key, service kiểm lại `X-Gateway-Auth`. Chưa cấu hình secret thì từ chối hết.
-- Trước khi có S5-09, laptop dùng `PPS_DEV_TOKEN_ENABLED=true` và header `Authorization: Bearer dev-<providerId>`. Cờ này mặc định tắt và không bao giờ bật được với profile `prod`. Xóa khi S5-09 merge.
-- Cần S5-09 đặt `providerId` làm tên người dùng trong security context.
+- Token do `pps-security-lib` (S5-09) kiểm. Laptop cũng cần token thật và hai khóa `JWE_ENC_KEYS`, `JWT_VERIFY_PUBLIC_KEYS`; token giả đã xóa ngày 2026-12-26.
 
 ## Rate limit và ACL
 

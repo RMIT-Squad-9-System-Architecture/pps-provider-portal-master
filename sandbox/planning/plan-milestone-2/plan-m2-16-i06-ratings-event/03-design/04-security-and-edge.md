@@ -4,7 +4,7 @@ tags: [planning, milestone-2, domain, pps]
 domain: I06
 status: In Progress
 created: 2026-12-21
-updated: 2026-12-22
+updated: 2026-12-26
 ---
 # 🔒 PLAN-M2-16 - I06 Bảo mật và edge
 
@@ -17,7 +17,7 @@ updated: 2026-12-22
 
 - Đường dẫn dùng `me`, không nhận `providerId` từ request, nên không xem được của người khác.
 - Bình luận trả đúng chữ CP gửi; React tự chặn HTML. Không ghi nội dung bình luận, tên khách ra log.
-- Trước khi có S5-09, laptop dùng `PPS_DEV_TOKEN_ENABLED=true` và header `Authorization: Bearer dev-<providerId>`. Cờ này mặc định tắt và không bao giờ bật được với profile `prod`. Xóa khi S5-09 merge.
+- Token do `pps-security-lib` (S5-09) kiểm. Laptop cũng cần token thật và hai khóa `JWE_ENC_KEYS`, `JWT_VERIFY_PUBLIC_KEYS`; token giả đã xóa ngày 2026-12-26.
 
 ## Rate limit và ACL
 

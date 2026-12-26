@@ -4,7 +4,7 @@ tags: [planning, milestone-2, domain, pps]
 domain: I06
 status: In Progress
 created: 2026-12-21
-updated: 2026-12-23
+updated: 2026-12-26
 ---
 # 🛠️ PLAN-M2-16 - I06 Triển khai
 
@@ -47,7 +47,7 @@ flowchart LR
     style A fill:#1F618D,stroke:#154360,color:#ffffff
 ```
 
-Cần từ I01: S5-07, S5-09; S5-22 cho PQ-1605. Cần từ CP: 3 topic `rs.rating.*.request`, `rs.event.favorite`. Chưa có thì dùng tin mẫu.
+Từ I01: S5-07, S5-09, S5-22 đã có trên `main`. Cần từ CP: 3 topic `rs.rating.*.request`, `rs.event.favorite`. Chưa có thì dùng tin mẫu.
 
 ## Bản đồ code
 

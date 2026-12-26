@@ -4,12 +4,12 @@ tags: [planning, milestone-2, domain, pps]
 domain: I05
 status: In Progress
 created: 2026-12-21
-updated: 2026-12-23
+updated: 2026-12-26
 ---
 # 🔎 PLAN-M2-15 - I05 Kiểm trên main
 
 > [!abstract] TL;DR
-> Chưa chạy. Phần cần token chờ S5-07, S5-09 của I01.
+> Chưa chạy. Code I01 đã lên `main`; cần xong runbook I01.
 
 **Điều hướng:** ⬆ [[sandbox/planning/plan-milestone-2/plan-m2-15-i05-bookings/06-rollout/00-index|06-rollout]]
 

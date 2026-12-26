@@ -4,7 +4,7 @@ tags: [planning, milestone-2, domain, pps]
 domain: I03
 status: In Progress
 created: 2026-12-21
-updated: 2026-12-23
+updated: 2026-12-26
 ---
 # 🛠️ PLAN-M2-13 - I03 Triển khai
 
@@ -33,8 +33,8 @@ updated: 2026-12-23
 
 Mỗi repo một PR. S5-28 → S5-33 và gói giảm giá của I04 đi chung PR #4.
 
-> [!warning] Đụng PR S5-09
-> Catalogue #5 của I01 xóa `SecurityConfig`, còn #4 có sửa file này. Merge #5 trước, rồi chuyển #4 sang dùng `pps-security-lib` và bỏ `PartnerSecurityConfig`, `DevTokenSecurityConfig`.
+> [!success] Đã gộp S5-09
+> Ngày 2026-12-26: #4 dùng `pps-security-lib`, bỏ `SecurityConfig`, `PartnerSecurityConfig`, `DevTokenSecurityConfig`.
 
 ## Thứ tự làm và phụ thuộc
 
@@ -51,7 +51,7 @@ flowchart LR
     style S fill:#fdebd0,stroke:#e67e22,color:#1a1a1a
 ```
 
-Cần từ I01: route (S5-07), security filter (S5-09), partner key (S5-11), tài khoản mẫu giữ đúng `providerId` của mock (S5-25). Chưa có thì dùng token giả ở local.
+Cần từ I01: route (S5-07), security filter (S5-09), partner key (S5-11), tài khoản mẫu giữ đúng `providerId` của mock (S5-25). Đã có trên `main`.
 
 ## Bản đồ code
 
@@ -70,8 +70,7 @@ Cần từ I01: route (S5-07), security filter (S5-09), partner key (S5-11), tà
 | `service/CatalogueSeeder` | Dữ liệu mẫu |
 | `repository/ShardRegistry` | Mở kết nối, chạy Flyway cho `catalogue_vn`, `catalogue_th` |
 | `repository/*Repository` | SQL, dùng `JdbcClient` với shard chỉ định rõ |
-| `config/PartnerSecurityConfig` | Kiểm `X-Gateway-Auth` cho route của CP |
-| `config/DevTokenSecurityConfig` | Token giả ở laptop, xóa khi có S5-09 |
+| `controller/CurrentProvider` | Lấy `providerId` từ token do `pps-security-lib` đã kiểm |
 
 `pps-search-service`, gói `com.roomscanner.pps.search`:
 

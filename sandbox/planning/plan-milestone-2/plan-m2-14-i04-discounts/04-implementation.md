@@ -4,7 +4,7 @@ tags: [planning, milestone-2, domain, pps]
 domain: I04
 status: In Progress
 created: 2026-12-21
-updated: 2026-12-23
+updated: 2026-12-26
 ---
 # 🛠️ PLAN-M2-14 - I04 Triển khai
 
@@ -30,7 +30,7 @@ updated: 2026-12-23
 
 ## Thứ tự làm và phụ thuộc
 
-S5-39 → S5-40. Không chờ ai. Kiểm trên server cần S5-09.
+S5-39 → S5-40. Không chờ ai. S5-09 đã có trên `main`.
 
 ## 🔗 Liên kết kiến thức
 - [[sandbox/planning/plan-milestone-2/plan-m2-08-sprint-5-task-breakdown/02-screen-domains/04-discounts|PLAN-M2-08 I04]]

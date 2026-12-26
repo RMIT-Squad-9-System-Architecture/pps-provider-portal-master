@@ -4,7 +4,7 @@ tags: [planning, milestone-2, domain, pps]
 domain: I05
 status: In Progress
 created: 2026-12-21
-updated: 2026-12-23
+updated: 2026-12-26
 ---
 # 🔧 PLAN-M2-15 - I05 Cấu hình và secret
 
@@ -19,7 +19,7 @@ updated: 2026-12-23
 |---|---|
 | `PP_DB_BOOKING_VN_URL`, `_USERNAME`, `_MIGRATION_USERNAME` (và `TH`) | Đặt sẵn trong `compose.yaml` của Máy 1, Máy 2 |
 | `PPS_SEED_ENABLED` | `true` chỉ ở Máy 1 |
-| `PPS_DEV_TOKEN_ENABLED` | Không đặt trên máy; chỉ dùng ở laptop |
+| `JWE_ENC_KEYS`, `JWT_VERIFY_PUBLIC_KEYS` | Đã có sẵn từ I01. Thiếu thì service không khởi động |
 
 ## Secret (chỉ ghi tên)
 

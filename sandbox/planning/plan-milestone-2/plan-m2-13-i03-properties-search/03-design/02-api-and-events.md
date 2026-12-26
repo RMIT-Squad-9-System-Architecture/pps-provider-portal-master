@@ -4,7 +4,7 @@ tags: [planning, milestone-2, domain, pps]
 domain: I03
 status: In Progress
 created: 2026-12-21
-updated: 2026-12-22
+updated: 2026-12-26
 ---
 # 🔌 PLAN-M2-13 - I03 API và sự kiện
 
@@ -39,7 +39,7 @@ updated: 2026-12-22
 | `NOT_FOUND` | 404 | |
 | `QUANTITY_BELOW_BOOKED` | 409 | Giảm `quantity` xuống dưới số phòng đã đặt |
 | `ROOM_ARCHIVED`, `ROOM_HAS_ACTIVE_BOOKINGS` | 409 | |
-| `INVALID_IMAGE` | 400 | Không phải JPEG, PNG, WebP; không giải mã được; quá 40 megapixel |
+| `INVALID_IMAGE` | 400 | Không phải JPEG, PNG, WebP; không giải mã được; quá 40 megapixel; cạnh quá 16383 px; JPEG quá 100 lượt quét |
 | `IMAGE_TOO_LARGE` | 413 | Một file quá 5 MB |
 | `TOO_MANY_IMAGES` | 409 | Quá 10 ảnh |
 | `LAST_IMAGE` | 409 | Xóa ảnh cuối cùng (SM-05 T4) |
@@ -64,7 +64,9 @@ Theo [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d1
 
 - WebP tạo bằng `cwebp` có sẵn trong image Docker, giống logo của Account.
 - Xóa ảnh là soft delete, giữ object vì CP được lưu URL.
-- Mỗi lúc chỉ xử lý một ảnh, để không hết RAM (container 768 MB).
+- Mỗi lúc chỉ xử lý một ảnh, ảnh sau chờ tối đa 5 giây rồi trả `503`. Container 1 GB; ảnh 40 megapixel đủ bốn loại đo được đỉnh 609 MB.
+- WebP trên 10 megapixel được `cwebp` thu nhỏ trước, vì thư viện Java đọc cả ảnh sẽ hết bộ nhớ.
+- Web không nhận được trả lời thì đọc lại phòng trước khi gửi lại, để không trùng ảnh.
 - Giới hạn 5 MB theo SDD 01 và Gateway (6 MB cả request). Issue #277 ghi 10 MB, đã chốt theo SDD (PQ-1307).
 
 ## Sự kiện Kafka và outbox

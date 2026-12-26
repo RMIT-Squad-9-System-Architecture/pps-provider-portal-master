@@ -4,7 +4,7 @@ tags: [planning, milestone-2, domain, pps]
 domain: I05
 status: In Progress
 created: 2026-12-21
-updated: 2026-12-24
+updated: 2026-12-26
 ---
 # 🛠️ PLAN-M2-15 - I05 Triển khai
 
@@ -43,7 +43,7 @@ flowchart LR
     style INV fill:#fdebd0,stroke:#e67e22,color:#1a1a1a
 ```
 
-Cần từ I01: S5-07, S5-09 để màn chạy trên server; S5-22 để có tên provider. Cần từ CP: topic `rs.booking.*.response` và `rs.booking.outcome`, CP đã tạo ngày 2026-12-23.
+Từ I01: S5-07, S5-09, S5-22 đã có trên `main`. Cần từ CP: topic `rs.booking.*.response` và `rs.booking.outcome`, CP đã tạo ngày 2026-12-23.
 
 ## Bản đồ code
 
@@ -69,7 +69,7 @@ Cần từ I01: S5-07, S5-09 để màn chạy trên server; S5-22 để có tê
 | `repository/RequestLogRepository` | Lưu câu trả lời để gửi lại |
 | `config/KafkaConsumerConfig` | Lỗi database, Kafka thì thử lại tới khi được; tin sai của CP vào bảng `message_quarantine`, tin sai của PP vào `.dlt` |
 
-Khung shard, outbox, token giả giống Catalogue (I03).
+Khung shard, outbox giống Catalogue (I03).
 
 ## 🔗 Liên kết kiến thức
 - [[sandbox/handoffs/handoffs-milestone-2/ho-m2-07-infra-rollout/07-dev-onboarding/04-cicd-workflow|Onboarding 04 CI/CD]]

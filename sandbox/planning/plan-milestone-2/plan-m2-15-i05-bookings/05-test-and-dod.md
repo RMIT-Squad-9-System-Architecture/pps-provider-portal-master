@@ -4,12 +4,12 @@ tags: [planning, milestone-2, domain, pps]
 domain: I05
 status: In Progress
 created: 2026-12-21
-updated: 2026-12-23
+updated: 2026-12-26
 ---
 # ✅ PLAN-M2-15 - I05 Kiểm và DoD
 
 > [!abstract] TL;DR
-> `mvn clean verify` xanh 21/21 với PostgreSQL và Kafka thật (Testcontainers). Chưa kiểm gì trên `main`.
+> `mvn clean verify` xanh 27/27 với PostgreSQL và Kafka thật (Testcontainers). Chưa kiểm gì trên `main`.
 
 **Điều hướng:** ⬆ [[sandbox/planning/plan-milestone-2/plan-m2-15-i05-bookings/00-index|PLAN-M2-15]]
 
