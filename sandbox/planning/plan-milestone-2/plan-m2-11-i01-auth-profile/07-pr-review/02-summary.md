@@ -40,22 +40,22 @@ flowchart LR
 
 ## 2. Bảng tóm tắt
 
-Trạng thái: ⚪ Chưa review · 🟡 Đang review · 🔴 Yêu cầu sửa · 🟢 Approved · 🔵 Đã merge. Cột Trọng tâm lấy từ spec, chưa phải nhận xét về code. Cột Đạt là số comment đã đối chiếu và thỏa mãn trên tổng số (2026-12-25); PR vẫn 🟡 tới khi reviewer approve trên GitHub.
+Trạng thái: ⚪ Chưa review · 🟡 Đang review · 🔴 Yêu cầu sửa · 🟢 Approved · 🔵 Đã merge. Cột Trọng tâm lấy từ spec, chưa phải nhận xét về code. Cột Đạt là số comment đã đối chiếu và thỏa mãn trên tổng số (2026-12-25); 12 PR đã merge ngày 2026-12-25; chỉ còn PR tài liệu #305 đang mở.
 
 | # | PR | Task | Trọng tâm | 🔴 | 🟡 | ⚪ | Đạt | Trạng thái |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | [pps-deploy#27](https://github.com/RMIT-Squad-9-System-Architecture/pps-deploy/pull/27) | S5-25 | K4 secret, K10 thứ tự deploy và quay lui | 0 | 1 | 1 | 2/2 | 🟡 |
-| 2 | [pps-discovery-service#4](https://github.com/RMIT-Squad-9-System-Architecture/pps-discovery-service/pull/4) | S5-06 | K7 loại instance chết | 0 | 0 | 1 | 1/1 | 🟡 |
-| 3 | [pps-account-service#4](https://github.com/RMIT-Squad-9-System-Architecture/pps-account-service/pull/4) | S5-09, S5-12 → S5-22 (đối chiếu với mô tả PR) | K1, K3 shard và outbox, K4 token và mật khẩu | 2 | 8 | 2 | 12/12 | 🟡 |
-| 4 | [pps-gateway-service#5](https://github.com/RMIT-Squad-9-System-Architecture/pps-gateway-service/pull/5) | S5-06, 07, 08, 10, 11 | K4 JWE, CORS, partner key; K7 Redis chết thì `503` | 0 | 3 | 0 | 3/3 | 🟡 |
-| 5 | [pps-provider-client#8](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-client/pull/8) | Phần màn của I01 | K4 nơi giữ token, K5 khớp API, K6 | 1 | 1 | 0 | 2/2 | 🟡 |
-| 6 | [pps-catalogue-service#5](https://github.com/RMIT-Squad-9-System-Architecture/pps-catalogue-service/pull/5) | S5-09 | K4 chặn request bỏ qua Gateway | 0 | 1 | 0 | 1/1 | 🟡 |
-| 7 | [pps-booking-service#4](https://github.com/RMIT-Squad-9-System-Architecture/pps-booking-service/pull/4) | S5-09 | Như dòng 6 | 0 | 1 | 0 | 1/1 | 🟡 |
-| 8 | [pps-search-service#4](https://github.com/RMIT-Squad-9-System-Architecture/pps-search-service/pull/4) | S5-09 | Như dòng 6 | 0 | 1 | 0 | 1/1 | 🟡 |
-| 9 | [pps-rating-service#5](https://github.com/RMIT-Squad-9-System-Architecture/pps-rating-service/pull/5) | S5-09 | Như dòng 6 | 0 | 1 | 0 | 1/1 | 🟡 |
-| 10 | [pps-event-notification-service#4](https://github.com/RMIT-Squad-9-System-Architecture/pps-event-notification-service/pull/4) | S5-09 | Như dòng 6 | 0 | 1 | 0 | 1/1 | 🟡 |
-| 11 | [pps-pms-integration-service#4](https://github.com/RMIT-Squad-9-System-Architecture/pps-pms-integration-service/pull/4) | S5-09 | Như dòng 6 | 0 | 1 | 0 | 1/1 | 🟡 |
-| 12 | [pps-security-lib#2](https://github.com/RMIT-Squad-9-System-Architecture/pps-security-lib/pull/2) | S5-09 (README) | K4 hướng dẫn không lộ token | 0 | 0 | 0 | - | 🟡 |
+| 1 | [pps-deploy#27](https://github.com/RMIT-Squad-9-System-Architecture/pps-deploy/pull/27) | S5-25 | K4 secret, K10 thứ tự deploy và quay lui | 0 | 1 | 1 | 2/2 | 🔵 |
+| 2 | [pps-discovery-service#4](https://github.com/RMIT-Squad-9-System-Architecture/pps-discovery-service/pull/4) | S5-06 | K7 loại instance chết | 0 | 0 | 1 | 1/1 | 🔵 |
+| 3 | [pps-account-service#4](https://github.com/RMIT-Squad-9-System-Architecture/pps-account-service/pull/4) | S5-09, S5-12 → S5-22 (đối chiếu với mô tả PR) | K1, K3 shard và outbox, K4 token và mật khẩu | 2 | 8 | 2 | 12/12 | 🔵 |
+| 4 | [pps-gateway-service#5](https://github.com/RMIT-Squad-9-System-Architecture/pps-gateway-service/pull/5) | S5-06, 07, 08, 10, 11 | K4 JWE, CORS, partner key; K7 Redis chết thì `503` | 0 | 3 | 0 | 3/3 | 🔵 |
+| 5 | [pps-provider-client#8](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-client/pull/8) | Phần màn của I01 | K4 nơi giữ token, K5 khớp API, K6 | 1 | 1 | 0 | 2/2 | 🔵 |
+| 6 | [pps-catalogue-service#5](https://github.com/RMIT-Squad-9-System-Architecture/pps-catalogue-service/pull/5) | S5-09 | K4 chặn request bỏ qua Gateway | 0 | 1 | 0 | 1/1 | 🔵 |
+| 7 | [pps-booking-service#4](https://github.com/RMIT-Squad-9-System-Architecture/pps-booking-service/pull/4) | S5-09 | Như dòng 6 | 0 | 1 | 0 | 1/1 | 🔵 |
+| 8 | [pps-search-service#4](https://github.com/RMIT-Squad-9-System-Architecture/pps-search-service/pull/4) | S5-09 | Như dòng 6 | 0 | 1 | 0 | 1/1 | 🔵 |
+| 9 | [pps-rating-service#5](https://github.com/RMIT-Squad-9-System-Architecture/pps-rating-service/pull/5) | S5-09 | Như dòng 6 | 0 | 1 | 0 | 1/1 | 🔵 |
+| 10 | [pps-event-notification-service#4](https://github.com/RMIT-Squad-9-System-Architecture/pps-event-notification-service/pull/4) | S5-09 | Như dòng 6 | 0 | 1 | 0 | 1/1 | 🔵 |
+| 11 | [pps-pms-integration-service#4](https://github.com/RMIT-Squad-9-System-Architecture/pps-pms-integration-service/pull/4) | S5-09 | Như dòng 6 | 0 | 1 | 0 | 1/1 | 🔵 |
+| 12 | [pps-security-lib#2](https://github.com/RMIT-Squad-9-System-Architecture/pps-security-lib/pull/2) | S5-09 (README) | K4 hướng dẫn không lộ token | 0 | 0 | 0 | - | 🔵 |
 | 13 | [pps-provider-portal-master#305](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/pull/305) | Tài liệu I01 | K1 khớp code, K4 không lộ secret, K10 runbook | 0 | 3 | 0 | 3/3 | 🟡 |
 
 Số thứ tự 6 → 13 chỉ để tra cứu, không phải thứ tự merge.
