@@ -5,7 +5,7 @@ aliases: [PLAN-M2-16, I06 Ratings & Event]
 domain: I06
 status: In Progress
 created: 2026-12-20
-updated: 2026-12-23
+updated: 2026-12-26
 ---
 # ⭐ PLAN-M2-16 - I06 Ratings & Event (Mục lục)
 
@@ -27,6 +27,7 @@ updated: 2026-12-23
 | 05 | [[sandbox/planning/plan-milestone-2/plan-m2-16-i06-ratings-event/05-test-and-dod\|Kiểm và DoD]] | Test case, kiểm local và thật, DoD |
 | 06 | [[sandbox/planning/plan-milestone-2/plan-m2-16-i06-ratings-event/06-rollout/00-index\|Rollout (Mục lục)]] | Cấu hình, deploy, kiểm trên main, rollback |
 | 07 | [[sandbox/planning/plan-milestone-2/plan-m2-16-i06-ratings-event/07-status-tracking\|Status Tracking]] | Trạng thái từng task, PR, bằng chứng |
+| 07 | [[sandbox/planning/plan-milestone-2/plan-m2-16-i06-ratings-event/07-pr-review/00-index\|PR Review (Mục lục)]] | PR Event Notification#5 và Rating#6, trạng thái review |
 | 08 | [[sandbox/planning/plan-milestone-2/plan-m2-16-i06-ratings-event/08-technical-debt\|Technical Debt]] | Việc trễ, chỗ làm tắt, rủi ro |
 
 ## 📊 Trạng thái

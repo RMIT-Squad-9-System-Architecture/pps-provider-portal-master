@@ -1,0 +1,41 @@
+<svg version="1.1" xmlns="http://www.w3.org/2000/svg" viewBox="20 -20 1160 500" width="1160" height="500">
+<defs><marker id="m46526A" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="#46526A" stroke-width="1.5"/></marker><marker id="mB3261E" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="#B3261E" stroke-width="1.5"/></marker><marker id="m1E7B45" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="#1E7B45" stroke-width="1.5"/></marker></defs>
+<rect x="20" y="-20" width="1160" height="500" fill="#ffffff"/>
+<text x="40" y="25.48" font-family="Helvetica, Arial, sans-serif" font-size="26" fill="#0B1220" text-anchor="start">Số cũ và số mới trông giống hệt nhau</text>
+<text x="40" y="51.72" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#46526A" text-anchor="start">QA-01 | HO-M2-16 | pps-rating-service PR#6 | 2026-12-26</text>
+<text x="40" y="97.64" font-family="Helvetica, Arial, sans-serif" font-size="18" fill="#B3261E" text-anchor="start">Hiện tại: hai trường hợp, một kiểu trả lời</text>
+<rect x="40" y="114" width="320" height="84" rx="10" fill="#E3F4E8" stroke="#1E7B45" stroke-width="2"/>
+<text x="200.0" y="151.285" font-family="Helvetica, Arial, sans-serif" font-size="17" fill="#0B1220" text-anchor="middle">CP trả lời</text>
+<text x="200.0" y="173.595" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#1E7B45" text-anchor="middle">điểm mới là 3.8</text>
+<line x1="365" y1="156" x2="415" y2="156" stroke="#1E7B45" stroke-width="2" marker-end="url(#m1E7B45)"/>
+<rect x="420" y="114" width="320" height="84" rx="10" fill="#EEF1F5" stroke="#46526A" stroke-width="2"/>
+<text x="580.0" y="151.285" font-family="Helvetica, Arial, sans-serif" font-size="17" fill="#0B1220" text-anchor="middle">API trả 200</text>
+<text x="580.0" y="173.595" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#46526A" text-anchor="middle">3.8 sao</text>
+<line x1="745" y1="156" x2="795" y2="156" stroke="#1E7B45" stroke-width="2" marker-end="url(#m1E7B45)"/>
+<rect x="800" y="114" width="320" height="84" rx="10" fill="#E3F4E8" stroke="#1E7B45" stroke-width="2"/>
+<text x="960.0" y="151.285" font-family="Helvetica, Arial, sans-serif" font-size="17" fill="#0B1220" text-anchor="middle">Màn hình: 3.8 sao</text>
+<text x="960.0" y="173.595" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#1E7B45" text-anchor="middle">lấy lúc 09:15, đúng là số mới</text>
+<rect x="40" y="218" width="320" height="84" rx="10" fill="#FDEBD0" stroke="#B9770E" stroke-width="2"/>
+<text x="200.0" y="255.285" font-family="Helvetica, Arial, sans-serif" font-size="17" fill="#0B1220" text-anchor="middle">CP không trả lời</text>
+<text x="200.0" y="277.595" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#B9770E" text-anchor="middle">PP chỉ còn số hôm qua</text>
+<line x1="365" y1="260" x2="415" y2="260" stroke="#B3261E" stroke-width="2" marker-end="url(#mB3261E)"/>
+<rect x="420" y="218" width="320" height="84" rx="10" fill="#EEF1F5" stroke="#46526A" stroke-width="2"/>
+<text x="580.0" y="255.285" font-family="Helvetica, Arial, sans-serif" font-size="17" fill="#0B1220" text-anchor="middle">API trả 200</text>
+<text x="580.0" y="277.595" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#46526A" text-anchor="middle">4.5 sao, không báo gì</text>
+<line x1="745" y1="260" x2="795" y2="260" stroke="#B3261E" stroke-width="2" marker-end="url(#mB3261E)"/>
+<rect x="800" y="218" width="320" height="84" rx="10" fill="#FBE3E1" stroke="#B3261E" stroke-width="2"/>
+<text x="960.0" y="255.285" font-family="Helvetica, Arial, sans-serif" font-size="17" fill="#0B1220" text-anchor="middle">Màn hình: 4.5 sao</text>
+<text x="960.0" y="277.595" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#B3261E" text-anchor="middle">lấy lúc 09:15, tưởng là số mới</text>
+<text x="40" y="357.64" font-family="Helvetica, Arial, sans-serif" font-size="18" fill="#1E7B45" text-anchor="start">Đề xuất: vẫn đưa số cũ, nhưng nói rõ là cũ</text>
+<rect x="40" y="374" width="320" height="84" rx="10" fill="#FDEBD0" stroke="#B9770E" stroke-width="2"/>
+<text x="200.0" y="411.285" font-family="Helvetica, Arial, sans-serif" font-size="17" fill="#0B1220" text-anchor="middle">CP không trả lời</text>
+<text x="200.0" y="433.595" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#B9770E" text-anchor="middle">PP chỉ còn số hôm qua</text>
+<line x1="365" y1="416" x2="415" y2="416" stroke="#1E7B45" stroke-width="2" marker-end="url(#m1E7B45)"/>
+<rect x="420" y="374" width="320" height="84" rx="10" fill="#E3F4E8" stroke="#1E7B45" stroke-width="2"/>
+<text x="580.0" y="411.285" font-family="Helvetica, Arial, sans-serif" font-size="17" fill="#0B1220" text-anchor="middle">API trả 200</text>
+<text x="580.0" y="433.595" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#1E7B45" text-anchor="middle">4.5 sao, kèm stale: true</text>
+<line x1="745" y1="416" x2="795" y2="416" stroke="#1E7B45" stroke-width="2" marker-end="url(#m1E7B45)"/>
+<rect x="800" y="374" width="320" height="84" rx="10" fill="#E3F4E8" stroke="#1E7B45" stroke-width="2"/>
+<text x="960.0" y="411.285" font-family="Helvetica, Arial, sans-serif" font-size="17" fill="#0B1220" text-anchor="middle">4.5 sao, 09:15 ngày 25/12</text>
+<text x="960.0" y="433.595" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#1E7B45" text-anchor="middle">"Chưa lấy được số mới" + nút Thử lại</text>
+</svg>

@@ -16,6 +16,10 @@ aliases: [Milestone 2 Handoffs]
 | HO-M2-01 | [[sandbox/handoffs/handoffs-milestone-2/ho-m2-01-oracle-infrastructure/00-index\|Hạ tầng Oracle và chiến lược deploy]] | 10 VM Oracle, 4 VM tài khoản PP đã dựng (IAM, quota, Docker, SSH), hướng dẫn CI/CD, Final Plan gửi CP, điểm lệch cần sửa |
 | HO-M2-07 | [[sandbox/handoffs/handoffs-milestone-2/ho-m2-07-infra-rollout/00-index\|Rollout infra và CI/CD (PLAN-M2-07)]] | Bàn giao, nhật ký các thay đổi hạ tầng lớn khi làm PLAN-M2-07: chuyển DNS sang Cloudflare (2026-12-18) |
 | HO-M2-11 | [[sandbox/handoffs/handoffs-milestone-2/ho-m2-11-i01-auth-profile/00-index\|I01 Auth & Profile (PLAN-M2-11)]] | Log hỏi đáp khi review 12 PR I01 |
+| HO-M2-13 | [[sandbox/handoffs/handoffs-milestone-2/ho-m2-13-i03-properties-search/00-index\|I03 Properties & Search (PLAN-M2-13)]] | Log hỏi đáp khi review PR I03 |
+| HO-M2-14 | [[sandbox/handoffs/handoffs-milestone-2/ho-m2-14-i04-discounts/00-index\|I04 Discounts (PLAN-M2-14)]] | Log hỏi đáp khi review phần I04 |
+| HO-M2-15 | [[sandbox/handoffs/handoffs-milestone-2/ho-m2-15-i05-bookings/00-index\|I05 Bookings (PLAN-M2-15)]] | Log hỏi đáp khi review PR I05 |
+| HO-M2-16 | [[sandbox/handoffs/handoffs-milestone-2/ho-m2-16-i06-ratings-event/00-index\|I06 Ratings & Event (PLAN-M2-16)]] | Log hỏi đáp khi review PR I06 |
 | HO-M2-18 | [[sandbox/handoffs/handoffs-milestone-2/ho-m2-18-cicd-pipeline-fallback/00-index\|CI/CD chạy trên runner tự host (PLAN-M2-18)]] | 2026-12-23 → 2026-12-24: hết quota GitHub Actions, 13 repo PP chuyển CI và deploy sang runner `pp-m3-runner` ở Máy 3; tốc độ, cách đổi runner, rủi ro, ý cho report |
 
 ## 🔗 Liên kết kiến thức

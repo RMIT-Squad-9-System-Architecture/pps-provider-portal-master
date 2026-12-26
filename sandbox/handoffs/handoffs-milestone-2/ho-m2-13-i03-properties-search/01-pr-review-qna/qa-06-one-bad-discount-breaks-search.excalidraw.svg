@@ -1,0 +1,54 @@
+<svg version="1.1" xmlns="http://www.w3.org/2000/svg" viewBox="20 -20 1190 540" width="1190" height="540">
+<defs><marker id="m46526A" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="#46526A" stroke-width="1.5"/></marker><marker id="mB3261E" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="#B3261E" stroke-width="1.5"/></marker><marker id="m1E7B45" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="#1E7B45" stroke-width="1.5"/></marker></defs>
+<rect x="20" y="-20" width="1190" height="540" fill="#ffffff"/>
+<text x="40" y="25.48" font-family="Helvetica, Arial, sans-serif" font-size="26" fill="#0B1220" text-anchor="start">Một phòng hỏng dữ liệu, khách mất cả 20 phòng</text>
+<text x="40" y="51.72" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#46526A" text-anchor="start">QA-06 | HO-M2-13 | pps-search-service PR#5 | 2026-12-26</text>
+<text x="40" y="97.64" font-family="Helvetica, Arial, sans-serif" font-size="18" fill="#B3261E" text-anchor="start">Hiện tại</text>
+<rect x="40" y="114" width="250" height="84" rx="10" fill="#EEF1F5" stroke="#46526A" stroke-width="2"/>
+<text x="165.0" y="151.285" font-family="Helvetica, Arial, sans-serif" font-size="17" fill="#0B1220" text-anchor="middle">Tin về phòng Lotus</text>
+<text x="165.0" y="173.595" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#46526A" text-anchor="middle">gói giảm giá sai tên trường</text>
+<line x1="295" y1="156" x2="335" y2="156" stroke="#46526A" stroke-width="2" marker-end="url(#m46526A)"/>
+<rect x="340" y="114" width="240" height="84" rx="10" fill="#FDEBD0" stroke="#B9770E" stroke-width="2"/>
+<text x="460.0" y="151.285" font-family="Helvetica, Arial, sans-serif" font-size="17" fill="#0B1220" text-anchor="middle">Search cất luôn</text>
+<text x="460.0" y="173.595" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#B9770E" text-anchor="middle">không kiểm phần giảm giá</text>
+<line x1="585" y1="156" x2="625" y2="156" stroke="#46526A" stroke-width="2" marker-end="url(#m46526A)"/>
+<rect x="630" y="114" width="250" height="84" rx="10" fill="#FBE3E1" stroke="#B3261E" stroke-width="2"/>
+<text x="755.0" y="151.285" font-family="Helvetica, Arial, sans-serif" font-size="17" fill="#0B1220" text-anchor="middle">Khách tìm phòng</text>
+<text x="755.0" y="173.595" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#B3261E" text-anchor="middle">đọc tới Lotus thì dừng hẳn</text>
+<line x1="885" y1="156" x2="925" y2="156" stroke="#B3261E" stroke-width="2" marker-end="url(#mB3261E)"/>
+<rect x="930" y="114" width="250" height="84" rx="10" fill="#FBE3E1" stroke="#B3261E" stroke-width="2"/>
+<text x="1055.0" y="151.285" font-family="Helvetica, Arial, sans-serif" font-size="17" fill="#0B1220" text-anchor="middle">CP: "yêu cầu sai mẫu"</text>
+<text x="1055.0" y="173.595" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#B3261E" text-anchor="middle">mất cả 20 phòng</text>
+<text x="40" y="255.64" font-family="Helvetica, Arial, sans-serif" font-size="18" fill="#1E7B45" text-anchor="start">Lớp 1: chặn ngay ở cửa vào</text>
+<rect x="40" y="272" width="250" height="84" rx="10" fill="#EEF1F5" stroke="#46526A" stroke-width="2"/>
+<text x="165.0" y="309.285" font-family="Helvetica, Arial, sans-serif" font-size="17" fill="#0B1220" text-anchor="middle">Tin về phòng Lotus</text>
+<text x="165.0" y="331.595" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#46526A" text-anchor="middle">gói giảm giá sai tên trường</text>
+<line x1="295" y1="314" x2="335" y2="314" stroke="#46526A" stroke-width="2" marker-end="url(#m46526A)"/>
+<rect x="340" y="272" width="240" height="84" rx="10" fill="#E3F4E8" stroke="#1E7B45" stroke-width="2"/>
+<text x="460.0" y="309.285" font-family="Helvetica, Arial, sans-serif" font-size="17" fill="#0B1220" text-anchor="middle">Search kiểm, thấy hỏng</text>
+<text x="460.0" y="331.595" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#1E7B45" text-anchor="middle">không cất</text>
+<line x1="585" y1="314" x2="625" y2="314" stroke="#1E7B45" stroke-width="2" marker-end="url(#m1E7B45)"/>
+<rect x="630" y="272" width="250" height="84" rx="10" fill="#E3F4E8" stroke="#1E7B45" stroke-width="2"/>
+<text x="755.0" y="309.285" font-family="Helvetica, Arial, sans-serif" font-size="17" fill="#0B1220" text-anchor="middle">Chuyển vào hộp thư lỗi</text>
+<text x="755.0" y="331.595" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#1E7B45" text-anchor="middle">topic .dlt, để đội mình xem</text>
+<line x1="885" y1="314" x2="925" y2="314" stroke="#1E7B45" stroke-width="2" marker-end="url(#m1E7B45)"/>
+<rect x="930" y="272" width="250" height="84" rx="10" fill="#E3F4E8" stroke="#1E7B45" stroke-width="2"/>
+<text x="1055.0" y="309.285" font-family="Helvetica, Arial, sans-serif" font-size="17" fill="#0B1220" text-anchor="middle">Dữ liệu tìm kiếm sạch</text>
+<text x="1055.0" y="331.595" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#1E7B45" text-anchor="middle">Lotus tạm giữ thông tin cũ</text>
+<text x="40" y="413.64" font-family="Helvetica, Arial, sans-serif" font-size="18" fill="#1E7B45" text-anchor="start">Lớp 2: lỡ lọt vào thì chỉ bỏ phần hỏng</text>
+<rect x="40" y="430" width="250" height="84" rx="10" fill="#EEF1F5" stroke="#46526A" stroke-width="2"/>
+<text x="165.0" y="467.285" font-family="Helvetica, Arial, sans-serif" font-size="17" fill="#0B1220" text-anchor="middle">Khách tìm phòng</text>
+<text x="165.0" y="489.595" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#46526A" text-anchor="middle">đọc tới Lotus</text>
+<line x1="295" y1="472" x2="335" y2="472" stroke="#46526A" stroke-width="2" marker-end="url(#m46526A)"/>
+<rect x="340" y="430" width="240" height="84" rx="10" fill="#E3F4E8" stroke="#1E7B45" stroke-width="2"/>
+<text x="460.0" y="467.285" font-family="Helvetica, Arial, sans-serif" font-size="17" fill="#0B1220" text-anchor="middle">Gói không đọc được</text>
+<text x="460.0" y="489.595" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#1E7B45" text-anchor="middle">coi như không giảm, ghi log</text>
+<line x1="585" y1="472" x2="625" y2="472" stroke="#1E7B45" stroke-width="2" marker-end="url(#m1E7B45)"/>
+<rect x="630" y="430" width="250" height="84" rx="10" fill="#E3F4E8" stroke="#1E7B45" stroke-width="2"/>
+<text x="755.0" y="467.285" font-family="Helvetica, Arial, sans-serif" font-size="17" fill="#0B1220" text-anchor="middle">Vẫn đọc tiếp</text>
+<text x="755.0" y="489.595" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#1E7B45" text-anchor="middle">các phòng còn lại</text>
+<line x1="885" y1="472" x2="925" y2="472" stroke="#1E7B45" stroke-width="2" marker-end="url(#m1E7B45)"/>
+<rect x="930" y="430" width="250" height="84" rx="10" fill="#E3F4E8" stroke="#1E7B45" stroke-width="2"/>
+<text x="1055.0" y="467.285" font-family="Helvetica, Arial, sans-serif" font-size="17" fill="#0B1220" text-anchor="middle">CP nhận đủ 20 phòng</text>
+<text x="1055.0" y="489.595" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#1E7B45" text-anchor="middle">Lotus hiện giá gốc</text>
+</svg>

@@ -5,7 +5,7 @@ aliases: [PLAN-M2-13, I03 Properties & Search]
 domain: I03
 status: In Progress
 created: 2026-12-20
-updated: 2026-12-24
+updated: 2026-12-26
 ---
 # 🏨 PLAN-M2-13 - I03 Properties & Search (Mục lục)
 
@@ -27,6 +27,7 @@ updated: 2026-12-24
 | 05 | [[sandbox/planning/plan-milestone-2/plan-m2-13-i03-properties-search/05-test-and-dod\|Kiểm và DoD]] | Test case, kiểm local và thật, DoD |
 | 06 | [[sandbox/planning/plan-milestone-2/plan-m2-13-i03-properties-search/06-rollout/00-index\|Rollout (Mục lục)]] | Cấu hình, deploy, kiểm trên main, rollback |
 | 07 | [[sandbox/planning/plan-milestone-2/plan-m2-13-i03-properties-search/07-status-tracking\|Status Tracking]] | Trạng thái từng task, PR, bằng chứng |
+| 07 | [[sandbox/planning/plan-milestone-2/plan-m2-13-i03-properties-search/07-pr-review/00-index\|PR Review (Mục lục)]] | Danh sách PR I03 đến I06, thứ tự merge, trạng thái review |
 | 08 | [[sandbox/planning/plan-milestone-2/plan-m2-13-i03-properties-search/08-technical-debt\|Technical Debt]] | Việc trễ, chỗ làm tắt, rủi ro |
 
 ## 📊 Trạng thái

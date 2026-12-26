@@ -18,8 +18,8 @@ updated: 2026-12-22
 
 ## Chỗ làm tắt và rủi ro
 
-| Mã | Việc | Ảnh hưởng |
-|---|---|---|
-| TD-I04-02 | Màn Discounts trên bản web chung còn dùng mock | Bỏ khi API và đăng nhập đã lên server |
-| TD-I04-03 | Phòng nhận thay đổi của gói qua outbox | Trễ vài giây sau khi sửa hoặc hủy gói |
+| Mã        | Việc                                                                                     | Ảnh hưởng                                          |
+| --------- | ---------------------------------------------------------------------------------------- | -------------------------------------------------- |
+| TD-I04-02 | Màn Discounts trên bản web chung còn dùng mock                                           | Bỏ khi API và đăng nhập đã lên server              |
+| TD-I04-03 | Phòng nhận thay đổi của gói qua outbox                                                   | Trễ vài giây sau khi sửa hoặc hủy gói              |
 | TD-I04-04 | Nút xóa thẻ gói đã hủy chỉ ẩn thẻ trên trình duyệt đang dùng, vì SM-06 không có bước xóa | Mở bằng máy khác vẫn thấy thẻ trong mục gói đã hủy |
