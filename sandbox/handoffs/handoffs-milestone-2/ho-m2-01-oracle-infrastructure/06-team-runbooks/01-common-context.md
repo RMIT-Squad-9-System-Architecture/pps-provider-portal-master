@@ -3,7 +3,7 @@ id: HO-M2-01-06-01
 tags: [handoffs, milestone-2, deployment, devops, runbook, context, pps]
 aliases: [Context hạ tầng M2, Infra Context M2]
 created: 2026-12-15
-updated: 2026-12-15
+updated: 2026-12-27
 ---
 # 🧭 Context hạ tầng M2 (chung cho cả team)
 
@@ -111,7 +111,7 @@ Excel trên OneDrive, chỉ squad xem. Không ghi giá trị vào repo. Ô Trạ
 | T5 | Cổng PMS và danh sách IP squad đối tác được vào Máy 5 | Tran Nhat Minh | Trước khi mở cổng |
 | T6 | Hệ điều hành Máy 4 (Ubuntu hay Oracle Linux) | Người vào máy đầu tiên | Khi dựng Máy 4 |
 | T7 | Người giữ tài khoản Cloudflare R2 (backup Máy 6 theo D15 V1) | Luong Chi Bach | Trước khi bật backup |
-| T8 | Quyền sudo của `hai`, `minh` trên máy tài khoản Ngọc | Luong Chi Bach (anh Ngọc giao 2026-12-15) | Sớm, chặn bach/02, minh/01 |
+| T8 | Quyền sudo của `hai`, `minh` trên máy tài khoản Ngọc: ✅ Máy 4, Máy 6 (2026-12-27); còn Máy 5 | Luong Chi Bach (anh Ngọc giao 2026-12-15) | Sớm, chặn minh/01 |
 
 ## 8. Ai làm gì
 

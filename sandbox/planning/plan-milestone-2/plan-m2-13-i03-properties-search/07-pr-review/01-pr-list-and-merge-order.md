@@ -4,7 +4,7 @@ tags: [planning, milestone-2, domain, pps]
 domain: I03
 status: Draft
 created: 2026-12-26
-updated: 2026-12-26
+updated: 2026-12-27
 ---
 # 🔍 PLAN-M2-13 - I03 Danh sách PR và thứ tự merge
 
@@ -18,10 +18,10 @@ updated: 2026-12-26
 ## 1. Trước khi merge
 
 - [x] Runbook I01 xong bước 8 (2026-12-26).
-- [ ] Trước #26: thêm biến database Catalogue, Booking, Search và `R2_ROOM_IMAGES_PUBLIC_URL` vào `ENV_M1`, `ENV_M2` (bước 1 của runbook).
-- [ ] Sau #26: báo kênh squad, tạo topic trên Máy 4, dòng cuối phải là `OK 24/24` (bước 2).
-- [ ] Trước Search: tạo `pg_trgm` cho `search_vn`, `search_th` trên Máy 6 (bước 3).
-- [ ] Merge một PR, deploy xanh và kiểm xong mới sang PR tiếp theo.
+- [x] Trước #26: thêm biến database Catalogue, Booking, Search và `R2_ROOM_IMAGES_PUBLIC_URL` vào `ENV_M1`, `ENV_M2` (bước 1 của runbook).
+- [x] Sau #26: tạo topic trên Máy 4, `OK 24/24` (bước 2, 2026-12-27).
+- [x] Trước Search: tạo `pg_trgm` cho `search_vn`, `search_th` trên Máy 6 (bước 3).
+- [x] Merge một PR, deploy xanh và kiểm xong mới sang PR tiếp theo.
 
 ## 2. Danh sách và thứ tự merge
 
@@ -41,6 +41,19 @@ Thứ tự 0 chỉ có tài liệu, không deploy gì. Client (7) không chờ b
 ## 3. Trạng thái trên GitHub
 
 Kiểm ngày 2026-12-26: cả 8 PR đang mở, không conflict, đã có đủ commit của `main`, chưa có review. 7 PR code có CI xanh; #304 không có check. Job `publish` hiện `skipping` ở 6 PR service và client.
+
+## 4. Kết quả deploy 2026-12-27
+
+| PR | Tag | Máy | Healthy lúc |
+|---|---|---|---|
+| Catalogue #4 | `sha-2f8c5f4` | M1 | 19:00 |
+| Booking #5 | `sha-c61f83b` | M1, M2 | 19:13 |
+| Event Notification #5 | `sha-a633cc8` | M2 | 19:23 |
+| Search #5 | `sha-98c5683` | M1, M2 | 19:34 |
+| Rating #6 | `sha-b693565` | M1 | 19:39 |
+| Provider Client #9 | `sha-4489616` | M3 | 19:44 |
+
+Outbox không còn tin chờ, các topic `.dlt` trống. Chưa chạy bài kiểm Kafka và `03-verify-on-main`. Tài khoản mẫu đã tạo nhưng Account không gửi `ProviderChanged` cho chúng, nên Search chưa có 3 provider mẫu tới khi lưu Profile.
 
 ## 🔗 Liên kết kiến thức
 - [[sandbox/planning/plan-milestone-2/plan-m2-08-sprint-5-task-breakdown/02-screen-domains/03-properties|PLAN-M2-08 I03]] (task, API, kiểm)

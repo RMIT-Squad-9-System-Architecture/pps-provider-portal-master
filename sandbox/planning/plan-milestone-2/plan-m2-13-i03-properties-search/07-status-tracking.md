@@ -9,7 +9,7 @@ updated: 2026-12-27
 # 📍 PLAN-M2-13 - I03 Status Tracking
 
 > [!abstract] TL;DR
-> Cập nhật 2026-12-27. Backend xong 11/11 task, đã gộp I01, đã sửa theo review ngày 2026-12-26, chờ review lại. Chưa task nào lên `main`.
+> Cập nhật 2026-12-27. Backend xong 11/11 task, đã gộp I01, đã sửa theo review ngày 2026-12-26, đã merge và deploy 27/12. Test trên web thật là T03.
 
 **Điều hướng:** ⬆ [[sandbox/planning/plan-milestone-2/plan-m2-13-i03-properties-search/00-index|PLAN-M2-13]]
 
@@ -17,14 +17,14 @@ updated: 2026-12-27
 
 | Task | Issue | Trạng thái | PR, bằng chứng |
 |---|---|---|---|
-| S5-28 | [#273](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/273) | 🟡 Chờ review | [PR #4](https://github.com/RMIT-Squad-9-System-Architecture/pps-catalogue-service/pull/4), CI xanh |
-| S5-29 | [#274](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/274) | 🟡 Chờ review | PR #4 |
-| S5-30 | [#275](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/275) | 🟡 Chờ review | PR #4 |
-| S5-31 | [#276](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/276) | 🟡 Chờ review | PR #4 |
-| S5-32 | [#277](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/277) | 🟡 Chờ review | PR #4, test ảnh 8/8, đã thử R2 dev thật |
-| S5-33 | [#278](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/278) | 🟡 Chờ review | PR #4 |
-| S5-34 → S5-37 | [#279](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/279) → [#282](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/282) | 🟡 Chờ review | [PR #5](https://github.com/RMIT-Squad-9-System-Architecture/pps-search-service/pull/5), 27/27 test |
-| S5-38 | [#283](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/283) | 🟡 Chờ review | [PR #26](https://github.com/RMIT-Squad-9-System-Architecture/pps-deploy/pull/26), PR #4 |
+| S5-28 | [#273](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/273) | ✅ Done, merge và deploy 27/12 | [PR #4](https://github.com/RMIT-Squad-9-System-Architecture/pps-catalogue-service/pull/4), CI xanh |
+| S5-29 | [#274](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/274) | ✅ Done, merge và deploy 27/12 | PR #4 |
+| S5-30 | [#275](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/275) | ✅ Done, merge và deploy 27/12 | PR #4 |
+| S5-31 | [#276](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/276) | ✅ Done, merge và deploy 27/12 | PR #4 |
+| S5-32 | [#277](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/277) | ✅ Done, merge và deploy 27/12 | PR #4, test ảnh 8/8, đã thử R2 dev thật |
+| S5-33 | [#278](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/278) | ✅ Done, merge và deploy 27/12 | PR #4 |
+| S5-34 → S5-37 | [#279](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/279) → [#282](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/282) | ✅ Done, merge và deploy 27/12 | [PR #5](https://github.com/RMIT-Squad-9-System-Architecture/pps-search-service/pull/5), 27/27 test |
+| S5-38 | [#283](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/283) | ✅ Done, merge và deploy 27/12 | [PR #26](https://github.com/RMIT-Squad-9-System-Architecture/pps-deploy/pull/26), PR #4 |
 
 ## Chi tiết từng task
 

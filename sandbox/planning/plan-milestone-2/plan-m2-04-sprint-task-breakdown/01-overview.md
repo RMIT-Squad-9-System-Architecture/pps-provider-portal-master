@@ -79,6 +79,7 @@ Quy tắc bắt buộc ở AGENTS §3j; chi tiết áp dụng:
 | 2026-12-09 | 01-squad-milestone-plan, `updated: 2026-12-09` (Gantt v3) | Tạo plan; thêm Sprint 3 → 7 vào field Sprint; gán sprint cho 14 Epic và 67 US; tạo 16 task Sprint 3 #228 → #243 (chưa giao người); #227 trùng S3-01, đã đóng |
 | 2026-12-09 | Không đổi (hạn mới đều trước G1 15/12) | Theo [[meeting-minutes/sprint-3-07-12-2026/02-2026-12-09-sprint-planning\|Sprint 3 Planning 09/12]]: gán assignee + đổi deadline S3-01, 02, 04, 06, 07, 09, 11; tạo S3-17 CI/CD #245, S3-18 Domain #246, S3-19 DoD CI/CD #248 giao Luong Chi Bach (sub-issue #220, Sprint 3); biên bản lên board #247 |
 | 2026-12-10 | Không đổi | Người dùng bỏ 9 task không có người nhận (S3-03, 05, 08, 10, 12 → 16; #230, #232, #235, #237, #239 → #243): đóng *not planned* kèm lý do, gỡ khỏi board; Sprint 3 còn 10 task |
+| 2026-12-27 | Không đổi | Theo [[pps-provider-portal-master/meeting-minutes/sprint-6-27-12-2026/01-2026-12-27-sprint-planning\|Sprint 6 Planning 27/12]]: tạo 25 issue Sprint 6 #309 → #333; #299 → #302 và US #178, #179, #182 chuyển sang Sprint 6; 44 task Sprint 5 sang Done; #270, #271 đóng *not planned* vì gộp vào #311, #327; US đã deploy sang cột Deployment. Bảng ngày ở mục 2 chưa đổi, thuộc S6-02 #309 |
 
 ## 🔗 Liên kết kiến thức
 - [[sandbox/planning/plan-milestone-2/plan-m2-03-squad-milestone-planning/01-squad-milestone-plan|PLAN-M2-03 Squad Milestone Plan]]

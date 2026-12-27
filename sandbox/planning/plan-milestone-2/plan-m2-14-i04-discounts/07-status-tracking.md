@@ -17,8 +17,8 @@ updated: 2026-12-27
 
 | Task | Issue | Trạng thái | PR |
 |---|---|---|---|
-| S5-39 | [#284](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/284) | 🟡 Đã push, chờ review | Catalogue #4, UI #9 |
-| S5-40 | [#285](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/285) | 🟡 Đã push, chờ review | Catalogue #4, UI #9 |
+| S5-39 | [#284](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/284) | ✅ Done, merge và deploy 27/12 | Catalogue #4, UI #9 |
+| S5-40 | [#285](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/285) | ✅ Done, merge và deploy 27/12 | Catalogue #4, UI #9 |
 
 ## Chi tiết từng task
 

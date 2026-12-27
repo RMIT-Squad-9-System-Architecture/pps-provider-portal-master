@@ -1,0 +1,44 @@
+---
+id: PLAN-M2-21
+tags: [planning, milestone-2, sprint-6, dependencies, pps]
+aliases: [Sprint 6 Dependencies, PLAN-M2-21 Dependencies]
+status: In Progress
+created: 2026-12-27
+updated: 2026-12-27
+---
+# 🔗 Sprint 6 - Phụ thuộc và thứ tự làm
+
+> [!abstract] TL;DR
+> I07 chờ nhiều nhất: I03, I05 và Shared PMS. Trong các khối nợ, I03-TD phải làm trước I05-TD và I06-TD.
+
+**Điều hướng:** [[sandbox/planning/plan-milestone-2/plan-m2-21-sprint-6-task-breakdown/00-index|🏠 PLAN-M2-21]] · ← Prev [[sandbox/planning/plan-milestone-2/plan-m2-21-sprint-6-task-breakdown/03-github-backlog|GitHub Backlog]] · Next → [[sandbox/planning/plan-milestone-2/plan-m2-21-sprint-6-task-breakdown/05-definition-of-done|DoD]]
+
+## 1. Sơ đồ
+
+![[sandbox/planning/plan-milestone-2/plan-m2-21-sprint-6-task-breakdown/04-dependencies-chart-v9.excalidraw|1000]]
+
+| Ai | Chờ | Để có | Hiện trạng 27/12 |
+|---|---|---|---|
+| I07 PMS | I03 Properties | Event phòng, chi nhánh; **nút bật chia sẻ phòng** | Event đã có; Catalogue chưa có API bật `shared_to_pms`: S6-15 |
+| I07 PMS | I05 Bookings | **Nhận quote, create, cancel từ PMS** và phát `pp.booking.status-changed` (D10 §5) | Booking mới có cột trong DB, chưa có listener: S6-16 |
+| I07 PMS | Shared PMS | Nhận phòng, chuyển booking của partner | Mới có khung; Tran Nhat Minh tự xử lý (PQ-2101), được dùng mock theo D18 §11 |
+| I07 PMS | I01 Auth | Event provider | ✅ Đã có trên `main` |
+| I02 Tổng quan | I07 PMS | Trạng thái gói PMS | Chưa có |
+| I05 Bookings | I04 Discounts | Gói giảm giá để trừ tiền | Đã có event |
+| I05 Bookings | INF-TD-01 | Tài khoản PayPal Sandbox | Đã có app; chờ đưa key lên server (deploy #30) |
+| I05-TD | I03-TD | Cách lưu số lần thử lại Kafka (TD-I03-12) | Chưa làm |
+| I06-TD | I03-TD | Cũng cách lưu đó | Chưa làm |
+| I01-TD | INF-TD-02 | Bật quyền Kafka, cùng lúc với TD-M2-I1-07 | Chưa bật |
+| INF-TD-02 | I07 PMS | Đủ topic của I07 rồi mới bật quyền, báo CP trước | Topic của I07 chưa có |
+| INF-TD-04 | I03, I05 | Search, Kafka, outbox chạy trên `main` thì mới có gì để đo | ✅ Đã lên `main` 27/12 |
+| INF-TD-04 | INF-TD-05 | Biết gói Datadog cho gửi bao nhiêu số đo riêng | Chưa xem gói |
+| INF-TD-04 | INF-TD-02 | Tài khoản Kafka chỉ đọc để đo tin dồn | Chưa có |
+| T01 → T07 | Màn tương ứng | Mọi việc và nợ của màn đã merge, deploy | Xem [[sandbox/planning/plan-milestone-2/plan-m2-21-sprint-6-task-breakdown/09-testing-tasks/00-index\|Testing Tasks]] |
+| INF-TD-11 | T01 → T06 | Các màn đã chạy ổn bằng HTTP rồi mới đổi | Chưa làm |
+| INF-TD-03, 06 → 10 | Không chờ ai | Cũng không ai chờ | Xem [[sandbox/planning/plan-milestone-2/plan-m2-21-sprint-6-task-breakdown/07-inf-td\|INF-TD]] |
+
+TD-I03-03 và TD-I05-10 là một việc nằm ở cả hai service, phải làm cùng nhau. I04-TD không chờ khối nợ nào.
+
+## 🔗 Liên kết kiến thức
+- [[sandbox/planning/plan-milestone-2/plan-m2-08-sprint-5-task-breakdown/04-dependencies|Dependencies Sprint 5]]
+- [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d06-messaging-integration/01-messaging-integration-walkthrough|D06 Messaging]]

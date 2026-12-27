@@ -3,7 +3,7 @@ id: HO-M2-01-06-BACH-02
 tags: [handoffs, milestone-2, deployment, database, runbook, pps]
 aliases: [Máy 6 PP runbook, pp-m6-db runbook]
 created: 2026-12-15
-updated: 2026-12-15
+updated: 2026-12-27
 ---
 # 🗄️ Dựng Máy 6 PP `pp-m6-db` (Luong Chi Bach)
 
@@ -20,14 +20,14 @@ updated: 2026-12-15
 | Cấu hình | 2 OCPU ARM, 12 GB, Oracle Linux 9.8 |
 | Đĩa | `/` 30 GB, trống khoảng 20 GB (2026-12-15) |
 | Docker | Chưa cài |
-| User | `bachluong` (sudo); `hai` (chưa sudo); `minh` ⏳ |
+| User | `bachluong`, `hai`, `minh` (đều sudo) |
 | IP | Tailscale: `tailscale status`; public: hỏi Tran Dinh Hai hoặc anh Ngọc |
 
 ## 2. Các bước
 
 | # | Bước | Ghi chú | Trạng thái |
 |---|---|---|---|
-| 1 | Cấp sudo `hai`, `minh` nếu cần (`/etc/sudoers.d/91-hai`, `93-minh`, `visudo -cf`) | T8 | ⏳ |
+| 1 | Cấp sudo `hai`, `minh` nếu cần (`/etc/sudoers.d/91-hai`, `93-minh`, `visudo -cf`) | T8 | ✅ 2026-12-27 |
 | 2 | Cài Docker và Compose từ `download.docker.com` (`dnf config-manager --add-repo https://download.docker.com/linux/centos/docker-ce.repo`, `dnf install docker-ce docker-ce-cli containerd.io docker-compose-plugin`, `systemctl enable --now docker`), thêm user vào nhóm `docker` | Giống 4 máy tài khoản Hải | ✅ 2026-12-15 |
 | 3 | `lsblk`; nếu boot volume lớn hơn 30 GB thì `sudo /usr/libexec/oci-growfs -y` | Image và dữ liệu cần chỗ | ✅ 2026-12-15 |
 | 4 | Tường lửa: `tailscale0` ở zone `trusted`, `41641/udp` mở; không mở cổng DB ra ngoài | `firewall-cmd --get-active-zones` | ✅ 2026-12-15 |

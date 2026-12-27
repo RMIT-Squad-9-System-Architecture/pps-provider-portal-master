@@ -12,7 +12,7 @@ updated: 2026-12-21
 > [!abstract] Phạm vi
 > Plan của domain màn I02. **Đang trống:** người làm domain đọc breakdown ở [[sandbox/planning/plan-milestone-2/plan-m2-08-sprint-5-task-breakdown/02-screen-domains/02-dashboard-notifications|PLAN-M2-08 I02]] rồi tự thêm note (frontmatter `id: PLAN-M2-12`) và cập nhật bảng dưới.
 
-**PIC:** Để sau (phi chức năng) · **Deadline:** Sau 27/12 · **Reviewer:** Luong Chi Bach
+**PIC:** Luong Chi Bach · **Deadline:** 31/12 23:59 · **Issue:** [#316](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/316) · **Reviewer:** Luong Chi Bach
 
 **Điều hướng:** ⬆ [[sandbox/planning/plan-milestone-2/00-index|Milestone 2 Planning]] · [[sandbox/status-tracking|Status Tracking]] · [[sandbox/planning/plan-milestone-2/plan-m2-08-sprint-5-task-breakdown/00-index|PLAN-M2-08]]
 

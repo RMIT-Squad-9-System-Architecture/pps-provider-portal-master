@@ -24,10 +24,10 @@ Trạng thái: ⚪ Chưa review · 🟡 Đang review · 🔴 Yêu cầu sửa ·
 
 | # | PR | Task | Trọng tâm | 🔴 | 🟡 | ⚪ | Đạt | Trạng thái |
 |---|---|---|---|---|---|---|---|---|
-| 1 | [pps-event-notification-service#5](https://github.com/RMIT-Squad-9-System-Architecture/pps-event-notification-service/pull/5) | S5-51, 52 | K5 trùng message, K7 Search không trả lời | 0 | 0 | 2 | 2/2 | 🟡 |
-| 2 | [pps-rating-service#6](https://github.com/RMIT-Squad-9-System-Architecture/pps-rating-service/pull/6) | S5-47 đến 50, 53 | K5 khớp contract, K7 CP không trả lời | 0 | 1 | 2 | 3/3 | 🟡 |
+| 1 | [pps-event-notification-service#5](https://github.com/RMIT-Squad-9-System-Architecture/pps-event-notification-service/pull/5) | S5-51, 52 | K5 trùng message, K7 Search không trả lời | 0 | 0 | 2 | 2/2 | 🔵 |
+| 2 | [pps-rating-service#6](https://github.com/RMIT-Squad-9-System-Architecture/pps-rating-service/pull/6) | S5-47 đến 50, 53 | K5 khớp contract, K7 CP không trả lời | 0 | 1 | 2 | 3/3 | 🔵 |
 
-Đối chiếu 2026-12-27: đã approve trên từng comment. Trạng thái PR giữ 🟡 tới khi approve trên GitHub.
+Đối chiếu 2026-12-27: đã approve trên từng comment. Đã merge và deploy 2026-12-27.
 
 ## 🔗 Liên kết kiến thức
 - [[sandbox/handoffs/handoffs-milestone-2/ho-m2-16-i06-ratings-event/01-pr-review-qna/00-index|PR Review QnA (HO-M2-16)]]

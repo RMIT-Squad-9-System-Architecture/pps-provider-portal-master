@@ -1,0 +1,36 @@
+---
+id: PLAN-M2-29
+tags: [planning, milestone-2, sprint-6, code-review, pps]
+status: In Progress
+created: 2026-12-27
+updated: 2026-12-27
+---
+# 📝 INF-TD-01 - Comment pps-booking-service#7
+
+> [!abstract] TL;DR
+> **Chưa merge được: RC-05 phải sửa trước.** Server thiếu key PayPal thì Booking báo khách đã được hoàn tiền dù không có tiền nào được trả. Còn lại 1 comment nên sửa và 3 góp ý, sửa sau được.
+
+**Điều hướng:** ⬆ [[sandbox/planning/plan-milestone-2/plan-m2-29-inf-td-01-paypal-sandbox/02-pr-review/00-index|PR Review]] · [[sandbox/planning/plan-milestone-2/plan-m2-29-inf-td-01-paypal-sandbox/02-pr-review/02-summary|Tóm tắt review]]
+
+| Mục          | Nội dung                                                                                                                                                                                                                |
+| ------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| PR           | [pps-booking-service#7](https://github.com/RMIT-Squad-9-System-Architecture/pps-booking-service/pull/7), commit `647d4db`                                                                                               |
+| Đã đọc       | Toàn bộ thay đổi, và luồng hoàn tiền xung quanh: `EscrowService`, `EscrowRepository`, `PayPalGateway`, migration V3                                                                                                     |
+| Điểm ổn      | Gửi lại luôn dùng cùng một khóa nên không hoàn tiền hai lần. PayPal không trả lời thì hỏi lại mỗi phút, PayPal từ chối thì lễ tân thấy lý do. Booking mẫu không gọi PayPal thật. Tiền là USD, 2 số lẻ. Log không có key |
+| Chưa kiểm    | **Chưa ai hoàn thử một giao dịch thật** (Hải cũng ghi trong PR). Không chạy được test trên laptop vì Maven thiếu quyền tải `pps-security-lib`; dựa vào CI xanh                                                          |
+| Ngoài PR này | Chuyển tiền cho provider ngày nhận phòng chưa làm, thuộc S6-10                                                                                                                                                          |
+
+## Comment
+
+| Mã    | File:dòng                                             | Khía cạnh | Mức        | Vấn đề                                                                                                                                                                                                               | Đề xuất sửa                                                                                                                                                                                                                                | Link PR   | Trạng thái |
+| ----- | ----------------------------------------------------- | --------- | ---------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------- | ---------- |
+| RC-01 | `PayPalConfig.java:24`, `HttpPayPalClient.java:80-88` | K7        | 🟡 Nên sửa | Key sai thì lúc khởi động log vẫn báo `Refunds go to ...` như bình thường. Mọi khoản hoàn nằm ở trạng thái chờ mãi, chỉ có dòng cảnh báo trong log                                                                   | PayPal từ chối đăng nhập (401) thì ghi log lỗi nói rõ là sai key. Trước mắt: thử key trước khi đưa lên, xem [[sandbox/planning/plan-milestone-2/plan-m2-29-inf-td-01-paypal-sandbox/03-rollout/01-config-and-secrets\|Cấu hình và secret]] | [Comment](https://github.com/RMIT-Squad-9-System-Architecture/pps-booking-service/pull/7#discussion_r5067294786) | Đã đăng, chờ Hải sửa |
+| RC-02 | `HttpPayPalClient.java:57-64, 74`                     | K7        | ⚪ Góp ý    | Trả lời `PENDING`, `401`, `409` bị circuit breaker tính là PayPal hỏng. Rationale R13a chỉ tính timeout, mất kết nối, `5xx`, `429`. Vài khoản đang chờ có thể làm các khoản mới bị chậm thêm khoảng 30 giây          | Không tính ba trường hợp này là lỗi của breaker, vẫn hỏi lại như cũ                                                                                                                                                                        | [Comment](https://github.com/RMIT-Squad-9-System-Architecture/pps-booking-service/pull/7#discussion_r5067322175) | Đã đăng, góp ý |
+| RC-03 | `HttpPayPalClient.java:57`                            | K7        | ⚪ Góp ý    | Tiền đã được hoàn từ trước (ví dụ có người hoàn tay trên PayPal) thì PayPal trả `CAPTURE_FULLY_REFUNDED`, code ghi là thất bại và báo CP. Bấm hoàn lại bao nhiêu lần cũng thất bại                                   | Coi mã này là đã hoàn xong, hoặc ghi vào nợ kỹ thuật của I05                                                                                                                                                                               | [Comment](https://github.com/RMIT-Squad-9-System-Architecture/pps-booking-service/pull/7#discussion_r5067322178) | Đã đăng, góp ý |
+| RC-04 | `HttpPayPalClient.java:35`, `EscrowService.java:62`   | K3, K9    | ⚪ Góp ý    | Trong lúc chờ PayPal, code vẫn giữ một kết nối database, lâu nhất khoảng 24 giây. Trước đây không sao vì PayPal là giả lập. Tối đa 2 trong 5 kết nối của mỗi shard. R13a và C4 04 ghi timeout 5 giây, C4 01 ghi 10 giây | Hạ timeout đọc xuống 5 giây, và thống nhất lại các tài liệu                                                                                                                                                                                | [Comment](https://github.com/RMIT-Squad-9-System-Architecture/pps-booking-service/pull/7#discussion_r5067322182) | Đã đăng, góp ý |
+| RC-05 | `PayPalConfig.java:23-26`, `SimulatedPayPalClient.java` | K1, K3 | 🔴 Chặn | Server thiếu key thì Booking dùng bản giả lập: đơn escrow bị hủy được ghi là đã hoàn tiền và báo `SUCCEEDED` cho Customer Portal, nhưng khách không nhận được tiền. Khoản hoàn đã bị đóng, nên thêm key sau này cũng không trả lại. Trái SRS PP-MONEY-M03 và U01 (báo đúng kết quả thật) | Bỏ bản giả lập khỏi code chạy trên server, chỉ giữ trong `src/test`. Thiếu key thì ghi log lỗi và để khoản hoàn ở trạng thái đang chờ; có key thì hoàn tiếp. Booking mẫu loại `ESCROW` đổi sang `SIMULATED` để không cần PayPal | [Comment](https://github.com/RMIT-Squad-9-System-Architecture/pps-booking-service/pull/7#discussion_r5067294782) | Đã đăng, chờ Hải sửa |
+
+## 🔗 Liên kết kiến thức
+- [[sandbox/planning/plan-milestone-2/plan-m2-29-inf-td-01-paypal-sandbox/02-pr-review/05-spec-check|Đối chiếu spec]]
+- [[design-rationales/architecture-design-rationales/03-data-model-per-service-rationale|Rationale R13a]]
+- [[technical-documents/codestyles/01-pr-review-checklist|PR Review Checklist]]

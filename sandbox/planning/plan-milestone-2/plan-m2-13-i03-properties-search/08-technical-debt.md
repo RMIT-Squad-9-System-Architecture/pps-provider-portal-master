@@ -30,7 +30,7 @@ updated: 2026-12-27
 | TD-I03-08 | Extension `pg_trgm` chưa có trong script `machines/m6/init` | Không còn | ✅ Xong 2026-12-27: có trong `20-app-users.sh`, PR #26 |
 | TD-I03-10 | Chưa có `PUT /rooms/{id}/images/order` (D19) và job dọn file ảnh thừa trên R2 | Muốn đổi ảnh bìa phải xóa rồi tải lại; file thừa tốn ít dung lượng | Sprint 6 |
 | TD-I03-09 | Chưa có cache Redis và bộ nhớ đệm shard của Search (D05 §8) | Mỗi request đọc database | Sprint 6 |
-| TD-I03-11 | Chưa có API xóa chi nhánh (SM-05 T3, D20 §2), Sprint 5 cũng không có task cho việc này | Chi nhánh tạo nhầm chỉ sửa được, không xóa được | Chờ team xếp task |
+| TD-I03-11 | Chưa có API xóa chi nhánh (SM-05 T3, D20 §2), Sprint 5 cũng không có task cho việc này | Chi nhánh tạo nhầm chỉ sửa được, không xóa được | Sprint 6, trong I03-TD (PQ-2103 chốt 2026-12-27) |
 | TD-I03-12 | Catalogue và Search đếm số lần thử lại của Kafka trong bộ nhớ, D06 §5.3 yêu cầu lưu bền | Service khởi động lại thì đếm lại từ đầu | Sprint 6 |
 | TD-I03-13 | Relay gửi đúng tin đã lưu, chưa đọc lại trạng thái chính chủ (D06 §6.2) | Không còn | ✅ Xong 2026-12-27: đọc lại trạng thái, có mốc phiên bản, xem [[sandbox/planning/plan-milestone-2/plan-m2-13-i03-properties-search/03-design/06-outbox-relay\|Outbox relay]] |
 | TD-I03-14 | API cho web trả lỗi phẳng, khác service của I01 | Không còn | ✅ Xong 2026-12-27: trả `{error, requestId}` như I01 |

@@ -17,12 +17,12 @@ updated: 2026-12-27
 
 | Task | Issue | Trạng thái | PR, bằng chứng |
 |---|---|---|---|
-| S5-41 | [#286](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/286) | 🟡 Chờ review | [PR #5](https://github.com/RMIT-Squad-9-System-Architecture/pps-booking-service/pull/5) |
-| S5-42 | [#287](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/287) | 🟡 Chờ review | Như trên |
-| S5-43 | [#288](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/288) | 🟡 Chờ review | Như trên, và nhánh S5-30 của Catalogue |
-| S5-44 | [#289](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/289) | 🟡 Chờ review | Như trên |
-| S5-45 | [#290](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/290) | 🟡 Chờ review | [Booking #5](https://github.com/RMIT-Squad-9-System-Architecture/pps-booking-service/pull/5), [UI #9](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-client/pull/9), [Deploy #26](https://github.com/RMIT-Squad-9-System-Architecture/pps-deploy/pull/26) |
-| S5-46 | [#291](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/291) | 🟡 Chờ review | [PR #26](https://github.com/RMIT-Squad-9-System-Architecture/pps-deploy/pull/26), PR #5 |
+| S5-41 | [#286](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/286) | ✅ Done, merge và deploy 27/12 | [PR #5](https://github.com/RMIT-Squad-9-System-Architecture/pps-booking-service/pull/5) |
+| S5-42 | [#287](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/287) | ✅ Done, merge và deploy 27/12 | Như trên |
+| S5-43 | [#288](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/288) | ✅ Done, merge và deploy 27/12 | Như trên, và nhánh S5-30 của Catalogue |
+| S5-44 | [#289](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/289) | ✅ Done, merge và deploy 27/12 | Như trên |
+| S5-45 | [#290](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/290) | ✅ Done, merge và deploy 27/12 | [Booking #5](https://github.com/RMIT-Squad-9-System-Architecture/pps-booking-service/pull/5), [UI #9](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-client/pull/9), [Deploy #26](https://github.com/RMIT-Squad-9-System-Architecture/pps-deploy/pull/26) |
+| S5-46 | [#291](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/291) | ✅ Done, merge và deploy 27/12 | [PR #26](https://github.com/RMIT-Squad-9-System-Architecture/pps-deploy/pull/26), PR #5 |
 
 ## Chi tiết từng task
 
