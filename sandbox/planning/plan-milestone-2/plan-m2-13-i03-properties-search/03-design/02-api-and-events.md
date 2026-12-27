@@ -103,7 +103,7 @@ Theo [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d1
 | `RoomListingsRequest` | `roomId` | Một phòng (PP-API-05), hết chỗ vẫn trả với số trống bằng 0 |
 
 - Lỗi: `CITY_REQUIRED`, `UNKNOWN_CITY`, `INVALID_DATE_RANGE`, `INVALID_FILTER`, `INVALID_CURSOR`, `PROVIDER_NOT_FOUND`, `ROOM_NOT_FOUND`, `SEARCH_UNAVAILABLE` (được gửi lại).
-- Tin sai schema: vào bảng `message_quarantine` của `search_global` (PQ-1501), và CP nhận `INVALID_REQUEST` nếu đọc được `correlationId`. Consumer chạy tiếp. D06 §5.4 cho phép trả lỗi này. CP đồng ý ngày 2026-12-27, mã nằm ở [contract PR #17](https://github.com/RMIT-Squad-9-System-Architecture/squad-9-room-scanner-api-contract/pull/17), chờ merge vào contract 2.0.0.
+- Tin sai schema: vào bảng `message_quarantine` của `search_global` (PQ-1501), và CP nhận `INVALID_REQUEST` nếu đọc được `correlationId`. Consumer chạy tiếp. D06 §5.4 cho phép trả lỗi này. CP đồng ý ngày 2026-12-27, mã nằm ở [contract PR #17](https://github.com/RMIT-Squad-9-System-Architecture/squad-9-room-scanner-api-contract/pull/17) (đã merge).
 - `matchMode=ANY` tạm trả `INVALID_FILTER` cho tới Sprint 6, vì trả kết quả của `ALL` sẽ là câu trả lời sai (TD-I03-07).
 - Provider không có phòng nào được hiện thì chi tiết trả `PROVIDER_NOT_FOUND`: contract bắt buộc có `lowestPricePerNight`, mà provider này không có giá.
 

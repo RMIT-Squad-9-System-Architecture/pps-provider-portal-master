@@ -59,7 +59,7 @@ Outbox của Rating đọc lại điểm lúc gửi. Outbox của Event gửi đ
 |---|---|
 | `INVALID_EVENT` | Thiếu trường, sai kiểu, tin không đọc được; `details.field` là tên trường |
 | `UNKNOWN_CITY` | Thành phố ngoài danh sách |
-| `SEARCH_UNAVAILABLE` | Hỏi Search 3 lần không được (SM-13 T6). CP đồng ý ngày 2026-12-27, mã nằm ở [contract PR #17](https://github.com/RMIT-Squad-9-System-Architecture/squad-9-room-scanner-api-contract/pull/17), chờ merge vào contract 2.0.0. PP chưa tự chạy lại các tin này: TD-I06-08 |
+| `SEARCH_UNAVAILABLE` | Hỏi Search 3 lần không được (SM-13 T6). CP đồng ý ngày 2026-12-27, mã nằm ở [contract PR #17](https://github.com/RMIT-Squad-9-System-Architecture/squad-9-room-scanner-api-contract/pull/17) (đã merge). PP chưa tự chạy lại các tin này: TD-I06-08 |
 
 `retryable` luôn là `false`. Sự kiện kết thúc trước giờ gợi ý thì lịch về `SKIPPED_EVENT_ENDED` theo SM-13, không gửi vào DLT.
 
