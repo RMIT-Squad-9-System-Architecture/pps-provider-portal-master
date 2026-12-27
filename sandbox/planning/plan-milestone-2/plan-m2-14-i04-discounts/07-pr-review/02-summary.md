@@ -4,7 +4,7 @@ tags: [planning, milestone-2, domain, code-review, pps]
 domain: I04
 status: Draft
 created: 2026-12-26
-updated: 2026-12-26
+updated: 2026-12-27
 ---
 # 📋 PLAN-M2-14 - I04 Tóm tắt review
 
@@ -24,11 +24,13 @@ Trạng thái: ⚪ Chưa review · 🟡 Đang review · 🔴 Yêu cầu sửa ·
 
 | # | PR | Phần I04 | 🔴 | 🟡 | ⚪ | Đạt | Trạng thái |
 |---|---|---|---|---|---|---|---|
-| 1 | [pps-provider-portal-master#304](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/pull/304) | Tài liệu I04 | 0 | 1 | 0 | 0/1 | 🟡 |
-| 2 | [pps-catalogue-service#4](https://github.com/RMIT-Squad-9-System-Architecture/pps-catalogue-service/pull/4) | S5-39, 40 | 1 | 1 | 0 | 0/2 | 🟡 |
+| 1 | [pps-provider-portal-master#304](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/pull/304) | Tài liệu I04 | 0 | 1 | 0 | 1/1 | 🟡 |
+| 2 | [pps-catalogue-service#4](https://github.com/RMIT-Squad-9-System-Architecture/pps-catalogue-service/pull/4) | S5-39, 40 | 1 | 1 | 0 | 2/2 | 🟡 |
 | 3 | [pps-provider-client#9](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-client/pull/9) | S5-39, 40 (phần màn) | 0 | 0 | 0 | Không có comment | 🟡 |
 
 **Comment dùng chung cho I03 và I04**, ghi ở I03: I03-RC04, I03-RC05 (module architecture của Catalogue) và I03-RC06 (các việc chạy nền dùng chung một luồng).
+
+Đối chiếu 2026-12-27: đã approve trên từng comment. Trạng thái PR giữ 🟡 tới khi approve trên GitHub.
 
 ## 🔗 Liên kết kiến thức
 - [[sandbox/handoffs/handoffs-milestone-2/ho-m2-14-i04-discounts/01-pr-review-qna/00-index|PR Review QnA (HO-M2-14)]]
