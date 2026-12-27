@@ -41,7 +41,7 @@ updated: 2026-12-27
 | INF-TD-07 → 10 | Luong Chi Bach | Chưa trả ở Sprint 6 | TD-1801 → TD-1804 |
 | INF-TD-11 | Luong Chi Bach | 05/01, khoảng 6 h, 🟡 | TD-M2-I1-08 |
 
-Cách làm và kết quả ghi ở [[sandbox/planning/plan-milestone-2/plan-m2-29-inf-td-infrastructure-debt/00-index|PLAN-M2-29]].
+Mỗi nợ một plan riêng, ghi cách làm, review và rollout: [[sandbox/planning/plan-milestone-2/plan-m2-29-inf-td-01-paypal-sandbox/00-index|PLAN-M2-29 INF-TD-01]] · [[sandbox/planning/plan-milestone-2/plan-m2-30-inf-td-02-kafka-acl/00-index|PLAN-M2-30 INF-TD-02]] · [[sandbox/planning/plan-milestone-2/plan-m2-31-inf-td-03-laptop-setup/00-index|PLAN-M2-31 INF-TD-03]] · [[sandbox/planning/plan-milestone-2/plan-m2-32-inf-td-04-datadog-metrics/00-index|PLAN-M2-32 INF-TD-04]] · [[sandbox/planning/plan-milestone-2/plan-m2-33-inf-td-05-datadog-plan/00-index|PLAN-M2-33 INF-TD-05]] · [[sandbox/planning/plan-milestone-2/plan-m2-34-inf-td-11-internal-https/00-index|PLAN-M2-34 INF-TD-11]].
 
 Sổ gốc: [[sandbox/planning/plan-milestone-2/plan-m2-07-repo-and-infra-rollout/06-technical-debt|PLAN-M2-07]] (TD-02 → TD-08) · [[sandbox/planning/plan-milestone-2/plan-m2-18-cicd-pipeline-fallback/05-technical-debt|PLAN-M2-18]] (TD-1801 → TD-1804). TD-01 đã trả, TD-03 thuộc CP nên không gom. INF-TD-11 lấy từ [[sandbox/planning/plan-milestone-2/plan-m2-11-i01-auth-profile/08-technical-debt|sổ nợ I01]].
 

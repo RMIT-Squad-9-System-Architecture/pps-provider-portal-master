@@ -39,7 +39,12 @@ aliases: [Milestone 2 Planning]
 | PLAN-M2-26 | [[sandbox/planning/plan-milestone-2/plan-m2-26-t05-test-bookings/00-index\|T05 Test Bookings]] | Setup, kết quả, lỗi của testing task T05, hạn 03/01; ⚪ mới tạo khung |
 | PLAN-M2-27 | [[sandbox/planning/plan-milestone-2/plan-m2-27-t06-test-ratings/00-index\|T06 Test Ratings & Event]] | Setup, kết quả, lỗi của testing task T06, hạn 03/01; ⚪ mới tạo khung |
 | PLAN-M2-28 | [[sandbox/planning/plan-milestone-2/plan-m2-28-t07-test-pms/00-index\|T07 Test PMS]] | Setup, kết quả, lỗi của testing task T07, hạn 07/01; ⚪ mới tạo khung |
-| PLAN-M2-29 | [[sandbox/planning/plan-milestone-2/plan-m2-29-inf-td-infrastructure-debt/00-index\|INF-TD Nợ hạ tầng]] | Trả nợ hạ tầng INF-TD-01 → 05 và 11; 01, 03 do Tran Dinh Hai làm; ⚪ mới tạo khung |
+| PLAN-M2-29 | [[sandbox/planning/plan-milestone-2/plan-m2-29-inf-td-01-paypal-sandbox/00-index\|INF-TD-01 PayPal Sandbox]] | Tran Dinh Hai làm, hạn 28/12; 🟡 đã review 2 PR, chờ merge |
+| PLAN-M2-30 | [[sandbox/planning/plan-milestone-2/plan-m2-30-inf-td-02-kafka-acl/00-index\|INF-TD-02 Quyền Kafka]] | Luong Chi Bach làm, hạn 01/01; ⚪ mới tạo khung |
+| PLAN-M2-31 | [[sandbox/planning/plan-milestone-2/plan-m2-31-inf-td-03-laptop-setup/00-index\|INF-TD-03 Hải setup laptop]] | Tran Dinh Hai làm, hạn 28/12; ⚪ mới tạo khung |
+| PLAN-M2-32 | [[sandbox/planning/plan-milestone-2/plan-m2-32-inf-td-04-datadog-metrics/00-index\|INF-TD-04 Số đo lên Datadog]] | Luong Chi Bach làm, hạn 02/01; ⚪ mới tạo khung |
+| PLAN-M2-33 | [[sandbox/planning/plan-milestone-2/plan-m2-33-inf-td-05-datadog-plan/00-index\|INF-TD-05 Gói Datadog]] | Luong Chi Bach làm, hạn 28/12; ⚪ mới tạo khung |
+| PLAN-M2-34 | [[sandbox/planning/plan-milestone-2/plan-m2-34-inf-td-11-internal-https/00-index\|INF-TD-11 HTTPS từ Gateway tới service]] | Luong Chi Bach làm, hạn 05/01; ⚪ mới tạo khung |
 
 ## 🔗 Liên kết kiến thức
 - [[assignment-requirements/milestone-2/01-milestone-2-overview|Milestone 2 Overview]]
