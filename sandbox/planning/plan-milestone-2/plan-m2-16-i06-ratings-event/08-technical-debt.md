@@ -29,6 +29,7 @@ updated: 2026-12-27
 | TD-I06-05 | CP chưa có đánh giá nào cho provider mẫu thì lượt hỏi đầu tiên thay số mẫu bằng 0 | Demo thấy màn trống | ✅ Đã đóng 2026-12-23: CP có đánh giá mẫu cho `owner.vn`, `owner.th` |
 | TD-I06-06 | Đếm số lần thử lại của Kafka nằm trong bộ nhớ, D06 §5.3 yêu cầu lưu bền | Service khởi động lại thì đếm lại từ đầu | Sprint 6 |
 | TD-I06-07 | Relay outbox của Rating, Event và dạng lỗi trả về của Rating giống TD-I03-13, TD-I03-14 | Không còn | ✅ Xong 2026-12-27: [[sandbox/planning/plan-milestone-2/plan-m2-13-i03-properties-search/03-design/06-outbox-relay\|Outbox relay]]. Outbox của Event gửi tin độc lập, nên chỉ cần tách theo topic |
+| TD-I06-08 | Chưa có cách chạy lại yêu thích vào `rs.event.favorite.dlt` vì `SEARCH_UNAVAILABLE`. Lịch dừng ở `DEAD_LETTERED`, chỉ chạy lại khi CP gửi `ADDED` với ngày mới (SM-13 T8), hoặc khách bỏ yêu thích rồi thêm lại (T9, T1) | Search hỏng lâu thì khách đó không nhận gợi ý. Hiện chưa ai bị vì công tắc đang tắt | Trước khi bật `PPS_EVENT_SUGGESTIONS_ENABLED` (M2-09.3), theo phát lại có kiểm soát ở D06 §5.5 |
 
 ## 🔗 Liên kết kiến thức
 - [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d06-messaging-integration/01-messaging-integration-walkthrough|D06 Messaging]]

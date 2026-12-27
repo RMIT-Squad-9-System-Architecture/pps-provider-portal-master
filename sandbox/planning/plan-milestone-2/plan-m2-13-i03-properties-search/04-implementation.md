@@ -99,7 +99,7 @@ Bốn service của I03 đến I06 chia folder giống nhau:
 | `helper/MessageQuarantine`, `KafkaSender` | Cách ly tin sai, gửi Kafka |
 | `dto/CpRequests`, `CpAnswer`, `TopProvidersRequest` | Mẫu tin vào, ra |
 | `repository/SearchRepository` | SQL tìm phòng, tính số trống |
-| `domain/Texts` | Chuẩn hóa tên Việt, Thái để so (D05 §7.1) |
+| `domain/room`, `provider`, `sharding`, `validation`, `error` | Dữ liệu và luật, chia theo nhóm. `validation/Texts` chuẩn hóa tên Việt, Thái để so (D05 §7.1) |
 
 **Vì sao dùng `JdbcClient` thay cho JPA:** mỗi câu SQL phải nói rõ chạy ở database nào. JPA cần thêm lớp định tuyến ngầm, dễ ghi nhầm nước mà khó thấy. C4 của Catalogue cũng ghi JDBC.
 

@@ -67,6 +67,7 @@ Từ I01: S5-07, S5-09, S5-22 đã có trên `main`. Cần từ CP: 3 topic `rs.
 | `worker/RatingSeeder` | Dữ liệu mẫu |
 | `helper/FencedSender`, `KafkaSender`, `Envelope`, `MessageQuarantine` | Gửi Kafka, vỏ tin, cách ly tin sai |
 | `dto/RatingView` | Dữ liệu trả cho màn |
+| `domain/review`, `summary`, `request`, `validation`, `error` | Dữ liệu và luật, chia theo nhóm |
 
 `pps-event-notification-service`, gói `com.roomscanner.pps.eventnotification`:
 
@@ -78,6 +79,7 @@ Từ I01: S5-07, S5-09, S5-22 đã có trên `main`. Cần từ CP: 3 topic `rs.
 | `worker/SuggestionJob`, `OutboxRelay` | Quét lịch tới hạn, gửi outbox |
 | `helper/RejectedFavorites` | Tạo tin `RejectedEventFavorite` cho DLT |
 | `helper/Fields`, `Envelope`, `KafkaSender` | Đọc trường, vỏ tin, gửi Kafka |
+| `domain/favorite`, `suggestion`, `error` | Dữ liệu và luật, chia theo nhóm |
 
 ## 🔗 Liên kết kiến thức
 - [[sandbox/handoffs/handoffs-milestone-2/ho-m2-07-infra-rollout/07-dev-onboarding/04-cicd-workflow|Onboarding 04 CI/CD]]
