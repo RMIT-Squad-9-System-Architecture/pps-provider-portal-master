@@ -4,7 +4,7 @@ tags: [planning, milestone-2, domain, pps]
 domain: I03
 status: In Progress
 created: 2026-12-21
-updated: 2026-12-26
+updated: 2026-12-27
 ---
 # 🔌 PLAN-M2-13 - I03 API và sự kiện
 
@@ -50,6 +50,15 @@ updated: 2026-12-26
 
 Ba mã `503` đầu kèm header `X-Dependency-Failure`, để Gateway không tính là service hỏng (D07 §7.2).
 
+Mọi lỗi trả cùng một dạng `{error, requestId}` như các service của I01 và contract với CP. Catalogue, Booking, Rating dùng chung dạng này:
+
+| Trường | Nghĩa |
+|---|---|
+| `error.code`, `error.message` | Mã ở bảng trên và câu giải thích |
+| `error.retryable` | Gửi lại có thể được không |
+| `error.details` | Có thì mới gửi, ví dụ `field` |
+| `requestId` | Header `X-Request-Id` do Gateway gắn, dùng để tìm log. Không có thì rỗng |
+
 UI chưa có câu dịch cho `BRANCH_COUNTRY_FIXED`, `FORBIDDEN`, `SERVICE_UNAVAILABLE`.
 
 ## Ảnh phòng
@@ -78,8 +87,8 @@ Theo [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d1
 | `pp.booking.inventory-changed` | Nhận | Group `pp-catalogue-vn`, `pp-catalogue-th`; tin sai vào `.dlt` |
 
 - Event là ảnh chụp đầy đủ theo [[technical-documents/external-systems/01-pp-kafka-message-catalog|Kafka catalog]], key là ID chi nhánh hoặc phòng, `sourceVersion` tăng theo mỗi lần sửa.
-- Relay gửi **từng tin một** và dừng ở tin lỗi đầu tiên. Topic dạng compact giữ bản ghi cuối của mỗi key, nên bản cũ không được đến sau bản mới.
-- Mỗi shard chỉ một relay chạy, giữ bằng khóa của PostgreSQL.
+- `correlationId` tạo một lần cho mỗi event, giữ nguyên khi gửi lại. Tra theo phòng, chi nhánh thì dùng `aggregateId`.
+- Outbox chỉ là tín hiệu: relay đọc lại chi nhánh, phòng lúc gửi, nên Kafka không nhận bản cũ sau bản mới. Một topic lỗi thì chỉ topic đó dừng. Thiết kế: [[sandbox/planning/plan-milestone-2/plan-m2-13-i03-properties-search/03-design/06-outbox-relay|Outbox relay]].
 
 ## Contract với CP
 
@@ -94,7 +103,7 @@ Theo [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d1
 | `RoomListingsRequest` | `roomId` | Một phòng (PP-API-05), hết chỗ vẫn trả với số trống bằng 0 |
 
 - Lỗi: `CITY_REQUIRED`, `UNKNOWN_CITY`, `INVALID_DATE_RANGE`, `INVALID_FILTER`, `INVALID_CURSOR`, `PROVIDER_NOT_FOUND`, `ROOM_NOT_FOUND`, `SEARCH_UNAVAILABLE` (được gửi lại).
-- Tin sai schema: vào bảng `message_quarantine` của `search_global` (PQ-1501), và CP nhận `INVALID_REQUEST` nếu đọc được `correlationId`. Consumer chạy tiếp.
+- Tin sai schema: vào bảng `message_quarantine` của `search_global` (PQ-1501), và CP nhận `INVALID_REQUEST` nếu đọc được `correlationId`. Consumer chạy tiếp. D06 §5.4 cho phép trả lỗi này, nhưng contract **chưa có mã `INVALID_REQUEST`**: đang chờ CP xác nhận.
 - `matchMode=ANY` tạm trả `INVALID_FILTER` cho tới Sprint 6, vì trả kết quả của `ALL` sẽ là câu trả lời sai (TD-I03-07).
 - Provider không có phòng nào được hiện thì chi tiết trả `PROVIDER_NOT_FOUND`: contract bắt buộc có `lowestPricePerNight`, mà provider này không có giá.
 
@@ -122,8 +131,9 @@ Lấy từ bản chạy thử ở laptop.
 Lỗi khi giảm số phòng xuống 1 mà đã có 2 phòng được đặt:
 
 ```json
-{ "code": "QUANTITY_BELOW_BOOKED", "message": "2 rooms are booked, so the quantity cannot be 1",
-  "retryable": false, "details": { "quantity": 1, "booked": 2 } }
+{ "error": { "code": "QUANTITY_BELOW_BOOKED", "message": "2 rooms are booked, so the quantity cannot be 1",
+    "retryable": false, "details": { "quantity": 1, "booked": 2 } },
+  "requestId": "7c1e2f0a-5d1b-4a53-9c1e-2f4f0c1d8a11" }
 ```
 
 Event `pp.catalogue.listing-changed`:

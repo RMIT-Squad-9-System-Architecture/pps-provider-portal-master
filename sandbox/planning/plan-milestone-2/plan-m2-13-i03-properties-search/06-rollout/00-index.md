@@ -4,7 +4,7 @@ tags: [moc, planning, milestone-2, domain, pps]
 domain: I03
 status: In Progress
 created: 2026-12-21
-updated: 2026-12-24
+updated: 2026-12-27
 ---
 # 🚀 PLAN-M2-13 - I03 Rollout (Mục lục)
 
@@ -19,7 +19,7 @@ updated: 2026-12-24
 |---|---|---|
 | S1 | Thêm 12 biến database vào `ENV_M1`, 8 biến và `R2_ROOM_IMAGES_PUBLIC_URL` vào `ENV_M2` | Luong Chi Bach |
 | S2 | Merge `pps-deploy` #26, báo kênh squad, chạy `create-topics.sh` trên Máy 4 | Luong Chi Bach |
-| S3 | Tạo `pg_trgm` cho `search_vn`, `search_th` trên Máy 6 | Luong Chi Bach |
+| S3 | Chép `20-app-users.sh` lên Máy 6 và chạy lại, để có `pg_trgm` cho `search_vn`, `search_th` | Luong Chi Bach |
 | S4 | Merge, deploy `pps-catalogue-service` #4 | Luong Chi Bach |
 | S5 | Merge, deploy `pps-search-service` #5, sau Booking và Event | Luong Chi Bach |
 | S6 | Kiểm trên `main` | Luong Chi Bach, Tran Dinh Hai |

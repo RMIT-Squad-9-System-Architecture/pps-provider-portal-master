@@ -4,12 +4,12 @@ tags: [planning, milestone-2, domain, pps]
 domain: I06
 status: In Progress
 created: 2026-12-21
-updated: 2026-12-26
+updated: 2026-12-27
 ---
 # ✅ PLAN-M2-16 - I06 Kiểm và DoD
 
 > [!abstract] TL;DR
-> Rating 13/13, Event Notification 14/14, top 2 nằm trong 23/23 của Search, với PostgreSQL và Kafka thật (Testcontainers). Chưa kiểm trên `main`.
+> Rating 24/24, Event Notification 16/16, top 2 nằm trong 27/27 của Search, với PostgreSQL và Kafka thật (Testcontainers). Chưa kiểm trên `main`.
 
 **Điều hướng:** ⬆ [[sandbox/planning/plan-milestone-2/plan-m2-16-i06-ratings-event/00-index|PLAN-M2-16]]
 
@@ -23,10 +23,11 @@ updated: 2026-12-26
 | Provider khác không thấy | Hai provider, mỗi bên chỉ thấy của mình |
 | Trả lời đúng `correlationId` thì đổi giờ lấy | Reload, giả CP trả lời |
 | CP không trả lời | Hiện số cũ; gửi lại đúng 4 lần, cùng `correlationId`; sau khởi động lại vẫn gửi tiếp |
+| CP không trả lời mà có số đã lưu | `stale` là `true`, màn hiện dòng báo |
 | Trả lời trùng, muộn, sai ID | Không đổi dữ liệu |
 | Điểm mới thì có event cho Search; số cũ hơn thì không | So `asOf`, `sourceVersion` |
 | `ADDED` tạo lịch, `REMOVED` xóa; gửi trùng không nhân bản | Tin mẫu của contract |
-| Tin sự kiện sai vào DLT, consumer chạy tiếp | Tin hỏng rồi tin đúng |
+| Tin sự kiện sai vào DLT, consumer chạy tiếp | Tin hỏng rồi tin đúng; tin trong DLT đúng dạng `RejectedEventFavorite` của contract |
 | 3 provider cùng thành phố, trả đúng 2 điểm cao nhất | `anEventGetsTheTwoBestProvidersWithAFreeRoom` ở Search |
 
 ## Chạy local mock

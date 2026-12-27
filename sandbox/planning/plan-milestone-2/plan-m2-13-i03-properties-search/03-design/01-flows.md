@@ -4,7 +4,7 @@ tags: [planning, milestone-2, domain, pps]
 domain: I03
 status: In Progress
 created: 2026-12-21
-updated: 2026-12-22
+updated: 2026-12-27
 ---
 # 🔀 PLAN-M2-13 - I03 Luồng end-to-end
 
@@ -43,11 +43,13 @@ sequenceDiagram
     C->>GL: ghi room_directory (phòng nằm ở shard nào)
     C->>S: một transaction: room_listing + outbox_message
     C-->>W: 201, thông tin phòng
-    C->>S: relay đọc outbox mỗi giây
-    C->>K: pp.catalogue.listing-changed
+    C->>S: relay đọc outbox mỗi giây, rồi đọc lại phòng
+    C->>K: pp.catalogue.listing-changed, bản mới nhất
     K-->>C: broker đã nhận
-    C->>S: đánh dấu PUBLISHED
+    C->>S: ghi mốc phiên bản, đánh dấu PUBLISHED
 ```
+
+Vì sao relay đọc lại phòng: [[sandbox/planning/plan-milestone-2/plan-m2-13-i03-properties-search/03-design/06-outbox-relay|Outbox relay]].
 
 **Số phòng trống và lưu trữ.** Booking (I05) gửi `pp.booking.inventory-changed`. Catalogue lưu hai số cho mỗi phòng: số booking đang hoạt động (lớn hơn 0 thì chặn lưu trữ) và số phòng bị đặt ở **đêm đông nhất** sắp tới. Số trống trên màn là số provider đặt trừ đi số thứ hai.
 

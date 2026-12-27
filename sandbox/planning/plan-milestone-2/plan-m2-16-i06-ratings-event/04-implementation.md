@@ -4,7 +4,7 @@ tags: [planning, milestone-2, domain, pps]
 domain: I06
 status: In Progress
 created: 2026-12-21
-updated: 2026-12-26
+updated: 2026-12-27
 ---
 # 🛠️ PLAN-M2-16 - I06 Triển khai
 
@@ -51,15 +51,33 @@ Từ I01: S5-07, S5-09, S5-22 đã có trên `main`. Cần từ CP: 3 topic `rs.
 
 ## Bản đồ code
 
+Ý nghĩa từng folder: [[sandbox/planning/plan-milestone-2/plan-m2-13-i03-properties-search/04-implementation#Bản đồ code|I03 Bản đồ code]].
+
+`pps-rating-service`, gói `com.roomscanner.pps.rating`:
+
 | File | Làm gì |
 |---|---|
-| Rating `RatingController`, `RatingService`, `RatingView` | Hai API của màn, đọc từ bản đã lưu |
-| Rating `RequestService`, `RequestSender` | Hỏi CP, gửi lại 2, 4, 8 giây |
-| Rating `AnswerListener`, `AnswerService` | Ghép trả lời theo `correlationId`, lưu lại |
-| Rating `SummaryService` | Mỗi 10 phút hỏi điểm tổng, gửi event cho Search khi điểm đổi |
-| Rating `RatingSeeder` | Dữ liệu mẫu |
-| Event `FavoriteListener`, `FavoriteService` | Nhận yêu thích, ghi hoặc xóa lịch |
-| Event `SuggestionJob`, `SuggestionService`, `TopProvidersListener` | Tới hạn thì hỏi Search top 2, lưu kết quả |
+| `controller/RatingController` | Ba API của màn |
+| `service/RatingService` | Hỏi CP, đọc bản đã lưu, báo `stale` |
+| `service/RequestService` | Tạo yêu cầu, tính giờ gửi lại 2, 4, 8 giây |
+| `service/AnswerService` | Ghép trả lời theo `correlationId`, lưu lại |
+| `service/SummaryService` | Hỏi điểm tổng, gửi event cho Search khi điểm đổi |
+| `worker/RatingScheduler` | Mỗi 10 phút gọi `SummaryService.askForAll` |
+| `worker/RequestSender`, `AnswerListener`, `OutboxRelay` | Gửi yêu cầu, nhận trả lời, gửi outbox |
+| `worker/RatingSeeder` | Dữ liệu mẫu |
+| `helper/FencedSender`, `KafkaSender`, `Envelope`, `MessageQuarantine` | Gửi Kafka, vỏ tin, cách ly tin sai |
+| `dto/RatingView` | Dữ liệu trả cho màn |
+
+`pps-event-notification-service`, gói `com.roomscanner.pps.eventnotification`:
+
+| File | Làm gì |
+|---|---|
+| `service/FavoriteService` | Ghi hoặc xóa lịch |
+| `service/SuggestionService` | Tới hạn thì hỏi Search top 2, lưu kết quả |
+| `worker/FavoriteListener`, `TopProvidersListener` | Nhận yêu thích của CP, nhận trả lời của Search |
+| `worker/SuggestionJob`, `OutboxRelay` | Quét lịch tới hạn, gửi outbox |
+| `helper/RejectedFavorites` | Tạo tin `RejectedEventFavorite` cho DLT |
+| `helper/Fields`, `Envelope`, `KafkaSender` | Đọc trường, vỏ tin, gửi Kafka |
 
 ## 🔗 Liên kết kiến thức
 - [[sandbox/handoffs/handoffs-milestone-2/ho-m2-07-infra-rollout/07-dev-onboarding/04-cicd-workflow|Onboarding 04 CI/CD]]

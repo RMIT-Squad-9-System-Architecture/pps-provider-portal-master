@@ -4,7 +4,7 @@ tags: [planning, milestone-2, domain, pps]
 domain: I06
 status: In Progress
 created: 2026-12-21
-updated: 2026-12-22
+updated: 2026-12-27
 ---
 # 🔌 PLAN-M2-16 - I06 API và sự kiện
 
@@ -19,7 +19,7 @@ Tiền tố `/api/v1`. `me` là provider trong access token.
 
 | Method, path | Task | Ghi chú |
 |---|---|---|
-| `GET /ratings/me` | S5-47, S5-48 | Điểm tổng, phân bố sao, 3 hạng mục, giờ lấy. Mỗi lần gọi là hỏi CP, chờ tối đa 10 giây; quá thì `202 {waiting, saved}` (PQ-1603) |
+| `GET /ratings/me` | S5-47, S5-48 | Điểm tổng, phân bố sao, 3 hạng mục, giờ lấy. Mỗi lần gọi là hỏi CP, chờ tối đa 10 giây; quá thì `202 {waiting, saved}` (PQ-1603). `200` có thêm `stale`: `true` là lượt hỏi vừa rồi thất bại, số đang trả là số cũ (SM-12 T4) |
 | `GET /ratings/me/saved` | S5-47 | Bản đã lưu, không hỏi CP, cho trang Tổng quan; chưa có thì `204` |
 | `GET /ratings/me/comments` | S5-47 | `minScore`, `maxScore`, `sort=score, guest, date` kèm `asc, desc`, `page`, `size` |
 
@@ -34,7 +34,7 @@ Bình luận phân trang theo số trang, khác các màn khác (cursor), vì UI
 | `RATING_UNAVAILABLE` | 503 | Chưa có bản lưu nào và CP không trả lời |
 | `SERVICE_UNAVAILABLE` | 503 | Database không trả lời trong 1 giây |
 
-Hai mã `503` kèm header `X-Dependency-Failure` (D07 §7.2).
+Hai mã `503` kèm header `X-Dependency-Failure` (D07 §7.2). Lỗi có dạng `{error, requestId}`, xem [[sandbox/planning/plan-milestone-2/plan-m2-13-i03-properties-search/03-design/02-api-and-events#Mã lỗi|I03 Mã lỗi]].
 
 ## Sự kiện Kafka và outbox
 
@@ -48,6 +48,20 @@ Hai mã `503` kèm header `X-Dependency-Failure` (D07 §7.2).
 | `pp.search.top-providers.request`, `.response` | Gửi, nhận | `pp-event-responses` |
 
 Trả lời không khớp `correlationId` nào, hoặc đến khi đã đóng yêu cầu: ghi log rồi bỏ.
+
+Outbox của Rating đọc lại điểm lúc gửi. Outbox của Event gửi đúng tin đã lưu, một topic lỗi thì chỉ topic đó dừng. Thiết kế: [[sandbox/planning/plan-milestone-2/plan-m2-13-i03-properties-search/03-design/06-outbox-relay|Outbox relay]].
+
+### Tin yêu thích bị từ chối
+
+`rs.event.favorite.dlt` theo contract PP-API-12: `type` là `RejectedEventFavorite`, key là `eventId`, `correlationId` là `favoriteId`, `payload` gồm `rejectedAt`, `error`, `original` (tin gốc của CP, `null` khi không đọc được).
+
+| `error.code` | Khi nào |
+|---|---|
+| `INVALID_EVENT` | Thiếu trường, sai kiểu, tin không đọc được; `details.field` là tên trường |
+| `UNKNOWN_CITY` | Thành phố ngoài danh sách |
+| `TIMEOUT` | Hỏi Search 3 lần không có trả lời (SM-13). Contract chưa có mã này cho DLT, **cần hỏi CP**. Topic này chỉ PP đọc nên không ảnh hưởng CP |
+
+`retryable` luôn là `false`. Sự kiện kết thúc trước giờ gợi ý thì lịch về `SKIPPED_EVENT_ENDED` theo SM-13, không gửi vào DLT.
 
 ## Contract với CP
 
@@ -69,7 +83,7 @@ Trả lời không khớp `correlationId` nào, hoặc đến khi đã đóng y�
       "feedback": [
         { "option": "The food is delicious", "count": 11, "percent": 61.1 },
         { "option": "Service was acceptable", "count": 1, "percent": 33.3 } ] } ],
-  "fetchedAt": "2026-12-21T06:00:00Z" }
+  "fetchedAt": "2026-12-21T06:00:00Z", "stale": false }
 ```
 
 `distribution` xếp từ 1 sao tới 5 sao. Số trong ví dụ chỉ để minh họa.

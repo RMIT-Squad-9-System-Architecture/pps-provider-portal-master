@@ -4,12 +4,12 @@ tags: [planning, milestone-2, domain, pps]
 domain: I03
 status: In Progress
 created: 2026-12-21
-updated: 2026-12-26
+updated: 2026-12-27
 ---
 # 📍 PLAN-M2-13 - I03 Status Tracking
 
 > [!abstract] TL;DR
-> Cập nhật 2026-12-26. Backend xong 11/11 task, đã gộp I01, CI xanh, chờ review. Chưa task nào lên `main`.
+> Cập nhật 2026-12-27. Backend xong 11/11 task, đã gộp I01, đã sửa theo review ngày 2026-12-26, chờ review lại. Chưa task nào lên `main`.
 
 **Điều hướng:** ⬆ [[sandbox/planning/plan-milestone-2/plan-m2-13-i03-properties-search/00-index|PLAN-M2-13]]
 
@@ -23,7 +23,7 @@ updated: 2026-12-26
 | S5-31 | [#276](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/276) | 🟡 Chờ review | PR #4 |
 | S5-32 | [#277](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/277) | 🟡 Chờ review | PR #4, test ảnh 8/8, đã thử R2 dev thật |
 | S5-33 | [#278](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/278) | 🟡 Chờ review | PR #4 |
-| S5-34 → S5-37 | [#279](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/279) → [#282](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/282) | 🟡 Chờ review | [PR #5](https://github.com/RMIT-Squad-9-System-Architecture/pps-search-service/pull/5), 23/23 test |
+| S5-34 → S5-37 | [#279](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/279) → [#282](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/282) | 🟡 Chờ review | [PR #5](https://github.com/RMIT-Squad-9-System-Architecture/pps-search-service/pull/5), 27/27 test |
 | S5-38 | [#283](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/283) | 🟡 Chờ review | [PR #26](https://github.com/RMIT-Squad-9-System-Architecture/pps-deploy/pull/26), PR #4 |
 
 ## Chi tiết từng task
@@ -99,7 +99,7 @@ updated: 2026-12-26
 | **Làm được** | CP tìm provider theo tên, thành phố, loại phòng, tiện nghi, ngày; xem chi tiết provider, phòng còn trống, một phòng |
 | **Cách chạy** | Bản sao dựng từ 5 topic, trả lời từ PostgreSQL. Xem [[sandbox/planning/plan-milestone-2/plan-m2-13-i03-properties-search/03-design/01-flows\|Luồng Search]] |
 | **Test** | `SearchFlowTests`: tin trùng, tin cũ, đến sai thứ tự; phòng ẩn; phân trang; provider ở hai nước; xóa rồi dựng lại index; mã lỗi; tin sai của CP vào `message_quarantine`, của PP vào `.dlt` |
-| **Còn lại** | Review; `pg_trgm` trên Máy 6; `ProviderChanged` (S5-22) để có dữ liệu hiện ra; kiểm với CP trên `main` |
+| **Còn lại** | Review; chạy script `pg_trgm` trên Máy 6; `ProviderChanged` (S5-22) để có dữ liệu hiện ra; kiểm với CP trên `main` |
 
 ### S5-38 Hạ tầng, dữ liệu mẫu
 

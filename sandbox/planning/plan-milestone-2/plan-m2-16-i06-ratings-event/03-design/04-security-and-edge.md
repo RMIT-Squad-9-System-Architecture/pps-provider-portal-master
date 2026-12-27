@@ -4,7 +4,7 @@ tags: [planning, milestone-2, domain, pps]
 domain: I06
 status: In Progress
 created: 2026-12-21
-updated: 2026-12-26
+updated: 2026-12-27
 ---
 # 🔒 PLAN-M2-16 - I06 Bảo mật và edge
 
@@ -27,7 +27,7 @@ Gateway: RL-6 và timeout 12 giây cho `/ratings/**` (SDD 01 §2). Trong Rating:
 
 | Hỏng | Hành vi |
 |---|---|
-| CP không trả lời | Hiện số cũ kèm giờ lấy cũ; gửi lại ngầm tối đa 4 lần |
+| CP không trả lời | Hiện số cũ kèm giờ lấy cũ; gửi tối đa 4 lần, hết thì trả `stale = true` và màn báo cho lễ tân |
 | CP chỉ trả lời thống kê, chưa có bình luận | Lưu phần đã có; phần kia gửi lại |
 | Kafka hỏng | Yêu cầu nằm trong database, gửi khi Kafka chạy lại |
 | Tin sai định dạng | Vào bảng `message_quarantine` (rating), hoặc vào `.dlt` (sự kiện); consumer chạy tiếp |

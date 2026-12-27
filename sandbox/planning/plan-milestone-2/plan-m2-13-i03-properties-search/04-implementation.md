@@ -4,7 +4,7 @@ tags: [planning, milestone-2, domain, pps]
 domain: I03
 status: In Progress
 created: 2026-12-21
-updated: 2026-12-26
+updated: 2026-12-27
 ---
 # 🛠️ PLAN-M2-13 - I03 Triển khai
 
@@ -55,32 +55,49 @@ Cần từ I01: route (S5-07), security filter (S5-09), partner key (S5-11), tà
 
 ## Bản đồ code
 
+Bốn service của I03 đến I06 chia folder giống nhau:
+
+| Folder | Chứa gì |
+|---|---|
+| `controller` | Nhận request của web, CP |
+| `service` | Nghiệp vụ |
+| `worker` | Tự chạy: theo giờ, khi có tin Kafka, khi khởi động |
+| `helper` | Hỗ trợ, chỉ chạy khi có chỗ khác gọi |
+| `dto` | Mẫu dữ liệu vào, ra (chỉ có khi cần) |
+| `domain` | Luật và dữ liệu nghiệp vụ |
+| `repository` | SQL |
+
+`worker` gọi `service`, `service` gọi `repository`, như sơ đồ C4 của D10, D20.
+
 `pps-catalogue-service`, gói `com.roomscanner.pps.catalogue`:
 
 | File | Làm gì |
 |---|---|
 | `controller/BranchController`, `RoomController`, `LocationController` | Nhận request, đổi sang dữ liệu trả về |
-| `controller/CurrentProvider` | Lấy `providerId` từ token |
-| `controller/ApiExceptionHandler` | Đổi mọi lỗi thành một mẫu; CP nhận mẫu của contract |
-| `domain/Branch`, `RoomListing`, `Texts` | Luật kiểm dữ liệu |
-| `service/BranchService`, `RoomListingService`, `LocationService` | Nghiệp vụ, transaction |
-| `service/CatalogueEvents` | Tạo nội dung event, ghi vào outbox |
-| `service/OutboxRelay` | Mỗi giây gửi outbox lên Kafka |
-| `service/InventoryListener` | Nhận số phòng đã đặt từ Booking |
-| `service/CatalogueSeeder` | Dữ liệu mẫu |
+| `controller/CurrentProvider` | Lấy `providerId` từ token do `pps-security-lib` đã kiểm |
+| `controller/ApiExceptionHandler`, `ApiError` | Đổi mọi lỗi thành `{error, requestId}` |
+| `service/BranchService`, `RoomListingService`, `RoomImageService`, `LocationService` | Nghiệp vụ, transaction |
+| `worker/OutboxRelay` | Mỗi giây gửi outbox lên Kafka |
+| `worker/InventoryListener` | Nhận, kiểm tin số phòng đã đặt từ Booking; `RoomListingService.applyInventory` tính và lưu |
+| `worker/CatalogueSeeder`, `SamplePhotos` | Dữ liệu mẫu |
+| `helper/CatalogueEvents` | Tạo nội dung event |
+| `helper/FencedSender` | Gửi Kafka với `transactional.id` cố định |
+| `helper/ImageProcessor`, `WebpEncoder`, `RoomCursor` | Xử lý ảnh, phân trang |
+| `domain/branch`, `room`, `discount`, `sharding`, `validation`, `error` | Luật kiểm dữ liệu, chia theo nhóm |
 | `repository/ShardRegistry` | Mở kết nối, chạy Flyway cho `catalogue_vn`, `catalogue_th` |
 | `repository/*Repository` | SQL, dùng `JdbcClient` với shard chỉ định rõ |
-| `controller/CurrentProvider` | Lấy `providerId` từ token do `pps-security-lib` đã kiểm |
 
 `pps-search-service`, gói `com.roomscanner.pps.search`:
 
 | File | Làm gì |
 |---|---|
-| `service/ProjectionListener` | Nhận event, lưu bản sao |
-| `service/RoomIndexer`, `RoomIndex` | Ghi và dựng lại index Elasticsearch |
-| `service/CpRequestListener` | Nhận request của CP, gửi trả lời |
 | `service/SearchService` | Kiểm bộ lọc, chọn shard, phân trang |
-| `service/SearchView` | Tạo đúng các trường của contract |
+| `worker/CpRequestListener` | Nhận request của CP, gửi trả lời |
+| `worker/ProjectionListener` | Nhận event, lưu bản sao |
+| `worker/RoomIndexer` | Mỗi giây ghi index Elasticsearch, dựng lại khi mất |
+| `helper/SearchView`, `Cursor`, `RoomIndex` | Tạo đúng các trường của contract, phân trang, gọi Elasticsearch |
+| `helper/MessageQuarantine`, `KafkaSender` | Cách ly tin sai, gửi Kafka |
+| `dto/CpRequests`, `CpAnswer`, `TopProvidersRequest` | Mẫu tin vào, ra |
 | `repository/SearchRepository` | SQL tìm phòng, tính số trống |
 | `domain/Texts` | Chuẩn hóa tên Việt, Thái để so (D05 §7.1) |
 

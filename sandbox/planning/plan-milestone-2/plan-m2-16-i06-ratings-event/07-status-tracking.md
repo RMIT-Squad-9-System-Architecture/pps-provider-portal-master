@@ -4,12 +4,12 @@ tags: [planning, milestone-2, domain, pps]
 domain: I06
 status: In Progress
 created: 2026-12-21
-updated: 2026-12-26
+updated: 2026-12-27
 ---
 # 📍 PLAN-M2-16 - I06 Status Tracking
 
 > [!abstract] TL;DR
-> Cập nhật 2026-12-26, đã gộp I01, CI xanh. Rating 13/13 test; [PR #6](https://github.com/RMIT-Squad-9-System-Architecture/pps-rating-service/pull/6) chờ review, chưa lên `main`. Event 14/14 test, [Event Notification #5](https://github.com/RMIT-Squad-9-System-Architecture/pps-event-notification-service/pull/5) chờ review.
+> Cập nhật 2026-12-27, đã gộp I01, đã sửa theo review ngày 2026-12-26. Rating 24/24 test; [PR #6](https://github.com/RMIT-Squad-9-System-Architecture/pps-rating-service/pull/6) chờ review lại, chưa lên `main`. Event 16/16 test, [Event Notification #5](https://github.com/RMIT-Squad-9-System-Architecture/pps-event-notification-service/pull/5) chờ review.
 
 **Điều hướng:** ⬆ [[sandbox/planning/plan-milestone-2/plan-m2-16-i06-ratings-event/00-index|PLAN-M2-16]]
 
@@ -65,7 +65,7 @@ updated: 2026-12-26
 | | |
 |---|---|
 | **Làm được** | Mỗi 10 phút hỏi CP điểm tổng (PQ-1605); điểm đổi thì gửi `pp.rating.summary-updated`, không đổi hoặc cũ hơn thì không gửi |
-| **Code** | `SummaryService`, `SummaryRepository` |
+| **Code** | `RatingScheduler` → `SummaryService` → `SummaryRepository` |
 | **Test** | `summariesOfCpReachSearchOnlyWhenTheyChange` |
 | **Còn lại** | Provider mới cần S5-22 (TD-I06-04); kiểm trên `main` |
 
@@ -73,7 +73,7 @@ updated: 2026-12-26
 
 | | |
 |---|---|
-| **Làm được** | Gửi yêu cầu, ghép trả lời, gửi lại sau 2, 4, 8 giây, tối đa 4 lần; CP im lặng thì vẫn hiện số cũ |
+| **Làm được** | Gửi yêu cầu, ghép trả lời, gửi lại sau 2, 4, 8 giây, tối đa 4 lần; CP im lặng thì vẫn hiện số cũ và báo `stale` |
 | **Code** | `RequestService`, `RequestSender`, `AnswerListener`, `AnswerService` |
 | **Test** | `aSilentCpGetsFourSendsAndTheOldNumbersStay`, `anErrorOfCpIsRetriedOnlyWhenItCanBe`, `wrongAndRepeatedAnswersChangeNothing` |
 | **Còn lại** | Thử với CP thật |

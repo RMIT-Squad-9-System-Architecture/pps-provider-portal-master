@@ -4,7 +4,7 @@ tags: [planning, milestone-2, domain, pps]
 domain: I04
 status: In Progress
 created: 2026-12-21
-updated: 2026-12-26
+updated: 2026-12-27
 ---
 # 🛠️ PLAN-M2-14 - I04 Triển khai
 
@@ -17,7 +17,7 @@ updated: 2026-12-26
 
 | Lớp | Việc |
 |---|---|
-| BE Catalogue | Migration, `DiscountController`, `DiscountService`, `DiscountRepository`, applier, quét bù, event, seed |
+| BE Catalogue | Migration, `DiscountController`, `DiscountRepository`, event, seed. `DiscountService` giữ mọi nghiệp vụ: gói, gán phòng, áp thay đổi, quét bù. `DiscountApplier` (`worker`) chỉ hẹn giờ gọi service, như D20 |
 | FE | Bỏ ngày, thêm hủy gói, nhãn 3 thứ tiếng, sửa mock |
 | Infra | Không có |
 

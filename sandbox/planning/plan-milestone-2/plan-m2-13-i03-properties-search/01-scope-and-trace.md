@@ -4,7 +4,7 @@ tags: [planning, milestone-2, domain, pps]
 domain: I03
 status: In Progress
 created: 2026-12-21
-updated: 2026-12-22
+updated: 2026-12-27
 ---
 # 🎯 PLAN-M2-13 - I03 Phạm vi và truy vết
 
@@ -33,7 +33,7 @@ updated: 2026-12-22
 
 ## Ngoài phạm vi
 
-- Gói giảm giá: I04 (S5-39, S5-40). Trường `discountPolicy` trong event đang là `null`.
+- Gói giảm giá: I04 (S5-39, S5-40). Trường `discountPolicy` trong event có giá trị khi phòng có gói, `null` khi không có.
 - Xóa chi nhánh: UI chưa có nút, không có task Sprint 5.
 - Full-text search, cursor kết quả, cache đúng shard của Search: Sprint 6 (M2-06.4 → M2-06.6).
 

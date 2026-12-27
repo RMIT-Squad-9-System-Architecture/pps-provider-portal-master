@@ -4,7 +4,7 @@ tags: [planning, milestone-2, domain, pps]
 domain: I05
 status: In Progress
 created: 2026-12-21
-updated: 2026-12-26
+updated: 2026-12-27
 ---
 # 🔒 PLAN-M2-15 - I05 Bảo mật và edge
 
@@ -30,7 +30,9 @@ Rate limit ở Gateway (RL-6). ACL Kafka: nợ TD-06 của PLAN-M2-07, nên hi�
 |---|---|
 | Kafka | Duyệt, hủy vẫn ghi được; tin chờ trong outbox |
 | Database khi CP đặt | Trả `BOOKING_UNAVAILABLE`, CP gửi lại được |
-| Một shard khi xem danh sách, hỏi quyền đánh giá | Trả lỗi, không trả kết quả thiếu |
+| Một shard khi xem danh sách | Trả nước còn lại, tên nước lỗi ở `unavailableCountries` (PQ-60). Cả hai nước lỗi thì `503` |
+| Một shard khi CP hỏi quyền đánh giá | Trả lỗi, không trả kết quả thiếu |
+| Một topic Kafka | Chỉ tin của topic đó phải chờ, topic khác vẫn gửi |
 | Tin của CP sai | Vào bảng `message_quarantine`, không giữ dữ liệu khách; đọc được `correlationId` thì trả thêm `INVALID_REQUEST` |
 | Một bản service dừng | Bản kia nhận việc trong khoảng 10 giây |
 

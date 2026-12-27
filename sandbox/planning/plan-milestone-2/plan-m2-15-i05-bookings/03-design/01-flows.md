@@ -4,7 +4,7 @@ tags: [planning, milestone-2, domain, pps]
 domain: I05
 status: In Progress
 created: 2026-12-21
-updated: 2026-12-21
+updated: 2026-12-27
 ---
 # 🔀 PLAN-M2-15 - I05 Luồng end-to-end
 
@@ -52,7 +52,7 @@ sequenceDiagram
 Ba điểm chính:
 
 - **Không bán trùng phòng cuối.** Mọi thay đổi khóa dòng của phòng trước, nên hai yêu cầu cùng lúc phải xếp hàng, kể cả khi chạy hai bản service.
-- **Gửi lại không tạo booking thứ hai.** ID booking tính từ `orderId`; câu trả lời lưu theo `correlationId`.
+- **Gửi lại không tạo booking thứ hai.** ID booking tính từ `orderId`; kết quả đặt phòng cũng lưu theo `orderId` (D05 §5.3), nên `correlationId` mới vẫn nhận đúng kết quả cũ.
 - **Đã từ chối thì giữ lời.** CP gửi lại đúng yêu cầu cũ vẫn nhận từ chối, dù phòng vừa trống. Nếu không, CP đã hoàn tiền mà PP lại có booking.
 
 Redis định tuyến (`booking:*`, `room:*`) chưa dùng: tra thẳng `booking_global`.

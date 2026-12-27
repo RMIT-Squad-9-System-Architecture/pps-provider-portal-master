@@ -4,7 +4,7 @@ tags: [planning, milestone-2, domain, pps]
 domain: I05
 status: In Progress
 created: 2026-12-21
-updated: 2026-12-26
+updated: 2026-12-27
 ---
 # 🧾 PLAN-M2-15 - I05 Technical Debt
 
@@ -33,7 +33,7 @@ updated: 2026-12-26
 | TD-I05-10 | Chưa gửi `InventoryChanged` với `status=ARCHIVED` khi phòng ngừng hoạt động (Kafka catalog) | Search vẫn ẩn phòng nhờ event của Catalogue, chỉ thừa số liệu đêm | Cùng TD-I03-03, Sprint 6 |
 | TD-I05-11 | Đã trả (S5-45): có mã `FUNDS_RELEASED` | Không còn | Xong 2026-12-22 |
 | TD-I05-12 | `workflow_archive.note` có cột nhưng API và UI chưa có ô ghi chú | Lễ tân chưa ghi được lý do lưu trữ | Khi team cần |
-| TD-I05-13 | Relay outbox và dạng lỗi trả về giống TD-I03-13, TD-I03-14 | Như trên | Chờ Luong Chi Bach quyết |
+| TD-I05-13 | Relay outbox và dạng lỗi trả về giống TD-I03-13, TD-I03-14 | Không còn | ✅ Xong 2026-12-27, cùng cách với I03: [[sandbox/planning/plan-milestone-2/plan-m2-13-i03-properties-search/03-design/06-outbox-relay\|Outbox relay]] |
 
 ## 🔗 Liên kết kiến thức
 - [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d06-messaging-integration/01-messaging-integration-walkthrough|D06 Messaging]]
