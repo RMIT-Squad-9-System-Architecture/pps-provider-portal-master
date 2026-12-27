@@ -1,0 +1,31 @@
+<svg version="1.1" xmlns="http://www.w3.org/2000/svg" viewBox="20 -20 1130 440" width="1130" height="440">
+<defs><marker id="m46526A" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="#46526A" stroke-width="1.5"/></marker><marker id="mB3261E" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="#B3261E" stroke-width="1.5"/></marker><marker id="m1E7B45" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="#1E7B45" stroke-width="1.5"/></marker></defs>
+<rect x="20" y="-20" width="1130" height="440" fill="#ffffff"/>
+<text x="40" y="25.48" font-family="Helvetica, Arial, sans-serif" font-size="26" fill="#0B1220" text-anchor="start">Vì sao Search cần chuẩn bị trước trên Máy 6?</text>
+<text x="40" y="51.72" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#46526A" text-anchor="start">QA-03 | HO-M2-13 | pps-deploy PR#26 | 2026-12-26</text>
+<text x="40" y="97.64" font-family="Helvetica, Arial, sans-serif" font-size="18" fill="#B3261E" text-anchor="start">Script đang có trong #26: thiếu pg_trgm</text>
+<rect x="40" y="114" width="290" height="84" rx="10" fill="#EEF1F5" stroke="#46526A" stroke-width="2"/>
+<text x="185.0" y="150.66" font-family="Helvetica, Arial, sans-serif" font-size="17" fill="#0B1220" text-anchor="middle">Script tạo database</text>
+<text x="185.0" y="173.95" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#B3261E" text-anchor="middle">không cài pg_trgm</text>
+<line x1="336" y1="156" x2="402" y2="156" stroke="#B3261E" stroke-width="2" marker-end="url(#mB3261E)"/>
+<rect x="410" y="114" width="330" height="84" rx="10" fill="#FBE3E1" stroke="#B3261E" stroke-width="2"/>
+<text x="575.0" y="150.305" font-family="Helvetica, Arial, sans-serif" font-size="16" fill="#0B1220" text-anchor="middle">Search khởi động, tự cài pg_trgm</text>
+<text x="575.0" y="173.325" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#B3261E" text-anchor="middle">tài khoản không đủ quyền</text>
+<line x1="746" y1="156" x2="812" y2="156" stroke="#B3261E" stroke-width="2" marker-end="url(#mB3261E)"/>
+<rect x="820" y="114" width="300" height="84" rx="10" fill="#FBE3E1" stroke="#B3261E" stroke-width="2"/>
+<text x="970.0" y="150.66" font-family="Helvetica, Arial, sans-serif" font-size="17" fill="#0B1220" text-anchor="middle">Search không lên</text>
+<text x="970.0" y="173.95" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#B3261E" text-anchor="middle">permission denied</text>
+<text x="40" y="253.64" font-family="Helvetica, Arial, sans-serif" font-size="18" fill="#1E7B45" text-anchor="start">Đưa đoạn cài pg_trgm vào script</text>
+<rect x="40" y="270" width="290" height="84" rx="10" fill="#EEF1F5" stroke="#46526A" stroke-width="2"/>
+<text x="185.0" y="306.66" font-family="Helvetica, Arial, sans-serif" font-size="17" fill="#0B1220" text-anchor="middle">Script tạo database</text>
+<text x="185.0" y="329.95" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#1E7B45" text-anchor="middle">cài sẵn pg_trgm</text>
+<line x1="336" y1="312" x2="402" y2="312" stroke="#1E7B45" stroke-width="2" marker-end="url(#m1E7B45)"/>
+<rect x="410" y="270" width="330" height="84" rx="10" fill="#E3F4E8" stroke="#1E7B45" stroke-width="2"/>
+<text x="575.0" y="306.305" font-family="Helvetica, Arial, sans-serif" font-size="16" fill="#0B1220" text-anchor="middle">Search khởi động, thấy có sẵn</text>
+<text x="575.0" y="329.325" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#1E7B45" text-anchor="middle">bỏ qua bước cài</text>
+<line x1="746" y1="312" x2="812" y2="312" stroke="#1E7B45" stroke-width="2" marker-end="url(#m1E7B45)"/>
+<rect x="820" y="270" width="300" height="84" rx="10" fill="#E3F4E8" stroke="#1E7B45" stroke-width="2"/>
+<text x="970.0" y="306.66" font-family="Helvetica, Arial, sans-serif" font-size="17" fill="#0B1220" text-anchor="middle">Search chạy bình thường</text>
+<text x="970.0" y="329.95" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#1E7B45" text-anchor="middle">tạo được index tìm tên</text>
+<text x="40" y="397.68" font-family="Helvetica, Arial, sans-serif" font-size="16" fill="#0B1220" text-anchor="start">Script chạy bằng tài khoản quản trị nên cài được. Search dùng tài khoản hạn chế nên không cài được.</text>
+</svg>

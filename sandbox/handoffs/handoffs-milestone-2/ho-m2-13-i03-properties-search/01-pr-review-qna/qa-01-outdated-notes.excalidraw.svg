@@ -1,0 +1,59 @@
+<svg version="1.1" xmlns="http://www.w3.org/2000/svg" viewBox="20 -20 1190 600" width="1190" height="600">
+<defs><marker id="m46526A" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="#46526A" stroke-width="1.5"/></marker><marker id="mB3261E" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="#B3261E" stroke-width="1.5"/></marker><marker id="m1E7B45" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="#1E7B45" stroke-width="1.5"/></marker></defs>
+<rect x="20" y="-20" width="1190" height="600" fill="#ffffff"/>
+<text x="40" y="25.48" font-family="Helvetica, Arial, sans-serif" font-size="26" fill="#0B1220" text-anchor="start">Năm chỗ trong #304 ghi khác thiết kế và code</text>
+<text x="40" y="51.72" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#46526A" text-anchor="start">QA-01 | HO-M2-13 | pps-provider-portal-master PR#304 | 2026-12-26</text>
+<text x="40" y="95.64" font-family="Helvetica, Arial, sans-serif" font-size="18" fill="#0B1220" text-anchor="start">Chỗ</text>
+<text x="250" y="95.64" font-family="Helvetica, Arial, sans-serif" font-size="18" fill="#B9770E" text-anchor="start">Note đang ghi</text>
+<text x="650" y="95.64" font-family="Helvetica, Arial, sans-serif" font-size="18" fill="#1E7B45" text-anchor="start">Đúng phải là</text>
+<text x="40" y="145.64" font-family="Helvetica, Arial, sans-serif" font-size="18" fill="#0B1220" text-anchor="start">I03</text>
+<text x="40" y="167.72" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#46526A" text-anchor="start">01-scope, dòng 36</text>
+<rect x="250" y="112" width="320" height="72" rx="10" fill="#FDEBD0" stroke="#B9770E" stroke-width="2"/>
+<text x="410.0" y="141.95" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#0B1220" text-anchor="middle">Giảm giá trong sự kiện</text>
+<text x="410.0" y="164.7" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#0B1220" text-anchor="middle">luôn để trống (null)</text>
+<line x1="578" y1="148" x2="642" y2="148" stroke="#1E7B45" stroke-width="2" marker-end="url(#m1E7B45)"/>
+<rect x="650" y="112" width="340" height="72" rx="10" fill="#E3F4E8" stroke="#1E7B45" stroke-width="2"/>
+<text x="820.0" y="141.95" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#0B1220" text-anchor="middle">Có giá trị khi phòng có gói,</text>
+<text x="820.0" y="164.7" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#0B1220" text-anchor="middle">I04 đã làm xong</text>
+<text x="1006" y="152.7" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#46526A" text-anchor="start">D06, ListingChanged</text>
+<text x="40" y="237.64" font-family="Helvetica, Arial, sans-serif" font-size="18" fill="#0B1220" text-anchor="start">I05</text>
+<text x="40" y="259.72" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#46526A" text-anchor="start">01-flows, dòng 55</text>
+<rect x="250" y="204" width="320" height="72" rx="10" fill="#FDEBD0" stroke="#B9770E" stroke-width="2"/>
+<text x="410.0" y="233.95" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#0B1220" text-anchor="middle">Nhớ câu trả lời đặt phòng</text>
+<text x="410.0" y="256.7" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#0B1220" text-anchor="middle">theo mã lần hỏi (correlationId)</text>
+<line x1="578" y1="240" x2="642" y2="240" stroke="#1E7B45" stroke-width="2" marker-end="url(#m1E7B45)"/>
+<rect x="650" y="204" width="340" height="72" rx="10" fill="#E3F4E8" stroke="#1E7B45" stroke-width="2"/>
+<text x="820.0" y="233.95" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#0B1220" text-anchor="middle">Nhớ theo mã đơn (orderId),</text>
+<text x="820.0" y="256.7" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#0B1220" text-anchor="middle">nên hỏi lại kiểu gì cũng không đặt trùng</text>
+<text x="1006" y="244.7" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#46526A" text-anchor="start">D05 §5.3, D06 §4.4</text>
+<text x="40" y="329.64" font-family="Helvetica, Arial, sans-serif" font-size="18" fill="#0B1220" text-anchor="start">I05</text>
+<text x="40" y="351.72" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#46526A" text-anchor="start">04-security, dòng 33</text>
+<rect x="250" y="296" width="320" height="72" rx="10" fill="#FDEBD0" stroke="#B9770E" stroke-width="2"/>
+<text x="410.0" y="325.95" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#0B1220" text-anchor="middle">Một nước lỗi thì</text>
+<text x="410.0" y="348.7" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#0B1220" text-anchor="middle">cả danh sách booking báo lỗi</text>
+<line x1="578" y1="332" x2="642" y2="332" stroke="#1E7B45" stroke-width="2" marker-end="url(#m1E7B45)"/>
+<rect x="650" y="296" width="340" height="72" rx="10" fill="#E3F4E8" stroke="#1E7B45" stroke-width="2"/>
+<text x="820.0" y="325.95" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#0B1220" text-anchor="middle">Vẫn hiện nước còn lại,</text>
+<text x="820.0" y="348.7" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#0B1220" text-anchor="middle">kèm tên nước đang lỗi</text>
+<text x="1006" y="336.7" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#46526A" text-anchor="start">D10, D12, PQ-60</text>
+<text x="40" y="421.64" font-family="Helvetica, Arial, sans-serif" font-size="18" fill="#0B1220" text-anchor="start">I06</text>
+<text x="40" y="443.72" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#46526A" text-anchor="start">01-flows, sơ đồ đầu</text>
+<rect x="250" y="388" width="320" height="72" rx="10" fill="#FDEBD0" stroke="#B9770E" stroke-width="2"/>
+<text x="410.0" y="417.95" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#0B1220" text-anchor="middle">Mở màn Ratings chỉ đọc số đã lưu,</text>
+<text x="410.0" y="440.7" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#0B1220" text-anchor="middle">bấm reload mới hỏi CP</text>
+<line x1="578" y1="424" x2="642" y2="424" stroke="#1E7B45" stroke-width="2" marker-end="url(#m1E7B45)"/>
+<rect x="650" y="388" width="340" height="72" rx="10" fill="#E3F4E8" stroke="#1E7B45" stroke-width="2"/>
+<text x="820.0" y="417.95" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#0B1220" text-anchor="middle">Mở màn là hỏi CP luôn,</text>
+<text x="820.0" y="440.7" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#0B1220" text-anchor="middle">trong lúc chờ thì hiện số đã lưu</text>
+<text x="1006" y="428.7" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#46526A" text-anchor="start">D14 WT-05, PQ-1603</text>
+<text x="40" y="513.64" font-family="Helvetica, Arial, sans-serif" font-size="18" fill="#0B1220" text-anchor="start">I06</text>
+<text x="40" y="535.72" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#46526A" text-anchor="start">05-frontend, dòng 21</text>
+<rect x="250" y="480" width="320" height="72" rx="10" fill="#FDEBD0" stroke="#B9770E" stroke-width="2"/>
+<text x="410.0" y="509.95" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#0B1220" text-anchor="middle">Dashboard gọi /ratings/me</text>
+<text x="410.0" y="532.7" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#0B1220" text-anchor="middle">(đường này hỏi CP)</text>
+<line x1="578" y1="516" x2="642" y2="516" stroke="#1E7B45" stroke-width="2" marker-end="url(#m1E7B45)"/>
+<rect x="650" y="480" width="340" height="72" rx="10" fill="#E3F4E8" stroke="#1E7B45" stroke-width="2"/>
+<text x="820.0" y="509.95" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#0B1220" text-anchor="middle">Dashboard gọi /ratings/me/saved</text>
+<text x="820.0" y="532.7" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#0B1220" text-anchor="middle">(chỉ đọc số đã lưu)</text>
+<text x="1006" y="520.7" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#46526A" text-anchor="start">PQ-1603</text>
+</svg>

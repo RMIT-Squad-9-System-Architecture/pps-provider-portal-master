@@ -1,0 +1,69 @@
+<svg version="1.1" xmlns="http://www.w3.org/2000/svg" viewBox="20 -20 1330 720" width="1330" height="720">
+<defs><marker id="m46526A" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="#46526A" stroke-width="1.5"/></marker><marker id="mB3261E" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="#B3261E" stroke-width="1.5"/></marker><marker id="m1E7B45" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="#1E7B45" stroke-width="1.5"/></marker></defs>
+<rect x="20" y="-20" width="1330" height="720" fill="#ffffff"/>
+<text x="40" y="25.48" font-family="Helvetica, Arial, sans-serif" font-size="26" fill="#0B1220" text-anchor="start">Vì sao phòng có giảm giá làm hỏng tìm kiếm?</text>
+<text x="40" y="51.72" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#46526A" text-anchor="start">QA-01 | HO-M2-14 | pps-provider-portal-master PR#304, pps-catalogue-service PR#4 | 2026-12-26</text>
+<text x="40" y="99.6" font-family="Helvetica, Arial, sans-serif" font-size="20" fill="#0B1220" text-anchor="start">A. Hiện tại: hai bên gọi cùng một thứ bằng hai tên</text>
+<rect x="40" y="120" width="250" height="132" rx="10" fill="#FDEBD0" stroke="#B9770E" stroke-width="2"/>
+<text x="165.0" y="150.66" font-family="Helvetica, Arial, sans-serif" font-size="17" fill="#0B1220" text-anchor="middle">Note I04 (#304)</text>
+<text x="165.0" y="173.99" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#46526A" text-anchor="middle">Ghi sai tên</text>
+<text x="165.0" y="198.2" font-family="Consolas, monospace" font-size="15" fill="#B3261E" text-anchor="middle">policyId</text>
+<text x="165.0" y="222.95" font-family="Consolas, monospace" font-size="15" fill="#B3261E" text-anchor="middle">percentOff</text>
+<rect x="380" y="120" width="250" height="132" rx="10" fill="#FDEBD0" stroke="#B9770E" stroke-width="2"/>
+<text x="505.0" y="150.66" font-family="Helvetica, Arial, sans-serif" font-size="17" fill="#0B1220" text-anchor="middle">Catalogue (#4)</text>
+<text x="505.0" y="173.99" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#46526A" text-anchor="middle">Gửi sự kiện phòng</text>
+<text x="505.0" y="198.2" font-family="Consolas, monospace" font-size="15" fill="#B3261E" text-anchor="middle">policyId</text>
+<text x="505.0" y="222.95" font-family="Consolas, monospace" font-size="15" fill="#B3261E" text-anchor="middle">percentOff</text>
+<rect x="720" y="120" width="250" height="132" rx="10" fill="#DCEBF7" stroke="#1F618D" stroke-width="2"/>
+<text x="845.0" y="150.66" font-family="Helvetica, Arial, sans-serif" font-size="17" fill="#0B1220" text-anchor="middle">Search</text>
+<text x="845.0" y="173.99" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#46526A" text-anchor="middle">Tìm hai trường này</text>
+<text x="845.0" y="198.2" font-family="Consolas, monospace" font-size="15" fill="#1F618D" text-anchor="middle">packageId</text>
+<text x="845.0" y="222.95" font-family="Consolas, monospace" font-size="15" fill="#1F618D" text-anchor="middle">percent</text>
+<rect x="1060" y="120" width="250" height="132" rx="10" fill="#FBE3E1" stroke="#B3261E" stroke-width="2"/>
+<text x="1185.0" y="150.66" font-family="Helvetica, Arial, sans-serif" font-size="17" fill="#0B1220" text-anchor="middle">CP nhận lỗi</text>
+<text x="1185.0" y="175.95" font-family="Consolas, monospace" font-size="15" fill="#B3261E" text-anchor="middle">INVALID_REQUEST</text>
+<text x="1185.0" y="199.72" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#0B1220" text-anchor="middle">Mất cả danh sách,</text>
+<text x="1185.0" y="223.22" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#0B1220" text-anchor="middle">không chỉ phòng giảm giá</text>
+<line x1="296" y1="186.0" x2="374" y2="186.0" stroke="#46526A" stroke-width="2" marker-end="url(#m46526A)"/>
+<text x="335.0" y="174.74" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#46526A" text-anchor="middle">cùng tên</text>
+<line x1="636" y1="186.0" x2="714" y2="186.0" stroke="#46526A" stroke-width="2" marker-end="url(#m46526A)"/>
+<text x="675.0" y="174.74" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#46526A" text-anchor="middle">Kafka</text>
+<line x1="976" y1="186.0" x2="1054" y2="186.0" stroke="#B3261E" stroke-width="2" marker-end="url(#mB3261E)"/>
+<text x="1015.0" y="174.74" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#B3261E" text-anchor="middle">không thấy</text>
+<rect x="720" y="312" width="250" height="132" rx="10" fill="#E3F4E8" stroke="#1E7B45" stroke-width="2"/>
+<text x="845.0" y="342.66" font-family="Helvetica, Arial, sans-serif" font-size="17" fill="#0B1220" text-anchor="middle">Kafka catalog (spec)</text>
+<text x="845.0" y="365.99" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#46526A" text-anchor="middle">Quy định tên trong sự kiện</text>
+<text x="845.0" y="390.2" font-family="Consolas, monospace" font-size="15" fill="#1E7B45" text-anchor="middle">packageId</text>
+<text x="845.0" y="414.95" font-family="Consolas, monospace" font-size="15" fill="#1E7B45" text-anchor="middle">percent</text>
+<line x1="845.0" y1="306" x2="845.0" y2="258" stroke="#1E7B45" stroke-width="2" marker-end="url(#m1E7B45)"/>
+<text x="883.0" y="286.74" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#1E7B45" text-anchor="middle">làm theo</text>
+<text x="40" y="368.66" font-family="Helvetica, Arial, sans-serif" font-size="17" fill="#0B1220" text-anchor="start">Search đúng spec. Note I04 và Catalogue lệch spec.</text>
+<text x="40" y="396.66" font-family="Helvetica, Arial, sans-serif" font-size="17" fill="#0B1220" text-anchor="start">Note I04 lấy nhầm tên của contract trả lời CP.</text>
+<text x="40" y="503.6" font-family="Helvetica, Arial, sans-serif" font-size="20" fill="#0B1220" text-anchor="start">B. Sau khi sửa: trong nội bộ PP chỉ dùng tên của Kafka catalog</text>
+<rect x="40" y="524" width="250" height="132" rx="10" fill="#E3F4E8" stroke="#1E7B45" stroke-width="2"/>
+<text x="165.0" y="554.66" font-family="Helvetica, Arial, sans-serif" font-size="17" fill="#0B1220" text-anchor="middle">Note I04 (#304)</text>
+<text x="165.0" y="577.99" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#46526A" text-anchor="middle">Đã sửa theo catalog</text>
+<text x="165.0" y="602.2" font-family="Consolas, monospace" font-size="15" fill="#1E7B45" text-anchor="middle">packageId</text>
+<text x="165.0" y="626.95" font-family="Consolas, monospace" font-size="15" fill="#1E7B45" text-anchor="middle">percent</text>
+<rect x="380" y="524" width="250" height="132" rx="10" fill="#E3F4E8" stroke="#1E7B45" stroke-width="2"/>
+<text x="505.0" y="554.66" font-family="Helvetica, Arial, sans-serif" font-size="17" fill="#0B1220" text-anchor="middle">Catalogue (#4)</text>
+<text x="505.0" y="577.99" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#46526A" text-anchor="middle">Gửi sự kiện phòng</text>
+<text x="505.0" y="602.2" font-family="Consolas, monospace" font-size="15" fill="#1E7B45" text-anchor="middle">packageId</text>
+<text x="505.0" y="626.95" font-family="Consolas, monospace" font-size="15" fill="#1E7B45" text-anchor="middle">percent</text>
+<rect x="720" y="524" width="250" height="132" rx="10" fill="#DCEBF7" stroke="#1F618D" stroke-width="2"/>
+<text x="845.0" y="554.66" font-family="Helvetica, Arial, sans-serif" font-size="17" fill="#0B1220" text-anchor="middle">Search</text>
+<text x="845.0" y="577.99" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#46526A" text-anchor="middle">Tìm hai trường này</text>
+<text x="845.0" y="602.2" font-family="Consolas, monospace" font-size="15" fill="#1F618D" text-anchor="middle">packageId</text>
+<text x="845.0" y="626.95" font-family="Consolas, monospace" font-size="15" fill="#1F618D" text-anchor="middle">percent</text>
+<rect x="1060" y="524" width="250" height="132" rx="10" fill="#E3F4E8" stroke="#1E7B45" stroke-width="2"/>
+<text x="1185.0" y="554.66" font-family="Helvetica, Arial, sans-serif" font-size="17" fill="#0B1220" text-anchor="middle">CP nhận danh sách</text>
+<text x="1185.0" y="577.99" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#46526A" text-anchor="middle">Search đổi sang tên của contract</text>
+<text x="1185.0" y="602.2" font-family="Consolas, monospace" font-size="15" fill="#1E7B45" text-anchor="middle">policyId</text>
+<text x="1185.0" y="626.95" font-family="Consolas, monospace" font-size="15" fill="#1E7B45" text-anchor="middle">percentOff</text>
+<line x1="296" y1="590.0" x2="374" y2="590.0" stroke="#46526A" stroke-width="2" marker-end="url(#m46526A)"/>
+<text x="335.0" y="578.74" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#46526A" text-anchor="middle">cùng tên</text>
+<line x1="636" y1="590.0" x2="714" y2="590.0" stroke="#46526A" stroke-width="2" marker-end="url(#m46526A)"/>
+<text x="675.0" y="578.74" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#46526A" text-anchor="middle">Kafka</text>
+<line x1="976" y1="590.0" x2="1054" y2="590.0" stroke="#1E7B45" stroke-width="2" marker-end="url(#m1E7B45)"/>
+<text x="1015.0" y="578.74" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#1E7B45" text-anchor="middle">đọc được</text>
+</svg>

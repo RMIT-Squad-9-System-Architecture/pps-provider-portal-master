@@ -2,9 +2,9 @@
 id: PLAN-M2-14
 tags: [planning, milestone-2, domain, pps]
 domain: I04
-status: Draft
+status: In Progress
 created: 2026-12-21
-updated: 2026-12-21
+updated: 2026-12-22
 ---
 # PLAN-M2-14 - I04 Rollback
 
@@ -12,4 +12,8 @@ updated: 2026-12-21
 
 ## Cách quay lại
 
+Chạy lại image Catalogue bản trước. Bảng và index mới không ảnh hưởng bản cũ.
+
 ## Dữ liệu cần dọn
+
+Không sửa database bằng tay. Gói tạo thử thì hủy qua API.

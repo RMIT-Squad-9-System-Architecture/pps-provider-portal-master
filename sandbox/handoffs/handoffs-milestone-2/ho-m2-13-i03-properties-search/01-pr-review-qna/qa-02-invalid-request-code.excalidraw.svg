@@ -1,0 +1,26 @@
+<svg version="1.1" xmlns="http://www.w3.org/2000/svg" viewBox="20 -20 1310 430" width="1310" height="430">
+<defs><marker id="m46526A" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="#46526A" stroke-width="1.5"/></marker><marker id="mB3261E" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="#B3261E" stroke-width="1.5"/></marker><marker id="m1E7B45" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="#1E7B45" stroke-width="1.5"/></marker></defs>
+<rect x="20" y="-20" width="1310" height="430" fill="#ffffff"/>
+<text x="40" y="25.48" font-family="Helvetica, Arial, sans-serif" font-size="26" fill="#0B1220" text-anchor="start">CP gửi tin thiếu trường thì PP làm gì?</text>
+<text x="40" y="51.72" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#46526A" text-anchor="start">QA-02 | HO-M2-13 | pps-provider-portal-master PR#304 | 2026-12-26</text>
+<rect x="40" y="150" width="230" height="96" rx="10" fill="#EEF1F5" stroke="#46526A" stroke-width="2"/>
+<text x="155.0" y="193.285" font-family="Helvetica, Arial, sans-serif" font-size="17" fill="#0B1220" text-anchor="middle">CP gửi tin sai</text>
+<text x="155.0" y="215.595" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#46526A" text-anchor="middle">ví dụ thiếu roomId</text>
+<line x1="276" y1="198" x2="352" y2="198" stroke="#46526A" stroke-width="2" marker-end="url(#m46526A)"/>
+<rect x="360" y="150" width="250" height="96" rx="10" fill="#DCEBF7" stroke="#1F618D" stroke-width="2"/>
+<text x="485.0" y="193.285" font-family="Helvetica, Arial, sans-serif" font-size="17" fill="#0B1220" text-anchor="middle">Booking hoặc Search</text>
+<text x="485.0" y="215.595" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#46526A" text-anchor="middle">kiểm tin, thấy sai</text>
+<line x1="616" y1="180" x2="712" y2="132" stroke="#1E7B45" stroke-width="2" marker-end="url(#m1E7B45)"/>
+<line x1="616" y1="216" x2="712" y2="268" stroke="#46526A" stroke-width="2" marker-end="url(#m46526A)"/>
+<rect x="720" y="84" width="260" height="84" rx="10" fill="#E3F4E8" stroke="#1E7B45" stroke-width="2"/>
+<text x="850.0" y="120.93" font-family="Helvetica, Arial, sans-serif" font-size="16" fill="#0B1220" text-anchor="middle">Cất tin vào chỗ cách ly</text>
+<text x="850.0" y="142.97" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#1E7B45" text-anchor="middle">đúng D06 §5.4</text>
+<rect x="720" y="228" width="260" height="84" rx="10" fill="#FDEBD0" stroke="#B9770E" stroke-width="2"/>
+<text x="850.0" y="264.93" font-family="Helvetica, Arial, sans-serif" font-size="16" fill="#0B1220" text-anchor="middle">Trả lời INVALID_REQUEST</text>
+<text x="850.0" y="286.97" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#46526A" text-anchor="middle">D06 cho phép trả lỗi</text>
+<line x1="986" y1="270" x2="1062" y2="270" stroke="#46526A" stroke-width="2" marker-end="url(#m46526A)"/>
+<rect x="1070" y="222" width="240" height="96" rx="10" fill="#FBE3E1" stroke="#B3261E" stroke-width="2"/>
+<text x="1190.0" y="264.66" font-family="Helvetica, Arial, sans-serif" font-size="17" fill="#0B1220" text-anchor="middle">CP tra contract</text>
+<text x="1190.0" y="287.95" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#B3261E" text-anchor="middle">không có mã này</text>
+<text x="40" y="373.64" font-family="Helvetica, Arial, sans-serif" font-size="18" fill="#0B1220" text-anchor="start">Luồng xử lý đúng thiết kế M1. Chỉ thiếu một việc: báo CP biết mã này.</text>
+</svg>
