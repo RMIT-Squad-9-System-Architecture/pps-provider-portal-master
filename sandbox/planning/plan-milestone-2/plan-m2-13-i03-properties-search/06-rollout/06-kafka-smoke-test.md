@@ -4,7 +4,7 @@ tags: [planning, milestone-2, domain, pps]
 domain: I03
 status: In Progress
 created: 2026-12-23
-updated: 2026-12-24
+updated: 2026-12-27
 ---
 # 🧪 PLAN-M2-13 - Kiểm Kafka cho I03, I05, I06
 
@@ -41,6 +41,7 @@ File `pps-smoke.sh` chỉ để dùng tạm, đừng commit.
 | 5 | `smoke outcome <mã>`, sau vài giây | Hai dòng: `BOOKING_CANCELLED` với `PENDING`, rồi `FUNDS_UPDATED` với `SUCCEEDED` | S5-42, S5-45 |
 | 6 | `smoke favorite` | `SENT <favoriteId>`; database có một dòng `SCHEDULED` (câu SQL dưới) | S5-51 |
 | 7 | `smoke unfavorite <favoriteId> <eventId>` | Dòng đó biến mất | S5-51 |
+| 8 | `smoke room` | Phòng mẫu `Pool Access Double` có `premiumDiscount` với `percentOff` là 15. Phòng khác: `smoke room <roomId> <providerId>` | S5-37, S5-40 |
 
 Muốn thử lễ tân: chạy `book`, rồi bấm Duyệt trên màn thay cho lệnh 4. `outcome` phải in `BOOKING_CONFIRMED`.
 
@@ -107,6 +108,10 @@ case "${1:-}" in
 search)
   CITY="${2:-VN-DAD}"
   ask rs.search.providers "$CITY" ProviderSearchRequest "{\"cityCode\":\"$CITY\",\"limit\":5}" ;;
+room) # roomId providerId
+  PROVIDER="${3:-00000000-0000-4000-8000-000000000101}"   # owner.vn
+  answer="$(ask rs.search.rooms "$PROVIDER" RoomListingsRequest "{\"providerId\":\"$PROVIDER\",\"roomId\":\"${2:-00000000-0000-4000-8000-120000000120}\",\"checkIn\":\"$(day 20)\",\"checkOut\":\"$(day 23)\"}")" || exit 1
+  echo "$answer" | grep -oE '"error":\{[^}]*|"premiumDiscount":(null|\{[^}]*\})' || echo "$answer" ;;
 book)
   IN="$(day 20)"; OUT="$(day 23)"; ORDER="$(uuid)"; CUSTOMER="$(uuid)"
   STAY="\"roomId\":\"$ROOM\",\"checkIn\":\"$IN\",\"checkOut\":\"$OUT\",\"quantity\":1,\"membership\":$MEMBER"
@@ -138,7 +143,7 @@ unfavorite) # favoriteId eventId
   D="$(day 90)"
   send rs.event.favorite "$3" EventFavorite "{\"favoriteId\":\"$2\",\"action\":\"REMOVED\",\"event\":{\"eventId\":\"$3\",\"name\":\"Smoke Test Event\",\"summary\":\"Test\",\"city\":{\"cityCode\":\"VN-DAD\",\"name\":\"Da Nang\",\"countryCode\":\"VN\",\"timeZone\":\"Asia/Ho_Chi_Minh\"},\"startDate\":\"$D\",\"endDate\":\"$D\"},\"favoritedAt\":\"$(now)\",\"searchLink\":\"https://example.test/search\"}"
   echo "REMOVED $2" ;;
-*) echo "Use: search [cityCode] | book | outcome <bookingId> | cancel <bookingId> <orderId> <customerId> | favorite | unfavorite <favoriteId> <eventId>" ;;
+*) echo "Use: search [cityCode] | room [roomId] [providerId] | book | outcome <bookingId> | cancel <bookingId> <orderId> <customerId> | favorite | unfavorite <favoriteId> <eventId>" ;;
 esac
 ```
 

@@ -4,7 +4,7 @@ tags: [planning, milestone-2, domain, pps]
 domain: I04
 status: In Progress
 created: 2026-12-21
-updated: 2026-12-22
+updated: 2026-12-27
 ---
 # 🔌 PLAN-M2-14 - I04 API và sự kiện
 
@@ -39,7 +39,7 @@ Tiền tố `/api/v1/discounts`. Lệnh sửa và hủy gửi `version` qua `If-
 
 ## Sự kiện Kafka và outbox
 
-`pp.catalogue.listing-changed`, trường `discountPolicy` là `policyId`, `name`, `percentOff`; `null` khi phòng không có gói. Không thêm topic mới.
+`pp.catalogue.listing-changed`, trường `discountPolicy` là `packageId`, `name`, `percent` theo Kafka catalog (D06); `null` khi phòng không có gói. API cho web và contract với CP dùng `policyId`, `percentOff`; Search đổi tên khi trả lời CP. Không thêm topic mới.
 
 ## Contract với CP
 

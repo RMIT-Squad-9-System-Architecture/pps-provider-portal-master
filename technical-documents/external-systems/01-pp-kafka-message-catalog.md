@@ -44,7 +44,7 @@ Payload camelCase, DB snake_case, ID PP dạng UUID, ID PMS là định danh m�
 
 | Trường | Hợp đồng |
 |---|---|
-| `messageId`, `correlationId` | UUID. Mỗi lần gửi request/reply mới dùng `messageId` mới. Resend giữ `correlationId` và business key. Reply copy correlation và key gốc. Event dùng ID nghiệp vụ ổn định làm correlation. |
+| `messageId`, `correlationId` | UUID. Mỗi lần gửi request/reply mới dùng `messageId` mới. Resend giữ `correlationId` và business key. Reply copy correlation và key gốc. Event dùng ID nghiệp vụ ổn định làm correlation. `correlationId` của sự kiện được tạo một lần cho mỗi sự kiện và giữ nguyên khi gửi lại; không cần trùng với `aggregateId`. |
 | `type`, `version`, `source`, `sentAt` | Type theo catalog, `version=1` là phiên bản schema, `source` là slug Account/Catalogue/Search/Booking/Rating/Event/PMS viết thường, `sentAt` lúc gửi attempt. Dùng Write ACL để ràng buộc producer theo topic. Consumer chỉ đối chiếu `source` với route đã biết, vì record Kafka không mang SASL principal đã xác thực. Mở rộng tương thích dùng trường tùy chọn. Đổi phá vỡ hợp đồng cần tăng version và kiểm hỗ trợ khi rollout. |
 | `replyTo`, `attempt`, `deadlineAt` | Chỉ request. Reply topic phải khớp bảng route cố định, không cấp quyền dựa vào nội dung message. `attempt` bắt đầu từ 1. `deadlineAt` giới hạn tuyệt đối của attempt nội bộ, cũng phải nằm trong ngân sách còn lại của chặng ngoài. PMS Quote/Create/Cancel nội bộ tối đa 2 s. |
 | `status`, `error`, `payload` | Reply có `status=OK` hoặc `ERROR`. Lỗi có `error.code/message/retryable`, `details` tùy chọn theo allowlist và `payload=null`. Request và event có `payload` object. Reply ghép lỗi hoặc thành công bằng correlation. |

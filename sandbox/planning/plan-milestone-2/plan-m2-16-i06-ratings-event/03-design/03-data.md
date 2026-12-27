@@ -4,7 +4,7 @@ tags: [planning, milestone-2, domain, pps]
 domain: I06
 status: In Progress
 created: 2026-12-21
-updated: 2026-12-22
+updated: 2026-12-27
 ---
 # 🗄️ PLAN-M2-16 - I06 Dữ liệu
 
@@ -32,7 +32,18 @@ ERD thiếu vài cột mà màn hoặc contract cần, sẽ thêm:
 
 ## Migration và index
 
-Một file `V1` cho mỗi service, Flyway chạy khi khởi động. Index: bình luận theo provider và ngày, yêu cầu còn chờ theo giờ gửi lại, lịch sự kiện theo `due_at`.
+Flyway chạy khi khởi động.
+
+| File | Nội dung |
+|---|---|
+| Rating `V1__rating.sql` → `V3__outbox_sent_index.sql` | Bảng chính, `message_quarantine`, index để xóa tin đã gửi |
+| Rating `V4__rating_request_indexes.sql` | Index để dọn `rating_request` và để tìm lượt hỏi cuối của provider |
+| Event `V1__event_notification.sql`, `V2__outbox_sent_index.sql` | Bảng chính, index để xóa tin đã gửi |
+| Event `V3__outbox_topic_index.sql` | Index outbox còn chờ theo topic |
+
+Index khác: bình luận theo provider và ngày, yêu cầu còn chờ theo giờ gửi lại, lịch sự kiện theo `due_at`.
+
+**Dọn dữ liệu.** `rating_request` đã đóng quá 7 ngày thì xóa, trừ dòng mà bản đã lưu còn trỏ tới. Outbox đã gửi và tin cách ly cũng giữ 7 ngày.
 
 ## Dữ liệu seed
 

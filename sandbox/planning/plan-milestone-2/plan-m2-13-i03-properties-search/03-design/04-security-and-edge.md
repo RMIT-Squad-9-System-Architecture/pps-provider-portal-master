@@ -4,7 +4,7 @@ tags: [planning, milestone-2, domain, pps]
 domain: I03
 status: In Progress
 created: 2026-12-21
-updated: 2026-12-26
+updated: 2026-12-27
 ---
 # 🔒 PLAN-M2-13 - I03 Bảo mật và edge
 
@@ -29,6 +29,7 @@ Rate limit ở Gateway (RL-1 cho PP-API-01, RL-6, RL-7), không làm trong Catal
 | Hỏng | Hành vi |
 |---|---|
 | Kafka | API vẫn ghi được; event chờ trong outbox và gửi lại mỗi giây |
+| Một topic Kafka | Chỉ event của topic đó phải chờ, topic khác vẫn gửi |
 | Một shard | API cần shard đó trả `503`, không trả danh sách thiếu. Danh sách thành phố đọc shard còn lại, hoặc bản nhớ 24 giờ |
 | Tin `inventory-changed` sai | Vào `.dlt`, consumer chạy tiếp; lỗi database thì thử lại tới khi được |
 

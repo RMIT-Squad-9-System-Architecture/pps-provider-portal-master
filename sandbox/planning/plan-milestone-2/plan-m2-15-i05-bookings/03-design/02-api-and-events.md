@@ -4,7 +4,7 @@ tags: [planning, milestone-2, domain, pps]
 domain: I05
 status: In Progress
 created: 2026-12-21
-updated: 2026-12-22
+updated: 2026-12-27
 ---
 # 🔌 PLAN-M2-15 - I05 API và sự kiện
 
@@ -30,13 +30,15 @@ Tiền tố `/api/v1/bookings`.
 
 | Cho web | HTTP | Khi nào |
 |---|---|---|
-| `VERSION_CONFLICT` | 409 | Booking đã đổi từ lúc đọc và chưa ở trạng thái đích; `details.booking` là bản mới |
+| `VERSION_CONFLICT` | 409 | Booking đã đổi từ lúc đọc và chưa ở trạng thái đích; `error.details.booking` là bản mới |
 | `DATA_SHARD_UNAVAILABLE` | 503 | Database của nước đó không trả lời trong 1 giây, hoặc danh sách không đọc được nước nào. Kèm header `X-Dependency-Failure` (D07 §7.2) |
 | `INVALID_STATE` | 409 | Thao tác không hợp trạng thái |
 | `FUNDS_RELEASED` | 409 | Lễ tân hủy khi tiền đã chuyển cho provider (SM-08 T7). M1 chưa đặt mã HTTP, tạm dùng 409 như các lỗi trạng thái khác |
 | `FORBIDDEN`, `NOT_FOUND` | 403, 404 | Booking của provider khác, không có |
 
-Cho CP, theo contract: `ROOM_NOT_FOUND`, `INVALID_DATE_RANGE`, `INVALID_QUANTITY`, `NOT_ENOUGH_ROOMS`, `QUOTE_NOT_FOUND`, `QUOTE_EXPIRED`, `QUOTE_MISMATCH`, `QUANTITY_EXCEEDS_GUESTS`, `PAYMENT_NOT_COMPLETED`, `PAYMENT_AMOUNT_MISMATCH`, `PAYOUT_RECEIVER_REQUIRED`, `PROVIDER_NOT_FOUND`, `BOOKING_NOT_FOUND`, `NOT_BOOKING_OWNER`, `CHECK_IN_REACHED`, `BOOKING_UNAVAILABLE` (gửi lại được). Thêm một mã **ngoài contract**: `INVALID_REQUEST`, khi tin thiếu trường bắt buộc.
+Cho CP, theo contract: `ROOM_NOT_FOUND`, `INVALID_DATE_RANGE`, `INVALID_QUANTITY`, `NOT_ENOUGH_ROOMS`, `QUOTE_NOT_FOUND`, `QUOTE_EXPIRED`, `QUOTE_MISMATCH`, `QUANTITY_EXCEEDS_GUESTS`, `PAYMENT_NOT_COMPLETED`, `PAYMENT_AMOUNT_MISMATCH`, `PAYOUT_RECEIVER_REQUIRED`, `PROVIDER_NOT_FOUND`, `BOOKING_NOT_FOUND`, `NOT_BOOKING_OWNER`, `CHECK_IN_REACHED`, `BOOKING_UNAVAILABLE` (gửi lại được). Thêm một mã **ngoài contract**: `INVALID_REQUEST`, khi tin thiếu trường bắt buộc. D06 §5.4 cho phép trả lỗi này; đang chờ CP xác nhận thêm mã vào contract.
+
+Lỗi cho web có dạng `{error, requestId}`, xem [[sandbox/planning/plan-milestone-2/plan-m2-13-i03-properties-search/03-design/02-api-and-events#Mã lỗi|I03 Mã lỗi]]. Booking mới của `VERSION_CONFLICT` nằm ở `error.details.booking`.
 
 ### CP gửi lại yêu cầu đặt phòng
 
@@ -60,7 +62,9 @@ Bị từ chối rồi mà khách muốn đặt lại thì CP phải tạo `orde
 | `pp.booking.inventory-changed` | Gửi | Qua outbox; ảnh chụp 366 đêm của một phòng |
 | `pp.account.provider-changed`, `pp.catalogue.branch-changed`, `pp.catalogue.listing-changed` | Nhận | `pp-booking-vn`, `pp-booking-th`; giữ bản sao |
 
-Một topic lỗi thì relay chỉ dừng topic đó, các topic khác vẫn gửi. Topic của CP hỏng không kéo theo topic của PP. Mỗi đêm 00:05, Booking gửi lại inventory của phòng có kỳ ở vừa kết thúc.
+Một topic lỗi thì relay chỉ dừng topic đó, các topic khác vẫn gửi. Topic của CP hỏng không kéo theo topic của PP, kể cả khi có hàng trăm tin đang chờ. Inventory được đọc lại lúc gửi; kết quả booking gửi đúng nội dung đã lưu. Thiết kế: [[sandbox/planning/plan-milestone-2/plan-m2-13-i03-properties-search/03-design/06-outbox-relay|Outbox relay]].
+
+Mỗi đêm 00:05, Booking gửi lại inventory của phòng có kỳ ở vừa kết thúc. Database một nước lỗi thì nước kia vẫn chạy, nước lỗi được bù ở đêm sau.
 
 ## Contract với CP
 

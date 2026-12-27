@@ -4,12 +4,12 @@ tags: [planning, milestone-2, domain, pps]
 domain: I04
 status: In Progress
 created: 2026-12-21
-updated: 2026-12-23
+updated: 2026-12-27
 ---
 # 📊 PLAN-M2-14 - I04 Status Tracking
 
 > [!abstract] TL;DR
-> Đã push 22/12, chờ review.
+> Cập nhật 2026-12-27. Backend xong, đã sửa theo review ngày 2026-12-26, chờ review lại.
 
 **Điều hướng:** ⬆ [[sandbox/planning/plan-milestone-2/plan-m2-14-i04-discounts/00-index|PLAN-M2-14]]
 
@@ -37,7 +37,8 @@ updated: 2026-12-23
 |---|---|
 | **Làm được** | Gán, gỡ gói cho phòng ở cả hai nước; lọc phòng theo gói; hủy gói thì mọi phòng về giá gốc |
 | **Cách chạy** | Đổi gói ghi event ở `catalogue_global`, rồi áp vào từng shard và gửi lại event phòng. Phòng còn sót được quét lại mỗi 10 phút |
-| **Test** | `roomsFollowTheirPackageInBothCountries`, `aPackageGoesOnlyToAnActiveRoomOfItsProvider`, `aLeftoverOfACancelledPackageIsTakenOff` |
+| **Code** | `DiscountApplier` hẹn giờ → `DiscountService.applyChanges`, `sweep` → `RoomListingService` |
+| **Test** | `DiscountServiceTests`, `roomsFollowTheirPackageInBothCountries`, `aPackageGoesOnlyToAnActiveRoomOfItsProvider`, `aLeftoverOfACancelledPackageIsTakenOff` |
 | **Còn lại** | Kiểm trên `main` |
 
 ## 🔗 Liên kết kiến thức

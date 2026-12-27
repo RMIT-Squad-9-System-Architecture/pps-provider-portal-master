@@ -4,12 +4,12 @@ tags: [planning, milestone-2, domain, pps]
 domain: I05
 status: In Progress
 created: 2026-12-21
-updated: 2026-12-24
+updated: 2026-12-27
 ---
 # 📍 PLAN-M2-15 - I05 Status Tracking
 
 > [!abstract] TL;DR
-> Cập nhật 2026-12-23. Backend xong 6/6 task. PR #5 chờ review.
+> Cập nhật 2026-12-27. Backend xong 6/6 task, đã sửa theo review ngày 2026-12-26. PR #5 chờ review lại.
 
 **Điều hướng:** ⬆ [[sandbox/planning/plan-milestone-2/plan-m2-15-i05-bookings/00-index|PLAN-M2-15]]
 
@@ -69,7 +69,7 @@ updated: 2026-12-24
 | **Đặt phòng** | Kiểm lần lượt: báo giá có thật, khớp phòng, ngày, số phòng và chưa dùng; số phòng không quá số khách; đã trả tiền đúng số; báo giá còn hạn lúc trả tiền; còn phòng |
 | **Gửi lại** | Cùng `correlationId` thì trả đúng câu cũ, kể cả câu từ chối. Cùng `orderId` thì trả kết quả đã có của đơn đó, kể cả khi đã bị từ chối. Phòng PP chưa biết: đặt phòng trả `BOOKING_UNAVAILABLE`, báo giá trả `ROOM_NOT_FOUND` |
 | **Tin sai** | Vào bảng `message_quarantine`, consumer chạy tiếp; đọc được `correlationId` thì trả thêm `INVALID_REQUEST` |
-| **Code** | `CpRequestListener` → `CpBookingService`; kiểm trường ở `CpRequests`; `ReplicaListener` giữ bản sao phòng, chi nhánh |
+| **Code** | `CpRequestListener` → `CpBookingService`; kiểm trường ở `CpRequests`; `ReplicaListener` → `ReplicaProjectionService` giữ bản sao phòng, chi nhánh |
 | **Test** | `aBookingOfCpIsApprovedAndReported`, `requestsThatBreakTheContractAreRefused`, `aWrongMessageIsQuarantinedWithoutItsContentAndTheConsumerGoesOn`, `onlyAConfirmedStayThatHasStartedMayBeReviewed` |
 | **Còn lại** | Thử với CP thật (M2-13.2, Sprint 6) |
 
@@ -91,7 +91,7 @@ updated: 2026-12-24
 | **Cách chạy** | Hủy và tạo khoản hoàn chung một transaction. Sau commit, `EscrowService` gọi PayPal. Có kết quả thì ghi lại và báo CP `FUNDS_UPDATED` |
 | **PayPal không trả lời** | Mỗi phút hỏi lại với cùng khóa `{bookingId}-ESCROW_REFUND-{lần}`, nên không hoàn hai lần. PayPal lỗi nhiều thì ngắt mạch 30 giây; lễ tân vẫn hủy được |
 | **PayPal giả** | Chưa có tài khoản sandbox (TD-07), không có tiền thật chuyển. Mã thanh toán bắt đầu bằng `DECLINE` thì lần đầu bị từ chối, để demo |
-| **Code** | `BookingCancellation`, `EscrowService`, `EscrowRepository`, `PayPalGateway`, `CpBookingService.cancel` |
+| **Code** | `BookingCancellation`, `BookingScheduler` → `EscrowService`, `EscrowRepository`, `PayPalGateway`, `CpBookingService.cancel` |
 | **Test** | `aDeclinedRefundIsSentAgainByTheFrontDesk`, `aRefundWithoutAnAnswerIsAskedForAgainWithTheSameKey`, `theGuestCancelsBeforeTheCheckInDay`, `moneyThatIsWithTheProviderBlocksTheCancellation`, `PayPalGatewayTests` |
 | **Còn lại** | PayPal thật và chuyển tiền cho provider ngày check-in (M2-07.5); kiểm trên `main` |
 

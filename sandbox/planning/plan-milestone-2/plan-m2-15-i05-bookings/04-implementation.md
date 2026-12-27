@@ -4,7 +4,7 @@ tags: [planning, milestone-2, domain, pps]
 domain: I05
 status: In Progress
 created: 2026-12-21
-updated: 2026-12-26
+updated: 2026-12-27
 ---
 # 🛠️ PLAN-M2-15 - I05 Triển khai
 
@@ -52,24 +52,28 @@ Từ I01: S5-07, S5-09, S5-22 đã có trên `main`. Cần từ CP: topic `rs.bo
 | File | Làm gì |
 |---|---|
 | `controller/BookingController` | REST của màn Bookings, đọc `If-Match` |
-| `domain/Booking` | Dữ liệu booking và luật được làm gì ở trạng thái nào |
 | `service/FrontDeskService` | Danh sách, duyệt, từ chối, hủy, lưu trữ |
-| `service/CpRequestListener` | Nhận tin của CP, gửi trả lời |
-| `service/CpRequests` | Kiểm trường bắt buộc trong tin của CP |
 | `service/CpBookingService` | Báo giá, đặt phòng, khách hủy, quyền đánh giá |
 | `service/BookingCancellation` | Việc chung khi hủy: nhả phòng, tạo khoản hoàn, báo CP |
 | `service/EscrowService` | Gửi khoản hoàn sang PayPal, hỏi lại khi không có trả lời |
+| `service/ReplicaProjectionService` | Kiểm và lưu bản sao provider, chi nhánh, phòng |
+| `worker/CpRequestListener` | Nhận tin của CP, gửi trả lời |
+| `worker/ReplicaListener` | Nhận event của PP, chọn nước |
+| `worker/BookingScheduler` | Hẹn giờ gửi và hỏi lại khoản hoàn |
+| `worker/OutboxRelay` | Mỗi giây gửi outbox lên Kafka |
+| `worker/InventoryCalendar` | Mỗi đêm gửi lại inventory của phòng vừa có kỳ ở kết thúc |
+| `worker/BookingSeeder` | Dữ liệu mẫu |
+| `helper/BookingEvents` | Tạo nội dung inventory, outcome, câu trả lời |
+| `helper/FencedSender`, `KafkaSender` | Gửi Kafka: outbox có `transactional.id`, câu trả lời thì không |
+| `helper/MessageQuarantine`, `BookingKey`, `BookingCursor` | Cách ly tin sai, khóa chống trùng, phân trang |
+| `dto/CpRequests`, `CpAnswer` | Mẫu tin của CP, kiểm trường bắt buộc |
 | `client/PayPalGateway`, `SimulatedPayPalClient` | Ngắt mạch `paypal`; PayPal giả tới TD-07 |
-| `service/ReplicaListener` | Giữ bản sao provider, chi nhánh, phòng |
-| `service/BookingEvents` | Tạo nội dung inventory, outcome, câu trả lời |
-| `service/OutboxRelay`, `KafkaSender` | Gửi outbox lên Kafka |
-| `service/InventoryCalendar` | Mỗi đêm gửi lại inventory của phòng vừa có kỳ ở kết thúc |
-| `service/BookingSeeder` | Dữ liệu mẫu |
+| `domain/booking`, `room`, `money`, `sharding`, `error` | Dữ liệu và luật, chia nhóm theo D10 |
 | `repository/InventoryRepository` | Khóa phòng, số phòng giữ theo đêm |
 | `repository/RequestLogRepository` | Lưu câu trả lời để gửi lại |
 | `config/KafkaConsumerConfig` | Lỗi database, Kafka thì thử lại tới khi được; tin sai của CP vào bảng `message_quarantine`, tin sai của PP vào `.dlt` |
 
-Khung shard, outbox giống Catalogue (I03).
+Ý nghĩa từng folder, khung shard và outbox giống Catalogue: [[sandbox/planning/plan-milestone-2/plan-m2-13-i03-properties-search/04-implementation#Bản đồ code|I03 Bản đồ code]].
 
 ## 🔗 Liên kết kiến thức
 - [[sandbox/handoffs/handoffs-milestone-2/ho-m2-07-infra-rollout/07-dev-onboarding/04-cicd-workflow|Onboarding 04 CI/CD]]

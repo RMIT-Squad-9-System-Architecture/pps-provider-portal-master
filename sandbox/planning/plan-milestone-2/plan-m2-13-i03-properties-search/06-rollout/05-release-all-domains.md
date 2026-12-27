@@ -4,7 +4,7 @@ tags: [planning, milestone-2, domain, pps]
 domain: I03
 status: In Progress
 created: 2026-12-23
-updated: 2026-12-26
+updated: 2026-12-27
 ---
 # 🚚 PLAN-M2-13 - Phát hành I03 đến I06
 
@@ -33,7 +33,7 @@ flowchart LR
 | 2 | `pps-catalogue-service` [#4](https://github.com/RMIT-Squad-9-System-Architecture/pps-catalogue-service/pull/4) | #26 | Booking, Search cần chi nhánh và phòng |
 | 3 | `pps-booking-service` [#5](https://github.com/RMIT-Squad-9-System-Architecture/pps-booking-service/pull/5) | #26 | Dữ liệu mẫu cần phòng mẫu của Catalogue |
 | 4 | `pps-event-notification-service` [#5](https://github.com/RMIT-Squad-9-System-Architecture/pps-event-notification-service/pull/5) | #26 | Không chờ service nào |
-| 5 | `pps-search-service` [#5](https://github.com/RMIT-Squad-9-System-Architecture/pps-search-service/pull/5) | #26, `pg_trgm` | Thiếu `pg_trgm` thì không khởi động |
+| 5 | `pps-search-service` [#5](https://github.com/RMIT-Squad-9-System-Architecture/pps-search-service/pull/5) | #26, bước 3 | Thiếu `pg_trgm` thì không khởi động |
 | 6 | `pps-rating-service` [#6](https://github.com/RMIT-Squad-9-System-Architecture/pps-rating-service/pull/6) | #26 | CP đã có dữ liệu mẫu, xem ghi chú dưới |
 | 7 | `pps-provider-client` [#9](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-client/pull/9) | Không | Không chờ backend: màn vẫn dùng mock |
 
@@ -82,17 +82,7 @@ ssh m4 'cd /opt/pps/m4-shared && docker compose exec -T kafka sh -c "$(cat kafka
 
 Migration `V2__name_trigram.sql` của Search cần extension này, mà chỉ superuser tạo được.
 
-1. Thêm vào cuối `machines/m6/init/20-app-users.sh`, sau dòng `SQL`:
-
-```sh
-case "$POSTGRES_DB" in
-  search_vn | search_th)
-    psql -v ON_ERROR_STOP=1 --quiet --username "$POSTGRES_USER" --dbname "$POSTGRES_DB" \
-      -c 'CREATE EXTENSION IF NOT EXISTS pg_trgm' ;;
-esac
-```
-
-2. Chép lên Máy 6 rồi chạy lại script. Chạy lại an toàn, service không phải dừng:
+Lệnh tạo đã có trong `machines/m6/init/20-app-users.sh` từ #26. Chỉ cần chép lên Máy 6 rồi chạy lại. Chạy lại an toàn, service không phải dừng:
 
 ```bash
 scp machines/m6/init/20-app-users.sh m6:/opt/pps/m6/init/
@@ -107,17 +97,17 @@ CI tự chạy trên runner của PP ở Máy 3, xem [[sandbox/planning/plan-mil
 
 | Repo | Lệnh | Kết quả lần cuối ở laptop |
 |---|---|---|
-| Catalogue | `mvn clean package` | 36/36 |
-| Booking | Như trên | 27/27 |
-| Rating | Như trên | 13/13 |
-| Search | Như trên | 23/23 |
-| Event Notification | Như trên | 14/14 |
-| Client | `npm ci && npm run lint && npm run build && npm test` | 197/197 |
+| Catalogue | `mvn clean package` | 51/51 |
+| Booking | Như trên | 45/45 |
+| Rating | Như trên | 24/24 |
+| Search | Như trên | 27/27 |
+| Event Notification | Như trên | 16/16 |
+| Client | `npm ci && npm run lint && npm run build && npm test` | 199/199 |
 | Deploy | `bash tests/scripts-smoke.sh` | 13/13 |
 
 - `mvn clean package` chạy đủ test. `-DskipTests` chỉ kiểm biên dịch, không thay được CI.
 - Máy chạy cần `PACKAGES_TOKEN` (quyền `read:packages`) để tải `pps-security-lib`.
-- Số trên chạy ngày 2026-12-26, sau khi gộp I01. Có cả test đăng nhập của I01 trong mỗi service.
+- Số trên chạy ngày 2026-12-27, sau khi gộp I01 và sửa theo review. Có cả test đăng nhập của I01 trong mỗi service.
 
 ## Bước 5. Merge là deploy
 
@@ -135,6 +125,9 @@ Merge một PR, chờ deploy xanh, kiểm xong mới sang PR tiếp theo:
 | 6 | `provider-client` | M3 | Mở được `app-pp` |
 
 `scripts/status.sh` cho biết container nào `healthy`.
+
+> [!warning] Sau lần đầu, mỗi lần đổi bản Catalogue, Booking, Rating phải tắt hết bản cũ trước
+> Từ bản này, outbox chỉ giữ tín hiệu, không giữ nội dung. Bản có relay kiểu cũ mà còn chạy thì sẽ gửi tín hiệu thiếu nội dung. Lần đầu lên `main` không có bản cũ nên không gặp.
 
 **Dự phòng khi CI không chạy được:** `bash scripts/deploy-manual.sh <service> --go`. Bỏ `--go` thì chỉ in lệnh. Điều kiện ghi trong runbook I01.
 
@@ -162,6 +155,8 @@ CP đã tạo đủ 12 topic, mỗi topic 3 partition (Lam báo ngày 2026-12-23
 ## Quay lại
 
 `remote-deploy.sh` tự quay về bản trước nếu service không `healthy` trong 240 giây. Quay tay: chạy workflow **deploy** của `pps-deploy` với tag `sha-<7 ký tự>` cũ.
+
+Quay Catalogue, Booking, Rating về bản có relay kiểu cũ (trước 2026-12-27): tắt hết bản mới, và đợi outbox không còn dòng `PENDING` rồi mới bật bản cũ. Lý do: [[sandbox/planning/plan-milestone-2/plan-m2-13-i03-properties-search/03-design/06-outbox-relay|Outbox relay]].
 
 Không cần quay ngược database: migration chỉ thêm bảng, cột và index.
 

@@ -4,7 +4,7 @@ tags: [planning, milestone-2, domain, pps]
 domain: I03
 status: In Progress
 created: 2026-12-21
-updated: 2026-12-26
+updated: 2026-12-27
 ---
 # 🔧 PLAN-M2-13 - I03 Cấu hình và secret
 
@@ -34,7 +34,7 @@ Bốn tên tương tự với `SEARCH` thay cho `CATALOGUE`: cần thêm vào c�
 
 Khai báo ở `machines/m4-shared/kafka/topics.txt`: `pp.catalogue.branch-changed`, `pp.catalogue.listing-changed` và `.dlt` của chúng; `rs.search.providers.request`, `rs.search.rooms.request` (không có `.dlt`, PQ-1501). Script chạy lại an toàn, không cần restart broker. Topic trả lời của Search do CP tạo. ACL: TD-06.
 
-**Trước khi deploy Search:** `search_vn`, `search_th` trên Máy 6 phải có extension `pg_trgm`, do superuser tạo. Thiếu thì migration `V2__name_trigram.sql` lỗi và Search không khởi động. Cách tạo: bước 3 của [[sandbox/planning/plan-milestone-2/plan-m2-13-i03-properties-search/06-rollout/05-release-all-domains|Phát hành I03 đến I06]].
+**Trước khi deploy Search:** `search_vn`, `search_th` trên Máy 6 phải có extension `pg_trgm`, do superuser tạo. Đoạn lệnh nằm sẵn trong `machines/m6/init/20-app-users.sh` của PR #26. Thiếu thì migration `V2__name_trigram.sql` lỗi và Search không khởi động. Cách chạy: bước 3 của [[sandbox/planning/plan-milestone-2/plan-m2-13-i03-properties-search/06-rollout/05-release-all-domains|Phát hành I03 đến I06]].
 
 ## 🔗 Liên kết kiến thức
 - [[sandbox/planning/plan-milestone-2/plan-m2-07-repo-and-infra-rollout/04-rollout/13-guide-s10-kafka-topics|Guide S10 Topic Kafka]]

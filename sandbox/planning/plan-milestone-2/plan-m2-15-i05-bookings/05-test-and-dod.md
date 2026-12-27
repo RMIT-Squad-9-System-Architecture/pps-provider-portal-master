@@ -4,12 +4,12 @@ tags: [planning, milestone-2, domain, pps]
 domain: I05
 status: In Progress
 created: 2026-12-21
-updated: 2026-12-26
+updated: 2026-12-27
 ---
 # ✅ PLAN-M2-15 - I05 Kiểm và DoD
 
 > [!abstract] TL;DR
-> `mvn clean verify` xanh 27/27 với PostgreSQL và Kafka thật (Testcontainers). Chưa kiểm gì trên `main`.
+> `mvn clean verify` xanh 45/45 với PostgreSQL và Kafka thật (Testcontainers). Chưa kiểm gì trên `main`.
 
 **Điều hướng:** ⬆ [[sandbox/planning/plan-milestone-2/plan-m2-15-i05-bookings/00-index|PLAN-M2-15]]
 
@@ -27,6 +27,9 @@ updated: 2026-12-26
 | Tiền đã chuyển cho provider thì không hủy được | ✅ Đặt trạng thái bằng tay vì chưa có bước chuyển tiền |
 | Phòng cuối chỉ bán một lần; từ chối rồi thì gửi lại vẫn từ chối | ✅ Gửi lần lượt, chưa có test hai yêu cầu cùng lúc |
 | Các lỗi của contract | ✅ Trừ `PAYOUT_RECEIVER_REQUIRED` |
+| Topic của CP lỗi với 150 tin chờ: inventory vẫn gửi được; bản service mất khóa không gửi lại kết quả cũ | ✅ |
+| Event sai của PP vào `.dlt`, bản cũ không đè bản mới | ✅ |
+| Database một nước lỗi: lượt 00:05 vẫn chạy cho nước kia | ✅ |
 | Trả tiền trước khi báo giá hết hạn thì vẫn nhận | ✅ |
 | Tin sai của CP vào `message_quarantine` (PQ-1501), consumer chạy tiếp | ✅ |
 | Chỉ booking đã duyệt và đã tới ngày ở mới được đánh giá | ✅ |

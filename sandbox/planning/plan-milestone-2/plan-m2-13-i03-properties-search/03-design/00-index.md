@@ -4,7 +4,7 @@ tags: [moc, planning, milestone-2, domain, pps]
 domain: I03
 status: In Progress
 created: 2026-12-21
-updated: 2026-12-21
+updated: 2026-12-27
 ---
 # 🧩 PLAN-M2-13 - I03 Design (Mục lục)
 
@@ -22,6 +22,7 @@ updated: 2026-12-21
 | 03 | [[sandbox/planning/plan-milestone-2/plan-m2-13-i03-properties-search/03-design/03-data\|Dữ liệu]] | Bảng, shard, migration, seed |
 | 04 | [[sandbox/planning/plan-milestone-2/plan-m2-13-i03-properties-search/03-design/04-security-and-edge\|Bảo mật và edge]] | Danh tính, quyền sở hữu, lỗi hạ tầng |
 | 05 | [[sandbox/planning/plan-milestone-2/plan-m2-13-i03-properties-search/03-design/05-frontend\|Frontend]] | Màn, việc phải sửa khi nối API |
+| 06 | [[sandbox/planning/plan-milestone-2/plan-m2-13-i03-properties-search/03-design/06-outbox-relay\|Outbox relay]] | Cách gửi outbox, chung cho Catalogue, Booking, Rating, Event |
 
 ## Design Source
 

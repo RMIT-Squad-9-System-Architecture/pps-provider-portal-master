@@ -4,12 +4,12 @@ tags: [planning, milestone-2, domain, pps]
 domain: I04
 status: In Progress
 created: 2026-12-21
-updated: 2026-12-26
+updated: 2026-12-27
 ---
 # ✅ PLAN-M2-14 - I04 Kiểm và DoD
 
 > [!abstract] TL;DR
-> 4 test của Discounts đều đạt, trong 36/36 của Catalogue, trên PostgreSQL và Kafka thật (Testcontainers). UI 197/197. Chưa kiểm trên `main`.
+> Test của Discounts đều đạt, trong 51/51 của Catalogue, trên PostgreSQL và Kafka thật (Testcontainers). UI 199/199. Chưa kiểm trên `main`.
 
 **Điều hướng:** ⬆ [[sandbox/planning/plan-milestone-2/plan-m2-14-i04-discounts/00-index|PLAN-M2-14]]
 
@@ -24,6 +24,7 @@ updated: 2026-12-26
 | 5 | Hủy gói: cả hai phòng hết gói, event có `discountPolicy` là `null` | S5-39 |
 | 6 | Gói đã hủy: sửa, gán bị `409` | S5-39, S5-40 |
 | 7 | Phòng còn sót gói đã hủy được quét bù gỡ | S5-40 |
+| 8 | Một nước lỗi thì nước kia vẫn nhận thay đổi của gói; chỉ một bản service áp thay đổi mỗi lúc | S5-40 |
 
 ## Chạy local mock
 

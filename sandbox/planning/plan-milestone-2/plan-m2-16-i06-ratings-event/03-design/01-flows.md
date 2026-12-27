@@ -4,12 +4,12 @@ tags: [planning, milestone-2, domain, pps]
 domain: I06
 status: In Progress
 created: 2026-12-21
-updated: 2026-12-22
+updated: 2026-12-27
 ---
 # 🔀 PLAN-M2-16 - I06 Luồng end-to-end
 
 > [!abstract] TL;DR
-> Màn đọc bản đã lưu nên mở nhanh. Bấm reload thì Rating hỏi CP qua Kafka, chờ tối đa 10 giây rồi trả số mới hoặc số cũ kèm giờ lấy.
+> Mở màn là hỏi CP qua Kafka. Trong lúc chờ, màn hiện bản đã lưu. CP trả lời thì đổi sang số mới; không trả lời thì giữ số cũ và báo cho lễ tân.
 
 **Điều hướng:** ⬆ [[sandbox/planning/plan-milestone-2/plan-m2-16-i06-ratings-event/03-design/00-index|03-design]]
 
@@ -17,17 +17,19 @@ updated: 2026-12-22
 
 ```mermaid
 flowchart LR
-    O["Mở màn Ratings"] --> S{"Đã có<br/>bản lưu?"}
-    S -->|"có"| V["Hiện ngay,<br/>kèm giờ lấy"]
-    S -->|"chưa"| A["Hỏi CP"]
-    V -->|"bấm reload"| A
-    A -->|"có trả lời<br/>trong 10 giây"| N["Hiện số mới"]
-    A -->|"không trả lời"| K["Giữ số cũ,<br/>gửi lại ngầm"]
+    O["Mở màn Ratings<br/>hoặc bấm reload"] --> A["Hỏi CP"]
+    A -->|"trong lúc chờ"| V["Hiện bản đã lưu,<br/>kèm giờ lấy"]
+    A -->|"trả lời<br/>trong 10 giây"| N["Hiện số mới"]
+    A -->|"quá 10 giây"| W["202, web hỏi lại;<br/>PP gửi lại ngầm"]
+    W -->|"CP trả lời"| N
+    W -->|"hết 4 lần gửi"| K["Giữ số cũ,<br/>stale = true"]
     style V fill:#1F618D,stroke:#154360,color:#ffffff
     style K fill:#fdebd0,stroke:#e67e22,color:#1a1a1a
 ```
 
-Provider chưa có bản lưu nào mà CP không trả lời thì màn báo lỗi, có nút thử lại.
+Theo PQ-1603. `stale = true` thì màn hiện dòng báo chưa lấy được số mới. Chưa có bản lưu nào mà CP không trả lời thì màn báo lỗi, có nút thử lại.
+
+Trang Tổng quan chỉ đọc bản đã lưu (`GET /ratings/me/saved`), không hỏi CP.
 
 ## Sequence FE → Gateway → service → DB/Redis/Kafka → CP/PMS
 

@@ -4,12 +4,12 @@ tags: [planning, milestone-2, domain, pps]
 domain: I03
 status: In Progress
 created: 2026-12-21
-updated: 2026-12-26
+updated: 2026-12-27
 ---
 # ✅ PLAN-M2-13 - I03 Kiểm và DoD
 
 > [!abstract] TL;DR
-> Catalogue 36/36 (gồm 4 test của I04), Search 23/23, với PostgreSQL và Kafka thật (Testcontainers). Chưa kiểm gì trên `main`.
+> Catalogue 51/51 (gồm test của I04), Search 27/27, với PostgreSQL và Kafka thật (Testcontainers). Chưa kiểm gì trên `main`.
 
 **Điều hướng:** ⬆ [[sandbox/planning/plan-milestone-2/plan-m2-13-i03-properties-search/00-index|PLAN-M2-13]]
 
@@ -32,6 +32,10 @@ updated: 2026-12-26
 | Search: phòng ẩn không hiện; phân trang; provider ở hai nước | ✅ |
 | Search: mất index thì dựng lại; request sai trả đúng mã của contract | ✅ |
 | Search: tin hỏng để riêng, tin sau vẫn được trả lời | ✅ |
+| Search: event có gói giảm giá sai mẫu vào `.dlt`; gói đã lưu mà không đọc được thì phòng vẫn hiện, chỉ mất phần giảm giá | ✅ |
+| Outbox: gửi trạng thái mới nhất, producer cũ bị chặn, topic lỗi không giữ topic khác | ✅ `OutboxRelayKafkaTests` |
+| Lỗi API đúng dạng `{error, requestId}` | ✅ `ApiExceptionHandlerTests` |
+| Tin inventory sai vào `.dlt` ở cả hai nước, tin sau vẫn chạy | ✅ |
 
 ## Chạy local mock
 
