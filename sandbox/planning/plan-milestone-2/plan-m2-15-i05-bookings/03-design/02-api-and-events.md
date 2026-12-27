@@ -36,7 +36,7 @@ Tiền tố `/api/v1/bookings`.
 | `FUNDS_RELEASED` | 409 | Lễ tân hủy khi tiền đã chuyển cho provider (SM-08 T7). M1 chưa đặt mã HTTP, tạm dùng 409 như các lỗi trạng thái khác |
 | `FORBIDDEN`, `NOT_FOUND` | 403, 404 | Booking của provider khác, không có |
 
-Cho CP, theo contract: `ROOM_NOT_FOUND`, `INVALID_DATE_RANGE`, `INVALID_QUANTITY`, `NOT_ENOUGH_ROOMS`, `QUOTE_NOT_FOUND`, `QUOTE_EXPIRED`, `QUOTE_MISMATCH`, `QUANTITY_EXCEEDS_GUESTS`, `PAYMENT_NOT_COMPLETED`, `PAYMENT_AMOUNT_MISMATCH`, `PAYOUT_RECEIVER_REQUIRED`, `PROVIDER_NOT_FOUND`, `BOOKING_NOT_FOUND`, `NOT_BOOKING_OWNER`, `CHECK_IN_REACHED`, `BOOKING_UNAVAILABLE` (gửi lại được). Thêm một mã **ngoài contract**: `INVALID_REQUEST`, khi tin thiếu trường bắt buộc. D06 §5.4 cho phép trả lỗi này; đang chờ CP xác nhận thêm mã vào contract.
+Cho CP, theo contract: `ROOM_NOT_FOUND`, `INVALID_DATE_RANGE`, `INVALID_QUANTITY`, `NOT_ENOUGH_ROOMS`, `QUOTE_NOT_FOUND`, `QUOTE_EXPIRED`, `QUOTE_MISMATCH`, `QUANTITY_EXCEEDS_GUESTS`, `PAYMENT_NOT_COMPLETED`, `PAYMENT_AMOUNT_MISMATCH`, `PAYOUT_RECEIVER_REQUIRED`, `PROVIDER_NOT_FOUND`, `BOOKING_NOT_FOUND`, `NOT_BOOKING_OWNER`, `CHECK_IN_REACHED`, `BOOKING_UNAVAILABLE` (gửi lại được). Thêm `INVALID_REQUEST`, khi tin thiếu trường bắt buộc hoặc sai kiểu. D06 §5.4 cho phép trả lỗi này. CP đồng ý ngày 2026-12-27, mã nằm ở [contract PR #17](https://github.com/RMIT-Squad-9-System-Architecture/squad-9-room-scanner-api-contract/pull/17) (đã merge).
 
 Lỗi cho web có dạng `{error, requestId}`, xem [[sandbox/planning/plan-milestone-2/plan-m2-13-i03-properties-search/03-design/02-api-and-events#Mã lỗi|I03 Mã lỗi]]. Booking mới của `VERSION_CONFLICT` nằm ở `error.details.booking`.
 
