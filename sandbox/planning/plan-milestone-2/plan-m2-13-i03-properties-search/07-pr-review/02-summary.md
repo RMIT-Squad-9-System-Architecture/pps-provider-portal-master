@@ -36,15 +36,15 @@ Trạng thái: ⚪ Chưa review · 🟡 Đang review · 🔴 Yêu cầu sửa ·
 
 | # | PR | Task | Trọng tâm | 🔴 | 🟡 | ⚪ | Đạt | Trạng thái |
 |---|---|---|---|---|---|---|---|---|
-| 1 | [pps-provider-portal-master#304](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/pull/304) | Tài liệu I03 đến I06 | K1 khớp code và contract, K4 không lộ secret, K10 runbook | 0 | 0 | 2 | 2/2 | 🟡 |
-| 2 | [pps-deploy#26](https://github.com/RMIT-Squad-9-System-Architecture/pps-deploy/pull/26) | S5-34, 38, 45, 46, 51, 52, 53 | K4 secret, K5 topic khớp catalog, K10 thứ tự deploy và quay lui | 0 | 1 | 0 | 1/1 | 🟡 |
-| 3 | [pps-catalogue-service#4](https://github.com/RMIT-Squad-9-System-Architecture/pps-catalogue-service/pull/4) | I03: S5-28 đến 31, 33, 43. I04: S5-39, 40 | K3 shard và outbox, K4 chủ sở hữu và file ảnh, K5 sự kiện | 0 | 1 | 5 | 6/6 | 🟡 |
-| 4 | [pps-search-service#5](https://github.com/RMIT-Squad-9-System-Architecture/pps-search-service/pull/5) | S5-34 đến 37, 52 | K3 thứ tự sự kiện, K4 không trả email và điện thoại, K9 truy vấn | 0 | 1 | 2 | 3/3 | 🟡 |
-| 5 | [pps-provider-client#9](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-client/pull/9) | S5-28, 29, 30, 39, 40, 45, 49 (phần màn) | K1 khớp SDD, K5 khớp API, K6 | 0 | 1 | 0 | 1/1 | 🟡 |
+| 1 | [pps-provider-portal-master#304](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/pull/304) | Tài liệu I03 đến I06 | K1 khớp code và contract, K4 không lộ secret, K10 runbook | 0 | 0 | 2 | 2/2 | 🔵 |
+| 2 | [pps-deploy#26](https://github.com/RMIT-Squad-9-System-Architecture/pps-deploy/pull/26) | S5-34, 38, 45, 46, 51, 52, 53 | K4 secret, K5 topic khớp catalog, K10 thứ tự deploy và quay lui | 0 | 1 | 0 | 1/1 | 🔵 |
+| 3 | [pps-catalogue-service#4](https://github.com/RMIT-Squad-9-System-Architecture/pps-catalogue-service/pull/4) | I03: S5-28 đến 31, 33, 43. I04: S5-39, 40 | K3 shard và outbox, K4 chủ sở hữu và file ảnh, K5 sự kiện | 0 | 1 | 5 | 6/6 | 🔵 |
+| 4 | [pps-search-service#5](https://github.com/RMIT-Squad-9-System-Architecture/pps-search-service/pull/5) | S5-34 đến 37, 52 | K3 thứ tự sự kiện, K4 không trả email và điện thoại, K9 truy vấn | 0 | 1 | 2 | 3/3 | 🔵 |
+| 5 | [pps-provider-client#9](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-client/pull/9) | S5-28, 29, 30, 39, 40, 45, 49 (phần màn) | K1 khớp SDD, K5 khớp API, K6 | 0 | 1 | 0 | 1/1 | 🔵 |
 
 Đã đối chiếu: Catalogue#4 có đủ phần ảnh phòng (S5-32), chỉ thiếu trong tiêu đề (RC-04).
 
-Đối chiếu 2026-12-27: mọi comment đều đạt. I03-RC02 đạt sau khi CP merge contract PR #17. Trạng thái PR giữ 🟡 tới khi approve trên GitHub.
+Đối chiếu 2026-12-27: mọi comment đều đạt. I03-RC02 đạt sau khi CP merge contract PR #17. Đã merge và deploy 2026-12-27.
 
 ## 3. Mẫu bảng comment
 

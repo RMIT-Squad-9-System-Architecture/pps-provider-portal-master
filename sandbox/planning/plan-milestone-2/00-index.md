@@ -31,6 +31,15 @@ aliases: [Milestone 2 Planning]
 | PLAN-M2-16 | [[sandbox/planning/plan-milestone-2/plan-m2-16-i06-ratings-event/00-index\|Domain I06 Ratings & Event]] | Plan của domain màn, để trống cho người làm domain tự thêm note sau khi đọc PLAN-M2-08 |
 | PLAN-M2-17 | [[sandbox/planning/plan-milestone-2/plan-m2-17-i07-pms/00-index\|Domain I07 PMS]] | Plan của domain màn, để trống cho người làm domain tự thêm note sau khi đọc PLAN-M2-08 |
 | PLAN-M2-18 | [[sandbox/planning/plan-milestone-2/plan-m2-18-cicd-pipeline-fallback/00-index\|CI/CD Pipeline Fallback]] | Hết phút GitHub Actions (2026-12-23): self-hosted runner trên Máy 3 cho 13 repo PP, biến `PP_RUNNER` để đổi runner, guide R0 → R7 và runbook. ✅ Xong 2026-12-24, handoff HO-M2-18 |
+| PLAN-M2-21 | [[sandbox/planning/plan-milestone-2/plan-m2-21-sprint-6-task-breakdown/00-index\|Sprint 6 Task Breakdown]] | Sprint 6 (28/12 → 02/01, PMS tới 07/01) theo 7 domain màn: 17 task, 7 testing task, 6 khối nợ kỹ thuật `I0x-TD`, 118 h; dependencies vẽ bằng Excalidraw; ⚪ Draft, chờ Sprint 6 Planning. Số 19, 20 đã dùng nên không cấp lại |
+| PLAN-M2-22 | [[sandbox/planning/plan-milestone-2/plan-m2-22-t01-test-auth-profile/00-index\|T01 Test Auth & Profile]] | Setup, kết quả, lỗi của testing task T01, hạn 02/01; ⚪ mới tạo khung |
+| PLAN-M2-23 | [[sandbox/planning/plan-milestone-2/plan-m2-23-t02-test-dashboard-notifications/00-index\|T02 Test Tổng quan & chuông]] | Setup, kết quả, lỗi của testing task T02, hạn 01/01; ⚪ mới tạo khung |
+| PLAN-M2-24 | [[sandbox/planning/plan-milestone-2/plan-m2-24-t03-test-properties/00-index\|T03 Test Properties & Search]] | Setup, kết quả, lỗi của testing task T03, hạn 31/12; ⚪ mới tạo khung |
+| PLAN-M2-25 | [[sandbox/planning/plan-milestone-2/plan-m2-25-t04-test-discounts/00-index\|T04 Test Discounts]] | Setup, kết quả, lỗi của testing task T04, hạn 29/12; ⚪ mới tạo khung |
+| PLAN-M2-26 | [[sandbox/planning/plan-milestone-2/plan-m2-26-t05-test-bookings/00-index\|T05 Test Bookings]] | Setup, kết quả, lỗi của testing task T05, hạn 03/01; ⚪ mới tạo khung |
+| PLAN-M2-27 | [[sandbox/planning/plan-milestone-2/plan-m2-27-t06-test-ratings/00-index\|T06 Test Ratings & Event]] | Setup, kết quả, lỗi của testing task T06, hạn 03/01; ⚪ mới tạo khung |
+| PLAN-M2-28 | [[sandbox/planning/plan-milestone-2/plan-m2-28-t07-test-pms/00-index\|T07 Test PMS]] | Setup, kết quả, lỗi của testing task T07, hạn 07/01; ⚪ mới tạo khung |
+| PLAN-M2-29 | [[sandbox/planning/plan-milestone-2/plan-m2-29-inf-td-infrastructure-debt/00-index\|INF-TD Nợ hạ tầng]] | Trả nợ hạ tầng INF-TD-01 → 05 và 11; 01, 03 do Tran Dinh Hai làm; ⚪ mới tạo khung |
 
 ## 🔗 Liên kết kiến thức
 - [[assignment-requirements/milestone-2/01-milestone-2-overview|Milestone 2 Overview]]

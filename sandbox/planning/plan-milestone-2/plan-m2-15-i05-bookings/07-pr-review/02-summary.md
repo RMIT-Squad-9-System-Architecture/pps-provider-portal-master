@@ -24,9 +24,9 @@ Trạng thái: ⚪ Chưa review · 🟡 Đang review · 🔴 Yêu cầu sửa ·
 
 | # | PR | Task | Trọng tâm | 🔴 | 🟡 | ⚪ | Đạt | Trạng thái |
 |---|---|---|---|---|---|---|---|---|
-| 1 | [pps-booking-service#5](https://github.com/RMIT-Squad-9-System-Architecture/pps-booking-service/pull/5) | S5-41 đến 46 | K3 giữ phòng khi hai request cùng lúc, K5 trùng message của CP, K7 hoàn tiền lỗi | 0 | 3 | 3 | 6/6 | 🟡 |
+| 1 | [pps-booking-service#5](https://github.com/RMIT-Squad-9-System-Architecture/pps-booking-service/pull/5) | S5-41 đến 46 | K3 giữ phòng khi hai request cùng lúc, K5 trùng message của CP, K7 hoàn tiền lỗi | 0 | 3 | 3 | 6/6 | 🔵 |
 
-Đối chiếu 2026-12-27: đã approve trên từng comment. Trạng thái PR giữ 🟡 tới khi approve trên GitHub.
+Đối chiếu 2026-12-27: đã approve trên từng comment. Đã merge và deploy 2026-12-27.
 
 ## 🔗 Liên kết kiến thức
 - [[sandbox/handoffs/handoffs-milestone-2/ho-m2-15-i05-bookings/01-pr-review-qna/00-index|PR Review QnA (HO-M2-15)]]

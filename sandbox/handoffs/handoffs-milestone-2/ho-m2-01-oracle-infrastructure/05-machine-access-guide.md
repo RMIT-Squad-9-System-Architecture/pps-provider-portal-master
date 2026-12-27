@@ -3,7 +3,7 @@ id: HO-M2-01-05
 tags: [handoffs, milestone-2, deployment, devops, oracle, tailscale, ssh, pps]
 aliases: [Machine Access Guide, Tra cứu máy và cách truy cập]
 created: 2026-12-14
-updated: 2026-12-14
+updated: 2026-12-27
 ---
 # 🗺️ HO-M2-01 - Tra cứu 10 máy và cách truy cập
 
@@ -82,8 +82,9 @@ Mọi user chỉ đăng nhập bằng khóa ed25519, không có mật khẩu.
 | `deploy` | `pp-m1-services`, `pp-m2-services`, `pp-m3-frontend` | **chỉ docker, không sudo** | GitHub Actions. Khóa `gha-pps-deploy`, private key chỉ ở GitHub Secrets `DEPLOY_SSH_KEY` |
 | `lam` | `cp-db` | sudo, docker | Lam (CP) |
 | `bach` | `shared-m4-gateway`, `shared-m5-pms`, `pp-m6-db` | sudo | Luong Chi Bach. Anh Ngọc để Luong Chi Bach (trưởng nhóm PP) quyết quyền sudo của user PP trên 3 máy này (2026-12-15) |
-| `hai` | `pp-m6-db` (chưa sudo); `shared-m4-gateway` ⏳ | Luong Chi Bach cấp | Tran Dinh Hai |
-| `minh` | `shared-m4-gateway`, `shared-m5-pms`, `pp-m6-db` ⏳ | Luong Chi Bach cấp | Tran Nhat Minh (PMS ở `shared-m5-pms`) |
+| `hai` | `shared-m4-gateway`, `pp-m6-db` | sudo (cấp 2026-12-27) | Tran Dinh Hai |
+| `minh` | `shared-m4-gateway`, `pp-m6-db` | sudo (cấp 2026-12-27) | Tran Nhat Minh |
+| `minh` | `shared-m5-pms` ⏳ | Luong Chi Bach cấp | Tran Nhat Minh (PMS) |
 
 Thêm thiết bị (laptop, PC): chủ user tự thêm một dòng khóa `.pub` mới vào `~/.ssh/authorized_keys` của mình, hoặc gửi `.pub` cho Tran Dinh Hai. Không ghi đè dòng cũ.
 

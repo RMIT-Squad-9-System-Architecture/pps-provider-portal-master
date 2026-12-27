@@ -3,7 +3,7 @@ id: HO-M2-01-06-BACH-03
 tags: [handoffs, milestone-2, deployment, kafka, edge-proxy, runbook, pps]
 aliases: [Máy 4 runbook, shared-m4-gateway runbook]
 created: 2026-12-15
-updated: 2026-12-16
+updated: 2026-12-27
 ---
 # 🌐 Dựng phần chung Máy 4 `shared-m4-gateway` (Luong Chi Bach)
 
@@ -22,7 +22,7 @@ updated: 2026-12-16
 | Tài khoản | Anh Ngọc cấp lại 2026-12-16 |
 | Cấu hình | ARM (Oracle A1), RAM 10 GB |
 | Hệ điều hành | Oracle Linux 9.8 aarch64; Docker 29.10.2, Compose v5.8.1 |
-| User | `bachluong` (sudo); `deploy` (CI, nhóm `docker`) |
+| User | `bachluong`, `hai`, `minh` (sudo); `deploy` (CI, nhóm `docker`) |
 | IP | Tailscale: `tailscale ip -4 shared-m4-gateway`; public: env pool, alias `m4` trong `.local/ssh_config` |
 | Thư mục | `/opt/pps/m4-shared`: Kafka, Edge, `tls/` (dựng tay); `/home/deploy/pps`: Eureka, Gateway, Caddy `api-pp` (CI `pps-deploy`, `machines/m4`) |
 
