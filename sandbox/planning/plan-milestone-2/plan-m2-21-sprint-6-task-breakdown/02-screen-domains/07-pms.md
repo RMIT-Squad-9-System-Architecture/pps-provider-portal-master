@@ -3,7 +3,7 @@ id: PLAN-M2-21
 tags: [planning, milestone-2, sprint-6, domain, pps]
 aliases: [I07 Sprint 6, Sprint 6 PMS]
 domain: I07
-status: Draft
+status: In Progress
 created: 2026-12-27
 updated: 2026-12-27
 ---
@@ -11,7 +11,7 @@ updated: 2026-12-27
 
 > [!abstract] TL;DR
 > Chưa có code trên GitHub. Làm hết 4 task Sprint 5, rồi nối Shared PMS.
-> **27.5 h · PIC đề xuất Tran Nhat Minh · Deadline 06/01 23:59**
+> **27.5 h · PIC Tran Nhat Minh · Deadline 06/01 23:59**
 
 **Điều hướng:** ⬆ [[sandbox/planning/plan-milestone-2/plan-m2-21-sprint-6-task-breakdown/02-screen-domains/00-index|🧩 Screen Domains]] · ← Prev [[sandbox/planning/plan-milestone-2/plan-m2-21-sprint-6-task-breakdown/02-screen-domains/06-ratings|I06]]
 
@@ -25,7 +25,7 @@ Plan của domain: [[sandbox/planning/plan-milestone-2/plan-m2-17-i07-pms/00-ind
 
 ## 2. Việc Sprint 6
 
-| ID | Việc | US | Mức | PIC đề xuất | Deadline | Giờ |
+| ID | Việc | US | Mức | PIC | Deadline | Giờ |
 |---|---|---|---|---|---|---|
 | [S5-57](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/302) | Infra: topic, biến môi trường | M2-12.1 | 🔴 | Tran Nhat Minh | 28/12 23:59 | 0.5 h |
 | [S5-54](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/299) | Mua, gia hạn, tự động gia hạn, lịch sử thanh toán (PayPal giả) | M2-04.1 | 🔴 | Tran Nhat Minh | 30/12 23:59 | 5 h |

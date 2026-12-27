@@ -2,7 +2,7 @@
 id: PLAN-M2-21
 tags: [moc, planning, milestone-2, pending-questions, pps]
 aliases: [PLAN-M2-21 Pending Questions]
-status: Draft
+status: In Progress
 created: 2026-12-27
 updated: 2026-12-27
 ---

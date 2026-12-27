@@ -3,7 +3,7 @@ id: PLAN-M2-21
 tags: [planning, milestone-2, sprint-6, testing, pps]
 aliases: [T01 Auth & Profile, Testing Auth & Profile]
 domain: I01
-status: Draft
+status: In Progress
 created: 2026-12-27
 updated: 2026-12-27
 ---

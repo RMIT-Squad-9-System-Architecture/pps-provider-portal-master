@@ -17,13 +17,13 @@ updated: 2026-12-27
 
 | Task | Issue | Mức | Trạng thái | Chờ gì |
 |---|---|---|---|---|
-| S5-53 | [#298](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/298) | 🔴 | 🔵 [PR #6](https://github.com/RMIT-Squad-9-System-Architecture/pps-rating-service/pull/6) chờ review | Review |
-| S5-47 | [#292](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/292) | 🔴 | 🔵 [PR #6](https://github.com/RMIT-Squad-9-System-Architecture/pps-rating-service/pull/6) chờ review | Review |
-| S5-48 | [#293](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/293) | 🔴 | 🔵 [PR #6](https://github.com/RMIT-Squad-9-System-Architecture/pps-rating-service/pull/6) chờ review | Review |
-| S5-50 | [#295](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/295) | 🔴 | 🔵 [PR #6](https://github.com/RMIT-Squad-9-System-Architecture/pps-rating-service/pull/6) chờ review | Review |
-| S5-49 | [#294](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/294) | 🟡 | 🔵 [PR #6](https://github.com/RMIT-Squad-9-System-Architecture/pps-rating-service/pull/6) chờ review | Review |
-| S5-51 | [#296](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/296) | 🟡 | 🟡 Chờ review | [Event Notification #5](https://github.com/RMIT-Squad-9-System-Architecture/pps-event-notification-service/pull/5) |
-| S5-52 | [#297](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/297) | 🟡 | 🟡 Chờ review | [Event Notification #5](https://github.com/RMIT-Squad-9-System-Architecture/pps-event-notification-service/pull/5), [Search #5](https://github.com/RMIT-Squad-9-System-Architecture/pps-search-service/pull/5), [Deploy #26](https://github.com/RMIT-Squad-9-System-Architecture/pps-deploy/pull/26) |
+| S5-53 | [#298](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/298) | 🔴 | ✅ Done, merge và deploy 27/12 | [PR #6](https://github.com/RMIT-Squad-9-System-Architecture/pps-rating-service/pull/6) |
+| S5-47 | [#292](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/292) | 🔴 | ✅ Done, merge và deploy 27/12 | [PR #6](https://github.com/RMIT-Squad-9-System-Architecture/pps-rating-service/pull/6) |
+| S5-48 | [#293](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/293) | 🔴 | ✅ Done, merge và deploy 27/12 | [PR #6](https://github.com/RMIT-Squad-9-System-Architecture/pps-rating-service/pull/6) |
+| S5-50 | [#295](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/295) | 🔴 | ✅ Done, merge và deploy 27/12 | [PR #6](https://github.com/RMIT-Squad-9-System-Architecture/pps-rating-service/pull/6) |
+| S5-49 | [#294](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/294) | 🟡 | ✅ Done, merge và deploy 27/12 | [PR #6](https://github.com/RMIT-Squad-9-System-Architecture/pps-rating-service/pull/6) |
+| S5-51 | [#296](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/296) | 🟡 | ✅ Done, merge và deploy 27/12 | [Event Notification #5](https://github.com/RMIT-Squad-9-System-Architecture/pps-event-notification-service/pull/5) |
+| S5-52 | [#297](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/297) | 🟡 | ✅ Done, merge và deploy 27/12 | [Event Notification #5](https://github.com/RMIT-Squad-9-System-Architecture/pps-event-notification-service/pull/5), [Search #5](https://github.com/RMIT-Squad-9-System-Architecture/pps-search-service/pull/5), [Deploy #26](https://github.com/RMIT-Squad-9-System-Architecture/pps-deploy/pull/26) |
 
 ## Đã kiểm ở laptop (2026-12-22)
 

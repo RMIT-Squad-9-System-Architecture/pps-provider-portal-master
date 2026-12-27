@@ -3,7 +3,7 @@ id: PLAN-M2-21
 tags: [planning, milestone-2, sprint-6, domain, pps]
 aliases: [I03 Sprint 6, Sprint 6 Properties & Search]
 domain: I03
-status: Draft
+status: In Progress
 created: 2026-12-27
 updated: 2026-12-27
 ---
@@ -11,7 +11,7 @@ updated: 2026-12-27
 
 > [!abstract] TL;DR
 > Code đã lên `main`. Sprint 6 thêm tìm ANY, cache cho Search và trả 6 nợ.
-> **19.5 h · PIC đề xuất Tran Dinh Hai · Deadline 30/12 23:59**
+> **19.5 h · PIC Tran Dinh Hai · Deadline 30/12 23:59**
 
 **Điều hướng:** ⬆ [[sandbox/planning/plan-milestone-2/plan-m2-21-sprint-6-task-breakdown/02-screen-domains/00-index|🧩 Screen Domains]] · ← Prev [[sandbox/planning/plan-milestone-2/plan-m2-21-sprint-6-task-breakdown/02-screen-domains/02-dashboard-notifications|I02]] · Next → [[sandbox/planning/plan-milestone-2/plan-m2-21-sprint-6-task-breakdown/02-screen-domains/04-discounts|I04]]
 
@@ -25,7 +25,7 @@ Plan của domain: [[sandbox/planning/plan-milestone-2/plan-m2-13-i03-properties
 
 ## 2. Việc Sprint 6
 
-| ID | Việc | US | Mức | PIC đề xuất | Deadline | Giờ |
+| ID | Việc | US | Mức | PIC | Deadline | Giờ |
 |---|---|---|---|---|---|---|
 | S6-04 | Search `matchMode=ANY` đọc Elasticsearch, dự phòng PostgreSQL 🎁 (trả TD-I03-07) | M2-06.4 [#194](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/194) | 🟡 | Tran Dinh Hai | 30/12 23:59 | 4 h |
 | S6-06 | Cache Redis theo thành phố cho Search (trả TD-I03-09; phần chọn shard đã có trong Search #5) | M2-06.6 [#196](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/196) | 🟡 | Tran Dinh Hai | 30/12 23:59 | 4 h |
@@ -37,7 +37,7 @@ Plan của domain: [[sandbox/planning/plan-milestone-2/plan-m2-13-i03-properties
 
 ## 3. Khối nợ I03-TD
 
-🟡 · PIC đề xuất Tran Dinh Hai · hạn 29/12 23:59 · 11.5 h · nguồn: [[sandbox/planning/plan-milestone-2/plan-m2-13-i03-properties-search/08-technical-debt|Technical Debt]]
+🟡 · PIC Tran Dinh Hai · hạn 29/12 23:59 · 11.5 h · nguồn: [[sandbox/planning/plan-milestone-2/plan-m2-13-i03-properties-search/08-technical-debt|Technical Debt]]
 
 **Trả ở Sprint 6**
 

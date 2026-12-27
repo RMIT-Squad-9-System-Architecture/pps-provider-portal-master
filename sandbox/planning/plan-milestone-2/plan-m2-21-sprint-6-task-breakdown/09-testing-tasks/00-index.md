@@ -2,7 +2,7 @@
 id: PLAN-M2-21
 tags: [moc, planning, milestone-2, sprint-6, testing, pps]
 aliases: [Sprint 6 Testing Tasks, Testing Tasks]
-status: Draft
+status: In Progress
 created: 2026-12-27
 updated: 2026-12-27
 ---
@@ -39,12 +39,12 @@ updated: 2026-12-27
 flowchart LR
     A["Thử"] --> B{"Đạt?"}
     B -- "có" --> D["Done"]
-    B -- "không" --> C["Ghi issue"] --> E["PIC của test fix luôn"] --> F["Merge, deploy"] --> A
+    B -- "không" --> C["Ghi issue"] --> E["PIC của màn sửa"] --> F["Bách merge, deploy"] --> A
     style D fill:#e9f7ef,stroke:#27ae60,color:#1a1a1a
     style C fill:#fdebd0,stroke:#e67e22,color:#1a1a1a
 ```
 
-Người test tự fix: Luong Chi Bach với T01 → T06, Tran Nhat Minh với T07. Thử lại cả bước bị lỗi lẫn các bước liên quan. Giờ fix chưa tính trong giờ test.
+Luong Chi Bach test và ghi lỗi của T01 → T06. Ai sửa: Tran Nhat Minh với T01, Tran Dinh Hai với T03 → T06, Luong Chi Bach với T02. T07: Tran Nhat Minh vừa test vừa sửa. Thử lại cả bước bị lỗi lẫn các bước liên quan. Giờ fix chưa tính trong giờ test.
 
 ## 🔗 Liên kết kiến thức
 - [[sandbox/planning/plan-milestone-2/plan-m2-21-sprint-6-task-breakdown/05-definition-of-done|Definition of Done]] · [[sandbox/planning/plan-milestone-2/plan-m2-10-ui-mock-screen-acceptance/01-screen-acceptance|Screen Acceptance]]

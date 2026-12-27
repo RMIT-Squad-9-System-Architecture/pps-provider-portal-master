@@ -11,7 +11,7 @@ updated: 2026-12-27
 > [!abstract] Phạm vi
 > Trả nợ hạ tầng của Sprint 6: INF-TD-01 → 05 và 11. Mô tả từng nợ ở [[sandbox/planning/plan-milestone-2/plan-m2-21-sprint-6-task-breakdown/07-inf-td|INF-TD trong PLAN-M2-21]].
 
-**PIC:** Luong Chi Bach; INF-TD-01, 03: Tran Dinh Hai · **Deadline:** 02/01 23:59, INF-TD-11: 05/01 23:59 · **Reviewer:** Luong Chi Bach; việc của Bách: Tran Dinh Hai hoặc Tran Nhat Minh (đề xuất)
+**PIC:** Luong Chi Bach; INF-TD-01, 03: Tran Dinh Hai · **Deadline:** 02/01 23:59, INF-TD-11: 05/01 23:59 · **Reviewer:** Luong Chi Bach; việc của Bách: Tran Dinh Hai hoặc Tran Nhat Minh
 
 **Điều hướng:** ⬆ [[sandbox/planning/plan-milestone-2/00-index|Milestone 2 Planning]] · [[sandbox/status-tracking|Status Tracking]] · [[sandbox/planning/plan-milestone-2/plan-m2-21-sprint-6-task-breakdown/00-index|PLAN-M2-21]]
 

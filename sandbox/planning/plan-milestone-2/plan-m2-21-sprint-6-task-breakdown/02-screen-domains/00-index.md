@@ -2,7 +2,7 @@
 id: PLAN-M2-21
 tags: [moc, planning, milestone-2, sprint-6, domain, pps]
 aliases: [Sprint 6 Screen Domains]
-status: Draft
+status: In Progress
 created: 2026-12-27
 updated: 2026-12-27
 ---
@@ -15,7 +15,7 @@ updated: 2026-12-27
 
 ## 📚 Danh sách
 
-| Domain | Sprint 5 | Nợ trả | Việc Sprint 6 | Giờ | PIC đề xuất | Deadline |
+| Domain | Sprint 5 | Nợ trả | Việc Sprint 6 | Giờ | PIC | Deadline |
 |---|---|---|---|---|---|---|
 | [[sandbox/planning/plan-milestone-2/plan-m2-21-sprint-6-task-breakdown/02-screen-domains/01-auth-profile\|I01 Auth & Profile]] | ✅ lên `main` 18 · ⬜ chưa làm 2 | I01-TD: 4 nợ | - | 9 h | Tran Nhat Minh | 01/01 23:59 |
 | [[sandbox/planning/plan-milestone-2/plan-m2-21-sprint-6-task-breakdown/02-screen-domains/02-dashboard-notifications\|I02 Tổng quan & thông báo]] | ⬜ chưa làm 2 | Không có | S5-26, S5-27 | 3.5 h | Luong Chi Bach | 31/12 23:59 |
@@ -36,9 +36,10 @@ updated: 2026-12-27
 
 ## 🧰 Việc chung
 
-| ID | Việc | US | Mức | PIC đề xuất | Deadline | Giờ |
+| ID | Việc | US | Mức | PIC | Deadline | Giờ |
 |---|---|---|---|---|---|---|
 | S6-02 | Đồng bộ lịch PLAN-M2-03, PLAN-M2-04 với Sprint 5, 6 (thay S5-03 chưa làm) | - | 🔴 | Luong Chi Bach | 28/12 23:59 | 2 h |
+| S6-17 | Dọn code cho thống nhất: record vào `dto`, `controller` chỉ còn controller (Catalogue, Booking, Rating) | - | 🔴 | Tran Dinh Hai | 28/12 12:00 | 4 h |
 
 Nợ hạ tầng (`INF-TD`) có note riêng: [[sandbox/planning/plan-milestone-2/plan-m2-21-sprint-6-task-breakdown/07-inf-td|INF-TD]].
 

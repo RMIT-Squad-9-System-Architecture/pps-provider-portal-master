@@ -3,7 +3,7 @@ id: PLAN-M2-21
 tags: [planning, milestone-2, sprint-6, domain, pps]
 aliases: [I01 Sprint 6, Sprint 6 Auth & Profile]
 domain: I01
-status: Draft
+status: In Progress
 created: 2026-12-27
 updated: 2026-12-27
 ---
@@ -11,7 +11,7 @@ updated: 2026-12-27
 
 > [!abstract] TL;DR
 > Code đã lên `main` ngày 25/12. Còn trả 4 nợ bảo mật, hạ tầng.
-> **9 h · PIC đề xuất Tran Nhat Minh · Deadline 01/01 23:59**
+> **9 h · PIC Tran Nhat Minh · Deadline 01/01 23:59**
 
 **Điều hướng:** ⬆ [[sandbox/planning/plan-milestone-2/plan-m2-21-sprint-6-task-breakdown/02-screen-domains/00-index|🧩 Screen Domains]] · Next → [[sandbox/planning/plan-milestone-2/plan-m2-21-sprint-6-task-breakdown/02-screen-domains/02-dashboard-notifications|I02]]
 
@@ -26,7 +26,7 @@ Plan của domain: [[sandbox/planning/plan-milestone-2/plan-m2-11-i01-auth-profi
 
 ## 2. Khối nợ I01-TD
 
-🔴 · PIC đề xuất Tran Nhat Minh · hạn 01/01 23:59 · 9 h · nguồn: [[sandbox/planning/plan-milestone-2/plan-m2-11-i01-auth-profile/08-technical-debt|Technical Debt]]
+🔴 · PIC Tran Nhat Minh · hạn 01/01 23:59 · 9 h · nguồn: [[sandbox/planning/plan-milestone-2/plan-m2-11-i01-auth-profile/08-technical-debt|Technical Debt]]
 
 **Trả ở Sprint 6**
 

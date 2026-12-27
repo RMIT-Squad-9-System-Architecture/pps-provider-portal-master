@@ -2,7 +2,7 @@
 id: PLAN-M2-21
 tags: [planning, milestone-2, sprint-6, definition-of-done, pps]
 aliases: [Sprint 6 DoD]
-status: Draft
+status: In Progress
 created: 2026-12-27
 updated: 2026-12-27
 ---
@@ -23,7 +23,7 @@ updated: 2026-12-27
 | D3 | **Merge vào `main`** (merge commit) | **Luong Chi Bach** |
 | D4 | **Deploy xanh** | PIC |
 
-PIC không tự merge. Thử trên web thật là việc của testing task. Chi tiết theo [[sandbox/planning/plan-milestone-2/plan-m2-08-sprint-5-task-breakdown/05-definition-of-done|DoD Sprint 5]] (G1 → G8 trừ G4 vì đã chuyển sang testing task, B1 → B5, F1 → F2, SEC1 → SEC10). Nhánh đặt `feature/<owner>/s6-NN-<slug>`, khối nợ `fix/<owner>/i0x-td-<slug>`.
+PIC không tự merge. Thử trên web thật là việc của testing task. Chi tiết theo [[sandbox/planning/plan-milestone-2/plan-m2-08-sprint-5-task-breakdown/05-definition-of-done|DoD Sprint 5]] (G1 → G8 trừ G4 vì đã chuyển sang testing task, B1 → B5, F1 → F2, SEC1 → SEC10). Nhánh đặt `feature/<name>/i<x>`: mỗi domain một nhánh, **cùng tên ở mọi repo**, không tách nhánh hay PR nhỏ theo từng task.
 
 ## 2. Thêm cho Sprint 6
 
@@ -33,7 +33,7 @@ PIC không tự merge. Thử trên web thật là việc của testing task. Chi
 | Khối nợ | N2 | Đổi trạng thái ở note `08-technical-debt` của domain cùng ngày; nợ hạ tầng đổi ở `07-inf-td` và sổ gốc |
 | Khối nợ | N3 | Nợ không trả kịp phải ghi hạn mới hoặc lý do chấp nhận |
 | Tắt server (T01, T05) | R1 | Ghi giờ tắt, giờ phục hồi, request lỗi; giữ log hoặc ảnh Datadog cho report |
-| Testing | K1 | Người test tự sửa lỗi, merge, deploy, thử lại; mọi bước đạt và **không còn defect nào** |
+| Testing | K1 | Luong Chi Bach ghi mỗi lỗi thành một issue; **PIC của màn sửa**; Luong Chi Bach approve, merge, thử lại; mọi bước đạt và **không còn defect nào** |
 | Testing | K2 | Mỗi bước có ảnh hoặc log |
 | Bonus | X1 | Ghi rõ là bonus trong issue và report |
 

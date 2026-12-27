@@ -3,7 +3,7 @@ id: PLAN-M2-21
 tags: [planning, milestone-2, sprint-6, domain, pps]
 aliases: [I04 Sprint 6, Sprint 6 Discounts]
 domain: I04
-status: Draft
+status: In Progress
 created: 2026-12-27
 updated: 2026-12-27
 ---
@@ -11,7 +11,7 @@ updated: 2026-12-27
 
 > [!abstract] TL;DR
 > Code đã lên `main`. Chỉ còn tắt mock; phần trừ tiền Premium nằm ở I05 (S6-07).
-> **1 h · PIC đề xuất Tran Dinh Hai · Deadline 28/12 23:59**
+> **1 h · PIC Tran Dinh Hai · Deadline 28/12 23:59**
 
 **Điều hướng:** ⬆ [[sandbox/planning/plan-milestone-2/plan-m2-21-sprint-6-task-breakdown/02-screen-domains/00-index|🧩 Screen Domains]] · ← Prev [[sandbox/planning/plan-milestone-2/plan-m2-21-sprint-6-task-breakdown/02-screen-domains/03-properties|I03]] · Next → [[sandbox/planning/plan-milestone-2/plan-m2-21-sprint-6-task-breakdown/02-screen-domains/05-bookings|I05]]
 
@@ -25,7 +25,7 @@ Plan của domain: [[sandbox/planning/plan-milestone-2/plan-m2-14-i04-discounts/
 
 ## 2. Khối nợ I04-TD
 
-🔴 · PIC đề xuất Tran Dinh Hai · hạn 28/12 23:59 · 1 h · nguồn: [[sandbox/planning/plan-milestone-2/plan-m2-14-i04-discounts/08-technical-debt|Technical Debt]]
+🔴 · PIC Tran Dinh Hai · hạn 28/12 23:59 · 1 h · nguồn: [[sandbox/planning/plan-milestone-2/plan-m2-14-i04-discounts/08-technical-debt|Technical Debt]]
 
 **Trả ở Sprint 6**
 

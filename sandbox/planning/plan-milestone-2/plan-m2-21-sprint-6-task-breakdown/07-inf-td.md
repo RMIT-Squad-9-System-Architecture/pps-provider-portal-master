@@ -2,7 +2,7 @@
 id: PLAN-M2-21
 tags: [planning, milestone-2, sprint-6, technical-debt, infrastructure, pps]
 aliases: [INF-TD, Nợ hạ tầng Sprint 6]
-status: Draft
+status: In Progress
 created: 2026-12-27
 updated: 2026-12-27
 ---
@@ -29,7 +29,7 @@ updated: 2026-12-27
 | **INF-TD-10** Khóa nhánh `main` | Gói GitHub Free không cho khóa: CI đỏ vẫn bấm merge được | Code lỗi vào `main` và bị deploy | Giữ quy ước CI xanh mới merge | Không ai |
 | **INF-TD-11** HTTPS nội bộ | Gateway gọi các service bằng HTTP, trong khi thiết kế (D15 V5, D08) ghi HTTPS. Hiện chỉ có Tailscale mã hóa đường truyền giữa các máy | Lệch thiết kế; ai vào được bên trong máy thì đọc được request và token | Ký chứng chỉ cho Máy 1, 2, bật HTTPS cho từng service, cho Gateway tin CA nội bộ | Không ai |
 
-## 2. Xếp vào Sprint 6 (đề xuất)
+## 2. Xếp vào Sprint 6
 
 | Mã | PIC | Khi nào | Mã gốc |
 |---|---|---|---|

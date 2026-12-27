@@ -3,7 +3,7 @@ id: PLAN-M2-21
 tags: [planning, milestone-2, sprint-6, testing, pps]
 aliases: [T03 Properties & Search, Testing Properties & Search]
 domain: I03
-status: Draft
+status: In Progress
 created: 2026-12-27
 updated: 2026-12-27
 ---

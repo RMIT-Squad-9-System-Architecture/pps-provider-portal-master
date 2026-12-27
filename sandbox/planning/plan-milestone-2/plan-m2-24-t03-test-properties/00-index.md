@@ -12,7 +12,7 @@ updated: 2026-12-27
 > [!abstract] Phạm vi
 > Test màn Properties & Search trên web thật theo 9 bước ở [[sandbox/planning/plan-milestone-2/plan-m2-21-sprint-6-task-breakdown/09-testing-tasks/t03-properties|T03 trong PLAN-M2-21]]. Kết quả, bằng chứng và lỗi ghi trong folder này.
 
-**PIC:** Luong Chi Bach · **Deadline:** 31/12 23:59 · **Reviewer:** Tran Dinh Hai hoặc Tran Nhat Minh (đề xuất)
+**PIC:** Luong Chi Bach · **Deadline:** 31/12 23:59 · **Reviewer:** Tran Dinh Hai hoặc Tran Nhat Minh
 
 **Điều hướng:** ⬆ [[sandbox/planning/plan-milestone-2/00-index|Milestone 2 Planning]] · [[sandbox/status-tracking|Status Tracking]] · [[sandbox/planning/plan-milestone-2/plan-m2-21-sprint-6-task-breakdown/00-index|PLAN-M2-21]]
 

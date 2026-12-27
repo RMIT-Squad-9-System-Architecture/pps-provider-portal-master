@@ -3,7 +3,7 @@ id: PLAN-M2-21
 tags: [planning, milestone-2, sprint-6, testing, pps]
 aliases: [T05 Bookings, Testing Bookings]
 domain: I05
-status: Draft
+status: In Progress
 created: 2026-12-27
 updated: 2026-12-27
 ---

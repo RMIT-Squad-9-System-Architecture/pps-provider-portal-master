@@ -3,7 +3,7 @@ id: PLAN-M2-21
 tags: [planning, milestone-2, sprint-6, domain, pps]
 aliases: [I02 Sprint 6, Sprint 6 Tổng quan & thông báo]
 domain: I02
-status: Draft
+status: In Progress
 created: 2026-12-27
 updated: 2026-12-27
 ---
@@ -11,7 +11,7 @@ updated: 2026-12-27
 
 > [!abstract] TL;DR
 > Chưa làm ở Sprint 5. Chỉ gom dữ liệu của I03, I05, I06, I07, không cần service mới.
-> **3.5 h · PIC đề xuất Luong Chi Bach · Deadline 31/12 23:59**
+> **3.5 h · PIC Luong Chi Bach · Deadline 31/12 23:59**
 
 **Điều hướng:** ⬆ [[sandbox/planning/plan-milestone-2/plan-m2-21-sprint-6-task-breakdown/02-screen-domains/00-index|🧩 Screen Domains]] · ← Prev [[sandbox/planning/plan-milestone-2/plan-m2-21-sprint-6-task-breakdown/02-screen-domains/01-auth-profile|I01]] · Next → [[sandbox/planning/plan-milestone-2/plan-m2-21-sprint-6-task-breakdown/02-screen-domains/03-properties|I03]]
 
@@ -25,7 +25,7 @@ Plan của domain: [[sandbox/planning/plan-milestone-2/plan-m2-12-i02-dashboard-
 
 ## 2. Việc Sprint 6
 
-| ID | Việc | US | Mức | PIC đề xuất | Deadline | Giờ |
+| ID | Việc | US | Mức | PIC | Deadline | Giờ |
 |---|---|---|---|---|---|---|
 | S5-26 | Tổng quan nối API: công suất, điểm, gói PMS | Epic M2-11 | 🔴 | Luong Chi Bach | 31/12 23:59 | 2 h |
 | S5-27 | Chuông nối API: booking chờ, PMS sắp hết hạn, đánh giá mới | Epic M2-11 | 🔴 | Luong Chi Bach | 31/12 23:59 | 1.5 h |
