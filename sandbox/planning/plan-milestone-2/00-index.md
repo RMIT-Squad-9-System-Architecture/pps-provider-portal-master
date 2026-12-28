@@ -45,7 +45,7 @@ aliases: [Milestone 2 Planning]
 | PLAN-M2-32 | [[sandbox/planning/plan-milestone-2/plan-m2-32-inf-td-04-datadog-metrics/00-index\|INF-TD-04 Số đo lên Datadog]] | Luong Chi Bach làm, hạn 02/01; ⚪ mới tạo khung |
 | PLAN-M2-33 | [[sandbox/planning/plan-milestone-2/plan-m2-33-inf-td-05-datadog-plan/00-index\|INF-TD-05 Gói Datadog]] | Luong Chi Bach làm, hạn 28/12; ⚪ mới tạo khung |
 | PLAN-M2-34 | [[sandbox/planning/plan-milestone-2/plan-m2-34-inf-td-11-internal-https/00-index\|INF-TD-11 HTTPS từ Gateway tới service]] | Luong Chi Bach làm, hạn 05/01; ⚪ mới tạo khung |
-| PLAN-M2-35 | [[sandbox/planning/plan-milestone-2/plan-m2-35-pms-agentic-workflow/00-index\|PMS Agentic Workflow]] | Đề xuất workflow, task breakdown, onboarding và agent kit để các squad cùng làm PMS; ⚪ Draft |
+| PLAN-M2-35 | [PMS Agentic Workflow](https://github.com/RMIT-Squad-9-System-Architecture/pms-master/tree/main/sandbox/planning/plan-milestone-2/plan-m2-02-pms-agentic-workflow) | Đề xuất workflow, task breakdown, onboarding và agent kit để các squad cùng làm PMS; ⚪ Draft · chuyển sang `pms-master` (PLAN-PMS-M2-02) ngày 2026-12-28 |
 
 ## 🔗 Liên kết kiến thức
 - [[assignment-requirements/milestone-2/01-milestone-2-overview|Milestone 2 Overview]]
