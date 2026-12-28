@@ -34,7 +34,7 @@ updated: 2026-12-25
 | S11 Secret, bảo mật nội bộ | 6 / 7 | 🟡 | S11-1 → S11-6 xong 2026-12-19 (pps-deploy#20 → #23); S11-7 còn kiểm đăng nhập thật khi feature token lên `main` |
 | S12 Dịch vụ ngoài | 4 / 5 | ✅ | Xong 2026-12-19: email Resend (pps-deploy#24), Google OAuth client; PayPal ghi nợ TD-07, trang `/privacy` TD-08 |
 | S13 Backup, trước demo | 0 / 4 | ⚫ | Người dùng bỏ 2026-12-19: 15 database trên Máy 6 chưa có dòng dữ liệu nào (chỉ bảng Flyway tạo), mất thì Flyway dựng lại. Job backup hằng đêm lên R2 vẫn chạy. Khi có dữ liệu demo thì mở lại guide S13 (khóa bucket, cảnh báo, chụp ổ đĩa Máy 6 trước demo) |
-| PQ | 19 / 21 | 🟡 | PQ-804 (chỉ nghiệp vụ PMS); PQ-821 để mở, ghi nợ TD-06 |
+| PQ | 21 / 22 | 🟡 | PQ-821 để mở, ghi nợ TD-06. PQ-804 chốt 2026-12-27 (D18 §2.1) |
 
 ## P1. Khởi tạo repo
 

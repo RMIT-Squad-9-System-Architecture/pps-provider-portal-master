@@ -72,6 +72,18 @@ Ngoài module, mỗi CP làm connector (search, booking, rating), mỗi PP làm 
 
 Mỗi portal chỉ nối broker của squad mình. PMS là client của cả hai broker và chở message qua lại (PM4). Vì vậy độ phức tạp nằm trong PMS, còn 4 team chỉ phải nối một broker.
 
+### 2.1. Cấu trúc code `pms-service` (PQ-804, chốt 2026-12-27)
+
+Tran Nhat Minh chốt phần cấu trúc code. Code ở [pms-service PR #4](https://github.com/RMIT-Squad-9-System-Architecture/pms-service/pull/4), chờ review.
+
+| Package | Nội dung |
+|---|---|
+| `common` | Phần dùng chung, không phụ thuộc module nào |
+| `listing`, `search`, `booking`, `rating` | Một module mỗi team, các lớp `consumer` → `service` → `domain` ← `repository` |
+| `booking.payment` | Luật thanh toán của contract part 4 (Squad 4); Booking Relay chỉ gọi qua interface `PaymentRules` |
+
+Một PostgreSQL, mỗi module một schema và một lịch sử Flyway riêng (`booking.payment` có lịch sử riêng trong schema `booking`). Module không import class của module khác: build đỏ nếu vi phạm. Lý do và lựa chọn đã loại: [[design-rationales/integration-design-rationales/04-pms-shared-design-d18-rationale|Rationale tích hợp 04]].
+
 ## 3. Dữ liệu đi qua PMS
 
 | Dữ liệu | PMS giữ gì | Từ đâu | Ghi chú |

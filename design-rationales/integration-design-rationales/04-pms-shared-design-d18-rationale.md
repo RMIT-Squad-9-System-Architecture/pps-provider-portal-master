@@ -136,6 +136,16 @@ created: 2026-11-28
 | D18-20 | ✅ Tran Dinh Hai 2026-12-01 · ⏳ Team 18, Squad 10 (`pms-master` PR #11) |
 | Bản nháp PMS contract phần Provider Portals | 🟡 Bách review lần 1 ngày 2026-11-29 (PR #100), đã sửa theo review |
 
+## Cấu trúc code `pms-service` (PQ-804)
+
+**Quyết định (Tran Nhat Minh, 2026-12-27):** một Maven module, chia package theo module nghiệp vụ; mỗi module một schema và một lịch sử Flyway; ArchUnit kiểm ranh giới; thanh toán của Booking Relay đứng sau interface `PaymentRules`. Code ở [pms-service PR #4](https://github.com/RMIT-Squad-9-System-Architecture/pms-service/pull/4), chờ review.
+
+| Lựa chọn đã loại | Vì sao |
+|---|---|
+| Mỗi module một Maven module | Thêm cấu hình build cho 4 team trong thời gian còn lại; ArchUnit đủ giữ ranh giới |
+| Một bộ migration chung | Bốn team đánh số version đụng nhau |
+| Squad 4 sửa thẳng code Booking Relay | Hai squad sửa cùng file; interface tách được việc và review |
+
 ## 🔗 Liên kết kiến thức
 - [[design-rationales/integration-design-rationales/02-pms-shared-design-rationale|PMS Shared Design Rationale]]
 - [[design-rationales/integration-design-rationales/03-messaging-integration-rationale|Messaging & Integration Rationale]]
