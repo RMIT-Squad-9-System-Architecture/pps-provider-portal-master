@@ -5,18 +5,19 @@ aliases: [T01 Auth & Profile, Testing Auth & Profile]
 domain: I01
 status: In Progress
 created: 2026-12-27
-updated: 2026-12-27
+updated: 2026-12-29
 ---
 # 🧪 T01 Test Auth & Profile
 
 > [!abstract] TL;DR
 > 9 bước thử trên web thật.
-> **3 h · PIC Luong Chi Bach · 02/01**
+> **3 h · PIC Luong Chi Bach · 06/01**
 
 **Điều hướng:** ⬆ [[sandbox/planning/plan-milestone-2/plan-m2-21-sprint-6-task-breakdown/09-testing-tasks/00-index|🧪 Testing Tasks]] · Next → [[sandbox/planning/plan-milestone-2/plan-m2-21-sprint-6-task-breakdown/09-testing-tasks/t02-dashboard-notifications|T02]]
 
 ## 1. Bắt đầu khi
 
+- [ ] Đã trả hết nợ của Sprint 6, gồm INF-TD-11 (chốt 29/12)
 - [ ] I01-TD xong, INF-TD-02 đã bật
 
 ## 2. Setup

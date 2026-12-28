@@ -4,7 +4,7 @@ tags: [moc, planning, milestone-2, sprint-6, technical-debt, infrastructure, pps
 aliases: [PLAN-M2-31, INF-TD-03 Hải setup laptop]
 status: Draft
 created: 2026-12-27
-updated: 2026-12-27
+updated: 2026-12-29
 ---
 # 🧾 PLAN-M2-31 - INF-TD-03 Hải setup laptop (Mục lục)
 
@@ -23,4 +23,4 @@ updated: 2026-12-27
 
 ## 📊 Trạng thái
 
-⬜ Chưa bắt đầu. Có PR thì thêm `02-pr-review/`, lúc deploy thì thêm `03-rollout/`, theo mẫu PLAN-M2-29.
+⬜ Chưa có bằng chứng đã làm, hạn 28/12 đã qua, issue #323 còn mở (kiểm 29/12). Khi các việc khác chuyển sang Luong Chi Bach 29/12, nợ này ở lại với Tran Dinh Hai vì phải cài trên laptop của Tran Dinh Hai. Có PR thì thêm `02-pr-review/`, lúc deploy thì thêm `03-rollout/`, theo mẫu PLAN-M2-29.

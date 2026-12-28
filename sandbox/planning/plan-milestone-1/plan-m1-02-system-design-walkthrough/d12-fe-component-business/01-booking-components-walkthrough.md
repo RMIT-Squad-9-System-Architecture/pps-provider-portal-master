@@ -37,7 +37,7 @@ created: 2026-11-25
 | [[sandbox/handoffs/handoffs-milestone-1/ho-m1-03-d04-data-model-erd-conventions/04-state-machines#SM-08 Reservation status\|SM-08]], SM-09, SM-11 | Trạng thái booking, escrow, tiền | ✅ / đề xuất theo từng dòng |
 | PQ-37, A13 | Luật lễ tân hủy từ ngày check-in; lễ tân dùng tài khoản provider | ✅ |
 | PQ-24 | Danh sách của lễ tân truy vấn cả hai shard | ✅ |
-| PQ-13, PQ-43 | Booking đối tác `PARTNER_COLLECTED` | ✅ |
+| PQ-13, PQ-43 | Booking đối tác `OWNER_COLLECTED` (contract PMS phần 4 (bản 18/12), thay `PARTNER_COLLECTED`) | ✅ |
 | D07, D09 | Mã lỗi, `504`, quy tắc phụ thuộc, tên container | ✅ PQ-61, PQ-58 (2026-11-28) |
 | D10 | API Booking | ✅ D10 xác nhận API của §5 (PQ-60, 2026-11-26), xem [[technical-documents/c4/04-component-booking-service#4. API REST cho frontend (PQ-60)\|C4 L3 Booking Service §4]] |
 
@@ -197,7 +197,7 @@ sequenceDiagram
 | Tiền `PENDING` | "Đang chuyển" - booking vẫn giữ trạng thái của nó (PP-MONEY-M03) |
 | Tiền `FAILED` | Lý do từ PayPal và nút Thử lại |
 | Booking đã hủy, tiền đang hoàn | Tách hai dòng: "Đã hủy" và "Đang hoàn tiền" |
-| `PARTNER_COLLECTED` | "Nền tảng đối tác thu tiền"; không có nút tiền |
+| `OWNER_COLLECTED` | "Provider Portal thu tiền"; không có nút tiền |
 | `SIMULATED` | Không hiện escrow |
 
 **Ngôn ngữ (F11):** mọi chữ trên các màn hình này lấy qua `useT` ở tầng UI; mã lỗi của API dịch bằng khóa `errors.<code>`; tiền và ngày định dạng theo ngôn ngữ nhưng ngày ở vẫn theo múi giờ của branch. Không đổi component, API hay luồng duyệt. Chi tiết: [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d09-frontend-container/02-i18n-design|D09 i18n]].

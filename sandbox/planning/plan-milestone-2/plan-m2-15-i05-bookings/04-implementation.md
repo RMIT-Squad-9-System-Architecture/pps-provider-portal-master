@@ -57,18 +57,19 @@ Từ I01: S5-07, S5-09, S5-22 đã có trên `main`. Cần từ CP: topic `rs.bo
 | `service/BookingCancellation` | Việc chung khi hủy: nhả phòng, tạo khoản hoàn, báo CP |
 | `service/EscrowService` | Gửi khoản hoàn sang PayPal, hỏi lại khi không có trả lời |
 | `service/ReplicaProjectionService` | Kiểm và lưu bản sao provider, chi nhánh, phòng |
-| `worker/CpRequestListener` | Nhận tin của CP, gửi trả lời |
-| `worker/ReplicaListener` | Nhận event của PP, chọn nước |
-| `worker/BookingScheduler` | Hẹn giờ gửi và hỏi lại khoản hoàn |
-| `worker/OutboxRelay` | Mỗi giây gửi outbox lên Kafka |
-| `worker/InventoryCalendar` | Mỗi đêm gửi lại inventory của phòng vừa có kỳ ở kết thúc |
-| `worker/BookingSeeder` | Dữ liệu mẫu |
-| `helper/BookingEvents` | Tạo nội dung inventory, outcome, câu trả lời |
-| `helper/FencedSender`, `KafkaSender` | Gửi Kafka: outbox có `transactional.id`, câu trả lời thì không |
-| `helper/MessageQuarantine`, `BookingKey`, `BookingCursor` | Cách ly tin sai, khóa chống trùng, phân trang |
-| `dto/CpRequests`, `CpAnswer` | Mẫu tin của CP, kiểm trường bắt buộc |
-| `client/PayPalGateway`, `SimulatedPayPalClient` | Ngắt mạch `paypal`; PayPal giả tới TD-07 |
-| `domain/booking`, `room`, `money`, `sharding`, `error` | Dữ liệu và luật, chia nhóm theo D10 |
+| `listener/CpRequestListener` | Nhận tin của CP, gửi trả lời |
+| `listener/ReplicaListener` | Nhận event của PP, chọn nước |
+| `scheduler/BookingScheduler` | Hẹn giờ gửi và hỏi lại khoản hoàn, kiểm tiền của khách squad khác |
+| `messaging/OutboxRelay` | Mỗi giây gửi outbox lên Kafka |
+| `scheduler/InventoryCalendar` | Mỗi đêm gửi lại inventory của phòng vừa có kỳ ở kết thúc |
+| `seed/BookingSeeder` | Dữ liệu mẫu |
+| `messaging/BookingEvents` | Tạo nội dung inventory, outcome, câu trả lời |
+| `messaging/FencedSender`, `KafkaSender` | Gửi Kafka: outbox có `transactional.id`, câu trả lời thì không |
+| `messaging/MessageQuarantine`; `service/BookingKey`, `BookingCursor` | Cách ly tin sai, khóa chống trùng, phân trang |
+| `dto/message/CpRequests`, `CpAnswer` | Mẫu tin của CP, kiểm trường bắt buộc |
+| `client/paypal/PayPalGateway`, `HttpPayPalClient` | Ngắt mạch `paypal`; gọi PayPal Sandbox. Bản giả chỉ còn trong test |
+| `service/OwnerPaymentService` | Thu và hoàn tiền của khách squad khác |
+| `domain/enums`, `model`, `exception` | Dữ liệu và luật, chia theo loại |
 | `repository/InventoryRepository` | Khóa phòng, số phòng giữ theo đêm |
 | `repository/RequestLogRepository` | Lưu câu trả lời để gửi lại |
 | `config/KafkaConsumerConfig` | Lỗi database, Kafka thì thử lại tới khi được; tin sai của CP vào bảng `message_quarantine`, tin sai của PP vào `.dlt` |

@@ -4,7 +4,7 @@ design: D14
 tags: [planning, milestone-1, design-walkthrough, sequence, pps]
 aliases: [D14 Walkthrough, Feature Flow Traces Walkthrough]
 status: in-progress
-updated: 2026-11-27
+updated: 2026-12-28
 ---
 # D14 - Walkthrough truy vết luồng tính năng
 
@@ -116,7 +116,7 @@ CL-02 xác nhận công nghệ FTS. Ngưỡng, B1 và cờ vận hành là ✅ P
 |---|---|
 | 1–4 | Shared PMS gửi `pms.reservation.create.request`. Relay tra `pms_booking_id` trước, kiểm publication `PUBLISHED` và gói `ACTIVE` còn hạn cho yêu cầu mới (yêu cầu mới còn phải chưa qua `deadlineAt` và khóa chưa bị đóng, 📝 PQ-55; yêu cầu quá hạn thì lưu dòng khóa đã đóng rồi trả `BOOKING_NOT_FOUND`, ✅ D18-14), rồi ghi `RECEIVED` và request chờ. |
 | 5–6 | Relay gửi `pp.pms.booking-create.request` tới Booking, giữ nguyên `correlationId` của chặng Shared PMS. Booking dùng khóa nguồn để xác định shard và UUIDv5 như WT-11. |
-| 7–12 | Booking tạo booking có `payment_mode = PARTNER_COLLECTED` và trả `pp.pms.booking-create.response`. Booking Reply Listener chuyển kết quả. Relay ghi `FORWARDED` và `booking_id`, commit, rồi trả PMS qua Kafka với cùng `correlationId`. |
+| 7–12 | Booking tạo booking có `payment_mode = OWNER_COLLECTED` và trả `pp.pms.booking-create.response`. Booking Reply Listener chuyển kết quả. Relay ghi `FORWARDED` và `booking_id`, commit, rồi trả PMS qua Kafka với cùng `correlationId`. |
 | 13–14 | Booking hết ngân sách chặng nội bộ thì Relay trả retryable nếu còn đường trả. Shared PMS dự kiến gửi lại một lần sau 1 s với cùng khóa. |
 
 Booking đối tác tự thu tiền ✅ PQ-13/43. Giao thức ngoài, ngân sách PMS 3 s mỗi lần và chặng trong tối đa 2 s là 📝 PQ-42/52. Quy tắc dữ liệu ✅ PQ-48. Kết quả chưa biết 📝 PQ-55 (CP đồng ý 2026-11-28, chờ Squad 10): Booking Relay trong PMS hỏi lại cùng khóa; PP không tạo booking sau `deadlineAt` và trả kết quả đã lưu hoặc `BOOKING_NOT_FOUND`. [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d11-be-component-room-catalogue-pms/01-pms-integration-walkthrough#4. Create từ PMS|D11 §4]] · [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d10-be-component-reservation-payment/01-booking-service-walkthrough#5. Ba cặp request/response với PMS Integration|D10 §5]] · [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d06-messaging-integration/01-messaging-integration-walkthrough#4.1. Thời gian chờ và gửi lại theo luồng|D06 §4.1]]

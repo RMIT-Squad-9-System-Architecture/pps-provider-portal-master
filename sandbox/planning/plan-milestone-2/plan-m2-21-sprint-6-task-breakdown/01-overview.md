@@ -4,12 +4,12 @@ tags: [planning, milestone-2, sprint-6, overview, pps]
 aliases: [PLAN-M2-21 Overview, Sprint 6 Overview]
 status: In Progress
 created: 2026-12-27
-updated: 2026-12-27
+updated: 2026-12-29
 ---
 # 🧭 PLAN-M2-21 Overview - Sprint 6
 
 > [!abstract] TL;DR
-> Cuối Sprint 5: I01, I03 → I06 đã lên `main`; **I07 và I02 chưa làm**. Sprint 6 làm nốt, trả 24 nợ: hết 02/01, riêng PMS hết 07/01.
+> Cuối Sprint 5: I01, I03 → I06 đã lên `main`; **I07 và I02 chưa làm**. Sprint 6 làm nốt, trả hết 24 nợ (05/01) rồi mới test một đợt 06/01 → 07/01.
 
 **Điều hướng:** [[sandbox/planning/plan-milestone-2/plan-m2-21-sprint-6-task-breakdown/00-index|🏠 PLAN-M2-21]] · Next → [[sandbox/planning/plan-milestone-2/plan-m2-21-sprint-6-task-breakdown/02-screen-domains/00-index|Screen Domains]]
 
@@ -27,14 +27,14 @@ updated: 2026-12-27
 
 ## 2. Sprint goal
 
-> [!important] Hết 02/01, phần PMS hết 07/01
+> [!important] Trả hết nợ 05/01, test xong 07/01, sửa lỗi 08/01
 > Bảy domain chạy bằng API thật; search, booking, rating và PMS chạy trọn vòng với CP và Shared PMS; tắt một instance thì hệ thống vẫn chạy; mọi nợ có hạn Sprint 6 đã trả.
 
 ## 3. Lịch
 
 Xem [[sandbox/planning/plan-milestone-2/plan-m2-21-sprint-6-task-breakdown/08-gantt|Gantt]].
 
-**Luật cắt:** tới hết 01/01 mà còn việc 🔴 thì dừng việc 🟡 và 🎁, chuyển sang Sprint 7. Sau 09/01 chỉ sửa lỗi chặn demo (PLAN-M2-03).
+**Luật cắt:** tới hết 02/01 mà còn việc 🔴 thì cắt việc 🟡 và 🎁 sang Sprint 7 theo thứ tự S6-04, 06 → S6-10 (phần chuyển tiền), để 06/01 vẫn bắt đầu test. Sau 09/01 chỉ sửa lỗi chặn demo (PLAN-M2-03).
 
 ## 4. Rủi ro
 
@@ -43,7 +43,8 @@ Xem [[sandbox/planning/plan-milestone-2/plan-m2-21-sprint-6-task-breakdown/08-ga
 | Shared PMS chưa có nghiệp vụ, `pms-service` mới có khung | Tran Nhat Minh tự xử lý, làm thật hoặc dùng mock, có trước 04/01 (PQ-2101) |
 | PayPal kẹt mã SMS (INF-TD-01) | Thử từ 28/12; tới 31/12 chưa được thì giữ PayPal giả và bỏ S6-10 |
 | Bật ACL Kafka làm CP mất kết nối | Đặt principal trước, báo CP, bật authorizer ngoài giờ demo, có cách tắt lại |
-| Minh 40.5 h, Hải 52.5 h có Tết dương lịch | Bắt đầu từ 28/12; luật cắt ở mục 3 |
+| Bách 84.5 h, Minh 40.5 h, có Tết dương lịch | Bách khoảng 8 h mỗi ngày tới 07/01; luật cắt ở mục 3 |
+| Test dồn vào 06/01 → 07/01 nên lỗi lộ muộn, chỉ còn 08/01 → 09/01 để sửa | Mỗi khối nợ vẫn phải có test tự động hoặc bằng chứng riêng trước khi merge (DoD N1) |
 
 ## 5. Không thuộc Sprint 6
 

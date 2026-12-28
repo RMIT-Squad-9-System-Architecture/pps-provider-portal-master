@@ -30,7 +30,7 @@ Hình Excalidraw D03 và ERD v0.2 chưa vẽ lại theo D05; chỗ khác thì D0
 | PQ-119 (PLAN-M2-01) | Mọi DB, Redis, Elasticsearch ở Máy 6 (phương án (d)) | ✅ Chốt 2026-11-25 |
 | PQ-23, PQ-24, PQ-26 | Định tuyến `roomId`, danh sách booking lễ tân (fan-out 2 shard), đọc lại directory một lần khi cache sai ([[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/04-closed-history\|Đã chốt]]) | ✅ Chốt 2026-11-24 |
 | PQ-51 | Tên provider, branch, phòng bằng chữ Latin hoặc Thái; `q` tiếng Thái tách bằng ICU4J trong Search Service ([[design-rationales/architecture-design-rationales/06-data-storage-strategy-rationale\|Rationale 06 Q3]]) | ✅ Chốt 2026-11-25; cách khớp duyệt 2026-11-30 (PQ-48) |
-| PQ-43 | `room_directory_replica` ở Booking; cột thanh toán cho `NULL` khi `PARTNER_COLLECTED` ([[design-rationales/architecture-design-rationales/03-data-model-per-service-rationale\|Rationale R15]]) | ✅ Chốt 2026-11-25 |
+| PQ-43 | `room_directory_replica` ở Booking; cột thanh toán cho `NULL` khi `OWNER_COLLECTED` (tên cũ `PARTNER_COLLECTED`) ([[design-rationales/architecture-design-rationales/03-data-model-per-service-rationale\|Rationale R15]]) | ✅ Chốt 2026-11-25 |
 | PQ-48 | Giao thức G1 → G11 ([[design-rationales/architecture-design-rationales/06-data-storage-strategy-rationale\|Rationale 06]] §3) | ✅ Team PP duyệt 2026-11-30 |
 | PQ-62 | Ngân sách CPU Máy 6, ngưỡng ES → B1 (G12), ngưỡng vận hành | ✅ Team PP duyệt 2026-11-30; số ước tính, đo ở GĐ2 |
 

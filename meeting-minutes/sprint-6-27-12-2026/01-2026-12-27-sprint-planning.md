@@ -115,6 +115,11 @@ dọn trong thư mục controleer sao lại để APIError Record --> phải né
 | 25 | T05: Test Bookings | Luong Chi Bach | 2027-01-03, 23:59 | 5 h | [#331](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/331) |
 | 26 | T06: Test Ratings & Event | Luong Chi Bach | 2027-01-03, 23:59 | 2.5 h | [#332](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/332) |
 
+> [!note] Đổi sau họp (Luong Chi Bach quyết định)
+> - 28/12: S6-17, S6-10, INF-TD-01 chuyển từ Tran Dinh Hai sang Luong Chi Bach.
+> - 29/12: mọi việc còn lại của Tran Dinh Hai chuyển sang Luong Chi Bach, trừ INF-TD-03. Trả hết nợ rồi mới test một đợt.
+> - Bảng trên giữ nguyên như lúc họp; PIC và deadline mới ở [[sandbox/planning/plan-milestone-2/plan-m2-21-sprint-6-task-breakdown/08-gantt|Gantt]].
+
 ## 7. Blockers cần escalate
 
 - Báo CP trước khi bật quyền Kafka ([#322](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/322)) và trước khi tắt một bản Booking để test ([#331](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/331)).

@@ -4,12 +4,12 @@ tags: [planning, milestone-2, sprint-6, dependencies, pps]
 aliases: [Sprint 6 Dependencies, PLAN-M2-21 Dependencies]
 status: In Progress
 created: 2026-12-27
-updated: 2026-12-27
+updated: 2026-12-29
 ---
 # 🔗 Sprint 6 - Phụ thuộc và thứ tự làm
 
 > [!abstract] TL;DR
-> I07 chờ nhiều nhất: I03, I05 và Shared PMS. Trong các khối nợ, I03-TD phải làm trước I05-TD và I06-TD.
+> I07 chờ nhiều nhất: I03, I05 và Shared PMS. Trong các khối nợ, I03-TD phải làm trước I05-TD và I06-TD; INF-TD-11 trả cuối cùng, xong mới test T01 → T07.
 
 **Điều hướng:** [[sandbox/planning/plan-milestone-2/plan-m2-21-sprint-6-task-breakdown/00-index|🏠 PLAN-M2-21]] · ← Prev [[sandbox/planning/plan-milestone-2/plan-m2-21-sprint-6-task-breakdown/03-github-backlog|GitHub Backlog]] · Next → [[sandbox/planning/plan-milestone-2/plan-m2-21-sprint-6-task-breakdown/05-definition-of-done|DoD]]
 
@@ -33,8 +33,9 @@ updated: 2026-12-27
 | INF-TD-04 | I03, I05 | Search, Kafka, outbox chạy trên `main` thì mới có gì để đo | ✅ Đã lên `main` 27/12 |
 | INF-TD-04 | INF-TD-05 | Biết gói Datadog cho gửi bao nhiêu số đo riêng | Chưa xem gói |
 | INF-TD-04 | INF-TD-02 | Tài khoản Kafka chỉ đọc để đo tin dồn | Chưa có |
-| T01 → T07 | Màn tương ứng | Mọi việc và nợ của màn đã merge, deploy | Xem [[sandbox/planning/plan-milestone-2/plan-m2-21-sprint-6-task-breakdown/09-testing-tasks/00-index\|Testing Tasks]] |
-| INF-TD-11 | T01 → T06 | Các màn đã chạy ổn bằng HTTP rồi mới đổi | Chưa làm |
+| T01 → T06 | **Mọi khối nợ**, kể cả INF-TD-11, và mọi việc của I01 → I06 | Test một đợt, không phải thử lại vì nợ trả sau (chốt 29/12) | Xem [[sandbox/planning/plan-milestone-2/plan-m2-21-sprint-6-task-breakdown/09-testing-tasks/00-index\|Testing Tasks]] |
+| T07 | I07, INF-TD-11 | PMS đã merge, deploy | Chưa làm |
+| INF-TD-11 | Các khối nợ và việc khác của I01 → I06 | Đổi cách gọi mọi service nên trả cuối, ngay trước đợt test | Chưa làm |
 | INF-TD-03, 06 → 10 | Không chờ ai | Cũng không ai chờ | Xem [[sandbox/planning/plan-milestone-2/plan-m2-21-sprint-6-task-breakdown/07-inf-td\|INF-TD]] |
 
 TD-I03-03 và TD-I05-10 là một việc nằm ở cả hai service, phải làm cùng nhau. I04-TD không chờ khối nợ nào.

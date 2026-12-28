@@ -14,9 +14,9 @@ updated: 2026-12-27
 
 | Mục | Nội dung |
 |---|---|
-| PR | [pps-deploy#30](https://github.com/RMIT-Squad-9-System-Architecture/pps-deploy/pull/30), commit `6c799da` |
+| PR | [pps-deploy#30](https://github.com/RMIT-Squad-9-System-Architecture/pps-deploy/pull/30), commit `9d0120a` |
 | Đã đọc | Cả 4 file, `build-env.sh`, `deploy.yml`, bước đưa `.env` lên máy |
-| Điểm ổn | Chỉ có tên biến, không có key trong PR. Máy 1 và Máy 2 giống nhau. Thiếu key thì Booking vẫn chạy, hoàn tiền là giả lập |
+| Điểm ổn | Chỉ có tên biến, không có key trong PR. Máy 1 và Máy 2 giống nhau. Thiếu key thì Booking vẫn chạy, khoản hoàn nằm chờ |
 | Chưa kiểm | Không tự chạy lại `docker compose config`; dựa vào CI xanh và mô tả PR |
 
 ## Comment

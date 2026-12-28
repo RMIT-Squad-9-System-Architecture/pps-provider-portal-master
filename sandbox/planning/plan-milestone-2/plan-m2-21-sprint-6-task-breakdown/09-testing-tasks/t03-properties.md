@@ -5,18 +5,19 @@ aliases: [T03 Properties & Search, Testing Properties & Search]
 domain: I03
 status: In Progress
 created: 2026-12-27
-updated: 2026-12-27
+updated: 2026-12-29
 ---
 # 🧪 T03 Test Properties & Search
 
 > [!abstract] TL;DR
 > 9 bước thử trên web thật.
-> **3 h · PIC Luong Chi Bach · 31/12**
+> **3 h · PIC Luong Chi Bach · 06/01**
 
 **Điều hướng:** ⬆ [[sandbox/planning/plan-milestone-2/plan-m2-21-sprint-6-task-breakdown/09-testing-tasks/00-index|🧪 Testing Tasks]] · ← Prev [[sandbox/planning/plan-milestone-2/plan-m2-21-sprint-6-task-breakdown/09-testing-tasks/t02-dashboard-notifications|T02]] · Next → [[sandbox/planning/plan-milestone-2/plan-m2-21-sprint-6-task-breakdown/09-testing-tasks/t04-discounts|T04]]
 
 ## 1. Bắt đầu khi
 
+- [ ] Đã trả hết nợ của Sprint 6, gồm INF-TD-11 (chốt 29/12)
 - [ ] I03 và I03-TD xong
 
 ## 2. Setup

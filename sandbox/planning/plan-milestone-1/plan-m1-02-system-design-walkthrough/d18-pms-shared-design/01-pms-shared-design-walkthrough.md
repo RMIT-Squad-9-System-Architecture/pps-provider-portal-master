@@ -38,11 +38,11 @@ created: 2026-11-28
 | Nguồn | Nội dung dùng cho D18 | Trạng thái |
 |---|---|---|
 | Forum D02 §1b ([[assignment-requirements/forum-qna/discussion-02/03-interpretation\|Interpretation]]) | Hai squad cùng xây PMS, cả 4 team góp và nối vào; PP publish phòng; được dùng mock khi squad đối tác trễ; mỗi squad giữ một bản PMS contract | ✅ Giảng viên trả lời |
-| PQ-12, PQ-13 | PMS giữ bản sao phòng, chuyển booking về PP chủ phòng; booking của squad đối tác là `PARTNER_COLLECTED` | ✅ Chốt 2026-11-24 |
+| PQ-12, PQ-13 | PMS giữ bản sao phòng, chuyển booking về PP chủ phòng; booking của squad đối tác là `PARTNER_COLLECTED`, nay thay bằng `OWNER_COLLECTED` | ✅ Chốt 2026-11-24 · 🔁 contract PMS phần 4 (bản 18/12) |
 | PM1 → PM13 (PQ-31 → PQ-34, PQ-36, PQ-41) | Host, module, broker, topic, thời gian, dữ liệu, rating, gói, `cityCode`, tiền chiều ngược | ✅ PP chốt đề xuất 2026-11-25 · ✅ CP đồng ý 2026-11-25 kèm điều kiện · ⏳ Squad 10 |
 | Điều kiện của Team 18 (PMS plan 0.1 §5, §7) | User Kafka của PMS chỉ có ACL trên `pms.*` và chỉ nhận từ Máy 5; module dự phòng trong mock; CP hoàn tiền booking đối tác | ✅ Team 17 đồng ý (2026-11-28) |
 | PQ-55 | Booking qua PMS khi chưa biết kết quả | ✅ CP đồng ý 2026-11-28, Tran Dinh Hai chấp nhận 4 điều kiện · ⏳ Squad 10 |
-| D18-1 → D18-4 | Hủy khi create đang chạy, rating theo provider, gia hạn trước, `PARTNER_COLLECTED` | ✅ Tran Dinh Hai 2026-11-28 |
+| D18-1 → D18-4 | Hủy khi create đang chạy, rating theo provider, gia hạn trước, `PARTNER_COLLECTED` (D18-4 đã được thay bằng `OWNER_COLLECTED`) | ✅ Tran Dinh Hai 2026-11-28 |
 | D18-5, D18-6 | Outcome khi hủy nhận `BOOKING_NOT_FOUND`, cảnh báo từ log cho khóa treo | ✅ Tran Dinh Hai 2026-11-29 (review của Bách ở PR #100) · ✅ Team 18 xác nhận D18-5 2026-11-30 (`trandat1305`, `pms-master` PR #6) |
 | D18-7 → D18-12 | Nguồn dữ liệu đăng phòng (PQ-64), lưu báo giá đối tác, hủy sau khi trả phòng, tên mã lỗi, xóa thông tin khách ở PMS, bản ghi thanh toán | ✅ Tran Dinh Hai 2026-11-29 · ⏳ CP, Squad 10 |
 | D18-13 | Mỗi lượt tạo booking kết thúc bằng đúng một `CREATE_RESOLVED` (K88 của CP) | ✅ Tran Dinh Hai 2026-11-30 · ⏳ Squad 10 |
@@ -118,7 +118,7 @@ Ví dụ: khách của CP Squad 10 đặt phòng của một provider PP Squad 9
 | Bước | Ở PP chủ phòng | Nguồn |
 |---|---|---|
 | Báo giá | PMS Integration không tạo dòng forwarded booking; Booking tính giá, tồn kho, **lưu báo giá** (D18-8) rồi trả. `discount` luôn `null` vì PMS không mang Premium | SM-17 T5, PM6, D18-1 |
-| Tạo booking | Tra `pms_booking_id` trước; kiểm phòng `PUBLISHED`, gói còn hiệu lực, chưa qua `deadlineAt`; giữ phòng một lần; booking `PARTNER_COLLECTED`, không escrow | SM-17 T1, T2, PQ-55, PQ-13 |
+| Tạo booking | Tra `pms_booking_id` trước; kiểm phòng `PUBLISHED`, gói còn hiệu lực, chưa qua `deadlineAt`; giữ phòng một lần; booking `OWNER_COLLECTED`, tự kiểm tra tiền đã trả, không escrow | SM-17 T1, T2, PQ-55, contract PMS phần 4 |
 | Lễ tân quyết định | Booking phát trạng thái, PMS Integration gửi `pms.reservation.outcome` qua outbox | SM-17 T3, T4 |
 | Khách hủy | Hủy theo khóa `pmsBookingId`. Create của cùng khóa còn đang chạy thì trả `BOOKING_IN_PROGRESS` (`retryable` true), PMS gửi lại trong vòng đối soát | SM-17 T6, D18-1 |
 | Hủy trước khi có booking | Ghi khóa là đã hủy, trả `BOOKING_NOT_FOUND`; create đến muộn không tạo được gì | PQ-55 |
@@ -145,7 +145,7 @@ Booking Relay do Team 17 làm, nên vòng đối soát này là việc của PP 
 
 | Chiều | Ai thu | PP chủ phòng làm gì | Nguồn |
 |---|---|---|---|
-| Khách Squad 10 đặt phòng PP Squad 9 | Squad 10 thu trên portal của mình | Ghi booking `PARTNER_COLLECTED`: giữ phòng, không escrow, không gọi PayPal, không giải ngân ngày check-in, không hoàn tiền; giữ `total` để lễ tân xem | PQ-13, PQ-43, D18-4 |
+| Khách Squad 10 đặt phòng PP Squad 9 | Provider Portal của Squad 9 thu qua link PayPal trong báo giá | Ghi booking `OWNER_COLLECTED`: giữ phòng, không escrow, tự hoàn tiền khi hủy hoặc khi khách trả mà không có booking; giữ `total` để lễ tân xem | contract PMS phần 4 (bản 18/12), thay PQ-13 và D18-4 |
 | Khách CP Squad 9 đặt phòng Squad 10 | CP Squad 9 thu vào tài khoản PayPal platform của Squad 9 | PP Squad 10 ghi booking như trên | PM13, PQ-41 |
 | Bị từ chối hoặc hủy | Squad đã thu tự hoàn tiền | Không làm gì với tiền | PM13 |
 
