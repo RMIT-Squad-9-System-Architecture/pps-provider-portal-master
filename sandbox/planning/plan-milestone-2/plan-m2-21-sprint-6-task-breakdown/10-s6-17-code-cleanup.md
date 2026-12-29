@@ -3,12 +3,12 @@ id: PLAN-M2-21
 tags: [planning, milestone-2, sprint-6, backend, refactor, pps]
 status: In Progress
 created: 2026-12-27
-updated: 2026-12-28
+updated: 2026-12-29
 ---
 # 🧹 S6-17 - Dọn code cho thống nhất
 
 > [!abstract] TL;DR
-> Đã chuyển sang plan riêng ngày 28/12: [[sandbox/planning/plan-milestone-2/plan-m2-36-s6-17-code-cleanup/00-index|PLAN-M2-36]]. **PIC Luong Chi Bach · hạn 29/12 23:59 (hạn cũ 28/12 12:00 đã trễ).**
+> Đã chuyển sang plan riêng ngày 28/12: [[sandbox/planning/plan-milestone-2/plan-m2-36-s6-17-code-cleanup/00-index|PLAN-M2-36]]. **PIC Luong Chi Bach · 🟢 xong 29/12.**
 
 **Điều hướng:** ⬆ [[sandbox/planning/plan-milestone-2/plan-m2-21-sprint-6-task-breakdown/00-index|🏠 PLAN-M2-21]]
 

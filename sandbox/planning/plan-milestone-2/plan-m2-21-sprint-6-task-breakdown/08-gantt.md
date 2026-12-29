@@ -27,8 +27,9 @@ Mỗi dòng một PIC. Dòng `S6-xx` là việc mới của Sprint 6; phần Spr
 | Tran Nhat Minh | **I07** PMS | 28/12 → 06/01 | I03, I05, Shared PMS |
 | Tran Nhat Minh | **I01-TD** Nợ của Auth | 31/12 → 01/01 | INF-TD-02 (bật cùng lúc) |
 | Tran Dinh Hai | **INF-TD-03** Setup laptop | Hạn 28/12 đã qua, còn mở | - |
-| Luong Chi Bach | **S6-17** Dọn code: merge nốt; **S6-02** Đồng bộ lịch; **INF-TD-01** Thử PayPal trên server | 29/12 | - |
-| Luong Chi Bach | **INF-TD-05** Gói Datadog | 29/12 | - |
+| Luong Chi Bach | **S6-17** Dọn code; **S6-02** Đồng bộ lịch (đã sửa board và plan, chờ commit) | 29/12 | - |
+| Luong Chi Bach | **INF-TD-01** PayPal Sandbox: thử hoàn tiền trên server | 28/12 → 29/12, hạn 23:59 | - |
+| Luong Chi Bach | **INF-TD-05** Gói Datadog 🟢 | 29/12 | - |
 | Luong Chi Bach | **I04-TD** Nợ của Discounts | 29/12 | - |
 | Luong Chi Bach | **I03-TD** Nợ của Properties | 29/12 → 30/12 | S6-17 merge xong ở Catalogue |
 | Luong Chi Bach | **I05-TD** Nợ của Bookings | 31/12 | I03-TD |
@@ -56,11 +57,11 @@ Test `T0x` chỉ bắt đầu khi **mọi khối nợ và mọi việc của I01
 
 | Việc | Vì sao |
 |---|---|
-| S6-17 dọn code đã trễ hạn 28/12 | Catalogue #7, #8 chưa merge; I03-TD sửa cùng repo nên phải merge trước |
+| S6-17 dọn code đã trễ hạn 28/12 | 🟢 Đã merge và deploy xong ngày 29/12. I03-TD sửa cùng repo Catalogue nên làm sau |
 | Luong Chi Bach 84.5 h, khoảng 8 h một ngày từ 29/12 tới 07/01 | Tới hết 02/01 còn việc 🔴 thì cắt S6-04, 06 trước, rồi phần chuyển tiền của S6-10, sang Sprint 7 |
-| PayPal: PR hoàn tiền đã merge 28/12 | Còn thử trên server (INF-TD-01) và phần chuyển tiền ngày nhận phòng (S6-10) |
+| PayPal: PR hoàn tiền đã merge 28/12 | Còn thử trên server (INF-TD-01, hạn 29/12 23:59) và phần chuyển tiền ngày nhận phòng (S6-10) |
 | Shared PMS hoặc mock phải có trước 04/01 | I07 cần; Tran Nhat Minh tự xử lý (PQ-2101), chưa tính giờ |
-| Trễ PayPal quá 31/12 | Giữ PayPal giả |
+| INF-TD-01 trễ quá 29/12 23:59 | S6-10 (03/01) chưa bắt đầu được. Không quay về PayPal giả: server không còn chế độ này |
 | INF-TD-07 → 10 | Không trả ở Sprint 6, không chặn việc nào, không chặn đợt test |
 
 ## 🔗 Liên kết kiến thức

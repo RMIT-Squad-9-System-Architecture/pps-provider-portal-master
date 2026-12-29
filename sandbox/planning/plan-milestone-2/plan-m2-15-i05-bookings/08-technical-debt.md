@@ -4,7 +4,7 @@ tags: [planning, milestone-2, domain, pps]
 domain: I05
 status: In Progress
 created: 2026-12-21
-updated: 2026-12-27
+updated: 2026-12-29
 ---
 # 🧾 PLAN-M2-15 - I05 Technical Debt
 
@@ -22,7 +22,7 @@ updated: 2026-12-27
 
 | ID | Nợ | Rủi ro | Trả khi |
 |---|---|---|---|
-| TD-I05-01 | Hoàn tiền chạy qua PayPal giả lập | CP nhận `SUCCEEDED` nhưng không có tiền thật chuyển | TD-07, M2-07.5 |
+| TD-I05-01 | Hoàn tiền chạy qua PayPal giả lập. 🟡 29/12: server đã nối PayPal Sandbox thật, còn thử hoàn tiền | CP nhận `SUCCEEDED` nhưng không có tiền thật chuyển | TD-07, M2-07.5 |
 | TD-I05-02 | Chưa chuyển tiền cho provider vào ngày nhận phòng (SM-09 T2) | Tiền giữ mãi | M2-07.5 |
 | TD-I05-03 | Báo giá chưa trừ giảm giá Premium | Khách Premium trả đủ giá | M2-07.6, Sprint 6 |
 | TD-I05-04 | Chưa dùng Redis định tuyến | Thêm một lượt đọc `booking_global` mỗi yêu cầu | Khi đo thấy chậm |

@@ -4,7 +4,7 @@ tags: [planning, milestone-2, sprint-6, backend, refactor, pps]
 aliases: [S6-17, Dọn code dto và controller]
 status: In Progress
 created: 2026-12-28
-updated: 2026-12-28
+updated: 2026-12-29
 ---
 # 📐 S6-17 - Phạm vi và quy tắc
 
@@ -30,7 +30,7 @@ updated: 2026-12-28
 Record chỉ dùng trong một class và để `private` thì giữ nguyên. Service không có loại nào thì không tạo thư mục đó.
 
 > [!warning] Account là mẫu cho cách chia thư mục, chưa phải mẫu cho `dto`
-> Account Service **không có** thư mục `dto`: record còn nằm trong controller và service, thân lỗi ghép bằng `Map`. Task này không sửa Account.
+> Account Service **không có** thư mục `dto`: record còn nằm trong controller và service, thân lỗi ghép bằng `Map`. Hai đợt đầu không sửa Account; phần này đã trả ở TD-3602, [Account#7](https://github.com/RMIT-Squad-9-System-Architecture/pps-account-service/pull/7).
 
 ## 2. Đã chuyển gì
 
@@ -54,9 +54,10 @@ Hai chỗ chuyển thêm:
 - [x] `controller` chỉ còn controller và `http`; `service` không còn record `public` (kiểm 28/12)
 - [x] Không đổi logic: so từng dòng code với `main`, chỉ 5 dòng khác, đều là cách gọi tên record (kiểm 28/12)
 - [x] Test của cả 5 service xanh trên CI
-- [ ] 5 PR được approve và merge
-- [ ] 5 service deploy xanh và qua bước [[sandbox/planning/plan-milestone-2/plan-m2-36-s6-17-code-cleanup/03-rollout/02-verify-on-main|Kiểm trên main]]
-- [ ] Sửa đường dẫn thư mục cũ trong [[sandbox/planning/plan-milestone-2/plan-m2-13-i03-properties-search/04-implementation|bản đồ code của I03]] và [[sandbox/planning/plan-milestone-2/plan-m2-15-i05-bookings/04-implementation|I05]]
+- [x] 5 PR đã merge (29/12), cùng 6 PR đợt 2 và 5 PR trả nợ. Không PR nào có approve trên GitHub
+- [x] 5 service deploy xanh, health check đạt, log không có `ERROR` (29/12)
+- [ ] Mở thử từng màn theo bước [[sandbox/planning/plan-milestone-2/plan-m2-36-s6-17-code-cleanup/03-rollout/02-verify-on-main|Kiểm trên main]]
+- [x] Sửa đường dẫn thư mục cũ trong [[sandbox/planning/plan-milestone-2/plan-m2-13-i03-properties-search/04-implementation|bản đồ code của I03]] và [[sandbox/planning/plan-milestone-2/plan-m2-15-i05-bookings/04-implementation|I05]]
 
 ## 🔗 Liên kết kiến thức
 - [[sandbox/planning/plan-milestone-2/plan-m2-21-sprint-6-task-breakdown/10-s6-17-code-cleanup|Note S6-17 trong PLAN-M2-21]]

@@ -3,7 +3,7 @@ id: PLAN-M2-29
 tags: [planning, milestone-2, sprint-6, technical-debt, infrastructure, pps]
 status: In Progress
 created: 2026-12-27
-updated: 2026-12-28
+updated: 2026-12-29
 ---
 # PLAN-M2-29 - Design
 
@@ -13,7 +13,7 @@ Mô tả ở [[sandbox/planning/plan-milestone-2/plan-m2-21-sprint-6-task-breakd
 
 ## Hiện trạng
 
-Trên server, Booking vẫn hoàn tiền giả lập cho tới khi merge. App `pp-escrow` đã có trên tài khoản PayPal Sandbox dùng chung với CP; code đã xong, chờ merge.
+Từ 29/12, Booking ở cả hai máy và PMS Integration đã nối PayPal Sandbox thật, dùng app `pp-escrow` trên tài khoản dùng chung với CP. Còn thử hoàn tiền trên server.
 
 ## Cách làm
 

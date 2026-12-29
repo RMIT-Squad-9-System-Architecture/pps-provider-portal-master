@@ -3,12 +3,12 @@ id: PLAN-M2-36
 tags: [git, planning, milestone-2, sprint-6, code-review, pps]
 status: In Progress
 created: 2026-12-28
-updated: 2026-12-28
+updated: 2026-12-29
 ---
 # 🔀 S6-17 - Danh sách PR và thứ tự merge
 
 > [!abstract] TL;DR
-> Người dùng dặn **chưa merge, chưa rollout** (28/12). Khi được phép, đề xuất phương án M-B: 8 lần deploy thay vì 12. Lý do ở [[sandbox/planning/plan-milestone-2/plan-m2-36-s6-17-code-cleanup/07-pr-review/14-common-findings|note 14]].
+> **Cả 11 PR đã merge** ngày 28/12 và 29/12. Phần dưới giữ lại để tra. Phương án đề xuất là M-B: 8 lần deploy thay vì 12. Lý do ở [[sandbox/planning/plan-milestone-2/plan-m2-36-s6-17-code-cleanup/07-pr-review/14-common-findings|note 14]].
 
 **Điều hướng:** ⬆ [[sandbox/planning/plan-milestone-2/plan-m2-36-s6-17-code-cleanup/07-pr-review/00-index|PR Review]] · Next → [[sandbox/planning/plan-milestone-2/plan-m2-36-s6-17-code-cleanup/07-pr-review/02-summary|Tóm tắt review]]
 

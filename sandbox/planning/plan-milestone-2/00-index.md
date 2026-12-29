@@ -39,13 +39,18 @@ aliases: [Milestone 2 Planning]
 | PLAN-M2-26 | [[sandbox/planning/plan-milestone-2/plan-m2-26-t05-test-bookings/00-index\|T05 Test Bookings]] | Setup, kết quả, lỗi của testing task T05, hạn 07/01; ⚪ mới tạo khung |
 | PLAN-M2-27 | [[sandbox/planning/plan-milestone-2/plan-m2-27-t06-test-ratings/00-index\|T06 Test Ratings & Event]] | Setup, kết quả, lỗi của testing task T06, hạn 07/01; ⚪ mới tạo khung |
 | PLAN-M2-28 | [[sandbox/planning/plan-milestone-2/plan-m2-28-t07-test-pms/00-index\|T07 Test PMS]] | Setup, kết quả, lỗi của testing task T07, hạn 07/01; ⚪ mới tạo khung |
-| PLAN-M2-29 | [[sandbox/planning/plan-milestone-2/plan-m2-29-inf-td-01-paypal-sandbox/00-index\|INF-TD-01 PayPal Sandbox]] | Luong Chi Bach làm, hạn 28/12; 🟡 đã review 2 PR, chờ merge |
+| PLAN-M2-29 | [[sandbox/planning/plan-milestone-2/plan-m2-29-inf-td-01-paypal-sandbox/00-index\|INF-TD-01 PayPal Sandbox]] | Luong Chi Bach làm, hạn 29/12 23:59; 🟡 code đã merge, còn thử hoàn tiền trên server |
 | PLAN-M2-30 | [[sandbox/planning/plan-milestone-2/plan-m2-30-inf-td-02-kafka-acl/00-index\|INF-TD-02 Quyền Kafka]] | Luong Chi Bach làm, hạn 01/01; ⚪ mới tạo khung |
 | PLAN-M2-31 | [[sandbox/planning/plan-milestone-2/plan-m2-31-inf-td-03-laptop-setup/00-index\|INF-TD-03 Hải setup laptop]] | Tran Dinh Hai làm, hạn 28/12; ⚪ mới tạo khung |
 | PLAN-M2-32 | [[sandbox/planning/plan-milestone-2/plan-m2-32-inf-td-04-datadog-metrics/00-index\|INF-TD-04 Số đo lên Datadog]] | Luong Chi Bach làm, hạn 02/01; ⚪ mới tạo khung |
-| PLAN-M2-33 | [[sandbox/planning/plan-milestone-2/plan-m2-33-inf-td-05-datadog-plan/00-index\|INF-TD-05 Gói Datadog]] | Luong Chi Bach làm, hạn 29/12; ⚪ mới tạo khung |
+| PLAN-M2-33 | [[sandbox/planning/plan-milestone-2/plan-m2-33-inf-td-05-datadog-plan/00-index\|INF-TD-05 Gói Datadog]] | Luong Chi Bach làm, hạn 29/12; 🟢 xong 29/12: gói sinh viên 10 máy, log tối đa 1 triệu dòng một ngày |
 | PLAN-M2-34 | [[sandbox/planning/plan-milestone-2/plan-m2-34-inf-td-11-internal-https/00-index\|INF-TD-11 HTTPS từ Gateway tới service]] | Luong Chi Bach làm, hạn 05/01; ⚪ mới tạo khung |
-| PLAN-M2-36 | [[sandbox/planning/plan-milestone-2/plan-m2-36-s6-17-code-cleanup/00-index\|S6-17 Dọn code]] | Luong Chi Bach làm, hạn 28/12; 🟡 5 PR đang mở, chờ review và merge. Số 35 đã dùng cho plan PMS (chuyển sang `pms-master`) |
+| PLAN-M2-36 | [[sandbox/planning/plan-milestone-2/plan-m2-36-s6-17-code-cleanup/00-index\|S6-17 Dọn code]] | Luong Chi Bach làm; 🟢 đã merge và deploy 29/12. Số 35 đã dùng cho plan PMS (chuyển sang `pms-master`) |
+| PLAN-M2-37 | [[sandbox/planning/plan-milestone-2/plan-m2-37-td-2901-paypal-timeout-test/00-index\|TD-2901 Test PayPal trả lời quá 5 giây]] | Tran Nhat Minh, nhận từ Luong Chi Bach 29/12; ⚪ giữ chỗ, chưa làm, PR nháp [Booking#12](https://github.com/RMIT-Squad-9-System-Architecture/pps-booking-service/pull/12) đã đóng |
+| PLAN-M2-38 | [[sandbox/planning/plan-milestone-2/plan-m2-38-td-2903-manual-refund/00-index\|TD-2903 Ghi nhận trả tay cho khách squad khác]] | Tran Nhat Minh, nhận từ Luong Chi Bach 29/12; ⚪ giữ chỗ, chưa làm, PR nháp [Booking#13](https://github.com/RMIT-Squad-9-System-Architecture/pps-booking-service/pull/13) đã đóng |
+| PLAN-M2-39 | [[sandbox/planning/plan-milestone-2/plan-m2-39-td-2904-paypal-webhook/00-index\|TD-2904 Nhận webhook PayPal]] | ⚪ Giữ chỗ, chỉ làm khi cần nhanh hơn |
+| PLAN-M2-40 | [[sandbox/planning/plan-milestone-2/plan-m2-40-td-2905-owner-collected-drawings/00-index\|TD-2905 Sửa hình còn tên PARTNER_COLLECTED]] | ⚪ Giữ chỗ, sửa ba hình ở lần vẽ lại tiếp theo |
+| PLAN-M2-41 | [[sandbox/planning/plan-milestone-2/plan-m2-41-td-2906-second-review/00-index\|TD-2906 Người thứ hai đọc code thu tiền]] | ⚪ Giữ chỗ, Tran Nhat Minh đọc khi nối S6-14, S6-16, S5-54 |
 
 ## 🔗 Liên kết kiến thức
 - [[assignment-requirements/milestone-2/01-milestone-2-overview|Milestone 2 Overview]]

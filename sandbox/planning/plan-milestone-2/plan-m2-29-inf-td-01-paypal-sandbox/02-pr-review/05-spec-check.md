@@ -4,12 +4,12 @@ tags: [planning, milestone-2, sprint-6, code-review, technical-debt, pps]
 aliases: [Đối chiếu spec INF-TD]
 status: In Progress
 created: 2026-12-27
-updated: 2026-12-28
+updated: 2026-12-29
 ---
 # 🧭 INF-TD - Đối chiếu với requirements và thiết kế PMS
 
 > [!abstract] TL;DR
-> Có **5 chỗ lệch**. Ngày 28/12 **phần việc của INF-TD-01 trong cả 5 chỗ đã xong**: L1 ở Booking#7, L2 ở [Booking#10](https://github.com/RMIT-Squad-9-System-Architecture/pps-booking-service/pull/10), L4 ở [PMS Integration#7](https://github.com/RMIT-Squad-9-System-Architecture/pps-pms-integration-service/pull/7), cấu hình ở [deploy#31](https://github.com/RMIT-Squad-9-System-Architecture/pps-deploy/pull/31), L3 và L5 sửa trong tài liệu. Chưa PR nào được merge. L2 và L4 chỉ chạy trọn luồng khi S6-14, S6-16, S5-54 của Tran Nhat Minh gọi tới phần này.
+> Có **5 chỗ lệch**. Ngày 28/12 **phần việc của INF-TD-01 trong cả 5 chỗ đã xong**: L1 ở Booking#7, L2 ở [Booking#10](https://github.com/RMIT-Squad-9-System-Architecture/pps-booking-service/pull/10), L4 ở [PMS Integration#7](https://github.com/RMIT-Squad-9-System-Architecture/pps-pms-integration-service/pull/7), cấu hình ở [deploy#31](https://github.com/RMIT-Squad-9-System-Architecture/pps-deploy/pull/31), L3 và L5 sửa trong tài liệu. Tất cả đã merge và deploy ngày 28/12 và 29/12. L2 và L4 chỉ chạy trọn luồng khi S6-14, S6-16, S5-54 của Tran Nhat Minh gọi tới phần này.
 
 **Điều hướng:** ⬆ [[sandbox/planning/plan-milestone-2/plan-m2-29-inf-td-01-paypal-sandbox/02-pr-review/00-index|PR Review]] · [[sandbox/planning/plan-milestone-2/plan-m2-29-inf-td-01-paypal-sandbox/02-pr-review/04-pps-booking-service-pr-7|Comment Booking#7]] · [[sandbox/planning/plan-milestone-2/plan-m2-29-inf-td-01-paypal-sandbox/02-pr-review/02-summary|Tóm tắt review]]
 

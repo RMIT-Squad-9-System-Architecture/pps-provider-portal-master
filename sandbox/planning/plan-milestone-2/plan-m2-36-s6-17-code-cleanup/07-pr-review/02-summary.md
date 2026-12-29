@@ -3,12 +3,12 @@ id: PLAN-M2-36
 tags: [summary, planning, milestone-2, sprint-6, code-review, pps]
 status: In Progress
 created: 2026-12-28
-updated: 2026-12-28
+updated: 2026-12-29
 ---
 # 📋 S6-17 - Tóm tắt review
 
 > [!abstract] TL;DR
-> 11 PR đã đọc, **không có 🔴**: 5 🟡 và 6 ⚪, tính cả comment chung. Chưa PR nào được approve, chưa comment nào đăng lên GitHub. **Bảng ở mục 1 là nơi duy nhất ghi trạng thái review.**
+> 11 PR đã đọc, **không có 🔴**: 5 🟡 và 6 ⚪, tính cả comment chung. Cả 11 PR đã merge (28/12 và 29/12) khi chưa có approve trên GitHub; chưa comment nào đăng lên GitHub. **Bảng ở mục 1 là nơi duy nhất ghi trạng thái review.**
 
 > [!warning] Ai viết ở folder này
 > Theo AGENTS §3m chỉ reviewer được viết ở đây. Bản nháp này do Claude đọc PR và ghi ngày 28/12 **theo yêu cầu của Luong Chi Bach**. Luong Chi Bach là PIC nên không tự approve được: Tran Nhat Minh duyệt lại nháp rồi mới đăng lên PR.
@@ -21,17 +21,17 @@ Trạng thái: ⚪ Chưa review · 🟡 Đang review · 🔴 Yêu cầu sửa ·
 
 | # | PR | Đợt | Trọng tâm | 🔴 | 🟡 | ⚪ | Đạt | Trạng thái |
 |---|---|---|---|---|---|---|---|---|
-| 1 | [pps-event-notification-service#7](https://github.com/RMIT-Squad-9-System-Architecture/pps-event-notification-service/pull/7) | 1 | K2 đúng tầng, K5 tin Kafka | 0 | 0 | 0 | - | 🟡 |
-| 2 | [pps-rating-service#8](https://github.com/RMIT-Squad-9-System-Architecture/pps-rating-service/pull/8) | 1 | K2 đúng tầng, K5 JSON | 0 | 0 | 0 | - | 🟡 |
-| 3 | [pps-search-service#7](https://github.com/RMIT-Squad-9-System-Architecture/pps-search-service/pull/7) | 1 | K2 đúng tầng, K5 tin Kafka | 0 | 0 | 0 | - | 🟡 |
-| 4 | [pps-catalogue-service#7](https://github.com/RMIT-Squad-9-System-Architecture/pps-catalogue-service/pull/7) | 1 | K2 đúng tầng, K5 JSON | 0 | 1 | 0 | 0/1 | 🟡 |
-| 5 | [pps-booking-service#8](https://github.com/RMIT-Squad-9-System-Architecture/pps-booking-service/pull/8) | 1 | K2 đúng tầng, K5 JSON | 0 | 0 | 1 | 0/1 | 🟡 |
-| 6 | [pps-event-notification-service#8](https://github.com/RMIT-Squad-9-System-Architecture/pps-event-notification-service/pull/8) | 2 | K2 `messaging` không gọi `service`, K5 tên topic | 0 | 0 | 1 | 0/1 | 🟡 |
-| 7 | [pps-rating-service#9](https://github.com/RMIT-Squad-9-System-Architecture/pps-rating-service/pull/9) | 2 | K2 relay không gọi `service`, K3 outbox cùng transaction, K4 cột sắp xếp | 0 | 0 | 1 | 0/1 | 🟡 |
-| 8 | [pps-search-service#8](https://github.com/RMIT-Squad-9-System-Architecture/pps-search-service/pull/8) | 2 | K2 listener chỉ gọi `service`, K3 ghi theo shard | 0 | 0 | 1 | 0/1 | 🟡 |
-| 9 | [pps-catalogue-service#8](https://github.com/RMIT-Squad-9-System-Architecture/pps-catalogue-service/pull/8) | 2 | K2 đúng tầng, K5 JSON | 0 | 0 | 0 | - | 🟡 |
-| 10 | [pps-booking-service#9](https://github.com/RMIT-Squad-9-System-Architecture/pps-booking-service/pull/9) | 2 | K2 lịch chỉ gọi `service`, K10 thứ tự merge | 0 | 1 | 1 | 0/2 | 🟡 |
-| 11 | [pps-pms-integration-service#6](https://github.com/RMIT-Squad-9-System-Architecture/pps-pms-integration-service/pull/6) | 2 | K1 khớp D11, K2 đúng tầng | 0 | 0 | 0 | - | 🟡 |
+| 1 | [pps-event-notification-service#7](https://github.com/RMIT-Squad-9-System-Architecture/pps-event-notification-service/pull/7) | 1 | K2 đúng tầng, K5 tin Kafka | 0 | 0 | 0 | - | 🔵 |
+| 2 | [pps-rating-service#8](https://github.com/RMIT-Squad-9-System-Architecture/pps-rating-service/pull/8) | 1 | K2 đúng tầng, K5 JSON | 0 | 0 | 0 | - | 🔵 |
+| 3 | [pps-search-service#7](https://github.com/RMIT-Squad-9-System-Architecture/pps-search-service/pull/7) | 1 | K2 đúng tầng, K5 tin Kafka | 0 | 0 | 0 | - | 🔵 |
+| 4 | [pps-catalogue-service#7](https://github.com/RMIT-Squad-9-System-Architecture/pps-catalogue-service/pull/7) | 1 | K2 đúng tầng, K5 JSON | 0 | 1 | 0 | 0/1 | 🔵 |
+| 5 | [pps-booking-service#8](https://github.com/RMIT-Squad-9-System-Architecture/pps-booking-service/pull/8) | 1 | K2 đúng tầng, K5 JSON | 0 | 0 | 1 | 0/1 | 🔵 |
+| 6 | [pps-event-notification-service#8](https://github.com/RMIT-Squad-9-System-Architecture/pps-event-notification-service/pull/8) | 2 | K2 `messaging` không gọi `service`, K5 tên topic | 0 | 0 | 1 | 0/1 | 🔵 |
+| 7 | [pps-rating-service#9](https://github.com/RMIT-Squad-9-System-Architecture/pps-rating-service/pull/9) | 2 | K2 relay không gọi `service`, K3 outbox cùng transaction, K4 cột sắp xếp | 0 | 0 | 1 | 0/1 | 🔵 |
+| 8 | [pps-search-service#8](https://github.com/RMIT-Squad-9-System-Architecture/pps-search-service/pull/8) | 2 | K2 listener chỉ gọi `service`, K3 ghi theo shard | 0 | 0 | 1 | 0/1 | 🔵 |
+| 9 | [pps-catalogue-service#8](https://github.com/RMIT-Squad-9-System-Architecture/pps-catalogue-service/pull/8) | 2 | K2 đúng tầng, K5 JSON | 0 | 0 | 0 | - | 🔵 |
+| 10 | [pps-booking-service#9](https://github.com/RMIT-Squad-9-System-Architecture/pps-booking-service/pull/9) | 2 | K2 lịch chỉ gọi `service`, K10 thứ tự merge | 0 | 1 | 1 | 0/2 | 🔵 |
+| 11 | [pps-pms-integration-service#6](https://github.com/RMIT-Squad-9-System-Architecture/pps-pms-integration-service/pull/6) | 2 | K1 khớp D11, K2 đúng tầng | 0 | 0 | 0 | - | 🔵 |
 | - | [[sandbox/planning/plan-milestone-2/plan-m2-36-s6-17-code-cleanup/07-pr-review/14-common-findings\|Comment chung]] | 1, 2 | K2, K6, K7, K8, K10 | 0 | 3 | 1 | 2/4 | 🟡 |
 
 ## 2. Kết quả theo K1 → K10

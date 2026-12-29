@@ -25,13 +25,13 @@ updated: 2026-12-29
 | I07 PMS | I01 Auth | Event provider | ✅ Đã có trên `main` |
 | I02 Tổng quan | I07 PMS | Trạng thái gói PMS | Chưa có |
 | I05 Bookings | I04 Discounts | Gói giảm giá để trừ tiền | Đã có event |
-| I05 Bookings | INF-TD-01 | Tài khoản PayPal Sandbox | Đã có app; chờ đưa key lên server (deploy #30) |
+| I05 Bookings | INF-TD-01 | Tài khoản PayPal Sandbox | Key đã lên server; còn thử hoàn tiền trên server, hạn 29/12 23:59 |
 | I05-TD | I03-TD | Cách lưu số lần thử lại Kafka (TD-I03-12) | Chưa làm |
 | I06-TD | I03-TD | Cũng cách lưu đó | Chưa làm |
 | I01-TD | INF-TD-02 | Bật quyền Kafka, cùng lúc với TD-M2-I1-07 | Chưa bật |
 | INF-TD-02 | I07 PMS | Đủ topic của I07 rồi mới bật quyền, báo CP trước | Topic của I07 chưa có |
 | INF-TD-04 | I03, I05 | Search, Kafka, outbox chạy trên `main` thì mới có gì để đo | ✅ Đã lên `main` 27/12 |
-| INF-TD-04 | INF-TD-05 | Biết gói Datadog cho gửi bao nhiêu số đo riêng | Chưa xem gói |
+| INF-TD-04 | INF-TD-05 | Biết gói Datadog cho gửi bao nhiêu số đo riêng | Xong 29/12: gói sinh viên, 10 máy; trang của gói không ghi mức số đo riêng |
 | INF-TD-04 | INF-TD-02 | Tài khoản Kafka chỉ đọc để đo tin dồn | Chưa có |
 | T01 → T06 | **Mọi khối nợ**, kể cả INF-TD-11, và mọi việc của I01 → I06 | Test một đợt, không phải thử lại vì nợ trả sau (chốt 29/12) | Xem [[sandbox/planning/plan-milestone-2/plan-m2-21-sprint-6-task-breakdown/09-testing-tasks/00-index\|Testing Tasks]] |
 | T07 | I07, INF-TD-11 | PMS đã merge, deploy | Chưa làm |
