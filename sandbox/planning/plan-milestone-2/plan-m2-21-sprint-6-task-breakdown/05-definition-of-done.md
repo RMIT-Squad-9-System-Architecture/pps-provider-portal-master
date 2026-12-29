@@ -4,7 +4,7 @@ tags: [planning, milestone-2, sprint-6, definition-of-done, pps]
 aliases: [Sprint 6 DoD]
 status: In Progress
 created: 2026-12-27
-updated: 2026-12-27
+updated: 2026-12-29
 ---
 # ✅ Sprint 6 - Definition of Done
 
@@ -19,7 +19,7 @@ updated: 2026-12-27
 | # | Điều kiện Done | Ai |
 |---|---|---|
 | D1 | PR đủ test, CI xanh, gửi review | PIC |
-| D2 | **Approve PR** | **Luong Chi Bach** |
+| D2 | **Approve PR** | **Luong Chi Bach**; PR của Luong Chi Bach: Tran Dinh Hai hoặc Tran Nhat Minh |
 | D3 | **Merge vào `main`** (merge commit) | **Luong Chi Bach** |
 | D4 | **Deploy xanh** | PIC |
 

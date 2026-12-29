@@ -27,7 +27,7 @@ updated: 2026-12-25
 | S4 Máy 1, 2, 3 | 6 / 6 | ✅ | - |
 | S5 Máy 5 | 5 / 5 | ✅ | - |
 | S6 Kiểm đầu cuối | 8 / 8 | ✅ | Bằng chứng [#251](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/251) |
-| S7 Datadog | 7 / 9 | ✅ | Cấu hình xong 2026-12-17; DD-1, DD-9 hoãn (TD-05); số đo nghiệp vụ là future works (TD-04) |
+| S7 Datadog | 9 / 9 | ✅ | Cấu hình xong 2026-12-17; DD-1, DD-9 xong 2026-12-29 (TD-05, PLAN-M2-33); số đo nghiệp vụ là future works (TD-04) |
 | S8 Xem DB (desktop) | 6 / 6 | ✅ | pgAdmin xong 2026-12-17; Redis, ES xong 2026-12-18 (sửa cấu hình Redis Máy 6, pps-deploy#18); Redis Insight tùy chọn |
 | S9 Kho ảnh R2 | 9 / 9 | ✅ | PQ-819 chốt cách A; xong 2026-12-18 (zone, bucket, URL, token, PR #17, `ENV_M*`, deploy lại, `check-r2.sh` toàn `OK`, tài liệu); handoff [[sandbox/handoffs/handoffs-milestone-2/ho-m2-07-infra-rollout/02-r2-image-storage/00-index\|HO-M2-07 02]]; thêm 2026-12-18 theo [[sandbox/planning/plan-milestone-2/plan-m2-07-repo-and-infra-rollout/04-rollout/12-infra-gap-review\|Rà soát]] |
 | S10 Topic Kafka | 1 / 4 | ⚫ | Người dùng bỏ 2026-12-19: chưa có feature nào dùng Kafka trên deploy, CP chưa xong infra. Khi feature Kafka đầu tiên sắp lên `main` thì làm theo Guide 13 |
@@ -159,7 +159,7 @@ updated: 2026-12-25
 
 | ID | Việc | Ai | Trạng thái | Ngày | Bằng chứng, ghi chú |
 |---|---|---|---|---|---|
-| DD-1 | Ghi `DD_SITE`, gói, ngày hết trial; xem ưu đãi sinh viên (6 host > 5 của gói Free) | Người dùng | ⏸ | 2026-12-17 | Hoãn TD-05. `DD_SITE` đã ghi trong `.local/secrets.env` và env pool. **Còn:** gói, ngày hết trial (tab **Trial Management** của Plan & Usage) |
+| DD-1 | Ghi `DD_SITE`, gói, ngày hết trial; xem ưu đãi sinh viên (6 host > 5 của gói Free) | Người dùng | ✅ | 2026-12-29 | `DD_SITE` đã ghi trong `.local/secrets.env` và env pool. 2026-12-29: không còn trial, gói sinh viên 10 máy, người dùng xác nhận (PLAN-M2-33) |
 | DD-2 | API key `pps-agent-main` vào `.local/secrets.env` | Người dùng | ✅ | 2026-12-17 | Key `pps-agent-main` (PAR tắt) trong `.local/secrets.env`; `api/v1/validate` trả `valid: true` |
 | DD-3 | Agent Máy 1, 2, 3 | Người dùng | ✅ | 2026-12-17 | Agent `healthy`, key hợp lệ, gửi 0 lỗi; log 5, 5, 2 container; `http_check` 3 tên miền chạy ở Máy 1; agent 75 → 180 MiB |
 | DD-4 | Agent Máy 6 | Người dùng | ✅ | 2026-12-17 | Số đo 22 container; log chỉ `pg-backup`, `pg-backup-upload` (không thu log PostgreSQL, Redis, ES, `pps-deploy` PR #11); tắt auto-config `elastic`, `redisdb` vì lỗi mỗi lần chạy (PR #12) |
@@ -167,7 +167,7 @@ updated: 2026-12-25
 | DD-6 | Infrastructure List đủ 6 host, integration Docker | Người dùng | ✅ | 2026-12-17 | Người dùng thấy đủ 6 host `env:main`, Docker ở cột Software. Cột ERRORS Máy 4 (247) là log cũ Caddy và Edge chặn bot quét, đã lọc (`pps-deploy` PR #13) |
 | DD-7 | Dashboard `PPS Main - Overview` | Người dùng | ✅ | 2026-12-17 | 7 widget có số: RAM, CPU, đĩa 6 máy khớp `free -m`; 51 container chạy (khớp đếm trên máy); HTTP check 3/3 OK, phản hồi 50 → 95 ms |
 | DD-8 | 5 monitor, thử nhận email | Người dùng | ✅ | 2026-12-17 | 5 monitor `[PPS]` đều OK, tag `team:pp`, mỗi monitor báo 9 người (email tag thẳng trong nội dung, cả mail trường nhận được). Email thử `[P2] Triggered: [TEST] [PPS] pp-m1-services mất kết nối` về đúng hộp thư. Monitor 4 và 5 đổi sang metric (Guide S7 §7) |
-| DD-9 | Log: thấy dòng `System.out.println` của một service trong Logs Explorer, Live Tail; đặt retention ngắn nhất | Người dùng | ⏸ | 2026-12-17 | Hoãn TD-05. Agent 6 máy đã gửi log (nguồn log đủ, 0 lỗi gửi, DD-3 → DD-5); chưa kiểm trên UI, chưa đặt retention. Bảng bộ lọc từng service ở Guide S7 §8.1 |
+| DD-9 | Log: thấy dòng `System.out.println` của một service trong Logs Explorer, Live Tail; đặt retention ngắn nhất | Người dùng | ✅ | 2026-12-29 | Hoãn TD-05. Agent 6 máy đã gửi log (nguồn log đủ, 0 lỗi gửi, DD-3 → DD-5); chưa kiểm trên UI, chưa đặt retention. Bảng bộ lọc từng service ở Guide S7 §8.1. 2026-12-29: đã thấy log Booking của Máy 1, Máy 2 trong Live Tail; đặt giới hạn 1 triệu dòng một ngày, giữ log 15 ngày (PLAN-M2-33) |
 
 ## S8. Xem dữ liệu DB ([[sandbox/planning/plan-milestone-2/plan-m2-07-repo-and-infra-rollout/04-rollout/10-guide-db-viewer\|Guide S8]])
 

@@ -113,7 +113,7 @@ Mọi thay đổi trạng thái tiền được gửi CP trong `rs.booking.outco
 | Cặp | Topic vào Booking | Phản hồi | Ghi chú |
 |---|---|---|---|
 | Báo giá | `pp.pms.quote.request` | `pp.pms.quote.response` | Như §2 |
-| Tạo | `pp.pms.booking-create.request` | `pp.pms.booking-create.response` | Khóa `pmsBookingId`; booking `PARTNER_COLLECTED`, **không** tạo escrow (PQ-13, PQ-43) |
+| Tạo | `pp.pms.booking-create.request` | `pp.pms.booking-create.response` | Khóa `pmsBookingId`; booking `OWNER_COLLECTED`: Booking tự kiểm tra khách đã trả tiền qua `OwnerPaymentService`, **không** tạo escrow (contract PMS phần 4 (bản 18/12)) |
 | Hủy | `pp.pms.booking-cancel.request` | `pp.pms.booking-cancel.response` | Hủy được khi booking `PENDING_APPROVAL` hoặc `CONFIRMED` và hôm nay theo giờ branch chưa qua `checkOut` (SM-08 T8); đã qua thì trả `BOOKING_ENDED` (SM-08 T9, D18-9); booking đã hủy thì trả kết quả đã lưu (SM-08 T5). Hoàn tiền do squad đã thu thực hiện |
 
 Booking chờ tối đa 2 s mỗi lần cho chặng nội bộ, trong deadline mà PMS Integration mang theo (📝 D06 §4.1). Lễ tân duyệt hoặc hủy booking của PMS chỉ phát `pp.booking.status-changed`, không gửi `rs.booking.outcome` và không gọi PayPal. Luật hủy theo D18-9; schema `pms.*` và cách xử lý khi chưa biết kết quả (PQ-55, CP đồng ý 2026-11-28) ở contract PMS của D18, còn chờ Squad 10; D11 vẽ phía PMS Integration của ba cặp này.

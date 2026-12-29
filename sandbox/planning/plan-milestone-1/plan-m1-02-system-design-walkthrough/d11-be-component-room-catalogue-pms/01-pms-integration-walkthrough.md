@@ -37,7 +37,7 @@ created: 2026-11-26
 |---|---|---|
 | PQ-15, PQ-35 | D11 là component của PMS Integration; D14 chỉ vẽ luồng | ✅ |
 | Forum D02 §1b | PP phải publish phòng lên PMS | ✅ Requirement |
-| PQ-13, PQ-43 | Booking từ squad đối tác là `PARTNER_COLLECTED`, không escrow | ✅ |
+| PQ-13, PQ-43 | Booking từ squad đối tác là `OWNER_COLLECTED` (contract PMS phần 4 (bản 18/12), thay `PARTNER_COLLECTED`), không escrow | ✅ |
 | D06 Q2 | Ba cặp request/response nội bộ quote, booking-create, booking-cancel | ✅ |
 | PM1 → PM13 ([[design-rationales/integration-design-rationales/02-pms-shared-design-rationale\|PMS rationale]]) | Topic, thời gian chờ, dữ liệu, rating, gói, hết hạn | 🟡 PP chốt đề xuất, chờ CP + Squad 10 (PQ-42) |
 | SM-14 → SM-17 ([[sandbox/handoffs/handoffs-milestone-1/ho-m1-03-d04-data-model-erd-conventions/04-state-machines#SM-14 PMS subscription\|HO-M1-03]]) | Trạng thái gói, thanh toán, publication, booking chuyển tới | 📝 Đề xuất D04 |
@@ -110,7 +110,7 @@ Quyết định của Tran Nhat Minh ngày 2026-11-26 (spec deep interview, plan
 | 2 | Relay Service **tra `pms_booking_id` trước** khi chuyển tiếp: đã có thì trả lại kết quả đã lưu với `correlationId` hiện tại, không tạo lần hai | 📝 khóa chính ERD 05 (Draft) · 📝 D06 §4.6 |
 | 3 | Kiểm phòng `PUBLISHED`, provider có gói đang hiệu lực (SM-14) (SM-17 T1, PM10). Create mới đã qua `deadlineAt` thì không kiểm tiếp: ghi dòng khóa đã đóng rồi trả `BOOKING_NOT_FOUND` (SM-17 T1c, D18-14); khóa đã đóng thì cũng trả `BOOKING_NOT_FOUND` (§5). Phòng hoặc gói sai thì `REJECTED` và trả lỗi (SM-17 T1b) | 📝 SM-17 · 📝 PQ-55 · ✅ D18-14 |
 | 4 | Ghi `pms_forwarded_booking` `RECEIVED` với `guest_snapshot` gồm bốn trường khách (PM7), cùng request chờ, rồi gửi `pp.pms.booking-create.request` mang ngày, số phòng, số khách, thông tin khách và `payment` có `capturedAt`. Mã squad đối tác ở lại `partner_squad_code`. Booking dùng `bookingId = UUIDv5(pmsBookingId)` nên gửi lại cùng khóa an toàn | ✅ D18-8 · 📝 PM7 · ✅ D05 §5.3 (PQ-48) |
-| 5 | Booking dùng **giá đã lưu** của `quoteId`, kiểm phòng, ngày, số phòng, số khách và số tiền đã thu; nhận báo giá hết hạn sau lúc đã capture; kiểm lại tồn kho rồi giữ phòng một lần, tạo booking `PARTNER_COLLECTED` có `quote_id`, **không** tạo escrow; trả `pp.pms.booking-create.response`. Mã lỗi ở catalog Kafka §6 | ✅ PQ-13, PQ-43, D18-8 · D10 §5 |
+| 5 | Booking dùng **giá đã lưu** của `quoteId`, kiểm phòng, ngày, số phòng, số khách; tự hỏi PayPal xem khách đã trả đúng tiền, đúng hạn chưa; kiểm lại tồn kho rồi giữ phòng một lần, tạo booking `OWNER_COLLECTED` có `quote_id`, **không** tạo escrow; trả `pp.pms.booking-create.response`. Mã lỗi ở catalog Kafka §6 | ✅ PQ-13, PQ-43, D18-8 · D10 §5 |
 | 6 | Booking Reply Listener chuyển kết quả: `FORWARDED`, lưu `booking_id` (SM-17 T2), hoặc `REJECTED` (SM-17 T2b). Relay Service trả PMS **sau khi commit**; không chờ lễ tân duyệt | 📝 D06 §4.6 |
 
 Squad đối tác tự thu tiền khách của họ; PP chỉ ghi nhận booking và số tiền theo báo giá (`total_amount`, `currency`, PQ-43). Chiều ngược lại, khách CP đặt phòng Squad 10, do CP quyết định (PQ-41), không thuộc D11.

@@ -3,7 +3,7 @@ id: HO-M2-29
 tags: [handoffs, milestone-2, code-review, qna, pps]
 aliases: [QA-03 Luồng đăng nhập PayPal]
 created: 2026-12-27
-updated: 2026-12-27
+updated: 2026-12-28
 ---
 # 🔑 QA-03 - Booking đăng nhập PayPal như thế nào?
 
@@ -131,7 +131,7 @@ WARN PayPalGateway -- No answer of PayPal for DEMO-ESCROW_REFUND-1: ...HttpClien
 | Biết key sai bằng cách nào? | Thử key trước khi deploy, theo [[sandbox/planning/plan-milestone-2/plan-m2-29-inf-td-01-paypal-sandbox/03-rollout/01-config-and-secrets\|Cấu hình và secret]] |
 
 > [!note] Mức độ kiểm chứng
-> **Key sai:** đã chạy code thật của Booking `647d4db` trên laptop, gọi PayPal Sandbox bằng key giả. **Key đúng:** dựa vào code và 5 test của anh Hải đã qua trên CI, dùng PayPal giả; chưa ai thử với key thật. Cách PayPal kiểm key bên trong là mô tả đơn giản, không phải tài liệu nội bộ của họ.
+> **Key sai:** đã chạy code thật của Booking `647d4db` trên laptop, gọi PayPal Sandbox bằng key giả. **Key đúng:** dựa vào code và 5 test của anh Hải đã qua trên CI, dùng PayPal giả; key thật đã thử ngày 28/12 và đăng nhập được. Cách PayPal kiểm key bên trong là mô tả đơn giản, không phải tài liệu nội bộ của họ.
 
 ## 🔗 Liên kết kiến thức
 - [[sandbox/handoffs/handoffs-milestone-2/ho-m2-29-inf-td-01-paypal-sandbox/01-pr-review-qna/qa-02-wrong-paypal-key|QA-02: key PayPal sai thì chuyện gì xảy ra?]]

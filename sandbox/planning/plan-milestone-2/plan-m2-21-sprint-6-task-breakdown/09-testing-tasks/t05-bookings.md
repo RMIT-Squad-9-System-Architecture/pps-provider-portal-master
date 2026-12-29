@@ -5,20 +5,21 @@ aliases: [T05 Bookings, Testing Bookings]
 domain: I05
 status: In Progress
 created: 2026-12-27
-updated: 2026-12-27
+updated: 2026-12-29
 ---
 # 🧪 T05 Test Bookings
 
 > [!abstract] TL;DR
 > 10 bước thử trên web thật.
-> **5 h · PIC Luong Chi Bach · 03/01**
+> **5 h · PIC Luong Chi Bach · 07/01**
 
 **Điều hướng:** ⬆ [[sandbox/planning/plan-milestone-2/plan-m2-21-sprint-6-task-breakdown/09-testing-tasks/00-index|🧪 Testing Tasks]] · ← Prev [[sandbox/planning/plan-milestone-2/plan-m2-21-sprint-6-task-breakdown/09-testing-tasks/t04-discounts|T04]] · Next → [[sandbox/planning/plan-milestone-2/plan-m2-21-sprint-6-task-breakdown/09-testing-tasks/t06-ratings|T06]]
 
 ## 1. Bắt đầu khi
 
+- [ ] Đã trả hết nợ của Sprint 6, gồm INF-TD-11 (chốt 29/12)
 - [ ] I05 và I05-TD xong
-- [ ] INF-TD-01 xong
+- [x] INF-TD-01 xong
 
 ## 2. Setup
 

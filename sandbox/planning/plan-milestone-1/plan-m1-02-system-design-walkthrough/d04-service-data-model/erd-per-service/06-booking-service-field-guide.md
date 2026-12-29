@@ -227,10 +227,10 @@ flowchart TB
 | - | `cancellation_reason` | `VARCHAR(500) NULL` | Lý do hủy | - |
 | - | `total_amount` | `NUMERIC(10,2)` | Tổng tiền booking | - |
 | - | `currency` | `CHAR(3)` | Tiền tệ | - |
-| - | `payment_mode` | `ENUM(SIMULATED, DIRECT, ESCROW, PARTNER_COLLECTED)` | Cách thanh toán; giữ đủ 3 giá trị của contract để tương thích CP, team dùng `ESCROW`; `PARTNER_COLLECTED` cho booking `source = PMS_PARTNER` (PQ-13; hình ERD v0.2.1) | PP-MONEY-U01 🎁; nếu bỏ bonus thì dùng `DIRECT` |
-| - | `payment_gateway` | `ENUM(NONE, STRIPE, PAYPAL)` | Cổng thanh toán (PayPal sandbox); `NONE` khi `PARTNER_COLLECTED` | G02 |
-| - | `payment_reference` | `VARCHAR(64) NULL` | Tham chiếu thanh toán gốc do CP gửi; giữ để báo kết quả và đối soát; `NULL` chỉ khi `PARTNER_COLLECTED` (PQ-43) | PP-MONEY-M03 (giữ tham chiếu) |
-| - | `payment_status` | `ENUM(SIMULATED_ISSUED, CAPTURED, CAPTURED_HELD) NULL` | Trạng thái tiền lúc CP gửi booking; với escrow là `CAPTURED_HELD` (đã thu, đang giữ); `NULL` chỉ khi `PARTNER_COLLECTED` (PQ-43) | PP-MONEY-U01 🎁 |
+| - | `payment_mode` | `ENUM(SIMULATED, DIRECT, ESCROW, OWNER_COLLECTED)` | Cách thanh toán; giữ đủ 3 giá trị của contract để tương thích CP, team dùng `ESCROW`; `OWNER_COLLECTED` cho booking `source = PMS_PARTNER`: Provider Portal tự thu tiền, chi tiết ở bảng `owner_payment` (contract PMS phần 4 (bản 18/12); hình ERD v0.2.1 còn ghi tên cũ `PARTNER_COLLECTED`) | PP-MONEY-U01 🎁; nếu bỏ bonus thì dùng `DIRECT` |
+| - | `payment_gateway` | `ENUM(NONE, STRIPE, PAYPAL)` | Cổng thanh toán (PayPal sandbox); `NONE` khi `OWNER_COLLECTED` | G02 |
+| - | `payment_reference` | `VARCHAR(64) NULL` | Tham chiếu thanh toán gốc do CP gửi; giữ để báo kết quả và đối soát; `NULL` chỉ khi `OWNER_COLLECTED`; mã thu tiền khi đó ở `owner_payment.capture_reference` | PP-MONEY-M03 (giữ tham chiếu) |
+| - | `payment_status` | `ENUM(SIMULATED_ISSUED, CAPTURED, CAPTURED_HELD) NULL` | Trạng thái tiền lúc CP gửi booking; với escrow là `CAPTURED_HELD` (đã thu, đang giữ); `NULL` chỉ khi `OWNER_COLLECTED` | PP-MONEY-U01 🎁 |
 | - | `captured_at` | `TIMESTAMPTZ NULL` | Thời điểm CP capture tiền | SM-08 T1 guard |
 | - | `decided_at` | `TIMESTAMPTZ NULL` | Thời điểm lễ tân duyệt/hủy | - |
 | - | `created_at` | `TIMESTAMPTZ` | Thời điểm tạo | - |

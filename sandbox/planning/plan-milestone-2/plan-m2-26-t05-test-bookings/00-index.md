@@ -5,14 +5,14 @@ aliases: [PLAN-M2-26, T05 Test Bookings]
 domain: I05
 status: Draft
 created: 2026-12-27
-updated: 2026-12-27
+updated: 2026-12-29
 ---
 # 🧪 PLAN-M2-26 - T05 Test Bookings (Mục lục)
 
 > [!abstract] Phạm vi
 > Test màn Bookings trên web thật theo 10 bước ở [[sandbox/planning/plan-milestone-2/plan-m2-21-sprint-6-task-breakdown/09-testing-tasks/t05-bookings|T05 trong PLAN-M2-21]]. Kết quả, bằng chứng và lỗi ghi trong folder này.
 
-**PIC:** Luong Chi Bach · **Deadline:** 03/01 23:59 · **Reviewer:** Tran Dinh Hai hoặc Tran Nhat Minh
+**PIC:** Luong Chi Bach · **Deadline:** 07/01 23:59 · **Reviewer:** Tran Dinh Hai hoặc Tran Nhat Minh
 
 **Điều hướng:** ⬆ [[sandbox/planning/plan-milestone-2/00-index|Milestone 2 Planning]] · [[sandbox/status-tracking|Status Tracking]] · [[sandbox/planning/plan-milestone-2/plan-m2-21-sprint-6-task-breakdown/00-index|PLAN-M2-21]]
 

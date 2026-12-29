@@ -178,7 +178,7 @@ Khung `alt` — `trial window passes` (11) · `opened 3 times in 10 min` (12).
 
 [SVG](09-5-sequence-pms-create.excalidraw.svg)
 
-Phương án PM4 giữ cùng `correlationId` qua hai chặng và phân biệt chiều, partner và operation khi đối chiếu. D11 xác định `PARTNER_COLLECTED` theo PQ-13/PQ-43. Họ topic `pms.*` còn chờ D18/PQ-42. Cách xử lý kết quả chưa biết theo PQ-55: CP đồng ý 2026-11-28 (K81 → K85), chờ Squad 10; xem walkthrough D14 và D11 §5.
+Phương án PM4 giữ cùng `correlationId` qua hai chặng và phân biệt chiều, partner và operation khi đối chiếu. Booking là `OWNER_COLLECTED` theo contract PMS phần 4 (bản 18/12), thay PQ-13. Họ topic `pms.*` còn chờ D18/PQ-42. Cách xử lý kết quả chưa biết theo PQ-55: CP đồng ý 2026-11-28 (K81 → K85), chờ Squad 10; xem walkthrough D14 và D11 §5.
 
 Theo phần 3 PMS contract ([`pms-master` PR #11](https://github.com/RMIT-Squad-9-System-Architecture/pms-master/pull/11), commit `c8b51d9`), bước 1–2 và 11–14 là PMS-API-13. Sơ đồ vẽ nhánh nhận và nhánh hết ngân sách. Khi PP từ chối create (SM-17 T1b, T1c, T2b, hoặc T1d trả lại lời từ chối đã lưu), câu trả lời trên `pms.reservation.create.response` kèm `error.details.keyClosed` = `true` và chỉ gửi sau khi đã commit dòng của khóa (D18-20). Lỗi tạm thời ở bước 13–14 không có cờ; PMS gửi lại cùng khóa. Sửa ngày 2026-12-01 (Tran Dinh Hai, chờ Tran Nhat Minh review).
 

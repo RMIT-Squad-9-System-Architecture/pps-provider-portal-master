@@ -7,7 +7,7 @@ status: approved
 # Danh mục message Kafka nội bộ Provider Portal
 
 > [!abstract] Phạm vi
-> Danh mục D06 mô tả 14 topic nghiệp vụ `pp.*`, 14 topic DLT tương ứng, schema envelope v1 và JSON cho từng kiểu message. Bảng cấu hình và payload là đề xuất chờ team duyệt. Kafka dùng chung broker với CP trên Máy 4. Contract `rs.*` theo bản pin `5e71144`, còn wire schema ngoài biên `pms.*` do S1-16/D18 phối hợp chốt.
+> Danh mục D06 mô tả 15 topic nghiệp vụ `pp.*`, 15 topic DLT tương ứng, schema envelope v1 và JSON cho từng kiểu message. Bảng cấu hình và payload là đề xuất chờ team duyệt. Kafka dùng chung broker với CP trên Máy 4. Contract `rs.*` theo bản pin `5e71144`, còn wire schema ngoài biên `pms.*` do S1-16/D18 phối hợp chốt.
 
 **Điều hướng:** ⬆ [[technical-documents/external-systems/00-index|External Systems]] · [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d06-messaging-integration/00-index|D06]] · [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/03-pending-questions/00-index|Pending Questions]]
 
@@ -22,6 +22,7 @@ Owner phụ trách schema và quản trị cấu hình topic. Producer trong b�
 | `pp.catalogue.listing-changed` | Catalogue | Catalogue | Search (`pp-search-{vn,th}`), Booking (`pp-booking-{vn,th}`), PMS Integration (`pp-pms-main`) | `roomId` | 3 | compact · giữ trạng thái cuối | `pp.catalogue.listing-changed.dlt` | [[#ListingChanged\|ListingChanged]] · PP-ROOM-S02/S04, PP-SEARCH-S03, PP-DISCOUNT-S02, PP-PMS-S02 |
 | `pp.booking.inventory-changed` | Booking | Booking | Search (`pp-search-{vn,th}`), Catalogue (`pp-catalogue-{vn,th}`) | `roomId` | 3 | compact · giữ trạng thái cuối | `pp.booking.inventory-changed.dlt` | [[#InventoryChanged\|InventoryChanged]] · PP-SEARCH-S03, PP-ROOM-S04, SM-07 |
 | `pp.booking.status-changed` | Booking | Booking | PMS Integration (`pp-pms-status`) | `bookingId` | 3 | delete · 7 ngày | `pp.booking.status-changed.dlt` | [[#BookingStatusChanged\|BookingStatusChanged]] · PP-BOOK-S02, PP-PMS-S01, SM-08/17 |
+| `pp.booking.payment-outcome` | Booking | Booking | PMS Integration (`pp-pms-status`) | `orderId` | 3 | delete · 7 ngày | `pp.booking.payment-outcome.dlt` | [[#BookingPaymentOutcomeChanged\|BookingPaymentOutcomeChanged]] · PP-PMS-S02, PP-MONEY-M03 |
 | `pp.rating.summary-updated` | Rating | Rating | Search (`pp-search-{vn,th}`) | `providerId` | 3 | compact · giữ trạng thái cuối | `pp.rating.summary-updated.dlt` | [[#RatingSummaryUpdated\|RatingSummaryUpdated]] · PP-RATING-S01, PP-SEARCH-S02, SM-12 |
 | `pp.search.top-providers.request` | Search | Event Notification | Search (`pp-search-requests`) | `cityCode` | 3 | delete · 48 giờ | `pp.search.top-providers.request.dlt` | [[#TopProvidersRequest\|TopProvidersRequest]] · PP-EVENT-U01/U02 🎁, SM-13 |
 | `pp.search.top-providers.response` | Event Notification | Search | Event Notification (`pp-event-responses`) | `cityCode` | 3 | delete · 48 giờ | `pp.search.top-providers.response.dlt` | [[#TopProvidersResponse\|TopProvidersResponse]] · PP-EVENT-U01/U02 🎁, SM-13 |
@@ -32,7 +33,7 @@ Owner phụ trách schema và quản trị cấu hình topic. Producer trong b�
 | `pp.pms.booking-cancel.request` | Booking | PMS Integration | Booking (`pp-booking-requests`) | `pmsBookingId` | 3 | delete · 48 giờ | `pp.pms.booking-cancel.request.dlt` | [[#PmsBookingCancelRequest\|PmsBookingCancelRequest]] · PP-PMS-S01, SM-08/17 |
 | `pp.pms.booking-cancel.response` | PMS Integration | Booking | PMS Integration (`pp-pms-responses`) | `pmsBookingId` | 3 | delete · 48 giờ | `pp.pms.booking-cancel.response.dlt` | [[#PmsBookingCancelResponse\|PmsBookingCancelResponse]] · PP-PMS-S01, SM-08/17 |
 
-Mọi topic dùng RF 1 theo thiết kế một broker. Mỗi `<topic>.dlt` do PP vận hành, có 1 partition, `cleanup.policy=delete`, retention đề xuất 7 ngày và dùng schema [[#DeadLetter|DeadLetter]]. Consumer của topic gốc có `Write/Describe` trên đúng DLT đó. Admin vận hành đọc DLT bằng group `pp-admin-dlt`. Giữ key gốc khi key hợp lệ theo catalog, còn record có key hỏng hoặc lộ dữ liệu dùng UUID mới sinh. 14 dòng trên ánh xạ 1:1 sang 14 DLT, kể cả topic phản hồi. DLT không có DLT con.
+Mọi topic dùng RF 1 theo thiết kế một broker. Mỗi `<topic>.dlt` do PP vận hành, có 1 partition, `cleanup.policy=delete`, retention đề xuất 7 ngày và dùng schema [[#DeadLetter|DeadLetter]]. Consumer của topic gốc có `Write/Describe` trên đúng DLT đó. Admin vận hành đọc DLT bằng group `pp-admin-dlt`. Giữ key gốc khi key hợp lệ theo catalog, còn record có key hỏng hoặc lộ dữ liệu dùng UUID mới sinh. 15 dòng trên ánh xạ 1:1 sang 15 DLT, kể cả topic phản hồi. DLT không có DLT con.
 
 Topic compact giữ trạng thái cuối của mỗi key bằng `cleanup.policy=compact`, với retention thời gian đề xuất `retention.ms=-1`; các segment chưa compact có thể còn phiên bản cũ. Topic `delete` hết hạn theo segment, nên 48 giờ/7 ngày là cửa sổ thiết kế. Đo lag, lưu lượng, dung lượng log active/dirty, backlog và quarantine ở M2 GĐ2. Nếu backlog `delete` vượt cửa sổ cần đối soát từ DB nghiệp vụ và bản ghi outcome. Một broker giữ cấu hình đơn giản, còn lỗi ổ đĩa/broker có thể làm mất log.
 
@@ -228,6 +229,36 @@ Chỉ phát cho booking nguồn PMS khi lễ tân duyệt/hủy hoặc có chuy�
 }
 ```
 
+### BookingPaymentOutcomeChanged
+
+Booking phát mỗi khi trạng thái hoàn tiền của một đơn squad khác thay đổi (`OWNER_COLLECTED`). PMS Integration chuyển nguyên các trường sang `pms.reservation.payment.outcome` (contract PMS phần 4 §6). `version` tăng dần theo đơn; bên nhận giữ bản có `version` cao nhất. `bookingId` là `null` và `reason` là `UNUSED_PAYMENT_RECOVERED` khi khách trả tiền mà không có booking. `failureReason` chỉ có khi `paymentStatus` là `REFUND_FAILED`.
+
+```json
+{
+  "messageId": "10000000-0000-4000-8000-000000000107",
+  "correlationId": "10000000-0000-4000-8000-000000000301",
+  "type": "BookingPaymentOutcomeChanged",
+  "version": 1,
+  "source": "booking",
+  "sentAt": "2026-12-28T10:00:00Z",
+  "payload": {
+    "orderId": "10000000-0000-4000-8000-000000000006",
+    "requestingSquadCode": "SQUAD-10",
+    "paymentSessionId": "10000000-0000-4000-8000-000000000007",
+    "bookingId": "10000000-0000-4000-8000-000000000004",
+    "version": 2,
+    "paymentStatus": "REFUNDED",
+    "amount": {
+      "currency": "USD",
+      "value": "45.00"
+    },
+    "reason": null,
+    "failureReason": null,
+    "occurredAt": "2026-12-28T10:00:00Z"
+  }
+}
+```
+
 ### RatingSummaryUpdated
 
 Bản đầy đủ tại thời điểm `asOf` do CP tính và Rating xác thực là mới hơn. Cả hai shard Search nhận theo `providerId`. `reviewCount=0` và `overallAverage=null` biểu thị chưa có review. Rating bị rút khỏi snapshot dùng `status=REMOVED` cùng 0 và `null`, Search gỡ số liệu nhưng giữ phiên bản.
@@ -317,6 +348,9 @@ Payload mục này sửa ngày 2026-11-30 theo [[sandbox/planning/plan-milestone
 
 ### PmsQuoteRequest
 
+> [!warning] S6-16 phải thêm trường theo contract PMS phần 4 §3
+> Request thêm `requestingSquadCode`, `orderId`, `replacesOrderId`, số khách, `successUrl`, `cancelUrl`. Response thêm `payment.mode`, `paymentUrl`, `paymentSessionId`, `cancellationPolicy`. Hai ví dụ dưới là bản cũ.
+
 Booking kiểm room, shard, ngày, số phòng, tồn kho và giá. `checkOut` là mốc loại trừ. PMS Integration đã kiểm quyền lợi gói trước khi yêu cầu. Request không mang số khách, vì request báo giá của đối tác không có và `booking_quote` không lưu; số khách đi cùng create.
 
 ```json
@@ -378,7 +412,7 @@ Booking lưu báo giá ở `booking_quote` với `source = PMS_PARTNER` (D18-8) 
 
 ### PmsBookingCreateRequest
 
-`pmsBookingId` định danh duy nhất booking đã được PMS chuyển vào phạm vi PP. Booking lấy báo giá đã lưu của `quoteId` (D18-8) và dùng giá đó. `roomId`, ngày và `quantity` phải khớp báo giá; `quantity` không quá `adults + children`; `payment.mode` là `PARTNER_COLLECTED`, `status` là `CAPTURED`, `amount` bằng `total` của báo giá. Báo giá đã hết hạn vẫn được nhận khi `payment.capturedAt` không muộn hơn `expiresAt`. Booking kiểm lại tồn kho trong giao dịch giữ phòng, ghi `reservation.quote_id` (một báo giá chỉ dùng một lần), `captured_at` và thông tin khách vào `reservation_guest`. Mã squad đối tác ở lại PMS Integration (`pms_forwarded_booking.partner_squad_code`), vì Booking không lưu. Message chở thông tin cá nhân của khách, chỉ gồm bốn trường PM7: topic giữ 48 giờ, log không ghi trường khách, DLT chỉ giữ metadata theo §7.
+`pmsBookingId` định danh duy nhất booking đã được PMS chuyển vào phạm vi PP. Booking lấy báo giá đã lưu của `quoteId` (D18-8) và dùng giá đó. `roomId`, ngày và `quantity` phải khớp báo giá; `quantity` không quá `adults + children`; `requestingSquadCode`, `orderId`, `quoteId` và `paymentSessionId` phải khớp đơn đã báo giá; `payment` chỉ có `mode` `OWNER_COLLECTED` và `paymentSessionId` (contract PMS phần 4 (bản 18/12)). Booking tự hỏi PayPal và chỉ nhận khi khách trả đúng tiền trước `expiresAt`. Booking kiểm lại tồn kho trong giao dịch giữ phòng, ghi `reservation.quote_id` (một báo giá chỉ dùng một lần), `captured_at` và thông tin khách vào `reservation_guest`. Mã squad đối tác ở lại PMS Integration (`pms_forwarded_booking.partner_squad_code`), vì Booking không lưu. Message chở thông tin cá nhân của khách, chỉ gồm bốn trường PM7: topic giữ 48 giờ, log không ghi trường khách, DLT chỉ giữ metadata theo §7.
 
 ```json
 {
@@ -393,6 +427,8 @@ Booking lưu báo giá ở `booking_quote` với `source = PMS_PARTNER` (D18-8) 
   "deadlineAt": "2026-11-25T10:00:02Z",
   "payload": {
     "pmsBookingId": "PMS-S09-10023",
+    "requestingSquadCode": "SQUAD-10",
+    "orderId": "10000000-0000-4000-8000-000000000006",
     "quoteId": "10000000-0000-4000-8000-000000000005",
     "roomId": "10000000-0000-4000-8000-000000000003",
     "checkIn": "2026-12-24",
@@ -407,13 +443,8 @@ Booking lưu báo giá ở `booking_quote` với `source = PMS_PARTNER` (D18-8) 
       "countryCode": "VN"
     },
     "payment": {
-      "mode": "PARTNER_COLLECTED",
-      "status": "CAPTURED",
-      "amount": {
-        "currency": "USD",
-        "value": "45.00"
-      },
-      "capturedAt": "2026-11-25T09:59:40Z"
+      "mode": "OWNER_COLLECTED",
+      "paymentSessionId": "10000000-0000-4000-8000-000000000007"
     }
   }
 }

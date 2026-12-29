@@ -5,13 +5,13 @@ aliases: [I06 Sprint 6, Sprint 6 Ratings & Event]
 domain: I06
 status: In Progress
 created: 2026-12-27
-updated: 2026-12-27
+updated: 2026-12-29
 ---
 # ⭐ I06 Ratings & Event - Sprint 6
 
 > [!abstract] TL;DR
 > Code đã lên `main`. Phần gửi sự kiện cho CP đã có code nhưng công tắc đang tắt: trả nợ 08 rồi mới bật.
-> **6 h · PIC Tran Dinh Hai · Deadline 01/01 23:59**
+> **6 h · PIC Luong Chi Bach · Deadline 02/01 23:59**
 
 **Điều hướng:** ⬆ [[sandbox/planning/plan-milestone-2/plan-m2-21-sprint-6-task-breakdown/02-screen-domains/00-index|🧩 Screen Domains]] · ← Prev [[sandbox/planning/plan-milestone-2/plan-m2-21-sprint-6-task-breakdown/02-screen-domains/05-bookings|I05]] · Next → [[sandbox/planning/plan-milestone-2/plan-m2-21-sprint-6-task-breakdown/02-screen-domains/07-pms|I07]]
 
@@ -27,7 +27,7 @@ Plan của domain: [[sandbox/planning/plan-milestone-2/plan-m2-16-i06-ratings-ev
 
 | ID | Việc | US | Mức | PIC | Deadline | Giờ |
 |---|---|---|---|---|---|---|
-| S6-11 | Bật gửi gợi ý sự kiện cho CP 🎁 (code đã có, công tắc đang tắt) | M2-09.3 [#212](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/212) | 🟡 | Tran Dinh Hai | 01/01 23:59 | 1 h |
+| S6-11 | Bật gửi gợi ý sự kiện cho CP 🎁 (code đã có, công tắc đang tắt) | M2-09.3 [#212](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/212) | 🟡 | Luong Chi Bach | 02/01 23:59 | 1 h |
 
 | ID | Cần trước | Xong khi |
 |---|---|---|
@@ -35,7 +35,7 @@ Plan của domain: [[sandbox/planning/plan-milestone-2/plan-m2-16-i06-ratings-ev
 
 ## 3. Khối nợ I06-TD
 
-🟡 · PIC Tran Dinh Hai · hạn 31/12 23:59 · 5 h · nguồn: [[sandbox/planning/plan-milestone-2/plan-m2-16-i06-ratings-event/08-technical-debt|Technical Debt]]
+🟡 · PIC Luong Chi Bach · hạn 31/12 23:59 · 5 h · nguồn: [[sandbox/planning/plan-milestone-2/plan-m2-16-i06-ratings-event/08-technical-debt|Technical Debt]]
 
 **Trả ở Sprint 6**
 

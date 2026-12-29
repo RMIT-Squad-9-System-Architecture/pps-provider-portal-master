@@ -4,7 +4,7 @@ tags: [planning, milestone-2, squad, roadmap, contract, dependency, pps]
 aliases: [Squad Milestone Plan, Kế hoạch 5 tuần M2, M2 Squad Roadmap]
 status: Draft
 created: 2026-12-09
-updated: 2026-12-09
+updated: 2026-12-29
 ---
 # 🗓️ PLAN-M2-03 - Squad Milestone Plan (High Level)
 
@@ -39,7 +39,20 @@ updated: 2026-12-09
 | **T4** | 30/12 → 05/01 | 🔧 Chỉnh PMS cho Squad 4 | PMS contract v1.1 cho Squad 4 tích hợp xong, Squad 10 không bị vỡ |
 | **T5** | 06/01 → 13/01 18:00 | 📚 Dự phòng và ôn thi | Đóng băng code, nộp ZIP. **Tolerance tới 09/01** cho việc trễ, sau đó chỉ sửa lỗi chặn demo |
 
-Gantt chi tiết theo từng squad (Excalidraw, [[sandbox/planning/plan-milestone-2/plan-m2-03-squad-milestone-planning/03-gantt-m2-5-weeks-v3.excalidraw|mở bản vẽ]]):
+### 1.1. Ngày thật của Squad 9 (29/12)
+
+Bảng trên là lịch chung của ba squad, giữ nguyên. Squad 9 chạy lệch với lịch đó như sau:
+
+| Dự kiến | Thực tế |
+|---|---|
+| T2 (hết 22/12): code xong mọi tính năng, gồm PMS Integration | Phần lớn tính năng xong ở Sprint 5 (21/12 → 29/12). PMS Integration dời sang Sprint 6, hạn 06/01 |
+| T3 (hết 29/12): deploy và sửa regression | Tính năng của Sprint 5 đã deploy 27/12. Test một đợt 06/01 → 07/01, sửa lỗi 08/01 |
+| T4 (hết 05/01): chỉnh PMS cho Squad 4 | Sprint 6 (28/12 → 08/01) làm nốt việc và trả nợ |
+| T5: đóng băng 09/01, nộp 13/01 18:00 | Không đổi (Sprint 7) |
+
+Sprint và ngày: [[sandbox/planning/plan-milestone-2/plan-m2-04-sprint-task-breakdown/01-overview#2. Tuần và sprint|PLAN-M2-04 Overview]].
+
+Gantt chi tiết theo từng squad, vẽ theo lịch dự kiến (Excalidraw, [[sandbox/planning/plan-milestone-2/plan-m2-03-squad-milestone-planning/03-gantt-m2-5-weeks-v3.excalidraw|mở bản vẽ]]):
 
 ![[sandbox/planning/plan-milestone-2/plan-m2-03-squad-milestone-planning/03-gantt-m2-5-weeks-v3.excalidraw]]
 

@@ -14,6 +14,9 @@ updated: 2026-12-27
 
 **PR:** [pps-booking-service#7](https://github.com/RMIT-Squad-9-System-Architecture/pps-booking-service/pull/7) · **Comment:** [[sandbox/planning/plan-milestone-2/plan-m2-29-inf-td-01-paypal-sandbox/02-pr-review/04-pps-booking-service-pr-7|RC-01]] · **Người hỏi:** Luong Chi Bach · **Người trả lời:** Claude
 
+> [!info] Đã sửa ngày 28/12
+> Note này mô tả code **trước khi sửa** (`647d4db`). Bản đã sửa: [[sandbox/handoffs/handoffs-milestone-2/ho-m2-29-inf-td-01-paypal-sandbox/01-pr-review-qna/qa-06-rc-01-wrong-key|QA-06 RC-01: key sai]]. Việc 1 và 3 ở mục 14 đã làm; việc 2 (thử key lúc khởi động) chưa làm.
+
 Phần A kể chuyện gì xảy ra, không có code. Phần B chỉ ra chuyện đó nằm ở đâu trong code. Phần C là việc cần làm.
 
 ## Phần A. Chuyện gì xảy ra?

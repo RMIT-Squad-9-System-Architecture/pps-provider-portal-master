@@ -5,18 +5,19 @@ aliases: [T02 Tổng quan & chuông, Testing Tổng quan & chuông]
 domain: I02
 status: In Progress
 created: 2026-12-27
-updated: 2026-12-27
+updated: 2026-12-29
 ---
 # 🧪 T02 Test Tổng quan & chuông
 
 > [!abstract] TL;DR
 > 5 bước thử trên web thật.
-> **1.5 h · PIC Luong Chi Bach · 01/01**
+> **1.5 h · PIC Luong Chi Bach · 06/01**
 
 **Điều hướng:** ⬆ [[sandbox/planning/plan-milestone-2/plan-m2-21-sprint-6-task-breakdown/09-testing-tasks/00-index|🧪 Testing Tasks]] · ← Prev [[sandbox/planning/plan-milestone-2/plan-m2-21-sprint-6-task-breakdown/09-testing-tasks/t01-auth-profile|T01]] · Next → [[sandbox/planning/plan-milestone-2/plan-m2-21-sprint-6-task-breakdown/09-testing-tasks/t03-properties|T03]]
 
 ## 1. Bắt đầu khi
 
+- [ ] Đã trả hết nợ của Sprint 6, gồm INF-TD-11 (chốt 29/12)
 - [ ] I02 xong; I07 đã có gói PMS
 
 ## 2. Setup

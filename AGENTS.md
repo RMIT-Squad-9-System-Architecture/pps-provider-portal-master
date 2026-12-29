@@ -590,7 +590,7 @@ D08 v2 và D10 v1 đã qua rà soát cấu trúc note, mục lục, wikilink và
 
 | Phần | Trạng thái | Cách dùng |
 |---|---|---|
-| Luật hủy từ ngày check-in, `PARTNER_COLLECTED`, danh sách đọc hai shard | ✅ PQ-37, PQ-13, PQ-24 | Dùng thẳng |
+| Luật hủy từ ngày check-in, `OWNER_COLLECTED` (contract PMS phần 4, thay PQ-13), danh sách đọc hai shard | ✅ PQ-37, PQ-24 | Dùng thẳng |
 | B1 → B7, H1 → H7 | ✅ Team PP 2026-11-28 (PQ-59); chi tiết API của B7 đã chốt ở PQ-60 | Dùng thẳng |
 | API REST cho PP FE | ✅ PQ-60 (Tran Nhat Minh, 2026-11-26) | Dùng theo [[technical-documents/c4/04-component-booking-service#4. API REST cho frontend (PQ-60)\|C4 L3 Booking Service §4]]; **không** đưa vào contract với CP |
 | Số file C4: 04, 05 cho D10, D11; 06 Booking Components; 07 headless; 08 Deployment (D15, PR #89); 09 sequence (D14) | 📝 Quy ước | Giữ để không trùng |

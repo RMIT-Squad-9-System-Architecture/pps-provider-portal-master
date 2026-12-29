@@ -4,12 +4,12 @@ tags: [planning, milestone-2, sprint, backlog, pps]
 aliases: [PLAN-M2-04 Overview, Sprint Task Breakdown Overview]
 status: Draft
 created: 2026-12-09
-updated: 2026-12-09
+updated: 2026-12-29
 ---
 # 🧱 PLAN-M2-04 Overview - Từ lịch squad sang sprint
 
 > [!abstract] Tóm tắt
-> Mỗi tuần của PLAN-M2-03 là **một sprint** trên board: T1 → Sprint 3, T2 → Sprint 4, T3 → Sprint 5, T4 → Sprint 6, T5 → Sprint 7. Epic và US được gán field **Sprint** là sprint mà chúng phải xong; chỉ sprint đang chạy mới tách task. PLAN-M2-03 là thượng nguồn: lịch, cổng hay việc của tuần đổi thì sửa plan này và board **cùng đợt**, ghi vào nhật ký ở mục 5.
+> Mỗi tuần của PLAN-M2-03 là **một sprint** trên board: T1 → Sprint 3, T2 → Sprint 4, T3 → Sprint 5, T4 → Sprint 6, T5 → Sprint 7. Ngày thật lệch với tuần, xem mục 2. Epic và US được gán field **Sprint** là sprint mà chúng phải xong; chỉ sprint đang chạy mới tách task. PLAN-M2-03 là thượng nguồn: lịch, cổng hay việc của tuần đổi thì sửa plan này và board **cùng đợt**, ghi vào nhật ký ở mục 5.
 
 **Điều hướng:** [[sandbox/planning/plan-milestone-2/plan-m2-04-sprint-task-breakdown/00-index|🏠 PLAN-M2-04]] · Next → [[sandbox/planning/plan-milestone-2/plan-m2-04-sprint-task-breakdown/02-sprint-allocation|Sprint Allocation]]
 
@@ -34,15 +34,17 @@ updated: 2026-12-09
 
 ## 2. Tuần và sprint
 
-1 sprint = 1 tuần (AGENTS §3). Sprint 3 đã mở ngày 07/12 nên kéo dài tới hết T1 (15/12); từ Sprint 4 ngày trùng đúng tuần của PLAN-M2-03. Bảng này là **đề xuất** (PQ-401, hủy 2026-12-19).
+Lúc đầu mỗi tuần của PLAN-M2-03 là một sprint. Từ Sprint 4, ngày thật lệch với tuần, nên bảng này ghi cả hai (chốt lại 29/12).
 
-| Sprint | Tuần PLAN-M2-03 | Ngày | Chủ đề | Cổng cuối sprint |
+| Sprint | Tuần PLAN-M2-03 | Ngày dự kiến | Ngày thật | Đã làm gì |
 |---|---|---|---|---|
-| **Sprint 3** | T1 | 07/12 → 15/12 | 🧱 Nền móng + 🤝 đồng bộ 3 squad | G1 15/12 |
-| **Sprint 4** | T2 | 16/12 → 22/12 | 💻 Code xong tính năng, kể cả PMS Integration | G2 22/12 |
-| **Sprint 5** | T3 | 23/12 → 29/12 | 🚀 Deploy và sửa regression | G3 29/12 |
-| **Sprint 6** | T4 | 30/12 → 05/01 | 🔧 Chỉnh PMS cho Squad 4 (v1.1) | G4 05/01 |
-| **Sprint 7** | T5 | 06/01 → 13/01 18:00 | 📚 Dự phòng, đóng băng, nộp, ôn thi | G5 09/01 (hết tolerance) |
+| **Sprint 3** | T1 | 07/12 → 15/12 | 07/12 → 15/12 | Nền móng, đồng bộ 3 squad |
+| **Sprint 4** | T2 | 16/12 → 22/12 | 16/12 → 20/12 | Nền web app, đa ngôn ngữ |
+| **Sprint 5** | T2, T3 | 23/12 → 29/12 | 21/12 → 29/12 | Code và deploy phần lớn tính năng |
+| **Sprint 6** | T3, T4, T5 | 30/12 → 05/01 | 28/12 → 08/01 | PMS, việc còn lại, trả nợ, test một đợt, sửa lỗi |
+| **Sprint 7** | T5 | 06/01 → 13/01 18:00 | 09/01 → 13/01 18:00 | Đóng băng, report, nộp, ôn thi |
+
+Sprint 6 bắt đầu 28/12, trùng hai ngày cuối của Sprint 5, vì code Sprint 5 đã lên `main` từ 27/12. Các cổng G1 → G5 giữ ngày của PLAN-M2-03.
 
 ## 3. Quy tắc đồng bộ với PLAN-M2-03
 
@@ -80,6 +82,8 @@ Quy tắc bắt buộc ở AGENTS §3j; chi tiết áp dụng:
 | 2026-12-09 | Không đổi (hạn mới đều trước G1 15/12) | Theo [[meeting-minutes/sprint-3-07-12-2026/02-2026-12-09-sprint-planning\|Sprint 3 Planning 09/12]]: gán assignee + đổi deadline S3-01, 02, 04, 06, 07, 09, 11; tạo S3-17 CI/CD #245, S3-18 Domain #246, S3-19 DoD CI/CD #248 giao Luong Chi Bach (sub-issue #220, Sprint 3); biên bản lên board #247 |
 | 2026-12-10 | Không đổi | Người dùng bỏ 9 task không có người nhận (S3-03, 05, 08, 10, 12 → 16; #230, #232, #235, #237, #239 → #243): đóng *not planned* kèm lý do, gỡ khỏi board; Sprint 3 còn 10 task |
 | 2026-12-27 | Không đổi | Theo [[pps-provider-portal-master/meeting-minutes/sprint-6-27-12-2026/01-2026-12-27-sprint-planning\|Sprint 6 Planning 27/12]]: tạo 25 issue Sprint 6 #309 → #333; #299 → #302 và US #178, #179, #182 chuyển sang Sprint 6; 44 task Sprint 5 sang Done; #270, #271 đóng *not planned* vì gộp vào #311, #327; US đã deploy sang cột Deployment. Bảng ngày ở mục 2 chưa đổi, thuộc S6-02 #309 |
+| 2026-12-29 | Thêm bảng ngày thật ở mục 1, `updated: 2026-12-29` | S6-02 #309: field Sprint của Epic #145, #148, #150, #151, #153 từ Sprint 5 sang Sprint 6 vì còn US của Sprint 6; #251 ghi Sprint 4. 67 US trên board không đổi (S3: 1, S4: 4, S5: 42, S6: 16, S7: 4); Sprint Allocation viết lại theo board |
+| 2026-12-29 | Không đổi | Board theo lịch xếp lại 29/12 của PLAN-M2-21: #312, #313, #314, #315, #317, #318, #319 giao Luong Chi Bach, reviewer là Tran Dinh Hai hoặc Tran Nhat Minh; đổi hạn 16 issue. Đọc lại 29 issue Sprint 6: người làm và hạn đều khớp |
 
 ## 🔗 Liên kết kiến thức
 - [[sandbox/planning/plan-milestone-2/plan-m2-03-squad-milestone-planning/01-squad-milestone-plan|PLAN-M2-03 Squad Milestone Plan]]

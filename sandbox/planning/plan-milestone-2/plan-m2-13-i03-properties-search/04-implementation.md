@@ -67,23 +67,23 @@ Bốn service của I03 đến I06 chia folder giống nhau:
 | `domain` | Luật và dữ liệu nghiệp vụ |
 | `repository` | SQL |
 
-`worker` gọi `service`, `service` gọi `repository`, như sơ đồ C4 của D10, D20.
+`controller`, `listener`, `scheduler` gọi `service`, `service` gọi `repository`, như sơ đồ C4 của D10, D20. Thư mục theo S6-17 (28/12): [[sandbox/planning/plan-milestone-2/plan-m2-36-s6-17-code-cleanup/04-module-architecture|Module architecture]].
 
 `pps-catalogue-service`, gói `com.roomscanner.pps.catalogue`:
 
 | File | Làm gì |
 |---|---|
 | `controller/BranchController`, `RoomController`, `LocationController` | Nhận request, đổi sang dữ liệu trả về |
-| `controller/CurrentProvider` | Lấy `providerId` từ token do `pps-security-lib` đã kiểm |
-| `controller/ApiExceptionHandler`, `ApiError` | Đổi mọi lỗi thành `{error, requestId}` |
+| `controller/http/CurrentProvider` | Lấy `providerId` từ token do `pps-security-lib` đã kiểm |
+| `controller/http/ApiExceptionHandler`, `dto/response/ApiError` | Đổi mọi lỗi thành `{error, requestId}` |
 | `service/BranchService`, `RoomListingService`, `RoomImageService`, `LocationService` | Nghiệp vụ, transaction |
-| `worker/OutboxRelay` | Mỗi giây gửi outbox lên Kafka |
-| `worker/InventoryListener` | Nhận, kiểm tin số phòng đã đặt từ Booking; `RoomListingService.applyInventory` tính và lưu |
-| `worker/CatalogueSeeder`, `SamplePhotos` | Dữ liệu mẫu |
-| `helper/CatalogueEvents` | Tạo nội dung event |
-| `helper/FencedSender` | Gửi Kafka với `transactional.id` cố định |
-| `helper/ImageProcessor`, `WebpEncoder`, `RoomCursor` | Xử lý ảnh, phân trang |
-| `domain/branch`, `room`, `discount`, `sharding`, `validation`, `error` | Luật kiểm dữ liệu, chia theo nhóm |
+| `messaging/OutboxRelay` | Mỗi giây gửi outbox lên Kafka |
+| `listener/InventoryListener` | Nhận, kiểm tin số phòng đã đặt từ Booking; `RoomListingService.applyInventory` tính và lưu |
+| `seed/CatalogueSeeder`, `SamplePhotos` | Dữ liệu mẫu |
+| `messaging/CatalogueEvents` | Tạo nội dung event |
+| `messaging/FencedSender` | Gửi Kafka với `transactional.id` cố định |
+| `imaging/ImageProcessor`, `WebpEncoder`; `service/RoomCursor` | Xử lý ảnh, phân trang |
+| `domain/enums`, `model`, `exception`, `validation` | Dữ liệu và luật, chia theo loại |
 | `repository/ShardRegistry` | Mở kết nối, chạy Flyway cho `catalogue_vn`, `catalogue_th` |
 | `repository/*Repository` | SQL, dùng `JdbcClient` với shard chỉ định rõ |
 
@@ -92,14 +92,14 @@ Bốn service của I03 đến I06 chia folder giống nhau:
 | File | Làm gì |
 |---|---|
 | `service/SearchService` | Kiểm bộ lọc, chọn shard, phân trang |
-| `worker/CpRequestListener` | Nhận request của CP, gửi trả lời |
-| `worker/ProjectionListener` | Nhận event, lưu bản sao |
-| `worker/RoomIndexer` | Mỗi giây ghi index Elasticsearch, dựng lại khi mất |
-| `helper/SearchView`, `Cursor`, `RoomIndex` | Tạo đúng các trường của contract, phân trang, gọi Elasticsearch |
-| `helper/MessageQuarantine`, `KafkaSender` | Cách ly tin sai, gửi Kafka |
-| `dto/CpRequests`, `CpAnswer`, `TopProvidersRequest` | Mẫu tin vào, ra |
+| `listener/CpRequestListener` | Nhận request của CP, gửi trả lời |
+| `listener/ProjectionListener` | Nhận event, lưu bản sao |
+| `indexing/RoomIndexer` | Mỗi giây ghi index Elasticsearch, dựng lại khi mất |
+| `service/SearchView`, `Cursor`; `indexing/RoomIndex` | Tạo đúng các trường của contract, phân trang, gọi Elasticsearch |
+| `messaging/MessageQuarantine`, `KafkaSender` | Cách ly tin sai, gửi Kafka |
+| `dto/message/CpRequests`, `CpAnswer`, `TopProvidersRequest` | Mẫu tin vào, ra |
 | `repository/SearchRepository` | SQL tìm phòng, tính số trống |
-| `domain/room`, `provider`, `sharding`, `validation`, `error` | Dữ liệu và luật, chia theo nhóm. `validation/Texts` chuẩn hóa tên Việt, Thái để so (D05 §7.1) |
+| `domain/enums`, `model`, `exception`, `validation` | Dữ liệu và luật, chia theo loại. `validation/Texts` chuẩn hóa tên Việt, Thái để so (D05 §7.1) |
 
 **Vì sao dùng `JdbcClient` thay cho JPA:** mỗi câu SQL phải nói rõ chạy ở database nào. JPA cần thêm lớp định tuyến ngầm, dễ ghi nhầm nước mà khó thấy. C4 của Catalogue cũng ghi JDBC.
 

@@ -5,18 +5,19 @@ aliases: [T04 Discounts, Testing Discounts]
 domain: I04
 status: In Progress
 created: 2026-12-27
-updated: 2026-12-27
+updated: 2026-12-29
 ---
 # 🧪 T04 Test Discounts
 
 > [!abstract] TL;DR
 > 6 bước thử trên web thật.
-> **1.5 h · PIC Luong Chi Bach · 29/12**
+> **1.5 h · PIC Luong Chi Bach · 06/01**
 
 **Điều hướng:** ⬆ [[sandbox/planning/plan-milestone-2/plan-m2-21-sprint-6-task-breakdown/09-testing-tasks/00-index|🧪 Testing Tasks]] · ← Prev [[sandbox/planning/plan-milestone-2/plan-m2-21-sprint-6-task-breakdown/09-testing-tasks/t03-properties|T03]] · Next → [[sandbox/planning/plan-milestone-2/plan-m2-21-sprint-6-task-breakdown/09-testing-tasks/t05-bookings|T05]]
 
 ## 1. Bắt đầu khi
 
+- [ ] Đã trả hết nợ của Sprint 6, gồm INF-TD-11 (chốt 29/12)
 - [ ] I04-TD xong, web đã tắt mock
 
 ## 2. Setup

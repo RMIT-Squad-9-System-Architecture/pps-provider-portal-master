@@ -5,18 +5,19 @@ aliases: [T06 Ratings & Event, Testing Ratings & Event]
 domain: I06
 status: In Progress
 created: 2026-12-27
-updated: 2026-12-27
+updated: 2026-12-29
 ---
 # 🧪 T06 Test Ratings & Event
 
 > [!abstract] TL;DR
 > 7 bước thử trên web thật.
-> **2.5 h · PIC Luong Chi Bach · 03/01**
+> **2.5 h · PIC Luong Chi Bach · 07/01**
 
 **Điều hướng:** ⬆ [[sandbox/planning/plan-milestone-2/plan-m2-21-sprint-6-task-breakdown/09-testing-tasks/00-index|🧪 Testing Tasks]] · ← Prev [[sandbox/planning/plan-milestone-2/plan-m2-21-sprint-6-task-breakdown/09-testing-tasks/t05-bookings|T05]] · Next → [[sandbox/planning/plan-milestone-2/plan-m2-21-sprint-6-task-breakdown/09-testing-tasks/t07-pms|T07]]
 
 ## 1. Bắt đầu khi
 
+- [ ] Đã trả hết nợ của Sprint 6, gồm INF-TD-11 (chốt 29/12)
 - [ ] I06 và I06-TD xong
 
 ## 2. Setup
