@@ -10,6 +10,8 @@ updated: 2026-12-22
 
 **Điều hướng:** ⬆ [[sandbox/planning/plan-milestone-2/plan-m2-14-i04-discounts/00-index|PLAN-M2-14]]
 
+**Plan trả nợ Sprint 6:** [[sandbox/planning/plan-milestone-2/plan-m2-43-i04-td-discounts-debt/00-index|PLAN-M2-43 I04-TD Nợ của Discounts]]
+
 ## Việc trễ sang Sprint 6
 
 | Mã | Việc | Ảnh hưởng |

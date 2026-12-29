@@ -20,10 +20,10 @@ updated: 2026-12-29
 | S6-02 | [#309](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/309) | Luong Chi Bach | 29/12 23:59 | 2 h |
 | S6-17 | [#310](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/310) | Luong Chi Bach | 29/12 23:59 | 4 h |
 | I01-TD | [#311](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/311) | Tran Nhat Minh | 01/01 23:59 | 9 h |
-| I03-TD | [#312](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/312) | Luong Chi Bach | 30/12 23:59 | 11.5 h |
+| I03-TD | [#312](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/312) | Luong Chi Bach | 02/01 23:59 | 11.5 h |
 | I04-TD | [#313](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/313) | Luong Chi Bach | 29/12 23:59 | 1 h |
-| I05-TD | [#314](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/314) | Luong Chi Bach | 31/12 23:59 | 4 h |
-| I06-TD | [#315](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/315) | Luong Chi Bach | 31/12 23:59 | 5 h |
+| I05-TD | [#314](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/314) | Luong Chi Bach | 02/01 23:59 | 4 h |
+| I06-TD | [#315](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/315) | Luong Chi Bach | 02/01 23:59 | 5 h |
 | I02 | [#316](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/316) | Luong Chi Bach | 02/01 23:59 | 3.5 h |
 | S6-04, S6-06 | [#317](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/317) | Luong Chi Bach | 04/01 23:59 | 8 h |
 | S6-07, S6-08, S6-10 | [#318](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/318) | Luong Chi Bach | 03/01 23:59 | 15 h |
@@ -35,7 +35,7 @@ updated: 2026-12-29
 | TD-2905 | [#342](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/342) | Tran Nhat Minh | 05/01 23:59 | 2 h |
 | TD-2906 | [#343](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/343) | Tran Nhat Minh | 03/01 23:59 | 2 h |
 | INF-TD-01 | [#321](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/321) | Luong Chi Bach | 29/12 23:59 | 2 h |
-| INF-TD-02 | [#322](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/322) | Luong Chi Bach | 01/01 23:59 | tính trong I01-TD |
+| INF-TD-02 | [#322](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/322) | Luong Chi Bach | 02/01 23:59 | tính trong I01-TD |
 | INF-TD-03 | [#323](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/323) | Tran Dinh Hai | 28/12 23:59 | 1 h |
 | INF-TD-04 | [#324](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/324) | Luong Chi Bach | 02/01 23:59 | 4 h |
 | INF-TD-05 | [#325](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/325) | Luong Chi Bach | 29/12 23:59 | 1 h |
@@ -60,7 +60,7 @@ updated: 2026-12-29
 | Cha | US ở cột Cha; khối nợ không có US cha. Nợ PayPal TD-29NN mỗi nợ một issue, vì mỗi nợ có plan riêng |
 | Reviewer | Luong Chi Bach; việc của Luong Chi Bach thì Tran Dinh Hai hoặc Tran Nhat Minh |
 | Field | Sprint 6 · Sprint Backlog · Milestone 2 · Deadline · Effort |
-| S5-23 | [#270](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/270) đã đóng, gộp vào I01-TD |
+| S5-23 | [#270](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/270) đã đóng, gộp vào I01-TD; từ 30/12 chuyển sang INF-TD-02 |
 | S5-24 | [#271](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/271) đã đóng, gộp vào T01 |
 | User story | Code đã deploy, chờ test: cột **Deployment**. Test đạt mới sang Done |
 
@@ -73,7 +73,7 @@ updated: 2026-12-29
 | S6-02 | Đồng bộ lịch PLAN-M2-03, PLAN-M2-04 với Sprint 5, 6 (thay S5-03 chưa làm) | - | 🔴 | Luong Chi Bach | 29/12 23:59 | 2 h |
 | S6-17 | Dọn code cho thống nhất: record vào `dto`, `controller` chỉ còn controller (Catalogue, Booking, Rating) | - | 🔴 | Luong Chi Bach | 29/12 23:59 | 4 h |
 | INF-TD-01 | PayPal Sandbox | - | 🔴 | Luong Chi Bach | 29/12 23:59 | 2 h |
-| INF-TD-02 | Quyền Kafka | - | 🔴 | Luong Chi Bach | 01/01 23:59 | tính trong I01-TD |
+| INF-TD-02 | Quyền Kafka, gồm tài khoản riêng cho từng service (TD-M2-I1-07) | - | 🔴 | Luong Chi Bach | 02/01 23:59 | tính trong I01-TD |
 | INF-TD-03 | Setup laptop | - | 🔴 | Tran Dinh Hai | 28/12 23:59 | 1 h |
 | INF-TD-04 | Số đo lên Datadog | - | 🔴 | Luong Chi Bach | 02/01 23:59 | 4 h |
 | INF-TD-05 | Gói Datadog | - | 🔴 | Luong Chi Bach | 29/12 23:59 | 1 h |
@@ -83,7 +83,7 @@ updated: 2026-12-29
 
 | ID | Việc | Cha | Mức | Assignee | Deadline | Giờ |
 |---|---|---|---|---|---|---|
-| I01-TD | Trả nợ: TD-M2-I1-02, TD-M2-I1-07, TD-M2-I1-09, TD-M2-I1-10 | - | 🔴 | Tran Nhat Minh | 01/01 23:59 | 9 h |
+| I01-TD | Trả nợ: TD-M2-I1-02, TD-M2-I1-09, TD-M2-I1-10 | - | 🔴 | Tran Nhat Minh | 01/01 23:59 | 9 h |
 
 ### I02 Tổng quan & thông báo
 
@@ -98,7 +98,7 @@ updated: 2026-12-29
 |---|---|---|---|---|---|---|
 | S6-04 | Search `matchMode=ANY` đọc Elasticsearch, dự phòng PostgreSQL 🎁 (trả TD-I03-07) | M2-06.4 [#194](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/194) | 🟡 | Luong Chi Bach | 04/01 23:59 | 4 h |
 | S6-06 | Cache Redis theo thành phố cho Search (trả TD-I03-09; phần chọn shard đã có trong Search #5) | M2-06.6 [#196](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/196) | 🟡 | Luong Chi Bach | 04/01 23:59 | 4 h |
-| I03-TD | Trả nợ: TD-I03-02, TD-I03-03, TD-I03-05, TD-I03-06, TD-I03-10, TD-I03-12, TD-I03-11 | - | 🟡 | Luong Chi Bach | 30/12 23:59 | 11.5 h |
+| I03-TD | Trả nợ: TD-I03-02, TD-I03-03, TD-I03-05, TD-I03-06, TD-I03-10, TD-I03-11 | - | 🟡 | Luong Chi Bach | 02/01 23:59 | 11.5 h |
 
 ### I04 Discounts
 
@@ -113,14 +113,14 @@ updated: 2026-12-29
 | S6-07 | Trừ giảm giá Premium trong báo giá (trả TD-I04-01, TD-I05-03) | M2-07.6 [#203](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/203) | 🔴 | Luong Chi Bach | 01/01 23:59 | 4 h |
 | S6-08 | API trạng thái booking cho CP (PP-API-09) | M2-07.8 [#205](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/205) | 🔴 | Luong Chi Bach | 01/01 23:59 | 3 h |
 | S6-10 | PayPal Sandbox thật: hoàn tiền, chuyển tiền ngày nhận phòng 🎁 (trả TD-I05-01, TD-I05-02) | M2-07.5 [#202](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/202) | 🟡 | Luong Chi Bach | 03/01 23:59 | 8 h |
-| I05-TD | Trả nợ: TD-I05-05, TD-I05-06, TD-I05-09, TD-I05-10 | - | 🟡 | Luong Chi Bach | 31/12 23:59 | 4 h |
+| I05-TD | Trả nợ: TD-I05-05, TD-I05-06, TD-I05-10 | - | 🟡 | Luong Chi Bach | 02/01 23:59 | 4 h |
 
 ### I06 Ratings & Event
 
 | ID | Việc | Cha | Mức | Assignee | Deadline | Giờ |
 |---|---|---|---|---|---|---|
 | S6-11 | Bật gửi gợi ý sự kiện cho CP 🎁 (code đã có, công tắc đang tắt) | M2-09.3 [#212](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/212) | 🟡 | Luong Chi Bach | 02/01 23:59 | 1 h |
-| I06-TD | Trả nợ: TD-I06-04, TD-I06-06, TD-I06-08 | - | 🟡 | Luong Chi Bach | 31/12 23:59 | 5 h |
+| I06-TD | Trả TD-I06-08 bằng script (PQ-4502, 30/12), sửa mẫu tin lỗi của Event; TD-I06-04, 06 để lại (PQ-4202) | - | 🟡 | Luong Chi Bach | 02/01 23:59 | 5 h |
 
 ### I07 PMS
 

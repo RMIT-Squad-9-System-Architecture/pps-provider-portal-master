@@ -25,7 +25,7 @@ Mỗi dòng một PIC. Dòng `S6-xx` là việc mới của Sprint 6; phần Spr
 | PIC | Việc | Ngày | Chờ |
 |---|---|---|---|
 | Tran Nhat Minh | **I07** PMS | 28/12 → 06/01 | I03, I05, Shared PMS |
-| Tran Nhat Minh | **I01-TD** Nợ của Auth | 31/12 → 01/01 | INF-TD-02 (bật cùng lúc) |
+| Tran Nhat Minh | **I01-TD** Nợ của Auth | 31/12 → 01/01 | Không chờ ai |
 | Tran Nhat Minh | **TD-2901** Test PayPal trả lời quá 5 giây 🟡 | 05/01 | - |
 | Tran Nhat Minh | **TD-2903** Ghi nhận đã trả tay cho khách squad khác 🟡 | 04/01 → 05/01 | - |
 | Tran Nhat Minh | **TD-2904** Nhận webhook PayPal 🎁 | Chưa xếp lịch, chỉ làm khi cần nhanh hơn | - |
@@ -37,10 +37,10 @@ Mỗi dòng một PIC. Dòng `S6-xx` là việc mới của Sprint 6; phần Spr
 | Luong Chi Bach | **INF-TD-01** PayPal Sandbox 🟢 | 28/12 → 29/12 | - |
 | Luong Chi Bach | **INF-TD-05** Gói Datadog 🟢 | 29/12 | - |
 | Luong Chi Bach | **I04-TD** Nợ của Discounts | 29/12 | - |
-| Luong Chi Bach | **I03-TD** Nợ của Properties | 29/12 → 30/12 | S6-17 merge xong ở Catalogue |
-| Luong Chi Bach | **I05-TD** Nợ của Bookings | 31/12 | I03-TD |
-| Luong Chi Bach | **I06-TD** Nợ của Ratings | 31/12 | I03-TD |
-| Luong Chi Bach | **INF-TD-02** Quyền Kafka | 01/01 | I07 (đủ topic, S5-57), làm cùng I01-TD |
+| Luong Chi Bach | **I03-TD** Nợ của Properties | 30/12 → 02/01 | S6-17 merge xong ở Catalogue |
+| Luong Chi Bach | **I05-TD** Nợ của Bookings | 02/01 | I03-TD |
+| Luong Chi Bach | **I06-TD** Nợ của Ratings | 02/01 | I03-TD |
+| Luong Chi Bach | **INF-TD-02** Quyền Kafka | 02/01 | I07 (đủ topic, S5-57) |
 | Luong Chi Bach | **S6-07, 08** Premium, API cho CP | 01/01 | I05-TD |
 | Luong Chi Bach | **INF-TD-04** Số đo lên Datadog | 02/01 | INF-TD-02, INF-TD-05 |
 | Luong Chi Bach | **I02** Tổng quan; **INF-TD-06** Trang `/privacy` | 02/01 | I07 (gói PMS, S5-54 có ngày 30/12) |

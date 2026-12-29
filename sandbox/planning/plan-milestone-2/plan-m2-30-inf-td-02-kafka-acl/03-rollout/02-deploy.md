@@ -1,0 +1,84 @@
+---
+id: PLAN-M2-30
+tags: [planning, milestone-2, sprint-6, technical-debt, infrastructure, pps]
+status: Draft
+created: 2026-12-30
+updated: 2026-12-30
+---
+# 🚢 Rollout chung - Năm khối nợ trong một đợt
+
+> [!abstract] TL;DR
+> Một tên nhánh, mỗi repo một PR, merge trong một buổi. Riêng broker Kafka chạy tay, trước và sau buổi merge. Xong một bước thì dừng, chờ Luong Chi Bach đồng ý rồi mới sang bước sau.
+
+**Điều hướng:** ⬆ [[sandbox/planning/plan-milestone-2/plan-m2-30-inf-td-02-kafka-acl/03-rollout/00-index|Rollout]] · ← Prev [[sandbox/planning/plan-milestone-2/plan-m2-30-inf-td-02-kafka-acl/03-rollout/01-config-and-secrets|Cấu hình và secret]] · Next → [[sandbox/planning/plan-milestone-2/plan-m2-30-inf-td-02-kafka-acl/03-rollout/03-verify-on-main|Kiểm trên main]]
+
+## 1. Gộp thế nào
+
+Sáu repo dùng chung tên nhánh `feature/bach/s6-debt-batch`: `pps-deploy`, Booking, Catalogue, Search, Event Notification, client. GitHub không gộp nhiều repo vào một PR, nên có 6 PR, mỗi repo merge đúng một lần. Review vẫn ghi nhãn theo từng khối nợ.
+
+| Khối nợ | Repo có code | Plan |
+|---|---|---|
+| I03-TD | Catalogue, Search, client | [[sandbox/planning/plan-milestone-2/plan-m2-42-i03-td-properties-debt/00-index\|PLAN-M2-42]] |
+| I04-TD | Không có | [[sandbox/planning/plan-milestone-2/plan-m2-43-i04-td-discounts-debt/00-index\|PLAN-M2-43]] |
+| I05-TD | Booking | [[sandbox/planning/plan-milestone-2/plan-m2-44-i05-td-bookings-debt/00-index\|PLAN-M2-44]] |
+| I06-TD | Event Notification (sửa mẫu tin lỗi), `pps-deploy` (script chạy lại) | [[sandbox/planning/plan-milestone-2/plan-m2-45-i06-td-ratings-event-debt/00-index\|PLAN-M2-45]] |
+| INF-TD-02 | `pps-deploy` | Plan này |
+
+## 2. Các bước
+
+| Bước | Việc | Ai | Xong khi |
+|---|---|---|---|
+| **S0** | Chốt các câu đang mở. Viết rõ D19, D20, SM-05, dòng T11 của SM-13, ngoại lệ tạo topic của `pms` ở D06, và DevOps registry. Không đổi contract và ERD. Thử I04-TD vì không cần chờ ai | Luong Chi Bach chốt và thử I04, Claude sửa tài liệu | Design khớp với cách làm |
+| **S1** | Code Catalogue và Search, không đổi database | Claude | Test xanh |
+| **S2** | Code Booking và phần lưu trữ phòng ở hai service | Claude | Test đặt phòng cùng lúc lưu trữ xanh |
+| **S3** | Code Event Notification, client | Claude | Test xanh |
+| **S4** | Code `pps-deploy`: tài khoản, quyền, script kiểm; truyền `PPS_EVENT_SUGGESTIONS_ENABLED` vào Event, mặc định tắt ([[sandbox/planning/plan-milestone-2/plan-m2-46-s6-11-event-suggestions/01-design\|S6-11]]); script chạy lại yêu thích bị dừng ([[sandbox/planning/plan-milestone-2/plan-m2-45-i06-td-ratings-event-debt/01-design\|TD-I06-08]]) | Claude | Thử được trên broker ở laptop |
+| **S5** | Mở 6 PR, review | Tran Dinh Hai hoặc Tran Nhat Minh | Đủ 6 PR được duyệt, CI xanh |
+| **S6** | Chuẩn bị broker, nấc 1 | Luong Chi Bach chạy, báo Lam trước | CP, PMS và PP vẫn gửi nhận bình thường |
+| **S7** | Merge một buổi theo mục 4 | Luong Chi Bach | Mọi service chạy bằng tài khoản riêng |
+| **S8** | Khóa quyền, nấc 2 | Luong Chi Bach chạy, báo Lam trước | Script kiểm quyền đạt hết |
+| **S9** | Ghi bằng chứng, đóng nợ | Luong Chi Bach kiểm, Claude cập nhật | Sổ nợ, tracker, issue #312 đến #315 và #322 đã đổi |
+
+## 3. S6 - Chuẩn bị broker
+
+- [ ] Hẹn giờ với Lam, nói rõ Kafka sẽ khởi động lại
+- [ ] Làm đủ [[sandbox/planning/plan-milestone-2/plan-m2-30-inf-td-02-kafka-acl/03-rollout/01-config-and-secrets|Cấu hình và secret]]
+- [ ] Ghi lại danh sách topic và group đang có trên broker, so với bảng quyền
+- [ ] Bật nấc 1, khởi động lại Kafka, chờ `healthy`
+- [ ] Tạo 8 tài khoản mới
+- [ ] Cấp quyền theo thứ tự: CP, `pms`, `pp` cũ, rồi mới tới tài khoản mới
+- [ ] Nhờ Lam xác nhận CP vẫn gửi nhận được; xem log PMS ở Máy 5
+- [ ] Thử đăng nhập từng tài khoản mới bằng script
+
+## 4. S7 - Thứ tự merge
+
+| # | Repo | Vì sao ở vị trí này | Chờ gì mới sang repo sau |
+|---|---|---|---|
+| 1 | `pps-deploy` | Service deploy sau đó nhận luôn tài khoản mới. Merge repo này không tự deploy service nào | CI xanh |
+| 2 | Booking | Phải biết đóng phòng trước khi Catalogue hỏi | Ổn ở Máy 1 và Máy 2 |
+| 3 | Catalogue | Bắt đầu dùng cách lưu trữ mới | Lưu trữ được một phòng thử |
+| 4 | Search | Không phụ thuộc hai bản trên | Tìm phòng được |
+| 5 | Event Notification | Công tắc gợi ý vẫn tắt | Không có lỗi trong log |
+| 6 | Client | Nút mới cần API mới của Catalogue | Mở được các màn |
+
+- [ ] Sau repo thứ 6: chạy lại deploy cho Account, Rating và PMS Integration với tag đang chạy (`sha-7985948`, `sha-0b871ed`, `sha-7718741`). Ba service này không có code mới nhưng cần nhận tài khoản mới.
+- [ ] Sau **mỗi** lần deploy: xem log có lỗi đăng nhập hay lỗi quyền Kafka không, và tin dồn của service đó có giảm về 0 không.
+
+## 5. S8 - Khóa quyền
+
+- [ ] Xem trên broker: không còn kết nối nào dùng `pp`
+- [ ] Gỡ quyền của `pp`, chờ 15 phút, không có lỗi
+- [ ] Hẹn Lam, bật nấc 2, khởi động lại Kafka
+- [ ] Chạy hết [[sandbox/planning/plan-milestone-2/plan-m2-30-inf-td-02-kafka-acl/03-rollout/03-verify-on-main|Kiểm trên main]]
+- [ ] Đạt hết thì xóa tài khoản `pp` và secret `PP_KAFKA_PP_PASSWORD`
+
+## 6. Lịch
+
+> [!note] Hạn 02/01 23:59 (PQ-3002, chốt 30/12)
+> I03-TD, I05-TD, I06-TD và INF-TD-02 cùng hạn 02/01, vì merge trong một buổi. Các nợ này phải xong trước đợt test T03 đến T06 ngày 06/01.
+
+Lam chưa xác nhận bảng quyền của CP (PQ-3003) thì dừng trước S6. Khi đó vẫn merge được phần code nghiệp vụ, `pps-deploy` để lại, và các service tiếp tục dùng `pp`.
+
+## 🔗 Liên kết kiến thức
+- [[sandbox/planning/plan-milestone-2/plan-m2-21-sprint-6-task-breakdown/05-definition-of-done|DoD Sprint 6]]
+- [[sandbox/planning/plan-milestone-2/plan-m2-21-sprint-6-task-breakdown/04-dependencies|Dependencies]]

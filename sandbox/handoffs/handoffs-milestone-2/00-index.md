@@ -22,7 +22,10 @@ aliases: [Milestone 2 Handoffs]
 | HO-M2-16 | [[sandbox/handoffs/handoffs-milestone-2/ho-m2-16-i06-ratings-event/00-index\|I06 Ratings & Event (PLAN-M2-16)]] | Log hỏi đáp khi review PR I06 |
 | HO-M2-18 | [[sandbox/handoffs/handoffs-milestone-2/ho-m2-18-cicd-pipeline-fallback/00-index\|CI/CD chạy trên runner tự host (PLAN-M2-18)]] | 2026-12-23 → 2026-12-24: hết quota GitHub Actions, 13 repo PP chuyển CI và deploy sang runner `pp-m3-runner` ở Máy 3; tốc độ, cách đổi runner, rủi ro, ý cho report |
 | HO-M2-29 | [[sandbox/handoffs/handoffs-milestone-2/ho-m2-29-inf-td-01-paypal-sandbox/00-index\|INF-TD-01 PayPal Sandbox (PLAN-M2-29)]] | Log hỏi đáp khi review PR PayPal |
+| HO-M2-30 | [[sandbox/handoffs/handoffs-milestone-2/ho-m2-30-inf-td-02-kafka-acl/00-index\|INF-TD-02 Quyền Kafka (PLAN-M2-30)]] | Giải thích Kafka bằng hình; QA-02 về PQ-3001, tài khoản riêng cho từng service |
 | HO-M2-36 | [[sandbox/handoffs/handoffs-milestone-2/ho-m2-36-s6-17-code-cleanup/00-index\|S6-17 Dọn code (PLAN-M2-36)]] | Log hỏi đáp khi review 5 PR dọn code |
+| HO-M2-42 | [[sandbox/handoffs/handoffs-milestone-2/ho-m2-42-i03-td-properties-debt/00-index\|I03-TD Nợ của Properties & Search (PLAN-M2-42)]] | Giải thích các câu cần chốt; QA-01 về PQ-4201, lưu trữ phòng |
+| HO-M2-46 | [[sandbox/handoffs/handoffs-milestone-2/ho-m2-46-s6-11-event-suggestions/00-index\|S6-11 Bật gợi ý sự kiện cho CP (PLAN-M2-46)]] | Giải thích các câu cần chốt; QA-01 về PQ-4502, yêu thích bị dừng |
 
 ## 🔗 Liên kết kiến thức
 - [[assignment-requirements/milestone-2/00-index|Milestone 2 Requirements]]

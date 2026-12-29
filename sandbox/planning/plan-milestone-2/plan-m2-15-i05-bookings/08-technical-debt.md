@@ -13,6 +13,8 @@ updated: 2026-12-29
 
 **Điều hướng:** ⬆ [[sandbox/planning/plan-milestone-2/plan-m2-15-i05-bookings/00-index|PLAN-M2-15]]
 
+**Plan trả nợ Sprint 6:** [[sandbox/planning/plan-milestone-2/plan-m2-44-i05-td-bookings-debt/00-index|PLAN-M2-44 I05-TD Nợ của Bookings]]
+
 ## Việc trễ sang Sprint 6
 
 - PayPal thật và chuyển tiền cho provider (M2-07.5, chờ TD-07).
@@ -29,7 +31,7 @@ updated: 2026-12-29
 | TD-I05-05 | Báo giá gửi lại sẽ tạo báo giá mới, không trả lại câu cũ như contract §8.3 | Thừa dòng báo giá, không giữ phòng nên vô hại | Sprint 6 |
 | TD-I05-06 | Chưa dọn `request_response`, báo giá cũ. Outbox đã tự xóa tin gửi quá 7 ngày | Bảng lớn dần | Sprint 6 |
 | TD-I05-08 | Token giả ở local | Không còn | ✅ Xong 2026-12-26: dùng `pps-security-lib` |
-| TD-I05-09 | Đếm số lần thử lại của Kafka nằm trong bộ nhớ, D06 §5.3 yêu cầu lưu bền | Service khởi động lại thì đếm lại từ đầu, tin lỗi được thử thêm vài lần rồi mới cách ly | Sprint 6 |
+| TD-I05-09 | Đếm số lần thử lại của Kafka nằm trong bộ nhớ, D06 §5.3 yêu cầu lưu bền | Service khởi động lại thì đếm lại từ đầu, tin lỗi được thử thêm vài lần rồi mới cách ly | Chưa hẹn; không đổi ERD ở đợt nợ Sprint 6 (PQ-4202, 30/12) |
 | TD-I05-10 | Chưa gửi `InventoryChanged` với `status=ARCHIVED` khi phòng ngừng hoạt động (Kafka catalog) | Search vẫn ẩn phòng nhờ event của Catalogue, chỉ thừa số liệu đêm | Cùng TD-I03-03, Sprint 6 |
 | TD-I05-11 | Đã trả (S5-45): có mã `FUNDS_RELEASED` | Không còn | Xong 2026-12-22 |
 | TD-I05-12 | `workflow_archive.note` có cột nhưng API và UI chưa có ô ghi chú | Lễ tân chưa ghi được lý do lưu trữ | Khi team cần |

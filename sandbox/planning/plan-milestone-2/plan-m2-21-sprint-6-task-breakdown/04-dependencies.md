@@ -26,9 +26,8 @@ updated: 2026-12-29
 | I02 Tổng quan | I07 PMS | Trạng thái gói PMS | Chưa có |
 | I05 Bookings | I04 Discounts | Gói giảm giá để trừ tiền | Đã có event |
 | I05 Bookings | INF-TD-01 | Tài khoản PayPal Sandbox | 🟢 Xong 29/12, server đã nối PayPal Sandbox thật |
-| I05-TD | I03-TD | Cách lưu số lần thử lại Kafka (TD-I03-12) | Chưa làm |
-| I06-TD | I03-TD | Cũng cách lưu đó | Chưa làm |
-| I01-TD | INF-TD-02 | Bật quyền Kafka, cùng lúc với TD-M2-I1-07 | Chưa bật |
+| I05-TD | I03-TD | Lưu trữ phòng: TD-I05-10 làm cùng TD-I03-03 (PQ-4201) | Chưa làm |
+| I06-TD | I03-TD | Không còn: cách lưu số lần thử lại để lại trong sổ nợ (PQ-4202) | Bỏ 30/12 |
 | INF-TD-02 | I07 PMS | Đủ topic của I07 rồi mới bật quyền, báo CP trước | Topic của I07 chưa có |
 | INF-TD-04 | I03, I05 | Search, Kafka, outbox chạy trên `main` thì mới có gì để đo | ✅ Đã lên `main` 27/12 |
 | INF-TD-04 | INF-TD-05 | Biết gói Datadog cho gửi bao nhiêu số đo riêng | Xong 29/12: gói sinh viên, 10 máy; trang của gói không ghi mức số đo riêng |

@@ -70,6 +70,7 @@ Nợ mới của domain thì ghi vào [[sandbox/planning/plan-milestone-2/plan-m
 
 - ⬅ **Cần I03:** event chi nhánh, phòng cho S5-56; nút bật chia sẻ phòng (S6-15, Minh làm trong Catalogue)
 - ⬅ **Cần I05:** nhận quote, create, cancel từ PMS, phát `pp.booking.status-changed` cho S6-14 (S6-16, Minh làm trong Booking)
+- ⬅ **Từ I03 (PQ-4201):** phòng có thể nhận `ARCHIVED` rồi lại `ACTIVE` khi việc lưu trữ bị từ chối; PMS phải đăng lại phòng ([[sandbox/handoffs/handoffs-milestone-2/ho-m2-42-i03-td-properties-debt/01-decision-qna/qa-05-review-way-d|QA-05 mục 7]])
 - ⬅ **Cần Shared PMS** có nghiệp vụ cho S6-13, S6-14 (PQ-2101)
 - ⬅ **TD-2906** đọc xong trước S6-16; TD-2901, TD-2903, TD-2905 xong trước T07
 - ➡ **Cho I02:** trạng thái gói

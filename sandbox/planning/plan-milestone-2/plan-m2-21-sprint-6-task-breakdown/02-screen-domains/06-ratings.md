@@ -35,15 +35,15 @@ Plan của domain: [[sandbox/planning/plan-milestone-2/plan-m2-16-i06-ratings-ev
 
 ## 3. Khối nợ I06-TD
 
-🟡 · PIC Luong Chi Bach · hạn 31/12 23:59 · 5 h · nguồn: [[sandbox/planning/plan-milestone-2/plan-m2-16-i06-ratings-event/08-technical-debt|Technical Debt]]
+🟡 · PIC Luong Chi Bach · hạn 02/01 23:59 · 5 h · nguồn: [[sandbox/planning/plan-milestone-2/plan-m2-16-i06-ratings-event/08-technical-debt|Technical Debt]]
 
 **Trả ở Sprint 6**
 
 | Mã | Nợ | Cách trả, xong khi |
 |---|---|---|
-| TD-I06-04 | Provider mới chưa có điểm ở Search | Nghe `ProviderChanged`; S5-22 đã lên `main` |
-| TD-I06-06 | Số lần thử lại Kafka nằm trong bộ nhớ | Chép cách của TD-I03-12 |
-| TD-I06-08 | Chưa chạy lại được yêu thích nằm trong `.dlt` | Phát lại có kiểm soát (D06 §5.5); **phải xong trước S6-11** |
+| TD-I06-04 | Provider mới chưa có điểm ở Search | **Để lại 30/12** vì phải đổi ERD (PQ-4202) |
+| TD-I06-06 | Số lần thử lại Kafka nằm trong bộ nhớ | **Để lại 30/12** vì phải đổi ERD (PQ-4202) |
+| TD-I06-08 | Chưa chạy lại được yêu thích nằm trong `.dlt` | Script chạy lại, không đổi ERD (PQ-4502 chốt A2 ngày 30/12). Xong khi yêu thích bị dừng vì Search hỏng nhận được đúng một gợi ý |
 
 **Đã trả:** TD-I06-02 token giả ở local (Xong 26/12) · TD-I06-05 dữ liệu mẫu bên CP (Đóng 23/12) · TD-I06-07 relay outbox, dạng lỗi trả về (Xong 27/12)
 
@@ -51,8 +51,8 @@ Plan của domain: [[sandbox/planning/plan-milestone-2/plan-m2-16-i06-ratings-ev
 
 ## 4. Phụ thuộc
 
-- ⬅ **Cần I03:** TD-I03-12 cho TD-I06-06
-- ⬌ **Trong domain:** TD-I06-08 → S6-11
+- ⬅ **Cần I03:** không còn (PQ-4202)
+- ⬌ **Trong domain:** TD-I06-08 → S6-11 · plan riêng: [[sandbox/planning/plan-milestone-2/plan-m2-46-s6-11-event-suggestions/00-index|PLAN-M2-46]]
 
 ## 🔗 Liên kết kiến thức
 - [[sandbox/planning/plan-milestone-2/plan-m2-08-sprint-5-task-breakdown/02-screen-domains/06-ratings|I06 ở Sprint 5]] (chi tiết task S5)
