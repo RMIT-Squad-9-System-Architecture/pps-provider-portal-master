@@ -9,7 +9,7 @@ updated: 2026-12-29
 # 🧭 PLAN-M2-21 Overview - Sprint 6
 
 > [!abstract] TL;DR
-> Cuối Sprint 5: I01, I03 → I06 đã lên `main`; **I07 và I02 chưa làm**. Sprint 6 làm nốt, trả hết 24 nợ (05/01) rồi mới test một đợt 06/01 → 07/01.
+> Cuối Sprint 5: I01, I03 → I06 đã lên `main`; **I07 và I02 chưa làm**. Sprint 6 làm nốt, trả hết 28 nợ (05/01) rồi mới test một đợt 06/01 → 07/01.
 
 **Điều hướng:** [[sandbox/planning/plan-milestone-2/plan-m2-21-sprint-6-task-breakdown/00-index|🏠 PLAN-M2-21]] · Next → [[sandbox/planning/plan-milestone-2/plan-m2-21-sprint-6-task-breakdown/02-screen-domains/00-index|Screen Domains]]
 
@@ -41,9 +41,9 @@ Xem [[sandbox/planning/plan-milestone-2/plan-m2-21-sprint-6-task-breakdown/08-ga
 | Rủi ro | Cách giảm |
 |---|---|
 | Shared PMS chưa có nghiệp vụ, `pms-service` mới có khung | Tran Nhat Minh tự xử lý, làm thật hoặc dùng mock, có trước 04/01 (PQ-2101) |
-| PayPal kẹt mã SMS (INF-TD-01) | Đã có tài khoản và key từ 28/12, code đã merge. Còn thử hoàn tiền trên server, hạn 29/12 23:59; chưa đạt thì S6-10 chưa bắt đầu |
+| PayPal kẹt mã SMS (INF-TD-01) | Đã có tài khoản và key từ 28/12, code đã merge. 🟢 INF-TD-01 đóng 29/12; hoàn tiền trên server kiểm ở T05 |
 | Bật ACL Kafka làm CP mất kết nối | Đặt principal trước, báo CP, bật authorizer ngoài giờ demo, có cách tắt lại |
-| Bách 84.5 h, Minh 40.5 h, có Tết dương lịch | Bách khoảng 8 h mỗi ngày tới 07/01; luật cắt ở mục 3 |
+| Bách 84.5 h, Minh 48.5 h, có Tết dương lịch | Bách khoảng 8 h mỗi ngày tới 07/01; luật cắt ở mục 3 |
 | Test dồn vào 06/01 → 07/01 nên lỗi lộ muộn, chỉ còn 08/01 → 09/01 để sửa | Mỗi khối nợ vẫn phải có test tự động hoặc bằng chứng riêng trước khi merge (DoD N1) |
 
 ## 5. Không thuộc Sprint 6

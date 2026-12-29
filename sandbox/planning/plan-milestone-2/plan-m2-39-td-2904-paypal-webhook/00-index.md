@@ -11,7 +11,7 @@ updated: 2026-12-29
 > [!abstract] Phạm vi
 > PayPal chủ động báo cho Booking khi có kết quả, thay cho việc Booking tự hỏi PayPal như hiện tại.
 
-**PIC:** Luong Chi Bach · **Hạn:** không đặt, chỉ làm khi cần biết kết quả nhanh hơn · **Reviewer:** Tran Dinh Hai hoặc Tran Nhat Minh · **Issue:** chưa tạo trên GitHub
+**PIC:** Tran Nhat Minh, nhận từ Luong Chi Bach ngày 29/12 · **Hạn:** không xếp lịch, chỉ làm khi cần biết kết quả nhanh hơn · **Reviewer:** Luong Chi Bach · **Issue:** [#341](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/341)
 
 **Điều hướng:** ⬆ [[sandbox/planning/plan-milestone-2/00-index|Milestone 2 Planning]] · [[sandbox/status-tracking|Status Tracking]] · [[sandbox/planning/plan-milestone-2/plan-m2-29-inf-td-01-paypal-sandbox/04-technical-debt|Nợ còn lại của PLAN-M2-29]]
 

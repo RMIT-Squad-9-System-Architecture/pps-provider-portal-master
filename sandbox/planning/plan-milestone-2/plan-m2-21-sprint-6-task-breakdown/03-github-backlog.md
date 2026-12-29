@@ -9,7 +9,7 @@ updated: 2026-12-29
 # 🏁 Sprint 6 GitHub Backlog
 
 > [!abstract] TL;DR
-> **Đã lên board 27/12:** 25 issue mới, mỗi dòng của Gantt một issue; 4 task PMS của Sprint 5 giữ issue cũ. Tổng 126 h. PIC và deadline dưới đây đã xếp lại 29/12.
+> **Đã lên board 27/12:** 25 issue mới, mỗi dòng của Gantt một issue; 4 task PMS của Sprint 5 giữ issue cũ. 29/12 thêm 5 issue nợ PayPal TD-29NN. Tổng 134 h. PIC và deadline dưới đây đã xếp lại 29/12.
 
 **Điều hướng:** [[sandbox/planning/plan-milestone-2/plan-m2-21-sprint-6-task-breakdown/00-index|🏠 PLAN-M2-21]] · ← Prev [[sandbox/planning/plan-milestone-2/plan-m2-21-sprint-6-task-breakdown/02-screen-domains/00-index|Screen Domains]] · Next → [[sandbox/planning/plan-milestone-2/plan-m2-21-sprint-6-task-breakdown/04-dependencies|Dependencies]]
 
@@ -29,6 +29,11 @@ updated: 2026-12-29
 | S6-07, S6-08, S6-10 | [#318](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/318) | Luong Chi Bach | 03/01 23:59 | 15 h |
 | S6-11 | [#319](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/319) | Luong Chi Bach | 02/01 23:59 | 1 h |
 | S6-13 to S6-16 | [#320](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/320) | Tran Nhat Minh | 06/01 23:59 | 16 h |
+| TD-2901 | [#339](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/339) | Tran Nhat Minh | 05/01 23:59 | 1 h |
+| TD-2903 | [#340](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/340) | Tran Nhat Minh | 05/01 23:59 | 3 h |
+| TD-2904 | [#341](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/341) | Tran Nhat Minh | Không xếp lịch, Product Backlog | - |
+| TD-2905 | [#342](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/342) | Tran Nhat Minh | 05/01 23:59 | 2 h |
+| TD-2906 | [#343](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/343) | Tran Nhat Minh | 03/01 23:59 | 2 h |
 | INF-TD-01 | [#321](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/321) | Luong Chi Bach | 29/12 23:59 | 2 h |
 | INF-TD-02 | [#322](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/322) | Luong Chi Bach | 01/01 23:59 | tính trong I01-TD |
 | INF-TD-03 | [#323](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/323) | Tran Dinh Hai | 28/12 23:59 | 1 h |
@@ -52,7 +57,7 @@ updated: 2026-12-29
 | Mục | Nội dung |
 |---|---|
 | Tiêu đề | `[S6-NN] <tên tiếng Anh>`, `[I03-TD] Pay the technical debt of Properties & Search` |
-| Cha | US ở cột Cha; khối nợ không có US cha |
+| Cha | US ở cột Cha; khối nợ không có US cha. Nợ PayPal TD-29NN mỗi nợ một issue, vì mỗi nợ có plan riêng |
 | Reviewer | Luong Chi Bach; việc của Luong Chi Bach thì Tran Dinh Hai hoặc Tran Nhat Minh |
 | Field | Sprint 6 · Sprint Backlog · Milestone 2 · Deadline · Effort |
 | S5-23 | [#270](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/270) đã đóng, gộp vào I01-TD |
@@ -129,6 +134,11 @@ updated: 2026-12-29
 | S6-14 | Chuyển booking của partner sang Booking, trả kết quả | M2-04.4 [#181](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/181) | 🔴 | Tran Nhat Minh | 06/01 23:59 | 5 h |
 | S6-15 | API và nút bật chia sẻ phòng lên PMS (Catalogue, web) | M2-04.3 [#180](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/180) | 🔴 | Tran Nhat Minh | 04/01 23:59 | 2 h |
 | S6-16 | Booking nhận quote, create, cancel từ PMS, phát `pp.booking.status-changed` | M2-04.4 [#181](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/181) | 🔴 | Tran Nhat Minh | 05/01 23:59 | 5 h |
+| TD-2901 | Test khi PayPal trả lời quá 5 giây | - | 🟡 | Tran Nhat Minh | 05/01 23:59 | 1 h |
+| TD-2903 | API nội bộ ghi nhận đã trả tay cho khách squad khác | - | 🟡 | Tran Nhat Minh | 05/01 23:59 | 3 h |
+| TD-2904 | Nhận webhook PayPal | - | 🎁 | Tran Nhat Minh | Không xếp lịch | - |
+| TD-2905 | Sửa ba hình còn tên `PARTNER_COLLECTED` | - | 🟡 | Tran Nhat Minh | 05/01 23:59 | 2 h |
+| TD-2906 | Đọc lại code thu tiền khách squad khác | - | 🟡 | Tran Nhat Minh | 03/01 23:59 | 2 h |
 
 ## 4. Testing Tasks
 

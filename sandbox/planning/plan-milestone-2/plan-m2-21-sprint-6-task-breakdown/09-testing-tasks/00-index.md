@@ -25,7 +25,7 @@ updated: 2026-12-29
 | [[sandbox/planning/plan-milestone-2/plan-m2-21-sprint-6-task-breakdown/09-testing-tasks/t04-discounts\|T04]] | Discounts | Luong Chi Bach | 06/01 | I04-TD xong, web đã tắt mock | [[sandbox/planning/plan-milestone-2/plan-m2-25-t04-test-discounts/00-index\|PLAN-M2-25]] |
 | [[sandbox/planning/plan-milestone-2/plan-m2-21-sprint-6-task-breakdown/09-testing-tasks/t05-bookings\|T05]] | Bookings | Luong Chi Bach | 07/01 | I05 và I05-TD xong; INF-TD-01 xong | [[sandbox/planning/plan-milestone-2/plan-m2-26-t05-test-bookings/00-index\|PLAN-M2-26]] |
 | [[sandbox/planning/plan-milestone-2/plan-m2-21-sprint-6-task-breakdown/09-testing-tasks/t06-ratings\|T06]] | Ratings & Event | Luong Chi Bach | 07/01 | I06 và I06-TD xong | [[sandbox/planning/plan-milestone-2/plan-m2-27-t06-test-ratings/00-index\|PLAN-M2-27]] |
-| [[sandbox/planning/plan-milestone-2/plan-m2-21-sprint-6-task-breakdown/09-testing-tasks/t07-pms\|T07]] | PMS | Tran Nhat Minh | 07/01 | I07 xong | [[sandbox/planning/plan-milestone-2/plan-m2-28-t07-test-pms/00-index\|PLAN-M2-28]] |
+| [[sandbox/planning/plan-milestone-2/plan-m2-21-sprint-6-task-breakdown/09-testing-tasks/t07-pms\|T07]] | PMS | Tran Nhat Minh | 07/01 | I07, TD-2901, TD-2903, TD-2905 xong | [[sandbox/planning/plan-milestone-2/plan-m2-28-t07-test-pms/00-index\|PLAN-M2-28]] |
 
 ## 2. Setup chung
 

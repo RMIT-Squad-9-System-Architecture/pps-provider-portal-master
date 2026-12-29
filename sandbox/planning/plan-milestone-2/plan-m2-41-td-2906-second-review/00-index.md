@@ -11,7 +11,7 @@ updated: 2026-12-29
 > [!abstract] Phạm vi
 > Ba PR thu tiền của khách squad khác đã merge khi chưa có thành viên thứ hai đọc. Người nối phần này đọc lại và so với contract PMS phần 4.
 
-**PIC:** Tran Nhat Minh (đọc), Luong Chi Bach (sửa nếu có lỗi) · **Hạn:** khi nối S6-14, S6-16, S5-54 · **Issue:** chưa tạo trên GitHub
+**PIC:** Tran Nhat Minh, nhận từ Luong Chi Bach ngày 29/12 · **Hạn:** 03/01 23:59, 2 h · **Reviewer:** Luong Chi Bach · **Issue:** [#343](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/343)
 
 **Điều hướng:** ⬆ [[sandbox/planning/plan-milestone-2/00-index|Milestone 2 Planning]] · [[sandbox/status-tracking|Status Tracking]] · [[sandbox/planning/plan-milestone-2/plan-m2-29-inf-td-01-paypal-sandbox/04-technical-debt|Nợ còn lại của PLAN-M2-29]]
 
@@ -21,7 +21,7 @@ Theo [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/00
 
 ## 📊 Trạng thái
 
-⬜ Giữ chỗ, chưa làm. Không có code hay rollout. Nếu người đọc thấy lỗi thì mở PR sửa và thêm `02-pr-review/` ở đây.
+⬜ Chưa làm. Không có code hay rollout. Nếu người đọc thấy lỗi thì mở PR sửa và thêm `02-pr-review/` ở đây.
 
 | PR cần đọc | Nội dung |
 |---|---|

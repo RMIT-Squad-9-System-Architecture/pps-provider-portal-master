@@ -4,7 +4,7 @@ tags: [planning, milestone-2, sprint-6, testing, pps]
 domain: I05
 status: Draft
 created: 2026-12-27
-updated: 2026-12-27
+updated: 2026-12-29
 ---
 # PLAN-M2-26 - Setup và dữ liệu
 
@@ -13,7 +13,7 @@ updated: 2026-12-27
 ## Bắt đầu khi
 
 - [ ] I05 và I05-TD xong
-- [ ] INF-TD-01 xong
+- [x] INF-TD-01 xong
 
 ## Setup
 

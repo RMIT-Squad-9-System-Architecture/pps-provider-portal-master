@@ -1,9 +1,9 @@
 ---
 id: PLAN-M2-29
 tags: [planning, milestone-2, sprint-6, code-review, pps]
-status: In Progress
+status: Done
 created: 2026-12-27
-updated: 2026-12-28
+updated: 2026-12-29
 ---
 # 🔀 INF-TD-01 - Danh sách PR và thứ tự merge
 
@@ -24,7 +24,7 @@ updated: 2026-12-28
 | 8 | [pps-booking-service#10](https://github.com/RMIT-Squad-9-System-Architecture/pps-booking-service/pull/10) | Thu và hoàn tiền của khách squad khác; sửa RC-06 | Đứng trên Booking#9 | `ae7fb77` | ✅ Khớp | Tự deploy Booking, chạy migration V4, V6, V7 |
 | 9 | [pps-pms-integration-service#7](https://github.com/RMIT-Squad-9-System-Architecture/pps-pms-integration-service/pull/7) | Gọi PayPal để thu phí gói PMS | Đứng trên PMS Integration#6 | `20bf414` | ✅ Khớp | Tự deploy PMS Integration ở Máy 2 |
 
-Dòng 5 → 9 là PR nháp mở ngày 28/12, **chưa ai review**.
+**Tất cả đã merge** ngày 28/12. deploy#31, Booking#10, PMS Integration#7 merge khi chưa ai review: TD-2906.
 
 Kiểm 2026-12-28: deploy#30, Booking#8, Booking#7, Booking#9 không conflict, CI xanh. CI của deploy#31, Booking#10, PMS Integration#7: xanh hết (28/12). Booking#7 đã rebase lên Booking#8. [Booking#9](https://github.com/RMIT-Squad-9-System-Architecture/pps-booking-service/pull/9) của S6-17 chứa cả code của Booking#7, nên **không merge Booking#9 trước**.
 

@@ -17,7 +17,7 @@ updated: 2026-12-29
 
 | Mã | Đang bị gì | Không sửa thì sao | Cần làm gì | Ai chờ |
 |---|---|---|---|---|
-| **INF-TD-01** PayPal | Booking chưa có tài khoản PayPal thử nghiệm, vì lần trước đăng ký không nhận được mã SMS. 🟡 29/12: đã có key, code đã merge, Booking ở cả hai máy đã nối PayPal Sandbox thật; còn thử hoàn tiền trên server, hạn 29/12 23:59 | Demo không có giao dịch thật trên PayPal Sandbox | Tạo tài khoản Sandbox, đưa key vào Booking | **I05** |
+| **INF-TD-01** PayPal | Booking chưa có tài khoản PayPal thử nghiệm, vì lần trước đăng ký không nhận được mã SMS. 🟢 Đóng 29/12: Booking ở cả hai máy đã nối PayPal Sandbox thật; hoàn tiền trên server kiểm ở T05 | Demo không có giao dịch thật trên PayPal Sandbox | Tạo tài khoản Sandbox, đưa key vào Booking | **I05** |
 | **INF-TD-02** Quyền Kafka | Kafka dùng chung với CP nhưng chưa phân quyền: đăng nhập được là đọc, ghi, xóa được mọi topic | Một service lỗi hoặc lộ mật khẩu là hỏng dữ liệu của cả hai bên | Cho mỗi service một tài khoản, chỉ được dùng topic của mình. Báo CP trước khi bật | **I01-TD** |
 | **INF-TD-03** Hải setup laptop | Laptop của Tran Dinh Hai chưa bật bộ chặn commit lộ IP, mật khẩu; chưa có file `.local/` ghi địa chỉ server và tên tắt để SSH. Quyền vào server thì đã có | Có thể vô tình đưa IP server lên GitHub | Tran Dinh Hai tự cài theo guide `.local`, thử commit một IP xem có bị chặn | Không ai |
 | **INF-TD-04** Số đo | Datadog mới đo máy và container, chưa đo Search nhanh hay chậm, Kafka có bị dồn tin không | Nộp M2 không có số chứng minh hiệu năng | Gửi 3 số đo lên dashboard: tốc độ Search, tin Kafka chờ xử lý, tin chờ gửi | Không ai |
@@ -33,7 +33,7 @@ updated: 2026-12-29
 
 | Mã | PIC | Khi nào | Mã gốc |
 |---|---|---|---|
-| INF-TD-01 | Luong Chi Bach | 29/12 23:59: code đã merge, còn thử trên server | TD-07 |
+| INF-TD-01 | Luong Chi Bach | 🟢 Đóng 29/12 | TD-07 |
 | INF-TD-02 | Luong Chi Bach | Cùng I01-TD, sau khi I07 có đủ topic | TD-06 |
 | INF-TD-03 | **Tran Dinh Hai** tự làm, không chuyển được cho người khác vì cài trên laptop của Tran Dinh Hai | Hạn 28/12 đã qua, issue #323 còn mở (kiểm 29/12). Không chặn việc nào, không chặn đợt test | TD-02 |
 | INF-TD-05 → INF-TD-04 | Luong Chi Bach | INF-TD-05: 🟢 xong 29/12 · INF-TD-04: 02/01 | TD-05, TD-04 |

@@ -25,7 +25,7 @@ updated: 2026-12-29
 | I07 PMS | I01 Auth | Event provider | ✅ Đã có trên `main` |
 | I02 Tổng quan | I07 PMS | Trạng thái gói PMS | Chưa có |
 | I05 Bookings | I04 Discounts | Gói giảm giá để trừ tiền | Đã có event |
-| I05 Bookings | INF-TD-01 | Tài khoản PayPal Sandbox | Key đã lên server; còn thử hoàn tiền trên server, hạn 29/12 23:59 |
+| I05 Bookings | INF-TD-01 | Tài khoản PayPal Sandbox | 🟢 Xong 29/12, server đã nối PayPal Sandbox thật |
 | I05-TD | I03-TD | Cách lưu số lần thử lại Kafka (TD-I03-12) | Chưa làm |
 | I06-TD | I03-TD | Cũng cách lưu đó | Chưa làm |
 | I01-TD | INF-TD-02 | Bật quyền Kafka, cùng lúc với TD-M2-I1-07 | Chưa bật |
@@ -34,9 +34,17 @@ updated: 2026-12-29
 | INF-TD-04 | INF-TD-05 | Biết gói Datadog cho gửi bao nhiêu số đo riêng | Xong 29/12: gói sinh viên, 10 máy; trang của gói không ghi mức số đo riêng |
 | INF-TD-04 | INF-TD-02 | Tài khoản Kafka chỉ đọc để đo tin dồn | Chưa có |
 | T01 → T06 | **Mọi khối nợ**, kể cả INF-TD-11, và mọi việc của I01 → I06 | Test một đợt, không phải thử lại vì nợ trả sau (chốt 29/12) | Xem [[sandbox/planning/plan-milestone-2/plan-m2-21-sprint-6-task-breakdown/09-testing-tasks/00-index\|Testing Tasks]] |
-| T07 | I07, INF-TD-11 | PMS đã merge, deploy | Chưa làm |
+| TD-2901 | INF-TD-01 | Code gọi PayPal của Booking để thêm test | 🟢 Bắt đầu được (29/12) |
+| TD-2903 | INF-TD-01 | Hàm `refundedByHand` có sẵn trong Booking | 🟢 Bắt đầu được (29/12) |
+| TD-2904 | Không chờ ai | Không ai chờ | Chưa xếp lịch |
+| TD-2905 | Không chờ ai | Chỉ sửa hình | 🟢 Bắt đầu được (29/12) |
+| TD-2906 | INF-TD-01 | Ba PR thu tiền đã merge để đọc lại | 🟢 Bắt đầu được (29/12) |
+| I07 PMS (S6-16) | TD-2906 | Code thu tiền đã được người thứ hai đọc trước khi gọi tới | Chưa làm |
+| T07 | I07, TD-2901, TD-2903, TD-2905, INF-TD-11 | PMS và nợ PayPal đã merge, deploy | Chưa làm |
 | INF-TD-11 | Các khối nợ và việc khác của I01 → I06 | Đổi cách gọi mọi service nên trả cuối, ngay trước đợt test | Chưa làm |
 | INF-TD-03, 06 → 10 | Không chờ ai | Cũng không ai chờ | Xem [[sandbox/planning/plan-milestone-2/plan-m2-21-sprint-6-task-breakdown/07-inf-td\|INF-TD]] |
+
+Các nợ TD-29NN làm song song với I07, không phải đợi I07 xong. INF-TD-01 đã đóng nên hình không vẽ mũi tên từ INF-TD-01 tới các nợ này.
 
 TD-I03-03 và TD-I05-10 là một việc nằm ở cả hai service, phải làm cùng nhau. I04-TD không chờ khối nợ nào.
 

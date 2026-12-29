@@ -5,7 +5,7 @@ aliases: [T07 PMS, Testing PMS]
 domain: I07
 status: In Progress
 created: 2026-12-27
-updated: 2026-12-27
+updated: 2026-12-29
 ---
 # 🧪 T07 Test PMS
 
@@ -20,7 +20,7 @@ Tự viết setup, các bước thử và giờ ở [[sandbox/planning/plan-mile
 
 ## 2. Điều kiện chung
 
-- [ ] Bắt đầu sau khi I07 đã merge, deploy
+- [ ] Bắt đầu sau khi I07, TD-2901, TD-2903, TD-2905, TD-2906 và INF-TD-11 đã xong, merge, deploy
 - [ ] Có thử trọn vòng với Shared PMS hoặc mock
 - [ ] Mọi lỗi đã sửa, merge, deploy; thử lại không còn defect, trước hết 07/01
 

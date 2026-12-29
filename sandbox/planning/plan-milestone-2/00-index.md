@@ -31,7 +31,7 @@ aliases: [Milestone 2 Planning]
 | PLAN-M2-16 | [[sandbox/planning/plan-milestone-2/plan-m2-16-i06-ratings-event/00-index\|Domain I06 Ratings & Event]] | Plan của domain màn, để trống cho người làm domain tự thêm note sau khi đọc PLAN-M2-08 |
 | PLAN-M2-17 | [[sandbox/planning/plan-milestone-2/plan-m2-17-i07-pms/00-index\|Domain I07 PMS]] | Plan của domain màn, để trống cho người làm domain tự thêm note sau khi đọc PLAN-M2-08 |
 | PLAN-M2-18 | [[sandbox/planning/plan-milestone-2/plan-m2-18-cicd-pipeline-fallback/00-index\|CI/CD Pipeline Fallback]] | Hết phút GitHub Actions (2026-12-23): self-hosted runner trên Máy 3 cho 13 repo PP, biến `PP_RUNNER` để đổi runner, guide R0 → R7 và runbook. ✅ Xong 2026-12-24, handoff HO-M2-18 |
-| PLAN-M2-21 | [[sandbox/planning/plan-milestone-2/plan-m2-21-sprint-6-task-breakdown/00-index\|Sprint 6 Task Breakdown]] | Sprint 6 (28/12 → 02/01, PMS tới 07/01) theo 7 domain màn: 18 task, 7 testing task, 6 khối nợ kỹ thuật `I0x-TD`, 126 h; 🟡 In Progress, đã lên board #309 → #333. Số 19, 20 đã dùng nên không cấp lại |
+| PLAN-M2-21 | [[sandbox/planning/plan-milestone-2/plan-m2-21-sprint-6-task-breakdown/00-index\|Sprint 6 Task Breakdown]] | Sprint 6 (28/12 → 02/01, PMS tới 07/01) theo 7 domain màn: 18 task, 7 testing task, 6 khối nợ kỹ thuật và 5 nợ PayPal TD-29NN, 134 h; 🟡 In Progress, đã lên board #309 → #333. Số 19, 20 đã dùng nên không cấp lại |
 | PLAN-M2-22 | [[sandbox/planning/plan-milestone-2/plan-m2-22-t01-test-auth-profile/00-index\|T01 Test Auth & Profile]] | Setup, kết quả, lỗi của testing task T01, hạn 06/01; ⚪ mới tạo khung |
 | PLAN-M2-23 | [[sandbox/planning/plan-milestone-2/plan-m2-23-t02-test-dashboard-notifications/00-index\|T02 Test Tổng quan & chuông]] | Setup, kết quả, lỗi của testing task T02, hạn 06/01; ⚪ mới tạo khung |
 | PLAN-M2-24 | [[sandbox/planning/plan-milestone-2/plan-m2-24-t03-test-properties/00-index\|T03 Test Properties & Search]] | Setup, kết quả, lỗi của testing task T03, hạn 06/01; ⚪ mới tạo khung |
@@ -39,18 +39,18 @@ aliases: [Milestone 2 Planning]
 | PLAN-M2-26 | [[sandbox/planning/plan-milestone-2/plan-m2-26-t05-test-bookings/00-index\|T05 Test Bookings]] | Setup, kết quả, lỗi của testing task T05, hạn 07/01; ⚪ mới tạo khung |
 | PLAN-M2-27 | [[sandbox/planning/plan-milestone-2/plan-m2-27-t06-test-ratings/00-index\|T06 Test Ratings & Event]] | Setup, kết quả, lỗi của testing task T06, hạn 07/01; ⚪ mới tạo khung |
 | PLAN-M2-28 | [[sandbox/planning/plan-milestone-2/plan-m2-28-t07-test-pms/00-index\|T07 Test PMS]] | Setup, kết quả, lỗi của testing task T07, hạn 07/01; ⚪ mới tạo khung |
-| PLAN-M2-29 | [[sandbox/planning/plan-milestone-2/plan-m2-29-inf-td-01-paypal-sandbox/00-index\|INF-TD-01 PayPal Sandbox]] | Luong Chi Bach làm, hạn 29/12 23:59; 🟡 code đã merge, còn thử hoàn tiền trên server |
+| PLAN-M2-29 | [[sandbox/planning/plan-milestone-2/plan-m2-29-inf-td-01-paypal-sandbox/00-index\|INF-TD-01 PayPal Sandbox]] | Luong Chi Bach làm; 🟢 đóng 29/12, nợ còn lại tách sang PLAN-M2-37 → 41 |
 | PLAN-M2-30 | [[sandbox/planning/plan-milestone-2/plan-m2-30-inf-td-02-kafka-acl/00-index\|INF-TD-02 Quyền Kafka]] | Luong Chi Bach làm, hạn 01/01; ⚪ mới tạo khung |
 | PLAN-M2-31 | [[sandbox/planning/plan-milestone-2/plan-m2-31-inf-td-03-laptop-setup/00-index\|INF-TD-03 Hải setup laptop]] | Tran Dinh Hai làm, hạn 28/12; ⚪ mới tạo khung |
 | PLAN-M2-32 | [[sandbox/planning/plan-milestone-2/plan-m2-32-inf-td-04-datadog-metrics/00-index\|INF-TD-04 Số đo lên Datadog]] | Luong Chi Bach làm, hạn 02/01; ⚪ mới tạo khung |
 | PLAN-M2-33 | [[sandbox/planning/plan-milestone-2/plan-m2-33-inf-td-05-datadog-plan/00-index\|INF-TD-05 Gói Datadog]] | Luong Chi Bach làm, hạn 29/12; 🟢 xong 29/12: gói sinh viên 10 máy, log tối đa 1 triệu dòng một ngày |
 | PLAN-M2-34 | [[sandbox/planning/plan-milestone-2/plan-m2-34-inf-td-11-internal-https/00-index\|INF-TD-11 HTTPS từ Gateway tới service]] | Luong Chi Bach làm, hạn 05/01; ⚪ mới tạo khung |
 | PLAN-M2-36 | [[sandbox/planning/plan-milestone-2/plan-m2-36-s6-17-code-cleanup/00-index\|S6-17 Dọn code]] | Luong Chi Bach làm; 🟢 đã merge và deploy 29/12. Số 35 đã dùng cho plan PMS (chuyển sang `pms-master`) |
-| PLAN-M2-37 | [[sandbox/planning/plan-milestone-2/plan-m2-37-td-2901-paypal-timeout-test/00-index\|TD-2901 Test PayPal trả lời quá 5 giây]] | Tran Nhat Minh, nhận từ Luong Chi Bach 29/12; ⚪ giữ chỗ, chưa làm, PR nháp [Booking#12](https://github.com/RMIT-Squad-9-System-Architecture/pps-booking-service/pull/12) đã đóng |
-| PLAN-M2-38 | [[sandbox/planning/plan-milestone-2/plan-m2-38-td-2903-manual-refund/00-index\|TD-2903 Ghi nhận trả tay cho khách squad khác]] | Tran Nhat Minh, nhận từ Luong Chi Bach 29/12; ⚪ giữ chỗ, chưa làm, PR nháp [Booking#13](https://github.com/RMIT-Squad-9-System-Architecture/pps-booking-service/pull/13) đã đóng |
-| PLAN-M2-39 | [[sandbox/planning/plan-milestone-2/plan-m2-39-td-2904-paypal-webhook/00-index\|TD-2904 Nhận webhook PayPal]] | ⚪ Giữ chỗ, chỉ làm khi cần nhanh hơn |
-| PLAN-M2-40 | [[sandbox/planning/plan-milestone-2/plan-m2-40-td-2905-owner-collected-drawings/00-index\|TD-2905 Sửa hình còn tên PARTNER_COLLECTED]] | ⚪ Giữ chỗ, sửa ba hình ở lần vẽ lại tiếp theo |
-| PLAN-M2-41 | [[sandbox/planning/plan-milestone-2/plan-m2-41-td-2906-second-review/00-index\|TD-2906 Người thứ hai đọc code thu tiền]] | ⚪ Giữ chỗ, Tran Nhat Minh đọc khi nối S6-14, S6-16, S5-54 |
+| PLAN-M2-37 | [[sandbox/planning/plan-milestone-2/plan-m2-37-td-2901-paypal-timeout-test/00-index\|TD-2901 Test PayPal trả lời quá 5 giây]] | ⚪ Chưa làm. Tran Nhat Minh, nhận từ Luong Chi Bach 29/12; issue #339, hạn 05/01, 1 h |
+| PLAN-M2-38 | [[sandbox/planning/plan-milestone-2/plan-m2-38-td-2903-manual-refund/00-index\|TD-2903 Ghi nhận trả tay cho khách squad khác]] | ⚪ Chưa làm. Tran Nhat Minh, nhận từ Luong Chi Bach 29/12; issue #340, hạn 05/01, 3 h |
+| PLAN-M2-39 | [[sandbox/planning/plan-milestone-2/plan-m2-39-td-2904-paypal-webhook/00-index\|TD-2904 Nhận webhook PayPal]] | ⚪ Chưa làm. Tran Nhat Minh, nhận từ Luong Chi Bach 29/12; issue #341, không xếp lịch, chỉ làm khi cần nhanh hơn |
+| PLAN-M2-40 | [[sandbox/planning/plan-milestone-2/plan-m2-40-td-2905-owner-collected-drawings/00-index\|TD-2905 Sửa hình còn tên PARTNER_COLLECTED]] | ⚪ Chưa làm. Tran Nhat Minh, nhận từ Luong Chi Bach 29/12; issue #342, hạn 05/01, 2 h |
+| PLAN-M2-41 | [[sandbox/planning/plan-milestone-2/plan-m2-41-td-2906-second-review/00-index\|TD-2906 Người thứ hai đọc code thu tiền]] | ⚪ Chưa làm. Tran Nhat Minh, nhận từ Luong Chi Bach 29/12; issue #343, hạn 03/01, 2 h |
 
 ## 🔗 Liên kết kiến thức
 - [[assignment-requirements/milestone-2/01-milestone-2-overview|Milestone 2 Overview]]

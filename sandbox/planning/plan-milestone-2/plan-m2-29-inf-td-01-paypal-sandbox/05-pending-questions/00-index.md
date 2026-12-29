@@ -1,7 +1,7 @@
 ---
 id: PLAN-M2-29
 tags: [moc, planning, milestone-2, sprint-6, technical-debt, infrastructure, pps]
-status: In Progress
+status: Done
 created: 2026-12-28
 updated: 2026-12-29
 ---
@@ -13,9 +13,9 @@ Mã câu hỏi từ **PQ-2901**.
 
 | Đang mở | Đã chốt |
 |---|---|
-| 1 (PQ-2901) | 4 (PQ-2902 → PQ-2905) |
+| 0 | 5 (PQ-2901 → PQ-2905) |
 
 | # | Note | Nội dung |
 |---|---|---|
-| 01 | [[sandbox/planning/plan-milestone-2/plan-m2-29-inf-td-01-paypal-sandbox/05-pending-questions/01-open-questions\|Câu hỏi mở]] | Địa chỉ web của Squad 10 |
-| 02 | [[sandbox/planning/plan-milestone-2/plan-m2-29-inf-td-01-paypal-sandbox/05-pending-questions/02-closed-history\|Lịch sử đã chốt]] | Phạm vi thu tiền, ai review, thứ tự merge, màn Bookings |
+| 01 | [[sandbox/planning/plan-milestone-2/plan-m2-29-inf-td-01-paypal-sandbox/05-pending-questions/01-open-questions\|Câu hỏi mở]] | Không còn câu nào |
+| 02 | [[sandbox/planning/plan-milestone-2/plan-m2-29-inf-td-01-paypal-sandbox/05-pending-questions/02-closed-history\|Lịch sử đã chốt]] | Địa chỉ web của Squad 10, phạm vi thu tiền, ai review, thứ tự merge, màn Bookings |

@@ -15,7 +15,7 @@ updated: 2026-12-29
 
 ## 👥 Giao việc theo domain
 
-PIC, giờ và deadline đã chốt ở [[pps-provider-portal-master/meeting-minutes/sprint-6-27-12-2026/01-2026-12-27-sprint-planning|Sprint 6 Planning 27/12]]. Trạng thái Sprint 5 tính tới 27/12. **Đổi PIC 28/12:** S6-17, S6-10, INF-TD-01 chuyển từ Tran Dinh Hai sang Luong Chi Bach (14 h). **Đổi PIC 29/12:** mọi việc còn lại của Tran Dinh Hai (37.5 h) chuyển sang Luong Chi Bach, trừ INF-TD-03 vì phải cài trên laptop của Tran Dinh Hai; deadline xếp lại theo [[sandbox/planning/plan-milestone-2/plan-m2-21-sprint-6-task-breakdown/08-gantt|Gantt]].
+PIC, giờ và deadline đã chốt ở [[pps-provider-portal-master/meeting-minutes/sprint-6-27-12-2026/01-2026-12-27-sprint-planning|Sprint 6 Planning 27/12]]. Trạng thái Sprint 5 tính tới 27/12. **Đổi PIC 28/12:** S6-17, S6-10, INF-TD-01 chuyển từ Tran Dinh Hai sang Luong Chi Bach (14 h). **Đổi PIC 29/12:** mọi việc còn lại của Tran Dinh Hai (37.5 h) chuyển sang Luong Chi Bach, trừ INF-TD-03 vì phải cài trên laptop của Tran Dinh Hai; 5 nợ PayPal TD-29NN chuyển sang Tran Nhat Minh, thêm 8 h; deadline xếp lại theo [[sandbox/planning/plan-milestone-2/plan-m2-21-sprint-6-task-breakdown/08-gantt|Gantt]].
 
 | Domain | Sprint 5 | Nợ trả | Việc Sprint 6 | Giờ | PIC | Deadline |
 |---|---|---|---|---|---|---|
@@ -26,9 +26,9 @@ PIC, giờ và deadline đã chốt ở [[pps-provider-portal-master/meeting-min
 | [[sandbox/planning/plan-milestone-2/plan-m2-21-sprint-6-task-breakdown/02-screen-domains/04-discounts\|I04 Discounts]] | ✅ lên `main` 2 | I04-TD: 1 nợ | - | 1 h | Luong Chi Bach | 29/12 23:59 |
 | [[sandbox/planning/plan-milestone-2/plan-m2-21-sprint-6-task-breakdown/02-screen-domains/05-bookings\|I05 Bookings]] | ✅ lên `main` 6 | I05-TD: 4 nợ | S6-07, S6-08, S6-10 | 19 h | Luong Chi Bach | 03/01 23:59, I05-TD: 31/12 |
 | [[sandbox/planning/plan-milestone-2/plan-m2-21-sprint-6-task-breakdown/02-screen-domains/06-ratings\|I06 Ratings & Event]] | ✅ lên `main` 7 | I06-TD: 3 nợ | S6-11 | 6 h | Luong Chi Bach | 02/01 23:59, I06-TD: 31/12 |
-| [[sandbox/planning/plan-milestone-2/plan-m2-21-sprint-6-task-breakdown/02-screen-domains/07-pms\|I07 PMS]] | ⬜ chưa làm 4 | Không có | S5-57, S5-54, S5-55, S5-56, S6-13, S6-14, S6-15, S6-16 | 27.5 h | Tran Nhat Minh | 06/01 23:59 |
+| [[sandbox/planning/plan-milestone-2/plan-m2-21-sprint-6-task-breakdown/02-screen-domains/07-pms\|I07 PMS]] | ⬜ chưa làm 4 | TD-2901, TD-2903, TD-2905, TD-2906 | S5-57, S5-54, S5-55, S5-56, S6-13, S6-14, S6-15, S6-16 | 35.5 h | Tran Nhat Minh | 06/01 23:59 |
 | [[sandbox/planning/plan-milestone-2/plan-m2-21-sprint-6-task-breakdown/09-testing-tasks/00-index\|Testing T01 → T07]] | - | - | T01 → T07 | 20.5 h | Luong Chi Bach; T07: Tran Nhat Minh | 07/01 23:59, bắt đầu 06/01 |
-| **Tổng** | | **24 nợ** | **18 task, 7 testing** | **126 h** (🔴 80.5 h · 🟡 45.5 h) | Minh 40.5 h · Hải 1 h · Bách 84.5 h | |
+| **Tổng** | | **28 nợ** | **18 task, 7 testing** | **134 h** (🔴 80.5 h · 🟡 53.5 h) | Minh 48.5 h · Hải 1 h · Bách 84.5 h | |
 
 ## 📚 Danh sách
 
@@ -53,7 +53,7 @@ Theo [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/00
 
 ## 📊 Trạng thái
 
-🟡 In Progress. Đã lên board 2026-12-27: 25 issue mới [#309](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/309) → [#333](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/333) và 4 task PMS mang sang [#299](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/299) → [#302](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/302).
+🟡 In Progress. Đã lên board 2026-12-27: 25 issue mới [#309](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/309) → [#333](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/333) và 4 task PMS mang sang [#299](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/299) → [#302](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/302). Ngày 29/12 thêm 5 issue nợ PayPal [#339](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/339) → [#343](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/343) (TD-2901, TD-2903 → TD-2906).
 
 ## 🔗 Liên kết kiến thức
 - [[sandbox/planning/plan-milestone-2/plan-m2-08-sprint-5-task-breakdown/00-index|PLAN-M2-08 Sprint 5 Task Breakdown]]

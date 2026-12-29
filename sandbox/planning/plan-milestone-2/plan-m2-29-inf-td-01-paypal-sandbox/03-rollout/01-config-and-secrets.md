@@ -1,9 +1,9 @@
 ---
 id: PLAN-M2-29
 tags: [planning, milestone-2, sprint-6, technical-debt, infrastructure, pps]
-status: Draft
+status: Done
 created: 2026-12-27
-updated: 2026-12-28
+updated: 2026-12-29
 ---
 # PLAN-M2-29 - INF-TD-01 - Cấu hình và secret
 
@@ -17,7 +17,7 @@ updated: 2026-12-28
 | Biến | Giá trị |
 |---|---|
 | `PAYPAL_BASE_URL` | Không cần đặt: mặc định là PayPal Sandbox |
-| `PP_PMS_RETURN_ORIGINS_SQUAD_10` | Địa chỉ web của Customer Portal Squad 10, ví dụ `https://ten-mien`. **Để trống tới khi Squad 10 cho biết**; lúc đó Booking từ chối báo giá cho Squad 10 |
+| `PP_PMS_RETURN_ORIGINS_SQUAD_10` | `https://roomscanner.itsb1n.id.vn` (PQ-2901), không có dấu `/` ở cuối. **Chưa đặt trên server**, nên Booking còn từ chối báo giá cho Squad 10. S6-16 đặt khi nối: [[sandbox/planning/plan-milestone-2/plan-m2-17-i07-pms/06-rollout/01-config-and-secrets\|cấu hình của I07 PMS]] |
 
 ## Secret (chỉ ghi tên)
 

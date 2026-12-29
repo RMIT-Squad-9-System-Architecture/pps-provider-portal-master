@@ -19,7 +19,7 @@ updated: 2026-12-29
 
 - [ ] Đã trả hết nợ của Sprint 6, gồm INF-TD-11 (chốt 29/12)
 - [ ] I05 và I05-TD xong
-- [ ] INF-TD-01 xong
+- [x] INF-TD-01 xong
 
 ## 2. Setup
 

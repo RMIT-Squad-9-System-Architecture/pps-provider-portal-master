@@ -3,7 +3,7 @@ id: PLAN-M2-29
 tags: [planning, milestone-2, sprint-6, technical-debt, infrastructure, pps]
 status: Draft
 created: 2026-12-28
-updated: 2026-12-28
+updated: 2026-12-29
 ---
 # PLAN-M2-29 - INF-TD-01 - Guide test PayPal sau khi deploy
 
@@ -37,7 +37,7 @@ for m in m1 m2; do echo "== $m"; ssh $m 'docker logs $(docker ps -qf name=bookin
 | Thấy ở cả hai máy | Làm gì |
 |---|---|
 | `Refunds go to https://api-m.sandbox.paypal.com` | Có key, làm tiếp mục 3 |
-| `PAYPAL_CLIENT_ID or PAYPAL_CLIENT_SECRET is not set` | Dừng. Làm lại [[sandbox/planning/plan-milestone-2/plan-m2-29-inf-td-01-paypal-sandbox/03-rollout/01-config-and-secrets|Cấu hình và secret]] rồi deploy lại Booking |
+| `PAYPAL_CLIENT_ID or PAYPAL_CLIENT_SECRET is not set` | Dừng. Làm lại [[sandbox/planning/plan-milestone-2/plan-m2-29-inf-td-01-paypal-sandbox/03-rollout/01-config-and-secrets\|Cấu hình và secret]] rồi deploy lại Booking |
 
 Dòng đầu chỉ cho biết **có** key. Key đúng hay sai thì mục 3 mới biết.
 
@@ -74,7 +74,7 @@ Booking không chạy được sau khi deploy: làm theo [[sandbox/planning/plan
 
 | Luồng | Đang chờ |
 |---|---|
-| Khách của squad khác trả tiền qua link của PP | S6-16, S6-14 gọi tới code mới, và địa chỉ web của Squad 10 |
+| Khách của squad khác trả tiền qua link của PP | S6-16, S6-14 gọi tới code mới, và đặt `PP_PMS_RETURN_ORIGINS_SQUAD_10` trên server |
 | Provider trả phí PMS 200 USD một năm | S5-54 gọi tới code mới |
 
 Với PMS Integration hiện chỉ kiểm được là đã nhận key. Phải thấy `Payments go to https://api-m.sandbox.paypal.com`:
