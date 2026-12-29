@@ -6,77 +6,66 @@ status: Draft
 created: 2026-12-30
 updated: 2026-12-30
 ---
-# 📝 Form: gợi ý sự kiện qua Kafka
+# Phối hợp gợi ý sự kiện qua Kafka
 
-> [!abstract] TL;DR
-> Người điền: **Bach Nguyen** (CP, T144). Người nhận: **Luong Chi Bach** (PP). Nhờ gửi lại trước **18:00 ngày 01/01/2027**. Chọn thì đổi `[ ]` thành `[x]`.
+| Từ | Luong Chi Bach, Provider Portal |
+|---|---|
+| **Đến** | Bach Nguyen, Customer Portal |
+| **Về việc** | Chuyển gợi ý sự kiện sang Kafka và thử chung (T144) |
+| **Hạn trả lời** | **18:00 ngày 01/01/2027** |
 
-**Điều hướng:** ⬆ [[sandbox/planning/plan-milestone-2/plan-m2-46-s6-11-event-suggestions/05-communicate/00-index|Communicate]] · ← Prev [[sandbox/planning/plan-milestone-2/plan-m2-46-s6-11-event-suggestions/05-communicate/01-message|Tin nhắn]]
+> **Cách điền:** chỉ điền vào cột **CP trả lời**. Đồng ý thì ghi "Đúng".
 
-## 1. Hiện trạng
+## Tóm tắt
 
-![CP gọi REST, PP nghe Kafka](01-two-channels.excalidraw.png)
+- **Vấn đề:** CP đang gọi REST, PP chỉ dùng Kafka (mức Ultimo). Khách trên live chưa nhận được gợi ý.
+- **Đích đến:** CP gửi `rs.event.favorite`, PP trả lời bằng `rs.event.notification`, đúng contract.
+- **CP cần làm:** xác nhận phạm vi [T144](https://github.com/RMIT-Squad-9-System-Architecture/cps-customer-portal-master/issues/277) và lịch thử chung ngày 04/01.
 
-- PP chỉ làm mức Ultimo: nghe `rs.event.favorite`, gửi `rs.event.notification`. PP **không có** `POST /event-suggestions` và `/ws/partner`.
-- Code CP trên `main` (`47d436d`, 29/12) chưa gửi hay đọc hai topic này. Hai topic đã có sẵn trên Kafka.
+![Hình 1](./fig-1-current-target.png)
 
-## 2. Luồng khi cả hai bên xong
+## 1. Phạm vi và thời gian
 
-![Luồng gợi ý sự kiện qua Kafka](02-full-flow.excalidraw.png)
-
-Theo contract `cp-provided/03-regional-event-topics.md` và `pp-provided/03-event-suggestions.md`.
-
-## 3. Phạm vi T144
-
-[T144](https://github.com/RMIT-Squad-9-System-Architecture/cps-customer-portal-master/issues/277) ghi rõ phần gửi yêu thích, chưa ghi rõ phần đọc gợi ý.
-
-**3.1 Gửi `rs.event.favorite`**
-
-- [ ] T144 làm
-- Dự kiến lên live ngày:
-
-**3.2 Đọc `rs.event.notification` và hiện cho khách**
-
-- [ ] T144 làm luôn
-- [ ] Task khác, mã task và người làm:
-- Dự kiến lên live ngày:
-
-**3.3 Tên group đọc `rs.event.notification`.** PP sắp khóa quyền Kafka, tên khác sẽ bị chặn. Contract ghi `cp-premium-event-notification`.
-
-- [ ] Dùng đúng tên này
-- [ ] Đổi thành:
-
-**3.4 Các yêu thích khách đã bấm trước khi chuyển sang Kafka**
-
-- [ ] CP sẽ gửi lại qua Kafka, khoảng bao nhiêu yêu thích:
-- [ ] Không gửi lại
-
-## 4. Xác nhận cách xử lý
-
-| # | Trường hợp | PP làm | CP xác nhận (đúng / cần sửa) |
+| # | Câu hỏi | Lựa chọn | CP&nbsp;trả&nbsp;lời&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp; |
 |---|---|---|---|
-| 1 | Sự kiện còn từ 60 ngày trở xuống | Gửi gợi ý ngay, thường trong vài phút | |
-| 2 | Sự kiện còn xa hơn 60 ngày | Chờ tới mốc 60 ngày mới gửi | |
-| 3 | Thành phố không có phòng phù hợp | Vẫn gửi, danh sách có 0 khách sạn | |
-| 4 | Khách bỏ thích trước khi PP gửi | CP gửi `REMOVED`, PP hủy lịch | |
-| 5 | CP nhận gợi ý có `favoriteId` không tồn tại | Có thể xảy ra khi PP gửi tin thử; nhờ CP bỏ qua | |
+| 1.1 | Khi nào phần **gửi** `rs.event.favorite` lên live? | Ghi ngày | |
+| 1.2 | Ai làm phần **đọc** `rs.event.notification` và hiện cho khách? | **A.** T144 làm luôn<br>**B.** Task khác, ghi mã và người làm | |
+| 1.3 | Khi nào phần **đọc** lên live? | Ghi ngày | |
+| 1.4 | Group đọc `rs.event.notification` có đúng là `cp-premium-event-notification` như contract không? PP cấp quyền theo tên này, tên khác sẽ bị chặn. | **A.** Đúng<br>**B.** Đổi, ghi tên mới | |
+| 1.5 | Các yêu thích khách đã bấm trước đó có được gửi lại qua Kafka không? | **A.** Có, ghi số lượng ước tính<br>**B.** Không | |
 
-## 5. Hẹn thử chung
+## 2. Cách xử lý
 
-![Bốn bước thử chung](03-joint-test.excalidraw.png)
+![Hình 2](./fig-2-flow.png)
 
-PP đề xuất thử **ngày 04/01/2027**. T144 đang có hạn báo xong 18:00 ngày 04/01, merge dự kiến 05/01, nên cần lên live sớm hơn thì mới thử được.
+| # | Trường hợp | Cách xử lý | CP&nbsp;trả&nbsp;lời&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp; |
+|---|---|---|---|
+| 2.1 | Sự kiện diễn ra trong 60 ngày tới | PP gửi gợi ý ngay | |
+| 2.2 | Sự kiện còn xa hơn 60 ngày | PP chờ tới mốc 60 ngày mới gửi | |
+| 2.3 | Không có phòng phù hợp | PP vẫn gửi, danh sách có 0 khách sạn | |
+| 2.4 | Khách bỏ yêu thích trước khi PP gửi | CP gửi `REMOVED`, PP hủy lịch | |
+| 2.5 | Gợi ý có `favoriteId` không tồn tại, ví dụ tin thử của PP | CP bỏ qua | |
 
-- [ ] Kịp: T144 lên live trước giờ thử ngày 04/01. Giờ thử:
-- [ ] Không kịp. Ngày giờ sớm nhất CP thử được:
-- Người bên CP cùng thử:
-- Tài khoản khách Premium dùng để thử đã sẵn sàng chưa (không ghi mật khẩu vào form):
+## 3. Thử chung ngày 04/01
 
-## 6. Người điền
+| Bước | Bên làm | Việc | Đạt khi |
+|---|---|---|---|
+| 1 | CP | Yêu thích một sự kiện trong 60 ngày tới | CP gửi `rs.event.favorite` |
+| 2 | PP | Kiểm lịch và gợi ý | PP gửi `rs.event.notification` |
+| 3 | CP | Xem thông báo của khách | Khách thấy các khách sạn được gợi ý |
 
-- Tên:
-- Ngày giờ:
-- Ghi chú thêm:
+| # | Nội dung | CP&nbsp;trả&nbsp;lời&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp; |
+|---|---|---|
+| 3.1 | T144 có kịp lên live để thử ngày 04/01 không? Kịp thì ghi giờ, không kịp thì ghi ngày sớm nhất | |
+| 3.2 | Người phía CP cùng thử | |
+| 3.3 | Đã có tài khoản khách Premium để thử chưa? (không ghi mật khẩu vào form) | |
 
-## 🔗 Liên kết kiến thức
-- [[sandbox/planning/plan-milestone-2/plan-m2-46-s6-11-event-suggestions/01-design|Design của PLAN-M2-46]]
+## Người xác nhận
+
+| Họ tên | Ngày giờ | Ghi chú |
+|---|---|---|
+| | | |
+
+---
+
+[Mục lục](00-index.md) · [Thư gửi kèm](01-message.md)

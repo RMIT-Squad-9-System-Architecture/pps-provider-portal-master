@@ -1,21 +1,32 @@
 ---
 id: PLAN-M2-30
 tags: [planning, milestone-2, sprint-6, communication, pps]
-aliases: [Tin nhắn cho Lam về quyền Kafka]
+aliases: [Thư gửi Lam về quyền Kafka]
 status: Draft
 created: 2026-12-30
 updated: 2026-12-30
 ---
-# ✉️ PLAN-M2-30 - Tin nhắn gửi Lam
+# Thư gửi Lam Dao Duc
 
-> [!abstract] TL;DR
-> Copy đoạn dưới, gửi kèm thư mục `05-communicate`.
+**Tiêu đề:** Xác nhận quyền Kafka của Customer Portal trước 18:00 ngày 01/01
 
-**Điều hướng:** ⬆ [[sandbox/planning/plan-milestone-2/plan-m2-30-inf-td-02-kafka-acl/05-communicate/00-index|Communicate]] · Next → [[sandbox/planning/plan-milestone-2/plan-m2-30-inf-td-02-kafka-acl/05-communicate/02-form|Form]]
+Chào Lam,
 
-> Lam ơi, PP sắp bật phân quyền Kafka trên Máy 4 theo contract mục 3 và K75. Bật xong thì tài khoản nào thiếu quyền sẽ bị chặn, nên mình đã lập sẵn bảng quyền cho 6 tài khoản CP từ code của CP. CP không phải đổi code hay mật khẩu.
->
-> Nhờ bạn xem và điền file `02-form.md` trong thư mục đính kèm, chủ yếu là tick xác nhận. Bạn gửi lại trước 18:00 ngày 01/01 giúp mình nhé, vì hạn bên mình là 02/01.
+Ngày 02/01, PP sẽ bật phân quyền trên Kafka dùng chung ở Máy 4, theo contract đã thống nhất giữa hai team. Từ lúc đó, tài khoản chỉ dùng được những topic và group có trong bảng quyền.
 
-## 🔗 Liên kết kiến thức
-- [[sandbox/handoffs/handoffs-milestone-2/ho-m2-30-inf-td-02-kafka-acl/01-decision-qna/qa-03-cp-permission-list|QA-03 Giải thích PQ-3003]]
+PP đã lập sẵn bảng quyền cho 6 tài khoản của CP dựa trên code hiện tại. CP không cần đổi mật khẩu.
+
+Nhờ Lam giúp ba việc trong form đính kèm (`form-quyen-kafka-cp.zip`, giải nén rồi mở `form.md`):
+
+1. Xác nhận bảng quyền.
+2. Trả lời ba câu hỏi ngắn và chia giới hạn tốc độ ghi.
+3. Chọn giờ khởi động lại Kafka.
+
+Nhờ Lam gửi lại form trước **18:00 ngày 01/01**. Nếu có điểm nào chưa rõ, Lam nhắn mình để trao đổi trực tiếp.
+
+Cảm ơn Lam,
+Luong Chi Bach
+
+---
+
+[Mục lục](00-index.md) · [Form](02-form.md)
