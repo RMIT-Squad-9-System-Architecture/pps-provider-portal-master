@@ -30,20 +30,20 @@ Danh sách topic và group của từng tài khoản nằm ở **Phụ lục** c
 
 | Tài khoản | CP trả lời (Đúng, hoặc ghi chỗ cần sửa) |
 |---|---|
-| `cp-search-service` | |
-| `cp-order-service` | |
-| `cp-review-service` | |
-| `cp-premium-service` | |
-| `cp-identity-service` | |
-| `cp-notification-service` | |
+| `cp-search-service` | Đúng |
+| `cp-order-service` | Đúng |
+| `cp-review-service` | Đúng |
+| `cp-premium-service` | Đúng |
+| `cp-identity-service` | Đúng |
+| `cp-notification-service` | Đúng |
 
 ## 2. Câu hỏi
 
 | # | Câu hỏi | Lựa chọn | CP&nbsp;trả&nbsp;lời&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp; |
 |---|---|---|---|
-| 2.1 | Group đọc `rs.booking.outcome`: contract ghi `cp-order-booking-outcome`, code đang chạy là `cp-order-booking-outcomes`. CP giữ tên nào? | **A.** Giữ tên trong code, CP sửa contract<br>**B.** Đổi code theo contract, ghi ngày lên live | |
-| 2.2 | `cp.order.confirmed` và `cp.order.cancelled` có trong tài liệu nhưng code không dùng. CP còn cần không? | **A.** Không, PP không cấp<br>**B.** Có, ghi service đọc và ghi | |
-| 2.3 | Ngoài 6 service, có công cụ nào đăng nhập Kafka bằng tài khoản CP không? | **A.** Không<br>**B.** Có, ghi tên công cụ | |
+| 2.1 | Group đọc `rs.booking.outcome`: contract ghi `cp-order-booking-outcome`, code đang chạy là `cp-order-booking-outcomes`. CP giữ tên nào? | **A.** Giữ tên trong code, CP sửa contract<br>**B.** Đổi code theo contract, ghi ngày lên live | **A.** Giữ `cp-order-booking-outcomes` như code. CP sửa contract |
+| 2.2 | `cp.order.confirmed` và `cp.order.cancelled` có trong tài liệu nhưng code không dùng. CP còn cần không? | **A.** Không, PP không cấp<br>**B.** Có, ghi service đọc và ghi | **A.** Không cần. CP đã thay bằng `cp.order.outcome` (K101) |
+| 2.3 | Ngoài 6 service, có công cụ nào đăng nhập Kafka bằng tài khoản CP không? | **A.** Không<br>**B.** Có, ghi tên công cụ | **A.** Không |
 
 ## 3. Giới hạn tốc độ ghi
 
@@ -51,12 +51,12 @@ Tổng của CP là 1024 KiB mỗi giây (1 MiB, đã thống nhất ngày 28/11
 
 | Tài khoản | PP đề xuất (KiB mỗi giây) | CP&nbsp;trả&nbsp;lời&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp; |
 |---|---:|---|
-| `cp-review-service` | 704 | |
-| `cp-search-service` | 128 | |
-| `cp-order-service` | 96 | |
-| `cp-premium-service` | 48 | |
-| `cp-identity-service` | 24 | |
-| `cp-notification-service` | 24 | |
+| `cp-review-service` | 704 | Đúng |
+| `cp-search-service` | 128 | Đúng |
+| `cp-order-service` | 96 | Đúng |
+| `cp-premium-service` | 48 | Đúng |
+| `cp-identity-service` | 24 | Đúng |
+| `cp-notification-service` | 24 | Đúng |
 
 ## 4. Lịch khởi động lại
 
@@ -66,15 +66,15 @@ Khi Kafka khởi động lại, service của cả hai team và PMS tạm mất 
 
 | # | Nội dung | CP&nbsp;trả&nbsp;lời&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp; |
 |---|---|---|
-| 4.1 | Khung giờ ngày 02/01 CP **không** muốn bị gián đoạn | |
-| 4.2 | Người kiểm phía CP sau mỗi lần khởi động lại | |
-| 4.3 | Người phía CP review PR phân quyền | |
+| 4.1 | Khung giờ ngày 02/01 CP **không** muốn bị gián đoạn | Tránh trước 18:00. CP trực từ 18:00 đến 23:00 ngày 02/01, PP làm cả hai lần trong khung này và báo trước ít nhất 30 phút cho mỗi lần |
+| 4.2 | Người kiểm phía CP sau mỗi lần khởi động lại | Lam Dao Duc. Cấp quyền xong ở lần 1, PP nhắn Lam để restart các service CP có đọc Kafka rồi mới kiểm |
+| 4.3 | Người phía CP review PR phân quyền | Lam Dao Duc |
 
 ## Người xác nhận
 
 | Họ tên | Ngày giờ | Ghi chú |
 |---|---|---|
-| | | |
+| Lam Dao Duc | 30/12/2026 04:01 | Đã so bảng quyền với code CP trên `main` (`47d436d`) và PR #74, #111 |
 
 ## Phụ lục. Quyền theo từng tài khoản
 
