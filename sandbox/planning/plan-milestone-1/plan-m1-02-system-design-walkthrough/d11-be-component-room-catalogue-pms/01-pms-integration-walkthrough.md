@@ -80,7 +80,7 @@ Mọi route đi qua Gateway. Provider lấy từ access token, không nhận t�
 | `POST /api/v1/pms/subscription/capture` với `{orderId}` | Provider quay về từ PayPal; gọi lại nhiều lần không thu hai lần | Như `GET` |
 | `PUT /api/v1/pms/subscription/auto-renew` với `{autoRenew}` | Lưu ý muốn gia hạn (§1.2) | Như `GET` |
 
-`daysLeft` là số ngày sau hôm nay (UTC+7) tới `activeUntil`, `null` khi không còn hạn. `openPayment` là `NONE`, `CONFIRMING` (đang chờ kết quả, không đề nghị trả thêm) hoặc `UNCONFIRMED` (quá 3 giờ 5 phút, cần người kiểm). PayPal đưa provider về `<PP_FE_ORIGIN>/pms?paypal=return&token=<orderId>` hoặc `?paypal=cancel`. Sau `return`, web gọi `capture` tới khi có câu trả lời cuối: 3 lần cách 5 s, rồi cách 15 s, tối đa 20 lần.
+`daysLeft` là số ngày sau hôm nay (UTC+7) tới `activeUntil`, `null` khi không còn hạn. `openPayment` là `NONE`, `CONFIRMING` (đang chờ kết quả, không đề nghị trả thêm) hoặc `UNCONFIRMED` (quá 3 giờ 5 phút, cần người kiểm). PayPal đưa provider về `<PP_FE_ORIGIN>/pms?paypal=return&token=<orderId>` hoặc `?paypal=cancel`. Sau `return`, web gọi `capture` tới khi có câu trả lời cuối: 3 lần cách 5 s, rồi cách 15 s, tối đa 20 lần; hết lần thì báo chưa có kết quả và ngừng hỏi.
 
 | Mã lỗi | HTTP | Khi nào |
 |---|---|---|
@@ -88,10 +88,10 @@ Mọi route đi qua Gateway. Provider lấy từ access token, không nhận t�
 | `UNAUTHENTICATED` | 401 | Token không phải của provider |
 | `NOT_FOUND` | 404 | Order không tồn tại hoặc của provider khác |
 | `INVALID_STATE` | 409 | Chưa tới lúc gia hạn (chỉ trong 30 ngày cuối, D18-3) |
-| `PAYMENT_PROCESSING` | 409 | PayPal đang xử lý hoặc chưa trả lời |
+| `PAYMENT_PROCESSING` | 409 | PayPal đang xử lý, hoặc chưa trả lời sau khi đã gọi capture |
 | `PAYMENT_UNCONFIRMED` | 409 | Quá 3 giờ 5 phút không có kết quả cuối |
 | `PAYMENT_NOT_COMPLETED` | 422 | Không thu tiền |
-| `PAYMENT_UNAVAILABLE` | 503 | Không hỏi được PayPal hoặc service thiếu khóa; gọi lại được |
+| `PAYMENT_UNAVAILABLE` | 503 | Không hỏi được PayPal về order chưa capture (kể cả khi PayPal từ chối câu hỏi trong 3 giờ đầu) hoặc service thiếu khóa; gọi lại được |
 
 ### 1.2. Gia hạn tự động
 
