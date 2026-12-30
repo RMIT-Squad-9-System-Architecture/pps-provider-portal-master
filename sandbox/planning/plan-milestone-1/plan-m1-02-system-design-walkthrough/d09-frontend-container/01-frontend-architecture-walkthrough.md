@@ -70,7 +70,7 @@ Theo C4 chuẩn, SPA là **một** container: mọi module chạy chung một ti
 
 Hai gói không import nhau. Cần dữ liệu chung thì qua State; cần ghép màn hình thì **Page** ghép. **Bổ sung 2026-12-20 ([[sandbox/planning/plan-milestone-2/plan-m2-09-web-app-shell/05-pending-questions/02-closed-history|PQ-1905]]):** Layout cũng ghép được, chỉ cho chuông thông báo: chuông cộng số booking chờ duyệt (Booking), nhắc gói PMS (PMS), đánh giá 7 ngày qua (Rating) từ API sẵn có; không có API `/notifications`. Hook không đọc Locale Messages: thông báo mang mã khóa, Layout dịch (PQ-1903). Lint chặn import chéo gói và Page, Layout gọi service (PQ-1906).
 
-**Bổ sung 2026-12-30 (S5-54, chờ review):** Layout cũng chạy hook xác nhận thanh toán của PMS (`usePaymentConfirmation`), vì việc hỏi kết quả phải tiếp tục khi provider rời trang PMS và dừng khi hết phiên. Layout chỉ gọi hook qua mặt công khai của gói PMS, không gọi service.
+**Bổ sung 2026-12-30 (S5-54, chờ review):** Layout cũng chạy hook xác nhận thanh toán của PMS (`usePaymentConfirmation`), vì việc hỏi kết quả phải tiếp tục khi provider rời trang PMS và dừng khi hết phiên. Cùng hook đó làm mọi nơi hiện gói đọc lại mỗi 15 s khi có thanh toán đang chờ, nên chuông không giữ bộ hẹn giờ. Layout chỉ gọi hook qua mặt công khai của gói PMS, không gọi service.
 
 **Đa ngôn ngữ (F11, 2026-12-01, chờ review):** ngôn ngữ ở đầu URL (`/th/bookings`), Browser Router đọc nó; nhãn `en`, `vi`, `th` nằm ở Locale Messages; headless nhận chữ đã dịch qua props. Chi tiết: [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d09-frontend-container/02-i18n-design|D09 i18n]].
 
@@ -137,7 +137,7 @@ Tùy biến theo ngữ cảnh: component nghiệp vụ truyền **hàm tải d�
 | Phiên: access token, `providerId`, trạng thái | State `session`, **chỉ trong bộ nhớ** | E2; Layout, Security cần |
 | Tóm tắt provider, danh sách city | State `provider`, `reference` | Nhiều màn hình dùng, ít đổi |
 | Thông báo chung | State `notices` | Layout hiện, gói nào cũng phát |
-| Đơn PayPal đang chờ kết quả và số lần gói PMS đổi (2026-12-30, S5-54) | State `pms`, chỉ bộ nhớ, đơn bị bỏ khi hết phiên | Layout chạy việc xác nhận; chuông và trang PMS cùng đọc lại gói |
+| Đơn PayPal đang chờ kết quả, có thanh toán đang được xác nhận hay không, và số lần gói PMS đổi (2026-12-30, S5-54) | State `pms`, chỉ bộ nhớ, đơn bị bỏ khi hết phiên | Layout chạy việc xác nhận; chuông và trang PMS cùng đọc lại gói |
 | Danh sách booking, phòng, rating, form đang nhập | Hook của gói đó | Chỉ một màn hình dùng; tránh dữ liệu cũ trong store |
 | Bộ lọc, trang đang xem | URL | Chia sẻ link, nút Back đúng |
 | `code_verifier`, `state` của SSO | `sessionStorage`, xóa ngay khi dùng | Phải sống qua lần chuyển sang Google; không phải token |
