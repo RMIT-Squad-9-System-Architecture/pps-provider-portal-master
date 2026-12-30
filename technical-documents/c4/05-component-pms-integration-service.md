@@ -97,11 +97,11 @@ Cột "Trạng thái" cho biết căn cứ của trách nhiệm: ✅ là đã ch
 
 Trong code, component Subscription Service gồm hai lớp: `SubscriptionService` (mua, gia hạn, đọc gói) và `OrderSettlement` (mọi bước thu tiền hoặc đóng order, một thao tác một lúc cho mỗi order).
 
-**Bảng gán bảng dữ liệu vào Domain Model.** Năm box Domain Model phủ đủ tám bảng nghiệp vụ của [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d04-service-data-model/erd-per-service/05-pms-integration-service-field-guide|ERD 05]]:
+**Bảng gán bảng dữ liệu vào Domain Model.** Năm box Domain Model phủ đủ chín bảng nghiệp vụ của [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d04-service-data-model/erd-per-service/05-pms-integration-service-field-guide|ERD 05]]:
 
 | Domain Model | Bảng | Ghi chú |
 |---|---|---|
-| PMS Subscription | `pms_subscription`, `pms_subscription_payment` | SM-14, SM-15; mỗi provider tối đa một gói đang hiệu lực và một gói nối tiếp chưa tới ngày hiệu lực, cả hai là `ACTIVE` (D18-3) |
+| PMS Subscription | `pms_subscription`, `pms_subscription_payment`, `pms_renewal_setting` | SM-14, SM-15 (`pms_renewal_setting` chỉ lưu ý muốn gia hạn); mỗi provider tối đa một gói đang hiệu lực và một gói nối tiếp chưa tới ngày hiệu lực, cả hai là `ACTIVE` (D18-3) |
 | Shared Room Publication | `shared_room_publication` | SM-16; `listing_version` là số của bản gửi, tăng ở mỗi lần gửi |
 | Listing Source Replica | `provider_replica`, `branch_replica`, `listing_replica` | D18-7; mỗi bảng bỏ event cũ hơn theo `source_version`; không lưu `payee` |
 | Forwarded Booking | `pms_forwarded_booking` | SM-17; khóa chính `pms_booking_id` làm create lặp lại an toàn |
@@ -167,7 +167,7 @@ Trong code, component Subscription Service gồm hai lớp: `SubscriptionService
 | SM-15 | T1 tạo order → `CREATED` | PMS Subscription Controller | Subscription Service → PayPal Client | PMS Subscription | Khóa idempotency, `paypal_order_id` duy nhất |
 | SM-15 | T2 sắp capture → `APPROVED` | PMS Subscription Controller hoặc PMS Scheduler | Subscription Service → PayPal Client | PMS Subscription | Provider quay về từ PayPal (D09), hoặc job thấy order đã duyệt; ghi trước khi thu |
 | SM-15 | T3 capture → `CAPTURED` | PMS Subscription Controller hoặc PMS Scheduler | Subscription Service → PayPal Client | PMS Subscription | Kích hoạt SM-14 T2 |
-| SM-15 | T4, T4b quá hạn mà chưa thu → `CANCELLED` | PMS Scheduler, hoặc Controller khi bấm mua lại | Subscription Service → PayPal Client | PMS Subscription | Kích hoạt SM-14 T3. Bấm hủy ở PayPal không đổi trạng thái |
+| SM-15 | T4, T4b quá hạn mà chưa thu → `CANCELLED` | PMS Scheduler, hoặc PMS Subscription Controller khi provider quay về (T4, T4b) hay bấm mua lại (chỉ T4) | Subscription Service → PayPal Client | PMS Subscription | Kích hoạt SM-14 T3. Bấm hủy ở PayPal không đổi trạng thái |
 | SM-15 | T5 PayPal từ chối thu → `FAILED` | PMS Subscription Controller hoặc PMS Scheduler | Subscription Service → PayPal Client | PMS Subscription | Chỉ khi PayPal cũng cho thấy chưa có tiền; capture lại bị từ chối thì giữ `APPROVED`; breaker mở thì từ chối ngay (xem §6 Resilience) |
 | SM-16 | T1 → `PENDING_PUBLISH` | Listing Event Listener, hoặc Subscription Service khi gói kích hoạt | Publication Service | Listing Source Replica, Shared Room Publication, PMS Subscription | Kiểm gói đang hiệu lực, đủ ba bản sao (D18-7) và phòng có ít nhất 1 ảnh (R16), ghi outbox để gửi `pms.listing.publish.request`. Dữ liệu còn thiếu tới sau thì đăng lúc đó |
 | SM-16 | T2 PMS xác nhận → `PUBLISHED` | Partner Event Listener | Publication Service | Shared Room Publication | Lưu `pms_listing_id`; chỉ áp dụng phản hồi của request mới nhất |
@@ -1004,7 +1004,7 @@ PostgreSQL `pms_integration` đặt ở Máy 6 theo D05 và PQ-119 (✅), cùng 
 
 ### 2. Deployment strategy
 
-PMS Integration Service chạy 1 instance; PLAN-M2-01 đặt nó ở Máy 1, tách khỏi Catalogue để mất một máy vẫn còn luồng PMS (kế hoạch, chưa triển khai). Mọi component trong sơ đồ nằm trong cùng một process Spring Boot nên được triển khai cùng nhau. Vì chỉ có một instance, PMS Scheduler không cần khóa giữa nhiều instance, nhưng mỗi job vẫn phải chạy lại an toàn sau khi khởi động lại. Môi trường, pipeline và cách phát hành theo D15.
+PMS Integration Service chạy 1 instance; `pps-deploy` đặt nó ở Máy 2 (`machines/m2/compose.yaml`), tách khỏi Catalogue ở Máy 1 để mất một máy vẫn còn luồng PMS. Mọi component trong sơ đồ nằm trong cùng một process Spring Boot nên được triển khai cùng nhau. Vì chỉ có một instance, PMS Scheduler không cần khóa giữa nhiều instance, nhưng mỗi job vẫn phải chạy lại an toàn sau khi khởi động lại. Môi trường, pipeline và cách phát hành theo D15.
 
 ### 3. Resilience
 
