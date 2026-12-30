@@ -117,4 +117,9 @@ Kiểm riêng từng khối nợ: [[sandbox/planning/plan-milestone-2/plan-m2-42
 
 ## 5. Bằng chứng
 
-Chưa chạy. Mỗi mục ghi: giờ chạy, đạt hay không, kết quả rút gọn (không có mật khẩu, IP), và xác nhận của Lam.
+| Ngày | Việc | Kết quả |
+|---|---|---|
+| 30/12 | A1, A3: xem Kafka ở Máy 4, không đổi gì | 8 tài khoản cũ; mọi group có trong danh sách quyền; topic cũng vậy, trừ `pp.healthcheck` và hai topic nội bộ. Chưa ghi số lỗi trong log của các service |
+| 31/12 | Tạo 8 mật khẩu `pp-*` trên laptop, ghi vào env pool | Tám giá trị khác nhau, khác mật khẩu `pp`. Chưa đưa lên máy nào, chưa đổi GitHub secret |
+
+Các mục còn lại chưa chạy. Mỗi mục ghi: giờ chạy, đạt hay không, kết quả rút gọn (không có mật khẩu, IP), và xác nhận của Lam.

@@ -44,7 +44,8 @@ Script và biến dưới đây nằm trong nhánh `feature/bach/s6-kafka-acl` c
 
 Claude chạy khi Luong Chi Bach đã cho phép (AGENTS §3f.11). Mật khẩu đi thẳng từ env pool sang `.env` và GitHub secret, không hiện ra màn hình. Riêng file env pool dùng chung của team thì Luong Chi Bach cập nhật.
 
-- [ ] Tạo mật khẩu bằng `scripts/gen-secrets.sh m4`, rồi ghi vào env pool
+- [x] Tạo 8 mật khẩu mới bằng `scripts/gen-secrets.sh m4`, rồi ghi vào env pool (31/12, trên laptop của Luong Chi Bach)
+- [ ] Lấy `PMS_KAFKA_SQUAD9_PASSWORD` đang dùng ở Máy 5 về `.secrets/m4.env`. Laptop chưa có giá trị này, nên **chạy `gen-secrets.sh m4` lúc này sẽ tạo mật khẩu mới, lệch với Shared PMS**. Ngày 31/12 đã bỏ qua dòng này khi tạo
 - [ ] Tạo lại env của Máy 1, Máy 2, Máy 4 bằng `scripts/build-env.sh`
 - [ ] Cập nhật secret `ENV_M1`, `ENV_M2` của `pps-deploy`
 - [ ] So mã băm mật khẩu giữa ba file env, không in giá trị
