@@ -20,3 +20,4 @@ updated: 2026-12-30
 | 02 | [[sandbox/planning/plan-milestone-2/plan-m2-30-inf-td-02-kafka-acl/03-rollout/02-deploy\|Deploy cả đợt]] | S0 đến S9 cho cả năm khối nợ |
 | 03 | [[sandbox/planning/plan-milestone-2/plan-m2-30-inf-td-02-kafka-acl/03-rollout/03-verify-on-main\|Kiểm trên main]] | Kiểm quyền và luồng với CP, PMS |
 | 04 | [[sandbox/planning/plan-milestone-2/plan-m2-30-inf-td-02-kafka-acl/03-rollout/04-rollback\|Rollback]] | Quay lại từng nấc |
+| 05 | [[sandbox/planning/plan-milestone-2/plan-m2-30-inf-td-02-kafka-acl/03-rollout/05-working-rules\|Quy tắc làm code]] | Tên nhánh, agent kiểm, unit test, build trước khi push |

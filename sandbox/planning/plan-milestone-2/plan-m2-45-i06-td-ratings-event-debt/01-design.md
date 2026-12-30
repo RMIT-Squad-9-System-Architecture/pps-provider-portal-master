@@ -45,6 +45,18 @@ Câu SQL phác thảo và so sánh với A1, B, C: [[sandbox/handoffs/handoffs-m
 | Đã gửi gợi ý, hoặc sự kiện đã kết thúc | Script không chọn |
 | Khách đã bỏ yêu thích | Không còn dòng, không có gì để chạy lại |
 
+**Trường hợp biên (unit test phải có)**
+
+| Trường hợp biên | Phải thấy |
+|---|---|
+| `attempt_count` là 2, hoặc lịch chưa ở `DEAD_LETTERED` | Script không chọn |
+| Sự kiện kết thúc đúng hôm nay theo giờ thành phố, trong khi giờ UTC đã sang ngày khác | Script vẫn chọn |
+| Không có dòng nào cần chạy lại | In "không có", thoát bình thường |
+| Chỉ xem, chưa xác nhận | Dữ liệu không đổi |
+| Search vẫn hỏng khi chạy lại | Hỏi tối đa 3 lần rồi dừng, chạy script lần sau vẫn chọn được |
+| Câu trả lời cũ của Search đến sau khi chạy lại | Bỏ qua, vì `correlation_id` đã đổi |
+| Tin `pp.search.top-providers.response` rỗng hoặc không phải JSON | Vào `.dlt` đúng mẫu, không có nội dung tin gốc |
+
 ## 4. Đối chiếu A2 với spec
 
 | Spec | Yêu cầu | A2 |

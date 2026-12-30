@@ -21,6 +21,7 @@ updated: 2026-12-30
 
 ## 2. Checklist
 
+- [ ] Đã qua [[sandbox/planning/plan-milestone-2/plan-m2-30-inf-td-02-kafka-acl/03-rollout/05-working-rules|Quy tắc làm code của cả đợt]]: đúng tên nhánh, agent đã kiểm và review, build và test sạch trước khi push
 - [ ] PR Booking có CI xanh và được duyệt
 - [ ] Tài khoản `pp-booking` đăng nhập được Kafka ([[sandbox/planning/plan-milestone-2/plan-m2-30-inf-td-02-kafka-acl/03-rollout/01-config-and-secrets|PLAN-M2-30 Cấu hình]])
 - [ ] Merge Booking. CI deploy Máy 1, ổn rồi mới tới Máy 2

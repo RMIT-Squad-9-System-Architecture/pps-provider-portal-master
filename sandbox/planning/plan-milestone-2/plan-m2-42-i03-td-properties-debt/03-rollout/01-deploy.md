@@ -15,7 +15,7 @@ updated: 2026-12-30
 
 ## 1. Thay đổi database
 
-Không có. Đợt này không thêm bảng hay cột (PQ-4202).
+`catalogue_vn` và `catalogue_th` thêm một index (V8) để tìm nhanh tín hiệu mới nhất của phòng. Không thêm bảng hay cột (PQ-4202). Bản Catalogue cũ vẫn chạy được với V8.
 
 ## 2. Lưu trữ phòng trong lúc deploy
 
@@ -39,12 +39,13 @@ Năm điểm sửa của cách D ([[sandbox/handoffs/handoffs-milestone-2/ho-m2-
 
 | Công tắc | Lúc mới deploy | Khi nào đổi |
 |---|---|---|
-| Xóa thật ở job dọn R2 | Tắt, chỉ ghi log danh sách | Sau khi Luong Chi Bach xem danh sách |
+| `PPS_PHOTO_CLEANUP_DELETE`: xóa thật ở job dọn R2 | Tắt, chỉ ghi log danh sách | Sau khi Luong Chi Bach xem danh sách |
 
 ## 4. Checklist
 
 - [x] PQ-4201, PQ-4202 đã chốt 30/12
-- [ ] D19, D20 và SM-05 đã viết rõ
+- [x] D19, D20 và SM-05 đã viết rõ (30/12)
+- [ ] Đã qua [[sandbox/planning/plan-milestone-2/plan-m2-30-inf-td-02-kafka-acl/03-rollout/05-working-rules|Quy tắc làm code của cả đợt]]: đúng tên nhánh, agent đã kiểm và review, build và test sạch trước khi push
 - [ ] PR Catalogue, Search, client có CI xanh và được duyệt
 - [ ] Booking bản mới đã chạy ổn ở **cả hai máy** ([[sandbox/planning/plan-milestone-2/plan-m2-44-i05-td-bookings-debt/03-rollout/01-deploy|I05-TD Deploy]])
 - [ ] Merge Catalogue, chờ deploy xong ở Máy 1

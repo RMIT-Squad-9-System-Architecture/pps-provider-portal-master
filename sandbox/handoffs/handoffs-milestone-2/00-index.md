@@ -25,6 +25,8 @@ aliases: [Milestone 2 Handoffs]
 | HO-M2-30 | [[sandbox/handoffs/handoffs-milestone-2/ho-m2-30-inf-td-02-kafka-acl/00-index\|INF-TD-02 Quyền Kafka (PLAN-M2-30)]] | Giải thích Kafka bằng hình; QA-02 về PQ-3001, tài khoản riêng cho từng service |
 | HO-M2-36 | [[sandbox/handoffs/handoffs-milestone-2/ho-m2-36-s6-17-code-cleanup/00-index\|S6-17 Dọn code (PLAN-M2-36)]] | Log hỏi đáp khi review 5 PR dọn code |
 | HO-M2-42 | [[sandbox/handoffs/handoffs-milestone-2/ho-m2-42-i03-td-properties-debt/00-index\|I03-TD Nợ của Properties & Search (PLAN-M2-42)]] | Giải thích các câu cần chốt; QA-01 về PQ-4201, lưu trữ phòng |
+| HO-M2-44 | [[sandbox/handoffs/handoffs-milestone-2/ho-m2-44-i05-td-bookings-debt/00-index\|I05-TD Nợ của Bookings (PLAN-M2-44)]] | Log hỏi đáp khi review PR của Booking |
+| HO-M2-45 | [[sandbox/handoffs/handoffs-milestone-2/ho-m2-45-i06-td-ratings-event-debt/00-index\|I06-TD Nợ của Ratings & Event (PLAN-M2-45)]] | Log hỏi đáp khi review PR của Event và script chạy lại |
 | HO-M2-46 | [[sandbox/handoffs/handoffs-milestone-2/ho-m2-46-s6-11-event-suggestions/00-index\|S6-11 Bật gợi ý sự kiện cho CP (PLAN-M2-46)]] | Giải thích các câu cần chốt; QA-01 về PQ-4502, yêu thích bị dừng |
 
 ## 🔗 Liên kết kiến thức

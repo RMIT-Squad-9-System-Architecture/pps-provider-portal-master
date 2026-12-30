@@ -103,6 +103,21 @@ Cách tránh, thêm vào D19 §10 trong bước S0:
 | TD-I03-10 | Danh sách thiếu, thừa, trùng ảnh bị từ chối; ảnh đã gỡ của phòng đã lưu trữ không bị xóa |
 | TD-I03-11 | Tạo phòng cùng lúc xóa chi nhánh; người khác xóa bị từ chối |
 
+**Trường hợp biên (unit test phải có)**
+
+| Nợ | Trường hợp biên | Phải thấy |
+|---|---|---|
+| TD-I03-02 | Dòng cũ đúng 1 giờ, ngay trước và ngay sau mốc | Chỉ xóa dòng cũ hơn 1 giờ |
+| TD-I03-02 | Shard hết giờ chờ hoặc trả lỗi | Giữ dòng, lần chạy sau xem lại |
+| TD-I03-03 | Phòng chưa từng có booking; phòng chỉ còn booking đã hủy | Lưu trữ được |
+| TD-I03-03 | Bấm lưu trữ hai lần liền; phòng đã lưu trữ rồi | Không lỗi, không lưu hai bản |
+| TD-I03-03 | Trả lời `ACTIVE` có 0 booking khi đang chờ | Bỏ qua, phòng vẫn chờ |
+| TD-I03-05 | Tin rỗng, tin không phải JSON | Vào `.dlt` đúng mẫu, không chặn tin sau |
+| TD-I03-10 | Danh sách ảnh rỗng, phòng có một ảnh, mã ảnh của phòng khác | Rỗng khi phòng có ảnh và mã của phòng khác: `400`. Một ảnh: đạt |
+| TD-I03-10 | File R2 đúng 24 giờ; công tắc xóa đang tắt; R2 trả lỗi giữa chừng | Chỉ xét file cũ hơn 24 giờ; tắt thì không xóa gì; lỗi thì dừng an toàn |
+| TD-I03-11 | Xóa chi nhánh hai lần; chi nhánh chỉ còn phòng đã lưu trữ | Gửi `ARCHIVED` đúng một lần; chỉ còn phòng đã lưu trữ thì xóa được |
+| Web | Chờ đúng 30 giây, mất mạng khi đang chờ | Mời bấm lại, không báo "đã lưu trữ" |
+
 ## 🔗 Liên kết kiến thức
 - [[sandbox/planning/plan-milestone-2/plan-m2-13-i03-properties-search/08-technical-debt|Sổ nợ I03]]
 - [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d06-messaging-integration/01-messaging-integration-walkthrough|D06 Messaging]]

@@ -19,6 +19,7 @@ Không có (PQ-4202).
 
 ## 2. Checklist
 
+- [ ] Đã qua [[sandbox/planning/plan-milestone-2/plan-m2-30-inf-td-02-kafka-acl/03-rollout/05-working-rules|Quy tắc làm code của cả đợt]]: đúng tên nhánh, agent đã kiểm và review, build và test sạch trước khi push
 - [ ] PR Event có CI xanh và được duyệt
 - [ ] Merge Event, chờ deploy xong ở Máy 2
 - [ ] Chạy lại deploy cho Rating với tag đang chạy `sha-0b871ed`, để Rating nhận tài khoản Kafka mới

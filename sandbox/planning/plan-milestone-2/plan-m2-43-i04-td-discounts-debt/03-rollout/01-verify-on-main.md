@@ -22,7 +22,7 @@ updated: 2026-12-30
 | 3 | Gán gói cho một phòng, mở bằng trình duyệt khác | Phòng vẫn có gói |
 | 4 | Hủy gói | Phòng không còn gói |
 
-Hỏng bước nào thì ghi thành lỗi và **không** đóng nợ.
+Hỏng bước nào thì ghi thành lỗi và **không** đóng nợ. Lỗi phải sửa code thì làm theo [[sandbox/planning/plan-milestone-2/plan-m2-30-inf-td-02-kafka-acl/03-rollout/05-working-rules|Quy tắc làm code của cả đợt]]: cùng tên nhánh, có agent kiểm và có `02-pr-review/`.
 
 ## Bằng chứng
 

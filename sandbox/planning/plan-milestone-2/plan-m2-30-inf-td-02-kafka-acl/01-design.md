@@ -97,6 +97,20 @@ PR đổi quyền trên broker cần người của cả hai team review (CP K80
 
 Mỗi nấc cần khởi động lại broker một lần. Trong lúc đó tin của PP nằm chờ trong outbox; CP và PMS cũng mất kết nối, nên phải hẹn giờ với Lam.
 
+## 5. Test phải có
+
+`pps-deploy` không có unit test Java. Thử script trên broker ở laptop, thêm vào `tests/scripts-smoke.sh` phần không cần broker.
+
+| Trường hợp biên | Phải thấy |
+|---|---|
+| Chạy script cấp quyền hai lần | Kết quả như chạy một lần |
+| Thiếu mật khẩu của một tài khoản | Dừng trước khi đổi gì, không in mật khẩu |
+| Tài khoản đã có sẵn | Không lỗi, không tạo trùng |
+| Broker không trả lời giữa chừng | Báo lỗi rõ, chạy lại được từ đầu |
+| Ghi vào topic của service khác, đọc bằng group của service khác | Bị từ chối |
+| Tên gần giống tiền tố: `pp-booking` với group `pp-booking-x`, `pms` với topic `pmsx.test` | Đúng như bảng quyền, không mở rộng ngoài ý muốn |
+| Topic chưa có quyền nào, ở nấc 1 và nấc 2 | Nấc 1 vẫn mở, nấc 2 bị từ chối |
+
 ## 🔗 Liên kết kiến thức
 - [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d06-messaging-integration/01-messaging-integration-walkthrough|D06 Messaging]]
 - [[technical-documents/external-systems/01-pp-kafka-message-catalog|Kafka catalog]]

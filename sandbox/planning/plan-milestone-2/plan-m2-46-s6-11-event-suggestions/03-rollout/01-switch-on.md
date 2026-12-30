@@ -17,6 +17,7 @@ updated: 2026-12-30
 
 - [ ] PQ-4601 đã chốt (PQ-4502 đã chốt A2 ngày 30/12)
 - [ ] Script chạy lại yêu thích ([[sandbox/planning/plan-milestone-2/plan-m2-45-i06-td-ratings-event-debt/01-design|TD-I06-08]]) đã có trên `main` và đã thử trên laptop
+- [ ] Đã qua [[sandbox/planning/plan-milestone-2/plan-m2-30-inf-td-02-kafka-acl/03-rollout/05-working-rules|Quy tắc làm code của cả đợt]]: đúng tên nhánh, agent đã kiểm và review, build và test sạch trước khi push
 - [ ] PR `pps-deploy` có dòng truyền biến đã merge ([[sandbox/planning/plan-milestone-2/plan-m2-30-inf-td-02-kafka-acl/03-rollout/02-deploy|Rollout chung của cả đợt]])
 - [ ] Event chạy bằng tài khoản `pp-event`, log không có lỗi quyền Kafka
 - [ ] Topic `rs.event.notification` do CP tạo đã có trên broker

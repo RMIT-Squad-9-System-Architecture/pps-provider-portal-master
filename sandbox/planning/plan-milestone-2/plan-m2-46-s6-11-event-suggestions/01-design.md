@@ -46,6 +46,18 @@ Công tắc đang tắt thì bước 1 và 2 vẫn chạy: yêu thích được 
 
 `EventFlowTests` chạy với công tắc bật: gợi ý đúng 2 provider, hỏi Search tối đa 3 lần, bỏ câu trả lời cho ngày cũ, bỏ qua sự kiện đã qua. Chưa thử lần nào trên server.
 
+**Trường hợp biên (unit test phải có)**
+
+Đối chiếu `EventFlowTests` trước: trường hợp nào đã có test thì ghi tên test, chưa có thì thêm. Test thêm vào nhánh chung của Event.
+
+| Trường hợp biên | Phải thấy |
+|---|---|
+| Biến `PPS_EVENT_SUGGESTIONS_ENABLED` không có, để rỗng, hoặc `false` | Không gửi gợi ý nào |
+| Yêu thích đã tới hạn khi công tắc còn tắt, sau đó bật | Mỗi yêu thích gửi đúng một gợi ý |
+| Tắt lại khi còn yêu thích đang chờ | Ngừng gửi, không mất dòng đang chờ |
+| Search chỉ trả về 1 provider, hoặc không có provider nào | Không lỗi; kết quả đúng theo contract PP-API-12 |
+| `ADDED` gửi trùng; `REMOVED` đến ngay trước lúc gửi | Một gợi ý; không gửi gợi ý đã hủy |
+
 ## 🔗 Liên kết kiến thức
 - [[sandbox/planning/plan-milestone-2/plan-m2-16-i06-ratings-event/08-technical-debt|Sổ nợ I06]]
 - [[technical-documents/external-systems/01-pp-kafka-message-catalog|Kafka catalog]]

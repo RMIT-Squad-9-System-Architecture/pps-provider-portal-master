@@ -3,7 +3,7 @@ id: PLAN-M2-44
 tags: [moc, planning, milestone-2, sprint-6, technical-debt, pps]
 aliases: [PLAN-M2-44, I05-TD]
 domain: I05
-status: Draft
+status: In Progress
 created: 2026-12-30
 updated: 2026-12-30
 ---
@@ -23,6 +23,7 @@ updated: 2026-12-30
 | # | Note | Nội dung |
 |---|---|---|
 | 01 | [[sandbox/planning/plan-milestone-2/plan-m2-44-i05-td-bookings-debt/01-design\|Design]] | Hiện trạng trong code, cách trả từng nợ, test |
+| 02 | [[sandbox/planning/plan-milestone-2/plan-m2-44-i05-td-bookings-debt/02-pr-review/00-index\|PR Review (Mục lục)]] | Review nháp của PR Booking |
 | 03 | [[sandbox/planning/plan-milestone-2/plan-m2-44-i05-td-bookings-debt/03-rollout/00-index\|Rollout (Mục lục)]] | Deploy, kiểm trên `main`, quay lại |
 
 ## 🧭 Design Source
@@ -31,7 +32,7 @@ Theo [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d0
 
 ## 📊 Trạng thái
 
-⬜ Chưa viết code. PQ-4201 của PLAN-M2-42 đã chốt nên TD-I05-10 làm được. Có PR thì thêm `02-pr-review/`, comment ghi nhãn I05.
+🟡 Code xong 30/12, CI xanh, PR đang mở: Booking#14. Bản review nháp không còn 🔴; xem [[sandbox/planning/plan-milestone-2/plan-m2-44-i05-td-bookings-debt/02-pr-review/02-summary|Tóm tắt review]]. Còn chờ Tran Dinh Hai hoặc Tran Nhat Minh duyệt, rồi merge theo [[sandbox/planning/plan-milestone-2/plan-m2-30-inf-td-02-kafka-acl/03-rollout/02-deploy|Rollout chung của cả đợt]].
 
 ## 🔗 Liên kết kiến thức
 - [[sandbox/planning/plan-milestone-2/plan-m2-15-i05-bookings/08-technical-debt|Sổ nợ I05]]

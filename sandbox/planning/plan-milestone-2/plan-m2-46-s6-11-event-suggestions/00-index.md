@@ -31,7 +31,7 @@ Theo [[sandbox/handoffs/handoffs-milestone-1/ho-m1-03-d04-data-model-erd-convent
 
 ## 📊 Trạng thái
 
-⬜ Chưa làm. Chờ script trả TD-I06-08 ([[sandbox/planning/plan-milestone-2/plan-m2-45-i06-td-ratings-event-debt/04-pending-questions/02-closed-history|PQ-4502]] chốt A2) lên `main`, và PQ-4601 (CP sẵn sàng nhận).
+⬜ Chưa làm. Dòng truyền biến ở `pps-deploy` làm theo [[sandbox/planning/plan-milestone-2/plan-m2-30-inf-td-02-kafka-acl/03-rollout/05-working-rules|Quy tắc làm code của cả đợt]]. Chờ script trả TD-I06-08 ([[sandbox/planning/plan-milestone-2/plan-m2-45-i06-td-ratings-event-debt/04-pending-questions/02-closed-history|PQ-4502]] chốt A2) lên `main`, và PQ-4601 (CP sẵn sàng nhận).
 
 ## 🔗 Liên kết kiến thức
 - [[sandbox/handoffs/handoffs-milestone-2/ho-m2-46-s6-11-event-suggestions/00-index|HO-M2-46 Handoff]]

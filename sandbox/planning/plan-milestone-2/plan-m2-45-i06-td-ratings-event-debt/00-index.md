@@ -3,7 +3,7 @@ id: PLAN-M2-45
 tags: [moc, planning, milestone-2, sprint-6, technical-debt, pps]
 aliases: [PLAN-M2-45, I06-TD]
 domain: I06
-status: Draft
+status: In Progress
 created: 2026-12-30
 updated: 2026-12-30
 ---
@@ -23,6 +23,7 @@ updated: 2026-12-30
 | # | Note | Nội dung |
 |---|---|---|
 | 01 | [[sandbox/planning/plan-milestone-2/plan-m2-45-i06-td-ratings-event-debt/01-design\|Design]] | Nợ để lại, phần làm trong đợt này, đối chiếu spec |
+| 02 | [[sandbox/planning/plan-milestone-2/plan-m2-45-i06-td-ratings-event-debt/02-pr-review/00-index\|PR Review (Mục lục)]] | Review nháp của PR Event Notification và script chạy lại |
 | 03 | [[sandbox/planning/plan-milestone-2/plan-m2-45-i06-td-ratings-event-debt/03-rollout/00-index\|Rollout (Mục lục)]] | Deploy, kiểm trên `main`, quay lại |
 | 04 | [[sandbox/planning/plan-milestone-2/plan-m2-45-i06-td-ratings-event-debt/04-pending-questions/00-index\|Pending Questions (Mục lục)]] | Câu chờ chốt |
 
@@ -32,7 +33,7 @@ Theo [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d0
 
 ## 📊 Trạng thái
 
-⬜ Chưa viết code. Không còn câu nào chờ chốt. Có PR thì thêm `02-pr-review/`, comment ghi nhãn I06.
+🟡 Code xong 30/12, CI xanh, PR đang mở: Event#10, deploy#33. Bản review nháp không còn 🔴; xem [[sandbox/planning/plan-milestone-2/plan-m2-45-i06-td-ratings-event-debt/02-pr-review/02-summary|Tóm tắt review]]. Còn chờ Tran Dinh Hai hoặc Tran Nhat Minh duyệt, rồi merge theo [[sandbox/planning/plan-milestone-2/plan-m2-30-inf-td-02-kafka-acl/03-rollout/02-deploy|Rollout chung của cả đợt]].
 
 ## 🔗 Liên kết kiến thức
 - [[sandbox/planning/plan-milestone-2/plan-m2-16-i06-ratings-event/08-technical-debt|Sổ nợ I06]]

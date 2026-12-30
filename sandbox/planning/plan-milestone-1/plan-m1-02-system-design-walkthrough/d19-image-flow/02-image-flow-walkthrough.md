@@ -213,10 +213,15 @@ Contract CP ghi rõ CP **được giữ URL ảnh và logo trong đơn đã lưu
 |---|---|---|
 | Đổi logo | Giữ object cũ; chỉ `logo_object_key` trỏ sang object mới | 📝 I5 |
 | Xóa ảnh phòng | Giữ object (soft delete) | ✅ SM-05 T4 |
-| Archive phòng | Giữ object; `listing_snapshot` vẫn trỏ tới | ✅ SM-05 T2 |
+| Archive phòng | Giữ object; `listing_snapshot` ghi khóa của mọi ảnh, kể cả ảnh provider đã gỡ trước đó (`all_object_keys`) | ✅ SM-05 T2, PLAN-M2-42 (2026-12-30) |
 | Object chưa từng được commit (request lỗi) | Xóa bù ngay; xóa không được thì job dọn | 📝 I4 |
 
 **Job dọn object mồ côi** 📝: chạy mỗi ngày trong Account và Catalogue (mỗi service chỉ dọn bucket của mình, dùng key của mình). Liệt kê object cũ hơn 24 giờ; object nào không có trong `logo_object_key` (Account) hoặc `room_image` cả dòng đã xóa và `listing_snapshot` (Catalogue) thì xóa. Mốc 24 giờ tránh xóa nhầm object của request đang chạy.
+
+**Hai quy tắc thêm cho job của Catalogue** (2026-12-30, PLAN-M2-42):
+
+- Archive phòng xóa luôn các dòng `room_image`, nên ảnh đã gỡ chỉ còn dấu vết trong `all_object_keys`. Phòng archive trước bản này không có trường đó, nên job bỏ qua cả thư mục ảnh của phòng.
+- Job chỉ ghi log danh sách khi `PPS_PHOTO_CLEANUP_DELETE` là `false`. Có người xem danh sách rồi mới bật xóa thật, vì file đã xóa không lấy lại được.
 
 **Dung lượng** 📝 ước tính: logo khoảng 20 KB, ảnh 1600 px khoảng 250 KB, thumbnail khoảng 30 KB. Demo 20 provider x 10 phòng x 10 ảnh khoảng 0.6 GB, dưới mức miễn phí 10 GB của R2 (D03 R9). Giữ object cũ không làm vượt mức này ở M2.
 

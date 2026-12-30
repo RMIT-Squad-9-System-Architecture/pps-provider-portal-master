@@ -3,7 +3,7 @@ id: PLAN-M2-42
 tags: [moc, planning, milestone-2, sprint-6, technical-debt, pps]
 aliases: [PLAN-M2-42, I03-TD]
 domain: I03
-status: Draft
+status: In Progress
 created: 2026-12-30
 updated: 2026-12-30
 ---
@@ -23,6 +23,7 @@ updated: 2026-12-30
 | # | Note | Nội dung |
 |---|---|---|
 | 01 | [[sandbox/planning/plan-milestone-2/plan-m2-42-i03-td-properties-debt/01-design\|Design]] | Hiện trạng trong code, cách trả từng nợ, test |
+| 02 | [[sandbox/planning/plan-milestone-2/plan-m2-42-i03-td-properties-debt/02-pr-review/00-index\|PR Review (Mục lục)]] | Review nháp của PR Catalogue, Search, web |
 | 03 | [[sandbox/planning/plan-milestone-2/plan-m2-42-i03-td-properties-debt/03-rollout/00-index\|Rollout (Mục lục)]] | Deploy, kiểm trên `main`, quay lại |
 | 04 | [[sandbox/planning/plan-milestone-2/plan-m2-42-i03-td-properties-debt/04-pending-questions/00-index\|Pending Questions (Mục lục)]] | Câu chờ chốt |
 
@@ -32,7 +33,7 @@ Theo [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d0
 
 ## 📊 Trạng thái
 
-⬜ Chưa viết code. PQ-4201, PQ-4202 đã chốt 30/12. Có PR thì thêm `02-pr-review/`, comment ghi nhãn I03.
+🟡 Code xong 30/12, CI xanh, PR đang mở: Catalogue#9, Search#10, web#11. Bản review nháp không còn 🔴; xem [[sandbox/planning/plan-milestone-2/plan-m2-42-i03-td-properties-debt/02-pr-review/02-summary|Tóm tắt review]]. Còn chờ Tran Dinh Hai hoặc Tran Nhat Minh duyệt, rồi merge theo [[sandbox/planning/plan-milestone-2/plan-m2-30-inf-td-02-kafka-acl/03-rollout/02-deploy|Rollout chung của cả đợt]].
 
 ## 🔗 Liên kết kiến thức
 - [[sandbox/planning/plan-milestone-2/plan-m2-13-i03-properties-search/08-technical-debt|Sổ nợ I03]]

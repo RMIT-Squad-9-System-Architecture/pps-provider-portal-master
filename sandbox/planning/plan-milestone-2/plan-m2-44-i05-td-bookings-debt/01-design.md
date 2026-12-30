@@ -37,10 +37,10 @@ Job chạy mỗi giờ, xóa từng lô ở từng shard. Tin Kafka giữ 48 gi�
 
 | Bảng | Xóa khi | Không bao giờ xóa |
 |---|---|---|
-| `request_response` | Câu trả lời đã có và cũ hơn 7 ngày | Dòng chưa có câu trả lời |
+| `request_response` | Câu trả lời đã có và cũ hơn 7 ngày 15 phút | Dòng chưa có câu trả lời |
 | `booking_quote` | Hết hạn quá 7 ngày | Báo giá có trong `reservation` hoặc `owner_payment` |
 
-Lệnh đặt phòng rất cũ được gửi lại sau khi dọn vẫn an toàn: đã có booking thì Booking trả lại booking đó; từng bị từ chối thì báo giá không còn nên vẫn bị từ chối.
+Lệnh đặt phòng rất cũ được gửi lại sau khi dọn vẫn an toàn: đã có booking thì Booking trả lại booking đó; từng bị từ chối thì báo giá không còn nên vẫn bị từ chối. Vì vậy Booking xóa báo giá trước và giữ câu trả lời lâu hơn 15 phút, bằng thời hạn của một báo giá. Nếu không, có một khoảng 15 phút mà câu từ chối đã mất nhưng báo giá vẫn còn.
 
 ## 4. Trả lời việc đóng phòng (TD-I05-10)
 
@@ -61,6 +61,21 @@ Giải thích bằng hình: [[sandbox/handoffs/handoffs-milestone-2/ho-m2-42-i03
 | TD-I05-10, điểm 3 | Khách đặt phòng giữa lúc relay đang đọc: không bao giờ gửi `ARCHIVED` khi còn booking |
 | TD-I05-10 | Provider bị khóa, phòng chưa xin lưu trữ, 0 booking: vẫn gửi `ACTIVE` |
 | TD-I05-10, điểm 4 | Nhận `ARCHIVED` phiên bản mới thì trả lời lại; nhận trùng phiên bản thì không |
+
+**Trường hợp biên (unit test phải có)**
+
+| Nợ | Trường hợp biên | Phải thấy |
+|---|---|---|
+| TD-I05-05 | Cùng `correlationId` nhưng khác phòng, ngày hoặc số lượng | Từ chối, không trả giá cũ |
+| TD-I05-05 | Lần đầu gặp lỗi tạm thời, gửi lại | Được xử lý thật, không trả lỗi cũ |
+| TD-I05-05 | Gửi lại sau khi báo giá đã hết hạn | Vẫn trả câu cũ, cùng hạn cũ |
+| TD-I05-06 | Dòng đúng 7 ngày, ngay trước và ngay sau mốc | Chỉ xóa dòng cũ hơn 7 ngày |
+| TD-I05-06 | Bảng rỗng; nhiều dòng hơn một lô; một shard hỏng | Không lỗi; dọn hết qua nhiều lô; shard kia vẫn được dọn |
+| TD-I05-06 | Dòng `request_response` cũ nhưng chưa có câu trả lời | Giữ lại |
+| TD-I05-10 | `ARCHIVED` phiên bản cũ đến sau phiên bản mới | Bỏ qua, không đóng phòng |
+| TD-I05-10 | Booking cuối cùng bị hủy khi phòng đang chờ đóng | Tin gửi ra đúng với số booking lúc gửi |
+| TD-I05-10 | Phòng chưa có bản sao chi nhánh | Không trả lời và không lỗi; bấm lại thì trả lời |
+| Tin lỗi | Tin rỗng, tin không phải JSON | Vào `.dlt` đúng mẫu, không có nội dung tin gốc |
 
 > [!note] Dễ đụng code
 > S6-07 (trừ giảm giá Premium) cũng sửa hàm báo giá trong `CpBookingService`. Merge đợt này trước rồi mới làm S6-07.

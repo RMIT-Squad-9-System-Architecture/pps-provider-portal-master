@@ -26,6 +26,8 @@ Sáu repo dùng chung tên nhánh `feature/bach/s6-debt-batch`: `pps-deploy`, Bo
 
 ## 2. Các bước
 
+Bước S1 đến S4: xong mỗi task code thì một agent riêng kiểm, sửa và review. Chưa push cho tới S5. Chi tiết: [[sandbox/planning/plan-milestone-2/plan-m2-30-inf-td-02-kafka-acl/03-rollout/05-working-rules|Quy tắc làm code của cả đợt]].
+
 | Bước | Việc | Ai | Xong khi |
 |---|---|---|---|
 | **S0** | Chốt các câu đang mở. Viết rõ D19, D20, SM-05, dòng T11 của SM-13, ngoại lệ tạo topic của `pms` ở D06, và DevOps registry. Không đổi contract và ERD. Thử I04-TD vì không cần chờ ai | Luong Chi Bach chốt và thử I04, Claude sửa tài liệu | Design khớp với cách làm |
@@ -33,7 +35,7 @@ Sáu repo dùng chung tên nhánh `feature/bach/s6-debt-batch`: `pps-deploy`, Bo
 | **S2** | Code Booking và phần lưu trữ phòng ở hai service | Claude | Test đặt phòng cùng lúc lưu trữ xanh |
 | **S3** | Code Event Notification, client | Claude | Test xanh |
 | **S4** | Code `pps-deploy`: tài khoản, quyền, script kiểm; truyền `PPS_EVENT_SUGGESTIONS_ENABLED` vào Event, mặc định tắt ([[sandbox/planning/plan-milestone-2/plan-m2-46-s6-11-event-suggestions/01-design\|S6-11]]); script chạy lại yêu thích bị dừng ([[sandbox/planning/plan-milestone-2/plan-m2-45-i06-td-ratings-event-debt/01-design\|TD-I06-08]]) | Claude | Thử được trên broker ở laptop |
-| **S5** | Mở 6 PR, review | Tran Dinh Hai hoặc Tran Nhat Minh | Đủ 6 PR được duyệt, CI xanh |
+| **S5** | Build và test sạch trên bản clone mới, Luong Chi Bach đồng ý thì push, mở 6 PR, review | Claude kiểm và push; Tran Dinh Hai hoặc Tran Nhat Minh duyệt | Đủ 6 PR được duyệt, CI xanh |
 | **S6** | Chuẩn bị broker, nấc 1 | Luong Chi Bach chạy, báo Lam trước | CP, PMS và PP vẫn gửi nhận bình thường |
 | **S7** | Merge một buổi theo mục 4 | Luong Chi Bach | Mọi service chạy bằng tài khoản riêng |
 | **S8** | Khóa quyền, nấc 2 | Luong Chi Bach chạy, báo Lam trước | Script kiểm quyền đạt hết |
