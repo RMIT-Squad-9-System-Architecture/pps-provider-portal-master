@@ -18,6 +18,8 @@ Luong Chi Bach yêu cầu ngày 30/12. Áp dụng cho I03-TD, I04-TD, I05-TD, I0
 
 Mọi repo có thay đổi dùng đúng một tên: `feature/bach/s6-debt-batch`, tạo từ `main` mới nhất. Không tạo nhánh phụ theo từng khối nợ. Repo không có thay đổi thì không tạo nhánh.
 
+Ngoại lệ: phần phân quyền Kafka ở `pps-deploy` dùng nhánh `feature/bach/s6-kafka-acl` (PR thứ 8), vì cần Lam Dao Duc duyệt và chỉ merge sau S6.
+
 ## 2. Mỗi task code có một agent kiểm
 
 Claude viết code xong một task thì gọi **một agent mới**, không phải agent đã viết code đó. Agent làm lần lượt:
@@ -37,7 +39,7 @@ Các agent chạy lần lượt, không chạy song song, vì laptop không đ�
 | PLAN-M2-42 | Có | Catalogue, Search, client |
 | PLAN-M2-43 | Không | I04-TD không có code. Nếu lúc thử thấy lỗi phải sửa thì tạo |
 | PLAN-M2-44 | Có | Booking, kể cả phần trả lời lưu trữ phòng |
-| PLAN-M2-45 | Có | Event Notification và script chạy lại ở `pps-deploy` |
+| PLAN-M2-45 | Có | Event Notification, Rating và script chạy lại ở `pps-deploy` |
 | PLAN-M2-46 | Không | S6-11 không có PR riêng, dòng truyền biến review ở PLAN-M2-30 |
 
 - Theo mẫu PLAN-M2-29: `00-index`, `01-pr-list-and-merge-order`, `02-summary`, rồi mỗi PR một note `NN-<repo>-pr-<số>`. Comment dạng bảng, mã `RC-NN`.
@@ -64,9 +66,9 @@ Kiểm trên một bản clone mới của nhánh, trong container Linux Java 21
 
 | Repo | Lệnh phải đạt trước khi push |
 |---|---|
-| Booking, Catalogue, Search, Event | `./mvnw -B -ntp clean install -DskipTests`, rồi `./mvnw -B -ntp verify` |
+| Booking, Catalogue, Search, Event, Rating | `./mvnw -B -ntp clean install -DskipTests`, rồi `./mvnw -B -ntp verify` |
 | Client (Node 22) | `npm ci`, `npm run lint`, `npm run build`, `npm test` |
-| `pps-deploy` | Các bước trong `ci.yml`, gồm `bash tests/scripts-smoke.sh` |
+| `pps-deploy` | Các bước trong `ci.yml`, gồm `bash tests/scripts-smoke.sh`. Riêng PR phân quyền thêm `bash tests/kafka-access-test.sh` |
 
 - [ ] Mọi thay đổi đã commit, bản clone ở đúng commit sẽ push
 - [ ] Các lệnh ở bảng trên đều đạt, số test không ít hơn trên `main`

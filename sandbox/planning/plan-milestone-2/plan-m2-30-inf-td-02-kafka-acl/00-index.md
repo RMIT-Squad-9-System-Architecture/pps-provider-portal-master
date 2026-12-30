@@ -16,13 +16,14 @@ updated: 2026-12-30
 
 **PIC:** Luong Chi Bach · **Hạn:** 02/01 23:59 · **Reviewer:** Tran Dinh Hai hoặc Tran Nhat Minh · **Issue:** [#322](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/322)
 
-**Nhánh chung của cả đợt:** `feature/bach/s6-debt-batch`
+**Nhánh chung của cả đợt:** `feature/bach/s6-debt-batch` · **Riêng phân quyền Kafka:** `feature/bach/s6-kafka-acl`
 
 ## 📚 Danh sách
 
 | # | Note | Nội dung |
 |---|---|---|
 | 01 | [[sandbox/planning/plan-milestone-2/plan-m2-30-inf-td-02-kafka-acl/01-design\|Design]] | Hiện trạng, bảng quyền, cách bật an toàn |
+| 02 | [[sandbox/planning/plan-milestone-2/plan-m2-30-inf-td-02-kafka-acl/02-pr-review/00-index\|PR Review (Mục lục)]] | Lỗi đã tìm, đã sửa, cách kiểm |
 | 03 | [[sandbox/planning/plan-milestone-2/plan-m2-30-inf-td-02-kafka-acl/03-rollout/00-index\|Rollout (Mục lục)]] | Deploy, kiểm trên `main`, quay lại |
 | 04 | [[sandbox/planning/plan-milestone-2/plan-m2-30-inf-td-02-kafka-acl/04-pending-questions/00-index\|Pending Questions (Mục lục)]] | Câu chờ chốt |
 | 05 | [[sandbox/planning/plan-milestone-2/plan-m2-30-inf-td-02-kafka-acl/05-communicate/00-index\|Communicate (Mục lục)]] | Tin nhắn, hình và form gửi Lam (PQ-3003) |
@@ -33,7 +34,7 @@ Theo [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d0
 
 ## 📊 Trạng thái
 
-⬜ Chưa viết script, chưa đụng broker. PQ-3003 tạm chốt 30/12 theo câu trả lời của Lam. ⏰ Trước S6 phải đọc [[sandbox/planning/plan-milestone-2/plan-m2-30-inf-td-02-kafka-acl/03-rollout/02-deploy#⏰ Nhắc trước khi làm với Kafka (PQ-3003)|mục nhắc của rollout]]. Code xong thì agent kiểm và tạo `02-pr-review/` theo [[sandbox/planning/plan-milestone-2/plan-m2-30-inf-td-02-kafka-acl/03-rollout/05-working-rules|Quy tắc làm code của cả đợt]].
+🟡 Code xong 30/12, PR [pps-deploy#35](https://github.com/RMIT-Squad-9-System-Architecture/pps-deploy/pull/35) đang mở, chờ Lam Dao Duc và một reviewer của PP duyệt. Chưa đổi gì trên broker. PQ-3003 tạm chốt 30/12 theo câu trả lời của Lam. ⏰ Trước S6 phải đọc [[sandbox/planning/plan-milestone-2/plan-m2-30-inf-td-02-kafka-acl/03-rollout/02-deploy#⏰ Nhắc trước khi làm với Kafka (PQ-3003)|mục nhắc của rollout]]. Cách làm việc: [[sandbox/planning/plan-milestone-2/plan-m2-30-inf-td-02-kafka-acl/03-rollout/05-working-rules|Quy tắc làm code của cả đợt]].
 
 ## 🔗 Liên kết kiến thức
 - [[sandbox/handoffs/handoffs-milestone-2/ho-m2-30-inf-td-02-kafka-acl/00-index|HO-M2-30 Handoff]]

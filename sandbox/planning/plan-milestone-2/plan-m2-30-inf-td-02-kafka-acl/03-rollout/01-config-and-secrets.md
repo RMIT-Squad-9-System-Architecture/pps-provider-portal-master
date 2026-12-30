@@ -8,11 +8,11 @@ updated: 2026-12-30
 # 🔑 INF-TD-02 - Cấu hình và secret
 
 > [!abstract] TL;DR
-> Tám mật khẩu mới do script tạo. Tài khoản phải có trên broker trước khi service nào đổi sang dùng.
+> Tám mật khẩu mới do script tạo. Tài khoản phải có trên broker và mật khẩu phải có trong `ENV_M1`, `ENV_M2` **trước** khi merge PR phân quyền.
 
 **Điều hướng:** ⬆ [[sandbox/planning/plan-milestone-2/plan-m2-30-inf-td-02-kafka-acl/03-rollout/00-index|Rollout]] · Next → [[sandbox/planning/plan-milestone-2/plan-m2-30-inf-td-02-kafka-acl/03-rollout/02-deploy|Deploy cả đợt]]
 
-Script và biến dưới đây **chưa có trong repo**, sẽ viết ở bước S4. Không ghi giá trị vào vault, PR hay issue.
+Script và biến dưới đây nằm trong nhánh `feature/bach/s6-kafka-acl` của `pps-deploy`, chưa merge. Không ghi giá trị vào vault, PR hay issue.
 
 ## 1. Secret mới (chỉ ghi tên)
 
@@ -22,9 +22,10 @@ Script và biến dưới đây **chưa có trong repo**, sẽ viết ở bướ
 | `PP_KAFKA_CATALOGUE_PASSWORD`, `PP_KAFKA_RATING_PASSWORD` | `.env` Máy 4, `ENV_M1` |
 | `PP_KAFKA_EVENT_PASSWORD`, `PP_KAFKA_PMS_PASSWORD` | `.env` Máy 4, `ENV_M2` |
 | `PP_KAFKA_MONITOR_PASSWORD` | `.env` Máy 4; INF-TD-04 dùng sau |
-| `M5_TS_IP` | `.env` Máy 4, để giới hạn `pms` |
+| `M5_TS_IP` | `.env` Máy 4, để giới hạn `pms`. Để trống là cho mọi địa chỉ |
+| `KAFKA_ALLOW_UNLISTED` | `.env` Máy 4: `true` ở nấc 1, `false` ở nấc 2. Không có mặc định; thiếu thì Kafka không khởi động |
 
-`PP_KAFKA_PP_PASSWORD` giữ tới hết bước S8. Compose khai báo mật khẩu mới là bắt buộc: thiếu thì deploy dừng ngay, không chạy với mật khẩu rỗng.
+`PP_KAFKA_PP_PASSWORD` giữ tới hết bước S8, ở cả Máy 4, `ENV_M1` và `ENV_M2`, vì bản cũ của compose còn cần nó. Compose khai báo mật khẩu mới là bắt buộc: thiếu thì deploy dừng ngay, không chạy với mật khẩu rỗng.
 
 ## 2. Sửa gì trong `pps-deploy`
 
@@ -33,8 +34,11 @@ Script và biến dưới đây **chưa có trong repo**, sẽ viết ở bướ
 | `machines/m1/compose.yaml`, `machines/m2/compose.yaml` | Mỗi service dùng tài khoản và mật khẩu riêng |
 | `machines/m4-shared/kafka/start-kafka.sh`, `create-users.sh` | Tạo thêm 8 tài khoản |
 | `machines/m4-shared/kafka/server.properties` | Bật bộ kiểm quyền theo hai nấc |
-| `machines/m4-shared/kafka/` (file mới) | Danh sách quyền và script cấp quyền, chạy lại nhiều lần không hỏng |
-| `scripts/check-kafka.sh` | Kiểm được từng tài khoản, gồm cả việc bị từ chối ở topic của service khác |
+| `machines/m4-shared/kafka/access.txt` (mới) | Danh sách quyền và quota, là bản đang áp dụng |
+| `machines/m4-shared/kafka/access.sh` (mới) | `open`, `grant`, `check`, `watch`, `audit`, `close`, `prune`; chạy lại nhiều lần không hỏng |
+| `scripts/check-kafka-access.sh` (mới) | Từ máy khác, thử từng tài khoản: vào được topic của mình, bị từ chối ở chỗ của service khác. Không đổi gì |
+| `scripts/check-kafka.sh` | Dùng `pp-monitor` thay cho `pp` |
+| `tests/kafka-access-test.sh`, `tests/KafkaAccess.java` (mới) | Thử toàn bộ các bước trên Kafka tạm |
 
 ## 3. Việc chạy tay
 
@@ -43,7 +47,8 @@ Claude chạy khi Luong Chi Bach đã cho phép (AGENTS §3f.11). Mật khẩu �
 - [ ] Tạo mật khẩu bằng `scripts/gen-secrets.sh m4`, rồi ghi vào env pool
 - [ ] Tạo lại env của Máy 1, Máy 2, Máy 4 bằng `scripts/build-env.sh`
 - [ ] Cập nhật secret `ENV_M1`, `ENV_M2` của `pps-deploy`
-- [ ] Chép `machines/m4-shared/` và `.env` lên `/opt/pps/m4-shared` ở Máy 4, giữ lại bản `server.properties` cũ
+- [ ] So mã băm mật khẩu giữa ba file env, không in giá trị
+- [ ] Chép file mới vào **thư mục tạm** ở Máy 4, sao lưu `compose.yaml`, `.env` và `kafka/` đang dùng. Chỉ tráo file ngay trước lệnh khởi động lại: container cũ mà khởi động với file mới thì không chạy được
 
 ## 🔗 Liên kết kiến thức
 - [[technical-documents/devops/00-index|DevOps registry]]

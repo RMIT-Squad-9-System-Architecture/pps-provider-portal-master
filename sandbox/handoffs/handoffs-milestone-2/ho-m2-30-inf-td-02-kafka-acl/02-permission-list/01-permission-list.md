@@ -8,12 +8,12 @@ updated: 2026-12-30
 # 🔐 HO-M2-30 - Danh sách quyền Kafka và giải thích
 
 > [!abstract] TL;DR
-> Sau khi khóa quyền, mỗi service đăng nhập Kafka bằng tài khoản riêng và chỉ dùng được đúng các topic trong danh sách này. Có 8 tài khoản mới của PP, 6 tài khoản của CP và 1 của Shared PMS. Quyền **chưa bật trên server** và script chưa viết.
+> Sau khi khóa quyền, mỗi service đăng nhập Kafka bằng tài khoản riêng và chỉ dùng được đúng các topic trong danh sách này. Có 8 tài khoản mới của PP, 6 tài khoản của CP và 1 của Shared PMS. Script đã viết và thử trên laptop. Quyền **chưa bật trên server**.
 
 **Điều hướng:** ⬆ [[sandbox/handoffs/handoffs-milestone-2/ho-m2-30-inf-td-02-kafka-acl/02-permission-list/00-index|Danh sách quyền]] · [[sandbox/handoffs/handoffs-milestone-2/ho-m2-30-inf-td-02-kafka-acl/01-decision-qna/qa-01-kafka-overview|QA-01: Vụ Kafka này là thế nào?]]
 
 > [!note] Bản nào là gốc?
-> [[sandbox/planning/plan-milestone-2/plan-m2-30-inf-td-02-kafka-acl/01-design|Design]] §2 là bản gốc. File này viết đủ tên từng topic và giải thích lý do. Hai bên khác nhau thì theo Design và sửa file này.
+> Bản đang áp dụng là file `machines/m4-shared/kafka/access.txt` trong repo `pps-deploy`. File này viết lại cho dễ đọc và giải thích lý do. Hai bên khác nhau thì theo `access.txt` và sửa file này.
 
 ## 1. Đọc danh sách thế nào?
 
@@ -123,7 +123,7 @@ Quyền đọc và ghi đều kèm quyền **xem thông tin** topic (`Describe`)
 - **Group:** `pp-event-main`, `pp-event-favorites`, `pp-event-responses`
 - **`transactional.id`:** Không dùng
 - **Giới hạn ghi:** 128 KiB mỗi giây
-- **Lưu ý:** Group `pp-event-main` được cấp trước cho phần code chưa viết. Đường gửi gợi ý cho CP đang tắt cho tới khi bật S6-11.
+- **Lưu ý:** Quyền đọc `pp.account.provider-changed`, ghi `.dlt` của nó và group `pp-event-main` được cấp trước cho phần code chưa viết. Đường gửi gợi ý cho CP đang tắt cho tới khi bật S6-11.
 
 ### 3.7 `pp-pms` (PMS Integration)
 
@@ -149,7 +149,9 @@ Quyền đọc và ghi đều kèm quyền **xem thông tin** topic (`Describe`)
 
 ### 3.8 `pp-monitor` (đo tin dồn)
 
-Tài khoản này chỉ **xem thông tin** topic và group để biết service nào đang đọc chậm. Nó không đọc được nội dung tin và không ghi được gì. INF-TD-04 dùng sau.
+Tài khoản này chỉ **xem thông tin** topic và group để biết service nào đang đọc chậm. Nó không đọc được nội dung tin của service nào. INF-TD-04 dùng sau.
+
+Ngoại lệ duy nhất là topic thử `pp.healthcheck`: tài khoản này được đọc và ghi, với group `pp-healthcheck`. Script `check-kafka.sh` gửi rồi nhận một tin ở đó để biết Kafka còn chạy.
 
 ### 3.9 `pp` (tài khoản cũ)
 
@@ -163,7 +165,7 @@ Hôm nay cả 7 service cùng dùng `pp`. Trong lúc chuyển đổi, `pp` vẫn
 
 - `pms` được tạo topic vì Shared PMS tự tạo topic lúc khởi động. Contract PMS cho phép điều này.
 - `pms` không đọc được topic `pp.*`, `cp.*` hay `rs.*`.
-- PP dự định chỉ cho `pms` vào từ Máy 5. Phải xem địa chỉ thật trong log broker trước khi bật giới hạn này.
+- `pms` chỉ vào được từ Máy 5. Trước khi đóng `pms`, script `audit` so địa chỉ thật trong log Kafka với địa chỉ đã khai.
 
 ## 5. Quyền của 6 tài khoản CP
 
@@ -172,9 +174,9 @@ Lam Dao Duc xác nhận bảng này ngày 30/12. Quyền **đọc** của CP g�
 | Tài khoản | Đọc | Ghi | Group | Giới hạn ghi |
 |---|---|---|---|---|
 | `cp-search-service` | `rs.search.providers.response`<br>`rs.search.rooms.response`<br>`pms.search.cities.response`<br>`pms.search.providers.response`<br>`pms.search.rooms.response` | `rs.search.providers.request`<br>`rs.search.rooms.request`<br>`pms.search.cities.request`<br>`pms.search.providers.request`<br>`pms.search.rooms.request` | Bắt đầu bằng `cp-search-service-` | 128 KiB |
-| `cp-order-service` | `rs.booking.quote.response`<br>`rs.booking.create.response`<br>`rs.booking.cancel.response`<br>`rs.booking.outcome`<br>`cp.review.created`<br>`cp.review.archived`<br>`cp.membership.changed` *<br>`pms.booking.quote.response` *<br>`pms.booking.create.response` *<br>`pms.booking.cancel.response` *<br>`pms.booking.outcome` * | `rs.booking.quote.request`<br>`rs.booking.create.request`<br>`rs.booking.cancel.request`<br>`cp.order.outcome`<br>`pms.booking.quote.request` *<br>`pms.booking.create.request` *<br>`pms.booking.cancel.request` * | Bắt đầu bằng `cp-order-service-`<br>`cp-order-booking-outcomes`<br>`cp-order-provider-reviews`<br>`cp-order-memberships` *<br>`cp-order-pms-outcomes` * | 96 KiB |
-| `cp-review-service` | `rs.rating.statistics.request`<br>`rs.rating.summaries.request`<br>`rs.rating.reviews.request`<br>`rs.booking.eligibility.response`<br>`cp.order.outcome`<br>`pms.rating.summaries.request`<br>`pms.rating.reviews.request`<br>`pms.rating.partner-summaries.response`<br>`pms.rating.partner-reviews.response` | `rs.rating.statistics.response`<br>`rs.rating.summaries.response`<br>`rs.rating.reviews.response`<br>`rs.booking.eligibility.request`<br>`cp.review.created`<br>`cp.review.archived`<br>`pms.rating.summaries.response`<br>`pms.rating.reviews.response`<br>`pms.rating.partner-summaries.request`<br>`pms.rating.partner-reviews.request` | Bắt đầu bằng `cp-review-service` | 704 KiB |
-| `cp-premium-service` | `rs.event.notification` * | `cp.notification.requested`<br>`rs.event.favorite` *<br>`cp.membership.changed` * | `cp-premium-event-notification` * | 48 KiB |
+| `cp-order-service` | `rs.booking.quote.response`<br>`rs.booking.create.response`<br>`rs.booking.cancel.response`<br>`rs.booking.outcome`<br>`cp.review.created`<br>`cp.review.archived`<br>`cp.membership.changed`<br>`pms.booking.quote.response` *<br>`pms.booking.create.response` *<br>`pms.booking.cancel.response` *<br>`pms.booking.outcome` * | `rs.booking.quote.request`<br>`rs.booking.create.request`<br>`rs.booking.cancel.request`<br>`cp.order.outcome`<br>`pms.booking.quote.request` *<br>`pms.booking.create.request` *<br>`pms.booking.cancel.request` * | Bắt đầu bằng `cp-order-service-`<br>`cp-order-booking-outcomes`<br>`cp-order-provider-reviews`<br>`cp-order-memberships`<br>`cp-order-pms-outcomes` * | 96 KiB |
+| `cp-review-service` | `rs.rating.statistics.request`<br>`rs.rating.summaries.request`<br>`rs.rating.reviews.request`<br>`rs.booking.eligibility.response`<br>`cp.order.outcome`<br>`pms.rating.summaries.request`<br>`pms.rating.reviews.request`<br>`pms.rating.partner-summaries.response`<br>`pms.rating.partner-reviews.response` | `rs.rating.statistics.response`<br>`rs.rating.summaries.response`<br>`rs.rating.reviews.response`<br>`rs.booking.eligibility.request`<br>`cp.review.created`<br>`cp.review.archived`<br>`pms.rating.summaries.response`<br>`pms.rating.reviews.response`<br>`pms.rating.partner-summaries.request`<br>`pms.rating.partner-reviews.request` | `cp-review-service`<br>Bắt đầu bằng `cp-review-service-` | 704 KiB |
+| `cp-premium-service` | `rs.event.notification` | `cp.notification.requested`<br>`rs.event.favorite`<br>`cp.membership.changed` * | `cp-premium-event-notification` | 48 KiB |
 | `cp-identity-service` | Không có | `cp.account.registered`<br>`cp.account.locked` | Không có | 24 KiB |
 | `cp-notification-service` | `cp.account.registered`<br>`cp.account.locked`<br>`cp.notification.requested`<br>`cp.order.outcome` | Không có | `cp-notification` | 24 KiB |
 
@@ -191,12 +193,12 @@ Lam Dao Duc xác nhận bảng này ngày 30/12. Quyền **đọc** của CP g�
 
 | Chuyện xảy ra | Phải làm |
 |---|---|
-| Một service cần topic hoặc group mới | Thêm vào Design, script cấp quyền và file này, **trước khi** deploy service đó |
+| Một service cần topic hoặc group mới | Thêm vào `access.txt` và file này, chạy `grant` trên Máy 4, **trước khi** deploy service đó. Không phải khởi động lại Kafka |
 | CP đổi topic, group hoặc tài khoản | Lam Dao Duc báo PP, hai team cùng review PR |
 | Code I07 viết xong | So lại mục 3.4 và 3.7 với code |
 | Đổi thứ nằm trong contract (tên topic, ai đọc, ai ghi, tổng giới hạn ghi) | Cập nhật repo contract, CP phải đồng ý |
 
-**Dấu hiệu thiếu quyền:** log của service có `TopicAuthorizationException` hoặc `GroupAuthorizationException`. Service có thể vẫn báo "healthy", nên phải xem log.
+**Dấu hiệu thiếu quyền:** log của service có `TopicAuthorizationException` hoặc `GroupAuthorizationException`. Service có thể vẫn báo "healthy", nên phải xem log. Cấp thêm quyền xong phải khởi động lại service đó, vì nó đã ngừng đọc từ lúc bị từ chối.
 
 ## 🔗 Liên kết kiến thức
 - [[sandbox/planning/plan-milestone-2/plan-m2-30-inf-td-02-kafka-acl/03-rollout/02-deploy|Rollout]]

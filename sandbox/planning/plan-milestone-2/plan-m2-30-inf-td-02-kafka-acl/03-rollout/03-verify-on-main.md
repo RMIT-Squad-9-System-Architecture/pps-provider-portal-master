@@ -38,20 +38,24 @@ Claude chạy lệnh qua SSH theo AGENTS §3f.11 và ghi kết quả vào mục 
 | # | Kiểm | Đạt khi |
 |---|---|---|
 | A1 | Ghi lại tài khoản, topic, group, tin dồn, quota và số lỗi trong log của PP, CP, PMS | Có bản "trước" để so |
-| A2 | Lưu bản `server.properties` cũ ở Máy 4 | Có file để quay lại |
+| A2 | Lưu bản `compose.yaml`, `.env` và `kafka/` đang dùng ở Máy 4 | Có file để quay lại |
 | A3 | So topic và group đang có trên Kafka với danh sách quyền | Không có tên nào lạ. Có thì hỏi trước khi làm tiếp |
 | A4 | So mật khẩu mới giữa env pool, Máy 4 và env của Máy 1, 2 bằng mã băm, không in giá trị | Khớp hết |
 
 ### Chặng B - Sau nấc 1 (S6)
 
+B1 đến B5 chạy trước khi đóng tài khoản nào. B6 đến B8 chạy lúc đóng.
+
 | # | Kiểm | Đạt khi |
 |---|---|---|
 | B1 | Kafka chạy lại | `healthy`; topic và group còn đủ như A1 |
-| B2 | Đăng nhập thử 8 tài khoản mới | Vào được hết |
+| B2 | Đăng nhập thử 8 tài khoản mới bằng `check-kafka-access.sh` và `check-kafka.sh` | Vào được hết. Dòng `pms` bị từ chối từ Máy 1 sẽ báo FAIL cho tới khi đóng `pms`, đó là đúng |
 | B3 | Đọc lại quyền và quota từ Kafka | Khớp từng dòng với danh sách; PP cộng lại 5 MiB, CP cộng lại 1 MiB |
 | B4 | Xem log từ chối quyền của Kafka | Không có dòng nào của service đang chạy |
 | B5 | Xem tin dồn của PP, CP, PMS | Không tăng so với A1 |
-| B6 | Lam Dao Duc khởi động lại service CP có đọc Kafka, rồi kiểm | Lam xác nhận bình thường |
+| B6 | `audit` sau khi các luồng CP và PMS đã chạy qua | Không còn dòng `NOT LISTED` của CP và `pms`; địa chỉ của `pms` đúng Máy 5 |
+| B7 | Sau mỗi lần `close`: log từ chối và tin dồn của tài khoản đó | Không có dòng từ chối, tin dồn không tăng |
+| B8 | Lam Dao Duc kiểm các luồng của CP | Lam xác nhận bình thường |
 
 ### Chặng C - Sau mỗi service đổi tài khoản (S7)
 
@@ -63,12 +67,12 @@ Claude chạy lệnh qua SSH theo AGENTS §3f.11 và ghi kết quả vào mục 
 
 ### Chặng D - Ngay trước nấc 2
 
-Ở nấc 1, thứ đã có quyền thì đã bị khóa rồi. Nấc 2 chỉ khóa thêm những thứ **chưa có quyền nào**. Vì vậy biết trước được ai sẽ bị chặn.
+Sau `grant`, mọi topic và group đã đóng với tài khoản không có quyền, vì `pp-monitor` có quyền xem trên tất cả. Nấc 2 chỉ khóa thêm hai thứ: quyền trên cả cụm Kafka (như tạo topic) và `transactional.id` chưa có trong danh sách. Vì vậy biết trước được ai sẽ bị chặn. D3 phải xong **trước** khi đóng `pp`.
 
 | # | Kiểm | Đạt khi |
 |---|---|---|
-| D1 | Liệt kê mọi topic, group và `transactional.id` chưa có quyền nào | Danh sách rỗng, hoặc từng tên đều đã xác nhận không ai dùng |
-| D2 | Gỡ quyền của `pp`, chờ 15 phút | Không có lỗi mới, không có kết nối bằng `pp` |
+| D1 | Liệt kê topic, group và `transactional.id` đang dùng mà không có trong `access.txt` | Danh sách rỗng, hoặc từng tên đều đã xác nhận không ai dùng |
+| D2 | Xem lại C1 ở cả 10 container; `audit "<giờ UTC lúc watch on>"` trong 15 phút trước khi đóng `pp` | Không có dòng nào của `pp` |
 | D3 | Lam Dao Duc trả lời là sẵn sàng | Có trả lời, không chỉ là đã nhắn |
 
 ### Chặng E - Sau nấc 2 (S8)
@@ -77,7 +81,7 @@ Chạy lại B1, B3, B4, B5, C1, C2, C3, rồi thêm:
 
 | # | Kiểm | Đạt khi |
 |---|---|---|
-| E1 | Mỗi tài khoản `pp-*` thử ghi vào `.dlt` của service khác | Bị từ chối |
+| E1 | Mỗi tài khoản `pp-*` của service thử ghi vào `pp.healthcheck` (chỉ `pp-monitor` được ghi) | Bị từ chối |
 | E2 | Tài khoản PP thử đọc topic `cp.*`; `pms` thử đọc topic `pp.*` | Bị từ chối |
 | E3 | Mỗi tài khoản `pp-*` thử xem group của service khác | Bị từ chối |
 | E4 | Mỗi tài khoản `pp-*` thử tạo topic | Bị từ chối |
@@ -89,7 +93,7 @@ Chạy lại B1, B3, B4, B5, C1, C2, C3, rồi thêm:
 
 > [!warning] Hai điều không được làm khi thử
 > - Không **đọc tin** bằng group của service đang chạy: làm vậy lấy mất tin thật. E3 chỉ xem thông tin group.
-> - Không thử ghi vào topic nghiệp vụ. Nếu quyền cấu hình sai, tin thử sẽ lọt vào service thật, nên chỉ thử trên `.dlt`.
+> - Không thử ghi vào topic nghiệp vụ. Nếu quyền cấu hình sai, tin thử sẽ lọt vào service thật. Cũng không thử trên `.dlt`, vì script chạy lại tin lỗi sẽ đọc nó. Chỉ thử trên `pp.healthcheck`.
 
 ## 3. Khi nào dừng và quay lại?
 
@@ -106,8 +110,8 @@ Chỉ thiếu một quyền thì cấp thêm quyền đó, không cần khởi �
 | Người | Việc |
 |---|---|
 | Claude | Chạy và ghi kết quả mọi mục, trừ các mục bên dưới |
-| Luong Chi Bach | Đồng ý trước mỗi lần khởi động lại Kafka; nhắn Lam; đăng nhập web PP bằng một tài khoản provider thử cho E6, E7 |
-| Lam Dao Duc | B6, D3, E8, và phần CP của E7 |
+| Luong Chi Bach | Đồng ý trước mỗi lần khởi động lại Kafka và mỗi lần đóng tài khoản; nhắn Lam; đăng nhập web PP bằng một tài khoản provider thử cho E6, E7 |
+| Lam Dao Duc | B8, D3, E8, và phần CP của E7 |
 
 Kiểm riêng từng khối nợ: [[sandbox/planning/plan-milestone-2/plan-m2-42-i03-td-properties-debt/03-rollout/02-verify-on-main|I03-TD]] · [[sandbox/planning/plan-milestone-2/plan-m2-43-i04-td-discounts-debt/03-rollout/01-verify-on-main|I04-TD]] · [[sandbox/planning/plan-milestone-2/plan-m2-44-i05-td-bookings-debt/03-rollout/02-verify-on-main|I05-TD]] · [[sandbox/planning/plan-milestone-2/plan-m2-45-i06-td-ratings-event-debt/03-rollout/02-verify-on-main|I06-TD]].
 

@@ -29,7 +29,7 @@ Công tắc đang tắt thì bước 1 và 2 vẫn chạy: yêu thích được 
 
 | Việc | Vì sao | Nằm ở |
 |---|---|---|
-| Truyền biến vào container | `machines/m2/compose.yaml` không có `PPS_EVENT_SUGGESTIONS_ENABLED` ở service `event-notification`. Chỉ đặt trong `ENV_M2` thì container không thấy | Thêm `PPS_EVENT_SUGGESTIONS_ENABLED: ${PPS_EVENT_SUGGESTIONS_ENABLED:-false}` vào PR `pps-deploy` của đợt nợ. Merge xong công tắc vẫn tắt |
+| Truyền biến vào container | `machines/m2/compose.yaml` không có `PPS_EVENT_SUGGESTIONS_ENABLED` ở service `event-notification`. Chỉ đặt trong `ENV_M2` thì container không thấy | Thêm `PPS_EVENT_SUGGESTIONS_ENABLED: ${PPS_EVENT_SUGGESTIONS_ENABLED:-false}` vào PR phân quyền Kafka của `pps-deploy` (PR thứ 8, PLAN-M2-30). Merge xong công tắc vẫn tắt |
 | Chạy lại yêu thích bị dừng (TD-I06-08) | Sổ nợ I06 yêu cầu trả trước khi bật | [[sandbox/planning/plan-milestone-2/plan-m2-45-i06-td-ratings-event-debt/01-design\|PLAN-M2-45 mục 3]], PQ-4502 chốt A2 ngày 30/12; giải thích ở [[sandbox/handoffs/handoffs-milestone-2/ho-m2-46-s6-11-event-suggestions/01-decision-qna/qa-01-replay-favorites\|QA-01]] |
 | CP sẵn sàng nhận | CP chưa gửi, chưa đọc qua Kafka; chờ task T144 của CP, hạn 04/01 | [[sandbox/planning/plan-milestone-2/plan-m2-46-s6-11-event-suggestions/04-pending-questions/01-open-questions\|PQ-4601]], chưa chốt |
 | Quyền Kafka | Tài khoản `pp-event` cần ghi `rs.event.notification` | Đã có trong [[sandbox/planning/plan-milestone-2/plan-m2-30-inf-td-02-kafka-acl/01-design\|bảng quyền PLAN-M2-30]] |

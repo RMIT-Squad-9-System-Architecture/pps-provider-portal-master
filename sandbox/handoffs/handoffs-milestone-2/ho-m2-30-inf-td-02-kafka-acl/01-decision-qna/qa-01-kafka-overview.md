@@ -116,19 +116,22 @@ Nếu khóa hết ngay mà danh sách thiếu một dòng, service dùng topic �
 
 *Nấc 1 để tìm chỗ thiếu, nấc 2 mới khóa hẳn. Sửa hình: [[sandbox/handoffs/handoffs-milestone-2/ho-m2-30-inf-td-02-kafka-acl/01-decision-qna/qa-01-7-timeline.excalidraw|mở bản Excalidraw]]*
 
+> [!note] Hình vẽ trước khi viết script (30/12)
+> Hai chỗ nay đã khác: tài khoản mới được tạo sau khi bật nấc 1; và "topic bị quên" được tìm ra bằng cách đọc log của Kafka trước khi đóng từng tài khoản, không đợi tới nấc 2.
+
 **Thứ tự làm**
 
-1. Tạo tài khoản mới. Tài khoản `pp` cũ vẫn dùng được.
-2. Bật nấc 1, cấp quyền cho CP, PMS và `pp` cũ **trước**, rồi mới tới tài khoản mới.
-3. Chuyển từng service sang tài khoản mới, xem log và tin dồn.
-4. Không còn ai dùng `pp` thì gỡ quyền của `pp`, rồi bật nấc 2.
+1. Bật nấc 1. Chưa có quyền nào nên không ai bị chặn.
+2. Cho 8 tài khoản cũ dùng mọi thứ như trước, rồi mới tạo 8 tài khoản mới và cấp quyền theo danh sách.
+3. Đóng dần từng tài khoản CP và `pms`, sau đó chuyển từng service PP sang tài khoản mới. Mỗi lần đều xem log và tin dồn.
+4. Không còn ai dùng `pp` thì đóng `pp`, rồi bật nấc 2 ngay.
 
 Kafka khởi động lại hai lần. Lúc đó tin PP gửi đi qua outbox nằm chờ trong database rồi gửi sau. CP cũng mất kết nối, nên phải hẹn giờ với Lam.
 
 ## 6. Đi sâu vào cấu hình
 
 > [!note] Cách đọc
-> Khối "Hiện nay" là file thật. Khối "Sẽ sửa" là **bản phác thảo**, chưa viết và chưa chạy thử.
+> Khối "Hiện nay" là file thật. Khối "Sẽ sửa" là bản phác thảo lúc giải thích. Bản thật nằm ở nhánh `feature/bach/s6-kafka-acl` của `pps-deploy`, chưa merge.
 
 ![[sandbox/handoffs/handoffs-milestone-2/ho-m2-30-inf-td-02-kafka-acl/01-decision-qna/qa-01-8-code-flow.excalidraw.png]]
 
