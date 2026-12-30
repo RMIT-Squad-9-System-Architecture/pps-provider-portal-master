@@ -21,6 +21,8 @@ created: 2026-11-26
 | 4 | [[#4. Trade-off và rủi ro]] |
 | 5 | [[#5. Tác động tới quality attributes]] |
 | 6 | [[#6. Trạng thái phê duyệt]] |
+| 7 | [[#7. Vị trí sơ đồ (2026-11-30)]] |
+| 8 | [[#8. Thanh toán phí gói khi code (S5-54, 2026-12-30)]] |
 
 ## 1. Bối cảnh
 
@@ -114,6 +116,18 @@ Rủi ro mở: hai câu hỏi mới phát sinh ở D11. PQ-65: khóa của `pms.
 - **Thay đổi cùng ngày:** ban đầu sơ đồ đầy đủ chuyển sang folder planning D11; sau đó người dùng đưa nó trở lại `technical-documents/c4/`, cạnh bốn view.
 - **Đổi lại:** thư mục sơ đồ nộp có cả bản tham chiếu không nộp, nên phải ghi rõ bản nào nộp; đổi component thì phải sửa cả view lẫn bản tham chiếu.
 - **Legend:** mỗi view có legend theo [[c4-rules/03-excalidraw-c4-drawing#5. Legend và trình bày|C4 Rules §5]] (người dùng yêu cầu 2026-11-30, thay lựa chọn bỏ legend ở bản view nháp).
+
+## 8. Thanh toán phí gói khi code (S5-54, 2026-12-30)
+
+Năm điểm thiết kế chưa nói tới, lộ ra khi viết và review code (`pps-pms-integration-service` PR #9). Trạng thái: 📝 đề xuất của Tran Nhat Minh, đã có trong code, chờ team review.
+
+| Mã | Quyết định | Lý do | Đã loại | Đổi lại |
+|---|---|---|---|---|
+| P1 | Chỉ ghi "không thu tiền" khi biết chắc; order đã gọi capture mà không có kết quả thì giữ `APPROVED`, chặn mua lại, quá 3 giờ 5 phút cần người kiểm | Câu trả lời bị mất hoặc lần capture lại bị từ chối không chứng minh lần đầu đã thất bại | Đóng order sau 3 giờ: có thể thu tiền mà không có gói, hoặc thu hai lần | Một provider có thể bị chặn mua tới khi người vận hành sửa tay |
+| P2 | Job mỗi phút capture order đã duyệt còn trong 3 giờ | Provider đóng tab sau khi duyệt vẫn được gói | Chỉ capture khi provider quay về: mất order đã duyệt | Service gọi PayPal cho từng order mở mỗi phút |
+| P3 | Tự gia hạn chỉ lưu ý muốn (`pms_renewal_setting`) | PayPal Orders không thu được khi provider không duyệt | PayPal Billing: thêm luồng và webhook ngoài D04, PP-PMS-S01 không đòi | Công tắc không tự thu tiền; web phải nói rõ và nhắc gia hạn |
+| P4 | Khóa theo order trong bộ nhớ, service chạy 1 bản | D15 đã đặt 1 instance; không giữ kết nối database trong lúc chờ PayPal | Khóa hàng trong database suốt lời gọi PayPal; cột lease: chưa cần khi có 1 instance | Tăng instance thì phải đổi trước |
+| P5 | Bấm hủy ở PayPal không đóng order | PayPal chưa thu gì; bấm mua lại mở đúng order đó (D18-16) | Đóng ngay khi web thấy `?paypal=cancel`: địa chỉ quay về không chứng minh order chưa được trả | Order treo tới hết 3 giờ rồi mới đóng |
 
 ## 🔗 Liên kết kiến thức
 

@@ -91,9 +91,11 @@ Cột "Trạng thái" cho biết căn cứ của trách nhiệm: ✅ là đã ch
 | Job | Chu kỳ | Gọi | Căn cứ |
 |---|---|---|---|
 | Hết hạn gói | Mỗi phút | Subscription Service: `ACTIVE` → `EXPIRED` khi `valid_to` đã qua, rồi Publication Service gỡ phòng nếu provider không có gói nối tiếp đã trả tiền | ✅ D18-3 · 📝 PM10, SM-14 T4 → SM-16 T4 |
-| Order PayPal quá hạn | Mỗi phút (đề xuất) | Subscription Service: order `CREATED`/`APPROVED` quá 3 giờ → `CANCELLED` | 📝 SM-15 T4 |
+| Order PayPal còn mở | Mỗi phút | Subscription Service: hỏi PayPal mọi order `CREATED` hoặc `APPROVED`; thu tiền order đã duyệt còn trong 3 giờ, đóng order không ai trả (SM-15 T2 → T5) | ✅ code S5-54 · 📝 SM-15 |
 | Thử lại publish | Theo lịch backoff | Publication Service: publication chờ quá hạn hoặc `FAILED` → gửi lại hoặc giữ cảnh báo | 📝 D06 §4.1, SM-16 T6 |
 | Đối soát commit muộn | Theo lịch | Partner Booking Relay Service: request tới Booking chưa có kết quả → gửi lại cùng khóa; outcome đi qua outbox; PMS hỏi lại cùng khóa thì trả kết quả đã lưu (walkthrough §5) | 📝 D06 §4.6, §4.7, PQ-55 |
+
+Trong code, component Subscription Service gồm hai lớp: `SubscriptionService` (mua, gia hạn, đọc gói) và `OrderSettlement` (mọi bước thu tiền hoặc đóng order, một thao tác một lúc cho mỗi order).
 
 **Bảng gán bảng dữ liệu vào Domain Model.** Năm box Domain Model phủ đủ tám bảng nghiệp vụ của [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d04-service-data-model/erd-per-service/05-pms-integration-service-field-guide|ERD 05]]:
 
@@ -163,10 +165,10 @@ Cột "Trạng thái" cho biết căn cứ của trách nhiệm: ✅ là đã ch
 | SM-14 | T4 hết hạn → `EXPIRED` | PMS Scheduler | Subscription Service | PMS Subscription | Không có gói nối tiếp thì `subscription_publication` kích hoạt SM-16 T4 (D18-3); mọi thao tác liên nền tảng cũng tự kiểm `valid_to` |
 | SM-14 | T5 mua lại sau khi hết hạn → bản ghi mới | PMS Subscription Controller | Subscription Service | PMS Subscription | Quay về T1. Gia hạn trước đi thẳng T1 (D18-3) |
 | SM-15 | T1 tạo order → `CREATED` | PMS Subscription Controller | Subscription Service → PayPal Client | PMS Subscription | Khóa idempotency, `paypal_order_id` duy nhất |
-| SM-15 | T2 provider duyệt → `APPROVED` | PMS Subscription Controller | Subscription Service | PMS Subscription | Frontend quay về từ PayPal (D09) |
-| SM-15 | T3 capture → `CAPTURED` | PMS Subscription Controller | Subscription Service → PayPal Client | PMS Subscription | Kích hoạt SM-14 T2 |
-| SM-15 | T4 provider hủy hoặc quá 3 giờ → `CANCELLED` | Controller hoặc PMS Scheduler | Subscription Service | PMS Subscription | Kích hoạt SM-14 T3 |
-| SM-15 | T5 capture lỗi → `FAILED` | PMS Subscription Controller | Subscription Service → PayPal Client | PMS Subscription | Lỗi capture thật từ PayPal; breaker mở thì từ chối ngay và giữ trạng thái (xem §6 Resilience) |
+| SM-15 | T2 sắp capture → `APPROVED` | PMS Subscription Controller hoặc PMS Scheduler | Subscription Service → PayPal Client | PMS Subscription | Provider quay về từ PayPal (D09), hoặc job thấy order đã duyệt; ghi trước khi thu |
+| SM-15 | T3 capture → `CAPTURED` | PMS Subscription Controller hoặc PMS Scheduler | Subscription Service → PayPal Client | PMS Subscription | Kích hoạt SM-14 T2 |
+| SM-15 | T4, T4b quá hạn mà chưa thu → `CANCELLED` | PMS Scheduler, hoặc Controller khi bấm mua lại | Subscription Service → PayPal Client | PMS Subscription | Kích hoạt SM-14 T3. Bấm hủy ở PayPal không đổi trạng thái |
+| SM-15 | T5 PayPal từ chối thu → `FAILED` | PMS Subscription Controller hoặc PMS Scheduler | Subscription Service → PayPal Client | PMS Subscription | Chỉ khi PayPal cũng cho thấy chưa có tiền; capture lại bị từ chối thì giữ `APPROVED`; breaker mở thì từ chối ngay (xem §6 Resilience) |
 | SM-16 | T1 → `PENDING_PUBLISH` | Listing Event Listener, hoặc Subscription Service khi gói kích hoạt | Publication Service | Listing Source Replica, Shared Room Publication, PMS Subscription | Kiểm gói đang hiệu lực, đủ ba bản sao (D18-7) và phòng có ít nhất 1 ảnh (R16), ghi outbox để gửi `pms.listing.publish.request`. Dữ liệu còn thiếu tới sau thì đăng lúc đó |
 | SM-16 | T2 PMS xác nhận → `PUBLISHED` | Partner Event Listener | Publication Service | Shared Room Publication | Lưu `pms_listing_id`; chỉ áp dụng phản hồi của request mới nhất |
 | SM-16 | T3 listing, provider hoặc branch đổi, hoặc gói nối tiếp được trả → `PENDING_PUBLISH` | Listing Event Listener, hoặc Subscription Service khi gói nối tiếp được trả | Publication Service | Listing Source Replica, Shared Room Publication, PMS Subscription | Event: chỉ khi mới hơn bản đã xử lý. Gói nối tiếp: gửi lại với `listingVersion` cao hơn (D18-3) |
@@ -1008,7 +1010,9 @@ PMS Integration Service chạy 1 instance; PLAN-M2-01 đặt nó ở Máy 1, tá
 
 **Kafka.** Bốn listener dùng group riêng theo D06 §3, §7. Create từ PMS lặp lại an toàn nhờ khóa chính `pms_booking_id`; Booking lặp lại an toàn nhờ `bookingId = UUIDv5(pmsBookingId)` (📝 D05 §5.3, PQ-48). Request tới Booking được ghi vào DB trước khi gửi, nên PMS Integration khởi động lại vẫn biết request nào đang chờ và gửi lại bằng cùng khóa (INT-U03, 📝 D06 §4.2). Event `pp.booking.status-changed` đến trước khi có liên kết `booking_id` thì vào `parked_event` (📝 D06 §5.2). Retry và DLT theo D06 §5.
 
-**Circuit breaker.** PayPal Client bọc lời gọi PayPal bằng Resilience4j theo cùng mẫu R13a của Booking. Khi breaker mở, lời gọi bị từ chối ngay và trạng thái không đổi: order nằm ở `CREATED` hoặc `APPROVED` (chỉ lỗi capture thật từ PayPal mới đưa payment sang `FAILED`), provider thấy trạng thái chờ và thử lại sau; job quá 3 giờ dọn order treo. Lời gọi tới Booking và Shared PMS đi qua Kafka nên không có breaker HTTP; thay vào đó là thời gian chờ và gửi lại ở §4.
+**Circuit breaker.** PayPal Client bọc lời gọi PayPal bằng Resilience4j theo cùng mẫu R13a của Booking. Khi breaker mở, lời gọi bị từ chối ngay: order chưa từng capture giữ `CREATED`, order đã gọi capture giữ `APPROVED`, provider thử lại sau. Job đóng order `CREATED` quá 3 giờ khi PayPal trả lời được; order `APPROVED` chỉ đóng khi PayPal xác nhận chưa thu, không có câu trả lời thì giữ và cần người kiểm (SM-15). Lời gọi tới Booking và Shared PMS đi qua Kafka nên không có breaker HTTP; thay vào đó là thời gian chờ và gửi lại ở §4.
+
+**Một bản cho thanh toán gói.** Khóa chống hai thao tác cùng lúc trên một order nằm trong bộ nhớ. Đúng khi service chạy 1 instance; tăng số instance thì phải đổi sang khóa trong database trước.
 
 **Rate limiting.** Đường REST `/pms` đi qua API Gateway, rate limit theo IP và `providerId` (✅ D07 §5, PQ-61). Đường Kafka từ Shared PMS dùng quota byte theo principal của PMS (✅ PQ-53).
 
