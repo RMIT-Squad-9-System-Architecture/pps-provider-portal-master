@@ -24,6 +24,8 @@ Mô tả nợ ở [[sandbox/planning/plan-milestone-2/plan-m2-21-sprint-6-task-b
 
 ## 2. Bảng quyền
 
+Bản viết đủ tên từng topic kèm lý do: [[sandbox/handoffs/handoffs-milestone-2/ho-m2-30-inf-td-02-kafka-acl/02-permission-list/01-permission-list|Danh sách quyền Kafka và giải thích]].
+
 Mỗi service còn được ghi vào `<topic>.dlt` của các topic `pp.*` mà nó đọc. Không service nào của PP được tạo, xóa hay sửa topic.
 
 | Tài khoản | Được đọc | Được ghi | Group | `transactional.id` |
@@ -101,7 +103,7 @@ PR đổi quyền trên broker cần người của cả hai team review (CP K80
 
 Ở nấc 1, một topic bị khóa ngay khi có quyền đầu tiên. Vì vậy script phải cấp cho CP, `pms` và tài khoản `pp` cũ **trước**, rồi mới cấp cho tài khoản mới.
 
-Mỗi nấc cần khởi động lại broker một lần. Trong lúc đó tin của PP nằm chờ trong outbox; CP và PMS cũng mất kết nối, nên phải hẹn giờ với Lam. CP trực từ 18:00 đến 23:00 ngày 02/01; chi tiết ở [[sandbox/planning/plan-milestone-2/plan-m2-30-inf-td-02-kafka-acl/03-rollout/02-deploy#⏰ Nhắc trước khi làm với Kafka (PQ-3003)|mục nhắc của rollout]].
+Mỗi nấc cần khởi động lại broker một lần. Trong lúc đó tin của PP nằm chờ trong outbox; CP và PMS cũng mất kết nối, nên phải báo Lam trước ít nhất 30 phút; chi tiết ở [[sandbox/planning/plan-milestone-2/plan-m2-30-inf-td-02-kafka-acl/03-rollout/02-deploy#⏰ Nhắc trước khi làm với Kafka (PQ-3003)|mục nhắc của rollout]].
 
 ## 5. Test phải có
 

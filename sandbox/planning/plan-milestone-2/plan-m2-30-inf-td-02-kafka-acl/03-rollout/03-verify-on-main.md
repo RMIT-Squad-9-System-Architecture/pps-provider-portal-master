@@ -8,28 +8,109 @@ updated: 2026-12-30
 # 🔎 INF-TD-02 - Kiểm trên main
 
 > [!abstract] TL;DR
-> Kiểm hai chiều: việc được phép thì vẫn chạy, việc không được phép thì bị từ chối.
+> Kiểm hai chiều: việc được phép thì vẫn chạy, việc không được phép thì bị từ chối. Claude kiểm trên laptop trước, rồi kiểm trên server theo năm chặng. Lam Dao Duc xác nhận phần CP.
 
 **Điều hướng:** ⬆ [[sandbox/planning/plan-milestone-2/plan-m2-30-inf-td-02-kafka-acl/03-rollout/00-index|Rollout]] · ← Prev [[sandbox/planning/plan-milestone-2/plan-m2-30-inf-td-02-kafka-acl/03-rollout/02-deploy|Deploy cả đợt]]
 
-Chạy bước 1 đến 5 sau S7, chạy lại tất cả sau S8.
+Có hai vòng kiểm. Vòng 1 không đạt thì không push, không đụng vào server.
 
-| # | Làm | Phải thấy |
+## 1. Vòng 1 - Trên laptop (Claude tự làm, trước khi push)
+
+Claude dựng một Kafka tạm trong Docker, cùng image và cấu hình với Máy 4, tạo đủ các tài khoản với mật khẩu thử. Không kết nối tới server nào.
+
+- [ ] **Danh sách khớp:** so từng dòng quyền trong script với [[sandbox/handoffs/handoffs-milestone-2/ho-m2-30-inf-td-02-kafka-acl/02-permission-list/01-permission-list|Danh sách quyền]], `topics.txt`, code PP và code CP mới nhất
+- [ ] **Được phép:** mỗi tài khoản của PP, CP và `pms` đọc và ghi được đúng các topic của mình
+- [ ] **Bị chặn:** mỗi tài khoản bị từ chối ở topic và group của service khác. Tài khoản PP không tạo được topic
+- [ ] **Hai nấc:** ở nấc 1, `pp` cũ và CP vẫn chạy; ở nấc 2, thứ không có trong danh sách bị từ chối
+- [ ] **Quay lại:** từ nấc 2 về nấc 1, rồi về cấu hình cũ, Kafka vẫn chạy và không mất tin
+- [ ] **Trường hợp biên:** đủ bảng test ở [[sandbox/planning/plan-milestone-2/plan-m2-30-inf-td-02-kafka-acl/01-design|Design]] §5
+- [ ] **Mật khẩu:** log và kết quả script không in mật khẩu nào
+- [ ] **Agent riêng** kiểm lại và review; `scripts-smoke.sh`, shellcheck và CI xanh
+
+Vòng 1 **không** chứng minh được: mật khẩu thật đã khớp giữa các máy, địa chỉ của Máy 5 mà Kafka thấy, và code CP, PMS thật chạy được. Các điểm này chỉ kiểm được ở vòng 2.
+
+## 2. Vòng 2 - Trên server
+
+Claude chạy lệnh qua SSH theo AGENTS §3f.11 và ghi kết quả vào mục 5. **Claude hỏi lại Luong Chi Bach ngay trước mỗi lần khởi động lại Kafka.** Mỗi chặng đạt hết mới sang chặng sau.
+
+### Chặng A - Trước khi đổi gì (chỉ xem)
+
+| # | Kiểm | Đạt khi |
 |---|---|---|
-| 1 | Xem log 7 service và Shared PMS | Không có lỗi đăng nhập, lỗi quyền |
-| 2 | Xem tin dồn của mọi group `pp-*` | Về 0 |
-| 3 | Đổi tên một phòng trên web | Search thấy tên mới |
-| 4 | Nhờ CP tìm phòng, lấy giá, đặt, hủy; tải lại màn Ratings | Chạy trọn vòng |
-| 5 | Nhờ Lam xem các luồng riêng của CP | CP xác nhận bình thường |
-| 6 | Mỗi tài khoản `pp-*` thử ghi vào topic của service khác | Bị từ chối |
-| 7 | Tài khoản PP thử đọc topic `cp.*`; `pms` thử đọc topic `pp.*` | Bị từ chối |
-| 8 | Mỗi tài khoản `pp-*` thử tạo topic | Bị từ chối |
-| 9 | Dùng `pms` từ một máy khác Máy 5 | Bị từ chối |
+| A1 | Ghi lại tài khoản, topic, group, tin dồn, quota và số lỗi trong log của PP, CP, PMS | Có bản "trước" để so |
+| A2 | Lưu bản `server.properties` cũ ở Máy 4 | Có file để quay lại |
+| A3 | So topic và group đang có trên Kafka với danh sách quyền | Không có tên nào lạ. Có thì hỏi trước khi làm tiếp |
+| A4 | So mật khẩu mới giữa env pool, Máy 4 và env của Máy 1, 2 bằng mã băm, không in giá trị | Khớp hết |
 
-Bước 6 chỉ gửi khi quyền đã khóa, và gửi tin rỗng nội dung nghiệp vụ. Nếu quyền cấu hình sai, tin thử sẽ lọt vào topic thật, nên thử trên topic `.dlt` trước.
+### Chặng B - Sau nấc 1 (S6)
+
+| # | Kiểm | Đạt khi |
+|---|---|---|
+| B1 | Kafka chạy lại | `healthy`; topic và group còn đủ như A1 |
+| B2 | Đăng nhập thử 8 tài khoản mới | Vào được hết |
+| B3 | Đọc lại quyền và quota từ Kafka | Khớp từng dòng với danh sách; PP cộng lại 5 MiB, CP cộng lại 1 MiB |
+| B4 | Xem log từ chối quyền của Kafka | Không có dòng nào của service đang chạy |
+| B5 | Xem tin dồn của PP, CP, PMS | Không tăng so với A1 |
+| B6 | Lam Dao Duc khởi động lại service CP có đọc Kafka, rồi kiểm | Lam xác nhận bình thường |
+
+### Chặng C - Sau mỗi service đổi tài khoản (S7)
+
+| # | Kiểm | Đạt khi |
+|---|---|---|
+| C1 | Xem service đang đăng nhập bằng tài khoản nào | Đúng tài khoản riêng, không còn `pp` |
+| C2 | Xem log service và log từ chối của Kafka | Không có lỗi đăng nhập, lỗi quyền |
+| C3 | Xem tin dồn của các group service đó dùng | Về 0 |
+
+### Chặng D - Ngay trước nấc 2
+
+Ở nấc 1, thứ đã có quyền thì đã bị khóa rồi. Nấc 2 chỉ khóa thêm những thứ **chưa có quyền nào**. Vì vậy biết trước được ai sẽ bị chặn.
+
+| # | Kiểm | Đạt khi |
+|---|---|---|
+| D1 | Liệt kê mọi topic, group và `transactional.id` chưa có quyền nào | Danh sách rỗng, hoặc từng tên đều đã xác nhận không ai dùng |
+| D2 | Gỡ quyền của `pp`, chờ 15 phút | Không có lỗi mới, không có kết nối bằng `pp` |
+| D3 | Lam Dao Duc trả lời là sẵn sàng | Có trả lời, không chỉ là đã nhắn |
+
+### Chặng E - Sau nấc 2 (S8)
+
+Chạy lại B1, B3, B4, B5, C1, C2, C3, rồi thêm:
+
+| # | Kiểm | Đạt khi |
+|---|---|---|
+| E1 | Mỗi tài khoản `pp-*` thử ghi vào `.dlt` của service khác | Bị từ chối |
+| E2 | Tài khoản PP thử đọc topic `cp.*`; `pms` thử đọc topic `pp.*` | Bị từ chối |
+| E3 | Mỗi tài khoản `pp-*` thử xem group của service khác | Bị từ chối |
+| E4 | Mỗi tài khoản `pp-*` thử tạo topic | Bị từ chối |
+| E5 | Dùng `pms` từ một máy khác Máy 5 | Bị từ chối |
+| E6 | Đổi tên một phòng thử trên web, xem Search, rồi đổi lại tên cũ | Search thấy tên mới |
+| E7 | CP tìm phòng, lấy giá, đặt, hủy; mở màn Ratings của PP | Chạy trọn vòng |
+| E8 | Lam Dao Duc xem các luồng riêng của CP | Lam xác nhận bình thường |
+| E9 | Xem lại log và tin dồn sau 30 phút, và sáng hôm sau | Không có lỗi quyền mới |
+
+> [!warning] Hai điều không được làm khi thử
+> - Không **đọc tin** bằng group của service đang chạy: làm vậy lấy mất tin thật. E3 chỉ xem thông tin group.
+> - Không thử ghi vào topic nghiệp vụ. Nếu quyền cấu hình sai, tin thử sẽ lọt vào service thật, nên chỉ thử trên `.dlt`.
+
+## 3. Khi nào dừng và quay lại?
+
+Gặp một trong các điều sau thì quay lại theo [[sandbox/planning/plan-milestone-2/plan-m2-30-inf-td-02-kafka-acl/03-rollout/04-rollback|Rollback]] trước, tìm nguyên nhân sau:
+
+- Kafka không `healthy` sau 3 phút.
+- CP hoặc PMS báo mất kết nối, hoặc tin dồn của họ tăng liên tục trong 5 phút.
+- Một service bị từ chối quyền mà cấp thêm đúng quyền đó vẫn không hết.
+
+Chỉ thiếu một quyền thì cấp thêm quyền đó, không cần khởi động lại Kafka.
+
+## 4. Ai cần làm gì khi kiểm?
+
+| Người | Việc |
+|---|---|
+| Claude | Chạy và ghi kết quả mọi mục, trừ các mục bên dưới |
+| Luong Chi Bach | Đồng ý trước mỗi lần khởi động lại Kafka; nhắn Lam; đăng nhập web PP bằng một tài khoản provider thử cho E6, E7 |
+| Lam Dao Duc | B6, D3, E8, và phần CP của E7 |
 
 Kiểm riêng từng khối nợ: [[sandbox/planning/plan-milestone-2/plan-m2-42-i03-td-properties-debt/03-rollout/02-verify-on-main|I03-TD]] · [[sandbox/planning/plan-milestone-2/plan-m2-43-i04-td-discounts-debt/03-rollout/01-verify-on-main|I04-TD]] · [[sandbox/planning/plan-milestone-2/plan-m2-44-i05-td-bookings-debt/03-rollout/02-verify-on-main|I05-TD]] · [[sandbox/planning/plan-milestone-2/plan-m2-45-i06-td-ratings-event-debt/03-rollout/02-verify-on-main|I06-TD]].
 
-## Bằng chứng
+## 5. Bằng chứng
 
-Chưa chạy. Ghi kết quả script, xác nhận của Lam và giờ kiểm ở đây.
+Chưa chạy. Mỗi mục ghi: giờ chạy, đạt hay không, kết quả rút gọn (không có mật khẩu, IP), và xác nhận của Lam.

@@ -123,7 +123,7 @@ Bị chặn thì thay giá trị bằng placeholder `<...>` hoặc alias. Không
 ## 5. Lưu ý
 
 - Thư mục bắt đầu bằng dấu chấm nên Obsidian không index `.local/`. Nếu ổ chứa repo đồng bộ lên OneDrive, Google Drive thì `.local/` cũng lên theo.
-- Agent (Claude, Codex...) không đọc, in hay chép nội dung `.local/` sang file khác (AGENTS §3f.6).
+- Agent (Claude, Codex...) không in hay chép nội dung `.local/` sang file khác; không đọc, trừ phiên của Luong Chi Bach khi Luong Chi Bach đã cho phép việc đó (AGENTS §3f.6 và §3f.11).
 - `.gitignore` không có tác dụng với file đã được track: hook là lớp thứ hai.
 
 ## 🔗 Liên kết kiến thức

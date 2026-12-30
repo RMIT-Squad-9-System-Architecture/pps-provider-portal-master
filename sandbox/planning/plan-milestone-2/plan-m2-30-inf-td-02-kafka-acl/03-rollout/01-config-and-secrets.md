@@ -36,7 +36,9 @@ Script và biến dưới đây **chưa có trong repo**, sẽ viết ở bướ
 | `machines/m4-shared/kafka/` (file mới) | Danh sách quyền và script cấp quyền, chạy lại nhiều lần không hỏng |
 | `scripts/check-kafka.sh` | Kiểm được từng tài khoản, gồm cả việc bị từ chối ở topic của service khác |
 
-## 3. Việc Luong Chi Bach chạy tay
+## 3. Việc chạy tay
+
+Claude chạy khi Luong Chi Bach đã cho phép (AGENTS §3f.11). Mật khẩu đi thẳng từ env pool sang `.env` và GitHub secret, không hiện ra màn hình. Riêng file env pool dùng chung của team thì Luong Chi Bach cập nhật.
 
 - [ ] Tạo mật khẩu bằng `scripts/gen-secrets.sh m4`, rồi ghi vào env pool
 - [ ] Tạo lại env của Máy 1, Máy 2, Máy 4 bằng `scripts/build-env.sh`
