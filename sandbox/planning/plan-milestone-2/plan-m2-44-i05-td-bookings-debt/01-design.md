@@ -33,7 +33,7 @@ updated: 2026-12-30
 
 ## 3. Dọn dữ liệu cũ
 
-Job chạy mỗi giờ, xóa từng lô ở từng shard. Tin Kafka giữ 48 giờ, nên 7 ngày là dư cho mọi lần gửi lại.
+Job chạy 1 phút sau khi service khởi động, rồi mỗi ngày một lần (I05-RC-06), xóa từng lô ở từng shard. Tin Kafka giữ 48 giờ, nên 7 ngày là dư cho mọi lần gửi lại.
 
 | Bảng | Xóa khi | Không bao giờ xóa |
 |---|---|---|

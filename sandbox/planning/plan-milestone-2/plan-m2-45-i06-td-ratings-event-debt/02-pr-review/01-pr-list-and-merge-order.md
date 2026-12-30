@@ -8,7 +8,7 @@ updated: 2026-12-30
 # 🔀 I06-TD - Danh sách PR và thứ tự merge
 
 > [!abstract] TL;DR
-> Mọi PR dùng nhánh `feature/bach/s6-debt-batch` và đứng trên `main`. Cả đợt có 6 PR, merge trong một buổi theo thứ tự ở mục 2.
+> Mọi PR dùng nhánh `feature/bach/s6-debt-batch` và đứng trên `main`. Cả đợt có 7 PR, merge trong một buổi theo thứ tự ở mục 2.
 
 **Điều hướng:** ⬆ [[sandbox/planning/plan-milestone-2/plan-m2-45-i06-td-ratings-event-debt/02-pr-review/00-index|PR Review]] · Next → [[sandbox/planning/plan-milestone-2/plan-m2-45-i06-td-ratings-event-debt/02-pr-review/02-summary|Tóm tắt review]]
 
@@ -16,8 +16,9 @@ updated: 2026-12-30
 
 | # | PR | Domain | Commit | Test trên CI | Đứng trên |
 |---|---|---|---|---|---|
-| 1 | [pps-event-notification-service#10](https://github.com/RMIT-Squad-9-System-Architecture/pps-event-notification-service/pull/10) | I06 Event | `331607a` | Xanh, 38/38 | `main` |
+| 1 | [pps-event-notification-service#10](https://github.com/RMIT-Squad-9-System-Architecture/pps-event-notification-service/pull/10) | I06 Event | `bb81aac` | Xanh, 57/57 | `main` |
 | 2 | [pps-deploy#33](https://github.com/RMIT-Squad-9-System-Architecture/pps-deploy/pull/33) | I06, script chạy lại yêu thích | `fac1546` | Xanh (`compose`, `scripts`) | `main` |
+| 3 | [pps-rating-service#10](https://github.com/RMIT-Squad-9-System-Architecture/pps-rating-service/pull/10) | I06 Rating | `aa16e99` | Xanh, 46/46 | `main` |
 
 Kiểm ngày 30/12: các PR đang mở, không conflict.
 
@@ -30,7 +31,8 @@ Kiểm ngày 30/12: các PR đang mở, không conflict.
 | 3 | Catalogue#9 | Catalogue bắt đầu hỏi Booking khi lưu trữ phòng |
 | 4 | Search#10 | Không phụ thuộc hai bản trên |
 | 5 | Event Notification#10 | Không phụ thuộc bản khác |
-| 6 | Client#11 | Nút mới gọi API mới của Catalogue |
+| 6 | Rating#10 | Không phụ thuộc bản khác |
+| 7 | Client#11 | Nút mới gọi API mới của Catalogue |
 
 **Điều kiện trước mỗi bước:** PR đã được approve, CI xanh, và service ở bước trước chạy ổn.
 

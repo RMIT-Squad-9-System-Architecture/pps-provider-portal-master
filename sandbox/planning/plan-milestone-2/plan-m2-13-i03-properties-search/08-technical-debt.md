@@ -36,6 +36,7 @@ updated: 2026-12-27
 | TD-I03-12 | Catalogue và Search đếm số lần thử lại của Kafka trong bộ nhớ, D06 §5.3 yêu cầu lưu bền | Service khởi động lại thì đếm lại từ đầu | Chưa hẹn; không đổi ERD ở đợt nợ Sprint 6 (PQ-4202, 30/12) |
 | TD-I03-13 | Relay gửi đúng tin đã lưu, chưa đọc lại trạng thái chính chủ (D06 §6.2) | Không còn | ✅ Xong 2026-12-27: đọc lại trạng thái, có mốc phiên bản, xem [[sandbox/planning/plan-milestone-2/plan-m2-13-i03-properties-search/03-design/06-outbox-relay\|Outbox relay]] |
 | TD-I03-14 | API cho web trả lỗi phẳng, khác service của I01 | Không còn | ✅ Xong 2026-12-27: trả `{error, requestId}` như I01 |
+| TD-I03-15 | Năm service thử lại mãi cả với lỗi database không tự hết (I03-RC-05, I05-RC-05, I06-RC-03). Cách sửa: [[sandbox/handoffs/handoffs-milestone-2/ho-m2-42-i03-td-properties-debt/02-pr-review-qna/qa-01-retry-forever\|QA-01]] | Một tin hỏng chặn các tin sau trong cùng partition | 🟡 30/12: code xong, ở PR Catalogue#9, Booking#14, Search#10, Event Notification#10, Rating#10; chờ merge |
 | TD-I03-06 | DevOps registry chưa có các biến mới | Người khác khó tìm nghĩa của biến | Khi merge PR #26 |
 
 ## 🔗 Liên kết kiến thức

@@ -27,7 +27,7 @@ updated: 2026-12-30
 
 ## 1. Gộp thế nào
 
-Sáu repo dùng chung tên nhánh `feature/bach/s6-debt-batch`: `pps-deploy`, Booking, Catalogue, Search, Event Notification, client. GitHub không gộp nhiều repo vào một PR, nên có 6 PR, mỗi repo merge đúng một lần. Review vẫn ghi nhãn theo từng khối nợ.
+Bảy repo dùng chung tên nhánh `feature/bach/s6-debt-batch`: `pps-deploy`, Booking, Catalogue, Search, Event Notification, Rating, client. GitHub không gộp nhiều repo vào một PR, nên có 6 PR, mỗi repo merge đúng một lần. Review vẫn ghi nhãn theo từng khối nợ.
 
 | Khối nợ | Repo có code | Plan |
 |---|---|---|
@@ -48,7 +48,7 @@ Bước S1 đến S4: xong mỗi task code thì một agent riêng kiểm, sửa
 | **S2** | Code Booking và phần lưu trữ phòng ở hai service | Claude | Test đặt phòng cùng lúc lưu trữ xanh |
 | **S3** | Code Event Notification, client | Claude | Test xanh |
 | **S4** | Code `pps-deploy`: tài khoản, quyền, script kiểm; truyền `PPS_EVENT_SUGGESTIONS_ENABLED` vào Event, mặc định tắt ([[sandbox/planning/plan-milestone-2/plan-m2-46-s6-11-event-suggestions/01-design\|S6-11]]); script chạy lại yêu thích bị dừng ([[sandbox/planning/plan-milestone-2/plan-m2-45-i06-td-ratings-event-debt/01-design\|TD-I06-08]]) | Claude | Thử được trên broker ở laptop |
-| **S5** | Build và test sạch trên bản clone mới, Luong Chi Bach đồng ý thì push, mở 6 PR, review | Claude kiểm và push; Tran Dinh Hai hoặc Tran Nhat Minh duyệt | Đủ 6 PR được duyệt, CI xanh |
+| **S5** | Build và test sạch trên bản clone mới, Luong Chi Bach đồng ý thì push, mở 7 PR, review | Claude kiểm và push; Tran Dinh Hai hoặc Tran Nhat Minh duyệt | Đủ 6 PR được duyệt, CI xanh |
 | **S6** | Chuẩn bị broker, nấc 1 | Luong Chi Bach chạy, báo Lam trước | CP, PMS và PP vẫn gửi nhận bình thường |
 | **S7** | Merge một buổi theo mục 4 | Luong Chi Bach | Mọi service chạy bằng tài khoản riêng |
 | **S8** | Khóa quyền, nấc 2 | Luong Chi Bach chạy, báo Lam trước | Script kiểm quyền đạt hết |

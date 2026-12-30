@@ -17,7 +17,7 @@ updated: 2026-12-30
 |---|---|---|---|
 | 1 | Luồng cũ | Nhờ CP tìm phòng, lấy giá, đặt, rồi hủy một booking thử | Chạy như trước |
 | 2 | TD-I05-05 | Gửi hai yêu cầu báo giá cùng `correlationId` | Hai câu trả lời có cùng `quoteId` |
-| 3 | TD-I05-06 | Xem log job dọn sau 1 giờ; đếm booking trước và sau | Job không báo lỗi, số booking không đổi |
+| 3 | TD-I05-06 | Xem log job dọn 5 phút sau khi service khởi động; đếm booking trước và sau | Job không báo lỗi, số booking không đổi |
 | 4 | TD-I05-10 | Lưu trữ một phòng thử | Topic `pp.booking.inventory-changed` có tin `ARCHIVED` của phòng đó |
 | 5 | TD-I05-10 | Lấy kết quả test trong CI cho điểm 3 và 4 ([[sandbox/handoffs/handoffs-milestone-2/ho-m2-42-i03-td-properties-debt/01-decision-qna/qa-05-review-way-d\|QA-05]]) | Các test ở Design mục 5 đều xanh |
 

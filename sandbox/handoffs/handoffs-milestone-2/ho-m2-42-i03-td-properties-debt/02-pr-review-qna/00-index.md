@@ -17,6 +17,7 @@ updated: 2026-12-30
 | # | Note | Nội dung |
 |---|---|---|
 | 01 | [[sandbox/handoffs/handoffs-milestone-2/ho-m2-42-i03-td-properties-debt/02-pr-review-qna/01-qna-log\|QnA Log]] | Bảng hỏi đáp theo thời gian |
+| QA-01 | [[sandbox/handoffs/handoffs-milestone-2/ho-m2-42-i03-td-properties-debt/02-pr-review-qna/qa-01-retry-forever\|I03-RC-05: thử lại mãi một tin hỏng]] | 5 hình, đọc code từng bước, chỗ cần sửa ở 5 service, bảng chọn phương án |
 
 ## 🔗 Liên kết kiến thức
 - [[sandbox/planning/plan-milestone-2/plan-m2-42-i03-td-properties-debt/02-pr-review/00-index|PR Review của PLAN-M2-42]]
