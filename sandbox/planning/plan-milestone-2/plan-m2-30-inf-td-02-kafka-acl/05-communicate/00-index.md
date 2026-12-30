@@ -9,7 +9,7 @@ updated: 2026-12-30
 # 📨 PLAN-M2-30 - Communicate (Mục lục)
 
 > [!abstract] Phạm vi
-> Phần liên lạc với CP về phân quyền Kafka (PQ-3003). Người nhận: **Lam Dao Duc**. Trạng thái: ⬜ chưa gửi.
+> Phần liên lạc với CP về phân quyền Kafka (PQ-3003). Người nhận: **Lam Dao Duc**. Trạng thái: ✅ Lam đã trả lời ngày 30/12 (PR #346).
 
 **Điều hướng:** ⬆ [[sandbox/planning/plan-milestone-2/plan-m2-30-inf-td-02-kafka-acl/00-index|PLAN-M2-30]]
 

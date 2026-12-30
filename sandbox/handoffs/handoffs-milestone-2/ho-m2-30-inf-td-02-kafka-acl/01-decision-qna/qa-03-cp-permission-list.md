@@ -13,7 +13,7 @@ updated: 2026-12-30
 
 **Điều hướng:** ⬆ [[sandbox/handoffs/handoffs-milestone-2/ho-m2-30-inf-td-02-kafka-acl/01-decision-qna/00-index|Decision QnA]] · ← Prev [[sandbox/handoffs/handoffs-milestone-2/ho-m2-30-inf-td-02-kafka-acl/01-decision-qna/qa-02-service-accounts|QA-02 PQ-3001]]
 
-**Người hỏi:** Luong Chi Bach · **Người trả lời:** Claude · **Trạng thái:** PQ-3003 chờ Lam xác nhận.
+**Người hỏi:** Luong Chi Bach · **Người trả lời:** Claude · **Trạng thái:** Lam đã xác nhận, PQ-3003 tạm chốt 30/12. Xem [[sandbox/planning/plan-milestone-2/plan-m2-30-inf-td-02-kafka-acl/05-communicate/02-form|form CP đã điền]].
 
 ## 1. PQ-3003 hỏi gì?
 

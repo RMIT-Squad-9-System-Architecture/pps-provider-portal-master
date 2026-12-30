@@ -33,7 +33,7 @@ Theo [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d0
 
 ## 📊 Trạng thái
 
-⬜ Chưa viết script, chưa đụng broker. PQ-3003 đang chờ Lam xác nhận. Code xong thì agent kiểm và tạo `02-pr-review/` theo [[sandbox/planning/plan-milestone-2/plan-m2-30-inf-td-02-kafka-acl/03-rollout/05-working-rules|Quy tắc làm code của cả đợt]].
+⬜ Chưa viết script, chưa đụng broker. PQ-3003 tạm chốt 30/12 theo câu trả lời của Lam. ⏰ Trước S6 phải đọc [[sandbox/planning/plan-milestone-2/plan-m2-30-inf-td-02-kafka-acl/03-rollout/02-deploy#⏰ Nhắc trước khi làm với Kafka (PQ-3003)|mục nhắc của rollout]]. Code xong thì agent kiểm và tạo `02-pr-review/` theo [[sandbox/planning/plan-milestone-2/plan-m2-30-inf-td-02-kafka-acl/03-rollout/05-working-rules|Quy tắc làm code của cả đợt]].
 
 ## 🔗 Liên kết kiến thức
 - [[sandbox/handoffs/handoffs-milestone-2/ho-m2-30-inf-td-02-kafka-acl/00-index|HO-M2-30 Handoff]]

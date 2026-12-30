@@ -188,7 +188,7 @@ Kiểm hai chiều: việc được phép vẫn chạy, việc không được p
 
 | Câu | Hỏi gì | Ai trả lời |
 |---|---|---|
-| **PQ-3003** | Bảng quyền nháp của 6 tài khoản CP đã đúng và đủ chưa? Xem [[sandbox/handoffs/handoffs-milestone-2/ho-m2-30-inf-td-02-kafka-acl/01-decision-qna/qa-03-cp-permission-list\|QA-03]] | Lam |
+| **PQ-3003** | Bảng quyền nháp của 6 tài khoản CP đã đúng và đủ chưa? ✅ Lam xác nhận đúng, tạm chốt 30/12. Xem [[sandbox/handoffs/handoffs-milestone-2/ho-m2-30-inf-td-02-kafka-acl/01-decision-qna/qa-03-cp-permission-list\|QA-03]] | Lam |
 
 ## 🔗 Liên kết kiến thức
 - [[sandbox/planning/plan-milestone-2/plan-m2-30-inf-td-02-kafka-acl/01-design|Design của PLAN-M2-30]]

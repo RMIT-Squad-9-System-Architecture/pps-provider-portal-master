@@ -12,6 +12,19 @@ updated: 2026-12-30
 
 **Điều hướng:** ⬆ [[sandbox/planning/plan-milestone-2/plan-m2-30-inf-td-02-kafka-acl/03-rollout/00-index|Rollout]] · ← Prev [[sandbox/planning/plan-milestone-2/plan-m2-30-inf-td-02-kafka-acl/03-rollout/01-config-and-secrets|Cấu hình và secret]] · Next → [[sandbox/planning/plan-milestone-2/plan-m2-30-inf-td-02-kafka-acl/03-rollout/03-verify-on-main|Kiểm trên main]]
 
+## ⏰ Nhắc trước khi làm với Kafka (PQ-3003)
+
+> [!warning] PQ-3003 mới tạm chốt ngày 30/12
+> Luong Chi Bach tạm chốt theo [[sandbox/planning/plan-milestone-2/plan-m2-30-inf-td-02-kafka-acl/05-communicate/02-form|form CP đã điền]]. **Trước khi bắt đầu S6, Claude nhắc lại mục này và Luong Chi Bach xác nhận lần cuối.**
+
+- [ ] **Giờ làm:** CP trực từ **18:00 đến 23:00 ngày 02/01**. Cả hai lần khởi động lại Kafka (S6 và S8) phải nằm trong khung này. Báo Lam Dao Duc trước mỗi lần ít nhất 30 phút.
+- [ ] **Giờ rất sát hạn:** S7 (merge và deploy) nằm giữa hai lần khởi động lại, nên cũng rơi vào 5 giờ đó, và hạn là 23:59 cùng ngày. Luong Chi Bach cần quyết trước: làm hết trong một tối, hay xin Lam Dao Duc thêm một khung giờ cho S8.
+- [ ] **Code của S4 phải xong trước 18:00 ngày 02/01.** Ngày 30/12 chưa viết script tạo tài khoản và cấp quyền.
+- [ ] **Ở S6, cấp quyền xong thì nhắn Lam Dao Duc** khởi động lại các service CP có đọc Kafka, rồi mới kiểm.
+- [ ] **So lại bảng quyền với code CP mới nhất.** Lam Dao Duc xác nhận trên code `47d436d` và PR #74, #111. Code CP đổi sau đó thì phải hỏi lại.
+- [ ] **CP sửa contract** cho đúng tên group `cp-order-booking-outcomes`. Kiểm xem CP đã sửa chưa; việc này không chặn S6.
+- [ ] **PR phân quyền cần Lam Dao Duc review**, ngoài người duyệt của PP.
+
 ## 1. Gộp thế nào
 
 Sáu repo dùng chung tên nhánh `feature/bach/s6-debt-batch`: `pps-deploy`, Booking, Catalogue, Search, Event Notification, client. GitHub không gộp nhiều repo vào một PR, nên có 6 PR, mỗi repo merge đúng một lần. Review vẫn ghi nhãn theo từng khối nợ.
@@ -43,13 +56,13 @@ Bước S1 đến S4: xong mỗi task code thì một agent riêng kiểm, sửa
 
 ## 3. S6 - Chuẩn bị broker
 
-- [ ] Hẹn giờ với Lam, nói rõ Kafka sẽ khởi động lại
+- [ ] Đi hết mục [[sandbox/planning/plan-milestone-2/plan-m2-30-inf-td-02-kafka-acl/03-rollout/02-deploy#⏰ Nhắc trước khi làm với Kafka (PQ-3003)|Nhắc trước khi làm với Kafka]], báo Lam trước ít nhất 30 phút
 - [ ] Làm đủ [[sandbox/planning/plan-milestone-2/plan-m2-30-inf-td-02-kafka-acl/03-rollout/01-config-and-secrets|Cấu hình và secret]]
 - [ ] Ghi lại danh sách topic và group đang có trên broker, so với bảng quyền
 - [ ] Bật nấc 1, khởi động lại Kafka, chờ `healthy`
 - [ ] Tạo 8 tài khoản mới
 - [ ] Cấp quyền theo thứ tự: CP, `pms`, `pp` cũ, rồi mới tới tài khoản mới
-- [ ] Nhờ Lam xác nhận CP vẫn gửi nhận được; xem log PMS ở Máy 5
+- [ ] Nhắn Lam khởi động lại các service CP có đọc Kafka, rồi nhờ Lam xác nhận CP vẫn gửi nhận được; xem log PMS ở Máy 5
 - [ ] Thử đăng nhập từng tài khoản mới bằng script
 
 ## 4. S7 - Thứ tự merge
@@ -70,7 +83,7 @@ Bước S1 đến S4: xong mỗi task code thì một agent riêng kiểm, sửa
 
 - [ ] Xem trên broker: không còn kết nối nào dùng `pp`
 - [ ] Gỡ quyền của `pp`, chờ 15 phút, không có lỗi
-- [ ] Hẹn Lam, bật nấc 2, khởi động lại Kafka
+- [ ] Báo Lam trước ít nhất 30 phút, vẫn trong khung 18:00 đến 23:00. Bật nấc 2, khởi động lại Kafka
 - [ ] Chạy hết [[sandbox/planning/plan-milestone-2/plan-m2-30-inf-td-02-kafka-acl/03-rollout/03-verify-on-main|Kiểm trên main]]
 - [ ] Đạt hết thì xóa tài khoản `pp` và secret `PP_KAFKA_PP_PASSWORD`
 
@@ -79,7 +92,7 @@ Bước S1 đến S4: xong mỗi task code thì một agent riêng kiểm, sửa
 > [!note] Hạn 02/01 23:59 (PQ-3002, chốt 30/12)
 > I03-TD, I05-TD, I06-TD và INF-TD-02 cùng hạn 02/01, vì merge trong một buổi. Các nợ này phải xong trước đợt test T03 đến T06 ngày 06/01.
 
-Lam chưa xác nhận bảng quyền của CP (PQ-3003) thì dừng trước S6. Khi đó vẫn merge được phần code nghiệp vụ, `pps-deploy` để lại, và các service tiếp tục dùng `pp`.
+Lam đã xác nhận bảng quyền của CP ngày 30/12 (PQ-3003, tạm chốt). Nếu không kịp làm S6 trong khung giờ của CP thì vẫn merge được phần code nghiệp vụ, `pps-deploy` để lại, và các service tiếp tục dùng `pp`.
 
 ## 🔗 Liên kết kiến thức
 - [[sandbox/planning/plan-milestone-2/plan-m2-21-sprint-6-task-breakdown/05-definition-of-done|DoD Sprint 6]]

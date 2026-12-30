@@ -44,7 +44,7 @@ Mỗi service còn được ghi vào `<topic>.dlt` của các topic `pp.*` mà n
 
 Dấu `*` chỉ để viết gọn. Script ghi đủ tên từng topic, trừ `pms` dùng tiền tố `pms.`.
 
-### Quyền của 6 tài khoản CP (bản nháp, chờ Lam xác nhận)
+### Quyền của 6 tài khoản CP (Lam xác nhận 30/12)
 
 Lấy từ code CP trên `main` (`47d436d`, 29/12) và SDD của CP, `13-backend-infrastructure-container.md` §5.2, §5.3. Dòng "Theo thiết kế" là topic có trong SDD hoặc `Topics.java` nhưng code trên `main` chưa dùng.
 
@@ -52,7 +52,7 @@ Lấy từ code CP trên `main` (`47d436d`, 29/12) và SDD của CP, `13-backend
 |---|---|---|---|
 | `cp-search-service` | Hai `rs.search.*.response`, ba `pms.search.*.response` | Hai `rs.search.*.request`, ba `pms.search.*.request` | Bắt đầu bằng `cp-search-service-` |
 | `cp-order-service` | `rs.booking.{quote,create,cancel}.response`, `rs.booking.outcome`, `cp.review.created`, `cp.review.archived` | `rs.booking.{quote,create,cancel}.request`, `cp.order.outcome` | Bắt đầu bằng `cp-order-service-`; `cp-order-booking-outcomes`, `cp-order-provider-reviews` |
-| Theo thiết kế, `cp-order-service` | `cp.membership.changed` (PR #111 đang mở); ba `pms.booking.*.response`, `pms.booking.outcome` | Ba `pms.booking.*.request`, `cp.order.confirmed`, `cp.order.cancelled` | `cp-order-memberships` (PR #111); `cp-order-pms-outcomes`, bắt đầu bằng `cp-order-service-pms-replies-` (PR #74) |
+| Theo thiết kế, `cp-order-service` | `cp.membership.changed` (PR #111 đang mở); ba `pms.booking.*.response`, `pms.booking.outcome` | Ba `pms.booking.*.request` | `cp-order-memberships` (PR #111); `cp-order-pms-outcomes`, bắt đầu bằng `cp-order-service-pms-replies-` (PR #74) |
 | `cp-review-service` | Ba `rs.rating.*.request`, `rs.booking.eligibility.response`, `cp.order.outcome`, `pms.rating.{summaries,reviews}.request`, `pms.rating.{partner-summaries,partner-reviews}.response` | Ba `rs.rating.*.response`, `rs.booking.eligibility.request`, `cp.review.created`, `cp.review.archived`, `pms.rating.{summaries,reviews}.response`, `pms.rating.{partner-summaries,partner-reviews}.request` | Bắt đầu bằng `cp-review-service` |
 | `cp-premium-service` | Chưa có trên `main` | `cp.notification.requested` | Chưa có |
 | Theo thiết kế, `cp-premium-service` | `rs.event.notification`; được tạo cả hai topic `rs.event.favorite` và `rs.event.notification` | `rs.event.favorite`, `cp.membership.changed` | `cp-premium-event-notification` (contract `03-regional-event-topics.md`) |
@@ -62,7 +62,9 @@ Lấy từ code CP trên `main` (`47d436d`, 29/12) và SDD của CP, `13-backend
 Code CP không dùng `transactional.id`. Đối chiếu broker đang chạy ngày 30/12 (chỉ xem): mọi group CP trên broker đều nằm trong bảng này; các topic "Theo thiết kế" của Premium, `pms.search.*` và `pms.booking.*` chưa có người dùng thật.
 
 > [!warning] Không cấp group chỉ theo SDD §5.3 của CP
-> Mục đó ghi mỗi tài khoản được dùng group bắt đầu bằng tên của nó. Ba group trong code không theo luật này: `cp-notification`, `cp-order-booking-outcomes`, `cp-order-provider-reviews`. Cấp thiếu thì ở nấc 2, CP ngừng gửi email và không nhận được `rs.booking.outcome`. Contract `02-booking-outcomes.md` ghi `cp-order-booking-outcome`, thiếu chữ "s" so với code đang chạy; cấp theo code và hỏi Lam trong form.
+> Mục đó ghi mỗi tài khoản được dùng group bắt đầu bằng tên của nó. Ba group trong code không theo luật này: `cp-notification`, `cp-order-booking-outcomes`, `cp-order-provider-reviews`. Cấp thiếu thì ở nấc 2, CP ngừng gửi email và không nhận được `rs.booking.outcome`. Contract `02-booking-outcomes.md` ghi `cp-order-booking-outcome`, thiếu chữ "s" so với code đang chạy; cấp theo code. Lam chốt giữ tên trong code và CP sẽ sửa contract (30/12).
+
+`cp.order.confirmed` và `cp.order.cancelled` không được cấp quyền: CP đã thay bằng `cp.order.outcome`. Ngoài 6 service, CP không có công cụ nào khác dùng các tài khoản này.
 
 PR đổi quyền trên broker cần người của cả hai team review (CP K80).
 
@@ -83,7 +85,11 @@ PR đổi quyền trên broker cần người của cả hai team review (CP K80
 | `pp-booking` | 1024 KiB | Như trên |
 | `pp-catalogue`, `pp-rating`, `pp-pms` | 256 KiB mỗi tài khoản | Như trên |
 | `pp-account`, `pp-event` | 128 KiB mỗi tài khoản | Như trên |
-| 6 tài khoản CP | Tổng 1 MiB; Lam chia cho từng tài khoản, hỏi cùng PQ-3003 | K75 |
+| `cp-review-service` | 704 KiB | K75: tổng của CP là 1 MiB; Lam đồng ý cách chia ngày 30/12 |
+| `cp-search-service` | 128 KiB | Như trên |
+| `cp-order-service` | 96 KiB | Như trên |
+| `cp-premium-service` | 48 KiB | Như trên |
+| `cp-identity-service`, `cp-notification-service` | 24 KiB mỗi tài khoản | Như trên |
 | `pms` | 5 MiB | Contract PMS phần 1 §4.2 |
 
 ## 4. Bật theo hai nấc
@@ -95,7 +101,7 @@ PR đổi quyền trên broker cần người của cả hai team review (CP K80
 
 Ở nấc 1, một topic bị khóa ngay khi có quyền đầu tiên. Vì vậy script phải cấp cho CP, `pms` và tài khoản `pp` cũ **trước**, rồi mới cấp cho tài khoản mới.
 
-Mỗi nấc cần khởi động lại broker một lần. Trong lúc đó tin của PP nằm chờ trong outbox; CP và PMS cũng mất kết nối, nên phải hẹn giờ với Lam.
+Mỗi nấc cần khởi động lại broker một lần. Trong lúc đó tin của PP nằm chờ trong outbox; CP và PMS cũng mất kết nối, nên phải hẹn giờ với Lam. CP trực từ 18:00 đến 23:00 ngày 02/01; chi tiết ở [[sandbox/planning/plan-milestone-2/plan-m2-30-inf-td-02-kafka-acl/03-rollout/02-deploy#⏰ Nhắc trước khi làm với Kafka (PQ-3003)|mục nhắc của rollout]].
 
 ## 5. Test phải có
 

@@ -16,11 +16,11 @@ updated: 2026-12-30
 
 | Đang mở | Đã chốt |
 |---|---|
-| 1 | 3 |
+| 0 | 4 |
 
 ## 📚 Danh sách
 
 | # | Note | Nội dung |
 |---|---|---|
-| 01 | [[sandbox/planning/plan-milestone-2/plan-m2-30-inf-td-02-kafka-acl/04-pending-questions/01-open-questions\|Câu hỏi mở]] | PQ-3003 |
-| 02 | [[sandbox/planning/plan-milestone-2/plan-m2-30-inf-td-02-kafka-acl/04-pending-questions/02-closed-history\|Lịch sử đã chốt]] | PQ-3001, PQ-3002, PQ-3004 |
+| 01 | [[sandbox/planning/plan-milestone-2/plan-m2-30-inf-td-02-kafka-acl/04-pending-questions/01-open-questions\|Câu hỏi mở]] | Không còn câu nào |
+| 02 | [[sandbox/planning/plan-milestone-2/plan-m2-30-inf-td-02-kafka-acl/04-pending-questions/02-closed-history\|Lịch sử đã chốt]] | PQ-3001, PQ-3002, PQ-3003 (tạm chốt), PQ-3004 |
