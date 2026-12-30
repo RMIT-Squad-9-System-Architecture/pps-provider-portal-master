@@ -159,7 +159,7 @@ Trong code, component Subscription Service gồm hai lớp: `SubscriptionService
 
 | SM | Chuyển | Điểm vào | Service | Domain Model | Ghi chú |
 |---|---|---|---|---|---|
-| SM-14 | T1 mua gói → `PENDING_PAYMENT`; T1b bấm mua lại khi đang chờ | PMS Subscription Controller | Subscription Service | PMS Subscription | Kèm SM-15 T1. Mỗi provider một gói chờ; bấm mua lại không tạo gói mới (D18-16) |
+| SM-14 | T1 mua gói → `PENDING_PAYMENT`; T1b bấm mua lại khi đang chờ | PMS Subscription Controller | Subscription Service | PMS Subscription | Kèm SM-15 T1. Mỗi provider một gói chờ; bấm mua lại dùng lại order đang chờ, chỉ tạo gói mới khi order đó không còn dùng được (D18-16) |
 | SM-14 | T2 `CAPTURED` → `ACTIVE` | PMS Subscription Controller | Subscription Service | PMS Subscription | `subscription_publication` kích hoạt SM-16 T1; gói nối tiếp thì SM-16 T3 cho phòng đang chia sẻ, phòng `WITHDRAWN` đi T1 (D18-3) |
 | SM-14 | T3 thanh toán hủy hoặc lỗi → `CANCELLED` | Controller hoặc PMS Scheduler | Subscription Service | PMS Subscription | Theo SM-15 T4, T5 |
 | SM-14 | T4 hết hạn → `EXPIRED` | PMS Scheduler | Subscription Service | PMS Subscription | Không có gói nối tiếp thì `subscription_publication` kích hoạt SM-16 T4 (D18-3); mọi thao tác liên nền tảng cũng tự kiểm `valid_to` |
