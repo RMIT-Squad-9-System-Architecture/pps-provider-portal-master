@@ -3,9 +3,9 @@ id: PLAN-M2-43
 tags: [moc, planning, milestone-2, sprint-6, technical-debt, pps]
 aliases: [PLAN-M2-43, I04-TD]
 domain: I04
-status: Draft
+status: Done
 created: 2026-12-30
-updated: 2026-12-30
+updated: 2026-12-31
 ---
 # 🧾 PLAN-M2-43 - I04-TD Nợ của Discounts (Mục lục)
 
@@ -31,7 +31,7 @@ Theo [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d2
 
 ## 📊 Trạng thái
 
-⬜ Chưa thử trên web thật. Không có PR nên không có `02-pr-review/`. Nếu phải sửa code thì theo [[sandbox/planning/plan-milestone-2/plan-m2-30-inf-td-02-kafka-acl/03-rollout/05-working-rules|Quy tắc làm code của cả đợt]].
+🟢 Xong 31/12: thử trên web thật đạt cả 4 điểm, đóng issue #313.
 
 ## 🔗 Liên kết kiến thức
 - [[sandbox/planning/plan-milestone-2/plan-m2-14-i04-discounts/08-technical-debt|Sổ nợ I04]]

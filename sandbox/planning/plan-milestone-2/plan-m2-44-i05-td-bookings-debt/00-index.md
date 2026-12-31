@@ -3,9 +3,9 @@ id: PLAN-M2-44
 tags: [moc, planning, milestone-2, sprint-6, technical-debt, pps]
 aliases: [PLAN-M2-44, I05-TD]
 domain: I05
-status: In Progress
+status: Done
 created: 2026-12-30
-updated: 2026-12-30
+updated: 2026-12-31
 ---
 # 🧾 PLAN-M2-44 - I05-TD Nợ của Bookings (Mục lục)
 
@@ -32,7 +32,7 @@ Theo [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d0
 
 ## 📊 Trạng thái
 
-🟡 Code xong 30/12, CI xanh, PR đang mở: Booking#14. Bản review nháp không còn 🔴; xem [[sandbox/planning/plan-milestone-2/plan-m2-44-i05-td-bookings-debt/02-pr-review/02-summary|Tóm tắt review]]. Còn chờ Tran Dinh Hai hoặc Tran Nhat Minh duyệt, rồi merge theo [[sandbox/planning/plan-milestone-2/plan-m2-30-inf-td-02-kafka-acl/03-rollout/02-deploy|Rollout chung của cả đợt]].
+🟢 Xong 31/12: Booking#14 đã merge, deploy và kiểm, đóng issue #314. Bước hủy booking chưa thử được vì web CP chưa mở nút hủy.
 
 ## 🔗 Liên kết kiến thức
 - [[sandbox/planning/plan-milestone-2/plan-m2-15-i05-bookings/08-technical-debt|Sổ nợ I05]]

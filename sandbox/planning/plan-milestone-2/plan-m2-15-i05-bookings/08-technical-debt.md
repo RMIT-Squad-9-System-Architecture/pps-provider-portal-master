@@ -4,7 +4,7 @@ tags: [planning, milestone-2, domain, pps]
 domain: I05
 status: In Progress
 created: 2026-12-21
-updated: 2026-12-29
+updated: 2026-12-31
 ---
 # 🧾 PLAN-M2-15 - I05 Technical Debt
 
@@ -28,11 +28,11 @@ updated: 2026-12-29
 | TD-I05-02 | Chưa chuyển tiền cho provider vào ngày nhận phòng (SM-09 T2) | Tiền giữ mãi | M2-07.5 |
 | TD-I05-03 | Báo giá chưa trừ giảm giá Premium | Khách Premium trả đủ giá | M2-07.6, Sprint 6 |
 | TD-I05-04 | Chưa dùng Redis định tuyến | Thêm một lượt đọc `booking_global` mỗi yêu cầu | Khi đo thấy chậm |
-| TD-I05-05 | Báo giá gửi lại sẽ tạo báo giá mới, không trả lại câu cũ như contract §8.3 | Thừa dòng báo giá, không giữ phòng nên vô hại | Sprint 6 |
-| TD-I05-06 | Chưa dọn `request_response`, báo giá cũ. Outbox đã tự xóa tin gửi quá 7 ngày | Bảng lớn dần | Sprint 6 |
+| TD-I05-05 | Báo giá gửi lại sẽ tạo báo giá mới, không trả lại câu cũ như contract §8.3 | Không còn | ✅ Xong 2026-12-31. [[sandbox/planning/plan-milestone-2/plan-m2-44-i05-td-bookings-debt/03-rollout/02-verify-on-main\|Bằng chứng]] |
+| TD-I05-06 | Chưa dọn `request_response`, báo giá cũ. Outbox đã tự xóa tin gửi quá 7 ngày | Không còn | ✅ Xong 2026-12-31. [[sandbox/planning/plan-milestone-2/plan-m2-44-i05-td-bookings-debt/03-rollout/02-verify-on-main\|Bằng chứng]] |
 | TD-I05-08 | Token giả ở local | Không còn | ✅ Xong 2026-12-26: dùng `pps-security-lib` |
 | TD-I05-09 | Đếm số lần thử lại của Kafka nằm trong bộ nhớ, D06 §5.3 yêu cầu lưu bền | Service khởi động lại thì đếm lại từ đầu, tin lỗi được thử thêm vài lần rồi mới cách ly | Chưa hẹn; không đổi ERD ở đợt nợ Sprint 6 (PQ-4202, 30/12) |
-| TD-I05-10 | Chưa gửi `InventoryChanged` với `status=ARCHIVED` khi phòng ngừng hoạt động (Kafka catalog) | Search vẫn ẩn phòng nhờ event của Catalogue, chỉ thừa số liệu đêm | Cùng TD-I03-03, Sprint 6 |
+| TD-I05-10 | Chưa gửi `InventoryChanged` với `status=ARCHIVED` khi phòng ngừng hoạt động (Kafka catalog) | Không còn | ✅ Xong 2026-12-31. [[sandbox/planning/plan-milestone-2/plan-m2-44-i05-td-bookings-debt/03-rollout/02-verify-on-main\|Bằng chứng]] |
 | TD-I05-11 | Đã trả (S5-45): có mã `FUNDS_RELEASED` | Không còn | Xong 2026-12-22 |
 | TD-I05-12 | `workflow_archive.note` có cột nhưng API và UI chưa có ô ghi chú | Lễ tân chưa ghi được lý do lưu trữ | Khi team cần |
 | TD-I05-13 | Relay outbox và dạng lỗi trả về giống TD-I03-13, TD-I03-14 | Không còn | ✅ Xong 2026-12-27, cùng cách với I03: [[sandbox/planning/plan-milestone-2/plan-m2-13-i03-properties-search/03-design/06-outbox-relay\|Outbox relay]] |

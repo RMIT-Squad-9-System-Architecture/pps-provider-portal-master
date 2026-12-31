@@ -4,7 +4,7 @@ tags: [planning, milestone-2, sprint-6, gantt, schedule, pps]
 aliases: [Sprint 6 Gantt, Lịch Sprint 6]
 status: In Progress
 created: 2026-12-27
-updated: 2026-12-29
+updated: 2026-12-31
 ---
 # 📅 Sprint 6 - Gantt
 
@@ -40,7 +40,7 @@ Mỗi dòng một PIC. Dòng `S6-xx` là việc mới của Sprint 6; phần Spr
 | Luong Chi Bach | **I03-TD** Nợ của Properties | 30/12 → 02/01 | S6-17 merge xong ở Catalogue |
 | Luong Chi Bach | **I05-TD** Nợ của Bookings | 02/01 | I03-TD |
 | Luong Chi Bach | **I06-TD** Nợ của Ratings | 02/01 | I03-TD |
-| Luong Chi Bach | **INF-TD-02** Quyền Kafka | 02/01 | I07 (đủ topic, S5-57) |
+| Luong Chi Bach | **INF-TD-02** Quyền Kafka 🟢 | 31/12 | I07 (đủ topic, S5-57) |
 | Luong Chi Bach | **S6-07, 08** Premium, API cho CP | 01/01 | I05-TD |
 | Luong Chi Bach | **INF-TD-04** Số đo lên Datadog | 02/01 | INF-TD-02, INF-TD-05 |
 | Luong Chi Bach | **I02** Tổng quan; **INF-TD-06** Trang `/privacy` | 02/01 | I07 (gói PMS, S5-54 có ngày 30/12) |

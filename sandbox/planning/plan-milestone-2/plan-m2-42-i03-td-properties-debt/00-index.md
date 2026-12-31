@@ -5,7 +5,7 @@ aliases: [PLAN-M2-42, I03-TD]
 domain: I03
 status: In Progress
 created: 2026-12-30
-updated: 2026-12-30
+updated: 2026-12-31
 ---
 # 🧾 PLAN-M2-42 - I03-TD Nợ của Properties & Search (Mục lục)
 
@@ -33,7 +33,7 @@ Theo [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d0
 
 ## 📊 Trạng thái
 
-🟡 Code xong 30/12, CI xanh, PR đang mở: Catalogue#9, Search#10, web#11. Bản review nháp không còn 🔴; xem [[sandbox/planning/plan-milestone-2/plan-m2-42-i03-td-properties-debt/02-pr-review/02-summary|Tóm tắt review]]. Còn chờ Tran Dinh Hai hoặc Tran Nhat Minh duyệt, rồi merge theo [[sandbox/planning/plan-milestone-2/plan-m2-30-inf-td-02-kafka-acl/03-rollout/02-deploy|Rollout chung của cả đợt]].
+🟡 Đã merge và deploy 31/12, kiểm trên `main` đạt 7 trên 9 điểm. Còn log job dọn ảnh (sáng 01/01) và thử lưu trữ phòng có booking chờ duyệt.
 
 ## 🔗 Liên kết kiến thức
 - [[sandbox/planning/plan-milestone-2/plan-m2-13-i03-properties-search/08-technical-debt|Sổ nợ I03]]

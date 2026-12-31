@@ -1,9 +1,9 @@
 ---
 id: PLAN-M2-30
 tags: [moc, planning, milestone-2, sprint-6, technical-debt, infrastructure, pps]
-status: Draft
+status: Done
 created: 2026-12-30
-updated: 2026-12-30
+updated: 2026-12-31
 ---
 # 🚢 PLAN-M2-30 - INF-TD-02 - Rollout (Mục lục)
 

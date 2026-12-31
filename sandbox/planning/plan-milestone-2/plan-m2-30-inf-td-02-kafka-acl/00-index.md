@@ -2,9 +2,9 @@
 id: PLAN-M2-30
 tags: [moc, planning, milestone-2, sprint-6, technical-debt, infrastructure, pps]
 aliases: [PLAN-M2-30, INF-TD-02 Quyền Kafka]
-status: Draft
+status: Done
 created: 2026-12-27
-updated: 2026-12-30
+updated: 2026-12-31
 ---
 # 🧾 PLAN-M2-30 - INF-TD-02 Quyền Kafka (Mục lục)
 
@@ -34,7 +34,7 @@ Theo [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d0
 
 ## 📊 Trạng thái
 
-🟡 Đang rollout. Kafka đã có phân quyền và tài khoản mới (31/12); 8 PR chưa merge, Luong Chi Bach tự merge vì không có người duyệt. Xem [[sandbox/planning/plan-milestone-2/plan-m2-30-inf-td-02-kafka-acl/03-rollout/06-next-steps|Đang ở đâu, làm gì tiếp]]. Cách làm việc: [[sandbox/planning/plan-milestone-2/plan-m2-30-inf-td-02-kafka-acl/03-rollout/05-working-rules|Quy tắc làm code của cả đợt]].
+🟢 Xong 31/12. Mỗi service một tài khoản, tài khoản chung `pp` đã khóa, quyền ngoài danh sách bị từ chối; 8 PR đã merge và deploy. Xem [[sandbox/planning/plan-milestone-2/plan-m2-30-inf-td-02-kafka-acl/03-rollout/03-verify-on-main|bằng chứng]]. Thêm topic hoặc group mới thì phải thêm vào `access.txt` trước khi deploy. Xem [[sandbox/planning/plan-milestone-2/plan-m2-30-inf-td-02-kafka-acl/03-rollout/06-next-steps|Đang ở đâu, làm gì tiếp]]. Cách làm việc: [[sandbox/planning/plan-milestone-2/plan-m2-30-inf-td-02-kafka-acl/03-rollout/05-working-rules|Quy tắc làm code của cả đợt]].
 
 ## 🔗 Liên kết kiến thức
 - [[sandbox/handoffs/handoffs-milestone-2/ho-m2-30-inf-td-02-kafka-acl/00-index|HO-M2-30 Handoff]]

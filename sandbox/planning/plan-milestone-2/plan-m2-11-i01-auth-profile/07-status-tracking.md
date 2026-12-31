@@ -4,7 +4,7 @@ tags: [planning, milestone-2, domain, pps]
 domain: I01
 status: In Progress
 created: 2026-12-21
-updated: 2026-12-24
+updated: 2026-12-31
 ---
 # PLAN-M2-11 - I01 Status Tracking
 
@@ -36,7 +36,7 @@ Cập nhật 2026-12-22 23:00. Code đã push lên 5 PR (Account #4, client #8, 
 | S5-20 | Chuyển shard khi đổi quốc gia | ✅ Done, merge và deploy 25/12 | [pps-account-service#4](https://github.com/RMIT-Squad-9-System-Architecture/pps-account-service/pull/4) | Theo D05 §5.1, §5.2, §8.1 và SM-04; hai lượt kiểm độc lập, chạy dồn hàng trăm lần chuyển không mất hay nhân đôi tài khoản |
 | S5-21 | Logo WebP lên R2 | ✅ Done, merge và deploy 25/12 | [pps-account-service#4](https://github.com/RMIT-Squad-9-System-Architecture/pps-account-service/pull/4) | Đã merge |
 | S5-22 | `ProviderChanged` qua outbox | ✅ Done, merge và deploy 25/12 | [pps-account-service#4](https://github.com/RMIT-Squad-9-System-Architecture/pps-account-service/pull/4) | Đã merge |
-| S5-23 | Kafka principal, ACL mỗi service | ➡ Làm cùng INF-TD-02 (#322) | - | Dời sang Sprint 6 (TD-M2-I1-07), Luong Chi Bach đồng ý 2026-12-24, xem [[sandbox/planning/plan-milestone-2/plan-m2-11-i01-auth-profile/08-technical-debt\|08 Technical Debt]] |
+| S5-23 | Kafka principal, ACL mỗi service | 🟢 Xong 31/12 cùng INF-TD-02 (#322) | - | Dời sang Sprint 6 (TD-M2-I1-07), Luong Chi Bach đồng ý 2026-12-24, xem [[sandbox/planning/plan-milestone-2/plan-m2-11-i01-auth-profile/08-technical-debt\|08 Technical Debt]] |
 | S5-24 | Kiểm thật chuỗi đăng nhập trên `main` | ➡ Gộp vào T01 (#327) | - | Test ở T01 |
 | S5-25 | Infra + seed 3 tài khoản mẫu | ✅ Done, merge và deploy 25/12 | [pps-deploy#27](https://github.com/RMIT-Squad-9-System-Architecture/pps-deploy/pull/27); [pps-account-service#4](https://github.com/RMIT-Squad-9-System-Architecture/pps-account-service/pull/4) | Đã merge; seed `owner.vn`, `owner.th`, `owner.global`, chỉ chạy khi có `PP_SEED_OWNER_PASSWORD` |
 

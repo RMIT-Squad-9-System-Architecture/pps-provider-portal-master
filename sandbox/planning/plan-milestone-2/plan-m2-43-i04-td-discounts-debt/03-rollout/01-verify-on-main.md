@@ -2,9 +2,9 @@
 id: PLAN-M2-43
 tags: [planning, milestone-2, sprint-6, technical-debt, pps]
 domain: I04
-status: Draft
+status: Done
 created: 2026-12-30
-updated: 2026-12-30
+updated: 2026-12-31
 ---
 # 🔎 I04-TD - Kiểm trên main
 
@@ -26,7 +26,14 @@ Hỏng bước nào thì ghi thành lỗi và **không** đóng nợ. Lỗi ph�
 
 ## Bằng chứng
 
-Chưa chạy. Ghi ảnh và giờ kiểm ở đây, rồi đổi trạng thái TD-I04-02 trong sổ nợ I04 và đóng issue #313.
+Kiểm ngày 31/12/2026, 17:50 đến 18:10, trên web thật bằng tài khoản mẫu "Sample Resort Phuket". Agent bấm trên trình duyệt của Luong Chi Bach.
+
+| # | Kết quả | Bằng chứng |
+|---|---|---|
+| 1 | 🟢 Đạt | Mọi request `/discounts` đi tới `api-pp.roomscanner.me` và trả `200` |
+| 2 | 🟢 Đạt | Tạo gói "Test 31-12" (giảm 10%): API trả `201`, tải lại trang vẫn còn |
+| 3 | 🟢 Đạt | Gán cho "Test Room 31-12", tải lại vẫn còn. Thay cho trình duyệt khác: web CP, chạy ngoài phiên của provider, hiện "Premium 10% off" ở phòng đó |
+| 4 | 🟢 Đạt | Hủy gói, tải lại: phòng về "No discount". Gói Premium Songkran có sẵn không bị đụng tới |
 
 ## 🔗 Liên kết kiến thức
 - [[sandbox/planning/plan-milestone-2/plan-m2-14-i04-discounts/08-technical-debt|Sổ nợ I04]]
