@@ -37,7 +37,7 @@ Plan của domain: [[sandbox/planning/plan-milestone-2/plan-m2-13-i03-properties
 
 ## 3. Khối nợ I03-TD
 
-🟡 · PIC Luong Chi Bach · hạn 30/12 23:59 · 11.5 h · nguồn: [[sandbox/planning/plan-milestone-2/plan-m2-13-i03-properties-search/08-technical-debt|Technical Debt]]
+🟡 · PIC Luong Chi Bach · hạn 02/01 23:59 · 11.5 h · nguồn: [[sandbox/planning/plan-milestone-2/plan-m2-13-i03-properties-search/08-technical-debt|Technical Debt]]
 
 **Trả ở Sprint 6**
 
@@ -48,7 +48,7 @@ Plan của domain: [[sandbox/planning/plan-milestone-2/plan-m2-13-i03-properties
 | TD-I03-05 | Tin lỗi vào `.dlt` ở dạng thô | Theo schema `DeadLetter` |
 | TD-I03-06 | DevOps registry thiếu biến mới | deploy #26 đã merge: ghi ngay |
 | TD-I03-10 | Chưa đổi được thứ tự ảnh, chưa dọn ảnh thừa | API đổi thứ tự ảnh (D19) và job dọn R2 |
-| TD-I03-12 | Số lần thử lại Kafka nằm trong bộ nhớ | Lưu bền theo D06 §5.3; **làm mẫu ở đây, I05 và I06 chép lại** |
+| TD-I03-12 | Số lần thử lại Kafka nằm trong bộ nhớ | **Để lại 30/12** vì phải đổi ERD (PQ-4202) |
 | TD-I03-11 | Chưa xóa được chi nhánh: tạo nhầm thì chỉ sửa, không bỏ đi được | Thêm API và nút xóa trên web. Chỉ xóa được khi không còn phòng đang hoạt động; đánh dấu đã xóa, không xóa dòng (D20 §2, SM-05 T3) |
 
 **Trả bằng task riêng:** TD-I03-07 `matchMode=ANY` chưa chạy (S6-04) · TD-I03-09 search chưa có cache (S6-06)
@@ -58,7 +58,7 @@ Plan của domain: [[sandbox/planning/plan-milestone-2/plan-m2-13-i03-properties
 ## 4. Phụ thuộc
 
 - ✅ **Đã có trên `main`:** deploy #26, Catalogue #4, Search #5
-- ➡ **Cho I05, I06:** cách lưu số lần thử lại (TD-I03-12)
+- ➡ **Cho I05, I06:** không còn, TD-I03-12 để lại (PQ-4202)
 - ⬌ **I05:** TD-I03-03 làm cùng TD-I05-10
 - ➡ **Cho I07:** event chi nhánh, phòng (S5-28, S5-29)
 

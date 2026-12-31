@@ -105,11 +105,18 @@ Provider "xóa" phòng nhưng đơn cũ vẫn phải đọc được, nên phòn
 
 | Bước | Việc | Nguồn |
 |---|---|---|
-| 1 | Booking chặn giữ chỗ mới và xác nhận không còn booking đang hoạt động | ✅ giao thức PQ-52 (2026-11-30) |
-| 2 | Một giao dịch ở shard: ghi bản archive gồm ảnh và tiện nghi, xóa khỏi phòng đang hoạt động, ghi outbox | ✅ SM-05 T2 |
-| 3 | `room_directory` chuyển sang `ARCHIVED` | ✅ D05 §5.4 |
+| 1 | Provider bấm lưu trữ. Bản sao còn booking thì Catalogue từ chối ngay. Không còn thì Catalogue gửi `ListingChanged` có `status=ARCHIVED`, trả `202`, và giữ phòng ở bảng đang hoạt động. Phòng ở trạng thái "đang chờ": sửa phòng nhận `409 ROOM_ARCHIVING` | ✅ giao thức PQ-52, PQ-4201 (2026-12-30) |
+| 2 | Booking nhận tin, ngừng nhận đơn mới cho phòng, đếm booking đang hoạt động trong database của mình rồi trả lời bằng `InventoryChanged` | ✅ PQ-52, PQ-4201 |
+| 3a | Hết booking: Booking gửi `status=ARCHIVED`. Catalogue làm một giao dịch ở shard: ghi bản archive gồm ảnh và tiện nghi, xóa khỏi phòng đang hoạt động, ghi outbox | ✅ SM-05 T2 |
+| 3b | Còn booking: Booking gửi `status=ACTIVE` và số booking. Catalogue mở lại phòng và gửi `ListingChanged` có `status=ACTIVE` | ✅ PQ-4201 |
+| 4 | Sau 3a, `room_directory` chuyển sang `ARCHIVED` | ✅ D05 §5.4 |
 
-Catalogue giữ bản sao số booking đang hoạt động để kiểm sớm, nhưng bản sao có độ trễ nên chưa đủ để bảo đảm. Hai kiểm tra bất đồng bộ vẫn có thể đua với một booking đang được tạo (D03 R5).
+Catalogue giữ bản sao số booking đang hoạt động để kiểm sớm, nhưng bản sao có độ trễ nên chưa đủ để bảo đảm (D03 R5). Vì vậy Booking là bên trả lời cuối cùng.
+
+- Phòng đang chờ khi tín hiệu `ListingChanged` mới nhất của phòng trong `outbox_message` có dấu `archiving`. Dấu này không ra Kafka. Không thêm bảng, cột hay giá trị `status` nào.
+- Đang chờ mà nhận `ACTIVE` với 0 booking thì Catalogue bỏ qua, vì Booking gửi tin đó trước khi đóng phòng.
+- Không có câu trả lời thì phòng cứ chờ. Provider bấm lưu trữ lần nữa để hỏi lại.
+- `ARCHIVED` có thể được rút lại bằng `ACTIVE`, nên service nhận tin (Search, Booking, PMS Integration) phải mở lại được phòng.
 
 ## 6. Gói giảm giá
 

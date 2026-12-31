@@ -13,7 +13,7 @@ status: approved
 
 ## 1. Catalog topic và quyền đọc/ghi
 
-Owner phụ trách schema và quản trị cấu hình topic. Producer trong bảng có quyền `Write/Describe`. Consumer có quyền `Read/Describe` trên topic và quyền `Read` trên group tương ứng. Mỗi service dùng một principal `pp-account`, `pp-catalogue`, `pp-search`, `pp-booking`, `pp-rating`, `pp-event` hoặc `pp-pms`. Operator quản trị broker cấp topic/ACL. `pp-admin` là danh tính vận hành DLT, điều tra, giữ audit và yêu cầu publisher hợp lệ phát lại. Các grant tập trung ở walkthrough D06.
+Owner phụ trách schema và quản trị cấu hình topic. Producer trong bảng có quyền `Write/Describe`. Consumer có quyền `Read/Describe` trên topic và quyền `Read` trên group tương ứng. Mỗi service dùng một principal `pp-account`, `pp-catalogue`, `pp-search`, `pp-booking`, `pp-rating`, `pp-event` hoặc `pp-pms`. Operator quản trị broker cấp topic/ACL. `pp-admin` (chưa tạo tài khoản) là danh tính vận hành DLT, điều tra, giữ audit và yêu cầu publisher hợp lệ phát lại. `pp-monitor` chỉ xem thông tin topic và group để đo tin dồn, và dùng `pp.healthcheck` để thử broker. Các grant tập trung ở walkthrough D06.
 
 | Topic | Owner | Producer | Consumer và group | Key | Partition | Cleanup và retention đề xuất | DLT | Payload và truy vết |
 |---|---|---|---|---|---|---|---|---|
@@ -33,7 +33,7 @@ Owner phụ trách schema và quản trị cấu hình topic. Producer trong b�
 | `pp.pms.booking-cancel.request` | Booking | PMS Integration | Booking (`pp-booking-requests`) | `pmsBookingId` | 3 | delete · 48 giờ | `pp.pms.booking-cancel.request.dlt` | [[#PmsBookingCancelRequest\|PmsBookingCancelRequest]] · PP-PMS-S01, SM-08/17 |
 | `pp.pms.booking-cancel.response` | PMS Integration | Booking | PMS Integration (`pp-pms-responses`) | `pmsBookingId` | 3 | delete · 48 giờ | `pp.pms.booking-cancel.response.dlt` | [[#PmsBookingCancelResponse\|PmsBookingCancelResponse]] · PP-PMS-S01, SM-08/17 |
 
-Mọi topic dùng RF 1 theo thiết kế một broker. Mỗi `<topic>.dlt` do PP vận hành, có 1 partition, `cleanup.policy=delete`, retention đề xuất 7 ngày và dùng schema [[#DeadLetter|DeadLetter]]. Consumer của topic gốc có `Write/Describe` trên đúng DLT đó. Admin vận hành đọc DLT bằng group `pp-admin-dlt`. Giữ key gốc khi key hợp lệ theo catalog, còn record có key hỏng hoặc lộ dữ liệu dùng UUID mới sinh. 15 dòng trên ánh xạ 1:1 sang 15 DLT, kể cả topic phản hồi. DLT không có DLT con.
+Mọi topic dùng RF 1 theo thiết kế một broker. Mỗi `<topic>.dlt` do PP vận hành, có 1 partition, `cleanup.policy=delete`, retention đề xuất 7 ngày và dùng schema [[#DeadLetter|DeadLetter]]. Consumer của topic gốc có `Write/Describe` trên đúng DLT đó. Khi có `pp-admin`, admin vận hành đọc DLT bằng group `pp-admin-dlt`. Giữ key gốc khi key hợp lệ theo catalog, còn record có key hỏng hoặc lộ dữ liệu dùng UUID mới sinh. 15 dòng trên ánh xạ 1:1 sang 15 DLT, kể cả topic phản hồi. DLT không có DLT con.
 
 Topic compact giữ trạng thái cuối của mỗi key bằng `cleanup.policy=compact`, với retention thời gian đề xuất `retention.ms=-1`; các segment chưa compact có thể còn phiên bản cũ. Topic `delete` hết hạn theo segment, nên 48 giờ/7 ngày là cửa sổ thiết kế. Đo lag, lưu lượng, dung lượng log active/dirty, backlog và quarantine ở M2 GĐ2. Nếu backlog `delete` vượt cửa sổ cần đối soát từ DB nghiệp vụ và bản ghi outcome. Một broker giữ cấu hình đơn giản, còn lỗi ổ đĩa/broker có thể làm mất log.
 

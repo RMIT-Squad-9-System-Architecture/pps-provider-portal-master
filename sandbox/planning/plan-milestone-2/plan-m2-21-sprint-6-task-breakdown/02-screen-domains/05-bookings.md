@@ -39,7 +39,7 @@ Plan của domain: [[sandbox/planning/plan-milestone-2/plan-m2-15-i05-bookings/0
 
 ## 3. Khối nợ I05-TD
 
-🟡 · PIC Luong Chi Bach · hạn 31/12 23:59 · 4 h · nguồn: [[sandbox/planning/plan-milestone-2/plan-m2-15-i05-bookings/08-technical-debt|Technical Debt]]
+🟡 · PIC Luong Chi Bach · hạn 02/01 23:59 · 4 h · nguồn: [[sandbox/planning/plan-milestone-2/plan-m2-15-i05-bookings/08-technical-debt|Technical Debt]]
 
 **Trả ở Sprint 6**
 
@@ -47,7 +47,7 @@ Plan của domain: [[sandbox/planning/plan-milestone-2/plan-m2-15-i05-bookings/0
 |---|---|---|
 | TD-I05-05 | Gửi lại báo giá thì tạo báo giá mới | Trả lại câu cũ như contract §8.3 |
 | TD-I05-06 | Chưa dọn `request_response`, báo giá cũ | Job dọn theo tuổi |
-| TD-I05-09 | Số lần thử lại Kafka nằm trong bộ nhớ | Chép cách của TD-I03-12 |
+| TD-I05-09 | Số lần thử lại Kafka nằm trong bộ nhớ | **Để lại 30/12** vì phải đổi ERD (PQ-4202) |
 | TD-I05-10 | Chưa gửi inventory `ARCHIVED` | **Làm cùng TD-I03-03** |
 
 **Trả bằng task riêng:** TD-I05-01 payPal giả lập (S6-10) · TD-I05-02 chưa chuyển tiền cho provider (S6-10) · TD-I05-03 báo giá chưa trừ Premium (S6-07)
@@ -60,7 +60,7 @@ Plan của domain: [[sandbox/planning/plan-milestone-2/plan-m2-15-i05-bookings/0
 
 - ⬅ **Cần I04:** S5-40 cho S6-07
 - ⬅ **Cần hạ tầng:** INF-TD-01 cho S6-10
-- ⬅ **Cần I03:** TD-I03-12, TD-I03-03 cho TD-I05-09, TD-I05-10
+- ⬅ **Cần I03:** TD-I03-03 cho TD-I05-10
 - ➡ **Cho I07:** nhận booking (S5-44) cho S6-14
 
 ## 🔗 Liên kết kiến thức

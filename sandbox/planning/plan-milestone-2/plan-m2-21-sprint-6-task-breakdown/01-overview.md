@@ -4,7 +4,7 @@ tags: [planning, milestone-2, sprint-6, overview, pps]
 aliases: [PLAN-M2-21 Overview, Sprint 6 Overview]
 status: In Progress
 created: 2026-12-27
-updated: 2026-12-29
+updated: 2026-12-31
 ---
 # 🧭 PLAN-M2-21 Overview - Sprint 6
 
@@ -17,7 +17,7 @@ updated: 2026-12-29
 
 | Phần | Trạng thái | Còn thiếu |
 |---|---|---|
-| I01 | ✅ 18/20 task, merge và deploy 25/12 | S5-24 chuyển vào T01; S5-23 nằm trong I01-TD |
+| I01 | ✅ 18/20 task, merge và deploy 25/12 | S5-24 chuyển vào T01; S5-23 xong 31/12 cùng INF-TD-02 |
 | I03, I04, I05, I06 | ✅ 26/26 task, 7 PR đã merge, deploy xanh 27/12 | Kiểm trên `main` theo [[sandbox/planning/plan-milestone-2/plan-m2-13-i03-properties-search/06-rollout/05-release-all-domains\|hướng dẫn chung I03 → I06]] |
 | I07 | ⬜ 0/4, chưa có nhánh hay PR nghiệp vụ trên GitHub (hạn 27/12 12:00) | Cả 4 task |
 | I02 | ⬜ 0/2, chưa giao | Cả 2 task |

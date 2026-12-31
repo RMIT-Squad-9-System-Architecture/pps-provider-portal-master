@@ -27,6 +27,7 @@ updated: 2026-12-29
 | 05 | [[sandbox/planning/plan-milestone-2/plan-m2-24-t03-test-properties/05-defects\|Lỗi và bản fix]] | Lỗi, PR fix, kết quả thử lại |
 | 06 | [[sandbox/planning/plan-milestone-2/plan-m2-24-t03-test-properties/06-status-tracking\|Status Tracking]] | Trạng thái và checklist Done |
 | 07 | [[sandbox/planning/plan-milestone-2/plan-m2-24-t03-test-properties/07-technical-debt\|Technical Debt]] | Việc trễ, rủi ro còn lại |
+| 08 | [[sandbox/planning/plan-milestone-2/plan-m2-24-t03-test-properties/08-df-01-archive-needs-refresh\|DF-01]] | Lưu trữ phòng xong phải tải lại trang |
 
 ## 📊 Trạng thái
 

@@ -4,7 +4,7 @@ tags: [planning, milestone-2, domain, pps]
 domain: I01
 status: In Progress
 created: 2026-12-21
-updated: 2026-12-25
+updated: 2026-12-31
 ---
 # PLAN-M2-11 - I01 Technical Debt
 
@@ -35,7 +35,7 @@ updated: 2026-12-25
 
 | ID | Việc | Hiện trạng | Lý do | Rủi ro | Xong khi | Ai |
 |---|---|---|---|---|---|---|
-| TD-M2-I1-07 | S5-23: mỗi service một Kafka principal, ACL theo topic | Mọi service còn dùng user chung `pp` (`machines/m1`, `m2` `compose.yaml` của `pps-deploy`) | Mức 🟡 được trễ sang Sprint 6 theo PLAN-M2-08; phải đụng broker Máy 4 dùng chung với CP | Một service bị lộ hoặc lỗi ghi được vào mọi topic của PP | Kiểm của S5-23 ở [[sandbox/planning/plan-milestone-2/plan-m2-08-sprint-5-task-breakdown/02-screen-domains/01-auth-profile\|PLAN-M2-08 I01]]: principal của Rating ghi vào topic booking bị từ chối | Tran Nhat Minh |
+| TD-M2-I1-07 | 🟢 Đã trả 31/12 cùng INF-TD-02. S5-23: mỗi service một Kafka principal, ACL theo topic | Mọi service còn dùng user chung `pp` (`machines/m1`, `m2` `compose.yaml` của `pps-deploy`) | Mức 🟡 được trễ sang Sprint 6 theo PLAN-M2-08; phải đụng broker Máy 4 dùng chung với CP | Một service bị lộ hoặc lỗi ghi được vào mọi topic của PP | Kiểm của S5-23 ở [[sandbox/planning/plan-milestone-2/plan-m2-08-sprint-5-task-breakdown/02-screen-domains/01-auth-profile\|PLAN-M2-08 I01]]: principal của Rating ghi vào topic booking bị từ chối | Luong Chi Bach (từ 2026-12-30, [[sandbox/planning/plan-milestone-2/plan-m2-30-inf-td-02-kafka-acl/04-pending-questions/02-closed-history\|PQ-3001]]) |
 
 Ghi song song ở [[sandbox/planning/plan-milestone-2/plan-m2-07-repo-and-infra-rollout/06-technical-debt|PLAN-M2-07 Technical Debt]] (TD-M2-I1-07). ACL chỉ có hiệu lực khi broker đã bật authorizer (TD-06).
 

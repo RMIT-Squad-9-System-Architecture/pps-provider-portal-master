@@ -33,9 +33,10 @@ Plan của domain: [[sandbox/planning/plan-milestone-2/plan-m2-11-i01-auth-profi
 | Mã | Nợ | Cách trả, xong khi |
 |---|---|---|
 | TD-M2-I1-02 | Chưa kiểm tay Eureka, lỗi trên form, stack local | Kiểm tay từng mục, ghi kết quả |
-| TD-M2-I1-07 | Mọi service dùng chung user Kafka `pp` (S5-23) | Mỗi service một principal, rồi bật authorizer **cùng INF-TD-02**; Luong Chi Bach làm phần broker và báo CP trước |
 | TD-M2-I1-09 | Eureka chưa có TLS | Review, merge deploy #29 và Discovery #6; cấp chứng chỉ; bật lần lượt 3 công tắc |
 | TD-M2-I1-10 | Gateway không có timeout khi client gửi dở body | Đặt timeout đọc request; client treo bị ngắt |
+
+**Chuyển đi:** TD-M2-I1-07 tài khoản Kafka riêng cho từng service, do Luong Chi Bach làm cùng INF-TD-02 từ 30/12 ([[sandbox/planning/plan-milestone-2/plan-m2-30-inf-td-02-kafka-acl/04-pending-questions/02-closed-history|PQ-3001]])
 
 **Đã trả:** TD-M2-I1-01 circuit breaker, health check từng instance (Gateway #5 merge 25/12; phần diễn tập nằm ở T01) · TD-M2-I1-04 hạn thời gian khi đổi quốc gia (Account #4 merge 25/12)
 
@@ -44,7 +45,7 @@ Plan của domain: [[sandbox/planning/plan-milestone-2/plan-m2-11-i01-auth-profi
 ## 3. Phụ thuộc
 
 - ➡ **Cho mọi domain:** route, security filter, `ProviderChanged` đã có trên `main`
-- ⬌ **INF-TD-02 của hạ tầng:** principal xong mới bật authorizer; topic của I07 (S5-57) phải có trước khi viết ACL
+- ⬌ **INF-TD-02 của hạ tầng:** tài khoản riêng (TD-M2-I1-07) nay nằm trong INF-TD-02; topic của I07 (S5-57) phải có trước khi viết ACL
 
 ## 🔗 Liên kết kiến thức
 - [[sandbox/planning/plan-milestone-2/plan-m2-08-sprint-5-task-breakdown/02-screen-domains/01-auth-profile|I01 ở Sprint 5]] (chi tiết task S5)

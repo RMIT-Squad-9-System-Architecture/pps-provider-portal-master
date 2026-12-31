@@ -4,7 +4,7 @@ tags: [planning, milestone-2, sprint-6, dependencies, pps]
 aliases: [Sprint 6 Dependencies, PLAN-M2-21 Dependencies]
 status: In Progress
 created: 2026-12-27
-updated: 2026-12-29
+updated: 2026-12-31
 ---
 # 🔗 Sprint 6 - Phụ thuộc và thứ tự làm
 
@@ -26,13 +26,12 @@ updated: 2026-12-29
 | I02 Tổng quan | I07 PMS | Trạng thái gói PMS | Chưa có |
 | I05 Bookings | I04 Discounts | Gói giảm giá để trừ tiền | Đã có event |
 | I05 Bookings | INF-TD-01 | Tài khoản PayPal Sandbox | 🟢 Xong 29/12, server đã nối PayPal Sandbox thật |
-| I05-TD | I03-TD | Cách lưu số lần thử lại Kafka (TD-I03-12) | Chưa làm |
-| I06-TD | I03-TD | Cũng cách lưu đó | Chưa làm |
-| I01-TD | INF-TD-02 | Bật quyền Kafka, cùng lúc với TD-M2-I1-07 | Chưa bật |
-| INF-TD-02 | I07 PMS | Đủ topic của I07 rồi mới bật quyền, báo CP trước | Topic của I07 chưa có |
+| I05-TD | I03-TD | Lưu trữ phòng: TD-I05-10 làm cùng TD-I03-03 (PQ-4201) | Chưa làm |
+| I06-TD | I03-TD | Không còn: cách lưu số lần thử lại để lại trong sổ nợ (PQ-4202) | Bỏ 30/12 |
+| INF-TD-02 | I07 PMS | Topic mới của I07 phải thêm vào `access.txt` trước khi deploy | 🟢 Quyền đã bật 31/12 |
 | INF-TD-04 | I03, I05 | Search, Kafka, outbox chạy trên `main` thì mới có gì để đo | ✅ Đã lên `main` 27/12 |
 | INF-TD-04 | INF-TD-05 | Biết gói Datadog cho gửi bao nhiêu số đo riêng | Xong 29/12: gói sinh viên, 10 máy; trang của gói không ghi mức số đo riêng |
-| INF-TD-04 | INF-TD-02 | Tài khoản Kafka chỉ đọc để đo tin dồn | Chưa có |
+| INF-TD-04 | INF-TD-02 | Tài khoản Kafka chỉ đọc để đo tin dồn | 🟢 Đã tạo `pp-monitor` 31/12, chưa dùng thử |
 | T01 → T06 | **Mọi khối nợ**, kể cả INF-TD-11, và mọi việc của I01 → I06 | Test một đợt, không phải thử lại vì nợ trả sau (chốt 29/12) | Xem [[sandbox/planning/plan-milestone-2/plan-m2-21-sprint-6-task-breakdown/09-testing-tasks/00-index\|Testing Tasks]] |
 | TD-2901 | INF-TD-01 | Code gọi PayPal của Booking để thêm test | 🟢 Bắt đầu được (29/12) |
 | TD-2903 | INF-TD-01 | Hàm `refundedByHand` có sẵn trong Booking | 🟢 Bắt đầu được (29/12) |
