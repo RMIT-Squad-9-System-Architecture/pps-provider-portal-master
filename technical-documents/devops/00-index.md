@@ -114,7 +114,7 @@ Thêm khi viết `pps-deploy/machines/` (S1-05) và cấu hình `prod` của 9 r
 
 ### Biến của Shared PMS (PC-08, 2026-12-29)
 
-Code ở `pps-deploy` [PR #32](https://github.com/RMIT-Squad-9-System-Architecture/pps-deploy/pull/32), đang chờ review. User SCRAM `pms` đã tạo trên broker Máy 4 ngày 2026-12-29 và kiểm từ Máy 5 (đăng nhập, ghi, đọc `pms.healthcheck`); các biến chưa được đưa lên Máy 5 (card PC-09). Broker chưa bật authorizer nên chưa có ACL (INF-TD-02). Tên `PMS_*` do code `pms-service` quy định. `SPRING_PROFILES_ACTIVE` của `pms-1`, `pms-2` là `prod`; `PMS_DB_PASSWORD` ghi ở bảng trên.
+PC-08 ở `pps-deploy` [PR #32](https://github.com/RMIT-Squad-9-System-Architecture/pps-deploy/pull/32) (merge 2026-12-29); broker Squad 4, Squad 10 và phần khóa cổng public ở [PR #37](https://github.com/RMIT-Squad-9-System-Architecture/pps-deploy/pull/37) (PC-09). User SCRAM `pms` đã tạo trên broker Máy 4 ngày 2026-12-29 và kiểm từ Máy 5 (đăng nhập, ghi, đọc `pms.healthcheck`). Broker Máy 4 chưa bật authorizer nên chưa có ACL (INF-TD-02). Tên `PMS_*` do code `pms-service` quy định. `SPRING_PROFILES_ACTIVE` của `pms-1`, `pms-2` là `prod`; `PMS_DB_PASSWORD` ghi ở bảng trên.
 
 | Variable | Purpose | Environment/scope | Required | Source/owner | Value constraints/default | Secret? | Change impact |
 |---|---|---|---|---|---|---|---|
@@ -123,7 +123,10 @@ Code ở `pps-deploy` [PR #32](https://github.com/RMIT-Squad-9-System-Architectu
 | `PMS_KAFKA_SQUAD9_USERNAME` | User SCRAM của PMS trên broker Squad 9 | Máy 5 | Bắt buộc | Cố định trong compose | `pms` | Không | Đổi tên thì phải tạo user mới trên broker |
 | `PMS_KAFKA_SQUAD9_PASSWORD` | Mật khẩu SCRAM của user `pms` | `.env` Máy 4 (vào container Kafka dưới tên `SHARED_PMS_PASSWORD`) và Máy 5 (`ENV_M5`) | Bắt buộc | `gen-secrets.sh m4`; PIC PMS Tran Nhat Minh | Ngẫu nhiên, hai máy giống nhau; broker chỉ giữ bản băm nên không đọc lại được | **Có** | Đổi thì đặt lại user bằng `kafka-configs.sh` hoặc `create-users.sh`, rồi deploy lại PMS |
 | `PMS_KAFKA_SQUAD9_TRUSTSTORE` | Đường dẫn file CA dạng PEM trong container | Máy 5 | Bắt buộc | Cố định trong compose | `/etc/pps/tls/ca.crt`, nội dung từ `PP_INTERNAL_CA_CERT` | Không | Đổi CA thì deploy lại PMS |
-| `PMS_KAFKA_SQUAD10_*` / `PMS_KAFKA_SQUAD4_*` (`BOOTSTRAP_SERVERS`, `USERNAME`, `PASSWORD`, `TRUSTSTORE`) | Broker của Squad 10 và Squad 4 | Máy 5 | Tùy chọn: bỏ trống thì PMS không nối squad đó | Team 20, Squad 4 gửi riêng | Chưa truyền trong compose Máy 5 | **Có** (`PASSWORD`) | Thêm squad thì sửa compose và `ENV_M5` rồi deploy lại PMS |
+| `PMS_KAFKA_SQUAD10_BOOTSTRAP_SERVERS` / `PMS_KAFKA_SQUAD4_BOOTSTRAP_SERVERS` | Broker của Squad 10 và Squad 4 | `.env` Máy 5 (`ENV_M5`) | Tùy chọn: bỏ trống thì PMS không nối squad đó | Squad gửi riêng | `<host>:<cổng>`, `SASL_SSL`; không ghi giá trị vào repo | Không (gửi riêng, không commit) | Đổi giá trị thì cập nhật `ENV_M5` rồi deploy lại PMS |
+| `PMS_KAFKA_SQUAD10_PASSWORD` / `PMS_KAFKA_SQUAD4_PASSWORD` | Mật khẩu SCRAM của user `pms` trên broker squad đó | `.env` Máy 5 (`ENV_M5`) | Bắt buộc khi nối squad đó | Squad gửi riêng | Theo squad cấp | **Có** | Squad đổi mật khẩu thì cập nhật `ENV_M5` rồi deploy lại PMS |
+| `PMS_KAFKA_SQUAD10_CA_CERT` / `PMS_KAFKA_SQUAD4_CA_CERT` | CA của broker squad đó, dạng PEM | `.env` Máy 5 (`ENV_M5`) | Bắt buộc khi broker dùng CA riêng | `build-env.sh` đọc `.secrets/squad<n>/ca.pem` | Nội dung PEM; Compose ghi ra `/etc/pps/tls/squad<n>-ca.crt` | Không | Squad đổi CA thì deploy lại PMS |
+| `PMS_KAFKA_SQUAD10_USERNAME` / `PMS_KAFKA_SQUAD4_USERNAME`, `PMS_KAFKA_SQUAD10_TRUSTSTORE` / `PMS_KAFKA_SQUAD4_TRUSTSTORE` | User SCRAM và đường dẫn file CA trong container | Máy 5 | Cố định trong compose | `machines/m5/compose.yaml` | `pms`; `/etc/pps/tls/squad<n>-ca.crt` | Không | Squad đổi tên user thì sửa compose |
 
 ### Eureka qua HTTPS (2026-12-25, chưa merge, mặc định tắt)
 
