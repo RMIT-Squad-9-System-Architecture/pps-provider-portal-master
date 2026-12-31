@@ -14,15 +14,15 @@ updated: 2026-12-30
 
 ## ⏰ Nhắc trước khi làm với Kafka (PQ-3003)
 
-> [!warning] PQ-3003 mới tạm chốt ngày 30/12
-> Luong Chi Bach tạm chốt theo [[sandbox/planning/plan-milestone-2/plan-m2-30-inf-td-02-kafka-acl/05-communicate/02-form|form CP đã điền]]. **Trước khi bắt đầu S6, Claude nhắc lại mục này và Luong Chi Bach xác nhận lần cuối.**
+> [!success] PQ-3003 đã xác nhận lần cuối ngày 31/12
+> Luong Chi Bach chốt theo [[sandbox/planning/plan-milestone-2/plan-m2-30-inf-td-02-kafka-acl/05-communicate/02-form|form CP đã điền]]. Vẫn báo Lam trước 30 phút và chờ trả lời trước mỗi lần khởi động lại Kafka.
 
 - [ ] **Giờ làm:** form ghi CP trực 18:00 đến 23:00 ngày 02/01. Ngày 30/12 Luong Chi Bach cho biết khung này chỉ ghi cho có, Lam Dao Duc hỗ trợ được bất cứ lúc nào. Vì vậy PP làm được ngay khi code xong. Vẫn báo Lam Dao Duc trước mỗi lần khởi động lại Kafka ít nhất 30 phút và chờ Lam trả lời.
 - [ ] **Code của S4 phải xong trước S6.** Hạn của cả đợt vẫn là 02/01. Script đã viết ngày 30/12, ở nhánh `feature/bach/s6-kafka-acl`.
 - [ ] **Ở S6, đóng tài khoản CP xong thì nhắn Lam Dao Duc** kiểm các luồng của CP. CP không phải khởi động lại service nào, trừ khi log có dòng bị từ chối.
-- [ ] **So lại bảng quyền với code CP mới nhất.** Lam Dao Duc xác nhận trên code `47d436d` và PR #74, #111. Ngày 30/12 đã so lại với `20bb556`: vẫn khớp. Trước S6 so thêm một lần nữa.
+- [x] **So lại bảng quyền với code CP mới nhất.** Ngày 31/12 so với `4e9ab7d`: vẫn khớp. Lam Dao Duc xác nhận trên code `47d436d` và PR #74, #111. Ngày 30/12 đã so lại với `20bb556`: vẫn khớp.
 - [ ] **CP sửa contract** cho đúng tên group `cp-order-booking-outcomes`: file `cp-provided/02-booking-outcomes.md` dòng 11 thiếu chữ "s" trên `main`. Ngày 30/12 Luong Chi Bach bảo Claude sửa hộ; đã sửa ở máy, **chưa tạo PR**. Đây là file của CP, nên Lam Dao Duc phải duyệt PR trước **18:00 ngày 01/01**, hạn của bản contract cho Milestone 2. Việc này không chặn S6, vì script cấp quyền theo tên trong code.
-- [ ] **PR phân quyền cần Lam Dao Duc review**, ngoài người duyệt của PP.
+- [x] ~~PR phân quyền cần Lam Dao Duc review~~ Bỏ ngày 31/12: Luong Chi Bach tự merge. Xem [[sandbox/planning/plan-milestone-2/plan-m2-30-inf-td-02-kafka-acl/03-rollout/06-next-steps|Đang ở đâu, làm gì tiếp]].
 
 ## 📄 Contract có phải sửa không?
 
@@ -77,12 +77,12 @@ Bước S1 đến S4: xong mỗi task code thì một agent riêng kiểm, sửa
 
 Lý do của thứ tự này: [[sandbox/planning/plan-milestone-2/plan-m2-30-inf-td-02-kafka-acl/01-design|Design]] §4. Dòng có ⏸ phải chờ Luong Chi Bach đồng ý ngay lúc đó.
 
-- [ ] Đi hết mục [[sandbox/planning/plan-milestone-2/plan-m2-30-inf-td-02-kafka-acl/03-rollout/02-deploy#⏰ Nhắc trước khi làm với Kafka (PQ-3003)|Nhắc trước khi làm với Kafka]], báo Lam trước ít nhất 30 phút
-- [ ] Làm đủ [[sandbox/planning/plan-milestone-2/plan-m2-30-inf-td-02-kafka-acl/03-rollout/01-config-and-secrets|Cấu hình và secret]]
-- [ ] Ghi lại topic, group và tin dồn đang có trên broker, so với danh sách quyền
-- [ ] ⏸ Tráo file, bật nấc 1, khởi động lại Kafka bằng `docker compose up -d --wait kafka`. Không dùng `docker compose restart`: lệnh đó không đọc lại `.env`
-- [ ] Chạy `open` cho 8 tài khoản cũ ngay sau đó, rồi tìm dòng bị từ chối trong log
-- [ ] Tạo 8 tài khoản mới (chỉ nêu tên tài khoản mới, không ghi lại mật khẩu của CP và `pms`), `grant`, `check`
+- [x] Đi hết mục [[sandbox/planning/plan-milestone-2/plan-m2-30-inf-td-02-kafka-acl/03-rollout/02-deploy#⏰ Nhắc trước khi làm với Kafka (PQ-3003)|Nhắc trước khi làm với Kafka]], báo Lam trước ít nhất 30 phút
+- [x] Làm đủ (trừ mật khẩu `pms`, không chặn) [[sandbox/planning/plan-milestone-2/plan-m2-30-inf-td-02-kafka-acl/03-rollout/01-config-and-secrets|Cấu hình và secret]]
+- [x] Ghi lại topic, group và tin dồn đang có trên broker, so với danh sách quyền
+- [x] ⏸ Tráo file, bật nấc 1, khởi động lại Kafka bằng `docker compose up -d --wait kafka`. Không dùng `docker compose restart`: lệnh đó không đọc lại `.env`
+- [x] Chạy `open` cho 8 tài khoản cũ ngay sau đó, rồi tìm dòng bị từ chối trong log
+- [x] Tạo 8 tài khoản mới (chỉ nêu tên tài khoản mới, không ghi lại mật khẩu của CP và `pms`), `grant`, `check`
 - [ ] `watch on` tối đa một giờ; nhờ Lam đi qua các luồng của CP; chạy `audit "<giờ UTC lúc watch on>"`, lưu kết quả, `watch off`
 - [ ] ⏸ `close` từng tài khoản CP rồi `pms`, sau mỗi tài khoản xem log và tin dồn. Lỗi thì `open` lại
 - [ ] Lam xác nhận CP vẫn gửi nhận được; xem log PMS ở Máy 5
@@ -104,7 +104,7 @@ Lý do của thứ tự này: [[sandbox/planning/plan-milestone-2/plan-m2-30-inf
 ### PR phân quyền (PR thứ 8)
 
 - [ ] Trong buổi merge không push thêm vào PR này: test Kafka chiếm máy CI, làm các lần deploy phải chờ
-- [ ] S6 đã đạt; `ENV_M1`, `ENV_M2` đã có mật khẩu mới. Merge khi chưa có thì mọi lần deploy lên Máy 1, Máy 2 sẽ dừng với lỗi thiếu biến
+- [x] Tài khoản, quyền đã có trên Kafka; `ENV_M1`, `ENV_M2` đã có mật khẩu mới (31/12). Không phải chờ đóng quyền CP. Merge khi chưa có thì mọi lần deploy lên Máy 1, Máy 2 sẽ dừng với lỗi thiếu biến
 - [ ] Merge, rồi deploy lại **từng** service với tag đang chạy: Account, Catalogue, Search, Booking, Rating, Event Notification, PMS Integration. Account và PMS Integration không có code mới trong đợt này, tag đang chạy là `sha-7985948` và `sha-7718741`. Xem log và tin dồn của service này xong mới sang service sau
 - [ ] Sai mật khẩu thì deploy lại tag cũ **không** cứu được, vì compose mới vẫn còn. Phải revert PR rồi deploy lại
 
@@ -123,7 +123,7 @@ Lý do của thứ tự này: [[sandbox/planning/plan-milestone-2/plan-m2-30-inf
 > [!note] Hạn 02/01 23:59 (PQ-3002, chốt 30/12)
 > I03-TD, I05-TD, I06-TD và INF-TD-02 cùng hạn 02/01, vì merge trong một buổi. Các nợ này phải xong trước đợt test T03 đến T06 ngày 06/01.
 
-Lam đã xác nhận bảng quyền của CP ngày 30/12 (PQ-3003, tạm chốt). Nếu chưa làm được S6 thì vẫn merge 7 PR nghiệp vụ; PR phân quyền để lại, và các service tiếp tục dùng `pp`.
+Lam đã xác nhận bảng quyền của CP ngày 30/12 (PQ-3003, xác nhận lần cuối 31/12). Nếu chưa làm được S6 thì vẫn merge 7 PR nghiệp vụ; PR phân quyền để lại, và các service tiếp tục dùng `pp`.
 
 ## 🔗 Liên kết kiến thức
 - [[sandbox/handoffs/handoffs-milestone-2/ho-m2-30-inf-td-02-kafka-acl/02-permission-list/01-permission-list|Danh sách quyền Kafka và giải thích]]

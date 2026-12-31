@@ -121,5 +121,13 @@ Kiểm riêng từng khối nợ: [[sandbox/planning/plan-milestone-2/plan-m2-42
 |---|---|---|
 | 30/12 | A1, A3: xem Kafka ở Máy 4, không đổi gì | 8 tài khoản cũ; mọi group có trong danh sách quyền; topic cũng vậy, trừ `pp.healthcheck` và hai topic nội bộ. Chưa ghi số lỗi trong log của các service |
 | 31/12 | Tạo 8 mật khẩu `pp-*` trên laptop, ghi vào env pool | Tám giá trị khác nhau, khác mật khẩu `pp`. Chưa đưa lên máy nào, chưa đổi GitHub secret |
+| 31/12 | A1: đếm lỗi trong log service | 10 container của PP và 2 container PMS: 0 dòng ERROR. PMS ở Máy 5 chạy bản 17/12, chưa nối Kafka |
+| 31/12 | A2: sao lưu cấu hình Kafka ở Máy 4, chép bản mới vào thư mục tạm | Bản sao giống hệt bản đang chạy; `docker compose config` của bản mới đạt. Kafka chưa khởi động lại |
+| 31/12 | Đổi `ENV_M1`, `ENV_M2` | Chỉ thêm biến mới, giá trị cũ giữ nguyên. Mật khẩu `pp-account` đã tạo lại một lần vì lỡ hiện trong phiên làm việc, trước khi có hiệu lực |
+| 31/12 | So lại code CP `4e9ab7d` với `20bb556` | Không đổi topic, group hay cấu hình Kafka |
+| 31/12 01:53 | Khởi động lại Kafka lần 1 với `KAFKA_ALLOW_UNLISTED=true`, Lam và Luong Chi Bach đã đồng ý | Khỏe lại sau 19 giây. `open` 8 tài khoản cũ xong lúc 01:53:57. Mọi group nối lại như trước, 10 container PP không có lỗi, không dòng nào bị từ chối |
+| 31/12 01:57 | Tạo 8 tài khoản mới, `grant`, `check`, `watch on` | 226 quyền, 14 giới hạn, không thừa không thiếu. Audit lần đầu: CP không có dòng ngoài danh sách; chỉ có `pp`, đúng dự kiến |
+| 31/12 08:28 | `audit` từ 01:57 đến 08:23, rồi `watch off` | CP không có dòng nào ngoài danh sách; ngoài ra chỉ có `pp` (77 dòng) và các lần từ chối do bài thử tài khoản. Log bật hơn 6 tiếng thay vì tối đa 1 tiếng, vì phiên làm việc bị gián đoạn; chiếm 2,3 GB, đĩa còn trống 37 GB. Chưa có dòng nào của `cp-identity-service` và `pms` trong lần xem đầu, cần Lam thử luồng tài khoản |
+| 31/12 08:35 | `check-kafka-access.sh` từ Máy 1 | 7 tài khoản service của PP đạt 35/35 câu: đăng nhập được, thấy topic của mình, bị từ chối ở chỗ khác. Chưa thử `pp-monitor` và `pms`. Group trên Kafka giống hệt trước khi khởi động lại |
 
 Các mục còn lại chưa chạy. Mỗi mục ghi: giờ chạy, đạt hay không, kết quả rút gọn (không có mật khẩu, IP), và xác nhận của Lam.

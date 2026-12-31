@@ -34,7 +34,7 @@ Theo [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d0
 
 ## 📊 Trạng thái
 
-🟡 Code xong 30/12, PR [pps-deploy#35](https://github.com/RMIT-Squad-9-System-Architecture/pps-deploy/pull/35) đang mở, chờ Lam Dao Duc và một reviewer của PP duyệt. Chưa đổi gì trên broker. PQ-3003 tạm chốt 30/12 theo câu trả lời của Lam. ⏰ Trước S6 phải đọc [[sandbox/planning/plan-milestone-2/plan-m2-30-inf-td-02-kafka-acl/03-rollout/02-deploy#⏰ Nhắc trước khi làm với Kafka (PQ-3003)|mục nhắc của rollout]]. Cách làm việc: [[sandbox/planning/plan-milestone-2/plan-m2-30-inf-td-02-kafka-acl/03-rollout/05-working-rules|Quy tắc làm code của cả đợt]].
+🟡 Đang rollout. Kafka đã có phân quyền và tài khoản mới (31/12); 8 PR chưa merge, Luong Chi Bach tự merge vì không có người duyệt. Xem [[sandbox/planning/plan-milestone-2/plan-m2-30-inf-td-02-kafka-acl/03-rollout/06-next-steps|Đang ở đâu, làm gì tiếp]]. Cách làm việc: [[sandbox/planning/plan-milestone-2/plan-m2-30-inf-td-02-kafka-acl/03-rollout/05-working-rules|Quy tắc làm code của cả đợt]].
 
 ## 🔗 Liên kết kiến thức
 - [[sandbox/handoffs/handoffs-milestone-2/ho-m2-30-inf-td-02-kafka-acl/00-index|HO-M2-30 Handoff]]

@@ -45,11 +45,11 @@ Script và biến dưới đây nằm trong nhánh `feature/bach/s6-kafka-acl` c
 Claude chạy khi Luong Chi Bach đã cho phép (AGENTS §3f.11). Mật khẩu đi thẳng từ env pool sang `.env` và GitHub secret, không hiện ra màn hình. Riêng file env pool dùng chung của team thì Luong Chi Bach cập nhật.
 
 - [x] Tạo 8 mật khẩu mới bằng `scripts/gen-secrets.sh m4`, rồi ghi vào env pool (31/12, trên laptop của Luong Chi Bach)
-- [ ] Lấy `PMS_KAFKA_SQUAD9_PASSWORD` đang dùng ở Máy 5 về `.secrets/m4.env`. Laptop chưa có giá trị này, nên **chạy `gen-secrets.sh m4` lúc này sẽ tạo mật khẩu mới, lệch với Shared PMS**. Ngày 31/12 đã bỏ qua dòng này khi tạo
-- [ ] Tạo lại env của Máy 1, Máy 2, Máy 4 bằng `scripts/build-env.sh`
-- [ ] Cập nhật secret `ENV_M1`, `ENV_M2` của `pps-deploy`
-- [ ] So mã băm mật khẩu giữa ba file env, không in giá trị
-- [ ] Chép file mới vào **thư mục tạm** ở Máy 4, sao lưu `compose.yaml`, `.env` và `kafka/` đang dùng. Chỉ tráo file ngay trước lệnh khởi động lại: container cũ mà khởi động với file mới thì không chạy được
+- [ ] Xin Tran Nhat Minh giá trị `PMS_KAFKA_SQUAD9_PASSWORD` rồi ghi vào `.secrets/m4.env`. Ngày 31/12 đã xem Máy 5: PMS đang chạy bản 17/12, chưa có biến Kafka nào, nên không lấy được ở đó. Việc này **không chặn S6**: để trống thì script không tạo lại `pms`, tài khoản đang có trên Kafka giữ nguyên. Laptop chưa có giá trị này, nên **chạy `gen-secrets.sh m4` lúc này sẽ tạo mật khẩu mới, lệch với Shared PMS**. Ngày 31/12 đã bỏ qua dòng này khi tạo
+- [x] Tạo lại env của Máy 1, Máy 2 bằng `scripts/build-env.sh` (31/12). **Máy 4 không dùng script**: 6 mật khẩu CP trên server khác bản laptop, nên lấy `.env` đang chạy rồi thêm 10 biến mới
+- [x] (31/12) Cập nhật secret `ENV_M1`, `ENV_M2` của `pps-deploy`
+- [x] (31/12) So mã băm mật khẩu giữa ba file env, không in giá trị
+- [x] (31/12: `~/kafka-acl-staging`, `~/kafka-acl-backup`) Chép file mới vào **thư mục tạm** ở Máy 4, sao lưu `compose.yaml`, `.env` và `kafka/` đang dùng. Chỉ tráo file ngay trước lệnh khởi động lại: container cũ mà khởi động với file mới thì không chạy được
 
 ## 🔗 Liên kết kiến thức
 - [[technical-documents/devops/00-index|DevOps registry]]
