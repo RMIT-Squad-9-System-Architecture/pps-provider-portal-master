@@ -37,10 +37,14 @@ PMS Integration DB: PostgreSQL (not sharded). 200 USD yearly PMS plan, rooms sha
 | 3.6 | [[#3.6. provider_replica\|`provider_replica`]] | single database | Bản sao hồ sơ công khai của provider, để ghép dữ liệu đăng phòng. | PP-PMS-S02, BE-U03, D18-7 | - |
 | 3.7 | [[#3.7. branch_replica\|`branch_replica`]] | single database | Bản sao thông tin branch và thành phố. | PP-PMS-S02, BE-U03, D18-7 | - |
 | 3.8 | [[#3.8. listing_replica\|`listing_replica`]] | single database | Bản sao phòng **đã bật chia sẻ**, có gói hay chưa. | PP-PMS-S02, Forum D02 §1b, D18-7 | [[sandbox/handoffs/handoffs-milestone-1/ho-m1-03-d04-data-model-erd-conventions/04-state-machines#SM-16 Shared room publication\|SM-16]] |
+| 3.9 | [[#3.9. pms_renewal_setting\|`pms_renewal_setting`]] | single database | Ý muốn tự gia hạn của provider; không tự trừ tiền. | PP-PMS-S01 | - |
 
 Cột **Khóa**: `PK` khóa chính · `FK` khóa ngoại cùng database (nét liền) · `UK` unique · `SK` shard key · `RF` tham chiếu theo ID sang nơi khác (nét đứt, không có ràng buộc DB). Kiểu có `NULL` là cột cho phép rỗng; mọi cột khác `NOT NULL`. Chi tiết: [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d04-service-data-model/erd-per-service/01-legend-and-common-tables-field-guide|Legend field guide]].
 
 ## 2. Sơ đồ
+
+> [!warning] Hình chưa có `pms_renewal_setting`
+> Bảng [[#3.9. pms_renewal_setting\|`pms_renewal_setting`]] (thêm 2026-12-30 theo code S5-54) chưa được vẽ trên hình Excalidraw; bản đồ rút gọn bên dưới đã có.
 
 Sơ đồ chính thức (Excalidraw):
 
@@ -59,6 +63,7 @@ flowchart TB
         n_prv["provider_replica"]
         n_brr["branch_replica"]
         n_lsr["listing_replica"]
+        n_ren["pms_renewal_setting"]
     end
     subgraph EXT0["Account Service - ref only"]
         n_stub_pa["provider_account"]
@@ -80,10 +85,11 @@ flowchart TB
     n_stub_pa -.->|"1 : 0..1"| n_prv
     n_stub_br -.->|"1 : 0..1"| n_brr
     n_stub_rm -.->|"1 : 0..1"| n_lsr
+    n_stub_pa -.->|"1 : 0..1"| n_ren
     classDef tbl fill:#d6eaf8,stroke:#1F618D,color:#1a1a1a
     classDef stub fill:#eaecee,stroke:#5D6D7E,color:#1a1a1a,stroke-dasharray: 5 5
     classDef store fill:#fef9e7,stroke:#9A7D0A,color:#1a1a1a
-    class n_sub,n_pay,n_pub,n_fwd,n_prs,n_prv,n_brr,n_lsr tbl
+    class n_sub,n_pay,n_pub,n_fwd,n_prs,n_prv,n_brr,n_lsr,n_ren tbl
     class n_stub_pa,n_stub_rm,n_stub_rs,n_stub_br stub
     style OWN fill:#ffffff,stroke:#1F618D,color:#1a1a1a
     style EXT0 fill:#f8f9f9,stroke:#5D6D7E,color:#1a1a1a
@@ -120,7 +126,7 @@ flowchart TB
 | Hạng mục | Nội dung |
 |---|---|
 | Vị trí | single database |
-| Mục đích | Giao dịch PayPal Orders để trả phí gói PMS (tạo order, provider duyệt, capture). |
+| Mục đích | Giao dịch PayPal Orders để trả phí gói PMS (tạo order, provider duyệt, capture). Một gói có nhiều nhất một order, vì `idempotency_key` là `subscription_id`; mua lại sau khi order bị đóng tạo gói mới. `CAPTURED` bắt buộc có `capture_id` và `captured_at` (`CHECK`); hình ERD không vẽ `CHECK` và index |
 | Requirement | PP-PMS-S01 |
 | State machine | [[sandbox/handoffs/handoffs-milestone-1/ho-m1-03-d04-data-model-erd-conventions/04-state-machines#SM-15 PMS subscription payment\|SM-15]] |
 
@@ -130,10 +136,10 @@ flowchart TB
 | FK | `subscription_id` | `UUID` | Gói được thanh toán | FK |
 | UK | `paypal_order_id` | `VARCHAR(64)` | ID order PayPal | `UK` |
 | - | `capture_id` | `VARCHAR(64) NULL` | ID capture sau khi thu tiền | - |
-| UK | `idempotency_key` | `VARCHAR(80)` | Khóa chống gọi PayPal hai lần | `UK` |
+| UK | `idempotency_key` | `VARCHAR(80)` | Khóa tạo order, bằng `subscription_id`, nên gọi lại không tạo order thứ hai. Khóa capture là `payment_id` (không lưu cột riêng) | `UK` |
 | - | `amount` | `NUMERIC(10,2)` | Số tiền | - |
 | - | `currency` | `CHAR(3)` | Tiền tệ | - |
-| - | `status` | `ENUM(CREATED, APPROVED, CAPTURED, FAILED, CANCELLED)` | Trạng thái order PayPal | SM-15 |
+| - | `status` | `ENUM(CREATED, APPROVED, CAPTURED, FAILED, CANCELLED)` | Trạng thái order. `APPROVED` nghĩa là đã gọi capture hoặc PayPal đang kiểm: tiền có thể đang đi, nên không cho mua lần hai | SM-15 |
 | - | `failure_reason` | `VARCHAR(255) NULL` | Lý do lỗi | - |
 | - | `created_at` | `TIMESTAMPTZ` | Thời điểm tạo | - |
 | - | `captured_at` | `TIMESTAMPTZ NULL` | Thời điểm thu tiền | - |
@@ -286,6 +292,21 @@ Nghĩa là 9 cột bắt buộc có giá trị khi `status` khác `CANCELLED` ho
 | - | `image_object_keys` | `JSONB` | Key ảnh theo thứ tự, ảnh đầu là ảnh bìa; URL ghép khi gửi. 0 → 10 phần tử; chỉ đăng phòng khi có từ 1 (SM-16 T1, R16) | contract §4.1 |
 | - | `source_version` | `BIGINT` | Version event nguồn; bỏ event cũ hơn | D05 |
 
+### 3.9. pms_renewal_setting
+
+| Hạng mục | Nội dung |
+|---|---|
+| Vị trí | single database |
+| Mục đích | Ý muốn tự gia hạn của provider. Chỉ lưu ý muốn: PayPal Orders không thu được tiền khi provider không duyệt. Tách khỏi `pms_subscription` vì provider đặt được công tắc cả khi chưa có gói, và một provider có nhiều gói theo thời gian |
+| Requirement | PP-PMS-S01 |
+| State machine | - |
+
+| Khóa | Cột | Kiểu | Mục đích | Requirement / ghi chú |
+|---|---|---|---|---|
+| PK,RF | `provider_id` | `UUID` | Provider | `RF` tới Account |
+| - | `auto_renew` | `BOOLEAN` | Muốn gia hạn hay không; chưa có dòng nghĩa là không | - |
+| - | `updated_at` | `TIMESTAMPTZ` | Thời điểm đổi | - |
+
 ## 4. Quan hệ
 
 | # | Cha | Con | Bản số (cha : con) | Nét | Cột nối | Ý nghĩa |
@@ -300,6 +321,7 @@ Nghĩa là 9 cột bắt buộc có giá trị khi `status` khác `CANCELLED` ho
 | m8 | `provider_account` (stub) | `provider_replica` | 1 : 0..1 | Nét đứt (`RF`) | `provider_id` | Một bản sao hồ sơ cho mỗi provider (D18-7) |
 | m9 | `branch` (stub) | `branch_replica` | 1 : 0..1 | Nét đứt (`RF`) | `branch_id` | Một bản sao cho mỗi branch (D18-7) |
 | m10 | `room_listing` (stub) | `listing_replica` | 1 : 0..1 | Nét đứt (`RF`) | `room_id` | Bản sao phòng đã bật chia sẻ (D18-7) |
+| m11 | `provider_account` (stub) | `pms_renewal_setting` | 1 : 0..1 | Nét đứt (`RF`) | `provider_id` | Một dòng ý muốn gia hạn cho mỗi provider |
 
 ## 5. Stub và store ngoài database
 
@@ -307,7 +329,7 @@ Stub là bảng xám "ref only": chỉ một dòng khóa của bảng thuộc se
 
 | Stub | Service sở hữu | Khóa | Cột `RF` trỏ tới |
 |---|---|---|---|
-| `provider_account` | Account Service | `provider_id` | `provider_id` ở `pms_subscription`, `partner_rating_snapshot`, `provider_replica` (cùng một stub; đường m7 vòng ra mép trái hình) |
+| `provider_account` | Account Service | `provider_id` | `provider_id` ở `pms_subscription`, `partner_rating_snapshot`, `provider_replica`, `pms_renewal_setting` (cùng một stub; đường m7 vòng ra mép trái hình) |
 | `room_listing` | Catalogue Service | `room_id` | `room_id` ở `shared_room_publication`, `listing_replica` |
 | `branch` | Catalogue Service | `branch_id` | `branch_id` ở `branch_replica` |
 | `reservation` | Booking Service | `booking_id` | `booking_id` ở `pms_forwarded_booking` |

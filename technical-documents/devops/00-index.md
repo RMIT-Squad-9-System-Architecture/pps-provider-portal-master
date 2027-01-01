@@ -135,6 +135,16 @@ Code ở `pps-deploy` [PR #32](https://github.com/RMIT-Squad-9-System-Architectu
 | `PMS_KAFKA_SQUAD9_TRUSTSTORE` | Đường dẫn file CA dạng PEM trong container | Máy 5 | Bắt buộc | Cố định trong compose | `/etc/pps/tls/ca.crt`, nội dung từ `PP_INTERNAL_CA_CERT` | Không | Đổi CA thì deploy lại PMS |
 | `PMS_KAFKA_SQUAD10_*` / `PMS_KAFKA_SQUAD4_*` (`BOOTSTRAP_SERVERS`, `USERNAME`, `PASSWORD`, `TRUSTSTORE`) | Broker của Squad 10 và Squad 4 | Máy 5 | Tùy chọn: bỏ trống thì PMS không nối squad đó | Team 20, Squad 4 gửi riêng | Chưa truyền trong compose Máy 5 | **Có** (`PASSWORD`) | Thêm squad thì sửa compose và `ENV_M5` rồi deploy lại PMS |
 
+### Biến của PMS Integration cho phí gói (S5-54, 2026-12-30)
+
+Code ở `pps-deploy` [PR #34](https://github.com/RMIT-Squad-9-System-Architecture/pps-deploy/pull/34), vào nhánh `feature/minh/i07`, chưa merge.
+
+| Variable | Purpose | Environment/scope | Required | Source/owner | Value constraints/default | Secret? | Change impact |
+|---|---|---|---|---|---|---|---|
+| `PAYPAL_CLIENT_ID` / `PAYPAL_CLIENT_SECRET` (PMS Integration) | Thu phí gói PMS 200 USD/năm | PMS Integration (Máy 2) và local | Tùy chọn | Cùng app PayPal Sandbox với Booking, env pool | `PAYPAL_BASE_URL` mặc định `https://api-m.sandbox.paypal.com`; để trống thì không mua được gói (`503 PAYMENT_UNAVAILABLE`) | **Có** (secret) | Đổi sang app khác thì order đang mở không còn đọc được; order đã gọi capture phải kiểm tay |
+| `PP_FE_ORIGIN` (PMS Integration) | Địa chỉ PayPal đưa provider về (`<origin>/pms?paypal=return`, `cancel`) | PMS Integration (Máy 2) và local | Bắt buộc (Compose Máy 2 dừng nếu thiếu) | Cùng giá trị với `PP_FE_ORIGIN` của Account | Một origin, không `/` cuối; local mặc định `http://localhost:3000` | Không | Sai thì provider trả xong không về đúng web; job vẫn thu order đã duyệt |
+| `PPS_SEED_ENABLED` (PMS Integration) | Tạo gói mẫu cho `owner.vn` còn 20 ngày, để demo gia hạn | PMS Integration: `true` cố định trong `machines/m2/compose.yaml`; profile `local` mặc định `true`, còn lại `false` | Tùy chọn | S5-54 | `true` hoặc `false`; provider đã có gói thì bỏ qua | Không | Bật thì `owner.vn` có một năm mà không ai trả tiền, chỉ để demo |
+
 ### Eureka qua HTTPS (2026-12-25, chưa merge, mặc định tắt)
 
 Code nằm ở nhánh `feature/minh/eureka-tls` của `pps-discovery-service` và `pps-deploy`. Ba công tắc để trống thì Eureka vẫn chạy HTTP. Công tắc nhận `on` hoặc để trống; `build-env.sh` từ chối giá trị khác. Thứ tự bật và quay lại ở README của `pps-deploy` (mục Eureka over HTTPS); lý do ở [[design-rationales/architecture-design-rationales/11-deployment-view-rationale|Rationale 11]] V5.

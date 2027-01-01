@@ -293,8 +293,8 @@ T8 → T10 thêm ngày 2026-11-30 theo contract 1.0.0 (CP-API-05, EXP-PP-11): `R
 | # | Từ | Sự kiện | Guard | Đến | Hành động | Kích hoạt |
 |---|---|---|---|---|---|---|
 | T1 | `[*]` | Provider bấm mua gói | Provider **không có gói `PENDING_PAYMENT`** (D18-16), và: không có gói `ACTIVE` khác; **hoặc** gói đang hiệu lực còn 30 ngày hoặc ít hơn và chưa có gói nối tiếp (D18-3) | `PENDING_PAYMENT` | `annual_fee = 200.00 USD` | [[#SM-15 PMS subscription payment\|SM-15]] T1 |
-| T1b | `PENDING_PAYMENT` | Provider bấm mua gói khi đã có gói đang chờ | - | `PENDING_PAYMENT` | Không tạo gói mới và không tạo order thứ hai (D18-16). Payment `CREATED`: mở lại trang duyệt PayPal của `paypal_order_id` đã lưu, provider trả tiếp hoặc hủy ở đó. Payment `APPROVED`: báo đang xử lý. Chưa có payment (lần gọi PayPal trước lỗi): tạo order cho chính gói này, khóa idempotency suy từ `subscription_id` | Chưa có payment: [[#SM-15 PMS subscription payment\|SM-15]] T1 |
-| T2 | `PENDING_PAYMENT` | [[#SM-15 PMS subscription payment\|SM-15]] `CAPTURED` | - | `ACTIVE` | Mua khi không còn gói đang hiệu lực: `valid_from = hôm nay`, `valid_to = +1 năm`. Gói nối tiếp (còn gói đang hiệu lực): `valid_from = valid_to` cũ + 1 ngày, `valid_to = +1 năm` (D18-3) | [[#SM-16 Shared room publication\|SM-16]] T1 cho phòng `shared_to_pms`. Gói nối tiếp: [[#SM-16 Shared room publication\|SM-16]] T3 gửi lại mọi phòng đang chia sẻ với `subscriptionValidTo` mới; phòng đã `WITHDRAWN` thì đi T1 |
+| T1b | `PENDING_PAYMENT` | Provider bấm mua gói khi đã có gói đang chờ | - | `PENDING_PAYMENT` | Order đang chờ còn dùng được thì không tạo gói mới, không tạo order thứ hai (D18-16). Chưa có payment (lần gọi PayPal trước lỗi): tạo order cho chính gói này, khóa idempotency bằng `subscription_id`. Payment `APPROVED`: báo đang xử lý (`PAYMENT_PROCESSING`), quá 3 giờ 5 phút thì `PAYMENT_UNCONFIRMED`. Payment `CREATED` còn trong 3 giờ: hỏi PayPal; order chờ duyệt thì mở lại trang duyệt của `paypal_order_id` đã lưu, order đã duyệt hoặc đã thu thì đưa provider về trang PMS để capture; PayPal không nhận order đó được nữa thì đóng ([[#SM-15 PMS subscription payment\|SM-15]] T4) rồi tạo gói và order mới. Payment `CREATED` quá 3 giờ: xử lý như job, đã đóng thì tạo mới | Chưa có payment: [[#SM-15 PMS subscription payment\|SM-15]] T1 |
+| T2 | `PENDING_PAYMENT` | [[#SM-15 PMS subscription payment\|SM-15]] `CAPTURED` | - | `ACTIVE` | Mua khi không còn gói đang hiệu lực: `valid_from = hôm nay`, `valid_to = hôm nay + 1 năm` (ngày mua được tính thêm). Gói nối tiếp (còn gói đang hiệu lực): `valid_from = valid_to` cũ + 1 ngày, `valid_to = valid_to` cũ + 1 năm (D18-3). "Hôm nay" theo UTC+7 | [[#SM-16 Shared room publication\|SM-16]] T1 cho phòng `shared_to_pms`. Gói nối tiếp: [[#SM-16 Shared room publication\|SM-16]] T3 gửi lại mọi phòng đang chia sẻ với `subscriptionValidTo` mới; phòng đã `WITHDRAWN` thì đi T1 |
 | T3 | `PENDING_PAYMENT` | Payment `CANCELLED` / `FAILED` | - | `CANCELLED` | - | - |
 | T4 | `ACTIVE` | Job **mỗi phút** (PQ-34, trước là hằng ngày); mọi thao tác liên nền tảng cũng tự kiểm `valid_to`, không chờ job | `valid_to < hôm nay` | `EXPIRED` | - | Provider **không** có gói nối tiếp: [[#SM-16 Shared room publication\|SM-16]] T4 cho mọi phòng; [[#SM-17 PMS forwarded booking\|SM-17]] từ chối booking **mới**. Có gói nối tiếp: giữ phòng, vẫn nhận booking mới (D18-3). Cả hai trường hợp: booking đã nhận xử lý tiếp tới khi xong (PQ-34) |
 | T5 | `EXPIRED` | Gia hạn | - | (bản ghi mới) | Theo Q4: tạo subscription mới → T1 | - |
@@ -313,11 +313,21 @@ Trang hồ sơ FE đọc `status`, `valid_from`, `valid_to` qua `/pms` (PP-PMS-S
 
 | # | Từ | Sự kiện | Guard | Đến | Hành động | Kích hoạt |
 |---|---|---|---|---|---|---|
-| T1 | `[*]` | [[#SM-14 PMS subscription\|SM-14]] T1 | - | `CREATED` | Tạo PayPal order, lưu `paypal_order_id` (UK), `idempotency_key` | FE chuyển sang trang duyệt PayPal |
-| T2 | `CREATED` | Provider duyệt trên PayPal (return URL) | - | `APPROVED` | - | - |
-| T3 | `APPROVED` | Capture thành công | - | `CAPTURED` | `capture_id`, `captured_at` | [[#SM-14 PMS subscription\|SM-14]] T2 |
-| T4 | `CREATED`, `APPROVED` | Provider hủy / quá 3 giờ | - | `CANCELLED` | - | [[#SM-14 PMS subscription\|SM-14]] T3 |
-| T5 | `APPROVED` | Capture lỗi | - | `FAILED` | `failure_reason` | [[#SM-14 PMS subscription\|SM-14]] T3 |
+| T1 | `[*]` | [[#SM-14 PMS subscription\|SM-14]] T1 | - | `CREATED` | Tạo PayPal order, lưu `paypal_order_id` (UK), `idempotency_key` = `subscription_id` | FE chuyển sang trang duyệt PayPal |
+| T2 | `CREATED` | Sắp gọi capture (provider quay về từ PayPal, hoặc job mỗi phút thấy order đã duyệt), hoặc PayPal báo đang kiểm tiền | Gọi capture chỉ khi PayPal báo order đã duyệt và chưa quá 3 giờ; PayPal đang kiểm tiền thì ghi ở mọi tuổi order | `APPROVED` | Ghi **trước** khi gọi capture, để mất câu trả lời hay restart không bị đọc thành "chưa có gì xảy ra" | - |
+| T2b | `APPROVED` | Lần capture đầu tiên không gửi được | Circuit breaker mở, hoặc PayPal từ chối khóa của service | `CREATED` | Trả `PAYMENT_UNAVAILABLE` | - |
+| T3 | `APPROVED` (và `CREATED` nếu PayPal đã thu) | PayPal báo đã thu (trả lời capture, hoặc lần hỏi sau) | Đúng 200.00 USD | `CAPTURED` | `capture_id`, `captured_at`; cùng transaction kích hoạt gói | [[#SM-14 PMS subscription\|SM-14]] T2 |
+| T4 | `CREATED` | Job mỗi phút, provider quay về từ PayPal, hoặc provider bấm mua lại | Quá 3 giờ mà PayPal trả lời là chưa thu (hoặc không còn biết order), hoặc PayPal không nhận order được nữa khi bấm mua lại | `CANCELLED` | `failure_reason` | [[#SM-14 PMS subscription\|SM-14]] T3 |
+| T4b | `APPROVED` | Job mỗi phút, hoặc provider quay về | Quá 3 giờ 5 phút **và** PayPal xác nhận chưa thu | `CANCELLED` | `failure_reason` | [[#SM-14 PMS subscription\|SM-14]] T3 |
+| T5 | `CREATED`, `APPROVED` | PayPal báo payment bị từ chối (`DECLINED`), hoặc từ chối lần capture **đầu tiên** | PayPal cũng cho thấy chưa có tiền | `FAILED` | `failure_reason` | [[#SM-14 PMS subscription\|SM-14]] T3 |
+
+**Không đổi trạng thái:** provider bấm hủy trên trang PayPal (web chỉ báo provider đã rời PayPal, không nói gì về tiền; order chờ, bấm mua lại thì mở lại đúng order đó, quá 3 giờ thì T4); capture lại bị từ chối (lần đầu có thể còn đang chạy); PayPal không trả lời; PayPal không cho xem một order `APPROVED`; PayPal thu số tiền khác 200.00 USD (giữ `APPROVED`, ghi log lỗi); PayPal từ chối cho xem một order `CREATED` còn trong 3 giờ khi provider quay về hoặc job hỏi (trả `PAYMENT_UNAVAILABLE`, web hỏi lại). Riêng lúc bấm mua lại, order đó bị đóng và tạo order mới (T4): chưa từng capture nên không có tiền nào chạy.
+
+**Order treo.** Order `APPROVED` quá 3 giờ 5 phút mà PayPal không cho kết quả cuối thì giữ nguyên: provider đọc được `PAYMENT_UNCONFIRMED` và không mua thêm được, job ghi log lỗi kèm mã order, người vận hành xem order trên PayPal rồi sửa tay (cách làm ở README của `pps-pms-integration-service`). Order PayPal còn đang kiểm tiền (`PENDING`) thì để nguyên, không sửa tay, vì PayPal vẫn có thể thu. Chỉ ghi "không thu tiền" khi biết chắc.
+
+**Một thao tác một lúc.** Mọi bước có thể thu tiền hoặc đóng order đi qua một khóa theo `payment_id` và đọc lại dòng trước khi làm. Khóa nằm trong bộ nhớ, nên chỉ đúng khi PMS Integration chạy **một bản** (D15); tăng số bản thì phải đổi sang khóa trong database trước.
+
+SM-14 T1b, T2 và SM-15 sửa ngày 2026-12-30 theo code S5-54 (`pps-pms-integration-service` PR #9, chưa merge); Tran Nhat Minh, chờ Luong Chi Bach (owner D04) review.
 
 ## SM-16 Shared room publication
 
