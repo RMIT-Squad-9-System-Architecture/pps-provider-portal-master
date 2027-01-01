@@ -28,11 +28,11 @@ updated: 2026-12-30
 
 | # | Câu hỏi | Lựa chọn | CP&nbsp;trả&nbsp;lời&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp; |
 |---|---|---|---|
-| 1.1 | Khi nào phần **gửi** `rs.event.favorite` lên live? | Ghi ngày | |
-| 1.2 | Ai làm phần **đọc** `rs.event.notification` và hiện cho khách? | **A.** T144 làm luôn<br>**B.** Task khác, ghi mã và người làm | |
-| 1.3 | Khi nào phần **đọc** lên live? | Ghi ngày | |
-| 1.4 | Group đọc `rs.event.notification` có đúng là `cp-premium-event-notification` như contract không? PP cấp quyền theo tên này, tên khác sẽ bị chặn. | **A.** Đúng<br>**B.** Đổi, ghi tên mới | |
-| 1.5 | Các yêu thích khách đã bấm trước đó có được gửi lại qua Kafka không? | **A.** Có, ghi số lượng ước tính<br>**B.** Không | |
+| 1.1 | Khi nào phần **gửi** `rs.event.favorite` lên live? | Ghi ngày | Đã lên live tối 30/12/2026. Đã thử trên live 31/12 lúc 17:39: `rs.event.favorite` có 2 tin ở partition 1, một `ADDED` và một `REMOVED` của cùng một `favoriteId`. |
+| 1.2 | Ai làm phần **đọc** `rs.event.notification` và hiện cho khách? | **A.** T144 làm luôn<br>**B.** Task khác, ghi mã và người làm | **A.** T144 đã làm cả phần đọc. Người làm là Đào Đức Lam, không phải Bach Nguyen. |
+| 1.3 | Khi nào phần **đọc** lên live? | Ghi ngày | Đã lên live tối 30/12/2026, cùng lúc với phần gửi. Chưa thử với tin thật của PP vì `rs.event.notification` còn trống. |
+| 1.4 | Group đọc `rs.event.notification` có đúng là `cp-premium-event-notification` như contract không? PP cấp quyền theo tên này, tên khác sẽ bị chặn. | **A.** Đúng<br>**B.** Đổi, ghi tên mới | **A.** Đúng |
+| 1.5 | Các yêu thích khách đã bấm trước đó có được gửi lại qua Kafka không? | **A.** Có, ghi số lượng ước tính<br>**B.** Không | **B.** Không. Trước 31/12, bảng yêu thích trên live chưa có dòng nào nên không có gì để gửi lại. |
 
 ## 2. Cách xử lý
 
@@ -40,11 +40,11 @@ updated: 2026-12-30
 
 | # | Trường hợp | Cách xử lý | CP&nbsp;trả&nbsp;lời&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp; |
 |---|---|---|---|
-| 2.1 | Sự kiện diễn ra trong 60 ngày tới | PP gửi gợi ý ngay | |
-| 2.2 | Sự kiện còn xa hơn 60 ngày | PP chờ tới mốc 60 ngày mới gửi | |
-| 2.3 | Không có phòng phù hợp | PP vẫn gửi, danh sách có 0 khách sạn | |
-| 2.4 | Khách bỏ yêu thích trước khi PP gửi | CP gửi `REMOVED`, PP hủy lịch | |
-| 2.5 | Gợi ý có `favoriteId` không tồn tại, ví dụ tin thử của PP | CP bỏ qua | |
+| 2.1 | Sự kiện diễn ra trong 60 ngày tới | PP gửi gợi ý ngay | Đúng |
+| 2.2 | Sự kiện còn xa hơn 60 ngày | PP chờ tới mốc 60 ngày mới gửi | Đúng |
+| 2.3 | Không có phòng phù hợp | PP vẫn gửi, danh sách có 0 khách sạn | Đúng. CP vẫn lưu và báo cho khách, với danh sách trống. |
+| 2.4 | Khách bỏ yêu thích trước khi PP gửi | CP gửi `REMOVED`, PP hủy lịch | Đúng. Nếu gợi ý tới sau khi khách đã bỏ yêu thích, CP lưu lại nhưng không báo cho khách. |
+| 2.5 | Gợi ý có `favoriteId` không tồn tại, ví dụ tin thử của PP | CP bỏ qua | Đúng. CP ghi log rồi bỏ qua. |
 
 ## 3. Thử chung ngày 04/01
 
@@ -56,15 +56,15 @@ updated: 2026-12-30
 
 | # | Nội dung | CP&nbsp;trả&nbsp;lời&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp; |
 |---|---|---|
-| 3.1 | T144 có kịp lên live để thử ngày 04/01 không? Kịp thì ghi giờ, không kịp thì ghi ngày sớm nhất | |
-| 3.2 | Người phía CP cùng thử | |
-| 3.3 | Đã có tài khoản khách Premium để thử chưa? (không ghi mật khẩu vào form) | |
+| 3.1 | T144 có kịp lên live để thử ngày 04/01 không? Kịp thì ghi giờ, không kịp thì ghi ngày sớm nhất | Kịp, đã có trên live. Nhờ PP chọn giờ trong ngày 04/01. |
+| 3.2 | Người phía CP cùng thử | Đào Đức Lam |
+| 3.3 | Đã có tài khoản khách Premium để thử chưa? (không ghi mật khẩu vào form) | Có, một tài khoản khách thử có Premium đến 30/12/2027. Live chưa có sự kiện nào đang mở, nên CP sẽ chuẩn bị một sự kiện ở Đà Nẵng trong 60 ngày tới trước buổi thử. |
 
 ## Người xác nhận
 
 | Họ tên | Ngày giờ | Ghi chú |
 |---|---|---|
-| | | |
+| Đào Đức Lam | 31/12/2026 | Trả lời thay Bach Nguyen, vì T144 đã chuyển sang Lam |
 
 ---
 
