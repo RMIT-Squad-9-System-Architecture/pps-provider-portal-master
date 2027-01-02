@@ -5,7 +5,7 @@ aliases: [PLAN-M2-17, I07 PMS]
 domain: I07
 status: Draft
 created: 2026-12-20
-updated: 2026-12-21
+updated: 2027-01-02
 ---
 # 🔌 PLAN-M2-17 - I07 PMS (Mục lục)
 
@@ -28,6 +28,18 @@ updated: 2026-12-21
 | 06 | [[sandbox/planning/plan-milestone-2/plan-m2-17-i07-pms/06-rollout/00-index\|Rollout (Mục lục)]] | Cấu hình, deploy, kiểm trên main, rollback |
 | 07 | [[sandbox/planning/plan-milestone-2/plan-m2-17-i07-pms/07-status-tracking\|Status Tracking]] | Trạng thái từng task, PR, bằng chứng |
 | 08 | [[sandbox/planning/plan-milestone-2/plan-m2-17-i07-pms/08-technical-debt\|Technical Debt]] | Việc trễ, chỗ làm tắt, rủi ro |
+
+## 📊 Trạng thái PR (02/01)
+
+**I07 chưa code xong, cả ba PR đang là draft** (Tran Nhat Minh xác nhận 02/01). Chưa review và chưa merge.
+
+| PR | Conflict với `main` |
+|---|---|
+| `pps-pms-integration-service#10` | Không |
+| `pps-provider-client#13` | `src/test/screens.test.tsx` |
+| `pps-deploy#36` | `machines/m2/compose.yaml` |
+
+Conflict để Tran Nhat Minh xử lý khi làm xong, không cần gỡ bây giờ.
 
 ## 🔗 Liên kết kiến thức
 - [[sandbox/planning/plan-milestone-2/plan-m2-08-sprint-5-task-breakdown/02-screen-domains/07-pms|PLAN-M2-08 I07]] (task, API, kiểm)

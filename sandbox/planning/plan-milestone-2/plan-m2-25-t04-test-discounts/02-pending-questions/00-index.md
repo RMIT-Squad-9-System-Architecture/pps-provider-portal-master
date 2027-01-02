@@ -4,13 +4,13 @@ tags: [planning, milestone-2, sprint-6, testing, pps]
 domain: I04
 status: Draft
 created: 2026-12-27
-updated: 2026-12-27
+updated: 2026-12-31
 ---
 # PLAN-M2-25 - Pending Questions (Mục lục)
 
 **Điều hướng:** ⬆ [[sandbox/planning/plan-milestone-2/plan-m2-25-t04-test-discounts/00-index|PLAN-M2-25]]
 
-Mã câu hỏi từ **PQ-2501**. Đang mở: 0.
+Mã câu hỏi từ **PQ-2501**. Đang mở: 1.
 
 ## Danh sách
 

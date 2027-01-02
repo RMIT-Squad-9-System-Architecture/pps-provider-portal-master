@@ -4,7 +4,7 @@ tags: [planning, milestone-2, domain, pps]
 domain: I04
 status: In Progress
 created: 2026-12-21
-updated: 2026-12-27
+updated: 2027-01-02
 ---
 # 🔌 PLAN-M2-14 - I04 API và sự kiện
 
@@ -20,7 +20,7 @@ Tiền tố `/api/v1/discounts`. Lệnh sửa và hủy gửi `version` qua `If-
 | Method, path | Task | Ghi chú |
 |---|---|---|
 | `GET /` | S5-39 | Mọi gói của provider, kèm số phòng đang dùng |
-| `POST /` | S5-39 | `name` tối đa 100 ký tự; `percentOff` lớn hơn 0, tối đa 100, hai số lẻ |
+| `POST /` | S5-39 | `name` tối đa 100 ký tự; `percentOff` lớn hơn 0, tối đa 100, hai số lẻ. Web chặt hơn: số nguyên từ 1 đến 99 (PQ-1402) |
 | `PUT /{id}` | S5-39 | Chỉ sửa gói `ACTIVE` |
 | `POST /{id}/cancellation` | S5-39 | Hủy lại gói đã hủy thì trả `200`, không đổi gì |
 | `GET /policies` | S5-40 | `branchId`, `discountId` (`none` là không giảm), `q`, `sort=room, policy`, `page`, `size` |

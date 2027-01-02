@@ -14,7 +14,7 @@ aliases: [Excalidraw C4 Drawing, Quy tắc vẽ C4 bằng Excalidraw, Multi-inst
 | Hạng mục | Quy định |
 |---|---|
 | Công cụ | Obsidian Excalidraw plugin (file `.excalidraw.md`). Agent có thể dùng Excalidraw CLI của plugin (Obsidian ≥ 1.12.2, xem lệnh `obsidian-excalidraw-plugin:help`) theo [[obsidian-skills/05-excalidraw|Excalidraw Skill]]. |
-| Không dùng | Mermaid, PlantUML/C4-PlantUML hoặc ảnh chụp tay cho sơ đồ C4 chính thức. Mermaid vẫn được dùng cho sơ đồ minh họa trong note (theo Obsidian Skills). |
+| Không dùng | Mermaid, PlantUML/C4-PlantUML hoặc ảnh chụp tay cho sơ đồ C4 chính thức. Sơ đồ minh họa trong note cũng vẽ bằng Excalidraw (`AGENTS.md` §3n, chốt 2026-12-31). |
 | Vị trí | `technical-documents/c4/` — một file Excalidraw cho mỗi sơ đồ, kèm một note Markdown giải thích (spec, traceability, design discussion). |
 | Đặt tên | `NN-<level>-<scope>.excalidraw.md`, ví dụ `01-context-provider-portal.excalidraw.md`, `02-container-provider-portal.excalidraw.md`, `03-component-<module>.excalidraw.md`. |
 | Nhúng | Note giải thích nhúng bằng `![[technical-documents/c4/<file>.excalidraw]]`. Bật auto-export SVG/PNG (`excalidraw-autoexport: svg` hoặc `both`) để dùng trong report/slide. |

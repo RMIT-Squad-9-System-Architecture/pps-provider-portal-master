@@ -5,7 +5,7 @@ aliases: [PLAN-M2-25, T04 Test Discounts]
 domain: I04
 status: Draft
 created: 2026-12-27
-updated: 2026-12-29
+updated: 2026-12-31
 ---
 # 🧪 PLAN-M2-25 - T04 Test Discounts (Mục lục)
 
@@ -30,7 +30,7 @@ updated: 2026-12-29
 
 ## 📊 Trạng thái
 
-⚪ Draft, mới tạo khung 2026-12-27, chưa bắt đầu.
+⚪ Ca thử viết xong 31/12, chưa chạy. PQ-2501 chờ chốt.
 
 ## 🧭 Design Source
 

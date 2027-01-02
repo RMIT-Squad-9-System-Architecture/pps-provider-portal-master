@@ -33,7 +33,7 @@ Plan của domain: [[sandbox/planning/plan-milestone-2/plan-m2-11-i01-auth-profi
 | Mã | Nợ | Cách trả, xong khi |
 |---|---|---|
 | TD-M2-I1-02 | Chưa kiểm tay Eureka, lỗi trên form, stack local | Kiểm tay từng mục, ghi kết quả |
-| TD-M2-I1-09 | Eureka chưa có TLS | Review, merge deploy #29 và Discovery #6; cấp chứng chỉ; bật lần lượt 3 công tắc |
+| TD-M2-I1-09 | Eureka chưa có TLS (31/12: chuyển sang Luong Chi Bach, [[sandbox/planning/plan-milestone-2/plan-m2-49-i01-td-eureka-https/00-index\|PLAN-M2-49]]) | Review, merge deploy #29 và Discovery #6; cấp chứng chỉ; bật lần lượt 3 công tắc |
 | TD-M2-I1-10 | Gateway không có timeout khi client gửi dở body | Đặt timeout đọc request; client treo bị ngắt |
 
 **Chuyển đi:** TD-M2-I1-07 tài khoản Kafka riêng cho từng service, do Luong Chi Bach làm cùng INF-TD-02 từ 30/12 ([[sandbox/planning/plan-milestone-2/plan-m2-30-inf-td-02-kafka-acl/04-pending-questions/02-closed-history|PQ-3001]])

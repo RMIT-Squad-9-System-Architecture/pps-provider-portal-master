@@ -4,12 +4,12 @@ tags: [planning, milestone-2, sprint-6, pps]
 domain: I06
 status: Draft
 created: 2026-12-30
-updated: 2026-12-30
+updated: 2026-12-31
 ---
 # 🧩 PLAN-M2-46 - S6-11 - Design
 
 > [!abstract] TL;DR
-> Code tính năng đã có trên `main` và đang tắt. Còn thiếu một dòng trong `pps-deploy`: hiện đặt công tắc trên server cũng không có tác dụng.
+> Code tính năng, công tắc trong `pps-deploy`, script chạy lại và quyền Kafka đều đã có trên `main`. Tính năng đang tắt. Còn chốt PQ-4601 và giờ thử chung với CP ngày 04/01.
 
 **Điều hướng:** ⬆ [[sandbox/planning/plan-milestone-2/plan-m2-46-s6-11-event-suggestions/00-index|PLAN-M2-46]] · Next → [[sandbox/planning/plan-milestone-2/plan-m2-46-s6-11-event-suggestions/03-rollout/00-index|Rollout]]
 
@@ -25,14 +25,47 @@ updated: 2026-12-30
 
 Công tắc đang tắt thì bước 1 và 2 vẫn chạy: yêu thích được lưu và chờ. Bước 3 trở đi chỉ chạy khi bật.
 
+### Ai gửi gì cho ai
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant CP as Customer Portal
+    participant E as Event Notification
+    participant S as Search
+    CP->>E: rs.event.favorite, khách yêu thích sự kiện
+    E->>E: Lưu lịch gợi ý
+    Note over E: Chờ tới mốc 60 ngày trước sự kiện
+    E->>S: Hai provider tốt nhất còn phòng ở thành phố này?
+    S-->>E: Danh sách 0 đến 2 provider
+    E->>CP: rs.event.notification, gợi ý cho khách
+```
+
+### Một lịch gợi ý đi qua những trạng thái nào
+
+```mermaid
+stateDiagram-v2
+    state "Đang chờ" as W
+    state "Đang hỏi Search" as Q
+    state "Đã gửi gợi ý" as D
+    state "Đã hủy" as C
+    state "Dừng, báo vào .dlt" as F
+    [*] --> W: Khách yêu thích
+    W --> C: Khách bỏ yêu thích
+    W --> Q: Còn 60 ngày và công tắc đang bật
+    Q --> D: Search trả lời
+    Q --> F: 3 lần không trả lời
+    F --> W: Chạy script replay-favorites
+```
+
 ## 2. Còn thiếu gì để bật
 
-| Việc | Vì sao | Nằm ở |
+| Việc | Hiện trạng | Nằm ở |
 |---|---|---|
-| Truyền biến vào container | `machines/m2/compose.yaml` không có `PPS_EVENT_SUGGESTIONS_ENABLED` ở service `event-notification`. Chỉ đặt trong `ENV_M2` thì container không thấy | Thêm `PPS_EVENT_SUGGESTIONS_ENABLED: ${PPS_EVENT_SUGGESTIONS_ENABLED:-false}` vào PR phân quyền Kafka của `pps-deploy` (PR thứ 8, PLAN-M2-30). Merge xong công tắc vẫn tắt |
-| Chạy lại yêu thích bị dừng (TD-I06-08) | Sổ nợ I06 yêu cầu trả trước khi bật | [[sandbox/planning/plan-milestone-2/plan-m2-45-i06-td-ratings-event-debt/01-design\|PLAN-M2-45 mục 3]], PQ-4502 chốt A2 ngày 30/12; giải thích ở [[sandbox/handoffs/handoffs-milestone-2/ho-m2-46-s6-11-event-suggestions/01-decision-qna/qa-01-replay-favorites\|QA-01]] |
-| CP sẵn sàng nhận | CP chưa gửi, chưa đọc qua Kafka; chờ task T144 của CP, hạn 04/01 | [[sandbox/planning/plan-milestone-2/plan-m2-46-s6-11-event-suggestions/04-pending-questions/01-open-questions\|PQ-4601]], chưa chốt |
-| Quyền Kafka | Tài khoản `pp-event` cần ghi `rs.event.notification` | Đã có trong [[sandbox/planning/plan-milestone-2/plan-m2-30-inf-td-02-kafka-acl/01-design\|bảng quyền PLAN-M2-30]] |
+| Truyền biến vào container | ✅ Xong 31/12. Biến đã có ở service `event-notification`, mặc định tắt | `machines/m2/compose.yaml` của `pps-deploy` |
+| Chạy lại yêu thích bị dừng (TD-I06-08) | ✅ Xong 31/12: `scripts/replay-favorites.sh` của `pps-deploy` | [[sandbox/planning/plan-milestone-2/plan-m2-45-i06-td-ratings-event-debt/01-design\|PLAN-M2-45 mục 3]], PQ-4502 chốt A2 ngày 30/12; giải thích ở [[sandbox/handoffs/handoffs-milestone-2/ho-m2-46-s6-11-event-suggestions/01-decision-qna/qa-01-replay-favorites\|QA-01]] |
+| CP sẵn sàng nhận | 🟡 CP báo phần gửi và đọc đã lên live tối 30/12, sẵn sàng thử ngày 04/01. Còn thiếu giờ thử | Trả lời ở [PR #350](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/pull/350), chưa merge; [[sandbox/planning/plan-milestone-2/plan-m2-46-s6-11-event-suggestions/04-pending-questions/01-open-questions\|PQ-4601]] chưa chốt |
+| Quyền Kafka | Tài khoản `pp-event` cần ghi `rs.event.notification` | ✅ Đã bật 31/12, theo [[sandbox/planning/plan-milestone-2/plan-m2-30-inf-td-02-kafka-acl/01-design\|bảng quyền PLAN-M2-30]] |
 
 ## 3. Điều cần để ý khi bật
 

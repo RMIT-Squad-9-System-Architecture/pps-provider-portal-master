@@ -69,13 +69,13 @@ Mọi thư mục dùng để chứa tài liệu Markdown phải có `00-index.md
 
 ## 3. Quy tắc bắt buộc khi viết tài liệu
 
-**Strictly follow `obsidian-skills/` khi tạo hoặc chỉnh sửa bất kỳ tài liệu nào trong dự án — không có ngoại lệ.** Trước khi viết, đọc `obsidian-skills/obsidian-skills/04-vault-conventions.md`; nếu dùng Mermaid hoặc chart, đồng thời làm theo `03-mermaid-guidelines.md`, `01-obsidian-charts.md` và/hoặc `02-obsidian-chartsview.md`.
+**Strictly follow `obsidian-skills/` khi tạo hoặc chỉnh sửa bất kỳ tài liệu nào trong dự án — không có ngoại lệ.** Trước khi viết, đọc `obsidian-skills/obsidian-skills/04-vault-conventions.md`; khi vẽ sơ đồ, làm theo §3n và `05-excalidraw.md`, `06-excalidraw-generation-pitfalls.md`; khi dùng chart số liệu, làm theo `01-obsidian-charts.md` và/hoặc `02-obsidian-chartsview.md`.
 
 - **Cấm dùng dấu em-dash (`—`, U+2014)** khi viết code (kể cả comment, chuỗi, commit message) và khi soạn bất kỳ tài liệu nào (note Obsidian, LaTeX, charter, report, biên bản bổ sung, `.docx`). Thay bằng dấu `:`, `,`, `;`, ngoặc đơn, hoặc gạch nối `-` có khoảng trắng hai bên. Áp dụng cho mọi nội dung mới hoặc đoạn đang sửa; xem [[obsidian-skills/04-vault-conventions#4. 🚫 Không dùng em-dash|Vault Conventions §4]].
 - Note nội dung phải theo thứ tự: frontmatter, một H1, callout `[!abstract]` tóm tắt, điều hướng, nội dung, và `## 🔗 Liên kết kiến thức`.
 - `00-index.md` là mục lục, không phải note nội dung: có frontmatter `tags: [moc, ...]`, H1, abstract, link lên index cha và bảng danh sách các note/thư mục con.
 - Dùng wikilink đường dẫn đầy đủ theo quy ước vault; cập nhật index của thư mục và index cha khi thêm, đổi tên hoặc xóa tài liệu.
-- Mermaid phải tương thích với Obsidian và đảm bảo tương phản chữ/nền theo guidelines. Chart phải khai báo đúng cú pháp plugin; radar dùng thang 1–5 và `beginAtZero: true`.
+- **Sơ đồ vẽ bằng Excalidraw, không dùng Mermaid** (§3n). Chart phải khai báo đúng cú pháp plugin; radar dùng thang 1–5 và `beginAtZero: true`.
 - Biên bản họp giữ nội dung raw; không diễn giải lại quyết định hay phát biểu. Có thể thêm frontmatter, tiêu đề, abstract và điều hướng để đáp ứng chuẩn.
 - **Biên bản họp mới bắt buộc tạo từ `templates/01-meeting-minutes/01-meeting-minutes-template.md`** — giữ đủ các mục của mẫu (stand-up phải có did/do/blocks cho từng thành viên theo TW-S04); mục nào không có nội dung thì ghi "Không", không xóa mục. Đặt tên file `NN-YYYY-MM-DD-<loai-hop>.md` và thêm vào `meeting-minutes/00-index.md`.
 - **Biên bản họp chia folder theo sprint** (1 sprint = 1 tuần): mọi biên bản đặt trong `meeting-minutes/sprint-N-DD-MM-YYYY/`, với `N` là số sprint và `DD-MM-YYYY` là ngày bắt đầu sprint (ngày Sprint Planning), ví dụ `meeting-minutes/sprint-1-22-11-2026/`. Không đặt biên bản trực tiếp ở `meeting-minutes/`.
@@ -273,7 +273,7 @@ Mọi thư mục dùng để chứa tài liệu Markdown phải có `00-index.md
 
 **Mọi việc cần đến trang trí (decorations) phải theo [[documents/system-branding/01-roomscanner-design-guideline|RoomScanner Design Guideline]], không có ngoại lệ.** Người dùng quyết định ngày 2026-12-12. Bộ file gốc là RoomScanner Brand v2 ở `documents/system-branding/media-assets/roomscanner-ui-v2/`.
 
-1. **Phạm vi:** soạn tài liệu có trình bày (slide, report LaTeX, HTML, artifact, poster, `.docx`, `.pptx`), vẽ sơ đồ và chart (Excalidraw, Mermaid), và code frontend (theme, CSS token, component). Việc không có phần trình bày (note Markdown thuần, biên bản họp) không bị ràng buộc.
+1. **Phạm vi:** soạn tài liệu có trình bày (slide, report LaTeX, HTML, artifact, poster, `.docx`, `.pptx`), vẽ sơ đồ và chart (Excalidraw, Obsidian Charts), và code frontend (theme, CSS token, component). Việc không có phần trình bày (note Markdown thuần, biên bản họp) không bị ràng buộc.
 2. **Đọc trước khi làm:** đọc guideline, và mở SVG gốc (`pp-0N-*` cho Provider Portal, `cp-0N-*` cho Customer Portal) khi cần chi tiết component. Note và SVG khác nhau thì theo SVG, rồi sửa note.
 3. **Chỉ dùng token của guideline:** màu, font Inter, spacing 4pt, radius, elevation, icon. Không tự thêm màu ngoài bộ token; tương phản chữ/nền ≥ 4.5:1. Logo lấy từ `logo-assets/`, không vẽ lại, không đổi màu.
 4. **Thứ tự ưu tiên:** ký hiệu C4 vẫn theo §3a và `c4-rules/`; quy chuẩn viết tài liệu vẫn theo §3 (`obsidian-skills/`, cấm em-dash). Về token hình ảnh (màu, font, logo), guideline đứng trên [[design-rationales/frontend-design-rationales/01-ui-styles-rationale|UI Styles Rationale]] và mọi bộ màu tự đặt trước đây.
@@ -304,6 +304,20 @@ Mọi thư mục dùng để chứa tài liệu Markdown phải có `00-index.md
 2. Tạo `NN-pr-review-qna/` trong handoff cùng số với plan (chưa có handoff thì tạo theo §3c), link hai chiều với `02-summary`.
 3. Checkout branch của từng PR trong `codebase/`, đối chiếu commit với head của PR trên GitHub.
 4. Cập nhật index của plan, index handoff và `sandbox/status-tracking.md`, rồi review theo checklist K1 → K10.
+
+## 3n. Quy tắc bắt buộc: mọi sơ đồ vẽ bằng Excalidraw, không dùng Mermaid
+
+**Strictly follow, không có ngoại lệ (Luong Chi Bach chốt 2026-12-31).** Mọi sơ đồ mới trong dự án vẽ bằng Excalidraw: luồng, sequence, trạng thái, mindmap, cây quyết định, timeline. Áp dụng cho mọi note, gồm plan, handoff và QnA. Quy tắc này thắng các chỗ còn cho phép Mermaid trong `obsidian-skills/`. Sơ đồ C4 theo thêm §3a.
+
+1. **Sơ đồ Mermaid cũ:** khi sửa một note còn Mermaid thì chuyển hết sơ đồ của note đó sang Excalidraw trong cùng đợt. Không cần mở lại các note không đụng tới.
+2. **File:** `<tên-note>-<số>-<slug>.excalidraw.md` nằm cạnh note, kèm bản `.excalidraw.png` cùng tên, frontmatter có `excalidraw-autoexport: png`. Sơ đồ C4 giữ chỗ lưu và bản SVG theo §3a.
+3. **Trong note:** nhúng bản PNG bằng đường dẫn đầy đủ, dưới hình có một dòng chú thích và link tới bản Excalidraw để sửa.
+4. **Nội dung hình:** một hình trả lời một câu hỏi; chọn loại hình hợp với nội dung, không chỉ hộp và mũi tên; chữ tương phản với nền; không emoji hay icon; chữ và mũi tên không đè nhau.
+5. **Kỹ thuật:** dữ liệu `json` thường, xuống dòng LF, id của text đúng 8 ký tự (§3a.6, §3a.7). Đang mở file trong Obsidian thì không ghi đè bằng script.
+6. **Trước khi báo xong:** mở ảnh PNG ra xem, và kiểm id của text khớp giữa `## Text Elements` và JSON.
+7. **Chart số liệu** (bar, line, radar, pie) vẫn dùng plugin `chart` hoặc `chartsview`, vì đó là biểu đồ số, không phải sơ đồ. Không dùng `pie` của Mermaid.
+
+Mẫu: [[sandbox/planning/plan-milestone-2/plan-m2-48-s6-04-06-search-any-cache/01-design|Design của PLAN-M2-48]].
 
 ## 4. Quy trình cập nhật và lưu vết
 

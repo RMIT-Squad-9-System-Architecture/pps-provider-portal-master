@@ -21,7 +21,7 @@ updated: 2026-12-29
 | [[sandbox/planning/plan-milestone-2/plan-m2-21-sprint-6-task-breakdown/02-screen-domains/02-dashboard-notifications\|I02 Tổng quan & thông báo]] | ⬜ chưa làm 2 | Không có | S5-26, S5-27 | 3.5 h | Luong Chi Bach | 02/01 23:59 |
 | [[sandbox/planning/plan-milestone-2/plan-m2-21-sprint-6-task-breakdown/02-screen-domains/03-properties\|I03 Properties & Search]] | ✅ lên `main` 11 | I03-TD: 7 nợ | S6-04, S6-06 | 19.5 h | Luong Chi Bach | 04/01 23:59, I03-TD: 02/01 |
 | [[sandbox/planning/plan-milestone-2/plan-m2-21-sprint-6-task-breakdown/02-screen-domains/04-discounts\|I04 Discounts]] | ✅ lên `main` 2 | I04-TD: 1 nợ | - | 1 h | Luong Chi Bach | 29/12 23:59 |
-| [[sandbox/planning/plan-milestone-2/plan-m2-21-sprint-6-task-breakdown/02-screen-domains/05-bookings\|I05 Bookings]] | ✅ lên `main` 6 | I05-TD: 4 nợ | S6-07, S6-08, S6-10 | 19 h | Luong Chi Bach | 03/01 23:59, I05-TD: 02/01 |
+| [[sandbox/planning/plan-milestone-2/plan-m2-21-sprint-6-task-breakdown/02-screen-domains/05-bookings\|I05 Bookings]] | ✅ lên `main` 6 | I05-TD: 4 nợ | S6-07, S6-08, S6-10 | 19 h | Luong Chi Bach | 05/01 23:59; S6-07, S6-08: 04/01; I05-TD: 02/01 |
 | [[sandbox/planning/plan-milestone-2/plan-m2-21-sprint-6-task-breakdown/02-screen-domains/06-ratings\|I06 Ratings & Event]] | ✅ lên `main` 7 | I06-TD: 3 nợ | S6-11 | 6 h | Luong Chi Bach | 02/01 23:59, I06-TD: 02/01 |
 | [[sandbox/planning/plan-milestone-2/plan-m2-21-sprint-6-task-breakdown/02-screen-domains/07-pms\|I07 PMS]] | ⬜ chưa làm 4 | TD-2901, TD-2903, TD-2905, TD-2906 | S5-57, S5-54, S5-55, S5-56, S6-13, S6-14, S6-15, S6-16 | 35.5 h | Tran Nhat Minh | 06/01 23:59 |
 

@@ -11,7 +11,7 @@ updated: 2026-12-29
 
 > [!abstract] TL;DR
 > Code đã lên `main`. Sprint 6 thêm giảm giá Premium, API trạng thái cho CP, PayPal thật.
-> **19 h · PIC Luong Chi Bach · Deadline 03/01 23:59**
+> **19 h · PIC Luong Chi Bach · Deadline 05/01 23:59**
 
 **Điều hướng:** ⬆ [[sandbox/planning/plan-milestone-2/plan-m2-21-sprint-6-task-breakdown/02-screen-domains/00-index|🧩 Screen Domains]] · ← Prev [[sandbox/planning/plan-milestone-2/plan-m2-21-sprint-6-task-breakdown/02-screen-domains/04-discounts|I04]] · Next → [[sandbox/planning/plan-milestone-2/plan-m2-21-sprint-6-task-breakdown/02-screen-domains/06-ratings|I06]]
 
@@ -27,15 +27,15 @@ Plan của domain: [[sandbox/planning/plan-milestone-2/plan-m2-15-i05-bookings/0
 
 | ID | Việc | US | Mức | PIC | Deadline | Giờ |
 |---|---|---|---|---|---|---|
-| S6-07 | Trừ giảm giá Premium trong báo giá (trả TD-I04-01, TD-I05-03) | M2-07.6 [#203](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/203) | 🔴 | Luong Chi Bach | 01/01 23:59 | 4 h |
-| S6-08 | API trạng thái booking cho CP (PP-API-09) | M2-07.8 [#205](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/205) | 🔴 | Luong Chi Bach | 01/01 23:59 | 3 h |
-| S6-10 | PayPal Sandbox thật: hoàn tiền, chuyển tiền ngày nhận phòng 🎁 (trả TD-I05-01, TD-I05-02) | M2-07.5 [#202](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/202) | 🟡 | Luong Chi Bach | 03/01 23:59 | 8 h |
+| S6-07 | Trừ giảm giá Premium trong báo giá (trả TD-I04-01, TD-I05-03). Plan: [[sandbox/planning/plan-milestone-2/plan-m2-50-s6-07-premium-discount/00-index\|PLAN-M2-50]] | M2-07.6 [#203](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/203) | 🔴 | Luong Chi Bach | 04/01 23:59 | 4 h |
+| S6-08 | API trạng thái booking cho CP (PP-API-09). Plan: [[sandbox/planning/plan-milestone-2/plan-m2-51-s6-08-booking-status-api/00-index\|PLAN-M2-51]] | M2-07.8 [#205](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/205) | 🔴 | Luong Chi Bach | 04/01 23:59 | 3 h |
+| S6-10 | PayPal Sandbox thật: hoàn tiền, chuyển tiền ngày nhận phòng 🎁 (trả TD-I05-01, TD-I05-02) | M2-07.5 [#202](https://github.com/RMIT-Squad-9-System-Architecture/pps-provider-portal-master/issues/202) | 🟡 | Luong Chi Bach | 05/01 23:59 | 8 h |
 
 | ID | Cần trước | Xong khi |
 |---|---|---|
 | S6-07 | S5-40, S5-44 lên `main` | Khách Premium được trừ, khách thường không; booking lưu snapshot gói |
 | S6-08 | S5-44 lên `main`; partner key đã có | Đúng key trả trạng thái; sai key `401` |
-| S6-10 | INF-TD-01; Booking #5 lên `main` | Thấy giao dịch hoàn và chuyển tiền trong PayPal Sandbox |
+| S6-10 | INF-TD-01; Booking #5, S6-07 và S6-08 lên `main` | Thấy giao dịch hoàn và chuyển tiền trong PayPal Sandbox |
 
 ## 3. Khối nợ I05-TD
 

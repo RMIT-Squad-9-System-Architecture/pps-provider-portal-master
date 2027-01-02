@@ -42,7 +42,7 @@ aliases: [Milestone 2 Planning]
 | PLAN-M2-29 | [[sandbox/planning/plan-milestone-2/plan-m2-29-inf-td-01-paypal-sandbox/00-index\|INF-TD-01 PayPal Sandbox]] | Luong Chi Bach làm; 🟢 đóng 29/12, nợ còn lại tách sang PLAN-M2-37 → 41 |
 | PLAN-M2-30 | [[sandbox/planning/plan-milestone-2/plan-m2-30-inf-td-02-kafka-acl/00-index\|INF-TD-02 Quyền Kafka]] | Luong Chi Bach làm; 🟢 đóng 31/12, quyền đã khóa trên Kafka chung; giữ thứ tự rollout chung của I03-TD đến I06-TD |
 | PLAN-M2-31 | [[sandbox/planning/plan-milestone-2/plan-m2-31-inf-td-03-laptop-setup/00-index\|INF-TD-03 Hải setup laptop]] | Tran Dinh Hai làm, hạn 28/12; ⚪ mới tạo khung |
-| PLAN-M2-32 | [[sandbox/planning/plan-milestone-2/plan-m2-32-inf-td-04-datadog-metrics/00-index\|INF-TD-04 Số đo lên Datadog]] | Luong Chi Bach làm, hạn 02/01; ⚪ mới tạo khung |
+| PLAN-M2-32 | [[sandbox/planning/plan-milestone-2/plan-m2-32-inf-td-04-datadog-metrics/00-index\|INF-TD-04 Số đo lên Datadog]] | 🟢 Xong 02/01, #324 đã đóng; ba số đo đã lên dashboard |
 | PLAN-M2-33 | [[sandbox/planning/plan-milestone-2/plan-m2-33-inf-td-05-datadog-plan/00-index\|INF-TD-05 Gói Datadog]] | Luong Chi Bach làm, hạn 29/12; 🟢 xong 29/12: gói sinh viên 10 máy, log tối đa 1 triệu dòng một ngày |
 | PLAN-M2-34 | [[sandbox/planning/plan-milestone-2/plan-m2-34-inf-td-11-internal-https/00-index\|INF-TD-11 HTTPS từ Gateway tới service]] | Luong Chi Bach làm, hạn 05/01; ⚪ mới tạo khung |
 | PLAN-M2-36 | [[sandbox/planning/plan-milestone-2/plan-m2-36-s6-17-code-cleanup/00-index\|S6-17 Dọn code]] | Luong Chi Bach làm; 🟢 đã merge và deploy 29/12. Số 35 đã dùng cho plan PMS (chuyển sang `pms-master`) |
@@ -51,11 +51,16 @@ aliases: [Milestone 2 Planning]
 | PLAN-M2-39 | [[sandbox/planning/plan-milestone-2/plan-m2-39-td-2904-paypal-webhook/00-index\|TD-2904 Nhận webhook PayPal]] | ⚪ Chưa làm. Tran Nhat Minh, nhận từ Luong Chi Bach 29/12; issue #341, không xếp lịch, chỉ làm khi cần nhanh hơn |
 | PLAN-M2-40 | [[sandbox/planning/plan-milestone-2/plan-m2-40-td-2905-owner-collected-drawings/00-index\|TD-2905 Sửa hình còn tên PARTNER_COLLECTED]] | ⚪ Chưa làm. Tran Nhat Minh, nhận từ Luong Chi Bach 29/12; issue #342, hạn 05/01, 2 h |
 | PLAN-M2-41 | [[sandbox/planning/plan-milestone-2/plan-m2-41-td-2906-second-review/00-index\|TD-2906 Người thứ hai đọc code thu tiền]] | ⚪ Chưa làm. Tran Nhat Minh, nhận từ Luong Chi Bach 29/12; issue #343, hạn 03/01, 2 h |
-| PLAN-M2-42 | [[sandbox/planning/plan-milestone-2/plan-m2-42-i03-td-properties-debt/00-index\|I03-TD Nợ của Properties & Search]] | 🟡 Đã merge và deploy 31/12, kiểm trên `main` đạt 7 trên 9 điểm. Còn log job dọn ảnh (sáng 01/01) và thử lưu trữ phòng có booking chờ duyệt. |
+| PLAN-M2-42 | [[sandbox/planning/plan-milestone-2/plan-m2-42-i03-td-properties-debt/00-index\|I03-TD Nợ của Properties & Search]] | 🟢 Xong 02/01, đóng issue #312. Kiểm trên `main` đạt 8 trên 9 điểm; điểm 4 (lưu trữ phòng có booking chờ duyệt) chỉ có test trong CI, chưa thử trên web. |
 | PLAN-M2-43 | [[sandbox/planning/plan-milestone-2/plan-m2-43-i04-td-discounts-debt/00-index\|I04-TD Nợ của Discounts]] | 🟢 Xong 31/12: thử trên web thật đạt cả 4 điểm, đóng issue #313. |
 | PLAN-M2-44 | [[sandbox/planning/plan-milestone-2/plan-m2-44-i05-td-bookings-debt/00-index\|I05-TD Nợ của Bookings]] | 🟢 Xong 31/12: Booking#14 đã merge, deploy và kiểm, đóng issue #314. Bước hủy booking chưa thử được vì web CP chưa mở nút hủy. |
 | PLAN-M2-45 | [[sandbox/planning/plan-milestone-2/plan-m2-45-i06-td-ratings-event-debt/00-index\|I06-TD Nợ của Ratings & Event]] | 🟢 Xong 31/12: Event#10, Rating#10, deploy#33 đã merge, deploy và kiểm đạt cả 3 điểm, đóng issue #315. |
 | PLAN-M2-46 | [[sandbox/planning/plan-milestone-2/plan-m2-46-s6-11-event-suggestions/00-index\|S6-11 Bật gợi ý sự kiện cho CP]] | ⚪ Đã có design và rollout, chưa làm. Luong Chi Bach làm, hạn 02/01, issue #319; chờ script của PLAN-M2-45 và PQ-4601 |
+| PLAN-M2-47 | [[sandbox/planning/plan-milestone-2/plan-m2-47-s6-10-escrow-release/00-index\|S6-10 PayPal: chuyển tiền cho provider]] | ⚪ Specs xong, PQ đã chốt 02/01, chưa code. Luong Chi Bach làm, hạn 05/01, issue #318; hoàn tiền đã chạy, chuyển tiền chưa làm |
+| PLAN-M2-48 | [[sandbox/planning/plan-milestone-2/plan-m2-48-s6-04-06-search-any-cache/00-index\|S6-04, S6-06 Search: tìm ANY và cache]] | ⚪ Specs xong 31/12, chưa code. Luong Chi Bach làm, hạn 04/01, issue #317; làm đủ cache và `ANY`, đủ ba mức dự phòng |
+| PLAN-M2-49 | [[sandbox/planning/plan-milestone-2/plan-m2-49-i01-td-eureka-https/00-index\|TD-M2-I1-09 Eureka dùng HTTPS]] | ⚪ Specs xong, PQ đã chốt 02/01, chưa làm. Luong Chi Bach làm, hạn 03/01, trước INF-TD-11 |
+| PLAN-M2-50 | [[sandbox/planning/plan-milestone-2/plan-m2-50-s6-07-premium-discount/00-index\|S6-07 Trừ giảm giá Premium]] | ⚪ Specs xong 02/01, chưa code. Luong Chi Bach làm, hạn 04/01, issue #318; PQ-5001, PQ-5002 đã chốt 02/01: màn Discounts chỉ nhận số nguyên 1 đến 99 |
+| PLAN-M2-51 | [[sandbox/planning/plan-milestone-2/plan-m2-51-s6-08-booking-status-api/00-index\|S6-08 API trạng thái booking cho CP]] | ⚪ Specs xong 02/01, chưa code. Luong Chi Bach làm, hạn 04/01, issue #318 |
 
 ## 🔗 Liên kết kiến thức
 - [[assignment-requirements/milestone-2/01-milestone-2-overview|Milestone 2 Overview]]

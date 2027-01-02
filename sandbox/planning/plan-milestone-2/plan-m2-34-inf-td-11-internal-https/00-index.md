@@ -4,7 +4,7 @@ tags: [moc, planning, milestone-2, sprint-6, technical-debt, infrastructure, pps
 aliases: [PLAN-M2-34, INF-TD-11 HTTPS từ Gateway tới service]
 status: Draft
 created: 2026-12-27
-updated: 2026-12-27
+updated: 2026-12-31
 ---
 # 🧾 PLAN-M2-34 - INF-TD-11 HTTPS từ Gateway tới service (Mục lục)
 
@@ -23,4 +23,4 @@ updated: 2026-12-27
 
 ## 📊 Trạng thái
 
-⬜ Chưa bắt đầu. Có PR thì thêm `02-pr-review/`, lúc deploy thì thêm `03-rollout/`, theo mẫu PLAN-M2-29.
+⚪ Đã viết specs 31/12, chưa làm. Có PR thì thêm `02-pr-review/`, lúc deploy thì thêm `03-rollout/`, theo mẫu PLAN-M2-29.

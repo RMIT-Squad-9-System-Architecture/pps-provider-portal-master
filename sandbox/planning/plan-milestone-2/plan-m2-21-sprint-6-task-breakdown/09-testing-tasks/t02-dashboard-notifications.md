@@ -5,7 +5,7 @@ aliases: [T02 Tổng quan & chuông, Testing Tổng quan & chuông]
 domain: I02
 status: In Progress
 created: 2026-12-27
-updated: 2026-12-29
+updated: 2026-12-31
 ---
 # 🧪 T02 Test Tổng quan & chuông
 
@@ -31,7 +31,7 @@ updated: 2026-12-29
 |---|---|---|
 | 1 | Mở Tổng quan, so với màn Properties, Ratings, PMS | Công suất, điểm, gói PMS khớp nhau |
 | 2 | Mở chuông | Có booking chờ, PMS sắp hết hạn, đánh giá mới |
-| 3 | Duyệt một booking rồi mở lại chuông | Dòng đó mất, số trên chấm giảm 1 |
+| 3 | Có từ 2 booking chờ: duyệt một cái, chờ tối đa 30 giây. Sau đó duyệt hết | Lần đầu: số trong dòng giảm 1, chấm đỏ giữ nguyên. Khi duyệt hết: dòng mất, chấm đỏ giảm 1 (PQ-1201) |
 | 4 | Bấm từng thông báo | Mở đúng màn liên quan |
 | 5 | Đăng nhập tài khoản mới, chưa có dữ liệu | Hiện màn trống, không báo lỗi |
 

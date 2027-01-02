@@ -34,7 +34,7 @@ updated: 2026-12-31
 
 Xem [[sandbox/planning/plan-milestone-2/plan-m2-21-sprint-6-task-breakdown/08-gantt|Gantt]].
 
-**Luật cắt:** tới hết 02/01 mà còn việc 🔴 thì cắt việc 🟡 và 🎁 sang Sprint 7 theo thứ tự S6-04, 06 → S6-10 (phần chuyển tiền), để 06/01 vẫn bắt đầu test. Sau 09/01 chỉ sửa lỗi chặn demo (PLAN-M2-03).
+**Luật cắt:** tới hết 02/01 mà còn việc 🔴 (trừ S6-07, S6-08 có hạn 04/01) thì cắt việc 🟡 và 🎁 sang Sprint 7 theo thứ tự S6-04, 06 → S6-10 (phần chuyển tiền), để 06/01 vẫn bắt đầu test. Sau 09/01 chỉ sửa lỗi chặn demo (PLAN-M2-03).
 
 ## 4. Rủi ro
 

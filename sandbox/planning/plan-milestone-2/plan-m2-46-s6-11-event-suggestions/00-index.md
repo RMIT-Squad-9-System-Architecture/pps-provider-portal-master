@@ -5,7 +5,7 @@ aliases: [PLAN-M2-46, S6-11]
 domain: I06
 status: Draft
 created: 2026-12-30
-updated: 2026-12-30
+updated: 2026-12-31
 ---
 # 🎁 PLAN-M2-46 - S6-11 Bật gợi ý sự kiện cho CP (Mục lục)
 

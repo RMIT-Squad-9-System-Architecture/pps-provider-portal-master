@@ -4,7 +4,7 @@ tags: [planning, milestone-2, domain, pps]
 domain: I03
 status: In Progress
 created: 2026-12-21
-updated: 2026-12-31
+updated: 2027-01-02
 ---
 # 🧾 PLAN-M2-13 - I03 Technical Debt
 
@@ -30,7 +30,7 @@ updated: 2026-12-31
 | TD-I03-05 | Tin lỗi vào `.dlt` ở dạng thô, chưa theo schema `DeadLetter` | Không còn | ✅ Xong 2026-12-31. [[sandbox/planning/plan-milestone-2/plan-m2-42-i03-td-properties-debt/03-rollout/02-verify-on-main\|Bằng chứng]] |
 | TD-I03-07 | `matchMode=ANY` trả `INVALID_FILTER` | CP chưa dùng được tìm toàn văn | Sprint 6, M2-06.4 |
 | TD-I03-08 | Extension `pg_trgm` chưa có trong script `machines/m6/init` | Không còn | ✅ Xong 2026-12-27: có trong `20-app-users.sh`, PR #26 |
-| TD-I03-10 | Chưa có `PUT /rooms/{id}/images/order` (D19) và job dọn file ảnh thừa trên R2 | Muốn đổi ảnh bìa phải xóa rồi tải lại; file thừa tốn ít dung lượng | 🟡 31/12: đổi thứ tự ảnh đã xong. Job dọn ảnh đã deploy, chỉ liệt kê, chờ xem log lần chạy đầu 3:30 sáng 01/01. [[sandbox/planning/plan-milestone-2/plan-m2-42-i03-td-properties-debt/03-rollout/02-verify-on-main\|Bằng chứng]] |
+| TD-I03-10 | Chưa có `PUT /rooms/{id}/images/order` (D19) và job dọn file ảnh thừa trên R2 | Không còn | ✅ Xong 2027-01-02: đổi được thứ tự ảnh; job dọn ảnh chạy đúng giờ, không có file thừa, đang chỉ liệt kê chứ chưa xóa thật. [[sandbox/planning/plan-milestone-2/plan-m2-42-i03-td-properties-debt/03-rollout/02-verify-on-main\|Bằng chứng]] |
 | TD-I03-09 | Chưa có cache Redis và bộ nhớ đệm shard của Search (D05 §8) | Mỗi request đọc database | Sprint 6 |
 | TD-I03-11 | Chưa có API xóa chi nhánh (SM-05 T3, D20 §2), Sprint 5 cũng không có task cho việc này | Không còn | ✅ Xong 2026-12-31. [[sandbox/planning/plan-milestone-2/plan-m2-42-i03-td-properties-debt/03-rollout/02-verify-on-main\|Bằng chứng]] |
 | TD-I03-12 | Catalogue và Search đếm số lần thử lại của Kafka trong bộ nhớ, D06 §5.3 yêu cầu lưu bền | Service khởi động lại thì đếm lại từ đầu | Chưa hẹn; không đổi ERD ở đợt nợ Sprint 6 (PQ-4202, 30/12) |

@@ -4,7 +4,7 @@ tags: [planning, milestone-2, sprint-6, testing, pps]
 domain: I04
 status: Draft
 created: 2026-12-27
-updated: 2026-12-27
+updated: 2026-12-31
 ---
 # PLAN-M2-25 - Thiết kế test (Mục lục)
 
@@ -15,4 +15,4 @@ updated: 2026-12-27
 | # | Note | Nội dung |
 |---|---|---|
 | 01 | [[sandbox/planning/plan-milestone-2/plan-m2-25-t04-test-discounts/03-test-design/01-setup-and-data\|Setup và dữ liệu]] | Điều kiện bắt đầu, tài khoản, dữ liệu |
-| 02 | [[sandbox/planning/plan-milestone-2/plan-m2-25-t04-test-discounts/03-test-design/02-test-cases\|Các bước thử]] | Bước thử và chi tiết |
+| 02 | [[sandbox/planning/plan-milestone-2/plan-m2-25-t04-test-discounts/03-test-design/02-test-cases\|Các ca thử]] | 11 ca: 6 ca chính, 5 ca thêm |

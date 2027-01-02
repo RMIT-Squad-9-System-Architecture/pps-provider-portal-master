@@ -4,7 +4,7 @@ tags: [planning, milestone-2, domain, pps]
 domain: I04
 status: In Progress
 created: 2026-12-21
-updated: 2026-12-22
+updated: 2027-01-02
 ---
 # 🖥️ PLAN-M2-14 - I04 Frontend
 
@@ -21,7 +21,7 @@ updated: 2026-12-22
 |---|---|
 | Ngày bắt đầu, ngày kết thúc | Bỏ. Gói có hiệu lực tới khi hủy ([[sandbox/handoffs/handoffs-milestone-1/ho-m1-03-d04-data-model-erd-conventions/04-state-machines#SM-06 Discount package\|SM-06]]) |
 | Ô tick "Active" | Bỏ. Trạng thái chỉ đổi khi hủy |
-| 1 đến 90%, số nguyên | Lớn hơn 0, tối đa 100, hai số lẻ |
+| 1 đến 90%, số nguyên | Số nguyên từ 1 đến 99 (PQ-1402, đổi 02/01/2027). Code đang chạy còn nhận tới 100 và hai số lẻ, sửa trong S6-07 |
 | Không có nút hủy | Có, kèm hộp hỏi lại và số phòng bị ảnh hưởng |
 
 ## Component và state

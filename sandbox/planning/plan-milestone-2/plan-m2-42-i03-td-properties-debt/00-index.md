@@ -3,9 +3,9 @@ id: PLAN-M2-42
 tags: [moc, planning, milestone-2, sprint-6, technical-debt, pps]
 aliases: [PLAN-M2-42, I03-TD]
 domain: I03
-status: In Progress
+status: Done
 created: 2026-12-30
-updated: 2026-12-31
+updated: 2027-01-02
 ---
 # 🧾 PLAN-M2-42 - I03-TD Nợ của Properties & Search (Mục lục)
 
@@ -33,7 +33,7 @@ Theo [[sandbox/planning/plan-milestone-1/plan-m1-02-system-design-walkthrough/d0
 
 ## 📊 Trạng thái
 
-🟡 Đã merge và deploy 31/12, kiểm trên `main` đạt 7 trên 9 điểm. Còn log job dọn ảnh (sáng 01/01) và thử lưu trữ phòng có booking chờ duyệt.
+🟢 Xong 02/01, đóng issue #312. Kiểm trên `main` đạt 8 trên 9 điểm; điểm 4 (lưu trữ phòng có booking chờ duyệt) chỉ có test trong CI, chưa thử trên web.
 
 ## 🔗 Liên kết kiến thức
 - [[sandbox/planning/plan-milestone-2/plan-m2-13-i03-properties-search/08-technical-debt|Sổ nợ I03]]

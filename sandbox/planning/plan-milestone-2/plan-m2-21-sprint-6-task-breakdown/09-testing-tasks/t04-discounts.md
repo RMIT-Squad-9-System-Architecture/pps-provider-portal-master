@@ -5,7 +5,7 @@ aliases: [T04 Discounts, Testing Discounts]
 domain: I04
 status: In Progress
 created: 2026-12-27
-updated: 2026-12-29
+updated: 2027-01-02
 ---
 # 🧪 T04 Test Discounts
 
@@ -18,25 +18,24 @@ updated: 2026-12-29
 ## 1. Bắt đầu khi
 
 - [ ] Đã trả hết nợ của Sprint 6, gồm INF-TD-11 (chốt 29/12)
-- [ ] I04-TD xong, web đã tắt mock
+- [x] I04-TD xong, web đã tắt mock
 
 ## 2. Setup
 
-- [ ] `owner.vn` có một phòng ở VN và một phòng ở TH
-- [ ] Script `pps-smoke.sh`
+- [ ] `owner.vn` có một phòng ở VN và một phòng ở TH. Phòng TH phải tạo trước, xem [[sandbox/planning/plan-milestone-2/plan-m2-25-t04-test-discounts/03-test-design/01-setup-and-data|Setup và dữ liệu]]
 
 ## 3. Thử
 
 | # | Làm | Phải thấy |
 |---|---|---|
 | 1 | Tạo gói giảm giá 10%, tải lại | Gói vẫn còn |
-| 2 | Tạo gói 0% và 100.01% | Bị từ chối |
+| 2 | Tạo gói 0%, 12.5% và 100% | Bị từ chối |
 | 3 | Gán gói cho phòng VN và phòng TH | Cả hai phòng hiện gói |
-| 4 | Đổi thành 20%, xem qua `smoke room` ([[sandbox/planning/plan-milestone-2/plan-m2-13-i03-properties-search/06-rollout/06-kafka-smoke-test\|Kiểm Kafka]]) | CP thấy đúng 20% |
+| 4 | Đổi thành 20%, xem trên web CP (không chạy `smoke room` trên server) | CP thấy đúng 20% |
 | 5 | Hủy gói | Cả hai phòng về giá gốc |
 | 6 | Gán lại gói đã hủy | Bị chặn |
 
-Ghi kết quả ở [[sandbox/planning/plan-milestone-2/plan-m2-25-t04-test-discounts/04-test-run|Kết quả chạy]], lỗi ở [[sandbox/planning/plan-milestone-2/plan-m2-25-t04-test-discounts/05-defects|Lỗi và bản fix]].
+Từng ca chi tiết: [[sandbox/planning/plan-milestone-2/plan-m2-25-t04-test-discounts/03-test-design/02-test-cases|Các ca thử]]. Ghi kết quả ở [[sandbox/planning/plan-milestone-2/plan-m2-25-t04-test-discounts/04-test-run|Kết quả chạy]], lỗi ở [[sandbox/planning/plan-milestone-2/plan-m2-25-t04-test-discounts/05-defects|Lỗi và bản fix]].
 
 ## 4. Done khi
 
